@@ -552,5 +552,10 @@ loadInitial();renderStore();renderList();renderEditor();
   if(document.body.classList.contains("locked"))setTimeout(()=>$("gPass").focus(),50);
 })();
 </script>
+<script>
+// Pestañas: al ir a otra página del administrador, pedir siempre la versión más nueva (sin copia vieja guardada)
+document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]");if(!a)return;const h=a.getAttribute("href");if(!/\.html/.test(h))return;
+  const u=new URL(h,location.href);if(u.origin!==location.origin)return;u.searchParams.set("v",Date.now().toString(36));a.href=u.pathname+u.search+u.hash},true);
+</script>
 </body>
 </html>
