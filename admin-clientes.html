@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Clientes DALACELL</title>
+<meta name="description" content="Administración de cuentas de clientes de DALACELL: compras, abonos y saldos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#141A24; --muted:#5B6576; --line:#DFE3EA;
+  --accent:#0E6BDB; --accent-ink:#FFFFFF; --chip:#E8ECF2; --sale:#C2361F; --ok:#1E7F4E; --tile:#E9EEF6; --warn:#9A6400;
+  --display:"Sora","Segoe UI",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F131A; --surface:#181E28; --ink:#E9EDF3; --muted:#A0AABA; --line:#2A3240;
+  --accent:#4C9BFF; --accent-ink:#06121F; --chip:#212937; --sale:#FF7A63; --ok:#5ED39A; --tile:#202838; --warn:#F2B84B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F131A; --surface:#181E28; --ink:#E9EDF3; --muted:#A0AABA; --line:#2A3240;
+  --accent:#4C9BFF; --accent-ink:#06121F; --chip:#212937; --sale:#FF7A63; --ok:#5ED39A; --tile:#202838; --warn:#F2B84B; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1150px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15}
+.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:600;cursor:pointer;background:var(--chip);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.main{background:var(--accent);color:var(--accent-ink)}
+.btn.ok{background:#1FAF5A;color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--sale);border:1px solid var(--line)}
+.btn.small{padding:7px 11px;font-size:.85rem;border-radius:9px}
+.btn:disabled{opacity:.55;cursor:default}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-width:0}
+textarea{resize:vertical;min-height:62px}
+label{display:block;font-size:.74rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+
+/* Candado */
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.gate form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;width:100%;max-width:400px;display:flex;flex-direction:column;gap:14px}
+.gate p{margin:0;color:var(--muted)}
+.err{color:var(--sale);font-weight:600;font-size:.9rem;margin:0}
+body.locked .app{display:none}
+body:not(.locked) .gate{display:none}
+
+/* App */
+.bar{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-block:12px;flex-wrap:wrap}
+.bar h1{font-size:1.15rem;margin-right:auto}
+.bar h1 a{color:var(--muted);text-decoration:none;font:600 .82rem var(--body);display:block}
+.status{font-size:.84rem;font-weight:600;color:var(--ok)}
+.status.dirty{color:var(--warn)}
+.layout{display:grid;grid-template-columns:330px 1fr;gap:20px;padding-block:20px 60px;align-items:start}
+.layout>*{min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.side{position:sticky;top:76px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 96px)}
+.rows{overflow:auto;display:flex;flex-direction:column;gap:4px;margin:0 -6px;padding:0 6px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;border:0;background:transparent;text-align:left;padding:10px;border-radius:10px;cursor:pointer;width:100%}
+.row:hover{background:var(--chip)}
+.row[aria-current="true"]{background:var(--tile);box-shadow:inset 3px 0 0 var(--accent)}
+.row .n{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .s{font-size:.8rem;color:var(--muted)}
+.row .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .v.zero{color:var(--ok);font-weight:600}
+.sum{font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}
+.sum b{color:var(--ink);font-variant-numeric:tabular-nums}
+.empty{text-align:center;color:var(--muted);padding:40px 16px}
+.empty h2{color:var(--ink);font-size:1.3rem;margin-bottom:8px}
+.editor{display:flex;flex-direction:column;gap:16px}
+.ehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ehead h2{font-size:1.4rem;overflow-wrap:anywhere}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.codebox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--tile);border-radius:12px;padding:12px 14px}
+.codebox code{font:700 1.35rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;margin-right:auto}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi span{font-size:.76rem;color:var(--muted);font-weight:600}
+.kpi b{display:block;font-family:var(--display);font-size:1.2rem;font-variant-numeric:tabular-nums}
+.kpi.big{background:var(--tile);border-color:transparent}
+.kpi.big.zero b{color:var(--ok)}
+h3{font-size:1.05rem;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline}
+h3 small{font:500 .8rem var(--body);color:var(--muted)}
+.lines{border-top:1px solid var(--line)}
+.ln{display:grid;grid-template-columns:96px 1fr auto 34px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.ln>*{min-width:0}
+.ln .d{color:var(--muted);font-size:.84rem}
+.ln .p{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.ln .p.pay{color:var(--ok)}
+.ln .x{width:32px;height:32px;border:0;border-radius:8px;background:var(--chip);cursor:pointer;font-size:1.05rem}
+.add{display:grid;grid-template-columns:140px 1fr 70px 120px auto;gap:8px;align-items:end;margin-top:10px;background:var(--bg);border-radius:12px;padding:10px}
+.add.ab{grid-template-columns:140px 130px 1fr auto}
+.add>*{min-width:0}
+.none{color:var(--muted);font-size:.9rem;padding:10px 0}
+.back{display:none}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:.9rem;z-index:60;max-width:calc(100% - 32px);text-align:center}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:41;background:var(--surface);border-radius:18px;padding:22px;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.modal ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+.modal li b{font-weight:700}
+.modal .btns{display:flex;gap:8px;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:.88rem;margin:0}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .side{position:static;max-height:none}
+  .layout.editing .side{display:none}
+  .layout:not(.editing) .editor{display:none}
+  .back{display:inline-flex}
+}
+@media (max-width:640px){
+  .grid2{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}.kpi.big{grid-column:1/-1}
+  .add,.add.ab{grid-template-columns:1fr 1fr}
+  .add .wide{grid-column:1/-1}
+  .add .btn{grid-column:1/-1}
+  .ln{grid-template-columns:1fr auto 34px}.ln .d{grid-column:1/-1;order:-1;margin-bottom:-6px}
+}
+</style>
+</head>
+<body class="locked">
+
+<div class="gate">
+  <form id="gForm">
+    <h1>🔒 Clientes</h1>
+    <p>Escribe la <b>misma contraseña</b> que usas en la página de administración de productos.</p>
+    <div><label for="gPass">Contraseña</label><input id="gPass" type="password" autocomplete="current-password"></div>
+    <label class="check" style="text-transform:none;letter-spacing:0;font-weight:500;display:flex;gap:8px;align-items:center"><input type="checkbox" id="gShow" style="width:auto"> Mostrar contraseña</label>
+    <p class="err" id="gErr" hidden></p>
+    <button class="btn main" id="gBtn">Entrar</button>
+  </form>
+</div>
+
+<div class="app">
+  <div class="bar"><div class="wrap">
+    <h1><a href="admin.html">← Productos</a>Clientes y saldos</h1>
+    <span class="status" id="status">Todo publicado</span>
+    <button class="btn main" id="publish">⬆ Publicar cambios</button>
+    <button class="btn ghost small" id="logout">Salir</button>
+  </div></div>
+
+  <div class="wrap layout" id="layout">
+    <aside class="panel side">
+      <button class="btn main" id="newC">+ Nuevo cliente</button>
+      <input id="q" type="search" placeholder="Buscar cliente…" aria-label="Buscar cliente">
+      <div class="rows" id="rows"></div>
+      <div class="sum"><span id="sumN"></span><span>Por cobrar: <b id="sumT"></b></span></div>
+    </aside>
+    <section class="panel editor" id="editor"></section>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <h2 id="mTitle">Publicar cambios</h2>
+  <p class="muted" id="mWork"></p>
+  <div id="mSteps" hidden>
+    <ol>
+      <li>Toca <b>Copiar archivo</b>.<div class="btns" style="margin-top:8px"><button class="btn main" id="mCopy">📋 Copiar archivo</button><button class="btn ghost small" id="mDown">⬇ Descargar</button></div></li>
+      <li>Toca <b id="mLinkLbl">Abrir GitHub</b>. <div class="btns" style="margin-top:8px"><a class="btn ok" id="mLink" target="_blank" rel="noopener">Abrir GitHub</a></div></li>
+      <li id="mPaste"></li>
+      <li>Toca el botón verde <b>Commit changes…</b> y luego otra vez <b>Commit changes</b> (el segundo está abajo en la ventanita).</li>
+      <li>Espera 1 o 2 minutos y los clientes ya ven su saldo nuevo.</li>
+    </ol>
+  </div>
+  <div class="btns"><button class="btn ghost" id="mClose">Cerrar</button></div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>document.write('<script src="productos.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script>')</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const T=window.TIENDA||{}, PUB=window.CLIENTES||null;
+const MON=T.moneda||"₡", WA=T.whatsapp||"50670477013";
+const SITE="https://tiendadalacell.github.io", REPO="https://github.com/tiendadalacell/tiendadalacell.github.io";
+const ITER=120000, ENC=new TextEncoder(), DEC=new TextDecoder();
+const DRAFT="dalacell-clientes-borrador", SKEY="dalacell-clientes-llave";
+const money=n=>MON+Math.round(+n||0).toLocaleString("es-CR");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fdate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString("es-CR",{day:"numeric",month:"short",year:"2-digit"}):esc(s)};
+const b64=u=>{let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const norm=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");
+const ALF="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function newCode(){let out="";while(out.length<8){for(const b of rnd(16)){if(b<248&&out.length<8)out+=ALF[b%31]}}return out.slice(0,4)+"-"+out.slice(4)}
+function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2800)}
+const sget=(st,k)=>{try{return st.getItem(k)}catch(e){return null}};
+const sset=(st,k,v)=>{try{st.setItem(k,v);return true}catch(e){return false}};
+
+// --- Cifrado
+async function aesEnc(key,obj){const iv=rnd(12);const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,ENC.encode(JSON.stringify(obj))));return b64(iv)+"."+b64(ct)}
+async function aesDec(key,s){const [iv,ct]=s.split(".");return JSON.parse(DEC.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(iv)},key,unb64(ct))))}
+async function masterKeyRaw(pass,sal){
+  const base=await crypto.subtle.importKey("raw",ENC.encode("dalacell-dueno:"+pass),"PBKDF2",false,["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(sal),iterations:200000,hash:"SHA-256"},base,256));
+}
+const importAes=raw=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,["encrypt","decrypt"]);
+const cliCache=new Map();
+async function clientKey(code,sal){
+  const k=norm(code)+"|"+sal;if(cliCache.has(k))return cliCache.get(k);
+  const base=await crypto.subtle.importKey("raw",ENC.encode("dalacell:"+norm(code)),"PBKDF2",false,["deriveBits"]);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(sal),iterations:ITER,hash:"SHA-256"},base,384));
+  const r={id:[...bits.slice(0,12)].map(x=>x.toString(16).padStart(2,"0")).join(""),key:await importAes(bits.slice(16,48))};
+  cliCache.set(k,r);return r;
+}
+
+// --- Estado
+let MK=null, MSAL=null, DB=null, cur=null, dirty=false;
+// DB = {sal, clientes:[{id,n,tel,code,nota,compras:[{f,d,c,p}],abonos:[{f,m,d}],creado}]}
+const totals=c=>{const t=(c.compras||[]).reduce((a,x)=>a+(+x.c||1)*(+x.p||0),0),p=(c.abonos||[]).reduce((a,x)=>a+(+x.m||0),0);return{t,p,s:t-p}};
+async function saveDraft(){
+  dirty=true;setStatus();
+  try{const d=await aesEnc(MK,DB);sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d,t:Date.now()}))||setStatus("⚠ No se pudo guardar el borrador")}catch(e){}
+}
+function setStatus(m){const s=$("status");s.textContent=m||(dirty?"● Cambios sin publicar":"✓ Todo publicado");s.classList.toggle("dirty",dirty)}
+
+// --- Lista
+function renderList(){
+  const q=$("q").value.trim().toLowerCase();
+  const list=DB.clientes.filter(c=>!q||(c.n+" "+(c.tel||"")).toLowerCase().includes(q)).sort((a,b)=>a.n.localeCompare(b.n,"es"));
+  $("rows").innerHTML=list.length?list.map(c=>{const{s}=totals(c);return`<button class="row" data-id="${c.id}" aria-current="${cur&&cur.id===c.id}"><div style="min-width:0"><div class="n">${esc(c.n||"Sin nombre")}</div><div class="s">${c.tel?esc(c.tel):"Sin teléfono"}</div></div><div class="v ${s<=0?"zero":""}">${s<=0?"Al día":money(s)}</div></button>`}).join(""):`<p class="muted" style="padding:10px">${q?"Ningún cliente coincide.":"Todavía no hay clientes."}</p>`;
+  const all=DB.clientes.reduce((a,c)=>a+Math.max(0,totals(c).s),0);
+  $("sumN").textContent=DB.clientes.length+(DB.clientes.length===1?" cliente":" clientes");$("sumT").textContent=money(all);
+}
+$("rows").onclick=e=>{const b=e.target.closest(".row");if(!b)return;cur=DB.clientes.find(c=>c.id===b.dataset.id);renderList();renderEditor();$("layout").classList.add("editing");window.scrollTo(0,0)};
+$("q").oninput=renderList;
+$("newC").onclick=()=>{const c={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n:"",tel:"",code:newCode(),nota:"",compras:[],abonos:[],creado:today()};DB.clientes.push(c);cur=c;saveDraft();renderList();renderEditor();$("layout").classList.add("editing");window.scrollTo(0,0);setTimeout(()=>$("eN")&&$("eN").focus(),30)};
+
+// --- Editor
+const prodNames=()=>{const o=[];(window.CATALOGO||[]).forEach(g=>(g.items||[]).forEach(i=>o.push(i)));return o};
+function renderEditor(){
+  const E=$("editor");
+  if(!cur){E.innerHTML=DB.clientes.length?`<div class="empty"><h2>Elige un cliente</h2><p>Toca un cliente de la lista para ver y anotar sus compras y abonos.</p></div>`:`<div class="empty"><h2>Agrega tu primer cliente</h2><p>Toca <b>+ Nuevo cliente</b>. Le anotas lo que compra y lo que abona, y le mandas su código por WhatsApp para que vea su saldo.</p></div>`;return}
+  const c=cur,{t,p,s}=totals(c);
+  const byDate=(a,b)=>String(b.f).localeCompare(String(a.f));
+  const compras=c.compras.map((x,i)=>({x,i})).sort((a,b)=>byDate(a.x,b.x)), abonos=c.abonos.map((x,i)=>({x,i})).sort((a,b)=>byDate(a.x,b.x));
+  E.innerHTML=`
+  <div class="ehead"><button class="btn ghost small back" id="eBack">← Lista</button><h2>${esc(c.n||"Cliente nuevo")}</h2>
+    <a class="btn ghost small" href="${SITE}/cuenta.html#${c.code}" target="_blank" rel="noopener" title="Funciona después de publicar">👁 Ver como cliente</a></div>
+  <div class="grid2">
+    <div><label for="eN">Nombre del cliente</label><input id="eN" value="${esc(c.n)}" placeholder="Ej. Ana López"></div>
+    <div><label for="eT">WhatsApp</label><input id="eT" value="${esc(c.tel)}" inputmode="tel" placeholder="Ej. 8888 8888"></div>
+  </div>
+  <div><label>Código para que vea su cuenta</label>
+    <div class="codebox"><code>${c.code}</code>
+      <button class="btn small" id="eCopy">📋 Copiar</button>
+      <button class="btn ok small" id="eSend">Enviar por WhatsApp</button>
+      <button class="btn ghost small" id="eNew">Cambiar código</button></div>
+    <p class="muted" style="margin-top:6px">Solo quien tenga este código ve la cuenta. Si el cliente lo pierde o se lo pasa a otra persona, toca <b>Cambiar código</b> y publica.</p></div>
+  <div class="kpis">
+    <div class="kpi"><span>Compras</span><b>${money(t)}</b></div>
+    <div class="kpi"><span>Abonado</span><b>${money(p)}</b></div>
+    <div class="kpi big ${s<=0?"zero":""}"><span>${s<0?"Saldo a favor":"Saldo pendiente"}</span><b>${s<=0&&s>-1?"Al día":money(Math.abs(s))}</b></div>
+  </div>
+  <div>
+    <h3>Productos comprados <small>${c.compras.length||""}</small></h3>
+    <div class="lines">${compras.length?compras.map(({x,i})=>{const q=+x.c||1;return`<div class="ln"><span class="d">${fdate(x.f)}</span><span>${esc(x.d)}${q>1?` <span class="muted" style="display:inline">· ${q} × ${money(x.p)}</span>`:""}</span><span class="p">${money(q*(+x.p||0))}</span><button class="x" data-del="compras" data-i="${i}" aria-label="Borrar compra">×</button></div>`}).join(""):`<div class="none">Sin compras todavía.</div>`}</div>
+    <form class="add" id="fC">
+      <div><label for="cF">Fecha</label><input id="cF" type="date" value="${today()}" required></div>
+      <div class="wide"><label for="cD">Producto</label><input id="cD" list="prods" placeholder="Escribe o elige del catálogo" required></div>
+      <div><label for="cQ">Cant.</label><input id="cQ" type="number" min="1" step="1" value="1" required></div>
+      <div><label for="cP">Precio c/u (${MON})</label><input id="cP" type="number" min="0" step="1" inputmode="numeric" required></div>
+      <button class="btn main">Agregar compra</button>
+    </form>
+  </div>
+  <div>
+    <h3>Abonos <small>${c.abonos.length||""}</small></h3>
+    <div class="lines">${abonos.length?abonos.map(({x,i})=>`<div class="ln"><span class="d">${fdate(x.f)}</span><span>${x.d?esc(x.d):'<span class="muted" style="display:inline">Abono</span>'}</span><span class="p pay">−${money(x.m)}</span><button class="x" data-del="abonos" data-i="${i}" aria-label="Borrar abono">×</button></div>`).join(""):`<div class="none">Sin abonos todavía.</div>`}</div>
+    <form class="add ab" id="fA">
+      <div><label for="aF">Fecha</label><input id="aF" type="date" value="${today()}" required></div>
+      <div><label for="aM">Monto (${MON})</label><input id="aM" type="number" min="1" step="1" inputmode="numeric" required></div>
+      <div class="wide"><label for="aD">Nota (opcional)</label><input id="aD" placeholder="Ej. SINPE, efectivo"></div>
+      <button class="btn ok">Registrar abono</button>
+    </form>
+  </div>
+  <div><label for="eNota">Mensaje que verá el cliente (opcional)</label><textarea id="eNota" placeholder="Ej. Pagos cada quincena. Gracias por tu preferencia.">${esc(c.nota)}</textarea></div>
+  <div><button class="btn danger" id="eDel">Borrar este cliente</button></div>
+  <datalist id="prods">${prodNames().map(i=>`<option value="${esc(i.n)}">`).join("")}</datalist>`;
+
+  $("eBack").onclick=()=>{$("layout").classList.remove("editing");window.scrollTo(0,0)};
+  $("eN").oninput=e=>{c.n=e.target.value;E.querySelector(".ehead h2").textContent=c.n||"Cliente nuevo";renderList();saveDraft()};
+  $("eT").oninput=e=>{c.tel=e.target.value;renderList();saveDraft()};
+  $("eNota").oninput=e=>{c.nota=e.target.value;saveDraft()};
+  $("eCopy").onclick=()=>copy(c.code,"Código copiado");
+  $("eSend").onclick=()=>{
+    let tel=String(c.tel||"").replace(/\D/g,"");if(tel.length===8)tel="506"+tel;
+    const msg=`Hola ${(c.n||"").split(" ")[0]}, en ${T.nombre||"DALACELL"} ya puedes ver tu saldo y tus compras aquí:\n${SITE}/cuenta.html#${c.code}\n\nTu código personal es: ${c.code}\nNo lo compartas con nadie.`;
+    window.open("https://wa.me/"+tel+"?text="+encodeURIComponent(msg),"_blank","noopener");
+    if(dirty)toast("Recuerda publicar los cambios para que el código funcione");
+  };
+  $("eNew").onclick=e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Seguro? El código viejo dejará de servir";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Cambiar código"}},3500);return}
+    c.code=newCode();saveDraft();renderEditor();toast("Código nuevo. Publica y envíaselo al cliente.")};
+  $("eDel").onclick=e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Seguro? Toca otra vez para borrar";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Borrar este cliente"}},3500);return}
+    DB.clientes=DB.clientes.filter(x=>x!==c);cur=null;saveDraft();renderList();renderEditor();$("layout").classList.remove("editing");toast("Cliente borrado")};
+  $("cD").oninput=e=>{const m=prodNames().find(i=>i.n===e.target.value);if(m&&!$("cP").value)$("cP").value=m.p};
+  $("fC").onsubmit=e=>{e.preventDefault();c.compras.push({f:$("cF").value,d:$("cD").value.trim(),c:Math.max(1,parseInt($("cQ").value)||1),p:Math.max(0,Math.round(+$("cP").value||0))});saveDraft();renderList();renderEditor();toast("Compra agregada")};
+  $("fA").onsubmit=e=>{e.preventDefault();c.abonos.push({f:$("aF").value,m:Math.round(+$("aM").value||0),d:$("aD").value.trim()});saveDraft();renderList();renderEditor();toast("Abono registrado")};
+  E.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(!b.dataset.armed){b.dataset.armed=1;b.textContent="✓";b.style.background="var(--sale)";b.style.color="#fff";b.title="Toca otra vez para borrar";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="×";b.style.background=b.style.color=""}},2500);return}
+    c[b.dataset.del].splice(+b.dataset.i,1);saveDraft();renderList();renderEditor()});
+}
+async function copy(text,ok){
+  try{await navigator.clipboard.writeText(text);toast(ok);return true}catch(e){
+    const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+    let r=false;try{r=document.execCommand("copy")}catch(_){}ta.remove();toast(r?ok:"No se pudo copiar. Usa Descargar.");return r}
+}
+
+// --- Publicar
+let fileText="";
+$("publish").onclick=async()=>{
+  const bad=DB.clientes.find(c=>!c.n.trim());
+  if(bad){cur=bad;renderList();renderEditor();$("layout").classList.add("editing");return toast("Ponle nombre a este cliente antes de publicar")}
+  $("scrim").hidden=$("modal").hidden=false;$("mSteps").hidden=true;$("mTitle").textContent="Preparando…";
+  try{
+    const act=new Date().toISOString(), cuentas={};
+    for(let i=0;i<DB.clientes.length;i++){
+      const c=DB.clientes[i];$("mWork").textContent=`Protegiendo cuenta ${i+1} de ${DB.clientes.length}…`;
+      const k=await clientKey(c.code,DB.sal);
+      cuentas[k.id]=await aesEnc(k.key,{n:c.n,nota:c.nota,compras:c.compras,abonos:c.abonos,act});
+    }
+    const maestro={sal:MSAL,d:await aesEnc(MK,DB)};
+    const out={v:1,iter:ITER,sal:DB.sal,actualizado:act,cuentas,maestro};
+    fileText=`// Cuentas de clientes de ${T.nombre||"DALACELL"} — generado el ${new Date().toLocaleString("es-CR")}.\n// Está cifrado: cada cliente solo puede abrir su cuenta con su código. Edítalo desde ${SITE}/admin-clientes.html\nwindow.CLIENTES = ${JSON.stringify(out)};\n`;
+    sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d:maestro.d,t:Date.parse(act),pub:act}));
+    const first=!PUB;
+    $("mTitle").textContent="Listo para publicar";
+    $("mWork").textContent=`${DB.clientes.length} ${DB.clientes.length===1?"cuenta lista":"cuentas listas"}. Sigue estos pasos:`;
+    $("mLink").href=first?`${REPO}/new/main?filename=clientes.js`:`${REPO}/edit/main/clientes.js`;
+    $("mLink").textContent=first?"Abrir GitHub (crear clientes.js)":"Abrir GitHub (editar clientes.js)";
+    $("mPaste").innerHTML=first?"En el cuadro grande de GitHub, toca y <b>pega</b> (mantén presionado → Pegar, o Ctrl+V).":"En el cuadro grande, <b>borra todo</b> (Ctrl+A y Suprimir, o mantén presionado → Seleccionar todo → borrar) y luego <b>pega</b>.";
+    $("mSteps").hidden=false;
+    dirty=false;setStatus("Publica en GitHub para terminar");$("status").classList.add("dirty");
+  }catch(e){$("mTitle").textContent="Algo falló";$("mWork").textContent="No se pudo preparar el archivo. Cierra e intenta otra vez."}
+};
+$("mCopy").onclick=()=>copy(fileText,"Archivo copiado. Ahora abre GitHub.");
+$("mDown").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([fileText],{type:"text/javascript"}));a.download="clientes.js";document.body.appendChild(a);a.click();a.remove()};
+$("mClose").onclick=$("scrim").onclick=()=>{$("scrim").hidden=$("modal").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").hidden)$("mClose").click()});
+
+// --- Entrar
+async function hashPw(t){const b=await crypto.subtle.digest("SHA-256",ENC.encode("dalacell·2026·"+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const CLAVE_FIJA="5fb146a27e808f6fdc6c6d9d5cf36af381782740508dfef603bfc910565cc527";
+const stored=(T&&T.claveAdmin)||CLAVE_FIJA;
+const readDraft=()=>{try{return JSON.parse(sget(localStorage,DRAFT)||"null")}catch(e){return null}};
+const pickSal=()=>(PUB&&PUB.maestro&&PUB.maestro.sal)||((readDraft()||{}).msal)||b64(rnd(16));
+async function start(raw){
+  MK=await importAes(raw);
+  let draft=readDraft();if(draft&&draft.msal!==MSAL)draft=null;
+  const pubT=PUB?Date.parse(PUB.actualizado):0;
+  let pending=false;
+  if(draft&&(!PUB||draft.t>pubT)){DB=await aesDec(MK,draft.d);dirty=!draft.pub;pending=!!draft.pub}
+  else if(PUB&&PUB.maestro){DB=await aesDec(MK,PUB.maestro.d);dirty=false}
+  else DB={sal:b64(rnd(16)),clientes:[]};
+  setStatus();if(pending){setStatus("Falta pegar el archivo en GitHub");$("status").classList.add("dirty")}
+  document.body.classList.remove("locked");renderList();renderEditor();
+}
+$("gShow").onchange=e=>{$("gPass").type=e.target.checked?"text":"password"};
+$("gForm").onsubmit=async e=>{
+  e.preventDefault();const er=m=>{$("gErr").textContent=m;$("gErr").hidden=false};$("gErr").hidden=true;
+  if(!(window.crypto&&crypto.subtle))return er("Este navegador no sirve para esta página. Usa Chrome o Safari actualizados.");
+  const p=$("gPass").value;
+  if(await hashPw(p)!==stored){$("gPass").value="";return er("Contraseña incorrecta. Intenta de nuevo.")}
+  $("gBtn").disabled=true;$("gBtn").textContent="Abriendo…";
+  try{
+    MSAL=pickSal();
+    const raw=await masterKeyRaw(p,MSAL);
+    await start(raw);
+    sset(sessionStorage,SKEY,JSON.stringify({s:MSAL,k:b64(raw)}));$("gPass").value="";
+  }catch(err){er("La contraseña es correcta, pero los clientes se guardaron con una contraseña anterior. Escribe la contraseña vieja.");}
+  finally{$("gBtn").disabled=false;$("gBtn").textContent="Entrar"}
+};
+$("logout").onclick=()=>{try{sessionStorage.removeItem(SKEY)}catch(e){}location.reload()};
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+// Si ya entró en esta pestaña, no volver a pedir la contraseña
+(async()=>{try{const s=JSON.parse(sget(sessionStorage,SKEY)||"null");if(s&&s.s===pickSal()){MSAL=s.s;await start(unb64(s.k));return}}catch(e){}
+  setTimeout(()=>$("gPass").focus(),50)})();
+})();
+</script>
+</body>
+</html>
