@@ -102,6 +102,11 @@ label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);text-tra
 .band .doc .ac{display:block;color:#EEF3FB;font-size:.8rem;margin-top:2px;font-weight:600}
 .reg{margin-top:16px}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rgrid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media (max-width:620px){.rgrid3{grid-template-columns:1fr}}
+.rsub{font:800 1rem var(--display);margin:6px 0 10px}
+select.inp{appearance:auto;font:500 1rem var(--body)}
+select.inp:disabled{opacity:.6}
 @media (max-width:520px){.rgrid{grid-template-columns:1fr}}
 .rfoto{border:2px dashed var(--line);border-radius:14px;min-height:120px;display:grid;place-items:center;text-align:center;color:var(--muted);cursor:pointer;overflow:hidden;background:var(--bg);margin-bottom:12px;font-size:.9rem;padding:8px}
 .rfoto b{display:block;color:var(--ink);font-size:1rem}
@@ -151,13 +156,27 @@ label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);text-tra
     <label for="rN">Nombre completo</label><input class="inp" id="rN" autocomplete="name" placeholder="Ej. Ana López Mora">
     <div class="rgrid">
       <div><label for="rC">Cédula</label><input class="inp" id="rC" inputmode="numeric" placeholder="Ej. 1-2345-6789"></div>
-      <div><label for="rT">WhatsApp</label><input class="inp" id="rT" inputmode="tel" autocomplete="tel" placeholder="Ej. 8888 8888"></div>
+      <div><label for="rE">Edad</label><input class="inp" id="rE" type="number" inputmode="numeric" min="18" max="110" placeholder="Ej. 32"></div>
     </div>
-    <label for="rM">Correo electrónico</label><input class="inp" id="rM" type="email" inputmode="email" autocomplete="email" placeholder="Ej. ana@gmail.com">
-    <label>Foto de tu cédula (frente)</label>
-    <div class="rfoto" id="rfBox" tabindex="0" role="button" aria-label="Agregar foto de la cédula"><div id="rfHint"><b>🪪 Tomar o elegir foto</b>Que se lean bien el nombre y el número</div><img id="rfImg" alt="Foto de la cédula" hidden></div>
-    <input type="file" id="rfFile" accept="image/*" hidden>
+    <div class="rgrid">
+      <div><label for="rT">WhatsApp</label><input class="inp" id="rT" inputmode="tel" autocomplete="tel" placeholder="Ej. 8888 8888"></div>
+      <div><label for="rM">Correo electrónico</label><input class="inp" id="rM" type="email" inputmode="email" autocomplete="email" placeholder="Ej. ana@gmail.com"></div>
+    </div>
+    <h3 class="rsub">📍 Dirección</h3>
+    <div class="rgrid3">
+      <div><label for="rP">Provincia</label><select class="inp" id="rP"></select></div>
+      <div><label for="rK">Cantón</label><select class="inp" id="rK" disabled><option value="">Elige la provincia</option></select></div>
+      <div><label for="rD">Distrito</label><select class="inp" id="rD" disabled><option value="">Elige el cantón</option></select></div>
+    </div>
+    <input class="inp" id="rDotro" hidden placeholder="Escribe tu distrito">
+    <label for="rB">Barrio</label><input class="inp" id="rB" placeholder="Ej. Barrio Los Ángeles">
+    <label for="rS">Dirección exacta</label><textarea class="inp" id="rS" rows="2" placeholder="Ej. 200 m norte de la escuela, casa verde con portón negro"></textarea>
     <label class="check"><input type="checkbox" id="rCred"> Quiero comprar a crédito (en abonos)</label>
+    <div id="rfWrap" hidden>
+      <label>Foto de tu cédula (frente) · necesaria para crédito</label>
+      <div class="rfoto" id="rfBox" tabindex="0" role="button" aria-label="Agregar foto de la cédula"><div id="rfHint"><b>🪪 Tomar o elegir foto</b>Que se lean bien el nombre y el número</div><img id="rfImg" alt="Foto de la cédula" hidden></div>
+      <input type="file" id="rfFile" accept="image/*" hidden>
+    </div>
     <div class="consent">
       <label class="check" style="align-items:flex-start"><input type="checkbox" id="rOk"> <span>Leí y <b>acepto el consentimiento</b> para el tratamiento de mis datos personales y declaro que la información es verdadera.</span></label>
       <details><summary>Leer el consentimiento completo</summary><div class="ctext" id="cText"></div></details>
@@ -380,16 +399,23 @@ const ALF="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function nuevoCodigo(){let o="";while(o.length<8){for(const b of crypto.getRandomValues(new Uint8Array(16))){if(b<248&&o.length<8)o+=ALF[b%31]}}return o.slice(0,4)+"-"+o.slice(4)}
 const telTienda="+506 "+WA.slice(-8,-4)+"-"+WA.slice(-4);
 $("cText").innerHTML=`<p><b>Consentimiento informado para el tratamiento de datos personales (${CONS_V})</b></p>
-<p>De acuerdo con la Ley N.° 8968 de Protección de la Persona frente al Tratamiento de sus Datos Personales y su reglamento, autorizo de forma libre, expresa e informada a <b>${esc(NAME)}</b> (WhatsApp ${esc(telTienda)}) a recolectar y usar los datos que entrego en este registro: nombre, número de cédula, foto de la cédula, teléfono y correo electrónico.</p>
+<p>De acuerdo con la Ley N.° 8968 de Protección de la Persona frente al Tratamiento de sus Datos Personales y su reglamento, autorizo de forma libre, expresa e informada a <b>${esc(NAME)}</b> (WhatsApp ${esc(telTienda)}) a recolectar y usar los datos que entrego en este registro: nombre, número de cédula, edad, teléfono, correo electrónico, dirección (provincia, cantón, distrito, barrio y señas) y, si solicito crédito, la foto de mi cédula.</p>
 <ol><li><b>Para qué se usan:</b> identificarme como cliente, crear y administrar mis cuentas, compras, abonos y saldos, evaluar y dar seguimiento a compras a crédito, y comunicarme estados de cuenta, cobros, pedidos y avisos por WhatsApp o correo.</li>
 <li><b>Quién los tiene:</b> solo ${esc(NAME)}. No se venden ni se ceden a terceros, salvo que la ley o una autoridad competente lo exija.</li>
 <li><b>Cómo se guardan:</b> en los registros de la tienda, con medidas razonables de seguridad. Mi estado de cuenta en la página está protegido con mi código personal.</li>
 <li><b>Por cuánto tiempo:</b> mientras tenga cuentas o compras con la tienda y el tiempo que exijan las leyes después de eso.</li>
 <li><b>Mis derechos:</b> puedo pedir en cualquier momento ver, corregir, actualizar o eliminar mis datos, u oponerme a su uso, escribiendo al WhatsApp ${esc(telTienda)}. También puedo acudir a la Agencia de Protección de Datos de los Habitantes (PRODHAB).</li>
-<li><b>Datos verdaderos:</b> declaro que la información y la foto de la cédula son mías y verdaderas. Si doy datos falsos, la tienda puede negar o cancelar el registro.</li>
+<li><b>Datos verdaderos:</b> declaro que soy mayor de edad y que la información y la foto de la cédula son mías y verdaderas. Si doy datos falsos, la tienda puede negar o cancelar el registro.</li>
 <li><b>Es voluntario:</b> entregar estos datos es voluntario, pero sin ellos la tienda no puede registrarme ni darme crédito.</li></ol>
 <p>Al marcar la casilla y tocar “Registrarme”, acepto este consentimiento. La fecha y hora quedan en el mensaje que envío a la tienda.</p>`;
 let rFoto=null,rData=null;
+const GEO=[["San José",[["Central",["Carmen","Merced","Hospital","Catedral","Zapote","San Francisco De Dos Rios","Uruca","Mata Redonda","Pavas","Hatillo","San Sebastián"]],["Escazú",["Escazú","San Antonio","San Rafael"]],["Desamparados",["Desamparados","San Miguel","San Juan De Dios","San Rafael Arriba","San Rafael Abajo","San Antonio","Frailes","Patarra","San Cristobal","Rosario","Damas","Gravilias","Los Guido"]],["Puriscal",["Santiago","Mercedes Sur","Barbacoas","Grifo Alto","San Rafael","Candelarita","Desamparaditos","San Antonio","Chires"]],["Tarrazú",["San Marcos","San Lorenzo","San Carlos"]],["Aserrí",["Aserrí","Tarbaca","Vuelta De Jorco","San Gabriel","Legua","Monterrey","Salitrillos"]],["Mora",["Colón","Guayabo","Tabarcia","Piedras Negras","Picagres","Jaris"]],["Goicoechea",["Guadalupe","San Francisco","Calle Blancos","Mata De Platano","Ipís","Rancho Redondo","Purral"]],["Santa Ana",["Santa Ana","Salitral","Pozos","Uruca","Piedades","Brasil"]],["Alajuelita",["Alajuelita","San Josecito","San Antonio","Concepción","San Felipe"]],["Vázquez De Coronado",["San Isidro","San Rafael","Dulce Nombre De Jesus","Patalillo","Cascajal"]],["Acosta",["San Ignacio","Guaitil","Palmichal","Cangrejal","Sabanillas"]],["Tibás",["San Juan","Cinco Esquinas","Anselmo Llorente","Leon XII","Colima"]],["Moravia",["San Vicente","San Jeronimo","La Trinidad"]],["Montes De Oca",["San Pedro","Sabanilla","Mercedes","San Rafael"]],["Turrubares",["San Pablo","San Pedro","San Juan De Mata","San Luis","Carara"]],["Dota",["Santa María","Jardin","Copey"]],["Curridabat",["Curridabat","Granadilla","Sanchez","Tirrases"]],["Pérez Zeledón",["San Isidro De El General","El General","Daniel Flores","Rivas","San Pedro","Platanares","Pejibaye","Cajon","Baru","Rio Nuevo","Páramo"]],["León Cortés Castro",["San Pablo","San Andres","Llano Bonito","San Isidro","Santa Cruz","San Antonio"]]]],["Alajuela",[["Central",["Alajuela","San José","Carrizal","San Antonio","Guácima","San Isidro","Sabanilla","San Rafael","Rio Segundo","Desamparados","Turrucares","Tambor","Garita","Sarapiquí"]],["San Ramón",["San Ramón","Santiago","San Juan","Piedades Norte","Piedades Sur","San Rafael","San Isidro","Angeles","Alfaro","Volio","Concepción","Zapotal","Peñas Blancas"]],["Grecia",["Grecia","San Isidro","San José","San Roque","Tacares","Rio Cuarto","Puente De Piedra","Bolivar"]],["San Mateo",["San Mateo","Desmonte","Jesús María","Labrador"]],["Atenas",["Atenas","Jesús","Mercedes","San Isidro","Concepción","San José","Santa Eulalia","Escobal"]],["Naranjo",["Naranjo","San Miguel","San José","Cirrí Sur","San Jerónimo","San Juan","El Rosario","Palmitos"]],["Palmares",["Palmares","Zaragoza","Buenos Aires","Santiago","Candelaria","Esquipulas","La Granja"]],["Poás",["San Pedro","San Juan","San Rafael","Carrillos","Sabana Redonda"]],["Orotina",["Orotina","El Mastate","Hacienda Vieja","Coyolar","La Ceiba"]],["San Carlos",["Quesada","Florencia","Buenavista","Aguas Zarcas","Venecia","Pital","La Fortuna","La Tigra","La Palmera","Venado","Cutris","Monterrey","Pocosol"]],["Zarcero",["Zarcero","Laguna","Tapesco","Guadalupe","Palmira","Zapote","Brisas"]],["Sarchí",["Sarchí Norte","Sarchí Sur","Toro Amarillo","San Pedro","Rodriguez"]],["Upala",["Upala","Aguas Claras","San José o Pizote","Bijagua","Delicias","Dos Rios","Yolillal","Canalete"]],["Los Chiles",["Los Chiles","Caño Negro","El Amparo","San Jorge"]],["Guatuso",["San Rafael","Buenavista","Cote","Katira"]],["Río Cuarto",["Río Cuarto"]]]],["Cartago",[["Central",["Oriental","Occidental","Carmen","San Nicolás","Aguacaliente o San Francisco","Guadalupe o Arenilla","Corralillo","Tierra Blanca","Dulce Nombre","Llano Grande","Quebradilla"]],["Paraíso",["Paraiso","Santiago","Orosi","Cachí","Llanos de Santa Lucía"]],["La Unión",["Tres Rios","San Diego","San Juan","San Rafael","Concepción","Dulce Nombre","San Ramón","Rio Azul"]],["Jiménez",["Juan Viñas","Tucurrique","Pejibaye"]],["Turrialba",["Turrialba","La Suiza","Peralta","Santa Cruz","Santa Teresita","Pavones","Tuis","Tayutic","Santa Rosa","Tres Equis","La Isabel","Chirripó"]],["Alvarado",["Pacayas","Cervantes","Capellades"]],["Oreamuno",["San Rafael","Cot","Potrero Cerrado","Cipreses","Santa Rosa"]],["El Guarco",["El Tejar","San Isidro","Tobosi","Patio De Agua"]]]],["Heredia",[["Central",["Heredia","Mercedes","San Francisco","Ulloa","Varablanca"]],["Barva",["Barva","San Pedro","San Pablo","San Roque","Santa Lucía","San José de la Montaña"]],["Santo Domingo",["Santo Domingo","San Vicente","San Miguel","Paracito","Santo Tomás","Santa Rosa","Tures","Para"]],["Santa Barbara",["Santa Bárbara","San Pedro","San Juan","Jesús","Santo Domingo","Puraba"]],["San Rafael",["San Rafael","San Josecito","Santiago","Los Ángeles","Concepción"]],["San Isidro",["San Isidro","San José","Concepción","San Francisco"]],["Belén",["San Antonio","La Ribera","La Asuncion"]],["Flores",["San Joaquín","Barrantes","Llorente"]],["San Pablo",["San Pablo","Rincon De Sabanilla"]],["Sarapiquí",["Puerto Viejo","La Virgen","Las Horquetas","Llanuras Del Gaspar","Cureña"]]]],["Guanacaste",[["Liberia",["Liberia","Cañas Dulces","Mayorga","Nacascolo","Curubande"]],["Nicoya",["Nicoya","Mansión","San Antonio","Quebrada Honda","Sámara","Nosara","Belén De Nosarita"]],["Santa Cruz",["Santa Cruz","Bolson","Veintisiete de Abril","Tempate","Cartagena","Cuajiniquil","Diria","Cabo Velas","Tamarindo"]],["Bagaces",["Bagaces","La Fortuna","Mogote","Rio Naranjo","Pijije"]],["Carrillo",["Filadelfia","Palmira","Sardinal","Belen"]],["Cañas",["Cañas","Palmira","San Miguel","Bebedero","Porozal"]],["Abangares",["Las Juntas","Sierra","San Juan","Colorado"]],["Tilarán",["Tilarán","Quebrada Grande","Tronadora","Santa Rosa","Líbano","Tierras Morenas","Arenal"]],["Nandayure",["Carmona","Santa Rita","Zapotal","San Pablo","Porvenir","Bejuco"]],["La Cruz",["La Cruz","Santa Cecilia","La Garita","Santa Elena"]],["Hojancha",["Hojancha","Monte Romo","Puerto Carrillo","Huacas"]]]],["Puntarenas",[["Central",["Puntarenas","Pitahaya","Chomes","Lepanto","Paquera","Manzanillo","Guacimal","Barranca","Monte Verde","Isla Del Coco","Cóbano","Chacarita","Chira","Acapulco","El Roble","Arancibia"]],["Esparza",["Espíritu Santo","San Juan Grande","Macacona","San Rafael","San Jerónimo","Caldera"]],["Buenos Aires",["Buenos Aires","Volcán","Potrero Grande","Boruca","Pilas","Colinas","Changuena","Biolley","Brunka","Cabagra"]],["Montes De Oro",["Miramar","La Unión","San Isidro"]],["Osa",["Puerto Cortés","Palmar","Sierpe","Bahía Ballena","Piedras Blancas","Bahía Drake"]],["Quepos",["Quepos","Savegre","Naranjito"]],["Golfito",["Golfito","Puerto Jiménez","Guaycara","Pavón"]],["Coto Brus",["San Vito","Sabalito","Aguabuena","Limoncito","Pittier"]],["Parrita",["Parrita"]],["Corredores",["Corredor","La Cuesta","Canoas","Laurel"]],["Garabito",["Jacó","Tárcoles"]],["Monteverde",["Monteverde"]],["Puerto Jiménez",["Puerto Jiménez"]]]],["Limón",[["Central",["Limón","Valle La Estrella","Rio Blanco","Matama"]],["Pococí",["Guapiles","Jiménez","Rita","Roxana","Cariari","Colorado","La Colonia"]],["Siquirres",["Siquirres","Pacuarito","Florida","Germania","El Cairo","Alegría"]],["Talamanca",["Bratsi","Sixaola","Cahuita","Telire"]],["Matina",["Matina","Batán","Carrandi"]],["Guácimo",["Guácimo","Mercedes","Pocora","Rio Jiménez","Duacari"]]]]];
+const opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
+$("rP").innerHTML=opt("","Elige…")+GEO.map((p,i)=>opt(i,p[0])).join("");
+$("rP").onchange=()=>{const p=GEO[$("rP").value];$("rK").disabled=!p;$("rK").innerHTML=p?opt("","Elige…")+p[1].map((c,i)=>opt(i,c[0])).join(""):opt("","Elige la provincia");$("rD").disabled=true;$("rD").innerHTML=opt("","Elige el cantón");$("rDotro").hidden=true};
+$("rK").onchange=()=>{const p=GEO[$("rP").value],c=p&&p[1][$("rK").value];$("rD").disabled=!c;$("rD").innerHTML=c?opt("","Elige…")+c[1].map(d=>opt(d,d)).join("")+opt("__otro","Otro (escribirlo)"):opt("","Elige el cantón");$("rDotro").hidden=true};
+$("rD").onchange=()=>{$("rDotro").hidden=$("rD").value!=="__otro";if(!$("rDotro").hidden)$("rDotro").focus()};
+$("rCred").onchange=()=>{$("rfWrap").hidden=!$("rCred").checked};
 $("rfBox").onclick=()=>$("rfFile").click();
 $("rfBox").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("rfFile").click()}};
 $("rfFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
@@ -400,9 +426,9 @@ const cedOk=c=>{const d=c.replace(/\D/g,"");return d.length>=9&&d.length<=12};
 const fechaHora=()=>new Date().toLocaleString("es-CR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
 function verRegistro(r){
   rData=r;$("rCode").textContent=r.code;
-  const msg=`Hola ${NAME}, quiero registrarme para ver mi cuenta.\nNombre: ${r.n}\nCédula: ${r.ced}\nWhatsApp: ${r.tel}\nCorreo: ${r.mail}\nCrédito: ${r.cred?"Sí, quiero comprar a crédito":"No por ahora"}\nConsentimiento de datos: ACEPTO (${CONS_V}) el ${r.fc}\nMi código: ${r.code}\n(Envío la foto de mi cédula en el siguiente mensaje)`;
+  const msg=`Hola ${NAME}, quiero registrarme para ver mi cuenta.\nNombre: ${r.n}\nCédula: ${r.ced}\nWhatsApp: ${r.tel}\nCorreo: ${r.mail}\nEdad: ${r.edad}\nDirección: ${r.prov}, ${r.cant}, ${r.dist}. Barrio: ${r.barrio}. Señas: ${r.senas}\nCrédito: ${r.cred?"Sí, quiero comprar a crédito":"No por ahora"}\nConsentimiento de datos: ACEPTO (${CONS_V}) el ${r.fc}\nMi código: ${r.code}${r.cred?"\n(Envío la foto de mi cédula en el siguiente mensaje)":""}`;
   $("rWa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
-  $("rFotoBtn").hidden=!rFoto;$("rHelp").hidden=true;
+  $("rFotoBtn").hidden=!(r.cred&&rFoto);$("rWa").textContent=r.cred?"1. Enviar mis datos por WhatsApp":"📲 Enviar mi registro por WhatsApp";$("rHelp").hidden=true;
   $("login").hidden=$("reg").hidden=true;$("regOk").hidden=false;window.scrollTo(0,0);
 }
 $("rFotoBtn").onclick=async()=>{
@@ -417,11 +443,20 @@ $("reg").onsubmit=e=>{
   if(n.split(" ").length<2)return er("Escribe tu nombre completo (nombre y apellidos).");
   if(!cedOk(ced))return er("Escribe tu número de cédula completo (9 dígitos, o tu DIMEX).");
   if(tel.replace(/\D/g,"").length<8)return er("Escribe tu número de WhatsApp (8 dígitos).");
+  const edad=parseInt($("rE").value,10);
+  if(!edad)return er("Escribe tu edad.");
+  if(edad<18)return er("Para registrarte tienes que ser mayor de edad.");
+  if(edad>110)return er("Revisa tu edad.");
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))return er("Escribe un correo electrónico válido.");
-  if(!rFoto)return er("Agrega la foto de tu cédula.");
+  const P=GEO[$("rP").value],K=P&&P[1][$("rK").value];
+  if(!P)return er("Elige tu provincia.");if(!K)return er("Elige tu cantón.");
+  const dist=$("rD").value==="__otro"?$("rDotro").value.trim():$("rD").value;if(!dist)return er("Elige tu distrito.");
+  const barrio=$("rB").value.trim(),senas=$("rS").value.trim().replace(/\s+/g," ");
+  if(barrio.length<3)return er("Escribe tu barrio.");if(senas.length<10)return er("Escribe tu dirección exacta (señas para llegar).");
+  if($("rCred").checked&&!rFoto)return er("Para crédito, agrega la foto de tu cédula.");
   if(!$("rOk").checked)return er("Para registrarte tienes que aceptar el consentimiento de datos.");
   let r=null;try{r=JSON.parse(localStorage.getItem(REGK)||"null")}catch(_){}
-  r={code:(r&&r.code)||nuevoCodigo(),n,tel,ced,mail,cred:$("rCred").checked,fc:fechaHora()};
+  r={code:(r&&r.code)||nuevoCodigo(),n,tel,ced,mail,edad,prov:P[0],cant:K[0],dist,barrio,senas,cred:$("rCred").checked,fc:fechaHora()};
   try{localStorage.setItem(REGK,JSON.stringify({code:r.code,n:r.n,tel:r.tel}));localStorage.setItem(KEYR,norm(r.code))}catch(_){}
   verRegistro(r);
 };
@@ -436,4 +471,5 @@ if(start){$("c").value=norm(start).replace(/^(.{4})/,"$1-");entrar(start,true)}
 </script>
 </body>
 </html>
+
 
