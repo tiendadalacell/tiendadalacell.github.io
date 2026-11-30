@@ -448,7 +448,7 @@ const estStock=i=>i.s==null?"nc":i.s<=0?"ago":i.s<=(i.min??2)?"bajo":"ok";
 const EI={ok:"✅ Con existencias",bajo:"🟡 Bajo mínimo",ago:"🔴 Agotado",nc:"⚪ Sin contar"};
 const todosProd=()=>C.flatMap((c,ci)=>c.items.map((i,ii)=>({i,ci,ii,cat:c.cat})));
 function iRender(){
-  if($("inv").hidden)return;
+  if($("inv").hidden||!Array.isArray(C))return;
   const all=todosProd();
   const unid=all.reduce((a,x)=>a+(x.i.s||0),0),valor=all.reduce((a,x)=>a+(x.i.s||0)*(x.i.p||0),0);
   const c=k=>all.filter(x=>estStock(x.i)===k).length;
@@ -487,7 +487,7 @@ function vistaP(){
   $("tabInv").setAttribute("aria-current",inv?"page":"false");$("tabProd").setAttribute("aria-current",inv?"false":"page");
   if(inv)iRender();
 }
-window.addEventListener("hashchange",vistaP);vistaP();
+window.addEventListener("hashchange",vistaP);setTimeout(vistaP,0); // después de cargar los productos
 
 $("discard").onclick=()=>{const b=$("discard");
   if(!b.dataset.armed){b.dataset.armed="1";b.textContent="¿Seguro? Toca otra vez";setTimeout(()=>{delete b.dataset.armed;b.textContent="Descartar cambios"},3500);return}
@@ -554,3 +554,4 @@ loadInitial();renderStore();renderList();renderEditor();
 </script>
 </body>
 </html>
+
