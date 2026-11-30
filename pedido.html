@@ -91,10 +91,11 @@ textarea.inp{min-height:110px;resize:vertical}
 
   <section class="card" id="ok" hidden>
     <h2>¡Pedido listo para enviar!</h2>
-    <p class="help">Toca el botón verde para mandarlo a la tienda por WhatsApp. Guarda tu número de pedido.</p>
+    <p class="help" id="okHelp">Toca el botón verde: se abre el chat de la tienda con tu pedido escrito. Solo tocas <b>Enviar</b>.</p>
     <div class="ticket" id="tk"></div>
     <div class="acts">
-      <button class="btn wa" id="send" type="button">📲 Enviar pedido por WhatsApp</button>
+      <a class="btn wa" id="send" target="_blank" rel="noopener">📲 Enviar pedido al WhatsApp de la tienda</a>
+      <button class="btn ghost" id="sendFoto" type="button" hidden>📷 Enviar también la foto</button>
       <p class="help" id="sendHelp" hidden style="margin:0"></p>
       <button class="btn ghost" id="otro" type="button">Hacer otro pedido</button>
     </div>
@@ -146,18 +147,24 @@ $("form").onsubmit=e=>{
   ped={num:numero(),n,tel,d:d||"(ver foto)",foto:!!foto,code:reg&&reg.code||"",f:new Date().toISOString().slice(0,10)};
   const mis=get("dalacell-mis-pedidos")||[];mis.unshift({num:ped.num,f:ped.f,d:ped.d});set("dalacell-mis-pedidos",mis.slice(0,30));
   $("tk").innerHTML=`<div class="num">${ped.num}</div><div class="row"><span>Nombre</span><b>${esc(n)}</b></div><div class="row"><span>WhatsApp</span><b>${esc(tel)}</b></div><div class="row"><span>Pedido</span><div>${esc(ped.d)}</div></div>${foto?`<img src="${$("fImg").src}" alt="Foto del pedido">`:""}`;
+  $("send").href="https://wa.me/"+WA+"?text="+encodeURIComponent(mensaje(ped));$("send").textContent=`📲 Enviar pedido al ${"+506 "+WA.slice(-8,-4)+"-"+WA.slice(-4)}`;$("sendFoto").hidden=true;
   $("form").hidden=true;$("ok").hidden=false;$("sendHelp").hidden=true;window.scrollTo(0,0);verMis();
 };
-$("send").onclick=async()=>{
-  if(!ped)return;const txt=mensaje(ped);
-  if(foto){
-    const file=new File([foto],`pedido-${ped.num}.jpg`,{type:"image/jpeg"});
-    if(navigator.canShare&&navigator.canShare({files:[file],text:txt})){
-      try{await navigator.share({files:[file],text:txt});$("sendHelp").hidden=false;$("sendHelp").textContent="Elige WhatsApp y el chat de "+NAME+". ¡Gracias!";return}catch(e){if(e&&e.name==="AbortError")return}
-    }
-    $("sendHelp").hidden=false;$("sendHelp").innerHTML="Se abrió WhatsApp con tu pedido. <b>Adjunta la foto</b> en el chat (📎) antes de enviar.";
+const telVis="+506 "+WA.slice(-8,-4)+"-"+WA.slice(-4);
+$("send").onclick=()=>{
+  if(!ped)return;
+  $("sendHelp").hidden=false;
+  $("sendHelp").innerHTML=foto?`Envía el mensaje en el chat de <b>${esc(NAME)} (${telVis})</b>. Después toca <b>📷 Enviar también la foto</b>.`:`¡Listo! Envía el mensaje en el chat de <b>${esc(NAME)} (${telVis})</b>. Gracias.`;
+  $("sendFoto").hidden=!foto;
+};
+$("sendFoto").onclick=async()=>{
+  if(!foto||!ped)return;
+  const file=new File([foto],`pedido-${ped.num}.jpg`,{type:"image/jpeg"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],text:`Foto del pedido ${ped.num}`});$("sendHelp").innerHTML=`Elige WhatsApp y el chat de <b>${esc(NAME)} (${telVis})</b>. ¡Gracias!`;return}catch(e){if(e&&e.name==="AbortError")return}
   }
-  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(txt),"_blank","noopener");
+  const a=document.createElement("a");a.href=URL.createObjectURL(foto);a.download=`pedido-${ped.num}.jpg`;document.body.appendChild(a);a.click();a.remove();
+  $("sendHelp").innerHTML=`La foto se guardó en tu teléfono. En el chat de <b>${esc(NAME)} (${telVis})</b> toca 📎 y elígela.`;
 };
 $("otro").onclick=()=>{ped=null;$("d").value="";$("fDel").click();$("ok").hidden=true;$("form").hidden=false;window.scrollTo(0,0)};
 function verMis(){const mis=get("dalacell-mis-pedidos")||[];$("misBox").hidden=!mis.length;$("mis").innerHTML=mis.map(m=>`<div class="mi"><b>${esc(m.num)}</b><span>${esc(m.d).slice(0,60)}</span></div>`).join("")}
