@@ -91,6 +91,19 @@ label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);text-tra
   .band,.meta{padding-left:14px;padding-right:14px}.tots{padding-left:14px;padding-right:14px}.due,.nota{margin-left:14px;margin-right:14px}
 }
 .acts{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+#papers{display:flex;flex-direction:column;gap:22px}
+.sumc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 6px 24px rgba(10,20,40,.08)}
+.sumc span{color:var(--muted);font-size:.92rem}.sumc span b{color:var(--ink)}
+.sumc strong{font:800 1.6rem var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}
+.band .doc .ac{display:block;color:#EEF3FB;font-size:.8rem;margin-top:2px;font-weight:600}
+.reg{margin-top:16px}
+.reg h2,#regOk h2{font:800 1.25rem var(--display);margin:0 0 4px}
+.reg .help{margin:0 0 14px}
+.inp{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 1rem var(--body);margin-bottom:12px}
+.inp:focus{border-color:var(--accent);outline:none}
+.bigc{font:800 clamp(1.8rem,9vw,2.4rem) var(--mono);letter-spacing:.14em;text-align:center;background:var(--tile);border-radius:14px;padding:16px;margin:14px 0;user-select:all}
+#regOk p{color:var(--muted);margin:0 0 14px}
+#regOk .acts{margin-top:0}
 .btn{display:flex;justify-content:center;align-items:center;gap:8px;text-align:center;text-decoration:none;border-radius:14px;padding:15px;font:700 1rem var(--body);cursor:pointer;border:0}
 .btn.img{background:var(--accent);color:var(--accent-ink)}
 .btn.wa{background:#1FAF5A;color:#fff}
@@ -115,33 +128,31 @@ label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);text-tra
     <label class="check"><input type="checkbox" id="rem"> Recordar mi código en este teléfono</label>
     <button class="primary" id="go">Ver mi estado de cuenta</button>
     <p class="err" id="err" hidden></p>
-    <p class="help" id="cHelp">El código te lo da la tienda por WhatsApp. ¿No lo tienes? <a class="walink" href="https://wa.me/50670477013" target="_blank" rel="noopener">Pídelo aquí</a>.</p>
+    <p class="help" id="cHelp">¿No tienes código? Regístrate aquí abajo y te damos uno.</p>
   </form>
 
+  <form class="card reg" id="reg">
+    <h2>¿Primera vez? Regístrate</h2>
+    <p class="help">Te damos tu código personal. La tienda lo liga a todas tus cuentas y luego ves tu saldo aquí.</p>
+    <label for="rN">Tu nombre completo</label><input class="inp" id="rN" autocomplete="name" required placeholder="Ej. Ana López Mora">
+    <label for="rT">Tu WhatsApp</label><input class="inp" id="rT" inputmode="tel" autocomplete="tel" required placeholder="Ej. 8888 8888">
+    <button class="primary" style="margin-top:2px">Registrarme</button>
+    <p class="err" id="rErr" hidden></p>
+  </form>
+
+  <section class="card" id="regOk" hidden>
+    <h2>¡Ya tienes tu código!</h2>
+    <div class="bigc" id="rCode"></div>
+    <p><b>Guárdalo</b> (puedes tomarle captura). Ahora envía tu registro a la tienda. Cuando la tienda lo ligue a tus cuentas, entras con este código y ves todo.</p>
+    <div class="acts">
+      <a class="btn wa" id="rWa" target="_blank" rel="noopener">Enviar mi registro por WhatsApp</a>
+      <button class="btn ghost" id="rBack" type="button">Volver</button>
+    </div>
+  </section>
+
   <section id="acct" hidden>
-    <article class="paper" id="paper" aria-label="Estado de cuenta">
-      <div class="band">
-        <div><div class="brand"><i>⚡</i><span class="brand-name">DALACELL</span></div><small id="pTel"></small></div>
-        <div class="doc"><b>Estado de cuenta</b><small id="pFecha"></small></div>
-      </div>
-      <div class="meta">
-        <span>Cliente</span><span class="r">Actualizado</span>
-        <b id="pCli"></b><b class="r" id="pAct"></b>
-      </div>
-      <div style="overflow-x:auto">
-        <table class="tbl">
-          <thead><tr><th>Fecha</th><th>Detalle</th><th class="num">Monto</th><th class="num">Saldo</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </div>
-      <div class="tots">
-        <div><span>Total de compras</span><b id="tTot"></b></div>
-        <div><span>Total abonado</span><b id="tPag"></b></div>
-      </div>
-      <div class="due" id="due"><span id="dueLbl">Saldo pendiente</span><b id="dueVal"></b></div>
-      <div class="nota" id="nota" hidden></div>
-      <div class="foot">Gracias por su preferencia · <b class="brand-name">DALACELL</b> · <span id="fTel"></span><br>Este estado de cuenta es informativo y no sustituye una factura electrónica.</div>
-    </article>
+    <div id="sum"></div>
+    <div id="papers"></div>
 
     <div class="acts">
       <button class="btn img" id="saveImg">📷 Guardar como imagen</button>
@@ -159,7 +170,7 @@ const T=window.TIENDA||{}, D=window.CLIENTES;
 const WA=(T.whatsapp||"50670477013"), MON=T.moneda||"₡", NAME=T.nombre||"DALACELL";
 const TEL=T.telefonoVisible||("+"+WA.replace(/^(\d{3})(\d{4})(\d{4})$/,"$1 $2 $3"));
 document.querySelectorAll(".brand-name").forEach(e=>e.textContent=NAME);
-$("login").querySelector(".walink").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola, quisiera mi código para ver mi cuenta");
+
 const money=n=>MON+Math.round(n).toLocaleString("es-CR");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fdate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");if(!m)return"";return m[3]+"/"+m[2]+"/"+m[1]};
@@ -198,29 +209,38 @@ function resumen(c){
 const hoy=()=>new Date().toLocaleDateString("es-CR",{day:"2-digit",month:"2-digit",year:"numeric"});
 const actStr=c=>c.act?new Date(c.act).toLocaleDateString("es-CR",{day:"2-digit",month:"2-digit",year:"numeric"}):"—";
 
-function mostrar(c){
-  CUR=c;
-  const ev=movimientos(c),{tot,pag,saldo}=resumen(c);
-  $("pTel").textContent="WhatsApp "+TEL;$("fTel").textContent=TEL;
-  $("pFecha").textContent="Emitido el "+hoy();
-  $("pCli").textContent=(c.n||"").trim()||"Cliente "+NAME;
-  $("pAct").textContent=actStr(c);
-  $("rows").innerHTML=ev.length?ev.map(e=>`<tr><td>${fdate(e.f)||"—"}</td><td class="det">${esc(e.d)}</td><td class="num ${e.t==="c"?"cargo":"abono"}">${e.t==="c"?"":"−"}${money(e.m)}</td><td class="num sd">${money(e.s)}</td></tr>`).join(""):`<tr><td colspan="4" style="text-align:center;color:var(--paper-muted)">Sin movimientos todavía.</td></tr>`;
-  $("tTot").textContent=money(tot);$("tPag").textContent=money(pag);
-  const paid=saldo<=0;
-  $("due").classList.toggle("paid",paid);
-  $("dueLbl").innerHTML=paid?(saldo<0?"Saldo a favor":'<span class="stamp">CANCELADO</span>'):"Saldo pendiente";
-  $("dueVal").textContent=money(Math.abs(saldo));
-  $("nota").hidden=!c.nota;$("nota").textContent=c.nota||"";
-  const quien=(c.n||"").trim();
-  const msg=saldo>0?`Hola${quien?", soy "+quien:""}. Quisiera hacer un abono a mi cuenta (saldo ${money(saldo)}).`:`Hola${quien?", soy "+quien:""}. Tengo una consulta sobre mi cuenta.`;
+const normaliza=c=>({n:c.n||"",act:c.act,cuentas:Array.isArray(c.cuentas)&&c.cuentas.length?c.cuentas:[{t:"",nota:c.nota,compras:c.compras,abonos:c.abonos}]});
+function papel(acc,i,N,data){
+  const ev=movimientos(acc),{tot,pag,saldo}=resumen(acc),paid=saldo<=0;
+  const lab=N>1?`Cuenta ${i+1} de ${N}${acc.t?" · "+acc.t:""}`:(acc.t||"");
+  return `<article class="paper" aria-label="Estado de cuenta">
+    <div class="band"><div><div class="brand"><i>⚡</i><span>${esc(NAME)}</span></div><small>WhatsApp ${esc(TEL)}</small></div>
+      <div class="doc"><b>Estado de cuenta</b><small>Emitido el ${hoy()}</small>${lab?`<span class="ac">${esc(lab)}</span>`:""}</div></div>
+    <div class="meta"><span>Cliente</span><span class="r">Actualizado</span><b>${esc((data.n||"").trim()||"Cliente "+NAME)}</b><b class="r">${actStr(data)}</b></div>
+    <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Fecha</th><th>Detalle</th><th class="num">Monto</th><th class="num">Saldo</th></tr></thead><tbody>
+    ${ev.length?ev.map(e=>`<tr><td>${fdate(e.f)||"—"}</td><td class="det">${esc(e.d)}</td><td class="num ${e.t==="c"?"cargo":"abono"}">${e.t==="c"?"":"−"}${money(e.m)}</td><td class="num sd">${money(e.s)}</td></tr>`).join(""):`<tr><td colspan="4" style="text-align:center;color:var(--paper-muted)">Sin movimientos todavía.</td></tr>`}
+    </tbody></table></div>
+    <div class="tots"><div><span>Total de compras</span><b>${money(tot)}</b></div><div><span>Total abonado</span><b>${money(pag)}</b></div></div>
+    <div class="due${paid?" paid":""}"><span>${paid?(saldo<0?"Saldo a favor":'<span class="stamp">CANCELADO</span>'):"Saldo pendiente"}</span><b>${money(Math.abs(saldo))}</b></div>
+    ${acc.nota?`<div class="nota">${esc(acc.nota)}</div>`:""}
+    <div class="foot">Gracias por su preferencia · <b>${esc(NAME)}</b> · ${esc(TEL)}<br>Este estado de cuenta es informativo y no sustituye una factura electrónica.</div>
+  </article>`;
+}
+function mostrar(raw){
+  const data=normaliza(raw);CUR=data;const N=data.cuentas.length;
+  const total=data.cuentas.reduce((a,c)=>a+resumen(c).saldo,0);
+  $("sum").innerHTML=N>1?`<div class="sumc"><span>Tienes <b>${N} cuentas</b> con nosotros</span><span>Saldo total<br><strong>${money(Math.max(0,total))}</strong></span></div>`:"";
+  $("papers").innerHTML=data.cuentas.map((c,i)=>papel(c,i,N,data)).join("");
+  const quien=(data.n||"").trim();
+  const msg=total>0?`Hola${quien?", soy "+quien:""}. Quisiera hacer un abono a mi cuenta (saldo ${money(total)}).`:`Hola${quien?", soy "+quien:""}. Tengo una consulta sobre mi cuenta.`;
   $("waPay").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
-  $("waPay").textContent=saldo>0?"Quiero abonar por WhatsApp":"Hablar con la tienda por WhatsApp";
-  $("login").hidden=true;$("acct").hidden=false;window.scrollTo(0,0);
+  $("waPay").textContent=total>0?"Quiero abonar por WhatsApp":"Hablar con la tienda por WhatsApp";
+  $("saveImg").textContent=N>1?`📷 Guardar como imagen (${N})`:"📷 Guardar como imagen";
+  $("login").hidden=$("reg").hidden=$("regOk").hidden=true;$("acct").hidden=false;window.scrollTo(0,0);
 }
 
 // --- Imagen del estado de cuenta (se dibuja en un canvas, sin servicios externos)
-async function dibujar(c){
+async function dibujar(c,lab){
   try{await document.fonts.ready}catch(e){}
   const ev=movimientos(c),{tot,pag,saldo}=resumen(c);
   const W=1080,P=56,S=2,rowH=58;
@@ -241,6 +261,7 @@ async function dibujar(c){
   x.fillStyle="#A9B7CE";x.font=F(500,24);x.fillText("WhatsApp "+TEL,P,150);
   x.textAlign="right";x.fillStyle=volt;x.font=F(700,28,"d");x.fillText("ESTADO DE CUENTA",W-P,86);
   x.fillStyle="#A9B7CE";x.font=F(500,24);x.fillText("Emitido el "+hoy(),W-P,124);
+  if(lab){x.fillStyle="#EEF3FB";x.font=F(600,24);x.fillText(lab,W-P,160)}
   // cliente
   let y=250;x.textAlign="left";x.fillStyle=mut;x.font=F(500,24);x.fillText("Cliente",P,y);
   x.textAlign="right";x.fillText("Actualizado",W-P,y);
@@ -285,15 +306,17 @@ function clip(x,t,w){t=String(t);if(x.measureText(t).width<=w)return t;while(t.l
 $("saveImg").onclick=async()=>{
   if(!CUR)return;const b=$("saveImg"),lbl=b.textContent;b.disabled=true;b.textContent="Preparando imagen…";
   try{
-    const cv=await dibujar(CUR);
-    const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
-    const name="estado-de-cuenta-"+NAME.toLowerCase()+".png";
-    const file=new File([blob],name,{type:"image/png"});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file],title:"Estado de cuenta "+NAME});return}catch(e){if(e&&e.name==="AbortError")return}
+    const N=CUR.cuentas.length,files=[];
+    for(let i=0;i<N;i++){
+      const acc=CUR.cuentas[i],lab=N>1?`Cuenta ${i+1} de ${N}`:"";
+      const cv=await dibujar({...acc,n:CUR.n,act:CUR.act},lab);
+      const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+      files.push(new File([blob],"estado-de-cuenta-"+NAME.toLowerCase()+(N>1?"-"+(i+1):"")+".png",{type:"image/png"}));
     }
-    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    if(navigator.canShare&&navigator.canShare({files})){
+      try{await navigator.share({files,title:"Estado de cuenta "+NAME});return}catch(e){if(e&&e.name==="AbortError")return}
+    }
+    for(const f of files){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);await new Promise(r=>setTimeout(r,400))}
   }catch(e){alert("No se pudo crear la imagen. Puedes tomar una captura de pantalla.")}
   finally{b.disabled=false;b.textContent=lbl}
 };
@@ -307,7 +330,7 @@ async function entrar(code,silent){
   const b=$("go");b.disabled=true;b.innerHTML='<span class="spin"></span>Buscando tu cuenta…';
   try{
     const c=await abrir(code);
-    if(!c){fails++;await new Promise(r=>setTimeout(r,Math.min(4000,fails*700)));err("No encontramos ese código. Revisa que esté bien escrito o escríbenos por WhatsApp.");return}
+    if(!c){fails++;await new Promise(r=>setTimeout(r,Math.min(4000,fails*700)));err("No encontramos cuentas con ese código. Si te acabas de registrar, la tienda todavía tiene que ligarlo a tus cuentas. Si no, revisa que esté bien escrito.");return}
     fails=0;
     try{if($("rem").checked)localStorage.setItem(KEYR,norm(code));else localStorage.removeItem(KEYR)}catch(e){}
     mostrar(c);
@@ -317,7 +340,29 @@ async function entrar(code,silent){
 
 $("c").addEventListener("input",e=>{const v=norm(e.target.value).slice(0,8);e.target.value=v.length>4?v.slice(0,4)+"-"+v.slice(4):v});
 $("login").onsubmit=e=>{e.preventDefault();entrar($("c").value)};
-$("out").onclick=()=>{try{localStorage.removeItem(KEYR)}catch(e){}CUR=null;$("acct").hidden=true;$("login").hidden=false;$("c").value="";$("rem").checked=false;history.replaceState(null,"",location.pathname);$("c").focus()};
+$("out").onclick=()=>{try{localStorage.removeItem(KEYR)}catch(e){}CUR=null;$("acct").hidden=true;$("login").hidden=$("reg").hidden=false;$("c").value="";$("rem").checked=false;history.replaceState(null,"",location.pathname);$("c").focus()};
+
+// --- Registro: el cliente recibe su código y lo envía a la tienda por WhatsApp
+const REGK="dalacell-mi-registro";
+const ALF="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function nuevoCodigo(){let o="";while(o.length<8){for(const b of crypto.getRandomValues(new Uint8Array(16))){if(b<248&&o.length<8)o+=ALF[b%31]}}return o.slice(0,4)+"-"+o.slice(4)}
+function verRegistro(r){
+  $("rCode").textContent=r.code;
+  const msg=`Hola ${NAME}, quiero registrarme para ver mi cuenta.\nNombre: ${r.n}\nWhatsApp: ${r.tel}\nMi código: ${r.code}`;
+  $("rWa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+  $("login").hidden=$("reg").hidden=true;$("regOk").hidden=false;window.scrollTo(0,0);
+}
+$("reg").onsubmit=e=>{
+  e.preventDefault();const re=$("rErr");re.hidden=true;
+  const n=$("rN").value.trim().replace(/\s+/g," "),tel=$("rT").value.replace(/[^\d+ ]/g,"").trim();
+  if(n.length<3){re.textContent="Escribe tu nombre completo.";re.hidden=false;return}
+  if(tel.replace(/\D/g,"").length<8){re.textContent="Escribe tu número de WhatsApp (8 dígitos).";re.hidden=false;return}
+  let r=null;try{r=JSON.parse(localStorage.getItem(REGK)||"null")}catch(_){}
+  r={code:(r&&r.code)||nuevoCodigo(),n,tel};
+  try{localStorage.setItem(REGK,JSON.stringify(r));localStorage.setItem(KEYR,norm(r.code))}catch(_){}
+  verRegistro(r);
+};
+$("rBack").onclick=()=>{$("regOk").hidden=true;$("login").hidden=$("reg").hidden=false;const r=$("rCode").textContent;if(r){$("c").value=r;$("rem").checked=true}};
 
 // Código desde el enlace (cuenta.html#XXXX-XXXX) o recordado en este teléfono
 let start=decodeURIComponent(location.hash.slice(1)),saved=null;
@@ -327,5 +372,7 @@ if(start){$("c").value=norm(start).replace(/^(.{4})/,"$1-");entrar(start,true)}
 })();
 </script>
 </body>
+</html>
+
 </html>
 
