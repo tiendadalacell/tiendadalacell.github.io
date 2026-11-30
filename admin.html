@@ -31,6 +31,10 @@ h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15}
 .top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px}
 .top h1{font-size:1.2rem;flex:1;min-width:180px}
 .top h1 small{display:block;font:500 .78rem var(--body);color:var(--muted)}
+.atabs{display:flex;gap:6px;background:var(--chip);border-radius:12px;padding:4px;width:100%;max-width:420px}
+.atabs a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font:600 .92rem var(--body);padding:9px 10px;border-radius:9px;white-space:nowrap}
+.atabs a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
 .btn{border:0;border-radius:10px;padding:10px 16px;font:600 .9rem var(--body);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn.main{background:var(--accent);color:var(--accent-ink)}
 .btn.ghost{background:var(--chip);color:var(--ink)}
@@ -104,6 +108,7 @@ body:not(.locked) .gate{display:none}
 <body class="locked">
 <header class="top">
   <div class="wrap">
+    <nav class="atabs" aria-label="Secciones"><a href="admin.html" aria-current="page">📦 Productos</a><a href="admin-clientes.html">👥 Clientes</a></nav>
     <h1><span class="brandName">DALACELL</span> · Administrar productos<small id="status">Cambios guardados en este navegador</small></h1>
     <a class="btn ghost" href="catalogo.html" target="_blank" rel="noopener">Ver tienda</a>
     <button class="btn main" id="download">⬇ Descargar productos.js</button>
@@ -219,7 +224,7 @@ body:not(.locked) .gate{display:none}
 
 <script src="iconos.js"></script>
 <!-- productos.js siempre se carga nuevo (sin copia vieja) -->
-<script>document.write('<script src="productos.js?v='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="productos.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 const $=id=>document.getElementById(id);
 const KEY="dalacell-admin-borrador";
@@ -409,11 +414,23 @@ loadInitial();renderStore();renderList();renderEditor();
     }else{
       const h=await hash(p);
       if(h!==stored){$("gPass").value="";$("gPass").focus();return err("Contraseña incorrecta. Intenta de nuevo.")}
+      await abrirClientes(p);
       set(sessionStorage,SK,h);$("gPass").value="";open();
     }
   };
   $("passBanner").hidden=true;
-  $("logout").onclick=()=>{try{sessionStorage.removeItem(SK)}catch(e){}location.reload()};
+  // Entrar una sola vez: deja abierta también la página de clientes en esta pestaña
+  async function abrirClientes(pass){
+    try{
+      const C=window.CLIENTES;if(!(C&&C.maestro&&C.maestro.sal&&window.crypto&&crypto.subtle))return;
+      const sal=Uint8Array.from(atob(C.maestro.sal),c=>c.charCodeAt(0));
+      const base=await crypto.subtle.importKey("raw",new TextEncoder().encode("dalacell-dueno:"+pass),"PBKDF2",false,["deriveBits"]);
+      const raw=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:sal,iterations:200000,hash:"SHA-256"},base,256));
+      let b="";raw.forEach(x=>b+=String.fromCharCode(x));
+      set(sessionStorage,"dalacell-clientes-llave",JSON.stringify({s:C.maestro.sal,k:btoa(b)}));
+    }catch(e){}
+  }
+  $("logout").onclick=()=>{try{sessionStorage.removeItem(SK);sessionStorage.removeItem("dalacell-clientes-llave")}catch(e){}location.reload()};
   if(document.body.classList.contains("locked"))setTimeout(()=>$("gPass").focus(),50);
 })();
 </script>
