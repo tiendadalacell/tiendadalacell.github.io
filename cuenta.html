@@ -452,15 +452,23 @@ $("reg").onsubmit=e=>{
   if(!P)return er("Elige tu provincia.");if(!K)return er("Elige tu cantón.");
   const dist=$("rD").value==="__otro"?$("rDotro").value.trim():$("rD").value;if(!dist)return er("Elige tu distrito.");
   const barrio=$("rB").value.trim(),senas=$("rS").value.trim().replace(/\s+/g," ");
-  if(barrio.length<3)return er("Escribe tu barrio.");if(senas.length<10)return er("Escribe tu dirección exacta (señas para llegar).");
+  if(barrio.length<3)return er("Escribe tu barrio.");if(senas.length<4)return er("Escribe tu dirección exacta (señas para llegar).");
   if($("rCred").checked&&!rFoto)return er("Para crédito, agrega la foto de tu cédula.");
   if(!$("rOk").checked)return er("Para registrarte tienes que aceptar el consentimiento de datos.");
   let r=null;try{r=JSON.parse(localStorage.getItem(REGK)||"null")}catch(_){}
   r={code:(r&&r.code)||nuevoCodigo(),n,tel,ced,mail,edad,prov:P[0],cant:K[0],dist,barrio,senas,cred:$("rCred").checked,fc:fechaHora()};
   try{localStorage.setItem(REGK,JSON.stringify({code:r.code,n:r.n,tel:r.tel}));localStorage.setItem(KEYR,norm(r.code))}catch(_){}
   verRegistro(r);
+  limpiarRegistro();
 };
-$("rBack").onclick=()=>{$("regOk").hidden=true;$("login").hidden=$("reg").hidden=false;const r=$("rCode").textContent;if(r){$("c").value=r;$("rem").checked=true}};
+// Deja el formulario en blanco después de registrarse (la foto queda solo para el botón de enviarla)
+function limpiarRegistro(){
+  $("reg").reset();$("rErr").hidden=true;
+  $("rK").innerHTML='<option value="">Elige la provincia</option>';$("rK").disabled=true;
+  $("rD").innerHTML='<option value="">Elige el cantón</option>';$("rD").disabled=true;$("rDotro").hidden=true;$("rDotro").value="";
+  $("rfWrap").hidden=true;$("rfImg").hidden=true;$("rfImg").removeAttribute("src");$("rfHint").hidden=false;
+}
+$("rBack").onclick=()=>{rFoto=null;rData=null;limpiarRegistro();$("regOk").hidden=true;$("login").hidden=$("reg").hidden=false;const r=$("rCode").textContent;if(r){$("c").value=r;$("rem").checked=true}};
 
 // Código desde el enlace (cuenta.html#XXXX-XXXX) o recordado en este teléfono
 let start=decodeURIComponent(location.hash.slice(1)),saved=null;
@@ -471,6 +479,3 @@ if(start){$("c").value=norm(start).replace(/^(.{4})/,"$1-");entrar(start,true)}
 </script>
 </body>
 </html>
-
-
-
