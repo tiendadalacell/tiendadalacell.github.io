@@ -73,7 +73,7 @@ body:not(.locked) .gate{display:none}
 .editor{display:flex;flex-direction:column;gap:16px}
 .ehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .ehead h2{font-size:1.4rem;overflow-wrap:anywhere}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .codebox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--tile);border-radius:12px;padding:12px 14px}
 .codebox code{font:700 1.35rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;margin-right:auto}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -95,6 +95,12 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .add.ab{grid-template-columns:140px 130px 1fr auto}
 .add>*{min-width:0}
 .none{color:var(--muted);font-size:.9rem;padding:10px 0}
+.ln input.cd{padding:6px 8px;border-radius:8px;background:transparent;border-color:transparent}
+.ln input.cd:hover,.ln input.cd:focus{border-color:var(--line);background:var(--bg)}
+.priv{display:block;font-size:.78rem;color:var(--muted)}
+.ref{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:.85rem;color:var(--muted);margin:0}
+.tools{display:flex;gap:8px}.tools select{flex:1}
+#iText{min-height:140px;font:12px ui-monospace,Menlo,monospace}
 .back{display:none}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:.9rem;z-index:60;max-width:calc(100% - 32px);text-align:center}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40}
@@ -145,6 +151,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
     <aside class="panel side">
       <button class="btn main" id="newC">+ Nuevo cliente</button>
       <input id="q" type="search" placeholder="Buscar cliente…" aria-label="Buscar cliente">
+      <div class="tools"><select id="fil" aria-label="Mostrar"><option value="">Todos</option><option value="debe">Con saldo pendiente</option><option value="ok">Al día</option></select><button class="btn ghost small" id="imp">📥 Importar</button></div>
       <div class="rows" id="rows"></div>
       <div class="sum"><span id="sumN"></span><span>Por cobrar: <b id="sumT"></b></span></div>
     </aside>
@@ -166,6 +173,15 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
     </ol>
   </div>
   <div class="btns"><button class="btn ghost" id="mClose">Cerrar</button></div>
+</div>
+
+<div class="modal" id="imodal" hidden role="dialog" aria-modal="true" aria-labelledby="iTitle">
+  <h2 id="iTitle">Importar clientes</h2>
+  <p class="muted">Pega aquí el texto de importación que te preparó Claude (empieza con <code>{"tipo":"dalacell-importar"</code>). Cada cuenta recibe su propia clave. Las cuentas que ya existen no se repiten.</p>
+  <textarea id="iText" placeholder="Pega aquí…" spellcheck="false"></textarea>
+  <div class="btns"><label class="btn ghost small" style="margin:0;text-transform:none;letter-spacing:0;font-size:.85rem;color:var(--ink)">📄 O elige el archivo<input type="file" id="iFile" accept=".json,.txt,application/json,text/plain" hidden></label></div>
+  <p class="err" id="iErr" hidden></p>
+  <div class="btns"><button class="btn main" id="iGo">Importar</button><button class="btn ghost" id="iClose">Cancelar</button></div>
 </div>
 
 <div class="toast" id="toast" hidden></div>
@@ -194,8 +210,13 @@ const sget=(st,k)=>{try{return st.getItem(k)}catch(e){return null}};
 const sset=(st,k,v)=>{try{st.setItem(k,v);return true}catch(e){return false}};
 
 // --- Cifrado
-async function aesEnc(key,obj){const iv=rnd(12);const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,ENC.encode(JSON.stringify(obj))));return b64(iv)+"."+b64(ct)}
-async function aesDec(key,s){const [iv,ct]=s.split(".");return JSON.parse(DEC.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(iv)},key,unb64(ct))))}
+const pipe=async(u,t)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(t)).arrayBuffer());
+async function aesEnc(key,obj,zip){let pt=ENC.encode(JSON.stringify(obj)),pre="";
+  if(zip&&window.CompressionStream){try{pt=await pipe(pt,new CompressionStream("gzip"));pre="z."}catch(e){pt=ENC.encode(JSON.stringify(obj))}}
+  const iv=rnd(12);const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,pt));return pre+b64(iv)+"."+b64(ct)}
+async function aesDec(key,s){const z=s.startsWith("z.");if(z)s=s.slice(2);const [iv,ct]=s.split(".");
+  let pt=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(iv)},key,unb64(ct)));
+  if(z)pt=await pipe(pt,new DecompressionStream("gzip"));return JSON.parse(DEC.decode(pt))}
 async function masterKeyRaw(pass,sal){
   const base=await crypto.subtle.importKey("raw",ENC.encode("dalacell-dueno:"+pass),"PBKDF2",false,["deriveBits"]);
   return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(sal),iterations:200000,hash:"SHA-256"},base,256));
@@ -212,25 +233,26 @@ async function clientKey(code,sal){
 
 // --- Estado
 let MK=null, MSAL=null, DB=null, cur=null, dirty=false;
-// DB = {sal, clientes:[{id,n,tel,code,nota,compras:[{f,d,c,p}],abonos:[{f,m,d}],creado}]}
+// DB = {sal, clientes:[{id,n (solo dueño),nc (lo ve el cliente),ref (solo dueño),tel,code,nota,compras:[{f,d,c,p,ni}],abonos:[{f,m,d,ni}],creado}]}  ni = nota solo para el dueño
 const totals=c=>{const t=(c.compras||[]).reduce((a,x)=>a+(+x.c||1)*(+x.p||0),0),p=(c.abonos||[]).reduce((a,x)=>a+(+x.m||0),0);return{t,p,s:t-p}};
 async function saveDraft(){
   dirty=true;setStatus();
-  try{const d=await aesEnc(MK,DB);sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d,t:Date.now()}))||setStatus("⚠ No se pudo guardar el borrador")}catch(e){}
+  try{const d=await aesEnc(MK,DB,true);sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d,t:Date.now()}))||setStatus("⚠ No se pudo guardar el borrador")}catch(e){}
 }
 function setStatus(m){const s=$("status");s.textContent=m||(dirty?"● Cambios sin publicar":"✓ Todo publicado");s.classList.toggle("dirty",dirty)}
 
 // --- Lista
 function renderList(){
   const q=$("q").value.trim().toLowerCase();
-  const list=DB.clientes.filter(c=>!q||(c.n+" "+(c.tel||"")).toLowerCase().includes(q)).sort((a,b)=>a.n.localeCompare(b.n,"es"));
-  $("rows").innerHTML=list.length?list.map(c=>{const{s}=totals(c);return`<button class="row" data-id="${c.id}" aria-current="${cur&&cur.id===c.id}"><div style="min-width:0"><div class="n">${esc(c.n||"Sin nombre")}</div><div class="s">${c.tel?esc(c.tel):"Sin teléfono"}</div></div><div class="v ${s<=0?"zero":""}">${s<=0?"Al día":money(s)}</div></button>`}).join(""):`<p class="muted" style="padding:10px">${q?"Ningún cliente coincide.":"Todavía no hay clientes."}</p>`;
+  const fil=$("fil").value;
+  const list=DB.clientes.filter(c=>(!q||[c.n,c.nc,c.tel,c.ref,c.code].join(" ").toLowerCase().includes(q))&&(!fil||(fil==="debe")===(totals(c).s>0))).sort((a,b)=>a.n.localeCompare(b.n,"es"));
+  $("rows").innerHTML=list.length?list.map(c=>{const{s}=totals(c);return`<button class="row" data-id="${c.id}" aria-current="${cur&&cur.id===c.id}"><div style="min-width:0"><div class="n">${esc(c.n||"Sin nombre")}</div><div class="s">${esc(c.nc||c.tel||c.code)}</div></div><div class="v ${s<=0?"zero":""}">${s<=0?"Al día":money(s)}</div></button>`}).join(""):`<p class="muted" style="padding:10px">${q?"Ningún cliente coincide.":"Todavía no hay clientes."}</p>`;
   const all=DB.clientes.reduce((a,c)=>a+Math.max(0,totals(c).s),0);
   $("sumN").textContent=DB.clientes.length+(DB.clientes.length===1?" cliente":" clientes");$("sumT").textContent=money(all);
 }
 $("rows").onclick=e=>{const b=e.target.closest(".row");if(!b)return;cur=DB.clientes.find(c=>c.id===b.dataset.id);renderList();renderEditor();$("layout").classList.add("editing");window.scrollTo(0,0)};
-$("q").oninput=renderList;
-$("newC").onclick=()=>{const c={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n:"",tel:"",code:newCode(),nota:"",compras:[],abonos:[],creado:today()};DB.clientes.push(c);cur=c;saveDraft();renderList();renderEditor();$("layout").classList.add("editing");window.scrollTo(0,0);setTimeout(()=>$("eN")&&$("eN").focus(),30)};
+$("q").oninput=$("fil").onchange=renderList;
+$("newC").onclick=()=>{const c={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n:"",nc:"",tel:"",code:newCode(),nota:"",compras:[],abonos:[],creado:today()};DB.clientes.push(c);cur=c;saveDraft();renderList();renderEditor();$("layout").classList.add("editing");window.scrollTo(0,0);setTimeout(()=>$("eN")&&$("eN").focus(),30)};
 
 // --- Editor
 const prodNames=()=>{const o=[];(window.CATALOGO||[]).forEach(g=>(g.items||[]).forEach(i=>o.push(i)));return o};
@@ -244,9 +266,11 @@ function renderEditor(){
   <div class="ehead"><button class="btn ghost small back" id="eBack">← Lista</button><h2>${esc(c.n||"Cliente nuevo")}</h2>
     <a class="btn ghost small" href="${SITE}/cuenta.html#${c.code}" target="_blank" rel="noopener" title="Funciona después de publicar">👁 Ver como cliente</a></div>
   <div class="grid2">
-    <div><label for="eN">Nombre del cliente</label><input id="eN" value="${esc(c.n)}" placeholder="Ej. Ana López"></div>
+    <div><label for="eN">Nombre (solo tú lo ves)</label><input id="eN" value="${esc(c.n)}" placeholder="Ej. Ana López"></div>
+    <div><label for="eNC">Nombre visible (opcional)</label><input id="eNC" value="${esc(c.nc)}" placeholder="Ej. Ana"></div>
     <div><label for="eT">WhatsApp</label><input id="eT" value="${esc(c.tel)}" inputmode="tel" placeholder="Ej. 8888 8888"></div>
   </div>
+  ${c.ref?`<p class="ref">📄 Del Excel: ${esc(c.ref)}</p>`:""}
   <div><label>Código para que vea su cuenta</label>
     <div class="codebox"><code>${c.code}</code>
       <button class="btn small" id="eCopy">📋 Copiar</button>
@@ -260,7 +284,7 @@ function renderEditor(){
   </div>
   <div>
     <h3>Productos comprados <small>${c.compras.length||""}</small></h3>
-    <div class="lines">${compras.length?compras.map(({x,i})=>{const q=+x.c||1;return`<div class="ln"><span class="d">${fdate(x.f)}</span><span>${esc(x.d)}${q>1?` <span class="muted" style="display:inline">· ${q} × ${money(x.p)}</span>`:""}</span><span class="p">${money(q*(+x.p||0))}</span><button class="x" data-del="compras" data-i="${i}" aria-label="Borrar compra">×</button></div>`}).join(""):`<div class="none">Sin compras todavía.</div>`}</div>
+    <div class="lines">${compras.length?compras.map(({x,i})=>{const q=+x.c||1;return`<div class="ln"><span class="d">${fdate(x.f)}</span><span><input class="cd" data-ci="${i}" value="${esc(x.d)}" aria-label="Descripción que ve el cliente">${q>1?`<span class="priv">${q} × ${money(x.p)}</span>`:""}${x.ni?`<span class="priv">🔒 ${esc(x.ni)}</span>`:""}</span><span class="p">${money(q*(+x.p||0))}</span><button class="x" data-del="compras" data-i="${i}" aria-label="Borrar compra">×</button></div>`}).join(""):`<div class="none">Sin compras todavía.</div>`}</div>
     <form class="add" id="fC">
       <div><label for="cF">Fecha</label><input id="cF" type="date" value="${today()}" required></div>
       <div class="wide"><label for="cD">Producto</label><input id="cD" list="prods" placeholder="Escribe o elige del catálogo" required></div>
@@ -271,11 +295,11 @@ function renderEditor(){
   </div>
   <div>
     <h3>Abonos <small>${c.abonos.length||""}</small></h3>
-    <div class="lines">${abonos.length?abonos.map(({x,i})=>`<div class="ln"><span class="d">${fdate(x.f)}</span><span>${x.d?esc(x.d):'<span class="muted" style="display:inline">Abono</span>'}</span><span class="p pay">−${money(x.m)}</span><button class="x" data-del="abonos" data-i="${i}" aria-label="Borrar abono">×</button></div>`).join(""):`<div class="none">Sin abonos todavía.</div>`}</div>
+    <div class="lines">${abonos.length?abonos.map(({x,i})=>`<div class="ln"><span class="d">${fdate(x.f)}</span><span>${x.d?esc(x.d):'<span class="muted" style="display:inline">Abono</span>'}${x.ni?`<span class="priv">🔒 ${esc(x.ni)}</span>`:""}</span><span class="p pay">−${money(x.m)}</span><button class="x" data-del="abonos" data-i="${i}" aria-label="Borrar abono">×</button></div>`).join(""):`<div class="none">Sin abonos todavía.</div>`}</div>
     <form class="add ab" id="fA">
       <div><label for="aF">Fecha</label><input id="aF" type="date" value="${today()}" required></div>
       <div><label for="aM">Monto (${MON})</label><input id="aM" type="number" min="1" step="1" inputmode="numeric" required></div>
-      <div class="wide"><label for="aD">Nota (opcional)</label><input id="aD" placeholder="Ej. SINPE, efectivo"></div>
+      <div class="wide"><label for="aD">Nota (la ve el cliente)</label><input id="aD" placeholder="Ej. SINPE, efectivo"></div>
       <button class="btn ok">Registrar abono</button>
     </form>
   </div>
@@ -285,12 +309,14 @@ function renderEditor(){
 
   $("eBack").onclick=()=>{$("layout").classList.remove("editing");window.scrollTo(0,0)};
   $("eN").oninput=e=>{c.n=e.target.value;E.querySelector(".ehead h2").textContent=c.n||"Cliente nuevo";renderList();saveDraft()};
+  $("eNC").oninput=e=>{c.nc=e.target.value;renderList();saveDraft()};
   $("eT").oninput=e=>{c.tel=e.target.value;renderList();saveDraft()};
+  E.querySelectorAll("input.cd").forEach(inp=>inp.onchange=()=>{c.compras[+inp.dataset.ci].d=inp.value.trim()||"Compra";saveDraft();toast("Descripción guardada")});
   $("eNota").oninput=e=>{c.nota=e.target.value;saveDraft()};
   $("eCopy").onclick=()=>copy(c.code,"Código copiado");
   $("eSend").onclick=()=>{
     let tel=String(c.tel||"").replace(/\D/g,"");if(tel.length===8)tel="506"+tel;
-    const msg=`Hola ${(c.n||"").split(" ")[0]}, en ${T.nombre||"DALACELL"} ya puedes ver tu saldo y tus compras aquí:\n${SITE}/cuenta.html#${c.code}\n\nTu código personal es: ${c.code}\nNo lo compartas con nadie.`;
+    const msg=`Hola${c.nc?" "+c.nc.trim().split(/\s+/)[0]:""}, en ${T.nombre||"DALACELL"} ya puedes ver tu saldo y tus compras aquí:\n${SITE}/cuenta.html#${c.code}\n\nTu código personal es: ${c.code}\nNo lo compartas con nadie.`;
     window.open("https://wa.me/"+tel+"?text="+encodeURIComponent(msg),"_blank","noopener");
     if(dirty)toast("Recuerda publicar los cambios para que el código funcione");
   };
@@ -321,9 +347,9 @@ $("publish").onclick=async()=>{
     for(let i=0;i<DB.clientes.length;i++){
       const c=DB.clientes[i];$("mWork").textContent=`Protegiendo cuenta ${i+1} de ${DB.clientes.length}…`;
       const k=await clientKey(c.code,DB.sal);
-      cuentas[k.id]=await aesEnc(k.key,{n:c.n,nota:c.nota,compras:c.compras,abonos:c.abonos,act});
+      cuentas[k.id]=await aesEnc(k.key,{n:c.nc||"",nota:c.nota||"",compras:c.compras.map(x=>({f:x.f,d:x.d,c:x.c,p:x.p})),abonos:c.abonos.map(x=>({f:x.f,m:x.m,d:x.d})),act});
     }
-    const maestro={sal:MSAL,d:await aesEnc(MK,DB)};
+    const maestro={sal:MSAL,d:await aesEnc(MK,DB,true)};
     const out={v:1,iter:ITER,sal:DB.sal,actualizado:act,cuentas,maestro};
     fileText=`// Cuentas de clientes de ${T.nombre||"DALACELL"} — generado el ${new Date().toLocaleString("es-CR")}.\n// Está cifrado: cada cliente solo puede abrir su cuenta con su código. Edítalo desde ${SITE}/admin-clientes.html\nwindow.CLIENTES = ${JSON.stringify(out)};\n`;
     sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d:maestro.d,t:Date.parse(act),pub:act}));
@@ -339,8 +365,31 @@ $("publish").onclick=async()=>{
 };
 $("mCopy").onclick=()=>copy(fileText,"Archivo copiado. Ahora abre GitHub.");
 $("mDown").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([fileText],{type:"text/javascript"}));a.download="clientes.js";document.body.appendChild(a);a.click();a.remove()};
-$("mClose").onclick=$("scrim").onclick=()=>{$("scrim").hidden=$("modal").hidden=true};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").hidden)$("mClose").click()});
+$("mClose").onclick=()=>{$("modal").hidden=true;$("scrim").hidden=$("imodal").hidden};
+$("scrim").onclick=()=>{$("scrim").hidden=$("modal").hidden=$("imodal").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("modal").hidden)$("mClose").click();if(!$("imodal").hidden)$("iClose").click()}});
+
+// --- Importar
+const iErr=m=>{$("iErr").textContent=m;$("iErr").hidden=!m};
+$("imp").onclick=()=>{iErr("");$("iText").value="";$("scrim").hidden=$("imodal").hidden=false;setTimeout(()=>$("iText").focus(),30)};
+$("iClose").onclick=()=>{$("imodal").hidden=true;$("scrim").hidden=$("modal").hidden};
+$("iFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("iText").value=r.result};r.readAsText(f);e.target.value=""};
+$("iGo").onclick=()=>{
+  iErr("");let d;
+  try{d=JSON.parse($("iText").value.trim())}catch(e){return iErr("Ese texto no está completo. Vuelve a copiarlo y pégalo otra vez.")}
+  if(!d||d.tipo!=="dalacell-importar"||!Array.isArray(d.clientes))return iErr("Ese texto no es un archivo de importación de clientes.");
+  const num=x=>Math.round(+x||0), str=x=>String(x??"").slice(0,300);
+  const have=new Set(DB.clientes.map(c=>(c.ref||c.n).trim().toUpperCase()));
+  let add=0,skip=0;
+  d.clientes.forEach((x,i)=>{
+    const n=str(x.n).trim();if(!n)return;
+    const key=(str(x.ref)||n).trim().toUpperCase();if(have.has(key)){skip++;return}have.add(key);
+    DB.clientes.push({id:"c"+Date.now().toString(36)+i+b64(rnd(3)).replace(/\W/g,""),n,nc:str(x.nc),ref:str(x.ref),tel:str(x.tel),code:newCode(),nota:str(x.nota),
+      compras:(x.compras||[]).map(y=>({f:str(y.f),d:str(y.d)||"Compra",c:Math.max(1,num(y.c)||1),p:num(y.p),ni:str(y.ni)})),
+      abonos:(x.abonos||[]).map(y=>({f:str(y.f),m:num(y.m),d:str(y.d),ni:str(y.ni)})),creado:today()});add++});
+  saveDraft();cur=null;renderList();renderEditor();$("iClose").click();
+  toast(add?`Se importaron ${add} cuentas${skip?` (${skip} ya estaban)`:""}. Ahora toca Publicar cambios.`:"No había cuentas nuevas para importar");
+};
 
 // --- Entrar
 async function hashPw(t){const b=await crypto.subtle.digest("SHA-256",ENC.encode("dalacell·2026·"+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
