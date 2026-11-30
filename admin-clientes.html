@@ -52,6 +52,10 @@ body:not(.locked) .gate{display:none}
 .bar .wrap{display:flex;align-items:center;gap:10px;padding-block:12px;flex-wrap:wrap}
 .bar h1{font-size:1.15rem;margin-right:auto}
 .bar h1 a{color:var(--muted);text-decoration:none;font:600 .82rem var(--body);display:block}
+.atabs{display:flex;gap:6px;background:var(--chip);border-radius:12px;padding:4px;width:100%;max-width:420px}
+.atabs a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font:600 .92rem var(--body);padding:9px 10px;border-radius:9px;white-space:nowrap}
+.atabs a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
 .status{font-size:.84rem;font-weight:600;color:var(--ok)}
 .status.dirty{color:var(--warn)}
 .layout{display:grid;grid-template-columns:330px 1fr;gap:20px;padding-block:20px 60px;align-items:start}
@@ -134,7 +138,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 <div class="gate">
   <form id="gForm">
     <h1>🔒 Clientes</h1>
-    <p>Escribe la <b>misma contraseña</b> que usas en la página de administración de productos.</p>
+    <p>Escribe tu contraseña de administrador (la misma de productos).</p>
     <div><label for="gPass">Contraseña</label><input id="gPass" type="password" autocomplete="current-password"></div>
     <label class="check" style="text-transform:none;letter-spacing:0;font-weight:500;display:flex;gap:8px;align-items:center"><input type="checkbox" id="gShow" style="width:auto"> Mostrar contraseña</label>
     <p class="err" id="gErr" hidden></p>
@@ -144,7 +148,8 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 
 <div class="app">
   <div class="bar"><div class="wrap">
-    <h1><a href="admin.html">← Productos</a>Clientes y saldos</h1>
+    <nav class="atabs" aria-label="Secciones"><a href="admin.html">📦 Productos</a><a href="admin-clientes.html" aria-current="page">👥 Clientes</a></nav>
+    <h1>Clientes y saldos</h1>
     <span class="status" id="status">Todo publicado</span>
     <button class="btn main" id="publish">⬆ Publicar cambios</button>
     <button class="btn ghost small" id="logout">Salir</button>
@@ -470,11 +475,11 @@ $("gForm").onsubmit=async e=>{
     MSAL=pickSal();
     const raw=await masterKeyRaw(p,MSAL);
     await start(raw);
-    sset(sessionStorage,SKEY,JSON.stringify({s:MSAL,k:b64(raw)}));$("gPass").value="";
+    sset(sessionStorage,SKEY,JSON.stringify({s:MSAL,k:b64(raw)}));sset(sessionStorage,"dalacell-admin-abierto",await hashPw(p));$("gPass").value="";
   }catch(err){er("La contraseña es correcta, pero los clientes se guardaron con una contraseña anterior. Escribe la contraseña vieja.");}
   finally{$("gBtn").disabled=false;$("gBtn").textContent="Entrar"}
 };
-$("logout").onclick=()=>{try{sessionStorage.removeItem(SKEY)}catch(e){}location.reload()};
+$("logout").onclick=()=>{try{sessionStorage.removeItem(SKEY);sessionStorage.removeItem("dalacell-admin-abierto")}catch(e){}location.reload()};
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 // Si ya entró en esta pestaña, no volver a pedir la contraseña
 (async()=>{try{const s=JSON.parse(sget(sessionStorage,SKEY)||"null");if(s&&s.s===pickSal()){MSAL=s.s;await start(unb64(s.k));return}}catch(e){}
