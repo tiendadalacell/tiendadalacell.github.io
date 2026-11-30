@@ -101,6 +101,16 @@ label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);text-tra
 .sumc strong{font:800 1.6rem var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}
 .band .doc .ac{display:block;color:#EEF3FB;font-size:.8rem;margin-top:2px;font-weight:600}
 .reg{margin-top:16px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.rgrid{grid-template-columns:1fr}}
+.rfoto{border:2px dashed var(--line);border-radius:14px;min-height:120px;display:grid;place-items:center;text-align:center;color:var(--muted);cursor:pointer;overflow:hidden;background:var(--bg);margin-bottom:12px;font-size:.9rem;padding:8px}
+.rfoto b{display:block;color:var(--ink);font-size:1rem}
+.rfoto img{width:100%;max-height:260px;object-fit:contain;display:block}
+.consent{background:var(--tile);border-radius:12px;padding:10px 12px;margin:6px 0 4px}
+.consent .check{margin:4px 0}
+.consent summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:.9rem;margin-top:4px}
+.ctext{font-size:.84rem;color:var(--ink);max-height:300px;overflow:auto;margin-top:8px;padding-right:4px}
+.ctext p{margin:0 0 8px}.ctext ol{margin:0 0 8px;padding-left:18px}
 .reg h2,#regOk h2{font:800 1.25rem var(--display);margin:0 0 4px}
 .reg .help{margin:0 0 14px}
 .inp{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 1rem var(--body);margin-bottom:12px}
@@ -135,21 +145,35 @@ label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);text-tra
     <p class="help" id="cHelp">¿No tienes código? Regístrate aquí abajo y te damos uno.</p>
   </form>
 
-  <form class="card reg" id="reg">
+  <form class="card reg" id="reg" novalidate>
     <h2>¿Primera vez? Regístrate</h2>
-    <p class="help">Te damos tu código personal. La tienda lo liga a todas tus cuentas y luego ves tu saldo aquí.</p>
-    <label for="rN">Tu nombre completo</label><input class="inp" id="rN" autocomplete="name" required placeholder="Ej. Ana López Mora">
-    <label for="rT">Tu WhatsApp</label><input class="inp" id="rT" inputmode="tel" autocomplete="tel" required placeholder="Ej. 8888 8888">
-    <button class="primary" style="margin-top:2px">Registrarme</button>
+    <p class="help">Te damos tu código personal. La tienda confirma tu registro por WhatsApp, lo liga a tus cuentas y luego ves tu saldo aquí.</p>
+    <label for="rN">Nombre completo</label><input class="inp" id="rN" autocomplete="name" placeholder="Ej. Ana López Mora">
+    <div class="rgrid">
+      <div><label for="rC">Cédula</label><input class="inp" id="rC" inputmode="numeric" placeholder="Ej. 1-2345-6789"></div>
+      <div><label for="rT">WhatsApp</label><input class="inp" id="rT" inputmode="tel" autocomplete="tel" placeholder="Ej. 8888 8888"></div>
+    </div>
+    <label for="rM">Correo electrónico</label><input class="inp" id="rM" type="email" inputmode="email" autocomplete="email" placeholder="Ej. ana@gmail.com">
+    <label>Foto de tu cédula (frente)</label>
+    <div class="rfoto" id="rfBox" tabindex="0" role="button" aria-label="Agregar foto de la cédula"><div id="rfHint"><b>🪪 Tomar o elegir foto</b>Que se lean bien el nombre y el número</div><img id="rfImg" alt="Foto de la cédula" hidden></div>
+    <input type="file" id="rfFile" accept="image/*" hidden>
+    <label class="check"><input type="checkbox" id="rCred"> Quiero comprar a crédito (en abonos)</label>
+    <div class="consent">
+      <label class="check" style="align-items:flex-start"><input type="checkbox" id="rOk"> <span>Leí y <b>acepto el consentimiento</b> para el tratamiento de mis datos personales y declaro que la información es verdadera.</span></label>
+      <details><summary>Leer el consentimiento completo</summary><div class="ctext" id="cText"></div></details>
+    </div>
+    <button class="primary" style="margin-top:6px">Registrarme</button>
     <p class="err" id="rErr" hidden></p>
   </form>
 
   <section class="card" id="regOk" hidden>
     <h2>¡Ya tienes tu código!</h2>
     <div class="bigc" id="rCode"></div>
-    <p><b>Guárdalo</b> (puedes tomarle captura). Ahora envía tu registro a la tienda. Cuando la tienda lo ligue a tus cuentas, entras con este código y ves todo.</p>
+    <p><b>Guárdalo</b> (puedes tomarle captura). Ahora envía tu registro a la tienda en 2 pasos:</p>
     <div class="acts">
-      <a class="btn wa" id="rWa" target="_blank" rel="noopener">Enviar mi registro por WhatsApp</a>
+      <a class="btn wa" id="rWa" target="_blank" rel="noopener">1. Enviar mis datos por WhatsApp</a>
+      <button class="btn img" id="rFotoBtn" type="button">2. 🪪 Enviar la foto de mi cédula</button>
+      <p class="help" id="rHelp" hidden style="margin:0"></p>
       <button class="btn ghost" id="rBack" type="button">Volver</button>
     </div>
   </section>
@@ -350,24 +374,55 @@ $("c").addEventListener("input",e=>{const v=norm(e.target.value).slice(0,8);e.ta
 $("login").onsubmit=e=>{e.preventDefault();entrar($("c").value)};
 $("out").onclick=()=>{try{localStorage.removeItem(KEYR)}catch(e){}CUR=null;$("acct").hidden=true;$("login").hidden=$("reg").hidden=false;$("c").value="";$("rem").checked=false;history.replaceState(null,"",location.pathname);$("c").focus()};
 
-// --- Registro: el cliente recibe su código y lo envía a la tienda por WhatsApp
-const REGK="dalacell-mi-registro";
+// --- Registro: datos del cliente + foto de cédula + consentimiento; se envía a la tienda por WhatsApp
+const REGK="dalacell-mi-registro",CONS_V="v1 · 30/11/2026";
 const ALF="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function nuevoCodigo(){let o="";while(o.length<8){for(const b of crypto.getRandomValues(new Uint8Array(16))){if(b<248&&o.length<8)o+=ALF[b%31]}}return o.slice(0,4)+"-"+o.slice(4)}
+const telTienda="+506 "+WA.slice(-8,-4)+"-"+WA.slice(-4);
+$("cText").innerHTML=`<p><b>Consentimiento informado para el tratamiento de datos personales (${CONS_V})</b></p>
+<p>De acuerdo con la Ley N.° 8968 de Protección de la Persona frente al Tratamiento de sus Datos Personales y su reglamento, autorizo de forma libre, expresa e informada a <b>${esc(NAME)}</b> (WhatsApp ${esc(telTienda)}) a recolectar y usar los datos que entrego en este registro: nombre, número de cédula, foto de la cédula, teléfono y correo electrónico.</p>
+<ol><li><b>Para qué se usan:</b> identificarme como cliente, crear y administrar mis cuentas, compras, abonos y saldos, evaluar y dar seguimiento a compras a crédito, y comunicarme estados de cuenta, cobros, pedidos y avisos por WhatsApp o correo.</li>
+<li><b>Quién los tiene:</b> solo ${esc(NAME)}. No se venden ni se ceden a terceros, salvo que la ley o una autoridad competente lo exija.</li>
+<li><b>Cómo se guardan:</b> en los registros de la tienda, con medidas razonables de seguridad. Mi estado de cuenta en la página está protegido con mi código personal.</li>
+<li><b>Por cuánto tiempo:</b> mientras tenga cuentas o compras con la tienda y el tiempo que exijan las leyes después de eso.</li>
+<li><b>Mis derechos:</b> puedo pedir en cualquier momento ver, corregir, actualizar o eliminar mis datos, u oponerme a su uso, escribiendo al WhatsApp ${esc(telTienda)}. También puedo acudir a la Agencia de Protección de Datos de los Habitantes (PRODHAB).</li>
+<li><b>Datos verdaderos:</b> declaro que la información y la foto de la cédula son mías y verdaderas. Si doy datos falsos, la tienda puede negar o cancelar el registro.</li>
+<li><b>Es voluntario:</b> entregar estos datos es voluntario, pero sin ellos la tienda no puede registrarme ni darme crédito.</li></ol>
+<p>Al marcar la casilla y tocar “Registrarme”, acepto este consentimiento. La fecha y hora quedan en el mensaje que envío a la tienda.</p>`;
+let rFoto=null,rData=null;
+$("rfBox").onclick=()=>$("rfFile").click();
+$("rfBox").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("rfFile").click()}};
+$("rfFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)});
+    const k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement("canvas");cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+    rFoto=await new Promise(r=>cv.toBlob(r,"image/jpeg",.85));$("rfImg").src=URL.createObjectURL(rFoto);$("rfImg").hidden=false;$("rfHint").hidden=true}catch(_){alert("No se pudo abrir esa foto. Prueba con otra.")}};
+const cedOk=c=>{const d=c.replace(/\D/g,"");return d.length>=9&&d.length<=12};
+const fechaHora=()=>new Date().toLocaleString("es-CR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
 function verRegistro(r){
-  $("rCode").textContent=r.code;
-  const msg=`Hola ${NAME}, quiero registrarme para ver mi cuenta.\nNombre: ${r.n}\nWhatsApp: ${r.tel}\nMi código: ${r.code}`;
+  rData=r;$("rCode").textContent=r.code;
+  const msg=`Hola ${NAME}, quiero registrarme para ver mi cuenta.\nNombre: ${r.n}\nCédula: ${r.ced}\nWhatsApp: ${r.tel}\nCorreo: ${r.mail}\nCrédito: ${r.cred?"Sí, quiero comprar a crédito":"No por ahora"}\nConsentimiento de datos: ACEPTO (${CONS_V}) el ${r.fc}\nMi código: ${r.code}\n(Envío la foto de mi cédula en el siguiente mensaje)`;
   $("rWa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+  $("rFotoBtn").hidden=!rFoto;$("rHelp").hidden=true;
   $("login").hidden=$("reg").hidden=true;$("regOk").hidden=false;window.scrollTo(0,0);
 }
+$("rFotoBtn").onclick=async()=>{
+  if(!rFoto||!rData)return;const file=new File([rFoto],`cedula-${norm(rData.code)}.jpg`,{type:"image/jpeg"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:`Cédula de ${rData.n} · código ${rData.code}`});$("rHelp").hidden=false;$("rHelp").innerHTML=`Elige WhatsApp y el chat de <b>${esc(NAME)} (${esc(telTienda)})</b>. ¡Gracias!`;return}catch(e){if(e&&e.name==="AbortError")return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(rFoto);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+  $("rHelp").hidden=false;$("rHelp").innerHTML=`La foto se guardó en tu teléfono. En el chat de <b>${esc(NAME)} (${esc(telTienda)})</b> toca 📎 y elígela.`;
+};
 $("reg").onsubmit=e=>{
-  e.preventDefault();const re=$("rErr");re.hidden=true;
-  const n=$("rN").value.trim().replace(/\s+/g," "),tel=$("rT").value.replace(/[^\d+ ]/g,"").trim();
-  if(n.length<3){re.textContent="Escribe tu nombre completo.";re.hidden=false;return}
-  if(tel.replace(/\D/g,"").length<8){re.textContent="Escribe tu número de WhatsApp (8 dígitos).";re.hidden=false;return}
+  e.preventDefault();const re=$("rErr");const er=m=>{re.textContent=m;re.hidden=false};re.hidden=true;
+  const n=$("rN").value.trim().replace(/\s+/g," "),ced=$("rC").value.trim(),tel=$("rT").value.replace(/[^\d+ ]/g,"").trim(),mail=$("rM").value.trim();
+  if(n.split(" ").length<2)return er("Escribe tu nombre completo (nombre y apellidos).");
+  if(!cedOk(ced))return er("Escribe tu número de cédula completo (9 dígitos, o tu DIMEX).");
+  if(tel.replace(/\D/g,"").length<8)return er("Escribe tu número de WhatsApp (8 dígitos).");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))return er("Escribe un correo electrónico válido.");
+  if(!rFoto)return er("Agrega la foto de tu cédula.");
+  if(!$("rOk").checked)return er("Para registrarte tienes que aceptar el consentimiento de datos.");
   let r=null;try{r=JSON.parse(localStorage.getItem(REGK)||"null")}catch(_){}
-  r={code:(r&&r.code)||nuevoCodigo(),n,tel};
-  try{localStorage.setItem(REGK,JSON.stringify(r));localStorage.setItem(KEYR,norm(r.code))}catch(_){}
+  r={code:(r&&r.code)||nuevoCodigo(),n,tel,ced,mail,cred:$("rCred").checked,fc:fechaHora()};
+  try{localStorage.setItem(REGK,JSON.stringify({code:r.code,n:r.n,tel:r.tel}));localStorage.setItem(KEYR,norm(r.code))}catch(_){}
   verRegistro(r);
 };
 $("rBack").onclick=()=>{$("regOk").hidden=true;$("login").hidden=$("reg").hidden=false;const r=$("rCode").textContent;if(r){$("c").value=r;$("rem").checked=true}};
@@ -381,3 +436,4 @@ if(start){$("c").value=norm(start).replace(/^(.{4})/,"$1-");entrar(start,true)}
 </script>
 </body>
 </html>
+
