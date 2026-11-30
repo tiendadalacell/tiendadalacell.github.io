@@ -192,6 +192,11 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .pest{display:inline-block;font-size:.76rem;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
 .pest.pendiente{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}.pest.entregado{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}.pest.completado{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
 .pdfoto{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pdfoto img{max-height:120px;border-radius:10px}
+.cglist{display:flex;flex-direction:column;gap:6px;max-height:34vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px}
+.cglist label{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;margin:0;text-transform:none;letter-spacing:0;font-size:.92rem;color:var(--ink);font-weight:500;cursor:pointer}
+.cglist label:hover{background:var(--chip)}.cglist input{width:18px;height:18px;flex:none}
+.cglist .v{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cglist small{display:block;color:var(--muted);font-size:.78rem}
 .lgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 @media (max-width:640px){.lgrid{grid-template-columns:1fr}}
 #iText{min-height:140px;font:12px ui-monospace,Menlo,monospace}
@@ -345,7 +350,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
   <div id="lList"></div>
   <p class="err" id="lErr" hidden></p>
   <div id="lDone" hidden class="link"></div>
-  <div class="btns"><button class="btn main" id="lGo">Ligar cuentas</button><a class="btn ok" id="lWa" hidden target="_blank" rel="noopener">💬 Confirmar registro por WhatsApp</a><button class="btn ghost" id="lClose">Cancelar</button></div>
+  <div class="btns"><button class="btn main" id="lGo">Ligar cuentas</button><button class="btn ghost" id="lNew">➕ Agregarlo como cliente nuevo</button><a class="btn ok" id="lWa" hidden target="_blank" rel="noopener">💬 Confirmar registro por WhatsApp</a><button class="btn ghost" id="lClose">Cancelar</button></div>
 </div>
 
 <div class="modal" id="xmodal" hidden role="dialog" aria-modal="true" aria-labelledby="xTitle">
@@ -391,6 +396,17 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
   <div class="btns"><button class="btn main" id="pdSave">Guardar pedido</button><button class="btn ghost" id="pdClose">Cancelar</button></div>
 </div>
 <div class="scrim" id="pdZoomBg" hidden style="z-index:70"></div><img id="pdZoom" alt="" hidden style="position:fixed;inset:0;margin:auto;max-width:94vw;max-height:90vh;z-index:71;border-radius:12px;background:#000">
+
+<div class="modal" id="cgmodal" hidden role="dialog" aria-modal="true" aria-labelledby="cgTitle">
+  <h2 id="cgTitle">💳 Cargar pedido a una cuenta</h2>
+  <p class="muted" id="cgInfo"></p>
+  <div class="lgrid"><div><label for="cgF">Fecha</label><input type="date" id="cgF"></div><div><label for="cgP">Precio (₡)</label><input type="number" id="cgP" min="0" step="100" inputmode="numeric" placeholder="Ej. 279900"></div><div><label for="cgQ">Cantidad</label><input type="number" id="cgQ" min="1" step="1" value="1"></div></div>
+  <div><label for="cgD">Artículo (lo ve el cliente)</label><input id="cgD"></div>
+  <div><label>¿A qué cuenta?</label><div id="cgList" class="cglist"></div></div>
+  <div id="cgNuevaBox" hidden><label for="cgN">Nombre de la cuenta nueva (solo tú lo ves)</label><input id="cgN"></div>
+  <p class="err" id="cgErr" hidden></p>
+  <div class="btns"><button class="btn main" id="cgGo">Cargar a la cuenta</button><button class="btn ghost" id="cgClose">Cancelar</button></div>
+</div>
 
 <div class="toast" id="toast" hidden></div>
 
@@ -515,7 +531,7 @@ function renderEditor(){
     </form>
   </div>
   <div><label for="eNota">Mensaje que verá el cliente (opcional)</label><textarea id="eNota" placeholder="Ej. Pagos cada quincena. Gracias por tu preferencia.">${esc(c.nota)}</textarea></div>
-  <div><button class="btn danger" id="eDel">Borrar este cliente</button></div>
+  <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="eOtra">➕ Nueva cuenta para este cliente</button><button class="btn danger" id="eDel">Borrar este cliente</button></div>
   <datalist id="prods">${prodNames().map(i=>`<option value="${esc(i.n)}">`).join("")}</datalist>`;
 
   $("eBack").onclick=()=>{$("layout").classList.remove("editing");window.scrollTo(0,0)};
@@ -533,6 +549,7 @@ function renderEditor(){
   };
   $("eNew").onclick=e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Seguro? El código viejo dejará de servir";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Cambiar código"}},3500);return}
     c.code=newCode();saveDraft();renderEditor();toast("Código nuevo. Publica y envíaselo al cliente.")};
+  $("eOtra").onclick=()=>{const k=DB.clientes.filter(x=>norm(x.code)===norm(c.code)).length+1;const nc2={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n:(c.nc||c.n).toUpperCase()+" · CUENTA "+k,nc:c.nc||"",tel:c.tel||"",code:c.code,nota:"",compras:[],abonos:[],creado:today()};if(c.reg)nc2.reg=c.reg;DB.clientes.push(nc2);cur=nc2;saveDraft();renderList();renderEditor();window.scrollTo(0,0);toast("Cuenta nueva creada con el mismo código. Agrega la compra abajo.")};
   $("eDel").onclick=e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Seguro? Toca otra vez para borrar";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Borrar este cliente"}},3500);return}
     DB.clientes=DB.clientes.filter(x=>x!==c);cur=null;saveDraft();renderList();renderEditor();$("layout").classList.remove("editing");toast("Cliente borrado")};
   $("cD").oninput=e=>{const m=prodNames().find(i=>i.n===e.target.value);if(m&&!$("cP").value)$("cP").value=m.p};
@@ -585,7 +602,7 @@ $("publish").onclick=async()=>{
 $("mCopy").onclick=()=>copy(fileText,"Archivo copiado. Ahora abre GitHub.");
 $("mDown").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([fileText],{type:"text/javascript"}));a.download="clientes.js";document.body.appendChild(a);a.click();a.remove()};
 $("mClose").onclick=()=>{$("modal").hidden=true;$("scrim").hidden=$("imodal").hidden&&$("lmodal").hidden};
-$("scrim").onclick=()=>{$("scrim").hidden=$("modal").hidden=$("imodal").hidden=$("lmodal").hidden=$("xmodal").hidden=$("amodal").hidden=$("rmodal").hidden=$("pdmodal").hidden=true};
+$("scrim").onclick=()=>{$("scrim").hidden=$("modal").hidden=$("imodal").hidden=$("lmodal").hidden=$("xmodal").hidden=$("amodal").hidden=$("rmodal").hidden=$("pdmodal").hidden=$("cgmodal").hidden=true};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("modal").hidden)$("mClose").click();if(!$("imodal").hidden)$("iClose").click();if(!$("lmodal").hidden)$("lClose").click()}});
 
 // --- Ligar registro (un código para varias cuentas)
@@ -617,16 +634,20 @@ function lParse(){
   const k=lPorTel();lRender();
   $("lAuto").hidden=!k;$("lAuto").textContent=k?`📞 Encontré ${k} ${k===1?"cuenta":"cuentas"} con su número y ya las marqué. Revisa y toca Ligar.`:"";
 }
-$("lnk").onclick=()=>{lErr("");$("lAuto").hidden=true;$("lDone").hidden=true;$("lWa").hidden=true;$("lGo").hidden=false;$("lClose").textContent="Cancelar";$("lFoto").checked=false;lSel=new Set();["lMsg","lCode","lName","lTel","lQ","lCed","lMail","lCons"].forEach(i=>$(i).value="");lRender();$("scrim").hidden=$("lmodal").hidden=false;setTimeout(()=>$("lMsg").focus(),30)};
+$("lnk").onclick=()=>{lErr("");$("lAuto").hidden=true;$("lDone").hidden=true;$("lWa").hidden=true;$("lGo").hidden=false;$("lNew").hidden=false;$("lClose").textContent="Cancelar";$("lFoto").checked=false;lSel=new Set();["lMsg","lCode","lName","lTel","lQ","lCed","lMail","lCons"].forEach(i=>$(i).value="");lRender();$("scrim").hidden=$("lmodal").hidden=false;setTimeout(()=>$("lMsg").focus(),30)};
 $("lClose").onclick=()=>{$("lmodal").hidden=true;$("scrim").hidden=$("modal").hidden&&$("imodal").hidden};
 $("lMsg").oninput=lParse;$("lQ").oninput=lRender;
 $("lTel").oninput=()=>{const k=lPorTel();lRender();$("lAuto").hidden=!k;$("lAuto").textContent=k?`📞 Encontré ${k} ${k===1?"cuenta":"cuentas"} con ese número y las marqué.`:""};
 $("lCode").oninput=e=>{const v=norm(e.target.value).slice(0,8);e.target.value=v.length>4?v.slice(0,4)+"-"+v.slice(4):v;lRender()};
 $("lList").onchange=e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?lSel.add(id):lSel.delete(id);$("lGo").textContent=lSel.size?`Ligar ${lSel.size} ${lSel.size===1?"cuenta":"cuentas"}`:"Ligar cuentas"};
-$("lGo").onclick=()=>{
+$("lNew").onclick=()=>ligar(true);
+$("lGo").onclick=()=>ligar(false);
+function ligar(nuevo){
   lErr("");const code=norm($("lCode").value);
   if(code.length!==8)return lErr("Falta el código del cliente (8 letras y números). Pega su mensaje de WhatsApp o escríbelo.");
-  if(!lSel.size)return lErr("Marca al menos una cuenta del cliente.");
+  if(nuevo&&!$("lName").value.trim())return lErr("Falta el nombre del cliente.");
+  if(!nuevo&&!lSel.size)return lErr("Marca al menos una cuenta del cliente, o toca “➕ Agregarlo como cliente nuevo”.");
+  if(nuevo){const n0=$("lName").value.trim();const c={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n:n0.toUpperCase(),nc:n0,tel:"",code:code.slice(0,4)+"-"+code.slice(4),nota:"",compras:[],abonos:[],creado:today()};DB.clientes.push(c);lSel.add(c.id)}
   const nice=code.slice(0,4)+"-"+code.slice(4),nom=$("lName").value.trim(),tel=$("lTel").value.trim();
   const otros=DB.clientes.filter(c=>norm(c.code)===code&&!lSel.has(c.id));
   const msgT=$("lMsg").value,ced=$("lCed").value.trim(),mail=$("lMail").value.trim(),cons=$("lCons").value.trim(),cred=/cr[ée]dito\s*:\s*s[ií]/i.test(msgT);
@@ -637,8 +658,9 @@ $("lGo").onclick=()=>{
   const n2=lSel.size+otros.length,t=tels8(tel)[0];
   $("lDone").hidden=false;$("lDone").innerHTML=`✅ <b>${n2} ${n2===1?"cuenta ligada":"cuentas ligadas"}</b> al código <b>${nice}</b>. Ahora confírmale por WhatsApp y después toca <b>⬆ Publicar cambios</b>.${!cons?"<br>⚠ El mensaje no traía el consentimiento aceptado.":""}${cred&&!$("lFoto").checked?"<br>⚠ Pidió crédito y no marcaste que recibiste la foto de la cédula.":""}`;
   if(t){$("lWa").hidden=false;$("lWa").href=`https://wa.me/506${t}?text=${encodeURIComponent(`Hola ${(nom||"").split(" ")[0]}, tu registro en ${T.nombre||"DALACELL"} fue confirmado ✅\nTu código personal es: ${nice}\nEn unos minutos podrás ver tus cuentas y saldos aquí: ${SITE}/cuenta.html#${nice}\nNo compartas tu código con nadie.`)}`}
-  $("lGo").hidden=true;$("lClose").textContent="Cerrar";
-};
+  $("lGo").hidden=true;$("lNew").hidden=true;$("lClose").textContent="Cerrar";
+  if(nuevo)$("lDone").insertAdjacentHTML("afterbegin","➕ <b>Cliente nuevo agregado a tu lista.</b> ");
+}
 
 // --- Actualizar desde el Excel de cuentas (se lee aquí mismo, no se sube a ningún lado)
 const XLSX_URL="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
@@ -914,18 +936,45 @@ function pdRender(){
   $("pdList").innerHTML=l.length?l.map(p=>{const t=tels8(p.tel)[0],ctas=cuentasDe(p.code,p.tel);return`<article class="pd ${p.est}"><div class="top"><div><div class="num">${esc(p.num)}</div><div class="meta">Recibido el ${fLarga(p.f)}${p.fe?` · entregado ${fLarga(p.fe)}`:""}${p.fc?` · completado ${fLarga(p.fc)}`:""}</div></div><span class="pest ${p.est}">${EP[p.est]}</span></div>
     <div class="who"><b>${esc(p.n||"Sin nombre")}</b><span>${t?"WhatsApp "+t.slice(0,4)+"-"+t.slice(4):"Sin número"}${ctas.length?` · 🔗 ${ctas.length} cuenta${ctas.length===1?"":"s"}`:""}</span></div>
     ${p.foto?`<img src="${p.foto}" alt="Foto del pedido ${esc(p.num)}" data-zoom="1">`:""}
-    <div class="desc">${esc(p.d)}</div>
-    <div class="acts">${p.est==="pendiente"?`<button class="btn ok small" data-pe="${p.id}" data-a="entregado">📦 Marcar entregado</button>`:""}${p.est!=="completado"?`<button class="btn main small" data-pe="${p.id}" data-a="completado">✅ Completar</button>`:`<button class="btn ghost small" data-pe="${p.id}" data-a="pendiente">↩ Volver a pendiente</button>`}${t?`<a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(p.est==="pendiente"?`Hola ${String(p.n||"").split(" ")[0]}, recibimos tu pedido ${p.num} en DALACELL. Te avisamos cuando esté listo.`:p.est==="entregado"?`Hola ${String(p.n||"").split(" ")[0]}, tu pedido ${p.num} de DALACELL fue entregado. ¡Gracias por tu compra!`:`Hola ${String(p.n||"").split(" ")[0]}, tu pedido ${p.num} de DALACELL está completado. ¡Gracias!`)}">💬 WhatsApp</a>`:""}<button class="btn ghost small" data-pe="${p.id}" data-a="editar">✏️</button><button class="btn danger small" data-pe="${p.id}" data-a="borrar">🗑</button></div></article>`}).join(""):`<div class="panel"><p class="muted">${all.length?"No hay pedidos con este filtro.":"Todavía no hay pedidos. Cuando un cliente te mande uno por WhatsApp, toca <b>+ Registrar pedido</b> y pega su mensaje."}</p></div>`;
+    <div class="desc">${esc(p.d)}</div>${p.cta?`<div class="meta">💳 Cargado a <b>${esc((DB.clientes.find(c=>c.id===p.cta)||{}).n||"cuenta borrada")}</b> por ${money(p.monto||0)}</div>`:""}
+    <div class="acts">${p.est==="pendiente"?`<button class="btn ok small" data-pe="${p.id}" data-a="entregado">📦 Marcar entregado</button>`:""}${p.est!=="completado"?`<button class="btn main small" data-pe="${p.id}" data-a="completado">✅ Completar</button>`:`<button class="btn ghost small" data-pe="${p.id}" data-a="pendiente">↩ Volver a pendiente</button>`}${t?`<a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(p.est==="pendiente"?`Hola ${String(p.n||"").split(" ")[0]}, recibimos tu pedido ${p.num} en DALACELL. Te avisamos cuando esté listo.`:p.est==="entregado"?`Hola ${String(p.n||"").split(" ")[0]}, tu pedido ${p.num} de DALACELL fue entregado. ¡Gracias por tu compra!`:`Hola ${String(p.n||"").split(" ")[0]}, tu pedido ${p.num} de DALACELL está completado. ¡Gracias!`)}">💬 WhatsApp</a>`:""}<button class="btn ghost small" data-pe="${p.id}" data-a="cargar">💳 ${p.cta?"Cargado":"Cargar a cuenta"}</button><button class="btn ghost small" data-pe="${p.id}" data-a="editar">✏️</button><button class="btn danger small" data-pe="${p.id}" data-a="borrar">🗑</button></div></article>`}).join(""):`<div class="panel"><p class="muted">${all.length?"No hay pedidos con este filtro.":"Todavía no hay pedidos. Cuando un cliente te mande uno por WhatsApp, toca <b>+ Registrar pedido</b> y pega su mensaje."}</p></div>`;
 }
 $("pdList").onclick=e=>{
   const z=e.target.closest("[data-zoom]");if(z){$("pdZoom").src=z.src;$("pdZoom").hidden=$("pdZoomBg").hidden=false;return}
   const b=e.target.closest("[data-pe]");if(!b)return;const p=(DB.pedidos||[]).find(x=>x.id===b.dataset.pe);if(!p)return;const a=b.dataset.a;
   if(a==="borrar"){if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Borrar?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑"}},3000);return}DB.pedidos=DB.pedidos.filter(x=>x!==p);saveDraft();pdRender();toast("Pedido borrado");return}
   if(a==="editar"){pdAbrir(p);return}
+  if(a==="cargar"){cgAbrir(p);return}
   p.est=a;if(a==="entregado")p.fe=isoD(new Date());if(a==="completado"){p.fc=isoD(new Date());if(!p.fe)p.fe=p.fc}if(a==="pendiente"){delete p.fe;delete p.fc}
   saveDraft();pdRender();toast(a==="entregado"?"Pedido marcado como entregado":a==="completado"?"Pedido completado":"Pedido otra vez pendiente");
 };
 $("pdZoom").onclick=$("pdZoomBg").onclick=()=>{$("pdZoom").hidden=$("pdZoomBg").hidden=true};
+let cgP=null;
+function cgAbrir(p){
+  cgP=p;$("cgErr").hidden=true;
+  $("cgInfo").innerHTML=`Pedido <b>${esc(p.num)}</b> de <b>${esc(p.n)}</b>: ${esc(p.d)}`;
+  $("cgF").value=isoD(new Date());$("cgP").value=p.monto||"";$("cgQ").value=1;$("cgD").value=String(p.d||"").slice(0,80);$("cgN").value=String(p.n||"").toUpperCase();
+  const l=cuentasDe(p.code,p.tel);
+  $("cgList").innerHTML=l.map((c,i)=>{const t=totals(c);return`<label><input type="radio" name="cg" value="${c.id}" ${i===0?"checked":""}><span><b>${esc(c.n)}</b><small>${esc((c.compras[0]&&c.compras[0].d)||"")} · código ${esc(c.code)}</small></span><span class="v">${t.s>0?"saldo "+money(t.s):"al día"}</span></label>`}).join("")+`<label><input type="radio" name="cg" value="__nueva" ${l.length?"":"checked"}><span><b>➕ Cuenta nueva</b><small>${l.length?"con el mismo código del cliente":"no tiene cuentas todavía"}</small></span></label>`;
+  const upd=()=>{$("cgNuevaBox").hidden=(document.querySelector('input[name="cg"]:checked')||{}).value!=="__nueva"};$("cgList").onchange=upd;upd();
+  $("scrim").hidden=$("cgmodal").hidden=false;setTimeout(()=>$("cgP").focus(),30);
+}
+$("cgClose").onclick=()=>{$("cgmodal").hidden=true;$("scrim").hidden=true};
+$("cgGo").onclick=()=>{
+  const er=m=>{$("cgErr").textContent=m;$("cgErr").hidden=!m};er("");const p=cgP;if(!p)return;
+  const precio=Math.round(+$("cgP").value||0),cant=Math.max(1,parseInt($("cgQ").value)||1),d=$("cgD").value.trim()||"Compra",f=$("cgF").value||isoD(new Date());
+  if(!precio)return er("Escribe el precio.");
+  const sel=(document.querySelector('input[name="cg"]:checked')||{}).value;if(!sel)return er("Elige la cuenta.");
+  let c;
+  if(sel==="__nueva"){const otras=cuentasDe(p.code,p.tel);const code=(otras[0]&&otras[0].code)||(p.code&&norm(p.code).length===8?norm(p.code).slice(0,4)+"-"+norm(p.code).slice(4):newCode());
+    const n=$("cgN").value.trim().toUpperCase()||String(p.n||"CLIENTE").toUpperCase();
+    c={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n,nc:(otras[0]&&otras[0].nc)||String(p.n||"").split(" ")[0],tel:(otras[0]&&otras[0].tel)||p.tel||"",code,nota:"",compras:[],abonos:[],creado:today()};
+    if(otras[0]&&otras[0].reg)c.reg=otras[0].reg;DB.clientes.push(c);}
+  else c=DB.clientes.find(x=>x.id===sel);
+  if(p.cta){const old=DB.clientes.find(x=>x.id===p.cta);if(old)old.compras=old.compras.filter(x=>x.ped!==p.num)}
+  c.compras.push({f,d,c:cant,p:precio,ped:p.num});p.cta=c.id;p.monto=precio*cant;
+  saveDraft();renderList();$("cgClose").click();pdRender();toast(`Pedido ${p.num} cargado a ${c.n}. Recuerda publicar.`);
+};
 function pdAbrir(p){
   pdEdit=p||null;pdFoto=p&&p.foto||"";
   $("pdTitle").textContent=p?"✏️ Editar pedido":"🛒 Registrar pedido";$("pdMsg").value="";$("pdErr").hidden=true;
@@ -1166,3 +1215,4 @@ window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.return
 </script>
 </body>
 </html>
+
