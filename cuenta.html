@@ -91,6 +91,10 @@ label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);text-tra
   .band,.meta{padding-left:14px;padding-right:14px}.tots{padding-left:14px;padding-right:14px}.due,.nota{margin-left:14px;margin-right:14px}
 }
 .acts{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.pd{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.pd:last-child{border:0}
+.pd b{font-family:var(--mono);font-size:.95rem}.pd p{margin:2px 0 0;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.pe{flex:none;align-self:flex-start;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pe.pendiente{background:color-mix(in srgb,#C98A00 18%,transparent);color:#9A6400}.pe.entregado{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}.pe.completado{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
 #papers{display:flex;flex-direction:column;gap:22px}
 .sumc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 6px 24px rgba(10,20,40,.08)}
 .sumc span{color:var(--muted);font-size:.92rem}.sumc span b{color:var(--ink)}
@@ -153,10 +157,12 @@ label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);text-tra
   <section id="acct" hidden>
     <div id="sum"></div>
     <div id="papers"></div>
+    <section class="card pedc" id="pedBox" hidden style="margin-top:18px"><h2 style="font:800 1.2rem var(--display);margin:0 0 10px">Mis pedidos</h2><div id="peds"></div></section>
 
     <div class="acts">
       <button class="btn img" id="saveImg">📷 Guardar como imagen</button>
       <a class="btn wa" id="waPay" target="_blank" rel="noopener">Hablar con la tienda por WhatsApp</a>
+      <a class="btn ghost" href="pedido.html">🛒 Hacer un pedido</a>
       <button class="btn ghost" id="out">Salir</button>
     </div>
   </section>
@@ -228,6 +234,8 @@ function papel(acc,i,N,data){
 }
 function mostrar(raw){
   const data=normaliza(raw);CUR=data;const N=data.cuentas.length;
+  const peds=Array.isArray(raw.ped)?raw.ped:[];const EP={pendiente:"🕓 En proceso",entregado:"📦 Entregado",completado:"✅ Completado"};
+  $("pedBox").hidden=!peds.length;$("peds").innerHTML=peds.map(p=>`<div class="pd"><div><b>${esc(p.num)}</b><p>${esc(p.d)}</p><p>${fdate(p.f)?"Pedido el "+fdate(p.f):""}${p.fe?" · entregado el "+fdate(p.fe):""}</p></div><span class="pe ${esc(p.est)}">${EP[p.est]||esc(p.est)}</span></div>`).join("");
   const total=data.cuentas.reduce((a,c)=>a+resumen(c).saldo,0);
   $("sum").innerHTML=N>1?`<div class="sumc"><span>Tienes <b>${N} cuentas</b> con nosotros</span><span>Saldo total<br><strong>${money(Math.max(0,total))}</strong></span></div>`:"";
   $("papers").innerHTML=data.cuentas.map((c,i)=>papel(c,i,N,data)).join("");
@@ -373,3 +381,4 @@ if(start){$("c").value=norm(start).replace(/^(.{4})/,"$1-");entrar(start,true)}
 </script>
 </body>
 </html>
+
