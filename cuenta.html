@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mi cuenta DALACELL</title>
+<meta name="description" content="Consulta tu saldo y tus compras en DALACELL con tu código personal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#141A24; --muted:#5B6576; --line:#DFE3EA;
+  --accent:#0E6BDB; --accent-ink:#FFFFFF; --chip:#E8ECF2; --sale:#C2361F; --ok:#1E7F4E; --tile:#E9EEF6;
+  --hero:#0B1730; --hero-ink:#EEF3FB; --hero-muted:#A9B7CE; --volt:#5FD0FF;
+  --display:"Sora","Segoe UI",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F131A; --surface:#181E28; --ink:#E9EDF3; --muted:#A0AABA; --line:#2A3240;
+  --accent:#4C9BFF; --accent-ink:#06121F; --chip:#212937; --sale:#FF7A63; --ok:#5ED39A; --tile:#202838; --hero:#081022; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F131A; --surface:#181E28; --ink:#E9EDF3; --muted:#A0AABA; --line:#2A3240;
+  --accent:#4C9BFF; --accent-ink:#06121F; --chip:#212937; --sale:#FF7A63; --ok:#5ED39A; --tile:#202838; --hero:#081022; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{background:var(--hero);color:var(--hero-ink);padding:calc(18px + env(safe-area-inset-top,0px)) 0 70px}
+.top a{color:var(--hero-muted);text-decoration:none;font-weight:600;font-size:.88rem}
+.logo{font-family:var(--display);font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:8px;margin-top:14px}
+.logo i{width:24px;height:24px;border-radius:7px;background:var(--volt);display:inline-grid;place-items:center;color:var(--hero);font-style:normal;font-size:.85rem}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,6vw,2.4rem);margin:10px 0 4px;letter-spacing:-.02em;text-wrap:balance}
+.top p{color:var(--hero-muted);margin:0}
+main{margin-top:-48px;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 24px rgba(10,20,40,.08)}
+label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.code{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:700 1.5rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-align:center;text-transform:uppercase}
+.code:focus{border-color:var(--accent);outline:none}
+.check{display:flex;gap:8px;align-items:center;margin:14px 0 4px;font-size:.92rem;color:var(--muted)}
+.check input{width:18px;height:18px}
+.primary{width:100%;border:0;border-radius:14px;padding:15px;background:var(--accent);color:var(--accent-ink);font:700 1.02rem var(--body);cursor:pointer;margin-top:14px}
+.primary:disabled{opacity:.6;cursor:wait}
+.err{background:color-mix(in srgb,var(--sale) 12%,transparent);color:var(--sale);border-radius:10px;padding:10px 12px;font-weight:600;font-size:.92rem;margin:14px 0 0}
+.help{color:var(--muted);font-size:.88rem;margin:16px 0 0}
+.help a{color:var(--accent);font-weight:600}
+.hello{font-family:var(--display);font-weight:700;font-size:1.3rem;margin:0}
+.upd{color:var(--muted);font-size:.84rem;margin:2px 0 0}
+.saldo{margin-top:18px;padding:20px;border-radius:14px;background:var(--tile)}
+.saldo span{display:block;font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.saldo b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,9vw,3rem);font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
+.saldo.cero b{color:var(--ok)}
+.meter{height:10px;border-radius:99px;background:var(--line);margin-top:14px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.meterlbl{font-size:.84rem;color:var(--muted);margin-top:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat span{font-size:.78rem;color:var(--muted);font-weight:600}
+.stat b{display:block;font-family:var(--display);font-size:1.15rem;font-variant-numeric:tabular-nums}
+.nota{margin-top:14px;border-left:3px solid var(--accent);padding:6px 12px;color:var(--ink);background:var(--bg);border-radius:0 10px 10px 0;font-size:.94rem;white-space:pre-wrap}
+h2{font-family:var(--display);font-size:1.15rem;margin:26px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{font:500 .8rem var(--body);color:var(--muted)}
+.list{border-top:1px solid var(--line)}
+.it{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.it>div{min-width:0}
+.it .n{font-weight:600;overflow-wrap:anywhere}
+.it .s{font-size:.84rem;color:var(--muted)}
+.it .v{flex:none;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.it .v.pay{color:var(--ok)}
+.none{color:var(--muted);font-size:.92rem;padding:10px 0}
+.acts{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.wa{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:15px;background:#1FAF5A;color:#fff;font-weight:700}
+.ghost{border:1px solid var(--line);border-radius:12px;padding:12px;background:transparent;color:var(--ink);font:600 .95rem var(--body);cursor:pointer}
+.spin{display:inline-block;width:16px;height:16px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-3px;margin-right:8px}
+@media (prefers-reduced-motion:no-preference){.spin{animation:r .7s linear infinite}@keyframes r{to{transform:rotate(1turn)}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="index.html">← Volver a la tienda</a>
+    <div class="logo"><i>⚡</i><span class="brand">DALACELL</span></div>
+    <h1>Mi cuenta</h1>
+    <p>Consulta tu saldo y lo que has comprado.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <form class="card" id="login" autocomplete="off">
+    <label for="c">Tu código personal</label>
+    <input class="code" id="c" inputmode="text" maxlength="9" placeholder="XXXX-XXXX" autocapitalize="characters" spellcheck="false" aria-describedby="cHelp">
+    <label class="check"><input type="checkbox" id="rem"> Recordar mi código en este teléfono</label>
+    <button class="primary" id="go">Ver mi cuenta</button>
+    <p class="err" id="err" hidden></p>
+    <p class="help" id="cHelp">El código te lo da la tienda por WhatsApp. ¿No lo tienes? <a class="walink" href="https://wa.me/50670477013?text=Hola%2C%20quisiera%20mi%20c%C3%B3digo%20para%20ver%20mi%20cuenta" target="_blank" rel="noopener">Pídelo aquí</a>.</p>
+  </form>
+
+  <section class="card" id="acct" hidden>
+    <p class="hello" id="hello"></p>
+    <p class="upd" id="upd"></p>
+    <div class="saldo" id="saldoBox"><span id="saldoLbl">Saldo pendiente</span><b id="saldo"></b>
+      <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+      <div class="meterlbl" id="barLbl"></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Total de compras</span><b id="tot"></b></div>
+      <div class="stat"><span>Total abonado</span><b id="pag"></b></div>
+    </div>
+    <div class="nota" id="nota" hidden></div>
+
+    <h2>Productos comprados <small id="nCompras"></small></h2>
+    <div class="list" id="compras"></div>
+
+    <h2>Abonos <small id="nAbonos"></small></h2>
+    <div class="list" id="abonos"></div>
+
+    <div class="acts">
+      <a class="wa" id="waPay" target="_blank" rel="noopener">Hablar con la tienda por WhatsApp</a>
+      <button class="ghost" id="out">Salir</button>
+    </div>
+  </section>
+</main>
+
+<script>document.write('<script src="productos.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script>')</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const T=window.TIENDA||{}, D=window.CLIENTES;
+const WA=(T.whatsapp||"50670477013"), MON=T.moneda||"₡";
+document.querySelectorAll(".brand").forEach(e=>e.textContent=T.nombre||"DALACELL");
+$("login").querySelector(".walink").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola, quisiera mi código para ver mi cuenta");
+const money=n=>MON+Math.round(n).toLocaleString("es-CR");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fdate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");if(!m)return esc(s);return new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString("es-CR",{day:"numeric",month:"short",year:"numeric"})};
+const norm=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const KEYR="dalacell-mi-codigo";
+const err=m=>{$("err").textContent=m;$("err").hidden=!m};
+
+async function abrir(code){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode("dalacell:"+norm(code)),"PBKDF2",false,["deriveBits"]);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(D.sal),iterations:D.iter||120000,hash:"SHA-256"},base,384));
+  const id=[...bits.slice(0,12)].map(x=>x.toString(16).padStart(2,"0")).join("");
+  const blob=D.cuentas&&D.cuentas[id];
+  if(!blob)return null;
+  const key=await crypto.subtle.importKey("raw",bits.slice(16,48),"AES-GCM",false,["decrypt"]);
+  const [iv,ct]=blob.split(".");
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(iv)},key,unb64(ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+function mostrar(c){
+  const compras=c.compras||[], abonos=c.abonos||[];
+  const tot=compras.reduce((a,x)=>a+(+x.c||1)*(+x.p||0),0), pag=abonos.reduce((a,x)=>a+(+x.m||0),0), saldo=Math.max(0,tot-pag);
+  const nombre=(c.n||"").trim().split(/\s+/)[0];
+  $("hello").textContent=nombre?"Hola, "+nombre:"Hola";
+  $("upd").textContent=c.act?"Actualizado el "+new Date(c.act).toLocaleDateString("es-CR",{day:"numeric",month:"long",year:"numeric"}):"";
+  $("saldo").textContent=money(saldo);
+  $("saldoBox").classList.toggle("cero",saldo===0);
+  $("saldoLbl").textContent=saldo===0?(tot>0?"¡Estás al día! 🎉":"Saldo"):"Saldo pendiente";
+  const pct=tot>0?Math.min(100,Math.round(pag/tot*100)):0;
+  $("bar").style.width=pct+"%";
+  $("barLbl").textContent=tot>0?"Has pagado el "+pct+"% del total":"";
+  if(pag>tot)$("barLbl").textContent="Tienes un saldo a favor de "+money(pag-tot);
+  $("tot").textContent=money(tot);$("pag").textContent=money(pag);
+  $("nota").hidden=!c.nota;$("nota").textContent=c.nota||"";
+  $("nCompras").textContent=compras.length?compras.length+(compras.length===1?" compra":" compras"):"";
+  $("nAbonos").textContent=abonos.length?abonos.length+(abonos.length===1?" abono":" abonos"):"";
+  const byDate=(a,b)=>String(b.f).localeCompare(String(a.f));
+  $("compras").innerHTML=compras.length?[...compras].sort(byDate).map(x=>{const q=+x.c||1;return`<div class="it"><div><div class="n">${esc(x.d)}</div><div class="s">${fdate(x.f)}${q>1?` · ${q} × ${money(x.p)}`:""}</div></div><div class="v">${money(q*(+x.p||0))}</div></div>`}).join(""):`<div class="none">Todavía no hay compras registradas.</div>`;
+  $("abonos").innerHTML=abonos.length?[...abonos].sort(byDate).map(x=>`<div class="it"><div><div class="n">${x.d?esc(x.d):"Abono"}</div><div class="s">${fdate(x.f)}</div></div><div class="v pay">−${money(x.m)}</div></div>`).join(""):`<div class="none">Todavía no hay abonos registrados.</div>`;
+  const msg=saldo>0?`Hola, soy ${c.n||""}. Quisiera hacer un abono a mi cuenta (saldo ${money(saldo)}).`:`Hola, soy ${c.n||""}. Tengo una consulta sobre mi cuenta.`;
+  $("waPay").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+  $("waPay").textContent=saldo>0?"Quiero abonar por WhatsApp":"Hablar con la tienda por WhatsApp";
+  $("login").hidden=true;$("acct").hidden=false;window.scrollTo(0,0);
+}
+
+let fails=0;
+async function entrar(code,silent){
+  err("");
+  if(!(window.crypto&&crypto.subtle))return err("Este navegador es muy antiguo. Abre la página en Chrome o Safari actualizados.");
+  if(!D||!D.cuentas)return err("Las cuentas todavía no están disponibles. Intenta más tarde o escríbenos por WhatsApp.");
+  if(norm(code).length!==8){if(!silent)err("El código tiene 8 letras y números, por ejemplo: K7RM-4XPA.");return}
+  const b=$("go");b.disabled=true;b.innerHTML='<span class="spin"></span>Buscando tu cuenta…';
+  try{
+    const c=await abrir(code);
+    if(!c){fails++;await new Promise(r=>setTimeout(r,Math.min(4000,fails*700)));err("No encontramos ese código. Revisa que esté bien escrito o escríbenos por WhatsApp.");return}
+    fails=0;
+    try{if($("rem").checked)localStorage.setItem(KEYR,norm(code));else localStorage.removeItem(KEYR)}catch(e){}
+    mostrar(c);
+  }catch(e){err("No pudimos abrir tu cuenta. Intenta de nuevo en un momento.")}
+  finally{b.disabled=false;b.textContent="Ver mi cuenta"}
+}
+
+$("c").addEventListener("input",e=>{const v=norm(e.target.value).slice(0,8);e.target.value=v.length>4?v.slice(0,4)+"-"+v.slice(4):v});
+$("login").onsubmit=e=>{e.preventDefault();entrar($("c").value)};
+$("out").onclick=()=>{try{localStorage.removeItem(KEYR)}catch(e){}$("acct").hidden=true;$("login").hidden=false;$("c").value="";$("rem").checked=false;history.replaceState(null,"",location.pathname);$("c").focus()};
+
+// Código desde el enlace (cuenta.html#XXXX-XXXX) o recordado en este teléfono
+let start=decodeURIComponent(location.hash.slice(1)),saved=null;
+try{saved=localStorage.getItem(KEYR)}catch(e){}
+if(start&&norm(start).length===8){history.replaceState(null,"",location.pathname)}else if(saved){start=saved;$("rem").checked=true}else start="";
+if(start){$("c").value=norm(start).replace(/^(.{4})/,"$1-");entrar(start,true)}
+})();
+</script>
+</body>
+</html>
