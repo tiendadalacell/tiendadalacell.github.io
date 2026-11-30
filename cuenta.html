@@ -215,14 +215,14 @@ function resumen(c){
 const hoy=()=>new Date().toLocaleDateString("es-CR",{day:"2-digit",month:"2-digit",year:"numeric"});
 const actStr=c=>c.act?new Date(c.act).toLocaleDateString("es-CR",{day:"2-digit",month:"2-digit",year:"numeric"}):"—";
 
-const normaliza=c=>({n:c.n||"",act:c.act,cuentas:Array.isArray(c.cuentas)&&c.cuentas.length?c.cuentas:[{t:"",nota:c.nota,compras:c.compras,abonos:c.abonos}]});
+const normaliza=c=>({n:c.n||"",act:c.act,tel:c.tel||"",cuentas:Array.isArray(c.cuentas)&&c.cuentas.length?c.cuentas:[{t:"",nota:c.nota,compras:c.compras,abonos:c.abonos}]});
 function papel(acc,i,N,data){
   const ev=movimientos(acc),{tot,pag,saldo}=resumen(acc),paid=saldo<=0;
   const lab=N>1?`Cuenta ${i+1} de ${N}${acc.t?" · "+acc.t:""}`:(acc.t||"");
   return `<article class="paper" aria-label="Estado de cuenta">
     <div class="band"><div><div class="brand"><i>⚡</i><span>${esc(NAME)}</span></div><small>WhatsApp ${esc(TEL)}</small></div>
       <div class="doc"><b>Estado de cuenta</b><small>Emitido el ${hoy()}</small>${lab?`<span class="ac">${esc(lab)}</span>`:""}</div></div>
-    <div class="meta"><span>Cliente</span><span class="r">Actualizado</span><b>${esc((data.n||"").trim()||"Cliente "+NAME)}</b><b class="r">${actStr(data)}</b></div>
+    <div class="meta"><span>Cliente</span><span class="r">${data.tel?"Teléfono":"Actualizado"}</span><b>${esc((data.n||"").trim()||"Cliente "+NAME)}</b><b class="r">${data.tel?esc(data.tel):actStr(data)}</b></div>
     <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Fecha</th><th>Detalle</th><th class="num">Monto</th><th class="num">Saldo</th></tr></thead><tbody>
     ${ev.length?ev.map(e=>`<tr><td>${fdate(e.f)||"—"}</td><td class="det">${esc(e.d)}</td><td class="num ${e.t==="c"?"cargo":"abono"}">${e.t==="c"?"":"−"}${money(e.m)}</td><td class="num sd">${money(e.s)}</td></tr>`).join(""):`<tr><td colspan="4" style="text-align:center;color:var(--paper-muted)">Sin movimientos todavía.</td></tr>`}
     </tbody></table></div>
@@ -272,9 +272,9 @@ async function dibujar(c,lab){
   if(lab){x.fillStyle="#EEF3FB";x.font=F(600,24);x.fillText(lab,W-P,160)}
   // cliente
   let y=250;x.textAlign="left";x.fillStyle=mut;x.font=F(500,24);x.fillText("Cliente",P,y);
-  x.textAlign="right";x.fillText("Actualizado",W-P,y);
+  x.textAlign="right";x.fillText(c.tel?"Teléfono":"Actualizado",W-P,y);
   y+=44;x.fillStyle=ink;x.font=F(700,32);x.textAlign="left";x.fillText(clip(x,(c.n||"").trim()||"Cliente "+NAME,W-2*P-260),P,y);
-  x.textAlign="right";x.fillText(actStr(c),W-P,y);
+  x.textAlign="right";x.fillText(c.tel||actStr(c),W-P,y);
   y+=46;dash(x,P,y,W-P,line);
   // tabla
   const cx=[P,P+190,W-P-230,W-P];
@@ -317,7 +317,7 @@ $("saveImg").onclick=async()=>{
     const N=CUR.cuentas.length,files=[];
     for(let i=0;i<N;i++){
       const acc=CUR.cuentas[i],lab=N>1?`Cuenta ${i+1} de ${N}`:"";
-      const cv=await dibujar({...acc,n:CUR.n,act:CUR.act},lab);
+      const cv=await dibujar({...acc,n:CUR.n,act:CUR.act,tel:CUR.tel},lab);
       const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
       files.push(new File([blob],"estado-de-cuenta-"+NAME.toLowerCase()+(N>1?"-"+(i+1):"")+".png",{type:"image/png"}));
     }
