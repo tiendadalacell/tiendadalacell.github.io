@@ -31,7 +31,7 @@ h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15}
 .top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px}
 .top h1{font-size:1.2rem;flex:1;min-width:180px}
 .top h1 small{display:block;font:500 .78rem var(--body);color:var(--muted)}
-.atabs{display:flex;gap:6px;background:var(--chip);border-radius:12px;padding:4px;width:100%;max-width:420px}
+.atabs{display:flex;gap:6px;background:var(--chip);border-radius:12px;padding:4px;width:100%;max-width:500px}
 .atabs a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font:600 .92rem var(--body);padding:9px 10px;border-radius:9px;white-space:nowrap}
 .atabs a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 
@@ -113,7 +113,7 @@ body:not(.locked) .gate{display:none}
 <body class="locked">
 <header class="top">
   <div class="wrap">
-    <nav class="atabs" aria-label="Secciones"><a href="admin.html" aria-current="page">📦 Productos</a><a href="admin-clientes.html">👥 Clientes</a></nav>
+    <nav class="atabs" aria-label="Secciones"><a href="admin.html" aria-current="page">📦 Productos</a><a href="admin-clientes.html">👥 Clientes</a><a href="admin-clientes.html#pagos">💰 Pagos</a></nav>
     <h1><span class="brandName">DALACELL</span> · Administrar productos<small id="status">Cambios guardados en este navegador</small></h1>
     <a class="btn ghost" href="catalogo.html" target="_blank" rel="noopener">Ver tienda</a>
     <button class="btn main" id="download">⬇ Descargar productos.js</button>
@@ -446,7 +446,4 @@ loadInitial();renderStore();renderList();renderEditor();
 </script>
 </body>
 </html>
-
-
-
 
