@@ -104,6 +104,15 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .priv{display:block;font-size:.78rem;color:var(--muted)}
 .ref{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:.85rem;color:var(--muted);margin:0}
 .tools{display:flex;gap:8px}.tools select{flex:1}
+.link{background:var(--tile);border:1px dashed var(--accent);border-radius:12px;padding:10px 12px;font-size:.9rem}
+#lList{max-height:44vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px}
+#lList label{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;margin:0;text-transform:none;letter-spacing:0;font-size:.92rem;color:var(--ink);font-weight:500;cursor:pointer}
+#lList label:hover{background:var(--chip)}
+#lList input{width:20px;height:20px;flex:none}
+#lList .lv{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+#lList .ls{display:block;font-size:.78rem;color:var(--muted)}
+.lgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media (max-width:640px){.lgrid{grid-template-columns:1fr}}
 #iText{min-height:140px;font:12px ui-monospace,Menlo,monospace}
 .pend{background:var(--tile);border:2px solid var(--accent);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .pend b{font-family:var(--display);font-size:1.05rem}
@@ -167,6 +176,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
       <button class="btn main" id="newC">+ Nuevo cliente</button>
       <input id="q" type="search" placeholder="Buscar cliente…" aria-label="Buscar cliente">
       <div class="tools"><select id="fil" aria-label="Mostrar"><option value="">Todos</option><option value="debe">Con saldo pendiente</option><option value="ok">Al día</option></select><button class="btn ghost small" id="imp">📥 Importar</button></div>
+      <button class="btn ok" id="lnk">🔗 Ligar registro de un cliente</button>
       <div class="rows" id="rows"></div>
       <div class="sum"><span id="sumN"></span><span>Por cobrar: <b id="sumT"></b></span></div>
     </aside>
@@ -197,6 +207,21 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
   <div class="btns"><label class="btn ghost small" style="margin:0;text-transform:none;letter-spacing:0;font-size:.85rem;color:var(--ink)">📄 O elige el archivo<input type="file" id="iFile" accept=".json,.txt,application/json,text/plain" hidden></label></div>
   <p class="err" id="iErr" hidden></p>
   <div class="btns"><button class="btn main" id="iGo">Importar</button><button class="btn ghost" id="iClose">Cancelar</button></div>
+</div>
+
+<div class="modal" id="lmodal" hidden role="dialog" aria-modal="true" aria-labelledby="lTitle">
+  <h2 id="lTitle">🔗 Ligar registro</h2>
+  <p class="muted">Cuando un cliente se registra en “Mi cuenta”, te llega un WhatsApp con su código. <b>Pega aquí ese mensaje</b> y marca todas sus cuentas.</p>
+  <textarea id="lMsg" placeholder="Pega aquí el mensaje de WhatsApp del cliente…" style="min-height:90px"></textarea>
+  <div class="lgrid">
+    <div><label for="lCode">Código del cliente</label><input id="lCode" placeholder="XXXX-XXXX" style="font:700 1rem ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase"></div>
+    <div><label for="lName">Nombre</label><input id="lName"></div>
+    <div><label for="lTel">WhatsApp</label><input id="lTel" inputmode="tel"></div>
+  </div>
+  <div><label for="lQ">Busca sus cuentas</label><input id="lQ" type="search" placeholder="Ej. Noelia"></div>
+  <div id="lList"></div>
+  <p class="err" id="lErr" hidden></p>
+  <div class="btns"><button class="btn main" id="lGo">Ligar cuentas</button><button class="btn ghost" id="lClose">Cancelar</button></div>
 </div>
 
 <div class="toast" id="toast" hidden></div>
@@ -249,6 +274,7 @@ async function clientKey(code,sal){
 // --- Estado
 let MK=null, MSAL=null, DB=null, cur=null, dirty=false;
 // DB = {sal, clientes:[{id,n (solo dueño),nc (lo ve el cliente),ref (solo dueño),tel,code,nota,compras:[{f,d,c,p,ni}],abonos:[{f,m,d,ni}],creado}]}  ni = nota solo para el dueño
+const compartidas=c=>DB.clientes.filter(x=>norm(x.code)===norm(c.code)).length;
 const totals=c=>{const t=(c.compras||[]).reduce((a,x)=>a+(+x.c||1)*(+x.p||0),0),p=(c.abonos||[]).reduce((a,x)=>a+(+x.m||0),0);return{t,p,s:t-p}};
 async function saveDraft(){
   dirty=true;setStatus();
@@ -261,7 +287,7 @@ function renderList(){
   const q=$("q").value.trim().toLowerCase();
   const fil=$("fil").value;
   const list=DB.clientes.filter(c=>(!q||[c.n,c.nc,c.tel,c.ref,c.code].join(" ").toLowerCase().includes(q))&&(!fil||(fil==="debe")===(totals(c).s>0))).sort((a,b)=>a.n.localeCompare(b.n,"es"));
-  $("rows").innerHTML=list.length?list.map(c=>{const{s}=totals(c);return`<button class="row" data-id="${c.id}" aria-current="${cur&&cur.id===c.id}"><div style="min-width:0"><div class="n">${esc(c.n||"Sin nombre")}</div><div class="s">${esc(c.nc||c.tel||c.code)}</div></div><div class="v ${s<=0?"zero":""}">${s<=0?"Al día":money(s)}</div></button>`}).join(""):`<p class="muted" style="padding:10px">${q?"Ningún cliente coincide.":"Todavía no hay clientes."}</p>`;
+  $("rows").innerHTML=list.length?list.map(c=>{const{s}=totals(c);return`<button class="row" data-id="${c.id}" aria-current="${cur&&cur.id===c.id}"><div style="min-width:0"><div class="n">${esc(c.n||"Sin nombre")}</div><div class="s">${esc(c.nc||c.tel||c.code)}${compartidas(c)>1?` · 🔗 ${compartidas(c)} cuentas`:""}</div></div><div class="v ${s<=0?"zero":""}">${s<=0?"Al día":money(s)}</div></button>`}).join(""):`<p class="muted" style="padding:10px">${q?"Ningún cliente coincide.":"Todavía no hay clientes."}</p>`;
   const all=DB.clientes.reduce((a,c)=>a+Math.max(0,totals(c).s),0);
   $("sumN").textContent=DB.clientes.length+(DB.clientes.length===1?" cliente":" clientes");$("sumT").textContent=money(all);
 }
@@ -291,6 +317,7 @@ function renderEditor(){
       <button class="btn small" id="eCopy">📋 Copiar</button>
       <button class="btn ok small" id="eSend">Enviar por WhatsApp</button>
       <button class="btn ghost small" id="eNew">Cambiar código</button></div>
+    ${compartidas(c)>1?`<p class="link" style="margin-top:8px">🔗 Este código está ligado a <b>${compartidas(c)} cuentas</b>. El cliente las ve todas juntas.</p>`:""}
     <p class="muted" style="margin-top:6px">Solo quien tenga este código ve la cuenta. Si el cliente lo pierde o se lo pasa a otra persona, toca <b>Cambiar código</b> y publica.</p></div>
   <div class="kpis">
     <div class="kpi"><span>Compras</span><b>${money(t)}</b></div>
@@ -359,10 +386,14 @@ $("publish").onclick=async()=>{
   $("scrim").hidden=$("modal").hidden=false;$("mSteps").hidden=true;$("mTitle").textContent="Preparando…";
   try{
     const act=new Date().toISOString(), cuentas={};
-    for(let i=0;i<DB.clientes.length;i++){
-      const c=DB.clientes[i];$("mWork").textContent=`Protegiendo cuenta ${i+1} de ${DB.clientes.length}…`;
-      const k=await clientKey(c.code,DB.sal);
-      cuentas[k.id]=await aesEnc(k.key,{n:c.nc||"",nota:c.nota||"",compras:c.compras.map(x=>({f:x.f,d:x.d,c:x.c,p:x.p})),abonos:c.abonos.map(x=>({f:x.f,m:x.m,d:x.d})),act});
+    const grupos=new Map();DB.clientes.forEach(c=>{const k=norm(c.code);if(!grupos.has(k))grupos.set(k,[]);grupos.get(k).push(c)});
+    let i=0;
+    for(const lista of grupos.values()){
+      i++;$("mWork").textContent=`Protegiendo cuenta ${i} de ${grupos.size}…`;
+      const k=await clientKey(lista[0].code,DB.sal);
+      const acc=lista.map(c=>({t:(c.compras[0]&&c.compras[0].d&&c.compras[0].d!=="Compra"&&c.compras.length===1)?c.compras[0].d:"",nota:c.nota||"",compras:c.compras.map(x=>({f:x.f,d:x.d,c:x.c,p:x.p})),abonos:c.abonos.map(x=>({f:x.f,m:x.m,d:x.d}))}));
+      const nombre=((lista.find(c=>String(c.nc||"").trim())||{}).nc)||"";
+      cuentas[k.id]=await aesEnc(k.key,lista.length===1?{n:nombre,nota:acc[0].nota,compras:acc[0].compras,abonos:acc[0].abonos,act}:{n:nombre,cuentas:acc,act});
     }
     const maestro={sal:MSAL,d:await aesEnc(MK,DB,true)};
     const out={v:1,iter:ITER,sal:DB.sal,actualizado:act,cuentas,maestro};
@@ -380,14 +411,47 @@ $("publish").onclick=async()=>{
 };
 $("mCopy").onclick=()=>copy(fileText,"Archivo copiado. Ahora abre GitHub.");
 $("mDown").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([fileText],{type:"text/javascript"}));a.download="clientes.js";document.body.appendChild(a);a.click();a.remove()};
-$("mClose").onclick=()=>{$("modal").hidden=true;$("scrim").hidden=$("imodal").hidden};
-$("scrim").onclick=()=>{$("scrim").hidden=$("modal").hidden=$("imodal").hidden=true};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("modal").hidden)$("mClose").click();if(!$("imodal").hidden)$("iClose").click()}});
+$("mClose").onclick=()=>{$("modal").hidden=true;$("scrim").hidden=$("imodal").hidden&&$("lmodal").hidden};
+$("scrim").onclick=()=>{$("scrim").hidden=$("modal").hidden=$("imodal").hidden=$("lmodal").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("modal").hidden)$("mClose").click();if(!$("imodal").hidden)$("iClose").click();if(!$("lmodal").hidden)$("lClose").click()}});
+
+// --- Ligar registro (un código para varias cuentas)
+const lErr=m=>{$("lErr").textContent=m;$("lErr").hidden=!m};
+let lSel=new Set();
+function lRender(){
+  const q=$("lQ").value.trim().toLowerCase();
+  const code=norm($("lCode").value);
+  const list=DB.clientes.filter(c=>lSel.has(c.id)||(q&&[c.n,c.nc,c.ref].join(" ").toLowerCase().includes(q))).sort((a,b)=>(lSel.has(b.id)-lSel.has(a.id))||a.n.localeCompare(b.n,"es"));
+  $("lList").innerHTML=list.length?list.map(c=>{const{s}=totals(c);const ya=code.length===8&&norm(c.code)===code;return`<label><input type="checkbox" data-id="${c.id}" ${lSel.has(c.id)?"checked":""}><span style="min-width:0"><b>${esc(c.n)}</b><span class="ls">${esc(c.nc||"")}${ya?" · ya ligada":""}</span></span><span class="lv">${s<=0?"Al día":money(s)}</span></label>`}).join(""):`<p class="muted" style="padding:10px">${q?"Ninguna cuenta coincide.":"Escribe el nombre para buscar sus cuentas."}</p>`;
+  $("lGo").textContent=lSel.size?`Ligar ${lSel.size} ${lSel.size===1?"cuenta":"cuentas"}`:"Ligar cuentas";
+}
+function lParse(){
+  const t=$("lMsg").value;
+  const m=t.match(/c[oó]digo[^A-Za-z0-9]*([A-Za-z0-9]{4}-?[A-Za-z0-9]{4})/i);if(m)$("lCode").value=norm(m[1]).replace(/^(.{4})/,"$1-");
+  const n=t.match(/nombre\s*:\s*(.+)/i);if(n){$("lName").value=n[1].trim();if(!$("lQ").value)$("lQ").value=n[1].trim().split(/\s+/)[0]}
+  const w=t.match(/whatsapp\s*:\s*([+\d][\d \-]{6,})/i);if(w)$("lTel").value=w[1].trim();
+  lRender();
+}
+$("lnk").onclick=()=>{lErr("");lSel=new Set();["lMsg","lCode","lName","lTel","lQ"].forEach(i=>$(i).value="");lRender();$("scrim").hidden=$("lmodal").hidden=false;setTimeout(()=>$("lMsg").focus(),30)};
+$("lClose").onclick=()=>{$("lmodal").hidden=true;$("scrim").hidden=$("modal").hidden&&$("imodal").hidden};
+$("lMsg").oninput=lParse;$("lQ").oninput=lRender;
+$("lCode").oninput=e=>{const v=norm(e.target.value).slice(0,8);e.target.value=v.length>4?v.slice(0,4)+"-"+v.slice(4):v;lRender()};
+$("lList").onchange=e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?lSel.add(id):lSel.delete(id);$("lGo").textContent=lSel.size?`Ligar ${lSel.size} ${lSel.size===1?"cuenta":"cuentas"}`:"Ligar cuentas"};
+$("lGo").onclick=()=>{
+  lErr("");const code=norm($("lCode").value);
+  if(code.length!==8)return lErr("Falta el código del cliente (8 letras y números). Pega su mensaje de WhatsApp o escríbelo.");
+  if(!lSel.size)return lErr("Marca al menos una cuenta del cliente.");
+  const nice=code.slice(0,4)+"-"+code.slice(4),nom=$("lName").value.trim(),tel=$("lTel").value.trim();
+  const otros=DB.clientes.filter(c=>norm(c.code)===code&&!lSel.has(c.id));
+  DB.clientes.forEach(c=>{if(lSel.has(c.id)){c.code=nice;if(nom)c.nc=nom;if(tel)c.tel=tel}});
+  saveDraft();renderList();if(cur)renderEditor();$("lClose").click();
+  toast(`Listo: ${lSel.size+otros.length} ${lSel.size+otros.length===1?"cuenta ligada":"cuentas ligadas"} al código ${nice}. Ahora toca ⬆ Publicar cambios.`);
+};
 
 // --- Importar
 const iErr=m=>{$("iErr").textContent=m;$("iErr").hidden=!m};
 $("imp").onclick=()=>{iErr("");$("iText").value="";$("scrim").hidden=$("imodal").hidden=false;setTimeout(()=>$("iText").focus(),30)};
-$("iClose").onclick=()=>{$("imodal").hidden=true;$("scrim").hidden=$("modal").hidden};
+$("iClose").onclick=()=>{$("imodal").hidden=true;$("scrim").hidden=$("modal").hidden&&$("lmodal").hidden};
 $("iFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("iText").value=r.result};r.readAsText(f);e.target.value=""};
 $("iGo").onclick=()=>{
   iErr("");let d;const raw=$("iText").value.trim();
