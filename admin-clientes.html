@@ -156,8 +156,14 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .ptbl .n{text-align:right;white-space:nowrap}
 .ptbl .g{color:var(--ok);font-weight:700}
 .ptbl tr.tot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0}
-.pscroll{max-height:60vh;overflow:auto}
+.pscroll{max-height:60vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.pscroll .ptbl{min-width:520px}
 .pnote{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.pver{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
+.pchk{display:flex;align-items:center;gap:8px;margin:0 0 0 auto;text-transform:none;letter-spacing:0;font-size:.88rem;color:var(--ink);font-weight:500}
+.pchk input{width:18px;height:18px}
+.rtit{font:800 1.2rem var(--display);margin:0}
+.rtit small{font:500 .9rem var(--body);color:var(--muted)}
 .pagos>*,.pk>div,.pf>div,.pres>div{min-width:0}
 .pk b{font-size:clamp(1.02rem,4.4vw,1.45rem);overflow-wrap:anywhere}
 .pagos .panel{overflow:hidden}
@@ -246,6 +252,8 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
         <div class="pdates"><div><label for="pDe">Desde</label><input type="date" id="pDe"></div><div><label for="pA">Hasta</label><input type="date" id="pA"></div></div>
       </div>
     </div>
+    <div class="pver"><span>Ver:</span><div class="pchips" id="pVer" style="margin:0"><button data-v="todo" aria-pressed="true">Todo</button><button data-v="saldos">Saldos</button><button data-v="abonos">Solo abonos</button></div>
+      <label class="pchk"><input type="checkbox" id="pSoloPer" checked> Solo cuentas que abonaron en el periodo</label></div>
     <div id="pRes"></div>
   </div>
 </div>
@@ -702,7 +710,7 @@ $("aClose").onclick=()=>{if(!$("aCola").hidden){$("aCola").hidden=true;$("aLista
 $("abn").onclick=()=>{let t=null;try{t=localStorage.getItem(TPLK)}catch(_){}$("aTpl").value=t||TPL_DEF;aSel.clear();$("aCola").hidden=true;$("aLista").hidden=false;$("aGo").hidden=false;$("aClose").textContent="Cerrar";aRender();$("scrim").hidden=$("amodal").hidden=false};
 
 // --- Pestaña Pagos: totales, buscador por nombre y por periodo
-let pR="mes";
+let pR="mes",pVer="todo";
 function pRangoPreset(r){const d=new Date(),y=d.getFullYear(),m=d.getMonth();
   if(r==="todo")return["",""];if(r==="mes")return[isoD(new Date(y,m,1)),isoD(d)];if(r==="mesant")return[isoD(new Date(y,m-1,1)),isoD(new Date(y,m,0))];if(r==="anio")return[isoD(new Date(y,0,1)),isoD(d)];
   const a=new Date(d);a.setDate(a.getDate()-(+r-1));return[isoD(a),isoD(d)]}
@@ -710,26 +718,42 @@ function pSetPreset(r){pR=r;const[a,b]=pRangoPreset(r);$("pDe").value=a;$("pA").
 $("pChips").onclick=e=>{const b=e.target.closest("button");if(b)pSetPreset(b.dataset.r)};
 $("pDe").onchange=$("pA").onchange=()=>{pR="";document.querySelectorAll("#pChips button").forEach(x=>x.setAttribute("aria-pressed","false"));pRender()};
 $("pqN").oninput=()=>pRender();
+$("pVer").onclick=e=>{const b=e.target.closest("button");if(!b)return;pVer=b.dataset.v;document.querySelectorAll("#pVer button").forEach(x=>x.setAttribute("aria-pressed",x===b));pRender()};
+$("pSoloPer").onchange=()=>pRender();
 const mesNom=k=>{const[y,m]=k.split("-");return new Date(+y,+m-1,1).toLocaleDateString("es-CR",{month:"long",year:"numeric"})};
 function pRender(){
   if($("pagos").hidden||!DB)return;
   const all=DB.clientes;let vend=0,abo=0,nAb=0,deuda=0,nDeuda=0,nCanc=0;
   all.forEach(c=>{const t=totals(c);vend+=t.t;abo+=t.p;nAb+=(c.abonos||[]).length;if(t.s>0){deuda+=t.s;nDeuda++}else nCanc++});
   $("pK").innerHTML=`<div><span>Total vendido</span><b>${money(vend)}</b><small>${all.length} cuentas</small></div><div><span>Total abonado</span><b>${money(abo)}</b><small>${nAb.toLocaleString("es-CR")} abonos dados</small></div><div class="hi"><span>Saldo por cobrar</span><b>${money(deuda)}</b><small>${nDeuda} cuentas con saldo</small></div><div><span>Cuentas al día</span><b>${nCanc}</b><small>${all.length?Math.round(abo/vend*100):0}% del total ya pagado</small></div>`;
-  const q=$("pqN").value.trim().toLowerCase(),de=$("pDe").value,a=$("pA").value;
+  const q=$("pqN").value.trim().toLowerCase(),de=$("pDe").value,a=$("pA").value,ver=pVer;
+  const enPer=f=>f&&(!de||f>=de)&&(!a||f<=a);
+  const conPer=!!(de||a);
   const sel=all.filter(c=>!q||[c.n,c.nc,c.tel,c.code].join(" ").toLowerCase().includes(q));
-  const rows=[];let sinF=0;
-  sel.forEach(c=>(c.abonos||[]).forEach(x=>{if(!x.f){if(!de&&!a)sinF++;return}if((!de||x.f>=de)&&(!a||x.f<=a))rows.push({c,x})}));
+  const rows=[];let sinF=0;const perCta=new Map();
+  sel.forEach(c=>(c.abonos||[]).forEach(x=>{if(!x.f){if(!conPer)sinF++;return}if(enPer(x.f)){rows.push({c,x});perCta.set(c.id,(perCta.get(c.id)||0)+(+x.m||0))}}));
   rows.sort((p,q2)=>q2.x.f.localeCompare(p.x.f)||p.c.n.localeCompare(q2.c.n,"es"));
-  const sum=rows.reduce((s2,r)=>s2+(+r.x.m||0),0),quien=new Set(rows.map(r=>r.c.id)).size;
+  const sumPer=rows.reduce((s2,r)=>s2+(+r.x.m||0),0);
+  // totales de la selección (vendido, abonado y saldo de esas cuentas)
+  let sv=0,sa=0,sna=0,ss=0,sns=0;sel.forEach(c=>{const t=totals(c);sv+=t.t;sa+=t.p;sna+=(c.abonos||[]).length;if(t.s>0){ss+=t.s;sns++}});
+  const per=conPer?`del ${de?fLarga(de):"inicio"} al ${a?fLarga(a):"hoy"}`:"de todo el tiempo";
+  const quien=q?`“${esc($("pqN").value.trim())}”`:"todas las cuentas";
   const meses={};rows.forEach(r=>{const k=r.x.f.slice(0,7);(meses[k]=meses[k]||{n:0,m:0});meses[k].n++;meses[k].m+=+r.x.m||0});
-  const per=de||a?`del ${de?fLarga(de):"inicio"} al ${a?fLarga(a):"hoy"}`:"de todo el tiempo";
+  const soloPer=$("pSoloPer").checked&&conPer;
+  const ctas=sel.filter(c=>!soloPer||perCta.has(c.id)).sort((x,y)=>(perCta.get(y.id)||0)-(perCta.get(x.id)||0)||totals(y).s-totals(x).s);
   const MAX=400;
-  const tCli=q?`<div class="panel"><h3>Cuentas que coinciden <small>${sel.length}</small></h3><div class="pscroll"><table class="ptbl"><thead><tr><th>Cuenta</th><th class="n">Vendido</th><th class="n">Abonado</th><th class="n">Saldo</th></tr></thead><tbody>${sel.map(c=>{const t=totals(c);return`<tr><td><b>${esc(c.n)}</b>${c.nc?`<br><small class="muted">${esc(c.nc)}</small>`:""}</td><td class="n">${money(t.t)}</td><td class="n g">${money(t.p)}</td><td class="n">${t.s<=0?"Al día":money(t.s)}</td></tr>`}).join("")}${sel.length>1?(()=>{const T=sel.reduce((o,c)=>{const t=totals(c);o.t+=t.t;o.p+=t.p;o.s+=Math.max(0,t.s);return o},{t:0,p:0,s:0});return`<tr class="tot"><td>Total</td><td class="n">${money(T.t)}</td><td class="n">${money(T.p)}</td><td class="n">${money(T.s)}</td></tr>`})():""}</tbody></table></div></div>`:"";
-  const tMes=Object.keys(meses).length>1?`<div class="panel"><h3>Por mes</h3><div class="pscroll" style="max-height:40vh"><table class="ptbl"><thead><tr><th>Mes</th><th class="n">Abonos</th><th class="n">Monto</th></tr></thead><tbody>${Object.keys(meses).sort().reverse().map(k=>`<tr><td>${mesNom(k)}</td><td class="n">${meses[k].n}</td><td class="n g">${money(meses[k].m)}</td></tr>`).join("")}</tbody></table></div></div>`:"";
-  $("pRes").innerHTML=`<div class="pk"><div class="hi"><span>Abonos ${per}</span><b>${money(sum)}</b><small>${rows.length} abono${rows.length===1?"":"s"}${q?` de “${esc($("pqN").value.trim())}”`:""}</small></div><div><span>Cuentas que pagaron</span><b>${quien}</b><small>en ese periodo</small></div></div>
-  <div class="pres">${tCli||tMes?`<div style="display:flex;flex-direction:column;gap:16px">${tCli}${tMes}</div>`:""}
-  <div class="panel" ${tCli||tMes?"":'style="grid-column:1/-1"'}><h3>Abonos <small>${rows.length}</small></h3>${rows.length?`<div class="pscroll"><table class="ptbl"><thead><tr><th>Fecha</th><th>Cliente</th><th class="n">Abono</th><th class="n">Saldo hoy</th></tr></thead><tbody>${rows.slice(0,MAX).map(r=>`<tr><td>${fLarga(r.x.f)}</td><td>${esc(r.c.n)}${r.x.d?`<br><small class="muted">${esc(r.x.d)}</small>`:""}</td><td class="n g">${money(r.x.m)}</td><td class="n">${money(Math.max(0,totals(r.c).s))}</td></tr>`).join("")}<tr class="tot"><td colspan="2">Total</td><td class="n">${money(sum)}</td><td></td></tr></tbody></table></div>${rows.length>MAX?`<p class="pnote">Se muestran los ${MAX} más recientes. Elige un periodo más corto para ver todos.</p>`:""}`:`<p class="muted">No hay abonos ${per}${q?" para ese nombre":""}.</p>`}${sinF?`<p class="pnote">${sinF} abonos no tienen fecha en el Excel y no salen en esta lista (sí cuentan en los totales de arriba).</p>`:""}</div></div>`;
+  const kpis=`<p class="rtit">Resultados <small>· ${quien} · abonos ${per}</small></p>
+  <div class="pk">
+    ${ver!=="abonos"?`<div><span>Vendido</span><b>${money(sv)}</b><small>${sel.length} cuenta${sel.length===1?"":"s"}</small></div>
+    <div><span>Abonado (total)</span><b>${money(sa)}</b><small>${sna.toLocaleString("es-CR")} abonos</small></div>
+    <div class="hi"><span>Saldo</span><b>${money(ss)}</b><small>${sns} cuenta${sns===1?"":"s"} con saldo</small></div>`:""}
+    <div class="hi"><span>Abonos ${conPer?"en el periodo":"(todos)"}</span><b>${money(sumPer)}</b><small>${rows.length} abono${rows.length===1?"":"s"} · ${perCta.size} cuenta${perCta.size===1?"":"s"}</small></div>
+  </div>`;
+  const tCtas=ver==="abonos"?"":`<div class="panel"><h3>Cuentas y saldos <small>${ctas.length}</small></h3>${ctas.length?`<div class="pscroll"><table class="ptbl"><thead><tr><th>Cuenta</th><th class="n">Vendido</th><th class="n">Abonado</th><th class="n">Saldo</th>${conPer?'<th class="n">En el periodo</th>':""}</tr></thead><tbody>${ctas.slice(0,MAX).map(c=>{const t=totals(c);return`<tr><td><b>${esc(c.n)}</b>${c.nc?`<br><small class="muted">${esc(c.nc)}</small>`:""}</td><td class="n">${money(t.t)}</td><td class="n g">${money(t.p)}</td><td class="n">${t.s<=0?"Al día":money(t.s)}</td>${conPer?`<td class="n g">${perCta.get(c.id)?money(perCta.get(c.id)):"—"}</td>`:""}</tr>`}).join("")}${(()=>{const T=ctas.reduce((o,c)=>{const t=totals(c);o.t+=t.t;o.p+=t.p;o.s+=Math.max(0,t.s);o.x+=perCta.get(c.id)||0;return o},{t:0,p:0,s:0,x:0});return`<tr class="tot"><td>Total</td><td class="n">${money(T.t)}</td><td class="n">${money(T.p)}</td><td class="n">${money(T.s)}</td>${conPer?`<td class="n">${money(T.x)}</td>`:""}</tr>`})()}</tbody></table></div>`:`<p class="muted">Ninguna cuenta ${soloPer?"abonó en este periodo":"coincide"}.</p>`}</div>`;
+  const tAb=ver==="saldos"?"":`<div class="panel"><h3>Abonos <small>${rows.length}</small></h3>${rows.length?`<div class="pscroll"><table class="ptbl"><thead><tr><th>Fecha</th><th>Cliente</th><th class="n">Abono</th><th class="n">Saldo hoy</th></tr></thead><tbody>${rows.slice(0,MAX).map(r=>`<tr><td>${fLarga(r.x.f)}</td><td>${esc(r.c.n)}${r.x.d?`<br><small class="muted">${esc(r.x.d)}</small>`:""}</td><td class="n g">${money(r.x.m)}</td><td class="n">${money(Math.max(0,totals(r.c).s))}</td></tr>`).join("")}<tr class="tot"><td colspan="2">Total</td><td class="n">${money(sumPer)}</td><td></td></tr></tbody></table></div>${rows.length>MAX?`<p class="pnote">Se muestran los ${MAX} más recientes. Elige un periodo más corto para ver todos.</p>`:""}`:`<p class="muted">No hay abonos ${per}.</p>`}${sinF?`<p class="pnote">${sinF} abonos no tienen fecha en el Excel y no salen en esta lista (sí cuentan en “Abonado”).</p>`:""}</div>`;
+  const tMes=ver!=="saldos"&&Object.keys(meses).length>1?`<div class="panel"><h3>Abonos por mes</h3><div class="pscroll" style="max-height:40vh"><table class="ptbl"><thead><tr><th>Mes</th><th class="n">Abonos</th><th class="n">Monto</th></tr></thead><tbody>${Object.keys(meses).sort().reverse().map(k=>`<tr><td>${mesNom(k)}</td><td class="n">${meses[k].n}</td><td class="n g">${money(meses[k].m)}</td></tr>`).join("")}</tbody></table></div></div>`:"";
+  const cols=[tCtas,tAb].filter(Boolean);
+  $("pRes").innerHTML=kpis+`<div style="display:flex;flex-direction:column;gap:16px;margin-top:16px">${cols.join("")}</div>${tMes?`<div style="margin-top:16px">${tMes}</div>`:""}`;
 }
 function vista(){
   const pag=location.hash==="#pagos";
@@ -846,4 +870,3 @@ window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.return
 </script>
 </body>
 </html>
-
