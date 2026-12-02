@@ -169,6 +169,8 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .cofotos{display:flex;gap:8px;flex-wrap:wrap}.cofotos img{width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#f3f5f8}
 .comsgs{display:flex;flex-direction:column;gap:6px}.comsgs div{background:#f3f5f8;border-radius:12px;padding:8px 10px;max-width:85%;white-space:pre-wrap}.comsgs div.yo{background:#e0edff;align-self:flex-end}.comsgs small{display:block;color:var(--muted,#777);font-size:.72rem}
 .coresp textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px;font:inherit;background:var(--bg)}.coresp .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.cores{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;background:#fbfcfe}.coapl{display:flex;flex-direction:column;gap:6px;background:#f3f8ff;border-radius:12px;padding:10px}.coapl .btns{display:flex;gap:6px}
+.coit.ab{border-left:5px solid #1a7f37}.coit.ab.listo{opacity:.8}.coit.rechazado{border-left-color:#e5484d;opacity:.7}.coest.rechazado{background:#fde2e1;color:#b42318}
 .raros{border:2px solid #e5484d;background:#fff5f5;margin-bottom:14px}.raros h3{margin:0 0 6px;font:800 1.1rem var(--display);color:#b42318}.raros table input{max-width:170px}
 .fpbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.fpbar .pchips{margin:0}
 .pdates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -450,7 +452,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
     <div class="panel" id="coBox" style="margin-top:18px">
       <div class="ctop" style="margin:0 0 10px"><h3 style="margin:0;font:800 1.2rem var(--display)">👥 Pedidos y consultas de colaboradores</h3><div class="btns" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost small" id="coAct">🔄 Actualizar</button><button type="button" class="btn main small" id="coGest">⚙️ Colaboradores</button></div></div>
       <div id="coGestBox" hidden></div>
-      <div class="pchips" id="coEst"><button data-e="nuevo" aria-pressed="true">🆕 Nuevos <small></small></button><button data-e="respondido">💬 Respondidos <small></small></button><button data-e="listo">✅ Resueltos <small></small></button><button data-e="">Todos <small></small></button></div>
+      <div class="pchips" id="coEst"><button data-e="abonos">💵 Abonos <small></small></button><button data-e="nuevo" aria-pressed="true">🆕 Nuevos <small></small></button><button data-e="respondido">💬 Respondidos <small></small></button><button data-e="listo">✅ Resueltos <small></small></button><button data-e="">Todos <small></small></button></div>
       <div id="coList"></div>
     </div>
   </div>
@@ -2157,7 +2159,7 @@ window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.return
 (async()=>{try{const s=JSON.parse(sget(sessionStorage,SKEY)||"null");if(s&&s.s===pickSal()){MSAL=s.s;await start(unb64(s.k));return}}catch(e){}
   setTimeout(()=>$("gPass").focus(),50)})();
 // --- 👥 Colaboradores: pedidos y consultas que mandan desde colaborador.html
-const CO_EST={nuevo:"🆕 Nuevo",respondido:"💬 Respondido",listo:"✅ Resuelto"};
+const CO_EST={nuevo:"🆕 Nuevo",respondido:"💬 Respondido",listo:"✅ Resuelto"},CO_ESTA={nuevo:"🕓 Por aplicar",respondido:"🕓 Por aplicar",listo:"✅ Aplicado",rechazado:"✖ Rechazado"};
 let coItems=[],coFiltro="nuevo",coCargando=false;
 const coLista=()=>(DB.colabs=DB.colabs||[]);
 const coTok=()=>(window.GHPUB&&GHPUB.tok())||"";
@@ -2202,13 +2204,32 @@ async function coCargar(){
   for(const c of l){try{const K=await coKey(c);const d=await COLAB.cargar(c.id,K,t);d.items.forEach(it=>out.push({c,it}))}catch(err){out.push({c,err:err.txt||"No se pudo leer"})}}
   coItems=out;coCargando=false;$("coAct").disabled=false;$("coAct").textContent="🔄 Actualizar";coRender();
 }
+let coCtasMap=new Map();
+function coSugerir(cn){const q=String(cn||"").trim().toUpperCase();if(!q)return"";const ks=[...coCtasMap.keys()];
+  return ks.find(k=>k.slice(3).toUpperCase().replace(" (PRÉSTAMO)","")===q)||ks.find(k=>k.toUpperCase().includes(q))||ks.find(k=>q.includes(k.slice(3).toUpperCase().replace(" (PRÉSTAMO)","")))||""}
+function coResAbonos(ok){const mes=isoD(new Date()).slice(0,7),ab=ok.filter(x=>x.it.tipo==="abono"&&x.it.est!=="rechazado");if(!ab.length)return"";
+  const por=new Map();ab.forEach(({c,it})=>{const o=por.get(c)||{s:0,e:0,p:0,pm:0};if(String(it.fa).slice(0,7)===mes){if(it.fp==="SINPE")o.s+=it.m;else o.e+=it.m}if(it.est!=="listo"){o.p++;o.pm+=it.m}por.set(c,o)});
+  return`<div class="cores"><b>💵 Abonos recibidos por colaboradores · este mes</b><table class="ptbl"><thead><tr><th>Colaborador</th><th class="n">📱 SINPE</th><th class="n">💵 Efectivo</th><th class="n">Total</th><th class="n">Por aplicar</th></tr></thead><tbody>${[...por].map(([c,o])=>`<tr><td><b>${esc(c.n)}</b></td><td class="n">${money(o.s)}</td><td class="n">${money(o.e)}</td><td class="n"><b>${money(o.s+o.e)}</b></td><td class="n">${o.p?`<b style="color:#b42318">${o.p} · ${money(o.pm)}</b>`:"✓"}</td></tr>`).join("")}</tbody></table><p class="pnote" style="margin:4px 0 0">El efectivo lo tiene el colaborador hasta que se lo entregue.</p></div>`}
+function coAbonoCard(c,it,t){const est=it.est||"nuevo",fa=String(it.fa||"").split("-").reverse().join("/");
+  return`<article class="coit ab ${est}"><div class="top"><div><span class="cotipo">💵 Abono</span> <b>registrado por ${esc(c.n)}</b><div class="meta">Registrado ${coFH(it.f)}</div></div><span class="coest ${est}">${CO_ESTA[est]||est}</span></div>
+    <div class="cogrid"><div><span>De quién es</span><b>${esc(it.cn)}</b></div><div><span>Monto</span><b style="font-size:1.15rem">${money(it.m)}</b></div><div><span>Cómo pagó</span><b>${fpTag({fp:it.fp})||esc(it.fp||"—")}</b></div><div><span>Fecha del abono</span><b>${fa}</b></div>${it.tel?`<div><span>Teléfono</span><b>${t?`<a target="_blank" rel="noopener" href="https://wa.me/506${t}">${t.slice(0,4)}-${t.slice(4)}</a>`:esc(it.tel)}</b></div>`:""}</div>
+    ${it.d?`<div class="desc">📝 ${esc(it.d)}</div>`:""}
+    ${(it.fotos||[]).length?`<div class="cofotos">${it.fotos.map(f=>`<img alt="Comprobante" data-cof="${c.id}|${f}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`).join("")}</div>`:""}
+    ${(it.msgs||[]).length?`<div class="comsgs">${it.msgs.map(m=>`<div class="${m.de==="admin"?"yo":""}"><small>${m.de==="admin"?"Tú":esc(c.n)} · ${coFH(m.f)}</small>${esc(m.t)}</div>`).join("")}</div>`:""}
+    ${est==="listo"?`<p style="margin:0">✅ Aplicado a <b>${esc((it.ap&&it.ap.n)||"")}</b>${it.ap&&it.ap.f?" el "+coFH(it.ap.f):""}</p>`:est==="rechazado"?"":`<form class="coapl" data-coap="${c.id}|${it.id}"><label>Aplicar a la cuenta</label><input list="coCtas" value="${esc(coSugerir(it.cn))}" placeholder="Escriba el nombre de la cuenta…"><div class="btns"><button class="btn ok small">✅ Aplicar abono de ${money(it.m)}</button></div></form>`}
+    <form class="coresp" data-cor="${c.id}|${it.id}"><textarea placeholder="Mensaje para ${esc(c.n)} (opcional)…" rows="1"></textarea><div class="btns"><button class="btn main small">💬 Responder</button>${est!=="listo"&&est!=="rechazado"?`<button type="button" class="btn ghost small" data-coa="rechazado">✖ Rechazar</button>`:""}${est==="rechazado"?`<button type="button" class="btn ghost small" data-coa="nuevo">↩ Volver a revisar</button>`:""}<button type="button" class="btn danger small" data-coa="borrar">🗑</button></div></form>
+  </article>`}
 function coRender(){
   const el=$("coList");if(!el)return;
   const ok=coItems.filter(x=>x.it),cnt=k=>ok.filter(x=>(x.it.est||"nuevo")===k).length;
-  document.querySelectorAll("#coEst button").forEach(b=>{const k=b.dataset.e;b.setAttribute("aria-pressed",k===coFiltro);const n=k?cnt(k):ok.length;b.querySelector("small")&&(b.querySelector("small").textContent=n)});
-  const l=ok.filter(x=>!coFiltro||(x.it.est||"nuevo")===coFiltro).sort((a,b)=>String(b.it.u||b.it.f).localeCompare(String(a.it.u||a.it.f)));
+  const pend=ok.filter(x=>x.it.tipo==="abono"&&!["listo","rechazado"].includes(x.it.est)).length;
+  document.querySelectorAll("#coEst button").forEach(b=>{const k=b.dataset.e;b.setAttribute("aria-pressed",k===coFiltro);const n=k==="abonos"?pend:k?cnt(k):ok.length;b.querySelector("small")&&(b.querySelector("small").textContent=n||"")});
+  const l=ok.filter(x=>coFiltro==="abonos"?x.it.tipo==="abono":(!coFiltro||(x.it.est||"nuevo")===coFiltro)).sort((a,b)=>String(b.it.u||b.it.f).localeCompare(String(a.it.u||a.it.f)));
   const errs=coItems.filter(x=>x.err);
-  el.innerHTML=(errs.length?`<p class="err">${errs.map(x=>esc(x.c.n)+": "+esc(x.err)).join(" · ")}</p>`:"")+(l.length?l.map(({c,it})=>{const t=tels8(it.tel)[0];
+  coCtasMap=new Map();(DB.clientes||[]).forEach(x=>coCtasMap.set("🏪 "+x.n,{t:"c",x}));((DB.prest&&DB.prest.lista)||[]).forEach(x=>coCtasMap.set("💵 "+x.n+" (préstamo)",{t:"p",x}));
+  const dl=`<datalist id="coCtas">${[...coCtasMap.keys()].map(k=>`<option value="${esc(k)}">`).join("")}</datalist>`;
+  el.innerHTML=dl+coResAbonos(ok)+(errs.length?`<p class="err">${errs.map(x=>esc(x.c.n)+": "+esc(x.err)).join(" · ")}</p>`:"")+(l.length?l.map(({c,it})=>{const t=tels8(it.tel)[0];
+    if(it.tipo==="abono")return coAbonoCard(c,it,t);
     return`<article class="coit ${it.est||"nuevo"}"><div class="top"><div><span class="cotipo">${it.tipo==="consulta"?"❓ Consulta":"🛒 Pedido"}</span> <b>de ${esc(c.n)}</b><div class="meta">${coFH(it.f)}</div></div><span class="coest ${it.est||"nuevo"}">${CO_EST[it.est||"nuevo"]}</span></div>
       <div class="cogrid">${it.cn?`<div><span>Cliente</span><b>${esc(it.cn)}</b></div>`:""}<div><span>Teléfono</span><b>${t?`<a target="_blank" rel="noopener" href="https://wa.me/506${t}">${t.slice(0,4)}-${t.slice(4)}</a>`:esc(it.tel||"—")}</b></div><div><span>Dónde lo vio</span><b>${esc(it.lugar||"—")}</b></div></div>
       <div class="desc">${esc(it.d||"")}</div>
@@ -2231,10 +2252,18 @@ function coIniciar(){
     const b=e.target.closest("[data-coa]");if(!b)return;const[cid,iid]=b.closest("[data-cor]").dataset.cor.split("|");const a=b.dataset.coa;
     if(a==="borrar"){if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Borrar?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑"}},3000);return}
       const c=coLista().find(x=>x.id===cid);if(!c)return;try{const d=await COLAB.cambiar(cid,await coKey(c),coTok(),data=>{data.items=data.items.filter(x=>x.id!==iid)},"Borrar pedido de colaborador");coItems=coItems.filter(x=>!(x.c===c&&x.it)).concat(d.items.map(it=>({c,it})));coRender();toast("Borrado")}catch(err){toast(err.txt||"No se pudo borrar")}return}
-    b.disabled=true;if(await coCambiar(cid,iid,it=>{it.est=a;it.u=new Date().toISOString()},"Estado de pedido de colaborador"))toast(a==="listo"?"Marcado como resuelto":"Abierto otra vez")};
-  $("coList").onsubmit=async e=>{e.preventDefault();const f=e.target.closest("[data-cor]");if(!f)return;const t=f.querySelector("textarea").value.trim();if(!t)return;
+    b.disabled=true;if(await coCambiar(cid,iid,it=>{it.est=a;it.u=new Date().toISOString()},"Estado de pedido de colaborador"))toast(a==="listo"?"Marcado como resuelto":a==="rechazado"?"Abono rechazado":"Abierto otra vez")};
+  $("coList").onsubmit=async e=>{e.preventDefault();
+    const ap=e.target.closest("[data-coap]");if(ap){const lab=ap.querySelector("input").value.trim(),dest=coCtasMap.get(lab);if(!dest){toast("Elija la cuenta de la lista (escriba y toque el nombre)");return}
+      const[cid,iid]=ap.dataset.coap.split("|");const x=coItems.find(o=>o.c.id===cid&&o.it&&o.it.id===iid);if(!x)return;const it=x.it,bt=ap.querySelector("button");bt.disabled=true;bt.textContent="Aplicando…";
+      if(!await coCambiar(cid,iid,y=>{y.est="listo";y.ap={n:dest.x.n,f:new Date().toISOString()};y.u=new Date().toISOString()},"Abono aplicado")){bt.disabled=false;bt.textContent="✅ Aplicar abono";return}
+      const fa=it.fa||isoD(new Date());
+      if(dest.t==="c"){dest.x.abonos.push({f:fa,m:it.m,d:"",ni:"Recibido por "+x.c.n+(it.d?" · "+it.d:""),fp:it.fp});dest.x.abonos.sort((q,r)=>String(q.f).localeCompare(String(r.f)))}
+      else{dest.x.ab=[...(dest.x.ab||[]),{f:fa,m:it.m,w:1,fp:it.fp,d:"Recibido por "+x.c.n}].sort((q,r)=>String(q.f).localeCompare(String(r.f)))}
+      saveDraft();toast(`Abono de ${money(it.m)} aplicado a ${dest.x.n}`);return}
+    const f=e.target.closest("[data-cor]");if(!f)return;const t=f.querySelector("textarea").value.trim();if(!t)return;
     const[cid,iid]=f.dataset.cor.split("|");const bt=f.querySelector("button");bt.disabled=true;bt.textContent="Enviando…";
-    if(await coCambiar(cid,iid,it=>{(it.msgs=it.msgs||[]).push({de:"admin",t,f:new Date().toISOString()});if(it.est!=="listo")it.est="respondido";it.u=new Date().toISOString();it.vistoC=false},"Respuesta a colaborador"))toast("Respuesta enviada");else{bt.disabled=false;bt.textContent="💬 Responder"}};
+    if(await coCambiar(cid,iid,it=>{(it.msgs=it.msgs||[]).push({de:"admin",t,f:new Date().toISOString()});if(it.est!=="listo"&&it.tipo!=="abono")it.est="respondido";it.u=new Date().toISOString();it.vistoC=false},"Respuesta a colaborador"))toast("Respuesta enviada");else{bt.disabled=false;bt.textContent="💬 Responder"}};
   coCargar();
 }
 
