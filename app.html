@@ -26,4 +26,20 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;if(!app)docum
 document.getElementById("inst").onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;document.getElementById("inst").style.display="none"};
 if(!app&&/iphone|ipad|ipod/i.test(navigator.userAgent))document.getElementById("ios").style.display="block";
 </script>
+<!-- 🔄 Aviso de versión nueva: cuando se sube un version.json nuevo, todas las apps abiertas lo avisan -->
+<div id="avisoAct" hidden style="position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;width:min(460px,calc(100% - 24px));background:#141A24;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35);font:500 15px/1.4 system-ui,-apple-system,Roboto,sans-serif;display:none;gap:12px;align-items:center">
+  <div style="flex:1;min-width:0"><b style="display:block;font-size:16px">🔄 Hay una versión nueva</b><span id="avisoActN" style="opacity:.85;font-size:13px"></span></div>
+  <button type="button" id="avisoActB" style="border:0;border-radius:12px;padding:11px 16px;background:#1FAF5A;color:#fff;font:800 15px system-ui;cursor:pointer;white-space:nowrap">Actualizar</button>
+</div>
+<script>
+(function(){
+  var V0=null,el=document.getElementById("avisoAct");
+  function ver(){return fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+  function revisar(){ver().then(function(j){if(!j||!j.v)return;if(V0===null){V0=j.v;return}
+    if(j.v!==V0){document.getElementById("avisoActN").textContent=j.notas||"Toque Actualizar para ver los cambios.";el.hidden=false;el.style.display="flex"}})}
+  document.getElementById("avisoActB").onclick=function(){location.reload()};
+  revisar();setInterval(function(){if(!document.hidden)revisar()},120000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)revisar()});
+})();
+</script>
 </body></html>
