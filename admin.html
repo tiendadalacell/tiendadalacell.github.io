@@ -167,6 +167,7 @@ body:not(.locked) .gate{display:none}
     <h1><span class="brandName">DALACELL</span> · Administrar productos<small id="status">Cambios guardados en este navegador</small></h1>
     <a class="btn ghost" href="catalogo.html" target="_blank" rel="noopener">Ver tienda</a>
     <button class="btn main" id="ghPub" style="background:#1FAF5A;color:#fff">💾 Guardar</button>
+    <button type="button" class="tkchip" id="tkChip" hidden>🔑 Conectar la tienda para que todo se guarde solo</button>
     <button class="btn ghost" id="download">⬇ Descargar productos.js</button>
     <button class="btn ghost" id="logout" title="Cerrar sesión">🔒 Salir</button>
   </div>
@@ -265,7 +266,7 @@ body:not(.locked) .gate{display:none}
         </div>
       </div>
 
-      <div class="panel"><button type="button" class="btn ghost small" id="tkGoP" style="width:100%">🔑 Conectar con GitHub para que 💾 Guardar suba solo (opcional)</button></div>
+      <div class="panel" hidden><button type="button" class="btn ghost small" id="tkGoP" style="width:100%">🔑 Conectar con GitHub para que 💾 Guardar suba solo (opcional)</button></div>
       <div class="panel" id="dlPanel">
         <h2>Publicar los cambios</h2>
         <ol class="steps">
@@ -315,7 +316,7 @@ let saveTimer;
 function save(){
   clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{
-    try{localStorage.setItem(KEY,JSON.stringify({T,C}));if(!(window.GHPUB&&GHPUB.tok()&&autoOnP()))$("status").textContent="Tienes cambios sin publicar (guardados en este navegador)"}
+    try{localStorage.setItem(KEY,JSON.stringify({T,C}));if(!(window.GHPUB&&GHPUB.tok()&&autoOnP()))$("status").textContent="✓ Guardado en este navegador"}
     catch(e){$("status").textContent="⚠ Sin espacio para guardar el borrador: descarga productos.js pronto"}
   },300);
   if(typeof programarP==="function")programarP();
@@ -495,11 +496,12 @@ async function guardarTienda(manual){
     $("status").textContent="✓ Guardado en la tienda "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})+" · se ve en 1 o 2 minutos";if(manual)toast("💾 Guardado en la tienda")}
   catch(e){$("status").textContent="⚠ No se guardó · toca 💾 Guardar";toast(e.txt||"No se pudo guardar. Revisa tu internet.")}
   finally{gRun=false;b.disabled=false;b.textContent="💾 Guardar";if(gAgain){gAgain=false;programarP()}}}
-function programarP(){if(!(window.GHPUB&&GHPUB.tok())||!autoOnP())return;clearTimeout(gT);gT=setTimeout(()=>guardarTienda(false),10000);$("status").textContent="● Se guarda solo en unos segundos…"}
+function programarP(){if(!(window.GHPUB&&GHPUB.tok())||!autoOnP())return;clearTimeout(gT);gT=setTimeout(()=>guardarTienda(false),4000);$("status").textContent="● Se guarda solo en unos segundos…"}
 $("ghPub").onclick=()=>guardarTienda(true);
 $("tkGoP").onclick=()=>GHPUB.config(()=>{modoGuardar();guardarTienda(true)});
 window.addEventListener("gh-cambio",()=>{const t=GHPUB.tok();$("tkGoP").textContent=t?"🔑 Conectado ✓ (cambiar o quitar)":"🔑 Conectar con GitHub para que 💾 Guardar suba solo (opcional)"});window.addEventListener("load",()=>window.dispatchEvent(new Event("gh-cambio")));
-function modoGuardar(){const t=window.GHPUB&&GHPUB.tok();$("dlBanner").hidden=!!t;$("dlPanel").hidden=!!t;$("download").hidden=!t;$("download").classList.add("small");$("download").textContent="⬇ Descargar"}
+function modoGuardar(){const t=window.GHPUB&&GHPUB.tok();$("dlBanner").hidden=true;$("dlPanel").hidden=true;$("download").hidden=true;$("tkChip").hidden=!!t}
+$("tkChip").onclick=()=>GHPUB.config(()=>{modoGuardar();guardarTienda(true)});
 window.addEventListener("gh-cambio",modoGuardar);window.addEventListener("load",modoGuardar);
 $("openFile").onclick=()=>$("jsFile").click();
 $("jsFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{
@@ -623,6 +625,7 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
 <!-- ⚡ Publicar directo en GitHub (sin copiar y pegar). El token se guarda solo en este navegador. -->
 <style>
 .ghbg[hidden],.ghm[hidden],#dlBanner[hidden],#dlPanel[hidden],#download[hidden]{display:none!important}
+.tkchip{border:1.5px dashed #C98A00;background:color-mix(in srgb,#C98A00 12%,transparent);color:#8a5a00;border-radius:999px;padding:6px 12px;font-weight:700;font-size:.85rem;cursor:pointer}.tkchip[hidden]{display:none!important}
 .ghbg{position:fixed;inset:0;background:rgba(6,10,22,.55);z-index:90}
 .ghm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;background:var(--surface,#fff);color:var(--ink,#141A24);border-radius:18px;padding:22px;width:min(430px,calc(100% - 24px));max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:8px;box-shadow:0 20px 60px rgba(0,0,0,.35);font-size:.9rem;padding:18px}
 .ghm h2{margin:0;font-size:1.05rem}.ghm p,.ghm li{color:var(--muted,#5B6576);font-size:.84rem;margin:0}.ghm ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}.ghm li b{color:var(--ink,#141A24)}

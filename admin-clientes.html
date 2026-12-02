@@ -262,6 +262,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .fxacts{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 16px}
 @media (max-width:700px){.fxgrid{grid-template-columns:1fr 1fr}.fxgrid div:nth-child(3n){border-right:1px solid var(--line)}.fxgrid div:nth-child(2n){border-right:0}}
 .ghtip[hidden]{display:none}
+.tkchip{border:1.5px dashed #C98A00;background:color-mix(in srgb,#C98A00 12%,transparent);color:#8a5a00;border-radius:999px;padding:6px 12px;font-weight:700;font-size:.85rem;cursor:pointer}.tkchip[hidden]{display:none!important}
 .ghtip{background:var(--tile);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:.92rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .bkpc{background:var(--tile);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}.bkpc>b{font:800 1.05rem var(--display)}
 .pcchk{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--ink);font-weight:500;margin:0}.pcchk input{width:18px;height:18px}
@@ -362,7 +363,8 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
     <button class="btn ghost" id="abn">💰 Abonos recibidos</button>
     <button class="btn ghost" id="bkBtn">💾 Respaldo</button>
     <button class="btn main save" id="publish">💾 Guardar</button>
-    <button class="btn ghost small" id="pubManual" title="Subir los cambios a la tienda en internet (copiar y pegar en GitHub)">⬆ Subir a la tienda</button>
+    <button class="btn ghost small" id="pubManual" hidden>⬆</button>
+    <button type="button" class="tkchip" id="tkChip" hidden title="Se hace una sola vez en esta computadora o teléfono">🔑 Conectar la tienda para que todo se guarde solo</button>
     <button class="btn ghost small" id="ghCfgBtn" hidden>⚙️</button>
     <button class="btn ghost small" id="logout">Salir</button>
   </div></div>
@@ -701,7 +703,7 @@ async function saveDraft(){
   histGuardar("automática");
   programarGuardado();
 }
-function setStatus(m){const s=$("status");const nube=window.GHPUB&&GHPUB.tok();s.textContent=m||(dirty?(nube?(autoOn()?"● Se guarda solo en unos segundos…":"● Cambios sin guardar"):"✓ Guardado en este navegador · falta subir a la tienda"):(nube?"✓ Todo guardado":"✓ Todo al día en la tienda"));s.classList.toggle("dirty",dirty)}
+function setStatus(m){const s=$("status");const nube=window.GHPUB&&GHPUB.tok();s.textContent=m||(dirty?(nube?(autoOn()?"● Se guarda solo en unos segundos…":"● Cambios sin guardar"):"✓ Guardado en este navegador"):(nube?"✓ Todo guardado":"✓ Todo al día en la tienda"));s.classList.toggle("dirty",dirty)}
 
 // --- Lista
 function renderList(){
@@ -1690,7 +1692,8 @@ $("ghCfgBtn").onclick=()=>{if(!GHPUB.tok())return;
   const on=autoOn();$("prBody").innerHTML=`<p>💾 <b>Guardar</b> sube todo a la tienda sin copiar ni pegar.</p><label class="pcchk"><input type="checkbox" id="agOn" ${on?"checked":""}> Guardar solo, unos segundos después de cada cambio</label><div class="btns"><button class="btn ghost" id="agTok">🔑 Cambiar el token de GitHub</button></div>`;
   prModal("⚙️ Guardado automático");$("agOn").onchange=e=>{try{localStorage.setItem("dalacell-autoguardar",e.target.checked?"1":"0")}catch(_){}setStatus();if(e.target.checked&&dirty)programarGuardado()};$("agTok").onclick=()=>{prCerrar();GHPUB.config(ghLbl)}};
 $("mGh").onclick=()=>{$("modal").hidden=true;$("scrim").hidden=true;GHPUB.config(()=>{ghLbl();guardarNube(true)})};
-const ghLbl=()=>{const t=window.GHPUB&&GHPUB.tok();$("publish").textContent="💾 Guardar";$("ghCfgBtn").hidden=!t;$("ghCfgBtn").textContent="⚙️ Guardado automático";$("pubManual").hidden=!!t};
+const ghLbl=()=>{const t=window.GHPUB&&GHPUB.tok();$("publish").textContent="💾 Guardar";$("ghCfgBtn").hidden=!t;$("ghCfgBtn").textContent="⚙️ Guardado automático";$("pubManual").hidden=true;$("tkChip").hidden=!!t};
+$("tkChip").onclick=()=>GHPUB.config(()=>{ghLbl();setStatus();guardarNube(true)});
 window.addEventListener("gh-cambio",()=>{ghLbl();if(DB)setStatus()});window.addEventListener("load",ghLbl);setTimeout(ghLbl,0);
 
 // --- Una sola vista: Clientes + Fichas (la ficha del cliente escogido sale arriba)
@@ -1715,7 +1718,7 @@ function clSel(c){if(fxDirty&&fxCli!==c.id&&!confirm("Tienes cambios sin guardar
 // --- 💾 Guardar: sube clientes.js a la tienda sin copiar ni pegar, y se guarda solo después de cada cambio
 const autoOn=()=>{try{return localStorage.getItem("dalacell-autoguardar")!=="0"}catch(_){return true}};
 let gTimer=null,gCorriendo=false,gOtraVez=false,gLastDB=null;
-function programarGuardado(){if(!(window.GHPUB&&GHPUB.tok())||!autoOn()||!DB)return;clearTimeout(gTimer);gTimer=setTimeout(()=>guardarNube(false),12000);setStatus()}
+function programarGuardado(){if(!(window.GHPUB&&GHPUB.tok())||!autoOn()||!DB)return;clearTimeout(gTimer);gTimer=setTimeout(()=>guardarNube(false),4000);setStatus()}
 async function guardarNube(manual){
   if(!(window.GHPUB&&GHPUB.tok()))return;
   if(DB.clientes.some(c=>!c.n.trim())){setStatus("⚠ Hay un cliente sin nombre: no se guardó");if(manual)toast("Ponle nombre a todos los clientes antes de guardar");return}
