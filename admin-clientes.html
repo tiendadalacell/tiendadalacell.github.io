@@ -175,6 +175,8 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .chpbg{position:fixed;inset:0;background:rgba(10,20,40,.55);display:grid;place-items:center;z-index:60;padding:16px}.chpbg[hidden]{display:none!important}
 .chp{background:var(--surface,#fff);border-radius:18px;padding:18px;width:min(440px,100%);display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.3)}.chp h3{margin:0;font:800 1.15rem var(--display)}
 .cosol{border:2px solid #0b5ed7;background:#f3f8ff;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}.cosolr{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.fxint{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;margin:10px 0}.fxinth{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.fxintf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;align-items:end;background:#f3f8ff;border-radius:12px;padding:10px}.fxintf .wide{grid-column:1/-1}.fxintf[hidden]{display:none!important}
 .raros{border:2px solid #e5484d;background:#fff5f5;margin-bottom:14px}.raros h3{margin:0 0 6px;font:800 1.1rem var(--display);color:#b42318}.raros table input{max-width:170px}
 .fpbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.fpbar .pchips{margin:0}
 .pdates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -370,6 +372,38 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
   .add .btn{grid-column:1/-1}
   .ln{grid-template-columns:1fr auto 34px}.ln .d{grid-column:1/-1;order:-1;margin-bottom:-6px}
 }
+
+.clsub{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 8px;max-height:120px;overflow:auto}.clsub span{font-size:.74rem;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap}.clsub span.d{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}.clsub span.hit{outline:2px solid #FFC53D}
+.fxt{min-width:640px}
+/* ===== Encabezado nuevo ===== */
+.bar{background:var(--surface);box-shadow:0 6px 18px -10px rgba(14,40,80,.35);border-bottom:0}
+.bar>.wrap,.bar .hrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hero{background:linear-gradient(120deg,#0B3E86 0%,#0E6BDB 55%,#2E9BFF 100%);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.hero .hrow{padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0}
+.brand .logo{width:42px;height:42px;border-radius:13px;background:#fff;color:#0E6BDB;display:grid;place-items:center;font:800 1.35rem var(--display);box-shadow:0 4px 12px rgba(0,0,0,.18);flex:none}
+.brand small{display:block;font:600 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.bar .brand h1{font-size:1.3rem;color:#fff;margin:0}
+.hero .status{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:999px;font-size:.82rem;backdrop-filter:blur(4px)}
+.hero .status.dirty{background:#FFC53D;color:#4A3200;border-color:#FFC53D}
+.hact{display:flex;gap:6px}
+.btn.hbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);padding:7px 12px;font-size:.85rem;border-radius:10px}
+.btn.hbtn:hover{background:rgba(255,255,255,.26)}
+.bar .tabrow{padding-block:10px 0}
+.bar .atabs{max-width:none;background:var(--chip);border-radius:14px;padding:5px}
+.bar .atabs a{padding:9px 12px;transition:background .15s,color .15s}
+.bar .atabs a:hover{color:var(--ink);background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.bar .atabs a[aria-current="page"]{color:var(--accent);box-shadow:0 2px 8px rgba(14,60,130,.15)}
+.bar .actrow{padding-block:10px 12px;gap:8px}
+.btn.act{background:var(--surface);border:1px solid var(--line);padding:9px 14px;font-size:.9rem;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .1s,box-shadow .15s,border-color .15s}
+.btn.act:hover{border-color:var(--accent);box-shadow:0 3px 10px rgba(14,107,219,.15);transform:translateY(-1px)}
+.actrow .save{margin-left:auto;background:linear-gradient(135deg,#1FAF5A,#16924A);color:#fff;padding:10px 22px;font-size:.95rem;box-shadow:0 4px 14px rgba(31,175,90,.35)}
+.actrow .save:hover{filter:brightness(1.05);transform:translateY(-1px)}
+@media (max-width:640px){
+ .bar{position:static}.hero .hrow{gap:8px}.brand .logo{width:36px;height:36px;font-size:1.15rem}.bar .brand h1{font-size:1.1rem}
+ .hbtn span{display:none}.hero .status{order:5;width:100%;text-align:center}
+ .actrow .btn.act,.actrow .save{flex:1 1 auto}.actrow .save{margin-left:0;width:100%;order:9}
+}
 </style>
 <link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#0E6BDB"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
@@ -399,19 +433,27 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 </div></div>
 
 <div class="app">
-  <div class="bar"><div class="wrap">
-    <nav class="atabs" aria-label="Secciones"><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="admin.html">📦 Productos</a><a href="admin.html#inventario">🗃️ Inventario</a><a href="#clientes" id="tabCli" aria-current="page">👥 Clientes</a><a href="#pagos" id="tabPag">💰 Pagos</a><a href="#cobros" id="tabCob">📒 Cobros</a><a href="#pedidos" id="tabPed">🛒 Pedidos</a></nav>
-    <h1>Clientes y saldos</h1>
+  <div class="bar">
+   <div class="hero"><div class="wrap hrow">
+    <div class="brand"><span class="logo">D</span><div><small>DALACELL · Administración</small><h1>Clientes y saldos</h1></div></div>
     <span class="status" id="status">Todo publicado</span>
-    <button class="btn ghost" id="abn">💰 Abonos recibidos</button>
-    <button class="btn ghost" id="bkBtn">💾 Respaldo</button>
-    <button class="btn main save" id="publish">💾 Guardar</button>
-    <button class="btn ghost small" id="pubManual" hidden>⬆</button>
+    <div class="hact">
+     <button class="btn hbtn" id="chPass" title="Cambiar la contraseña de administrador">🔑<span> Contraseña</span></button>
+     <button class="btn hbtn" id="logout" title="Cerrar sesión">⏻<span> Salir</span></button>
+    </div>
+   </div></div>
+   <div class="wrap tabrow">
+    <nav class="atabs" aria-label="Secciones"><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="admin.html">📦 Productos</a><a href="admin.html#inventario">🗃️ Inventario</a><a href="#clientes" id="tabCli" aria-current="page">👥 Clientes</a><a href="#pagos" id="tabPag">💰 Pagos</a><a href="#cobros" id="tabCob">📒 Cobros</a><a href="#pedidos" id="tabPed">🛒 Pedidos</a></nav>
+   </div>
+   <div class="wrap actrow">
+    <button class="btn act" id="abn">💰 Abonos recibidos</button>
+    <button class="btn act" id="bkBtn">🗂️ Respaldo</button>
+    <button class="btn act" id="ghCfgBtn" hidden>⚙️</button>
     <button type="button" class="tkchip" id="tkChip" hidden title="Se hace una sola vez en esta computadora o teléfono">🔑 Conectar la tienda para que todo se guarde solo</button>
-    <button class="btn ghost small" id="ghCfgBtn" hidden>⚙️</button>
-    <button class="btn ghost small" id="chPass" title="Cambiar la contraseña de administrador">🔑 Contraseña</button>
-    <button class="btn ghost small" id="logout">Salir</button>
-  </div></div>
+    <button class="btn ghost small" id="pubManual" hidden>⬆</button>
+    <button class="btn main save" id="publish">💾 Guardar</button>
+   </div>
+  </div>
 
   <div class="wrap layout" id="layout">
     <aside class="panel side">
@@ -479,7 +521,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
         <div class="btns"><button class="btn main" id="prGo">Cargar</button><button type="button" class="btn ghost prXlsBtn">📊 Elegir el Excel COBROS</button><button type="button" class="btn ok prNuevo">➕ Registrar un préstamo aquí</button></div>
       </form>
       <div id="prMain" hidden>
-        <div class="prbar" hidden><span class="muted" id="prAct"></span><div class="btns" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ok prNuevo">➕ Nuevo préstamo</button><button type="button" class="btn ghost small prXlsBtn">📊 Traer del Excel</button></div></div>
+        <div class="prbar" hidden><span class="muted" id="prAct"></span><div class="btns" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ok prNuevo">➕ Nuevo préstamo</button><button type="button" class="btn ghost small prXlsBtn">📊 Traer del Excel</button><button type="button" class="btn ghost small prPegaBtn">📋 Pegar del Excel</button></div></div>
         <div class="prtop"><input id="prQ" type="search" placeholder="🔍 Buscar cliente, cuenta o teléfono…" autocomplete="off" aria-label="Buscar en préstamos">
           <div class="pchips" id="prVista" role="group" aria-label="Sección" hidden><button data-v="lista" aria-pressed="true">📋 Préstamos</button><button data-v="abonar" aria-pressed="false">💵 Abonar</button><button data-v="clientes" aria-pressed="false">👤 Clientes</button><button data-v="ficha" aria-pressed="false">🗂️ Fichas</button></div></div>
         <div id="prVAbonar" hidden>
@@ -500,7 +542,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
           <div id="fxBody"></div>
         </div>
         <div id="prVCli" hidden>
-          <div class="cltool"><button type="button" class="btn ok" id="ctNuevoP">➕ Nuevo préstamo</button><button type="button" class="btn ghost" id="ctNuevoC">👤 Nuevo cliente</button><button type="button" class="btn ghost small prXlsBtn">📊 Traer del Excel</button></div>
+          <div class="cltool"><button type="button" class="btn ok" id="ctNuevoP">➕ Nuevo préstamo</button><button type="button" class="btn ghost" id="ctNuevoC">👤 Nuevo cliente</button><button type="button" class="btn ghost small prXlsBtn">📊 Traer del Excel</button><button type="button" class="btn ghost small prPegaBtn">📋 Pegar del Excel</button></div>
           <div id="fxHere"></div>
           <div id="addHere"></div>
           <details class="panel" id="clBox">
@@ -1235,10 +1277,29 @@ $("cXls").onclick=async()=>{
   finally{b.disabled=false;b.textContent=lbl}
 };
 // Lee el Excel de COBROS (préstamos). Devuelve {lista, prob} o null si no es ese Excel.
+// Otro Excel (por ejemplo el BUSCADOR GLOBAL): busca la fila de títulos "Clientes · Monto Préstamo…" en cualquier hoja
+function leerPrestamosTabla(wb,XLSX){
+  const U=v=>String(v??"").toUpperCase().replace(/\s+/g," ").trim();
+  const iso=v=>{if(typeof v==="number"&&v>20000&&v<80000)return new Date(Date.UTC(1899,11,30)+Math.round(v)*864e5).toISOString().slice(0,10);
+    const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(v??"").trim());if(m)return `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;const k=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v??"").trim());return k?k[0]:""};
+  const num=v=>typeof v==="number"?Math.round(v):Math.round(+String(v??"").replace(/[^\d.-]/g,"")||0),tx=v=>String(v??"").trim();
+  for(const k of Object.keys(wb.Sheets)){
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[k],{header:1,raw:true,defval:null});
+    const h=rows.findIndex(r=>r&&U(r[0])==="CLIENTES"&&/MONTO/.test(U(r[1])));if(h<0)continue;
+    const H=rows[h].map(U),col=(re,d)=>{const i=H.findIndex(x=>re.test(x));return i<0?d:i};
+    const c={pr:col(/^MONTO PR/,1),in:col(/^INTER/,2),ab:col(/ABONADO/,4),ini:col(/INICIO/,6),mod:col(/MODALIDAD/,7),cu:col(/CUOTAS/,8),tel:col(/TEL/,11),fi:col(/^FILA$/,-1)};
+    const lista=[];
+    for(let i=h+1;i<rows.length&&i-h<=600;i++){const r=rows[i]||[],n=tx(r[0]);if(!n)continue;
+      const fi=c.fi>=0&&num(r[c.fi])>0?num(r[c.fi]):i-h;
+      lista.push({fi,n,pr:num(r[c.pr]),in:num(r[c.in]),abT:num(r[c.ab]),ini:iso(r[c.ini]),mod:tx(r[c.mod]),cu:Math.max(0,num(r[c.cu])),tel:tx(r[c.tel]),ab:[]})}
+    if(lista.length)return {lista,prob:[],sinDetalle:true};
+  }
+  return null;
+}
 function leerPrestamos(wb,XLSX){
   const sh=n=>wb.Sheets[Object.keys(wb.Sheets).find(k=>k.trim().toUpperCase()===n)];
   const ac=sh("AGREGAR CLIENTES"),ix=sh("INDICE");
-  if(!ac)return null;
+  if(!ac)return leerPrestamosTabla(wb,XLSX);
   const rows=XLSX.utils.sheet_to_json(ac,{header:1,raw:true,defval:null});
   const iso=v=>{if(typeof v==="number"&&v>20000&&v<80000)return new Date(Date.UTC(1899,11,30)+Math.round(v)*864e5).toISOString().slice(0,10);
     if(typeof v==="string"){const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(v.trim());if(m)return `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;const k=/^(\d{4})-(\d{2})-(\d{2})/.exec(v.trim());if(k)return k[0]}return ""};
@@ -1273,18 +1334,19 @@ function prFecha(ini,mod,k){const d=dISO(ini);if(!d)return"";const mm=PR_MESES[m
   const x=new Date(d);x.setDate(x.getDate()+(mod==="Semanal"?7:mod==="Quincenal"?15:1)*k);return isoD(x)}
 const difDias=(a,b)=>Math.round((dISO(a)-dISO(b))/864e5);
 function prInfo(p){
-  const tot=(+p.pr||0)+(+p.in||0),abo=(p.ab||[]).reduce((s2,a)=>s2+(+a.m||0),0),saldo=p.canc?0:tot-abo,cu=Math.max(1,+p.cu||1),hoy=isoD(new Date());
-  const conF=!!(p.ini&&p.mod&&(+p.cu>0)),term=conF?prFecha(p.ini,p.mod,+p.cu):"",cuota=tot/cu;
+  const ab1=(p.ab||[]).filter(q=>q.f).map(q=>q.f).sort()[0],iniEst=!p.ini&&!!(p.mod&&+p.cu>0&&ab1),ini=p.ini||(iniEst?prFecha(ab1,p.mod,-1):"");
+  const intx=(p.ints||[]).reduce((s2,a)=>s2+(+a.m||0),0),tot=(+p.pr||0)+(+p.in||0)+intx,abo=(p.ab||[]).reduce((s2,a)=>s2+(+a.m||0),0),saldo=p.canc?0:tot-abo,cu=Math.max(1,+p.cu||1),hoy=isoD(new Date());
+  const conF=!!(ini&&p.mod&&(+p.cu>0)),term=conF?prFecha(ini,p.mod,+p.cu):"",cuota=tot/cu;
   let e;
   if(tot<=0&&abo<=0)e="vac";else if(tot>0&&saldo<=0)e="pag";else if(!term)e="sinf";else if(hoy>term)e="ven";
-  else e=dISO(hoy).getTime()>=dISO(p.ini).getTime()+(dISO(term)-dISO(p.ini))/2?"mit":"ati";
+  else e=dISO(hoy).getTime()>=dISO(ini).getTime()+(dISO(term)-dISO(ini))/2?"mit":"ati";
   const k=cuota>0?Math.min(cu,Math.floor((abo+.5)/cuota)+1):1;
-  const prox=conF&&saldo>0?prFecha(p.ini,p.mod,k):"";if((e==="mit"||e==="ati")&&prox&&prox<hoy)e="cven";
+  const prox=conF&&saldo>0?prFecha(ini,p.mod,k):"";if((e==="mit"||e==="ati")&&prox&&prox<hoy)e="cven";
   const montoProx=saldo>0?Math.max(0,Math.min(saldo,Math.round(k*cuota-abo))):0;
-  let venc=0;if(conF)for(let i=1;i<=cu;i++){if(prFecha(p.ini,p.mod,i)<hoy)venc=i;else break}
+  let venc=0;if(conF)for(let i=1;i<=cu;i++){if(prFecha(ini,p.mod,i)<hoy)venc=i;else break}
   const atrasado=Math.max(0,Math.min(saldo,Math.round(venc*cuota-abo)));
   const ult=(p.ab||[]).filter(a=>a.f).sort((a,b)=>b.f.localeCompare(a.f))[0];
-  return{p,tot,abo,saldo,cu,cuota:Math.round(cuota),k,term,prox,montoProx,atrasado,dias:prox?difDias(prox,hoy):null,e,ult,key:p.src==="web"&&p.id?p.id:"f"+p.fi+"·"+norm(p.n)};
+  return{p,ini,iniEst,tot,abo,saldo,cu,cuota:Math.round(cuota),k,term,prox,montoProx,atrasado,dias:prox?difDias(prox,hoy):null,e,ult,key:p.src==="web"&&p.id?p.id:"f"+p.fi+"·"+norm(p.n)};
 }
 const PR_EST={ven:["atr","🔴 Vencido"],cven:["atr","🔴 Cuota atrasada"],mit:["med","🟡 Mitad del tiempo"],ati:["bien","🟢 A tiempo"],pag:["can","✓ Pagado"],sinf:["sin","⚪ Sin fecha"],vac:["sin","— Sin préstamo"]};
 const prEstado=d=>d==null?"":d<0?`vencido hace ${-d} día${d===-1?"":"s"}`:d===0?"vence HOY":`vence en ${d} día${d===1?"":"s"}`;
@@ -1330,7 +1392,7 @@ function prRender(){
   $("prRes").innerHTML=`<b>${l.length}</b> préstamo${l.length===1?"":"s"} · saldo <b>${money(S(l,x=>Math.max(0,x.saldo)))}</b>`;
   $("prSend").textContent=conTel.length?`📲 Enviar recordatorio a ${conTel.length}`:"📲 Enviar recordatorio";$("prSend").disabled=!conTel.length;
   const T=l.reduce((o,x)=>{o.p+=+x.p.pr||0;o.i+=+x.p.in||0;o.t+=x.tot;o.a+=x.abo;o.s+=Math.max(0,x.saldo);return o},{p:0,i:0,t:0,a:0,s:0});
-  $("prTbl").innerHTML=`<thead><tr><th>#</th><th>Cliente / cuenta</th><th>Teléfono</th><th class="n">Préstamo</th><th class="n">Interés</th><th class="n">Total</th><th class="n">Abonado</th><th class="n">Saldo</th><th>Inicio</th><th>Modalidad</th><th class="n">Cuota</th><th>Término</th><th>Alerta</th><th>Próximo pago</th><th>Mensaje</th><th></th></tr></thead><tbody>${l.length?l.map((x,i)=>{const t=prTels(x)[0],ev=prEnv(x),E=PR_EST[x.e];return`<tr><td class="muted">${i+1}</td><td class="nm"><a href="#" data-pf="${x.key}">${esc(x.p.n)}</a>${x.ult?`<br><small class="muted">último abono ${fLarga(x.ult.f)}</small>`:""}</td><td>${t?t.slice(0,4)+"-"+t.slice(4):'<span class="muted">—</span>'}</td><td class="n">${money(x.p.pr)}</td><td class="n">${money(x.p.in)}</td><td class="n">${money(x.tot)}</td><td class="n g">${money(x.abo)}</td><td class="n"><b>${x.saldo<0?"a favor "+money(-x.saldo):money(x.saldo)}</b></td><td>${x.p.ini?fLarga(x.p.ini):'<span class="muted">—</span>'}</td><td>${esc(x.p.mod||"—")}${x.p.cu?` · ${x.p.cu}`:""}</td><td class="n">${x.p.cu>1?money(x.cuota):'<span class="muted">—</span>'}</td><td>${x.term?fLarga(x.term):'<span class="muted">—</span>'}</td><td><span class="est ${E[0]}">${E[1]}</span></td><td>${x.prox?`${fLarga(x.prox)}${x.cu>1?`<br><small class="muted">cuota ${x.k} de ${x.cu} · ${money(x.montoProx)}</small>`:""}`:'<span class="muted">—</span>'}</td><td class="msg ${x.dias!=null&&x.dias<0?"r":x.dias!=null&&x.dias<=av?"y":""}">${x.dias!=null?prEstado(x.dias).replace(/^./,c=>c.toUpperCase()):""}</td><td style="white-space:nowrap">${x.saldo>0?`<button class="ab" data-pa="${x.key}" title="Cobrar">💵</button>`:""}${t&&x.saldo>0?`<button class="wa" data-pw="${x.key}" title="Recordar por WhatsApp">💬</button>`:""}${ev?`<div class="env">✓ ${ev===isoD(new Date())?"hoy":fLarga(ev).slice(0,5)}</div>`:""}</td></tr>`}).join(""):`<tr><td colspan="16" class="muted" style="text-align:center;padding:18px">No hay préstamos con ese filtro.</td></tr>`}${l.length?`<tr class="tot"><td></td><td>Total (${l.length})</td><td></td><td class="n">${money(T.p)}</td><td class="n">${money(T.i)}</td><td class="n">${money(T.t)}</td><td class="n">${money(T.a)}</td><td class="n">${money(T.s)}</td><td colspan="8"></td></tr>`:""}</tbody>`;
+  $("prTbl").innerHTML=`<thead><tr><th>#</th><th>Cliente / cuenta</th><th>Teléfono</th><th class="n">Préstamo</th><th class="n">Interés</th><th class="n">Total</th><th class="n">Abonado</th><th class="n">Saldo</th><th>Inicio</th><th>Modalidad</th><th class="n">Cuota</th><th>Término</th><th>Alerta</th><th>Próximo pago</th><th>Mensaje</th><th></th></tr></thead><tbody>${l.length?l.map((x,i)=>{const t=prTels(x)[0],ev=prEnv(x),E=PR_EST[x.e];return`<tr><td class="muted">${i+1}</td><td class="nm"><a href="#" data-pf="${x.key}">${esc(x.p.n)}</a>${x.ult?`<br><small class="muted">último abono ${fLarga(x.ult.f)}</small>`:""}</td><td>${t?t.slice(0,4)+"-"+t.slice(4):'<span class="muted">—</span>'}</td><td class="n">${money(x.p.pr)}</td><td class="n">${money(x.p.in)}</td><td class="n">${money(x.tot)}</td><td class="n g">${money(x.abo)}</td><td class="n"><b>${x.saldo<0?"a favor "+money(-x.saldo):money(x.saldo)}</b></td><td>${x.ini?fLarga(x.ini)+(x.iniEst?' <small class="muted">(aprox.)</small>':''):'<span class="muted">—</span>'}</td><td>${esc(x.p.mod||"—")}${x.p.cu?` · ${x.p.cu}`:""}</td><td class="n">${x.p.cu>1?money(x.cuota):'<span class="muted">—</span>'}</td><td>${x.term?fLarga(x.term):'<span class="muted">—</span>'}</td><td><span class="est ${E[0]}">${E[1]}</span></td><td>${x.prox?`${fLarga(x.prox)}${x.cu>1?`<br><small class="muted">cuota ${x.k} de ${x.cu} · ${money(x.montoProx)}</small>`:""}`:'<span class="muted">—</span>'}</td><td class="msg ${x.dias!=null&&x.dias<0?"r":x.dias!=null&&x.dias<=av?"y":""}">${x.dias!=null?prEstado(x.dias).replace(/^./,c=>c.toUpperCase()):""}</td><td style="white-space:nowrap">${x.saldo>0?`<button class="ab" data-pa="${x.key}" title="Cobrar">💵</button>`:""}${t&&x.saldo>0?`<button class="wa" data-pw="${x.key}" title="Recordar por WhatsApp">💬</button>`:""}${ev?`<div class="env">✓ ${ev===isoD(new Date())?"hoy":fLarga(ev).slice(0,5)}</div>`:""}</td></tr>`}).join(""):`<tr><td colspan="16" class="muted" style="text-align:center;padding:18px">No hay préstamos con ese filtro.</td></tr>`}${l.length?`<tr class="tot"><td></td><td>Total (${l.length})</td><td></td><td class="n">${money(T.p)}</td><td class="n">${money(T.i)}</td><td class="n">${money(T.t)}</td><td class="n">${money(T.a)}</td><td class="n">${money(T.s)}</td><td colspan="8"></td></tr>`:""}</tbody>`;
   const prob=all.filter(x=>(x.tot<=0&&x.abo>0)||x.saldo<0||(x.tot>0&&x.saldo>0&&!x.p.ini));
   $("prProb").hidden=!prob.length;
   $("prProb").innerHTML=prob.length?`<b>⚠ Para revisar en tu Excel</b><ul>${prob.map(x=>`<li><b>${esc(x.p.n)}</b>: ${x.tot<=0&&x.abo>0?`tiene abonos (${money(x.abo)}) pero el préstamo está en ₡0`:x.saldo<0?`abonó ${money(-x.saldo)} más de lo que debía`:"no tiene fecha de inicio, por eso no sale la fecha de pago"}</li>`).join("")}</ul>`:"";
@@ -1343,10 +1405,10 @@ const prCerrar=()=>{$("prmodal").hidden=true;$("scrim").hidden=["modal","imodal"
 $("prClose").onclick=prCerrar;
 function prModal(t){$("prmTitle").textContent=t;$("scrim").hidden=$("prmodal").hidden=false}
 function prFicha(x){
-  const cuotas=[];if(x.p.ini&&x.p.mod&&x.p.cu>0){let acum=0;const hoy=isoD(new Date());for(let i=1;i<=x.cu;i++){const f=prFecha(x.p.ini,x.p.mod,i),m=i===x.cu?x.tot-Math.round(x.tot/x.cu)*(x.cu-1):Math.round(x.tot/x.cu);acum+=m;cuotas.push(`<tr><td>${i}</td><td>${fLarga(f)}</td><td class="n">${money(m)}</td><td>${x.abo>=acum-.5?'<span class="ok">✓ Pagada</span>':f<hoy?'<span class="no">Atrasada</span>':'<span class="muted">Pendiente</span>'}</td></tr>`)}}
+  const cuotas=[];if(x.ini&&x.p.mod&&x.p.cu>0){let acum=0;const hoy=isoD(new Date());for(let i=1;i<=x.cu;i++){const f=prFecha(x.ini,x.p.mod,i),m=i===x.cu?x.tot-Math.round(x.tot/x.cu)*(x.cu-1):Math.round(x.tot/x.cu);acum+=m;cuotas.push(`<tr><td>${i}</td><td>${fLarga(f)}</td><td class="n">${money(m)}</td><td>${x.abo>=acum-.5?'<span class="ok">✓ Pagada</span>':f<hoy?'<span class="no">Atrasada</span>':'<span class="muted">Pendiente</span>'}</td></tr>`)}}
   const t=prTels(x)[0],E=PR_EST[x.e];
   $("prBody").innerHTML=`<p class="qn" style="margin:0">${esc(x.p.n)}</p><p class="muted" style="margin:0">${t?"WhatsApp "+t.slice(0,4)+"-"+t.slice(4):"Sin teléfono"} ${x.p.fi?` · Ficha ${String(x.p.fi).padStart(3,"0")}`:" · Registrado aquí"} · <span class="est ${E[0]}">${E[1]}</span></p>
-  <div class="prfi"><span>Préstamo</span><b>${money(x.p.pr)}</b><span>Interés</span><b>${money(x.p.in)}</b><span>Total a pagar</span><b>${money(x.tot)}</b><span>Abonado</span><b>${money(x.abo)}</b><span>Saldo pendiente</span><b>${money(Math.max(0,x.saldo))}</b><span>Modalidad</span><b>${esc(x.p.mod||"—")} · ${x.p.cu||"—"} cuota${x.p.cu==1?"":"s"}</b><span>Inicio</span><b>${x.p.ini?fLarga(x.p.ini):"—"}</b><span>Término</span><b>${x.term?fLarga(x.term):"—"}</b>${x.prox?`<span>Próximo pago</span><b>${fLarga(x.prox)} · ${money(x.montoProx)}</b>`:""}${x.atrasado?`<span>Atrasado</span><b style="color:var(--sale)">${money(x.atrasado)}</b>`:""}</div>
+  <div class="prfi"><span>Préstamo</span><b>${money(x.p.pr)}</b><span>Interés</span><b>${money(x.tot-(+x.p.pr||0))}</b><span>Total a pagar</span><b>${money(x.tot)}</b><span>Abonado</span><b>${money(x.abo)}</b><span>Saldo pendiente</span><b>${money(Math.max(0,x.saldo))}</b><span>Modalidad</span><b>${esc(x.p.mod||"—")} · ${x.p.cu||"—"} cuota${x.p.cu==1?"":"s"}</b><span>Inicio</span><b>${x.ini?fLarga(x.ini)+(x.iniEst?" (aprox.)":""):"—"}</b><span>Término</span><b>${x.term?fLarga(x.term):"—"}</b>${x.prox?`<span>Próximo pago</span><b>${fLarga(x.prox)} · ${money(x.montoProx)}</b>`:""}${x.atrasado?`<span>Atrasado</span><b style="color:var(--sale)">${money(x.atrasado)}</b>`:""}</div>
   ${cuotas.length?`<div class="pscroll" style="max-height:34vh"><table class="ptbl prc"><thead><tr><th>N°</th><th>Vence</th><th class="n">Cuota</th><th>Estado</th></tr></thead><tbody>${cuotas.join("")}</tbody></table></div>`:""}
   <div><b>Abonos (${(x.p.ab||[]).length})</b>${(x.p.ab||[]).length?`<table class="ptbl" style="margin-top:6px"><tbody>${x.p.ab.map((a,i)=>`<tr><td>${fLarga(a.f)}${a.d?`<br><small class="muted">${esc(a.d)}</small>`:""}${a.w?'':' <small class="muted">· Excel</small>'}</td><td class="n g">${money(a.m)}</td><td style="width:40px"><button class="btn ghost small" data-abdel="${i}" data-k="${x.key}" aria-label="Borrar abono">×</button></td></tr>`).join("")}</tbody></table>`:'<p class="muted" style="margin:4px 0 0">Todavía no hay abonos.</p>'}</div>
   ${x.p.nota?`<p class="muted" style="margin:0">🔒 ${esc(x.p.nota)}</p>`:""}
@@ -1375,13 +1437,47 @@ document.querySelectorAll(".prXlsBtn").forEach(b=>b.onclick=()=>$("prFile").clic
 $("prFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
   toast("Leyendo el Excel…");
   try{await cargarXLSX();const wb=XLSX.read(new Uint8Array(await f.arrayBuffer()),{type:"array"});const r=leerPrestamos(wb,XLSX);
-    if(!r){toast("Ese archivo no es el Excel COBROS (le falta la hoja “Agregar Clientes”).");return}
+    if(!r){toast("No encontré la tabla de clientes (la fila de títulos Clientes · Monto Préstamo · Interés…).");return}
     if(!r.lista.length){toast("No encontré préstamos en ese Excel.");return}
-    const prev=(DB.prest&&DB.prest.lista)||[],web=prev.filter(p=>p.src==="web"),viejos=new Map(prev.filter(p=>p.src!=="web").map(p=>[p.fi,p]));let nuevos=0,act=0;
-    const lista=r.lista.map(p=>{const o=viejos.get(p.fi);const wab=o?(o.ab||[]).filter(a=>a.w&&!p.ab.some(b=>b.f===a.f&&+b.m===+a.m)):[];if(o)act++;else nuevos++;return Object.assign({},p,{ab:[...p.ab,...wab].sort((q,s2)=>String(q.f).localeCompare(String(s2.f))),nota:o&&o.nota||""})});
-    DB.prest={act:new Date().toISOString(),fuente:f.name,lista:[...lista,...web]};await saveDraft();prRender();
-    toast(`Excel leído: ${act} actualizados, ${nuevos} nuevos${web.length?`, ${web.length} registrados aquí se mantienen`:""}. Toca ⬆ Publicar cambios.`)}
+    const prev=(DB.prest&&DB.prest.lista)||[],web=prev.filter(p=>p.src==="web"),xl=prev.filter(p=>p.src!=="web"),usados=new Set();let nuevos=0,act=0;
+    const nm=x=>String(x||"").toUpperCase().replace(/\s+/g," ").trim();
+    const busca=p=>{let o=xl.find(q=>q.fi===p.fi&&nm(q.n)===nm(p.n)&&!usados.has(q));if(!o)o=xl.find(q=>nm(q.n)===nm(p.n)&&!usados.has(q));if(o)usados.add(o);return o};
+    const hoyX=isoD(new Date());const lista=r.lista.map(p=>{const o=busca(p);if(r.sinDetalle){p.ab=[];const ya=o?(o.ab||[]).reduce((a,b)=>a+(+b.m||0),0):0;if(p.abT>ya)p.ab=[{f:hoyX,m:p.abT-ya,d:ya?"Diferencia según Excel":"Abonado según Excel"}]}delete p.abT;const wab=o?(o.ab||[]).filter(a=>(r.sinDetalle||a.w)&&!p.ab.some(b=>b.f===a.f&&+b.m===+a.m)):[];if(o)act++;else nuevos++;const extra={};if(o&&o.ints&&o.ints.length)extra.ints=o.ints;if(o&&o.canc)extra.canc=o.canc;return Object.assign({},p,{ab:[...p.ab,...wab].sort((q,s2)=>String(q.f).localeCompare(String(s2.f))),nota:o&&o.nota||""},extra)});
+    const sobran=xl.filter(q=>!usados.has(q)&&(q.pr||q.in||(q.ab||[]).length)).map(q=>Object.assign({},q,{fi:null,src:"web"}));
+    DB.prest={act:new Date().toISOString(),fuente:f.name,lista:[...lista,...web,...sobran]};await saveDraft();prRender();
+    toast(`Excel leído: ${act} actualizados, ${nuevos} nuevos${web.length+sobran.length?`, ${web.length+sobran.length} que no están en el Excel se mantienen`:""}. Toca 💾 Guardar.`)}
   catch(err){toast("No se pudo leer el Excel. Revisa tu internet e inténtalo otra vez.")}};
+// --- Pegar la tabla "BASE DE CLIENTES" copiada del Excel (sin subir archivo)
+function prPegaLeer(txt){
+  const L=String(txt||"").replace(/\r/g,"").split("\n");
+  const h=L.findIndex(l=>/^\s*clientes\s*\t\s*monto/i.test(l));if(h<0)return null;
+  const iso=v=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(v||"").trim());return m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:""};
+  const num=v=>Math.round(+String(v??"").replace(/[^\d.-]/g,"")||0),tx=v=>String(v??"").trim();
+  const lista=[];
+  for(let j=h+1;j<L.length&&j-h<=500;j++){const r=L[j].split("\t"),n=tx(r[0]);if(!n)continue;
+    lista.push({fi:j-h,n,pr:num(r[1]),in:num(r[2]),abT:num(r[4]),ini:iso(r[6]),mod:tx(r[7]),cu:Math.max(0,num(r[8])),tel:tx(r[11]),ab:[]})}
+  return lista;
+}
+function prPegaAbrir(){
+  $("prBody").innerHTML=`<p class="muted" style="margin:0">En el Excel, hoja <b>Agregar Clientes</b>: selecciona desde <b>“Clientes / Monto Préstamo…”</b> (la fila de títulos) hasta el último cliente, cópialo (Ctrl+C) y pégalo aquí.</p>
+  <textarea id="prPegaT" style="min-height:200px;font-size:.8rem" placeholder="Pega aquí la tabla del Excel…"></textarea><p class="err" id="prPegaE" hidden></p>
+  <div class="btns"><button class="btn main" id="prPegaGo">✅ Acomodar en Préstamos</button></div>
+  <p class="pnote" style="margin:0">No se borran los abonos, intereses ni cancelados que ya tienes. Si un cliente trae “Total Abonado” y aquí no tiene abonos, se anota uno con ese monto.</p>`;
+  prModal("📋 Pegar del Excel");
+  $("prPegaGo").onclick=async()=>{const pe=m=>{$("prPegaE").textContent=m;$("prPegaE").hidden=!m};
+    const l=prPegaLeer($("prPegaT").value);if(!l)return pe("No encontré la fila de títulos (Clientes · Monto Préstamo · Interés…). Cópiala también.");
+    if(!l.length)return pe("No encontré clientes debajo de los títulos.");
+    const nm=x=>String(x||"").toUpperCase().replace(/\s+/g," ").trim();
+    const prev=(DB.prest&&DB.prest.lista)||[],web=prev.filter(p=>p.src==="web"),xl=prev.filter(p=>p.src!=="web"),usados=new Set();
+    const busca=p=>{let o=xl.find(q=>q.fi===p.fi&&nm(q.n)===nm(p.n)&&!usados.has(q));if(!o)o=xl.find(q=>nm(q.n)===nm(p.n)&&!usados.has(q));if(o)usados.add(o);return o};
+    let nuevos=0,act=0;const hoy=isoD(new Date());
+    const lista=l.map(p=>{const o=busca(p);o?act++:nuevos++;let ab=o?(o.ab||[]).slice():[];
+      if(!ab.length&&p.abT>0)ab=[{f:hoy,m:p.abT,d:"Abonado según Excel"}];
+      const r=Object.assign({},p,{ab,nota:o&&o.nota||""});delete r.abT;if(o&&o.ints&&o.ints.length)r.ints=o.ints;if(o&&o.canc)r.canc=o.canc;return r});
+    const sobran=xl.filter(q=>!usados.has(q)&&(q.pr||q.in||(q.ab||[]).length)).map(q=>Object.assign({},q,{fi:null,src:"web"}));DB.prest={act:new Date().toISOString(),fuente:"Pegado del Excel",lista:[...lista,...web,...sobran]};await saveDraft();prCerrar();prRender();
+    toast(`Listo: ${act} actualizados, ${nuevos} nuevos${web.length+sobran.length?`, ${web.length+sobran.length} que no están en el Excel se mantienen`:""}. Toca 💾 Guardar.`)};
+}
+document.querySelectorAll(".prPegaBtn").forEach(b=>b.onclick=prPegaAbrir);
 $("prPend").onsubmit=async e=>{e.preventDefault();const pe=m=>{$("prErr").textContent=m;$("prErr").hidden=!m};pe("");
   const code=norm($("prCode").value);if(code.length!==12)return pe("El código tiene 12 letras y números.");
   if(!window.DecompressionStream)return pe("Este navegador es muy viejo. Actualiza Chrome o Safari.");
@@ -1518,7 +1614,7 @@ const prestDe=c=>(DB.prest&&DB.prest.lista||[]).filter(p=>cliBase(p.n)===UP(c.n)
 function cliGuardar(n,tel){n=UP(n);if(!n)return null;let c=prClientes().find(x=>UP(x.n)===n);if(!c){c={id:"k"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n,tel:tel||"",ced:"",nota:""};DB.prestCli.push(c)}else if(tel&&!c.tel)c.tel=tel;return c}
 // --- Cobro: un solo componente para abonar (lo usan "Abonar" y la ficha del cliente)
 const abSt=new Map();let abVer="toca";
-function abDue(x,fecha){if(!(x.p.ini&&x.p.mod&&x.p.cu>0)||x.saldo<=0)return{toca:0,n:0,k:x.k};let n=0;for(let i=1;i<=x.cu;i++){if(prFecha(x.p.ini,x.p.mod,i)<=fecha)n=i;else break}
+function abDue(x,fecha){if(!(x.ini&&x.p.mod&&x.p.cu>0)||x.saldo<=0)return{toca:0,n:0,k:x.k};let n=0;for(let i=1;i<=x.cu;i++){if(prFecha(x.ini,x.p.mod,i)<=fecha)n=i;else break}
   return{toca:Math.max(0,Math.min(x.saldo,Math.round(n*(x.tot/x.cu)-x.abo))),n}}
 const cqCubre=(cs,m)=>{const r=[];let left=m;for(const c of cs){if(c.pag||c.rest<=0)continue;if(left+.5>=c.rest){r.push(c.i);left-=c.rest}else break}return r};
 function cobRow(x,st,fecha,abierto){
@@ -1655,6 +1751,7 @@ function clRender(){
     <div class="m">${t?"📱 "+t.slice(0,4)+"-"+t.slice(4):"Sin teléfono"} · ${o.ps.length} préstamo${o.ps.length===1?"":"s"}</div>
     <div class="s">${money(o.saldo)}</div>
     <div class="m">${o.atr?`<span class="late">⚠ Atrasado ${money(o.atr)}</span>`:o.nx?`Próximo pago ${fLarga(o.nx.prox).slice(0,5)} · ${money(o.nx.montoProx)}`:"&nbsp;"}</div>
+    ${o.ps.some(x=>/\//.test(x.p.n))?`<div class="clsub">${o.ps.slice().sort((a,b)=>b.saldo-a.saldo||String(a.p.n).localeCompare(String(b.p.n),"es")).map(x=>{const nn=String(x.p.n).includes("/")?String(x.p.n).split("/").slice(1).join("/").trim():String(x.p.n);return`<span class="${x.saldo>0?"d":""}${q&&String(x.p.n).toLowerCase().includes(q)?" hit":""}" title="${esc(x.p.n)}">${esc(nn||x.p.n)}${x.saldo>0?" · "+money(x.saldo):""}</span>`}).join("")}</div>`:""}
     <div class="btns">${o.saldo>0?`<button class="btn main small" data-cl="abonar" data-id="${o.c.id}">💵 Cobrar</button>`:""}${o.saldo>0&&t?`<a class="btn ok small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(o.c,o.ps))}">📲 Estado</a>`:""}${o.saldo>0?`<button class="btn ghost small" data-cl="cancelar" data-id="${o.c.id}" title="Marcar como cancelado">✅ Cancelado</button>`:o.canc.length?`<button class="btn ghost small" data-cl="reactivar" data-id="${o.c.id}" title="Quitar el cancelado">↩ Reactivar</button>`:""}<button class="btn ghost small" data-cl="prest" data-id="${o.c.id}" title="Nuevo préstamo">➕</button><button class="btn ghost small" data-cl="edit" data-id="${o.c.id}" title="Editar">✏️</button></div></div>`}).join(""):'<p class="muted">No hay clientes con esa búsqueda. Guárdalo arriba.</p>';
 }
 function clEditar(c){clEdit=c;$("clBox").open=true;$("clTit").textContent="✏️ Editar cliente";$("clN").value=c.n;$("clT").value=c.tel||"";$("clC").value=c.ced||"";$("clNo").value=c.nota||"";$("clCancel").hidden=false;$("clSave").textContent="💾 Guardar cambios";setTimeout(()=>$("clF").scrollIntoView({behavior:"smooth"}),50)}
@@ -1689,8 +1786,8 @@ $("pgTbl").onclick=e=>{const b=e.target.closest("[data-pgdel]");if(!b)return;
   const x=prBuscar(b.dataset.k);if(!x)return;const a=x.p.ab[+b.dataset.i];if(!a)return;x.p.ab.splice(+b.dataset.i,1);saveDraft();toast(`Pago de ${money(a.m)} borrado. ${x.p.n} ahora debe ${money(Math.max(0,prInfo(x.p).saldo))}.`)};
 
 // Tarjeta del cliente: cuotas con fechas, abonar ahí mismo y estado de cuenta por WhatsApp
-function prCuotas(x){const r=[];if(!(x.p.ini&&x.p.mod&&x.p.cu>0))return r;const hoy=isoD(new Date());let acum=0;
-  for(let i=1;i<=x.cu;i++){const f=prFecha(x.p.ini,x.p.mod,i),m=i===x.cu?x.tot-Math.round(x.tot/x.cu)*(x.cu-1):Math.round(x.tot/x.cu);acum+=m;r.push({i,f,m,rest:Math.max(0,Math.min(m,Math.round(acum-x.abo))),pag:x.abo>=acum-.5,ve:f<hoy,hoy:f===hoy})}return r}
+function prCuotas(x){const r=[];if(!(x.ini&&x.p.mod&&x.p.cu>0))return r;const hoy=isoD(new Date());let acum=0;
+  for(let i=1;i<=x.cu;i++){const f=prFecha(x.ini,x.p.mod,i),m=i===x.cu?x.tot-Math.round(x.tot/x.cu)*(x.cu-1):Math.round(x.tot/x.cu);acum+=m;r.push({i,f,m,rest:Math.max(0,Math.min(m,Math.round(acum-x.abo))),pag:x.abo>=acum-.5,ve:f<hoy,hoy:f===hoy})}return r}
 function clEstado(c,ps){const hoy=isoD(new Date());const l=ps.filter(x=>x.saldo>0);const nom=tCase(String(c.n).split(/\s+/)[0]);
   let t=`Hola ${nom} 👋, este es tu *estado de cuenta* en DALACELL al ${fLarga(hoy)}:\n`;
   l.forEach(x=>{const cs=prCuotas(x),pend=cs.filter(q=>!q.pag);t+=`\n*${prCuenta(x.p.n)}*\nTotal ${money(x.tot)} · Abonado ${money(x.abo)} · *Saldo ${money(x.saldo)}*\n`;
@@ -1729,15 +1826,24 @@ function fxRender(){
   B.innerHTML=`<div class="fx">
     <div class="fxband"><div><b>FICHA DE CRÉDITO · ${esc(x.p.n)}</b><small>${t?"📱 "+t.slice(0,4)+"-"+t.slice(4):"Sin teléfono"}${x.p.fi?" · Ficha N° "+String(x.p.fi).padStart(3,"0"):" · Registrado en la página"}</small></div><span class="fxest ${x.saldo<=0?"ok":E[0]}">${x.saldo<=0?"PAGADO":E[1].replace(/^\S+\s/,"").toUpperCase()}</span></div>
     <div class="fxgrid">
-      <div><span>Préstamo</span><b>${money(x.p.pr)}</b></div><div><span>Interés</span><b>${money(x.p.in)}</b></div><div><span>Total a pagar</span><b>${money(x.tot)}</b></div>
+      <div><span>Préstamo</span><b>${money(x.p.pr)}</b></div><div><span>Interés</span><b>${money((+x.p.in||0)+(x.p.ints||[]).reduce((a,b)=>a+(+b.m||0),0))}${(x.p.ints||[]).length?` <small>(${money(x.p.in)} + ${money((x.p.ints||[]).reduce((a,b)=>a+(+b.m||0),0))} agregado)</small>`:""}</b></div><div><span>Total a pagar</span><b>${money(x.tot)}</b></div>
       <div><span>Número de cuotas</span><b>${x.p.cu||"—"}</b></div><div><span>Días entre cuotas</span><b>${DIAS_MOD[x.p.mod]||"—"} <small>${esc(x.p.mod||"")}</small></b></div><div><span>Cuotas pagadas</span><b>${pagadas} de ${cs.length||"—"}</b></div>
-      <div><span>Fecha de préstamo</span><b>${x.p.ini?fLarga(x.p.ini):"—"}</b></div><div><span>Fecha última cuota</span><b>${x.term?fLarga(x.term):"—"}</b></div><div><span>Abonado</span><b class="g">${money(x.abo)}</b></div>
+      <div><span>Fecha de préstamo</span><b>${x.ini?fLarga(x.ini)+(x.iniEst?` <small style="font-weight:500;color:var(--warn)" title="No tiene fecha de inicio; se calcula con el primer abono. Póngala en ✏️ Editar préstamo.">(aprox.)</small>`:""):"—"}</b></div><div><span>Fecha última cuota</span><b>${x.term?fLarga(x.term):"—"}</b></div><div><span>Abonado</span><b class="g">${money(x.abo)}</b></div>
       <div class="hi"><span>Saldo pendiente</span><b>${money(Math.max(0,x.saldo))}</b></div><div class="${x.atrasado?"r":""}"><span>Atrasado</span><b>${money(x.atrasado)}</b></div><div><span>Próximo pago</span><b>${x.prox?fLarga(x.prox)+" · "+money(x.montoProx):"—"}</b></div>
     </div>
     <div class="fxth">PROYECCIÓN DE CUOTAS Y REGISTRO DE ABONOS</div>
     <div class="pscroll" style="max-height:none"><table class="fxt"><thead><tr><th>N° Cuota</th><th>Fecha de vencimiento</th><th class="n">Monto cuota</th><th>Fecha de abono</th><th class="n">Abono</th><th class="n">Saldo pendiente</th><th></th></tr></thead><tbody>${rows.join("")}</tbody>
       <tfoot><tr><td colspan="2">Totales</td><td class="n">${money(x.tot)}</td><td></td><td class="n">${money(x.abo)}</td><td class="n">${money(Math.max(0,x.saldo))}</td><td></td></tr></tfoot></table></div>
     ${x.p.nota?`<p class="muted" style="margin:0">🔒 ${esc(x.p.nota)}</p>`:""}
+    <div class="fxint"><div class="fxinth"><b>💰 Intereses agregados</b><button type="button" class="btn main small" id="fxIntBtn">➕ Agregar interés</button></div>
+      ${(x.p.ints||[]).length?`<table class="ptbl"><tbody>${x.p.ints.map((a,i)=>`<tr><td>${fLarga(a.f)}${a.d?`<br><small class="muted">${esc(a.d)}</small>`:""}</td><td class="n"><b>${money(a.m)}</b></td><td style="width:44px"><button type="button" class="btn ghost small" data-fxintdel="${i}" title="Quitar este interés">🗑</button></td></tr>`).join("")}</tbody></table>`:'<p class="muted" style="margin:0">Todavía no le ha agregado intereses a este préstamo. El interés del préstamo es el de arriba.</p>'}
+      <form class="fxintf" id="fxIntF" hidden autocomplete="off">
+        <div><label for="fxIntM">Cuánto interés (₡)</label><input id="fxIntM" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 10000"></div>
+        <div><label for="fxIntP">o en % del saldo (${money(Math.max(0,x.saldo))})</label><input id="fxIntP" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ej. 10"></div>
+        <div><label for="fxIntF0">Fecha</label><input id="fxIntF0" type="date" value="${isoD(new Date())}"></div>
+        <div class="wide"><label for="fxIntD">Motivo (opcional)</label><input id="fxIntD" placeholder="Ej. atraso de 2 semanas, renovación"></div>
+        <div class="wide" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ok">💾 Agregar interés</button><button type="button" class="btn ghost" id="fxIntX">Cancelar</button></div>
+      </form></div>
     <div class="fxbar${fxDirty?" dirty":""}"><span>${fxDirty?"● Cambios sin guardar en esta ficha":"Escribe la fecha y el monto en una fila vacía para agregar un abono. Toca 🗑 para borrar uno."}</span>
       <button type="button" class="btn ghost small" id="fxUndo" ${fxDirty?"":"disabled"}>Descartar</button><button type="button" class="btn ok" id="fxSave" ${fxDirty?"":"disabled"}>💾 Guardar ficha</button></div>
     <div class="btns fxacts">${t&&x.saldo>0&&c?`<a class="btn ok small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(c,[prInfo(x0.p)]))}">📲 Enviar estado</a>`:""}${c?`<button type="button" class="btn ghost small" id="fxCli">👤 Ficha del cliente</button>`:""}<button type="button" class="btn ghost small" id="fxEdit">✏️ Editar préstamo</button><button type="button" class="btn danger small" id="fxDelP">🗑 Eliminar ficha</button></div>
@@ -1747,6 +1853,16 @@ function fxRender(){
     fxWork=x1.p.ab.map(a=>({...a}));fxDirty=false;saveDraft();fxRender();toast("Ficha guardada. Recuerda ⬆ Publicar cambios.")};
   $("fxUndo").onclick=()=>{const x1=prBuscar(fxKey);fxWork=(x1.p.ab||[]).map(a=>({...a}));fxDirty=false;fxRender();toast("Cambios descartados")};
   $("fxEdit").onclick=()=>prForm(prBuscar(fxKey).p);
+  $("fxIntBtn").onclick=()=>{$("fxIntF").hidden=false;$("fxIntM").focus()};
+  $("fxIntX").onclick=()=>{$("fxIntF").hidden=true};
+  $("fxIntP").oninput=()=>{const pc=+$("fxIntP").value;if(pc>0)$("fxIntM").value=Math.round(Math.max(0,x.saldo)*pc/100)};
+  $("fxIntF").onsubmit=ev=>{ev.preventDefault();const m=prNum($("fxIntM").value);if(!(m>0)){toast("Escriba cuánto interés agregar");return}
+    const x1=prBuscar(fxKey);if(!x1)return;const pc=+$("fxIntP").value;const d=$("fxIntD").value.trim()||(pc>0?`${pc}% del saldo`:"");
+    x1.p.ints=[...(x1.p.ints||[]),{f:$("fxIntF0").value||isoD(new Date()),m,d}].sort((q,r)=>String(q.f).localeCompare(String(r.f)));
+    saveDraft();fxRender();clRender();toast(`Interés de ${money(m)} agregado a ${x1.p.n}. El saldo ya lo incluye.`)};
+  B.querySelectorAll("[data-fxintdel]").forEach(b=>b.onclick=()=>{if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Quitar?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑"}},3000);return}
+    const x1=prBuscar(fxKey);if(!x1)return;const a=(x1.p.ints||[])[+b.dataset.fxintdel];x1.p.ints=(x1.p.ints||[]).filter((_,i)=>i!==+b.dataset.fxintdel);if(!x1.p.ints.length)delete x1.p.ints;
+    saveDraft();fxRender();clRender();toast(`Interés de ${money(a&&a.m)} quitado`)});
   if(c)$("fxCli").onclick=()=>clFicha(c,fxKey);
   $("fxDelP").onclick=e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent=`¿Seguro? Se borra el préstamo y sus ${(x0.p.ab||[]).length} abonos. Toca otra vez`;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑 Eliminar ficha"}},4000);return}
     DB.prest.lista=DB.prest.lista.filter(p=>p!==x0.p);if(DB.prestEnv)delete DB.prestEnv[fxKey];fxKey=null;fxWork=null;fxDirty=false;saveDraft();$("fxQ").value="";fxCliRender();clRender();toast("Ficha eliminada. Recuerda ⬆ Publicar cambios.")};
