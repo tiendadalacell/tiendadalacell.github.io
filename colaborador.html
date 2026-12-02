@@ -31,6 +31,12 @@ textarea{min-height:90px;resize:vertical}
 .msgs{display:flex;flex-direction:column;gap:6px;margin:8px 0}.msgs div{background:#f3f5f8;border-radius:12px;padding:8px 10px;max-width:88%;white-space:pre-wrap}.msgs div.adm{background:#e0edff;align-self:flex-start}.msgs div.yo{align-self:flex-end}.msgs small{display:block;color:var(--muted);font-size:.72rem}
 .nuevo-r{background:#fff4d6;border-radius:10px;padding:6px 10px;font-weight:700;font-size:.85rem}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:9;max-width:92vw}
+.fp{display:flex;gap:6px}.fp button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px;font:700 1rem Inter;cursor:pointer}
+.fp button[data-v="SINPE"][aria-pressed="true"]{background:#0b5ed7;border-color:#0b5ed7;color:#fff}.fp button[data-v="Efectivo"][aria-pressed="true"]{background:#1a7f37;border-color:#1a7f37;color:#fff}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.res div{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}.res span{display:block;font-size:.78rem;font-weight:700}.res b{font:800 1.15rem var(--display)}.res .s{background:#eef5ff}.res .e{background:#eefaf1}.res .t{background:var(--ink);color:#fff}
+.per{margin-bottom:10px}.ab{display:flex;justify-content:space-between;gap:8px;align-items:center}.ab .m{font:800 1.1rem var(--display);white-space:nowrap}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:4px}.tag.s{background:#e0edff;color:#0b4fb3}.tag.e{background:#dcf5e3;color:#146c2e}
+.est.rechazado{background:#fde2e1;color:#b42318}.it.rechazado{border-left-color:var(--sale)}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:8}.zoom img{max-width:95vw;max-height:92vh;border-radius:10px}
 </style></head>
 <body>
@@ -45,7 +51,7 @@ textarea{min-height:90px;resize:vertical}
 
 <div class="wrap" id="app" hidden>
   <div class="top"><div><h2 id="hola"></h2><p class="muted" style="margin:2px 0 0">Pedidos y consultas para DALACELL</p></div><button class="btn small" id="salir">Salir</button></div>
-  <div class="tabs"><button data-t="nuevo" aria-pressed="true">➕ Nuevo</button><button data-t="mios" aria-pressed="false">📋 Mis pedidos <span class="bd" id="bd" hidden></span></button></div>
+  <div class="tabs"><button data-t="nuevo" aria-pressed="true">➕ Pedido</button><button data-t="abonos" aria-pressed="false">💵 Abonos</button><button data-t="mios" aria-pressed="false">📋 Mis pedidos <span class="bd" id="bd" hidden></span></button></div>
 
   <form class="card f" id="nF" autocomplete="off">
     <div><label>¿Qué es?</label><div class="chips" id="tipo"><button type="button" data-v="pedido" aria-pressed="true">🛒 Pedido</button><button type="button" data-v="consulta" aria-pressed="false">❓ Consulta</button></div></div>
@@ -57,6 +63,24 @@ textarea{min-height:90px;resize:vertical}
     <p class="err" id="nE" hidden></p>
     <button class="btn ok full" id="nB">📤 Enviar a DALACELL</button>
   </form>
+
+  <div id="abonos" hidden>
+    <form class="card f" id="aF" autocomplete="off">
+      <h3>💵 Registrar un abono</h3>
+      <div class="g2"><div><label for="aCn">¿De quién es el abono?</label><input id="aCn" required placeholder="Nombre del cliente o de la cuenta"></div>
+        <div><label for="aTel">Teléfono del cliente (opcional)</label><input id="aTel" inputmode="tel" placeholder="8888 8888"></div></div>
+      <div class="g2"><div><label for="aM">¿Cuánto pagó? (₡)</label><input id="aM" type="number" min="1" step="1" inputmode="numeric" required></div>
+        <div><label for="aFe">Fecha del abono</label><input id="aFe" type="date" required></div></div>
+      <div><label>¿Cómo pagó?</label><div class="fp" id="aFp"><button type="button" data-v="SINPE" aria-pressed="true">📱 SINPE</button><button type="button" data-v="Efectivo" aria-pressed="false">💵 Efectivo</button></div></div>
+      <div><label for="aD">Nota (opcional)</label><input id="aD" placeholder="Ej. número de comprobante, para qué cuenta…"></div>
+      <div><label>Foto del comprobante (opcional)</label><div class="fotos" id="aFotos"></div><input type="file" id="aFi" accept="image/*" hidden></div>
+      <p class="err" id="aE" hidden></p>
+      <button class="btn ok full" id="aB">💾 Registrar abono</button>
+    </form>
+    <div class="card"><div class="ab" style="margin-bottom:8px"><h3>Mis abonos</h3><button class="btn small" id="aRf">🔄 Actualizar</button></div>
+      <div class="chips per" id="aPer"><button type="button" data-k="hoy" aria-pressed="true">Hoy</button><button type="button" data-k="7" aria-pressed="false">7 días</button><button type="button" data-k="mes" aria-pressed="false">Este mes</button><button type="button" data-k="todo" aria-pressed="false">Todo</button></div>
+      <div class="res" id="aRes"></div><div id="aLista"></div></div>
+  </div>
 
   <div id="mios" hidden><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="btn small" id="rf">🔄 Actualizar</button></div><div id="lista"></div></div>
 </div>
@@ -131,7 +155,7 @@ async function entrar(s){S=s;K=await C.imp(C.unb64(s.k));$("gate").hidden=true;$
 $("salir").onclick=()=>{try{sessionStorage.removeItem(SK);localStorage.removeItem(SK)}catch(_){}location.href="admin-clientes.html"};
 // --- pestañas
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  const m=b.dataset.t==="mios";$("nF").hidden=m;$("mios").hidden=!m;if(m){pintar();try{localStorage.setItem("dalacell-colab-visto-"+S.id,new Date().toISOString())}catch(_){}$("bd").hidden=true}};
+  const t=b.dataset.t,m=t==="mios";$("nF").hidden=t!=="nuevo";$("abonos").hidden=t!=="abonos";$("mios").hidden=!m;if(t==="abonos")pintarAb();if(m){pintar();try{localStorage.setItem("dalacell-colab-visto-"+S.id,new Date().toISOString())}catch(_){}$("bd").hidden=true}};
 $("tipo").onclick=e=>{const b=e.target.closest("button");if(!b)return;tipo=b.dataset.v;document.querySelectorAll("#tipo button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   $("dL").textContent=tipo==="consulta"?"¿Qué quiere preguntar?":"¿Qué quiere el cliente?"};
 // --- fotos
@@ -150,12 +174,42 @@ $("nF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("nE").textContent=m
     document.querySelector('.tabs [data-t="mios"]').click()}
   catch(err){er(err.txt||"No se pudo enviar. Revise el internet e intente otra vez.")}
   finally{b.disabled=false;b.textContent="📤 Enviar a DALACELL"}};
+// --- abonos
+const hoyISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const money=n=>"₡"+Math.round(+n||0).toLocaleString("es-CR");
+let aFp="SINPE",aFoto="",aPer="hoy";try{aFp=localStorage.getItem("dalacell-colab-fp")||"SINPE"}catch(_){}
+function aIni(){$("aFe").value=hoyISO();$("aFe").max=hoyISO();document.querySelectorAll("#aFp button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===aFp));pintarAFoto()}
+function pintarAFoto(){$("aFotos").innerHTML=aFoto?`<div class="ft"><img src="${aFoto}" alt="Comprobante"><button type="button" data-q="1" aria-label="Quitar">×</button></div>`:'<label class="addf" for="aFi">🧾<br>Agregar foto</label>'}
+$("aFp").onclick=e=>{const b=e.target.closest("button");if(!b)return;aFp=b.dataset.v;try{localStorage.setItem("dalacell-colab-fp",aFp)}catch(_){}document.querySelectorAll("#aFp button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+$("aFi").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{aFoto=await C.achicar(f)}catch(_){toast("No se pudo leer la foto")}pintarAFoto()};
+$("aFotos").onclick=e=>{if(e.target.closest("[data-q]")){aFoto="";pintarAFoto()}};
+$("aF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("aE").textContent=m;$("aE").hidden=!m};er("");
+  const cn=$("aCn").value.trim(),m=Math.round(+$("aM").value||0),fa=$("aFe").value||hoyISO();
+  if(!cn)return er("Escriba de quién es el abono.");if(!(m>0))return er("Escriba cuánto pagó.");if(fa>hoyISO())return er("La fecha no puede ser del futuro.");
+  const b=$("aB");b.disabled=true;
+  try{const ids=[];if(aFoto){b.textContent="Subiendo comprobante…";ids.push(await C.subirFoto(S.id,K,S.t,aFoto))}
+    b.textContent="Registrando…";const ahora=new Date().toISOString();
+    const it={id:C.nid(),tipo:"abono",f:ahora,u:ahora,fa,cn,tel:$("aTel").value.trim(),m,fp:aFp,d:$("aD").value.trim(),fotos:ids,est:"nuevo",msgs:[]};
+    const data=await C.cambiar(S.id,K,S.t,x=>{x.items.push(it)},`Abono de ${cn} registrado por ${S.n}`);items=data.items;
+    ["aCn","aTel","aM","aD"].forEach(k=>$(k).value="");aFoto="";aIni();toast(`✅ Abono de ${money(m)} por ${aFp} registrado`);pintarAb()}
+  catch(err){er(err.txt||"No se pudo registrar. Revise el internet e intente otra vez.")}
+  finally{b.disabled=false;b.textContent="💾 Registrar abono"}};
+$("aPer").onclick=e=>{const b=e.target.closest("button");if(!b)return;aPer=b.dataset.k;document.querySelectorAll("#aPer button").forEach(x=>x.setAttribute("aria-pressed",x===b));pintarAb()};
+$("aRf").onclick=()=>cargar().then(pintarAb);
+const AEST={nuevo:"🕓 Por aplicar",listo:"✅ Aplicado",rechazado:"✖ Rechazado",respondido:"💬 Respondido"};
+function enPer(f){const h=hoyISO();if(aPer==="hoy")return f===h;if(aPer==="7"){const d=new Date();d.setDate(d.getDate()-6);const x=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return f>=x&&f<=h}if(aPer==="mes")return String(f).slice(0,7)===h.slice(0,7);return true}
+function pintarAb(){const l=items.filter(it=>it.tipo==="abono"&&enPer(it.fa)).sort((a,b)=>String(b.fa+b.f).localeCompare(String(a.fa+a.f)));const ok=l.filter(it=>it.est!=="rechazado");
+  const s=ok.filter(x=>x.fp==="SINPE").reduce((a,x)=>a+x.m,0),ef=ok.filter(x=>x.fp==="Efectivo").reduce((a,x)=>a+x.m,0);
+  $("aRes").innerHTML=`<div class="s"><span>📱 SINPE</span><b>${money(s)}</b></div><div class="e"><span>💵 Efectivo</span><b>${money(ef)}</b></div><div class="t"><span>Total</span><b>${money(s+ef)}</b></div>`;
+  $("aLista").innerHTML=l.length?l.map(it=>`<article class="card it ${it.est||"nuevo"}" style="margin:0 0 8px;padding:12px"><div class="ab"><div><b>${esc(it.cn)}</b><span class="tag ${it.fp==="SINPE"?"s":"e"}">${it.fp==="SINPE"?"📱 SINPE":"💵 Efectivo"}</span><div class="muted" style="font-size:.8rem">${esc(it.fa.split("-").reverse().join("/"))}${it.d?" · "+esc(it.d):""}${it.ap?" · aplicado a "+esc(it.ap.n):""}</div></div><div style="text-align:right"><div class="m">${money(it.m)}</div><span class="est ${it.est||"nuevo"}">${AEST[it.est||"nuevo"]}</span></div></div>
+    ${(it.msgs||[]).length?`<div class="msgs">${it.msgs.map(m=>`<div class="${m.de==="admin"?"adm":"yo"}"><small>${m.de==="admin"?"DALACELL":"Usted"} · ${fh(m.f)}</small>${esc(m.t)}</div>`).join("")}</div>`:""}</article>`).join(""):'<p class="muted">No hay abonos en ese periodo.</p>'}
+aIni();
 // --- mis pedidos
 async function cargar(silencio){try{const d=await C.cargar(S.id,K,S.t);items=d.items;let visto="";try{visto=localStorage.getItem("dalacell-colab-visto-"+S.id)||""}catch(_){}
     const n=items.filter(it=>(it.msgs||[]).some(m=>m.de==="admin"&&m.f>visto)).length;$("bd").textContent=n;$("bd").hidden=!n||!$("mios").hidden;if(!$("mios").hidden)pintar()}
   catch(err){if(!silencio)toast(err.txt||"No se pudo cargar")}}
 $("rf").onclick=()=>cargar();
-function pintar(){const l=items.slice().sort((a,b)=>String(b.u||b.f).localeCompare(String(a.u||a.f)));let visto="";try{visto=localStorage.getItem("dalacell-colab-visto-"+S.id)||""}catch(_){}
+function pintar(){const l=items.filter(it=>it.tipo!=="abono").sort((a,b)=>String(b.u||b.f).localeCompare(String(a.u||a.f)));let visto="";try{visto=localStorage.getItem("dalacell-colab-visto-"+S.id)||""}catch(_){}
   $("lista").innerHTML=l.length?l.map(it=>{const nr=(it.msgs||[]).some(m=>m.de==="admin"&&m.f>visto);return`<article class="card it ${it.est||"nuevo"}">
     <div class="hd"><div><b>${it.tipo==="consulta"?"❓ Consulta":"🛒 Pedido"}</b><div class="muted" style="font-size:.82rem">${fh(it.f)}</div></div><span class="est ${it.est||"nuevo"}">${EST[it.est||"nuevo"]}</span></div>
     ${nr?'<div class="nuevo-r">💬 Respuesta nueva de DALACELL</div>':""}
