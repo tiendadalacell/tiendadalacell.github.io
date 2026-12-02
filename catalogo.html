@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL</title>
-<meta name="description" content="Catálogo de DALACELL: accesorios para celular, línea blanca, electrónica y hogar. Arma tu pedido y envíalo por WhatsApp.">
+<meta name="description" content="Catálogo de DALACELL: tenis, pantallas, celulares, lavadoras y relojes inteligentes. Arma tu pedido y envíalo por WhatsApp.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -196,7 +196,10 @@ function render(){
     if(!items.length) continue;
     html+=`<section class="cat"><h2>${c.cat}<small>${items.length} productos</small></h2><div class="grid">${items.map(card).join("")}</div></section>`;
   }
-  $("list").innerHTML=html||`<p class="empty">No encontramos productos con esa búsqueda. Pregúntanos por WhatsApp, quizá lo tenemos.</p>`;
+  const vacia=cat!=="Todo"&&!q&&!onlySale&&!onlyShip&&!(CATALOGO.find(c=>c.cat===cat)||{items:[]}).items.length;
+  $("list").innerHTML=html||(vacia
+    ?`<p class="empty"><b>${cat}</b>: muy pronto tendremos productos aquí.<br><a href="https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent("Hola DALACELL, ¿qué tienen en "+cat+"?")}" target="_blank" rel="noopener">Pregúntanos por WhatsApp qué tenemos en ${cat} →</a></p>`
+    :`<p class="empty">No encontramos productos con esa búsqueda. Pregúntanos por WhatsApp, quizá lo tenemos.</p>`);
   bar();
 }
 function totals(){
