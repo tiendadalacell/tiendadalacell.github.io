@@ -193,6 +193,12 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .abtop{display:grid;grid-template-columns:200px 1fr;gap:12px;margin-bottom:8px}@media (max-width:620px){.abtop{grid-template-columns:1fr}}
 .abrows{display:flex;flex-direction:column;gap:8px}
 .abr{display:grid;grid-template-columns:28px 1fr 230px 130px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.abcuo{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px}
+.abcuo .cq{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:5px 9px;font-size:.82rem;margin:0;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:500;background:var(--bg);cursor:pointer}
+.abcuo .cq input{width:17px;height:17px}.abcuo .cq b{font-variant-numeric:tabular-nums}
+.abcuo .cq.on{border-color:#1FAF5A;background:color-mix(in srgb,#1FAF5A 14%,var(--bg))}.abcuo .cq.ve{border-color:color-mix(in srgb,var(--sale) 50%,transparent)}.abcuo .cq.ve span{color:var(--sale);font-weight:700}.abcuo .cq.hoy span{color:var(--warn);font-weight:700}
+.abcuo .cq.ok{color:var(--ok);background:transparent;border-style:dashed;cursor:default}
+.abr .who{cursor:pointer}
 .abr.on{border-color:#1FAF5A;background:color-mix(in srgb,#1FAF5A 8%,var(--surface))}
 .abr input[type=checkbox]{width:20px;height:20px}.abr .who b{display:block}.abr .who span{font-size:.84rem;color:var(--muted)}
 .abr .who .late{color:var(--sale);font-weight:700}
@@ -365,10 +371,10 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
             <h3 style="margin:0 0 10px;font:800 1.15rem var(--display)">💵 Registrar abonos</h3>
             <div class="abtop"><div><label for="abF">Fecha del abono</label><input type="date" id="abF"></div>
               <div><label>Mostrar</label><div class="pchips" id="abVer"><button data-v="toca" aria-pressed="true">Les toca pagar a esa fecha</button><button data-v="saldo" aria-pressed="false">Todos con saldo</button><button data-v="marc" aria-pressed="false">✓ Marcados</button></div></div></div>
-            <p class="pnote" style="margin:0 0 10px">Escribe la fecha, marca a los clientes que pagaron, escoge el pago (o escribe otro monto) y toca <b>Aplicar abonos</b>. El abono queda con esa fecha.</p>
+            <p class="pnote" style="margin:0 0 10px">Escribe la fecha y marca las <b>cuotas</b> que pagó cada cliente (o escribe otro monto). Toca <b>💾 Guardar abonos</b>: el abono queda con esa fecha.</p>
             <div class="asum" style="margin-bottom:8px"><span id="abRes"></span><span id="abSelN"></span></div>
             <div id="abRows" class="abrows"></div>
-            <div class="btns" style="margin-top:12px"><button class="btn ok" id="abGo" disabled>💾 Aplicar abonos</button><button class="btn ghost" id="abClr">Desmarcar todo</button></div>
+            <div class="btns" style="margin-top:12px"><button class="btn ok" id="abGo" disabled>💾 Guardar abonos</button><button class="btn ghost" id="abClr">Desmarcar todo</button></div>
           </div>
           <div class="panel" id="abDone" hidden style="margin-top:14px"></div>
           <div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px;font:800 1.1rem var(--display)">🧾 Pagos registrados</h3><p class="pnote" style="margin:0 0 8px">Para borrar un pago toca 🗑 dos veces: el monto vuelve al saldo del cliente.</p><div class="pscroll" style="max-height:50vh"><table class="ptbl" id="pgTbl"></table></div></div>
@@ -1365,7 +1371,7 @@ function abOpciones(x,fecha){const d=abDue(x,fecha),o=[];
   if(d.toca>0)o.push(["toca",`Lo que debe al ${fLarga(fecha).slice(0,5)} · ${money(d.toca)}`,d.toca]);
   if(x.montoProx>0&&x.prox)o.push(["cuota",`Cuota ${x.k} (${fLarga(x.prox).slice(0,5)}) · ${money(x.montoProx)}`,x.montoProx]);
   if(x.saldo>0)o.push(["todo",`Todo el saldo · ${money(x.saldo)}`,x.saldo]);
-  o.push(["otro","Otro monto…",0]);return{o,d}}
+  if(x.p.ini&&x.p.mod&&x.p.cu>1)o.push(["cuotas","Las cuotas que marque abajo",0]);o.push(["otro","Otro monto…",0]);return{o,d}}
 function abRender(){
   const fecha=$("abF").value||isoD(new Date()),q=$("prQ").value.trim().toLowerCase();
   const all=(DB.prest&&DB.prest.lista||[]).map(prInfo).filter(x=>x.saldo>0);
@@ -1374,18 +1380,23 @@ function abRender(){
   l.sort((a,b)=>a.p.n.localeCompare(b.p.n,"es"));
   $("abRes").innerHTML=`<b>${l.length}</b> cliente${l.length===1?"":"s"}${abVer==="toca"?` deben pagar al ${fLarga(fecha)}`:""}`;
   $("abRows").innerHTML=l.length?l.map(x=>{const{o,d}=abOpciones(x,fecha),st=abSt.get(x.key)||{};const sel=st.sel||o[0][0];const val=st.m!=null?st.m:(o.find(z=>z[0]===sel)||o[0])[2]||"";
-    return`<label class="abr${st.on?" on":""}" data-k="${x.key}"><input type="checkbox" ${st.on?"checked":""} aria-label="Marcar ${esc(x.p.n)}"><span class="who"><b>${esc(x.p.n)}</b><span>${x.p.mod||""}${x.cu>1?` · cuota ${x.k} de ${x.cu}`:""} · saldo ${money(x.saldo)}${d.toca>0?` · <span class="late">debe ${money(d.toca)}</span>`:""}</span></span>
+    const cs=prCuotas(x),cq=st.cq||[];return`<div class="abr${st.on?" on":""}" data-k="${x.key}"><input type="checkbox" ${st.on?"checked":""} aria-label="Marcar ${esc(x.p.n)}"><span class="who"><b>${esc(x.p.n)}</b><span>${x.p.mod||""}${x.cu>1?` · cuota ${x.k} de ${x.cu}`:""} · saldo ${money(x.saldo)}${d.toca>0?` · <span class="late">debe ${money(d.toca)}</span>`:""}</span></span>
     <select aria-label="Qué pago">${o.map(z=>`<option value="${z[0]}" ${z[0]===sel?"selected":""}>${z[1]}</option>`).join("")}</select>
-    <input class="m" type="number" min="1" step="1" inputmode="numeric" value="${val}" placeholder="₡ monto" aria-label="Monto"></label>`}).join(""):`<p class="muted" style="margin:6px 0">${abVer==="toca"?"Nadie tiene pagos pendientes a esa fecha. Toca “Todos con saldo” o cambia la fecha.":"No hay clientes con ese filtro."}</p>`;
+    <input class="m" type="number" min="1" step="1" inputmode="numeric" value="${val}" placeholder="₡ monto" aria-label="Monto">
+    ${cs.length?`<div class="abcuo">${cs.map(c=>c.pag?`<span class="cq ok">✓ Cuota ${c.i} · ${fLarga(c.f).slice(0,5)} · ${money(c.m)}</span>`:`<label class="cq${c.ve?" ve":c.hoy?" hoy":""}${cq.includes(c.i)?" on":""}"><input type="checkbox" data-cq="${c.i}" ${cq.includes(c.i)?"checked":""}><span>Cuota ${c.i} · ${fLarga(c.f).slice(0,5)}${c.ve?" ⚠":""}</span><b>${money(c.rest)}</b></label>`).join("")}</div>`:""}</div>`}).join(""):`<p class="muted" style="margin:6px 0">${abVer==="toca"?"Nadie tiene pagos pendientes a esa fecha. Toca “Todos con saldo” o cambia la fecha.":"No hay clientes con ese filtro."}</p>`;
   abSelInfo();
 }
 function abSelInfo(){const on=[...abSt.entries()].filter(([k,v])=>v.on&&prNum(v.m)>0);const t=on.reduce((a,[,v])=>a+prNum(v.m),0);
-  $("abSelN").innerHTML=on.length?`<b>${on.length}</b> marcado${on.length===1?"":"s"} · <b>${money(t)}</b>`:"";$("abGo").disabled=!on.length;$("abGo").textContent=on.length?`💾 Aplicar ${on.length} abono${on.length===1?"":"s"} (${money(t)})`:"💾 Aplicar abonos"}
+  $("abSelN").innerHTML=on.length?`<b>${on.length}</b> marcado${on.length===1?"":"s"} · <b>${money(t)}</b>`:"";$("abGo").disabled=!on.length;$("abGo").textContent=on.length?`💾 Guardar ${on.length} abono${on.length===1?"":"s"} (${money(t)})`:"💾 Guardar abonos"}
 $("abRows").addEventListener("change",e=>{const r=e.target.closest(".abr");if(!r)return;const k=r.dataset.k,st=abSt.get(k)||{};const x=prBuscar(k);if(!x)return;
-  if(e.target.type==="checkbox"){st.on=e.target.checked;if(st.m==null)st.m=prNum(r.querySelector(".m").value)}
-  else if(e.target.tagName==="SELECT"){st.sel=e.target.value;const{o}=abOpciones(x,$("abF").value||isoD(new Date()));const z=o.find(q=>q[0]===st.sel);st.m=z&&z[2]?z[2]:null;r.querySelector(".m").value=st.m||"";if(st.sel==="otro")setTimeout(()=>r.querySelector(".m").focus(),0);st.on=true}
+  if(e.target.dataset.cq){const i=+e.target.dataset.cq;let cq=new Set(st.cq||[]);e.target.checked?cq.add(i):cq.delete(i);st.cq=[...cq].sort((a,b)=>a-b);
+    const cs=prCuotas(x);st.m=cs.filter(c=>st.cq.includes(c.i)).reduce((a,c)=>a+c.rest,0)||null;st.sel="cuotas";st.on=!!st.m;abSt.set(k,st);
+    r.querySelector(".m").value=st.m||"";r.querySelector("select").value=r.querySelector("select option[value=cuotas]")?"cuotas":"otro";e.target.closest(".cq").classList.toggle("on",e.target.checked);r.classList.toggle("on",st.on);r.querySelector("input[type=checkbox]:not([data-cq])").checked=st.on;abSelInfo();return}
+  if(e.target.type==="checkbox"){st.on=e.target.checked;if(!st.on)st.cq=[];if(st.m==null)st.m=prNum(r.querySelector(".m").value)}
+  else if(e.target.tagName==="SELECT"){st.sel=e.target.value;st.cq=[];const{o}=abOpciones(x,$("abF").value||isoD(new Date()));const z=o.find(q=>q[0]===st.sel);st.m=z&&z[2]?z[2]:null;r.querySelector(".m").value=st.m||"";r.querySelectorAll("[data-cq]").forEach(c=>{c.checked=false;c.closest(".cq").classList.remove("on")});if(st.sel==="otro")setTimeout(()=>r.querySelector(".m").focus(),0);st.on=true}
   abSt.set(k,st);r.classList.toggle("on",!!st.on);r.querySelector("input[type=checkbox]").checked=!!st.on;abSelInfo()});
-$("abRows").addEventListener("input",e=>{if(!e.target.classList.contains("m"))return;const r=e.target.closest(".abr"),k=r.dataset.k,st=abSt.get(k)||{};st.m=prNum(e.target.value);st.on=st.m>0;st.sel="otro";r.querySelector("select").value="otro";abSt.set(k,st);r.classList.toggle("on",st.on);r.querySelector("input[type=checkbox]").checked=st.on;abSelInfo()});
+$("abRows").addEventListener("input",e=>{if(!e.target.classList.contains("m"))return;const r=e.target.closest(".abr"),k=r.dataset.k,st=abSt.get(k)||{};st.m=prNum(e.target.value);st.on=st.m>0;st.sel="otro";r.querySelector("select").value="otro";abSt.set(k,st);r.classList.toggle("on",st.on);r.querySelector("input[type=checkbox]:not([data-cq])").checked=st.on;abSelInfo()});
+$("abRows").addEventListener("click",e=>{if(e.target.closest(".who")){const c=e.target.closest(".abr").querySelector("input[type=checkbox]:not([data-cq])");c.click()}});
 $("abVer").onclick=e=>{const b=e.target.closest("button");if(!b)return;abVer=b.dataset.v;document.querySelectorAll("#abVer button").forEach(x=>x.setAttribute("aria-pressed",x===b));abRender()};
 $("abF").onchange=()=>{abSt.forEach((v,k)=>{if(v.sel!=="otro"){v.m=null}});abRender()};
 $("abClr").onclick=()=>{abSt.clear();abRender()};
@@ -1805,5 +1816,7 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
 </script>
 </body>
 </html>
+
+
 
 
