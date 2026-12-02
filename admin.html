@@ -310,7 +310,7 @@ let T, C, cur=null; // cur = {c: índiceCategoría, i: índiceProducto}
 function loadInitial(){
   try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.T&&d.C){T=d.T;C=d.C;$("status").textContent="Tienes cambios sin publicar (guardados en este navegador)";return}}catch(e){}
   T=clone(window.TIENDA||{nombre:"DALACELL",whatsapp:"",moneda:"₡",envio:0,envioGratisDesde:0});
-  C=clone(window.CATALOGO||[]);
+  C=clone(window.CATALOGO_TODO||window.CATALOGO||[]);
 }
 let saveTimer;
 function save(){
@@ -471,11 +471,12 @@ S.forEach(([id,k,num])=>$(id).oninput=e=>{let v=e.target.value;if(k==="whatsapp"
 
 // --- Descargar / abrir / descartar
 function buildFile(){
-  return "// Archivo generado por admin.html — "+new Date().toLocaleString("es-CR")+"\nwindow.TIENDA = "+JSON.stringify(T,null,1)+";\nwindow.CATALOGO = "+JSON.stringify(C,null,1)+";\n";
+  return "// Archivo generado por admin.html — "+new Date().toLocaleString("es-CR")+"\nwindow.TIENDA = "+JSON.stringify(T,null,1)+";\nwindow.CATALOGO = "+JSON.stringify(C,null,1)+";\n"+
+    "// Los productos sin nombre o sin precio se guardan, pero no salen en la tienda hasta completarlos\nwindow.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||\"\").trim()&&+i.p>0})})}).filter(function(c){return c.items.length});\n";
 }
 $("download").onclick=()=>{
   const empty=C.flatMap(c=>c.items).filter(i=>!i.n.trim()||!i.p);
-  if(empty.length){toast(`Hay ${empty.length} producto(s) sin nombre o sin precio. Complétalos o bórralos.`);return}
+  if(empty.length)toast(`Ojo: ${empty.length} producto(s) sin nombre o sin precio no salen en la tienda hasta completarlos.`);
   const blob=new Blob([buildFile()],{type:"text/javascript"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="productos.js";document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
@@ -488,12 +489,12 @@ const autoOnP=()=>{try{return localStorage.getItem("dalacell-autoguardar")!=="0"
 async function guardarTienda(manual){
   if(!(window.GHPUB&&GHPUB.tok())){if(manual)$("download").click();return}
   const empty=C.flatMap(c=>c.items).filter(i=>!i.n.trim()||!i.p);
-  if(empty.length){$("status").textContent=`⚠ ${empty.length} producto(s) sin nombre o sin precio: complétalos y se guarda solo`;if(manual)toast(`Hay ${empty.length} producto(s) sin nombre o sin precio. Complétalos o bórralos.`);return}
+  const faltan=empty.length;
   clearTimeout(gT);if(gRun){gAgain=true;return}
-  if(gLast===null&&window.TIENDA)gLast=cuerpoP(window.TIENDA,window.CATALOGO||[]);const cuerpo=cuerpoP(T,C);if(!manual&&cuerpo===gLast){$("status").textContent="✓ Todo guardado en la tienda";return}
+  if(gLast===null&&window.TIENDA)gLast=cuerpoP(window.TIENDA,window.CATALOGO_TODO||window.CATALOGO||[]);const cuerpo=cuerpoP(T,C);if(!manual&&cuerpo===gLast){$("status").textContent="✓ Todo guardado en la tienda";return}
   gRun=true;const b=$("ghPub");b.disabled=true;b.textContent="Guardando…";$("status").textContent="Guardando en la tienda…";
   try{const n=C.reduce((a,c)=>a+c.items.length,0);await GHPUB.put("productos.js",buildFile(),`Productos guardados (${n})`);gLast=cuerpo;
-    $("status").textContent="✓ Guardado en la tienda "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})+" · se ve en 1 o 2 minutos";if(manual)toast("💾 Guardado en la tienda")}
+    $("status").textContent="✓ Guardado en la tienda "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})+(faltan?` · ⚠ ${faltan} sin nombre o precio (no salen en la tienda)`:" · se ve en 1 o 2 minutos");if(manual)toast(faltan?`💾 Guardado. ${faltan} producto(s) sin nombre o precio todavía no salen en la tienda.`:"💾 Guardado en la tienda")}
   catch(e){$("status").textContent="⚠ No se guardó · toca 💾 Guardar";toast(e.txt||"No se pudo guardar. Revisa tu internet.")}
   finally{gRun=false;b.disabled=false;b.textContent="💾 Guardar";if(gAgain){gAgain=false;programarP()}}}
 function programarP(){if(!(window.GHPUB&&GHPUB.tok())||!autoOnP())return;clearTimeout(gT);gT=setTimeout(()=>guardarTienda(false),4000);$("status").textContent="● Se guarda solo en unos segundos…"}
@@ -557,7 +558,7 @@ window.addEventListener("hashchange",vistaP);setTimeout(vistaP,0); // después d
 $("discard").onclick=()=>{const b=$("discard");
   if(!b.dataset.armed){b.dataset.armed="1";b.textContent="¿Seguro? Toca otra vez";setTimeout(()=>{delete b.dataset.armed;b.textContent="Descartar cambios"},3500);return}
   try{localStorage.removeItem(KEY)}catch(e){}
-  {const k=T.claveAdmin;T=clone(window.TIENDA);if(k&&!T.claveAdmin)T.claveAdmin=k}C=clone(window.CATALOGO);cur=null;delete b.dataset.armed;b.textContent="Descartar cambios";
+  {const k=T.claveAdmin;T=clone(window.TIENDA);if(k&&!T.claveAdmin)T.claveAdmin=k}C=clone(window.CATALOGO_TODO||window.CATALOGO);cur=null;delete b.dataset.armed;b.textContent="Descartar cambios";
   $("status").textContent="Mostrando lo que está publicado";renderStore();renderList();renderEditor();toast("Volviste a lo que está publicado")};
 
 loadInitial();renderStore();renderList();renderEditor();
