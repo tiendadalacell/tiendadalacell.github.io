@@ -158,13 +158,14 @@ body:not(.locked) .gate{display:none}
 .psearch input:focus{border-color:var(--accent);outline:none}
 .catlbl{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;margin:0;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:text}
 .catlbl input{width:100%}
+.conx{display:block;margin-top:4px;border:0;border-radius:999px;padding:3px 10px;font:700 .74rem var(--body,system-ui);cursor:pointer;background:#E6F6EC;color:#1E7F4E}.conx.warn{background:#FFF4D6;color:#8A5A00}.conx.bad{background:#FDE8E6;color:#B42318}
 </style>
 </head>
 <body class="locked">
 <header class="top">
   <div class="wrap">
     <nav class="atabs" aria-label="Secciones"><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="#productos" id="tabProd" aria-current="page">📦 Productos</a><a href="#inventario" id="tabInv">🗃️ Inventario</a><a href="admin-clientes.html">👥 Clientes</a><a href="admin-clientes.html#pagos">💰 Pagos</a><a href="admin-clientes.html#cobros">📒 Cobros</a><a href="admin-clientes.html#pedidos">🛒 Pedidos</a></nav>
-    <h1><span class="brandName">DALACELL</span> · Administrar productos<small id="status">Cambios guardados en este navegador</small></h1>
+    <h1><span class="brandName">DALACELL</span> · Administrar productos<small id="status">Cambios guardados en este navegador</small><button type="button" id="conx" class="conx" title="Estado de la conexión">…</button></h1>
     <a class="btn ghost" href="catalogo.html" target="_blank" rel="noopener">Ver tienda</a>
     <button class="btn main" id="ghPub" style="background:#1FAF5A;color:#fff">💾 Guardar</button>
     <button type="button" class="tkchip" id="tkChip" hidden>🔑 Conectar la tienda para que todo se guarde solo</button>
@@ -307,16 +308,33 @@ const $=id=>document.getElementById(id);
 const KEY="dalacell-admin-borrador";
 const clone=o=>JSON.parse(JSON.stringify(o));
 let T, C, cur=null; // cur = {c: índiceCategoría, i: índiceProducto}
+let actBase=window.PRODUCTOS_ACT?Date.parse(window.PRODUCTOS_ACT):0;
+async function actRemota(){const r=await fetch("productos.js?v="+Date.now(),{cache:"no-store"});if(!r.ok)return 0;const t=await r.text();const m=t.match(/window\.PRODUCTOS_ACT = "([^"]+)"/);return m?Date.parse(m[1]):0}
+function conexion(e){const b=$("conx");if(!b)return;const tk=window.GHPUB&&GHPUB.tok();if(!e)e=!navigator.onLine?"off":!tk?"local":"ok";
+  const M={ok:["🟢 Conectado · se guarda en internet","ok"],local:["🟡 Solo en este aparato · toque para conectar","warn"],off:["🔴 Sin internet · se guarda en este aparato","bad"],err:["🔴 No se pudo guardar · toque 💾 Guardar","bad"],otro:["🔄 Otro aparato guardó cambios · toque para traerlos","warn"]};
+  b.textContent=M[e][0];b.className="conx "+M[e][1];b.dataset.e=e}
+async function revisarOtro(){if(document.hidden||!navigator.onLine){conexion();return}try{const rem=await actRemota();if(rem&&rem>actBase&&!gRun){conexion("otro")}else if($("conx").dataset.e!=="err")conexion()}catch(_){conexion()}}
+setTimeout(()=>{conexion();revisarOtro();setInterval(revisarOtro,60000)},800);
+addEventListener("online",()=>revisarOtro());addEventListener("offline",()=>conexion("off"));document.addEventListener("visibilitychange",revisarOtro);
+document.addEventListener("click",e=>{if(e.target.id!=="conx")return;const k=e.target.dataset.e;
+  if(k==="otro"){if(confirm("¿Traer los productos que guardó el otro aparato?\n(Lo que no haya guardado aquí se reemplaza)")){try{localStorage.removeItem(KEY)}catch(_){}location.reload()}}
+  else if(k==="local"){GHPUB.config(()=>{conexion();guardarTienda(true)})}
+  else revisarOtro()});
 function loadInitial(){
-  try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.T&&d.C){T=d.T;C=d.C;$("status").textContent="Tienes cambios sin publicar (guardados en este navegador)";return}}catch(e){}
+  // Lo de internet manda si es más nuevo que lo guardado en este aparato
+  try{const d=JSON.parse(localStorage.getItem(KEY)||"null");const pub=window.PRODUCTOS_ACT?Date.parse(window.PRODUCTOS_ACT):0;
+    if(d&&d.T&&d.C){const igual=JSON.stringify(d.C)===JSON.stringify(window.CATALOGO_TODO||window.CATALOGO||[]);
+      let usar=!pub||(d.t&&d.t>pub);
+      if(!usar&&d.t&&!igual)usar=!confirm("Otro aparato guardó productos más nuevos en internet.\n\nAceptar = traer los de internet (recomendado)\nCancelar = seguir con los de este aparato");
+      if(usar&&!igual){T=d.T;C=d.C;$("status").textContent="Tienes cambios sin guardar en internet (guardados en este aparato)";return}}}catch(e){}
   T=clone(window.TIENDA||{nombre:"DALACELL",whatsapp:"",moneda:"₡",envio:0,envioGratisDesde:0});
   C=clone(window.CATALOGO_TODO||window.CATALOGO||[]);
 }
 let saveTimer;
-function save(){
+function save(){window.__localT=Date.now();
   clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{
-    try{localStorage.setItem(KEY,JSON.stringify({T,C}));if(!(window.GHPUB&&GHPUB.tok()&&autoOnP()))$("status").textContent="✓ Guardado en este navegador"}
+    try{localStorage.setItem(KEY,JSON.stringify({T,C,t:window.__localT||Date.now()}));if(!(window.GHPUB&&GHPUB.tok()&&autoOnP()))$("status").textContent="✓ Guardado en este navegador"}
     catch(e){$("status").textContent="⚠ Sin espacio para guardar el borrador: descarga productos.js pronto"}
   },300);
   if(typeof programarP==="function")programarP();
@@ -471,7 +489,7 @@ S.forEach(([id,k,num])=>$(id).oninput=e=>{let v=e.target.value;if(k==="whatsapp"
 
 // --- Descargar / abrir / descartar
 function buildFile(){
-  return "// Archivo generado por admin.html — "+new Date().toLocaleString("es-CR")+"\nwindow.TIENDA = "+JSON.stringify(T,null,1)+";\nwindow.CATALOGO = "+JSON.stringify(C,null,1)+";\n"+
+  return "// Archivo generado por admin.html — "+new Date().toLocaleString("es-CR")+"\nwindow.TIENDA = "+JSON.stringify(T,null,1)+";\nwindow.CATALOGO = "+JSON.stringify(C,null,1)+";\nwindow.PRODUCTOS_ACT = "+JSON.stringify(window.__actNuevo=new Date().toISOString())+";\n"+
     "// Los productos sin nombre o sin precio se guardan, pero no salen en la tienda hasta completarlos\nwindow.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||\"\").trim()&&+i.p>0})})}).filter(function(c){return c.items.length});\n";
 }
 $("download").onclick=()=>{
@@ -492,10 +510,13 @@ async function guardarTienda(manual){
   const faltan=empty.length;
   clearTimeout(gT);if(gRun){gAgain=true;return}
   if(gLast===null&&window.TIENDA)gLast=cuerpoP(window.TIENDA,window.CATALOGO_TODO||window.CATALOGO||[]);const cuerpo=cuerpoP(T,C);if(!manual&&cuerpo===gLast){$("status").textContent="✓ Todo guardado en la tienda";return}
+  // ¿Otro aparato guardó después de que abrimos? No pisarlo sin preguntar
+  try{const rem=await actRemota();if(rem&&rem>actBase){if(!manual){conexion("otro");$("status").textContent="⚠ Otro aparato guardó cambios: toque 🔄 Traer o 💾 Guardar";return}
+    if(!confirm("Otro aparato guardó productos después de que usted abrió esta página.\n\nAceptar = guardar lo de este aparato (reemplaza lo del otro)\nCancelar = no guardar"))return}}catch(_){}
   gRun=true;const b=$("ghPub");b.disabled=true;b.textContent="Guardando…";$("status").textContent="Guardando en la tienda…";
-  try{const n=C.reduce((a,c)=>a+c.items.length,0);await GHPUB.put("productos.js",buildFile(),`Productos guardados (${n})`);gLast=cuerpo;
+  try{const n=C.reduce((a,c)=>a+c.items.length,0);await GHPUB.put("productos.js",buildFile(),`Productos guardados (${n})`);gLast=cuerpo;actBase=Date.parse(window.__actNuevo);try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d){d.t=actBase+1;localStorage.setItem(KEY,JSON.stringify(d))}}catch(_){}conexion("ok");
     $("status").textContent="✓ Guardado en la tienda "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})+(faltan?` · ⚠ ${faltan} sin nombre o precio (no salen en la tienda)`:" · se ve en 1 o 2 minutos");if(manual)toast(faltan?`💾 Guardado. ${faltan} producto(s) sin nombre o precio todavía no salen en la tienda.`:"💾 Guardado en la tienda")}
-  catch(e){$("status").textContent="⚠ No se guardó · toca 💾 Guardar";toast(e.txt||"No se pudo guardar. Revisa tu internet.")}
+  catch(e){conexion(navigator.onLine?"err":"off");$("status").textContent="⚠ No se guardó · toca 💾 Guardar";toast(e.txt||"No se pudo guardar. Revisa tu internet.")}
   finally{gRun=false;b.disabled=false;b.textContent="💾 Guardar";if(gAgain){gAgain=false;programarP()}}}
 function programarP(){if(!(window.GHPUB&&GHPUB.tok())||!autoOnP())return;clearTimeout(gT);gT=setTimeout(()=>guardarTienda(false),4000);$("status").textContent="● Se guarda solo en unos segundos…"}
 $("ghPub").onclick=()=>guardarTienda(true);
