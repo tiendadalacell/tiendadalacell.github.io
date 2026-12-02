@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 2/12/2026, 8:30:00 p. m.
+// Archivo generado por admin.html — 2/12/2026, 5:39:20 p. m.
 window.TIENDA = {
  "nombre": "DALACELL",
  "whatsapp": "50670477013",
@@ -70,20 +70,56 @@ window.CATALOGO = [
   ]
  },
  {
-  "cat": "Pantallas",
-  "items": []
- },
- {
   "cat": "Celulares",
   "items": []
  },
  {
-  "cat": "Lavadoras",
+  "cat": "Pantallas",
+  "items": [
+   {
+    "id": "pmx5lzjiqf4y",
+    "n": "",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   }
+  ]
+ },
+ {
+  "cat": "Relojes",
   "items": []
  },
  {
-  "cat": "Relojes inteligentes",
+  "cat": "Ropa",
+  "items": []
+ },
+ {
+  "cat": "Accesorios",
+  "items": []
+ },
+ {
+  "cat": "Computadoras",
+  "items": []
+ },
+ {
+  "cat": "Audio",
+  "items": []
+ },
+ {
+  "cat": "Hogar",
+  "items": []
+ },
+ {
+  "cat": "Otros",
+  "items": []
+ },
+ {
+  "cat": "Nueva categoría",
   "items": []
  }
 ];
-
+// Los productos sin nombre o sin precio se guardan, pero no salen en la tienda hasta completarlos
+window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&+i.p>0})})}).filter(function(c){return c.items.length});
