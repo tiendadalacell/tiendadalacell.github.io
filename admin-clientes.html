@@ -244,6 +244,23 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .clc{cursor:pointer;transition:border-color .15s,box-shadow .15s}.clc:hover{border-color:var(--accent);box-shadow:0 4px 14px rgba(10,20,40,.08)}.clc.late{border-left:4px solid var(--sale)}
 .clc .top{display:flex;justify-content:space-between;align-items:center;gap:8px}.clc .late{font-weight:700}
 @media (max-width:560px){.cob .ch{grid-template-columns:24px 1fr}.cob .amt{grid-column:1/-1}.cqs,.qk{padding-left:0}.fck{grid-template-columns:1fr 1fr}}
+.fxs input{font-size:1.05rem;padding:12px 14px;border:2px solid var(--accent);border-radius:12px}
+.fxhits{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fxhits button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;color:var(--ink)}.fxhits button:hover{border-color:var(--accent)}.fxhits button span{font-size:.8rem;color:var(--muted)}
+.fx{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;gap:0}
+.fxband{background:#1F3864;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.fxband b{display:block;font:800 1.15rem var(--display);letter-spacing:.01em}.fxband small{color:#C9D6F0}
+.fxest{font:800 .85rem var(--body);letter-spacing:.06em;border-radius:8px;padding:6px 12px;background:#fff;color:#1F3864}.fxest.ok,.fxest.can{background:#DDF3E6;color:#1E7F4E}.fxest.atr{background:#FDE2DE;color:#C2361F}.fxest.med{background:#FFF1D0;color:#9A6400}.fxest.bien{background:#DDF3E6;color:#1E7F4E}
+.fxgrid{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}.fxgrid div{padding:9px 14px;border-right:1px solid var(--line);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:baseline}.fxgrid div:nth-child(3n){border-right:0}
+.fxgrid span{font-size:.8rem;color:var(--muted);font-weight:600}.fxgrid b{font-variant-numeric:tabular-nums;text-align:right}.fxgrid b small{color:var(--muted);font-weight:500}.fxgrid .hi{background:var(--tile)}.fxgrid .r b{color:var(--sale)}.fxgrid .g{color:var(--ok)}
+.fxth{background:#1F3864;color:#fff;text-align:center;font:800 .82rem var(--body);letter-spacing:.06em;padding:9px}
+.fxt{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;min-width:640px}.fxt th{background:#2F5597;color:#fff;font-weight:700;padding:8px;text-align:center;font-size:.82rem}
+.fxt td{border-bottom:1px solid var(--line);padding:4px 8px}.fxt td.c{text-align:center}.fxt td.n,.fxt th.n{text-align:right}.fxt td.ed{background:color-mix(in srgb,var(--chip) 60%,transparent);width:150px}
+.fxt td.ed input{border:1px solid transparent;background:transparent;padding:6px 8px;font:inherit;width:100%;text-align:right;border-radius:7px}.fxt td.ed input[type=date]{text-align:left}.fxt td.ed input:focus{border-color:var(--accent);background:var(--surface);outline:0}
+.fxt td.sd{width:140px}.fxt td.x{width:40px;text-align:center}.fxt tr.ve td:nth-child(2){color:var(--sale);font-weight:700}.fxt tr.pg td:nth-child(1),.fxt tr.pg td:nth-child(2){color:var(--ok)}
+.fxt tfoot td{font-weight:800;border-top:2px solid var(--ink);padding:8px}
+.fxdel{border:0;background:transparent;cursor:pointer;font-size:.95rem;opacity:.7}.fxdel:hover{opacity:1}
+.fxbar{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;background:var(--surface);border-top:1px solid var(--line);padding:12px 16px}.fxbar span{flex:1 1 220px;font-size:.88rem;color:var(--muted)}.fxbar.dirty{border-top:2px solid var(--warn)}.fxbar.dirty span{color:var(--warn);font-weight:700}
+.fxacts{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 16px}
+@media (max-width:700px){.fxgrid{grid-template-columns:1fr 1fr}.fxgrid div:nth-child(3n){border-right:1px solid var(--line)}.fxgrid div:nth-child(2n){border-right:0}}
 .cmodo{margin:10px 0 14px}.cmodo button{font-size:.95rem;padding:9px 16px}
 .prbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .prtbl td.nm{min-width:160px}.prtbl td.nm a{color:var(--ink);font-weight:700;text-decoration:none}.prtbl td.nm a:hover{color:var(--accent)}
@@ -392,7 +409,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
       <div id="prMain" hidden>
         <div class="prbar"><span class="muted" id="prAct"></span><div class="btns" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ok prNuevo">➕ Nuevo préstamo</button><button type="button" class="btn ghost small prXlsBtn">📊 Traer del Excel</button></div></div>
         <div class="prtop"><input id="prQ" type="search" placeholder="🔍 Buscar cliente, cuenta o teléfono…" autocomplete="off" aria-label="Buscar en préstamos">
-          <div class="pchips" id="prVista" role="group" aria-label="Sección"><button data-v="lista" aria-pressed="true">📋 Préstamos</button><button data-v="abonar" aria-pressed="false">💵 Abonar</button><button data-v="clientes" aria-pressed="false">👤 Clientes</button></div></div>
+          <div class="pchips" id="prVista" role="group" aria-label="Sección"><button data-v="lista" aria-pressed="true">📋 Préstamos</button><button data-v="abonar" aria-pressed="false">💵 Abonar</button><button data-v="clientes" aria-pressed="false">👤 Clientes</button><button data-v="ficha" aria-pressed="false">🗂️ Fichas</button></div></div>
         <div id="prVAbonar" hidden>
           <div class="panel">
             <h3 style="margin:0 0 10px;font:800 1.15rem var(--display)">💵 Registrar abonos</h3>
@@ -405,6 +422,10 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
           </div>
           <div class="panel" id="abDone" hidden style="margin-top:14px"></div>
           <div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px;font:800 1.1rem var(--display)">🧾 Pagos registrados</h3><p class="pnote" style="margin:0 0 8px">Para borrar un pago toca 🗑 dos veces: el monto vuelve al saldo del cliente.</p><div class="pscroll" style="max-height:50vh"><table class="ptbl" id="pgTbl"></table></div></div>
+        </div>
+        <div id="prVFicha" hidden>
+          <div class="panel fxs"><label for="fxQ">🔍 Buscar ficha (cliente, cuenta o teléfono)</label><input id="fxQ" type="search" placeholder="Ej. KEND, Rosi andrea, 7157…" autocomplete="off"><div id="fxHits" class="fxhits"></div></div>
+          <div id="fxBody"></div>
         </div>
         <div id="prVCli" hidden>
           <details class="panel" id="clBox">
@@ -1191,7 +1212,7 @@ $("prTplReset").onclick=()=>{$("prTpl").value=PR_TPL_DEF;try{localStorage.remove
 let prVis=[];
 function prRender(){
   if(!DB)return;if($("cobros").hidden||cModo!=="prest"){prAlertas();return}
-  if(!DB.prest)DB.prest={act:new Date().toISOString(),fuente:"",lista:[]};$("prPend").hidden=DB.prest.lista.length>0||hecho(PPRE);$("prMain").hidden=false;prAlertas();if(!$("qaF").value)qaPrev(),$("qaF").value=isoD(new Date()),qaPrev();$("qaNs").innerHTML=prClientes().map(c=>c.n).sort().map(x=>`<option value="${esc(x)}">`).join("");if(!$("abF").value)$("abF").value=isoD(new Date());$("prVLista").hidden=prVista!=="lista";$("prVAbonar").hidden=prVista!=="abonar";$("prVCli").hidden=prVista!=="clientes";document.querySelectorAll("#prVista button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===prVista));if(prVista==="abonar"){abRender();pgRender();return}if(prVista==="clientes"){clRender();return}
+  if(!DB.prest)DB.prest={act:new Date().toISOString(),fuente:"",lista:[]};$("prPend").hidden=DB.prest.lista.length>0||hecho(PPRE);$("prMain").hidden=false;prAlertas();if(!$("qaF").value)qaPrev(),$("qaF").value=isoD(new Date()),qaPrev();$("qaNs").innerHTML=prClientes().map(c=>c.n).sort().map(x=>`<option value="${esc(x)}">`).join("");if(!$("abF").value)$("abF").value=isoD(new Date());$("prVLista").hidden=prVista!=="lista";$("prVAbonar").hidden=prVista!=="abonar";$("prVCli").hidden=prVista!=="clientes";$("prVFicha").hidden=prVista!=="ficha";if(prVista==="ficha"){fxRender();return}document.querySelectorAll("#prVista button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===prVista));if(prVista==="abonar"){abRender();pgRender();return}if(prVista==="clientes"){clRender();return}
   const av=Math.max(0,parseInt($("prDias").value)||0),q=$("prQ").value.trim().toLowerCase();
   const all=DB.prest.lista.map(prInfo);
   const S=(l,f)=>l.reduce((a,x)=>a+f(x),0),cnt=k=>all.filter(x=>x.e===k);
@@ -1229,10 +1250,11 @@ function prFicha(x){
   ${x.p.nota?`<p class="muted" style="margin:0">🔒 ${esc(x.p.nota)}</p>`:""}
   ${x.saldo>0?`<button class="btn ok" id="prAbOpen">💵 Cobrar / registrar abono</button>`:""}
   <a class="btn ok" id="prRecibo" hidden target="_blank" rel="noopener">💬 Enviar recibo del abono por WhatsApp</a>
-  <div class="btns">${t&&x.saldo>0?`<button class="btn ghost" id="prFw">💬 Enviar recordatorio</button>`:""}<button class="btn ghost" id="prEd">✏️ Editar préstamo</button></div>`;
+  <div class="btns">${t&&x.saldo>0?`<button class="btn ghost" id="prFw">💬 Enviar recordatorio</button>`:""}<button class="btn ghost" id="prEd">✏️ Editar préstamo</button><button class="btn main" id="prFx">🗂️ Ficha completa</button></div>`;
   if(t&&x.saldo>0)$("prFw").onclick=()=>prColaAbrir([x]);
   if(x.saldo>0)$("prAbOpen").onclick=()=>clFicha(cliDe(x.p.n)||cliGuardar(cliBase(x.p.n),x.p.tel),x.key);
   $("prEd").onclick=()=>prForm(x.p);
+  $("prFx").onclick=()=>{prCerrar();fxAbrir(x.key)};
   prModal("💵 Préstamo");
 }
 function prColaAbrir(l){prCola=l;prI=0;prModal("📲 Recordatorios de pago");prPaso()}
@@ -1361,7 +1383,7 @@ $("prAdd").onsubmit=e=>{e.preventDefault();const d=qa(),er=m=>{$("qaErr").textCo
 let prVista="lista";try{prVista=localStorage.getItem("dalacell-prest-vista")||"lista"}catch(_){}
 function prSetVista(v){prVista=v;try{localStorage.setItem("dalacell-prest-vista",v)}catch(_){}
   document.querySelectorAll("#prVista button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
-  $("prVLista").hidden=v!=="lista";$("prVAbonar").hidden=v!=="abonar";$("prVCli").hidden=v!=="clientes";prRender()}
+  $("prVLista").hidden=v!=="lista";$("prVAbonar").hidden=v!=="abonar";$("prVCli").hidden=v!=="clientes";$("prVFicha").hidden=v!=="ficha";prRender()}
 $("prVista").onclick=e=>{const b=e.target.closest("button");if(b)prSetVista(b.dataset.v)};
 const UP=t=>String(t||"").trim().toUpperCase();
 const cliBase=n=>UP(String(n||"").split("/")[0]);
@@ -1515,6 +1537,67 @@ function clEstado(c,ps){const hoy=isoD(new Date());const l=ps.filter(x=>x.saldo>
     if(pend.length){const ve=pend.filter(q=>q.ve);if(ve.length)t+=`⚠ Atrasado: ${money(x.atrasado)} (${ve.map(q=>fLarga(q.f).slice(0,5)).join(", ")})\n`;const pr=pend.filter(q=>!q.ve).slice(0,3);if(pr.length)t+=`Próximos pagos: ${pr.map(q=>`${fLarga(q.f).slice(0,5)} ${money(q.rest)}`).join(" · ")}\n`}
     const ua=(x.p.ab||[]).slice().sort((a,b)=>String(b.f).localeCompare(String(a.f)))[0];if(ua)t+=`Último abono: ${fLarga(ua.f)} · ${money(ua.m)}\n`});
   t+=`\n━━━━━━━━\n*Saldo total: ${money(l.reduce((a,x)=>a+x.saldo,0))}*\nGracias por tu pago puntual 🙌`;return t}
+
+// --- 🗂️ Fichas de crédito (como en el Excel): buscar, ver cuotas y abonos, editar, borrar y guardar
+const DIAS_MOD={Diario:1,Semanal:7,Quincenal:15,Mensual:30,Bimestral:60,Trimestral:90,Semestral:180,Anual:365};
+let fxKey=null,fxWork=null,fxDirty=false;
+function fxAbrir(k){if(fxDirty&&k!==fxKey&&!confirm("Tienes cambios sin guardar en esta ficha. ¿Salir sin guardar?"))return;
+  const x=prBuscar(k);if(!x)return;fxKey=k;fxWork=(x.p.ab||[]).map(a=>({...a}));fxDirty=false;$("fxHits").innerHTML="";$("fxQ").value=x.p.n;if(prVista!=="ficha")prSetVista("ficha");else fxRender();window.scrollTo({top:$("prVFicha").offsetTop-80,behavior:"smooth"})}
+function fxBuscar(){const q=$("fxQ").value.trim().toLowerCase(),qd=q.replace(/\D/g,"");if(!q){$("fxHits").innerHTML="";return}
+  const ws=q.split(/[\s\/]+/).filter(Boolean);
+  const l=(DB.prest&&DB.prest.lista||[]).map(prInfo).filter(x=>{const t=[x.p.n,x.p.tel,x.p.fi?String(x.p.fi).padStart(3,"0"):""].join(" ").toLowerCase();return ws.every(w=>t.includes(w))||(qd.length>=3&&String(x.p.tel).replace(/\D/g,"").includes(qd))}).sort((a,b)=>b.saldo-a.saldo).slice(0,12);
+  $("fxHits").innerHTML=l.length?l.map(x=>`<button type="button" data-fx="${x.key}"><b>${esc(x.p.n)}</b><span>${x.saldo>0?money(x.saldo):"✓ pagado"}${x.p.fi?" · ficha "+String(x.p.fi).padStart(3,"0"):""}</span></button>`).join(""):'<p class="muted" style="margin:6px 0 0">No hay fichas con esa búsqueda.</p>'}
+$("fxQ").addEventListener("input",fxBuscar);$("fxQ").addEventListener("focus",fxBuscar);
+$("fxQ").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const b=$("fxHits").querySelector("[data-fx]");if(b)b.click()}});
+$("fxHits").onclick=e=>{const b=e.target.closest("[data-fx]");if(b)fxAbrir(b.dataset.fx)};
+function fxCalc(x){const tot=x.tot;const rows=fxWork.map((a,i)=>({...a,i})).filter(a=>prNum(a.m)>0&&a.f).sort((a,b)=>String(a.f).localeCompare(String(b.f)));return{tot,abo:rows.reduce((s2,a)=>s2+prNum(a.m),0)}}
+function fxRender(){
+  const B=$("fxBody");if(!fxKey){B.innerHTML='<div class="panel muted">Escribe arriba el nombre o el teléfono y toca la ficha que quieres ver.</div>';return}
+  const x0=prBuscar(fxKey);if(!x0){fxKey=null;B.innerHTML='<div class="panel muted">Esa ficha ya no existe.</div>';return}
+  if(!fxWork)fxWork=(x0.p.ab||[]).map(a=>({...a}));
+  const x=prInfo({...x0.p,ab:fxWork.filter(a=>prNum(a.m)>0&&a.f)});
+  const cs=prCuotas(x),c=cliDe(x.p.n),t=tels8(x.p.tel||(c&&c.tel))[0],E=PR_EST[x.e];
+  const ord=fxWork.map((a,i)=>({a,i})).sort((p,q)=>(!p.a.f)-(!q.a.f)||String(p.a.f).localeCompare(String(q.a.f)));
+  const n=Math.max(cs.length,ord.length)+1;let acum=0;const rows=[];
+  for(let r=0;r<n;r++){const c1=cs[r],o=ord[r];const a=o?o.a:null;const val=a?prNum(a.m):0;if(a&&a.f&&val)acum+=val;
+    rows.push(`<tr class="${c1&&!c1.pag&&c1.ve?"ve":""}${c1&&c1.pag?" pg":""}"><td class="c">${c1?c1.i:""}</td><td class="c">${c1?fLarga(c1.f):""}</td><td class="n">${c1?money(c1.m):""}</td>
+      <td class="ed"><input type="date" value="${a?esc(a.f||""):""}" data-fxf="${o?o.i:"new"}" aria-label="Fecha de abono"></td>
+      <td class="ed"><input type="number" min="0" step="1" inputmode="numeric" value="${a&&val?val:""}" placeholder="₡" data-fxm="${o?o.i:"new"}" aria-label="Abono"></td>
+      <td class="n sd">${a&&a.f&&val?`<b>${x.tot-acum<=0?"–":money(x.tot-acum)}</b>`:""}</td>
+      <td class="x">${o?`<button type="button" class="fxdel" data-fxdel="${o.i}" title="Borrar este abono">🗑</button>`:""}</td></tr>`)}
+  const pagadas=cs.filter(q=>q.pag).length;
+  B.innerHTML=`<div class="fx">
+    <div class="fxband"><div><b>FICHA DE CRÉDITO · ${esc(x.p.n)}</b><small>${t?"📱 "+t.slice(0,4)+"-"+t.slice(4):"Sin teléfono"}${x.p.fi?" · Ficha N° "+String(x.p.fi).padStart(3,"0"):" · Registrado en la página"}</small></div><span class="fxest ${x.saldo<=0?"ok":E[0]}">${x.saldo<=0?"PAGADO":E[1].replace(/^\S+\s/,"").toUpperCase()}</span></div>
+    <div class="fxgrid">
+      <div><span>Préstamo</span><b>${money(x.p.pr)}</b></div><div><span>Interés</span><b>${money(x.p.in)}</b></div><div><span>Total a pagar</span><b>${money(x.tot)}</b></div>
+      <div><span>Número de cuotas</span><b>${x.p.cu||"—"}</b></div><div><span>Días entre cuotas</span><b>${DIAS_MOD[x.p.mod]||"—"} <small>${esc(x.p.mod||"")}</small></b></div><div><span>Cuotas pagadas</span><b>${pagadas} de ${cs.length||"—"}</b></div>
+      <div><span>Fecha de préstamo</span><b>${x.p.ini?fLarga(x.p.ini):"—"}</b></div><div><span>Fecha última cuota</span><b>${x.term?fLarga(x.term):"—"}</b></div><div><span>Abonado</span><b class="g">${money(x.abo)}</b></div>
+      <div class="hi"><span>Saldo pendiente</span><b>${money(Math.max(0,x.saldo))}</b></div><div class="${x.atrasado?"r":""}"><span>Atrasado</span><b>${money(x.atrasado)}</b></div><div><span>Próximo pago</span><b>${x.prox?fLarga(x.prox)+" · "+money(x.montoProx):"—"}</b></div>
+    </div>
+    <div class="fxth">PROYECCIÓN DE CUOTAS Y REGISTRO DE ABONOS</div>
+    <div class="pscroll" style="max-height:none"><table class="fxt"><thead><tr><th>N° Cuota</th><th>Fecha de vencimiento</th><th class="n">Monto cuota</th><th>Fecha de abono</th><th class="n">Abono</th><th class="n">Saldo pendiente</th><th></th></tr></thead><tbody>${rows.join("")}</tbody>
+      <tfoot><tr><td colspan="2">Totales</td><td class="n">${money(x.tot)}</td><td></td><td class="n">${money(x.abo)}</td><td class="n">${money(Math.max(0,x.saldo))}</td><td></td></tr></tfoot></table></div>
+    ${x.p.nota?`<p class="muted" style="margin:0">🔒 ${esc(x.p.nota)}</p>`:""}
+    <div class="fxbar${fxDirty?" dirty":""}"><span>${fxDirty?"● Cambios sin guardar en esta ficha":"Escribe la fecha y el monto en una fila vacía para agregar un abono. Toca 🗑 para borrar uno."}</span>
+      <button type="button" class="btn ghost small" id="fxUndo" ${fxDirty?"":"disabled"}>Descartar</button><button type="button" class="btn ok" id="fxSave" ${fxDirty?"":"disabled"}>💾 Guardar ficha</button></div>
+    <div class="btns fxacts">${t&&x.saldo>0&&c?`<a class="btn ok small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(c,[prInfo(x0.p)]))}">📲 Enviar estado</a>`:""}${c?`<button type="button" class="btn ghost small" id="fxCli">👤 Ficha del cliente</button>`:""}<button type="button" class="btn ghost small" id="fxEdit">✏️ Editar préstamo</button><button type="button" class="btn danger small" id="fxDelP">🗑 Eliminar ficha</button></div>
+  </div>`;
+  $("fxSave").onclick=()=>{const x1=prBuscar(fxKey);if(!x1)return;const bad=fxWork.find(a=>prNum(a.m)>0&&!a.f);if(bad)return toast("Falta la fecha de un abono");
+    x1.p.ab=fxWork.filter(a=>prNum(a.m)>0&&a.f).map(a=>{const o={...a,m:prNum(a.m)};if(!("w" in o))o.w=1;return o}).sort((p,q)=>String(p.f).localeCompare(String(q.f)));
+    fxWork=x1.p.ab.map(a=>({...a}));fxDirty=false;saveDraft();fxRender();toast("Ficha guardada. Recuerda ⬆ Publicar cambios.")};
+  $("fxUndo").onclick=()=>{const x1=prBuscar(fxKey);fxWork=(x1.p.ab||[]).map(a=>({...a}));fxDirty=false;fxRender();toast("Cambios descartados")};
+  $("fxEdit").onclick=()=>prForm(prBuscar(fxKey).p);
+  if(c)$("fxCli").onclick=()=>clFicha(c,fxKey);
+  $("fxDelP").onclick=e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent=`¿Seguro? Se borra el préstamo y sus ${(x0.p.ab||[]).length} abonos. Toca otra vez`;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑 Eliminar ficha"}},4000);return}
+    DB.prest.lista=DB.prest.lista.filter(p=>p!==x0.p);if(DB.prestEnv)delete DB.prestEnv[fxKey];fxKey=null;fxWork=null;fxDirty=false;saveDraft();$("fxQ").value="";fxRender();toast("Ficha eliminada. Recuerda ⬆ Publicar cambios.")};
+}
+$("fxBody").addEventListener("change",e=>{const t=e.target,k=t.dataset.fxf??t.dataset.fxm;if(k==null)return;
+  let a;if(k==="new"){a={w:1};fxWork.push(a)}else a=fxWork[+k];if(!a)return;
+  if(t.dataset.fxf!=null)a.f=t.value;else a.m=prNum(t.value);
+  if(k==="new"&&t.dataset.fxm!=null&&!a.f)a.f=isoD(new Date());
+  fxDirty=true;const foc=t.dataset.fxf!=null?"fxm":"fxf";fxRender();});
+$("fxBody").addEventListener("click",e=>{const b=e.target.closest("[data-fxdel]");if(!b)return;fxWork.splice(+b.dataset.fxdel,1);fxDirty=true;fxRender();toast("Abono quitado. Toca 💾 Guardar ficha para confirmar.")});
+window.addEventListener("beforeunload",e=>{if(fxDirty){e.preventDefault();e.returnValue=""}});
 
 // --- Respaldo de todo el programa (un archivo que se abre solo y trae botones para copiar cada archivo)
 const BK_FILES=["index.html","catalogo.html","cuenta.html","pedido.html","admin.html","admin-clientes.html","productos.js","iconos.js"];
@@ -1860,4 +1943,6 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
 </script>
 </body>
 </html>
+
+
 
