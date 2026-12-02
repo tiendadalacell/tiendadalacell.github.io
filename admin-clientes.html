@@ -156,6 +156,16 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .fpc{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .fpc span{font-size:.85rem;font-weight:700}.fpc b{font:800 1.35rem var(--display)}.fpc small{color:var(--muted,#777)}
 .fpc.s{background:#eef5ff;border-color:#b9d3ff}.fpc.e{background:#eefaf1;border-color:#b5e2c1}.fpc.t{background:var(--ink);color:var(--bg)}.fpc.t small{color:inherit;opacity:.75}
+.cogest{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;border:1px solid var(--line);border-radius:14px;padding:12px}
+.cogrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0}.cogrow small{display:block}.cogrow .btns{display:flex;gap:6px;flex-wrap:wrap}
+.coadd{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;align-items:end;margin-top:6px}.coadd>b{grid-column:1/-1}.coadd .err{grid-column:1/-1}
+.coit{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}.coit.nuevo{border-left:5px solid #0b5ed7}.coit.respondido{border-left:5px solid #c9a227}.coit.listo{border-left:5px solid #1a7f37;opacity:.85}
+.coit .top{display:flex;justify-content:space-between;gap:8px}.coit .meta{color:var(--muted,#777);font-size:.82rem}.cotipo{font-weight:800}
+.coest{font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;background:#eef2f7;height:fit-content;white-space:nowrap}.coest.nuevo{background:#e0edff;color:#0b4fb3}.coest.listo{background:#dcf5e3;color:#146c2e}.coest.respondido{background:#fff4d6;color:#7a5a00}
+.cogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}.cogrid span{display:block;font-size:.75rem;color:var(--muted,#777);text-transform:uppercase}
+.cofotos{display:flex;gap:8px;flex-wrap:wrap}.cofotos img{width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#f3f5f8}
+.comsgs{display:flex;flex-direction:column;gap:6px}.comsgs div{background:#f3f5f8;border-radius:12px;padding:8px 10px;max-width:85%;white-space:pre-wrap}.comsgs div.yo{background:#e0edff;align-self:flex-end}.comsgs small{display:block;color:var(--muted,#777);font-size:.72rem}
+.coresp textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px;font:inherit;background:var(--bg)}.coresp .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .raros{border:2px solid #e5484d;background:#fff5f5;margin-bottom:14px}.raros h3{margin:0 0 6px;font:800 1.1rem var(--display);color:#b42318}.raros table input{max-width:170px}
 .fpbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.fpbar .pchips{margin:0}
 .pdates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -424,6 +434,12 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
       <div><label>Mostrar</label><div class="pchips" id="pdEst"><button data-e="pendiente" aria-pressed="true">🕓 Pendientes</button><button data-e="entregado">📦 Entregados</button><button data-e="completado">✅ Completados</button><button data-e="">Todos</button></div></div>
     </div>
     <div id="pdList" class="pdl"></div>
+    <div class="panel" id="coBox" style="margin-top:18px">
+      <div class="ctop" style="margin:0 0 10px"><h3 style="margin:0;font:800 1.2rem var(--display)">👥 Pedidos y consultas de colaboradores</h3><div class="btns" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost small" id="coAct">🔄 Actualizar</button><button type="button" class="btn main small" id="coGest">⚙️ Colaboradores</button></div></div>
+      <div id="coGestBox" hidden></div>
+      <div class="pchips" id="coEst"><button data-e="nuevo" aria-pressed="true">🆕 Nuevos <small></small></button><button data-e="respondido">💬 Respondidos <small></small></button><button data-e="listo">✅ Resueltos <small></small></button><button data-e="">Todos <small></small></button></div>
+      <div id="coList"></div>
+    </div>
   </div>
 
   <div class="wrap pagos" id="cobros" hidden>
@@ -1844,6 +1860,7 @@ $("pdEst").onclick=e=>{const b=e.target.closest("button");if(!b)return;pdEst=b.d
 $("pdQ").oninput=()=>pdRender();
 function pdRender(){
   if($("pedidos").hidden||!DB)return;
+  try{coIniciar()}catch(_){}
   const all=DB.pedidos||[],c=k=>all.filter(p=>p.est===k).length;
   $("pdK").innerHTML=`<div class="hi"><span>🕓 Pendientes</span><b>${c("pendiente")}</b><small>por entregar</small></div><div><span>📦 Entregados</span><b>${c("entregado")}</b><small>falta completar</small></div><div><span>✅ Completados</span><b>${c("completado")}</b><small>terminados</small></div><div><span>Total</span><b>${all.length}</b><small>pedidos registrados</small></div>`;
   const q=$("pdQ").value.trim().toLowerCase();
@@ -2126,6 +2143,88 @@ window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.return
 // Si ya entró en esta pestaña, no volver a pedir la contraseña
 (async()=>{try{const s=JSON.parse(sget(sessionStorage,SKEY)||"null");if(s&&s.s===pickSal()){MSAL=s.s;await start(unb64(s.k));return}}catch(e){}
   setTimeout(()=>$("gPass").focus(),50)})();
+// --- 👥 Colaboradores: pedidos y consultas que mandan desde colaborador.html
+const CO_EST={nuevo:"🆕 Nuevo",respondido:"💬 Respondido",listo:"✅ Resuelto"};
+let coItems=[],coFiltro="nuevo",coCargando=false;
+const coLista=()=>(DB.colabs=DB.colabs||[]);
+const coTok=()=>(window.GHPUB&&GHPUB.tok())||"";
+const coFH=iso=>{try{const d=new Date(iso);return d.toLocaleDateString("es-CR",{day:"2-digit",month:"2-digit",year:"numeric"})+" "+d.toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})}catch(_){return iso||""}};
+async function coKey(c){return COLAB.imp(COLAB.unb64(c.k))}
+async function coPublicarEquipo(){
+  await GHPUB.put("colab/equipo.json",JSON.stringify({v:1,l:coLista().map(c=>({id:c.id,n:c.n,sal:c.sal,w:c.w}))}),"Colaboradores actualizados");
+}
+async function coEnvolver(c,clave){c.sal=COLAB.b64(COLAB.rnd(16));const pk=await COLAB.passKey(clave,c.sal);c.w=await COLAB.enc(pk,{id:c.id,n:c.n,k:c.k,t:coTok()})}
+function coGestRender(){
+  const el=$("coGestBox");if(!el)return;const l=coLista();
+  el.innerHTML=`<div class="cogest">
+    ${l.length?l.map(c=>{const t=tels8(c.tel)[0];return`<div class="cogrow"><div><b>${esc(c.n)}</b><small class="muted">${t?"📱 "+t.slice(0,4)+"-"+t.slice(4):"sin teléfono"}</small></div><div class="btns">${t?`<a class="btn ok small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(`Hola ${c.n}, este es tu acceso de colaborador de DALACELL para mandar pedidos y consultas:\n${SITE}/colaborador.html\n\nEntra con tu nombre y la clave que te di. No se la compartas a nadie.`)}">📲 Enviar acceso</a>`:""}<button type="button" class="btn ghost small" data-coclave="${c.id}">🔑 Cambiar clave</button><button type="button" class="btn danger small" data-codel="${c.id}">🗑</button></div></div>`}).join(""):'<p class="muted" style="margin:0">Todavía no hay colaboradores.</p>'}
+    <form class="coadd" id="coAddF" autocomplete="off"><b>➕ Agregar colaborador</b>
+      <div><label for="coN">Nombre</label><input id="coN" required placeholder="Ej. YIPI"></div>
+      <div><label for="coT">Teléfono (WhatsApp)</label><input id="coT" inputmode="tel" placeholder="8888 8888"></div>
+      <div><label for="coC">Clave de acceso</label><input id="coC" required minlength="4" placeholder="Mínimo 4 letras o números"></div>
+      <p class="err" id="coErr" hidden></p><button class="btn main">Guardar colaborador</button></form>
+    <p class="pnote" style="margin:8px 0 0">El colaborador entra en <b>${SITE.replace("https://","")}/colaborador.html</b> con su nombre y su clave. Solo ve sus propios pedidos y consultas.</p></div>`;
+  $("coAddF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("coErr").textContent=m;$("coErr").hidden=!m};er("");
+    const n=$("coN").value.trim(),tel=$("coT").value.trim(),clave=$("coC").value;
+    if(!coTok())return er("Primero conecte GitHub con el botón 💾 Guardar (la llave de la tienda).");
+    if(coLista().some(c=>c.n.toLowerCase()===n.toLowerCase()))return er("Ya hay un colaborador con ese nombre.");
+    const b=e.submitter||$("coAddF").querySelector("button");b.disabled=true;b.textContent="Guardando…";
+    try{const c={id:COLAB.nid(),n,tel,k:COLAB.b64(COLAB.rnd(32)),creado:isoD(new Date())};await coEnvolver(c,clave);coLista().push(c);saveDraft();await coPublicarEquipo();
+      toast(`Listo. ${n} ya puede entrar con su clave (en 1 o 2 minutos).`);coGestRender()}
+    catch(err){er(err.txt||"No se pudo guardar. Revise el internet.");b.disabled=false;b.textContent="Guardar colaborador"}};
+  el.onclick=async e=>{const cl=e.target.closest("[data-coclave]"),dl=e.target.closest("[data-codel]");
+    if(cl){const c=coLista().find(x=>x.id===cl.dataset.coclave);if(!c)return;const clave=prompt(`Nueva clave para ${c.n} (mínimo 4):`);if(!clave||clave.length<4)return;
+      if(!coTok()){toast("Primero conecte GitHub con 💾 Guardar");return}
+      try{await coEnvolver(c,clave);saveDraft();await coPublicarEquipo();toast(`Clave de ${c.n} cambiada`)}catch(err){toast(err.txt||"No se pudo cambiar")}return}
+    if(dl){if(!dl.dataset.armed){dl.dataset.armed=1;dl.textContent="¿Quitar?";setTimeout(()=>{if(dl.isConnected){delete dl.dataset.armed;dl.textContent="🗑"}},3000);return}
+      const c=coLista().find(x=>x.id===dl.dataset.codel);if(!c)return;DB.colabs=coLista().filter(x=>x!==c);saveDraft();
+      try{await coPublicarEquipo()}catch(_){}toast(`${c.n} ya no puede entrar`);coGestRender();coRender()}};
+}
+async function coCargar(){
+  if(coCargando)return;const t=coTok(),l=coLista();
+  if(!l.length){coItems=[];coRender();return}
+  if(!t){$("coList").innerHTML='<p class="muted">Para ver los pedidos de los colaboradores conecte GitHub con el botón 💾 Guardar.</p>';return}
+  coCargando=true;$("coAct").disabled=true;$("coAct").textContent="Cargando…";
+  const out=[];
+  for(const c of l){try{const K=await coKey(c);const d=await COLAB.cargar(c.id,K,t);d.items.forEach(it=>out.push({c,it}))}catch(err){out.push({c,err:err.txt||"No se pudo leer"})}}
+  coItems=out;coCargando=false;$("coAct").disabled=false;$("coAct").textContent="🔄 Actualizar";coRender();
+}
+function coRender(){
+  const el=$("coList");if(!el)return;
+  const ok=coItems.filter(x=>x.it),cnt=k=>ok.filter(x=>(x.it.est||"nuevo")===k).length;
+  document.querySelectorAll("#coEst button").forEach(b=>{const k=b.dataset.e;b.setAttribute("aria-pressed",k===coFiltro);const n=k?cnt(k):ok.length;b.querySelector("small")&&(b.querySelector("small").textContent=n)});
+  const l=ok.filter(x=>!coFiltro||(x.it.est||"nuevo")===coFiltro).sort((a,b)=>String(b.it.u||b.it.f).localeCompare(String(a.it.u||a.it.f)));
+  const errs=coItems.filter(x=>x.err);
+  el.innerHTML=(errs.length?`<p class="err">${errs.map(x=>esc(x.c.n)+": "+esc(x.err)).join(" · ")}</p>`:"")+(l.length?l.map(({c,it})=>{const t=tels8(it.tel)[0];
+    return`<article class="coit ${it.est||"nuevo"}"><div class="top"><div><span class="cotipo">${it.tipo==="consulta"?"❓ Consulta":"🛒 Pedido"}</span> <b>de ${esc(c.n)}</b><div class="meta">${coFH(it.f)}</div></div><span class="coest ${it.est||"nuevo"}">${CO_EST[it.est||"nuevo"]}</span></div>
+      <div class="cogrid">${it.cn?`<div><span>Cliente</span><b>${esc(it.cn)}</b></div>`:""}<div><span>Teléfono</span><b>${t?`<a target="_blank" rel="noopener" href="https://wa.me/506${t}">${t.slice(0,4)}-${t.slice(4)}</a>`:esc(it.tel||"—")}</b></div><div><span>Dónde lo vio</span><b>${esc(it.lugar||"—")}</b></div></div>
+      <div class="desc">${esc(it.d||"")}</div>
+      ${(it.fotos||[]).length?`<div class="cofotos">${it.fotos.map(f=>`<img alt="Foto" data-cof="${c.id}|${f}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`).join("")}</div>`:""}
+      ${(it.msgs||[]).length?`<div class="comsgs">${it.msgs.map(m=>`<div class="${m.de==="admin"?"yo":""}"><small>${m.de==="admin"?"Tú":esc(c.n)} · ${coFH(m.f)}</small>${esc(m.t)}</div>`).join("")}</div>`:""}
+      <form class="coresp" data-cor="${c.id}|${it.id}"><textarea placeholder="Escriba la respuesta para ${esc(c.n)}…" rows="2"></textarea><div class="btns"><button class="btn main small">💬 Responder</button>${(it.est||"nuevo")!=="listo"?`<button type="button" class="btn ok small" data-coa="listo">✅ Resuelto</button>`:`<button type="button" class="btn ghost small" data-coa="nuevo">↩ Abrir otra vez</button>`}${t?`<a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/506${t}">💬 WhatsApp cliente</a>`:""}<button type="button" class="btn danger small" data-coa="borrar">🗑</button></div></form>
+    </article>`}).join(""):`<p class="muted">${coLista().length?"No hay pedidos ni consultas en esta lista.":"Agregue colaboradores con ⚙️ Colaboradores."}</p>`);
+  el.querySelectorAll("img[data-cof]").forEach(async im=>{const[id,f]=im.dataset.cof.split("|");const c=coLista().find(x=>x.id===id);if(!c)return;try{im.src=await COLAB.verFoto(id,await coKey(c),coTok(),f)}catch(_){im.alt="No se pudo cargar"}});
+}
+async function coCambiar(cid,iid,fn,msg){const c=coLista().find(x=>x.id===cid);if(!c)return;
+  try{const d=await COLAB.cambiar(cid,await coKey(c),coTok(),data=>{const it=data.items.find(x=>x.id===iid);if(it)fn(it,data)},msg);
+    coItems=coItems.filter(x=>!(x.c===c&&x.it)).concat(d.items.map(it=>({c,it})));coRender();return true}
+  catch(err){toast(err.txt||"No se pudo guardar");return false}}
+function coIniciar(){
+  if(!$("coBox")||$("coBox").dataset.ok)return;$("coBox").dataset.ok=1;
+  $("coAct").onclick=coCargar;
+  $("coGest").onclick=()=>{const b=$("coGestBox");b.hidden=!b.hidden;if(!b.hidden)coGestRender()};
+  $("coEst").onclick=e=>{const b=e.target.closest("button");if(!b)return;coFiltro=b.dataset.e;coRender()};
+  $("coList").onclick=async e=>{const z=e.target.closest("img[data-cof]");if(z){$("pdZoom").src=z.src;$("pdZoom").hidden=$("pdZoomBg").hidden=false;return}
+    const b=e.target.closest("[data-coa]");if(!b)return;const[cid,iid]=b.closest("[data-cor]").dataset.cor.split("|");const a=b.dataset.coa;
+    if(a==="borrar"){if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Borrar?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑"}},3000);return}
+      const c=coLista().find(x=>x.id===cid);if(!c)return;try{const d=await COLAB.cambiar(cid,await coKey(c),coTok(),data=>{data.items=data.items.filter(x=>x.id!==iid)},"Borrar pedido de colaborador");coItems=coItems.filter(x=>!(x.c===c&&x.it)).concat(d.items.map(it=>({c,it})));coRender();toast("Borrado")}catch(err){toast(err.txt||"No se pudo borrar")}return}
+    b.disabled=true;if(await coCambiar(cid,iid,it=>{it.est=a;it.u=new Date().toISOString()},"Estado de pedido de colaborador"))toast(a==="listo"?"Marcado como resuelto":"Abierto otra vez")};
+  $("coList").onsubmit=async e=>{e.preventDefault();const f=e.target.closest("[data-cor]");if(!f)return;const t=f.querySelector("textarea").value.trim();if(!t)return;
+    const[cid,iid]=f.dataset.cor.split("|");const bt=f.querySelector("button");bt.disabled=true;bt.textContent="Enviando…";
+    if(await coCambiar(cid,iid,it=>{(it.msgs=it.msgs||[]).push({de:"admin",t,f:new Date().toISOString()});if(it.est!=="listo")it.est="respondido";it.u=new Date().toISOString();it.vistoC=false},"Respuesta a colaborador"))toast("Respuesta enviada");else{bt.disabled=false;bt.textContent="💬 Responder"}};
+  coCargar();
+}
+
 })();
 </script>
 <script>
@@ -2200,6 +2299,49 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
 })();
 </script>
 
+<script>
+// ===== Colaboradores DALACELL: cifrado + GitHub (lo usan admin-clientes.html y colaborador.html) =====
+window.COLAB=(()=>{
+  const GH={owner:"tiendadalacell",repo:"tiendadalacell.github.io",branch:"main"};
+  const ENC=new TextEncoder(),DEC=new TextDecoder();
+  const b64=u=>{let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+  const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+  const imp=raw=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,["encrypt","decrypt"]);
+  async function enc(key,obj){const iv=rnd(12);const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,ENC.encode(JSON.stringify(obj))));return b64(iv)+"."+b64(ct)}
+  async function dec(key,s){const[iv,ct]=String(s).split(".");return JSON.parse(DEC.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(iv)},key,unb64(ct))))}
+  async function passKey(pass,sal){const base=await crypto.subtle.importKey("raw",ENC.encode("dalacell-colab:"+pass),"PBKDF2",false,["deriveBits"]);
+    return imp(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(sal),iterations:150000,hash:"SHA-256"},base,256)))}
+  const url=p=>`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${p.split("/").map(encodeURIComponent).join("/")}`;
+  const H=t=>({Authorization:"Bearer "+t,"X-GitHub-Api-Version":"2022-11-28"});
+  function gerr(st){const e=new Error("gh");e.st=st;e.txt=st===401?"La llave de GitHub ya no sirve. Pídale a la administradora que le renueve el acceso.":st===403||st===404?"No hay permiso para guardar en la tienda.":st===409||st===422?"Alguien guardó al mismo tiempo. Intente otra vez.":"GitHub no respondió ("+st+"). Revise el internet.";return e}
+  async function info(p,t){const r=await fetch(url(p)+"?ref="+GH.branch+"&_="+Date.now(),{headers:{...H(t),Accept:"application/vnd.github.object"},cache:"no-store"});if(r.status===404)return null;if(!r.ok)throw gerr(r.status);return r.json()}
+  async function leer(p,t){const r=await fetch(url(p)+"?ref="+GH.branch+"&_="+Date.now(),{headers:{...H(t),Accept:"application/vnd.github.raw"},cache:"no-store"});if(r.status===404)return null;if(!r.ok)throw gerr(r.status);return r.text()}
+  async function escribir(p,text,msg,t,sha){const body={message:msg,content:b64(ENC.encode(text)),branch:GH.branch};if(sha)body.sha=sha;
+    const r=await fetch(url(p),{method:"PUT",headers:{...H(t),Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw gerr(r.status);return r.json()}
+  const ruta=id=>`colab/${id}.json`;
+  async function cargar(id,K,t){const s=await leer(ruta(id),t);if(!s)return{items:[]};const d=await dec(K,JSON.parse(s).d);d.items=d.items||[];return d}
+  // Lee lo último de GitHub, aplica el cambio y guarda (así no se pisan admin y colaborador)
+  async function cambiar(id,K,t,fn,msg){
+    for(let i=0;i<3;i++){const inf=await info(ruta(id),t);let data={items:[]};
+      if(inf){const txt=inf.content?DEC.decode(unb64(inf.content.replace(/\s/g,""))):await leer(ruta(id),t);data=await dec(K,JSON.parse(txt).d);data.items=data.items||[]}
+      fn(data);
+      try{await escribir(ruta(id),JSON.stringify({v:1,d:await enc(K,data)}),msg||"Colaboradores",t,inf&&inf.sha);return data}
+      catch(e){if((e.st===409||e.st===422)&&i<2)continue;throw e}}}
+  async function subirFoto(id,K,t,dataUrl){const fid=Date.now().toString(36)+b64(rnd(4)).replace(/\W/g,"");
+    await escribir(`colab/${id}/${fid}.txt`,await enc(K,{u:dataUrl}),"Foto de colaborador",t);return fid}
+  const fotoCache=new Map();
+  async function verFoto(id,K,t,fid){const k=id+"/"+fid;if(fotoCache.has(k))return fotoCache.get(k);const s=await leer(`colab/${id}/${fid}.txt`,t);if(!s)return"";const u=(await dec(K,s)).u;fotoCache.set(k,u);return u}
+  // Achica la foto para que suba rápido (máx. 1280 px, JPG)
+  function achicar(file,max=1280){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{
+    const s=Math.min(1,max/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s),cv=document.createElement("canvas");cv.width=w;cv.height=h;
+    const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,w,h);cx.drawImage(im,0,0,w,h);ok(cv.toDataURL("image/jpeg",.78))};im.src=fr.result};fr.readAsDataURL(file)})}
+  async function equipoPublico(){for(const u of[`colab/equipo.json?v=${Date.now()}`,`https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}/colab/equipo.json?v=${Date.now()}`]){
+    try{const r=await fetch(u,{cache:"no-store"});if(r.ok)return await r.json()}catch(_){}}return{l:[]}}
+  const nid=()=>Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,"");
+  return{GH,b64,unb64,rnd,imp,enc,dec,passKey,info,leer,escribir,cargar,cambiar,subirFoto,verFoto,achicar,equipoPublico,nid};
+})();
+</script>
 </body>
 </html>
 
