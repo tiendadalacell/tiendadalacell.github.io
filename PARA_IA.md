@@ -1,0 +1,132 @@
+# DALACELL: guía del código para cualquier IA o programador
+
+Lee esto antes de tocar el código. Describe todo el sistema, cómo están guardados los datos y qué hay que respetar para seguir agregando funciones sin romper nada.
+
+> **Regla de oro:** el dueño no es programador y escribe en español. Toda la interfaz va en **español de Costa Rica**, con pasos cortos, botones grandes y sin tecnicismos. Antes de entregar algo, pruébalo en un navegador en tamaño **teléfono (390 px)** y **computadora**.
+
+---
+
+## 1. Qué es
+
+Tienda en línea y sistema de cobros de **DALACELL** (Costa Rica). Vende tenis, pantallas, celulares, lavadoras y relojes inteligentes, a crédito y en abonos. También lleva **préstamos** con interés y cuotas.
+
+- Sitio público: **https://tiendadalacell.github.io**
+- Repositorio (público): **github.com/tiendadalacell/tiendadalacell.github.io**, rama `main`, servido con **GitHub Pages**.
+- La cuenta que publica es la del dueño (`facturasbrianyzaack-sys`). Otras cuentas no tienen permiso de escritura.
+- **No hay servidor ni base de datos.** Todo es HTML + JS puro. Los datos viven en dos archivos `.js` del repositorio y en el navegador del dueño.
+- WhatsApp de la tienda: `50670477013`. Moneda: colones (₡), formato `toLocaleString("es-CR")`.
+
+## 2. Archivos
+
+| Archivo | Para qué | Quién lo usa |
+|---|---|---|
+| `index.html` | Página principal: hero oscuro, **buscador con sugerencias**, categorías, ofertas, sección de crédito. Lee `productos.js`. | Público |
+| `catalogo.html` | Catálogo con filtros por categoría (chips), carrito y pedido por WhatsApp. Acepta `?q=texto`, `?cat=X` o `#Categoría`. | Público |
+| `cuenta.html` | "Mi cuenta": el cliente pone su código (XXXX-XXXX) y ve su **estado de cuenta** (tipo factura, se guarda como imagen). Incluye el **registro** de clientes nuevos (cédula, dirección CR, consentimiento Ley 8968). | Público |
+| `pedido.html` | Formulario de pedido (nombre, WhatsApp, descripción, foto). Se envía por WhatsApp. | Público |
+| `admin.html` | **Administrar productos**: 20 espacios de foto por categoría, nombre, precio y descripción en cada foto, inventario, **⚡ Publicar** (sube `productos.js`). | Dueño |
+| `admin-clientes.html` | **Clientes, pagos, cobros, pedidos y préstamos**. Es el archivo más grande. **⚡ Publicar** sube `clientes.js`. | Dueño |
+| `productos.js` | Datos públicos de la tienda y el catálogo (`window.TIENDA`, `window.CATALOGO`). Lo genera `admin.html`. | Todos |
+| `clientes.js` | `window.CLIENTES`: cuentas **cifradas**. Lo genera `admin-clientes.html`. | cuenta.html y admin |
+| `iconos.js` | `window.ICONS` y `window.svg(k)`: íconos SVG de respaldo cuando un producto no tiene foto. | Todos |
+| `PARA_IA.md` | Este documento. | Programadores |
+
+Las páginas cargan los datos con `document.write('<script src="productos.js?v='+Date.now()+'">')` para saltarse la caché de GitHub Pages (unos 10 min).
+
+Los archivos sueltos como `productos (4).js` o `productos (6).js` son subidas por error. No se usan y se pueden borrar.
+
+## 3. Datos
+
+### 3.1 `productos.js` (público, sin cifrar)
+```js
+window.TIENDA = { nombre, whatsapp, moneda:"₡", envio:2500, envioGratisDesde:40000, telefonoVisible, proveedores:[], claveAdmin? };
+window.CATALOGO = [ { cat:"Tenis", items:[ { id, n:"nombre", d:"descripción", p:precio, a?:precioAntes, t:["nuevo"|"oferta"|"gratis"], ic:"ícono", img?:"data:image/jpeg;base64,…", s?:existencias, min?:mínimo, sku? } ] }, … ];
+```
+- Categorías actuales: **Tenis, Pantallas, Celulares, Lavadoras, Relojes inteligentes**.
+- Las fotos van **dentro del archivo** en base64 (JPEG de 640 px, calidad 0.74). Cuidado con el tamaño: más de unos 5 MB hace lenta la tienda.
+- **Nunca** guardes costos ni datos privados aquí: es público.
+
+### 3.2 `clientes.js` (público, cifrado)
+```js
+window.CLIENTES = { v:1, iter:120000, sal, actualizado, cuentas:{ "<id>": "<iv>.<ct>" }, maestro:{ sal, d:"z.<iv>.<ct>" } };
+```
+- **`cuentas`**: una entrada por **código de cliente** (8 caracteres, alfabeto sin 0/O/1/I/L). La clave se deriva con PBKDF2-SHA256 de `"dalacell:"+código` y `sal` (120 000 iteraciones). Los primeros 12 bytes dan el `id` y los bytes 16 a 48 la clave AES-GCM. El cliente solo puede abrir **su** cuenta. Contenido: `{n, tel, act, compras, abonos, nota}` o `{n, cuentas:[…]}` si un código agrupa varias cuentas, más `ped` (sus pedidos).
+- **`maestro`**: toda la base del dueño (`DB`), comprimida con gzip y cifrada con AES-GCM. La clave sale de **la contraseña del dueño** (PBKDF2 200 000 iteraciones, `maestro.sal`). Si cambia la contraseña, la base vieja no se puede abrir.
+
+### 3.3 `DB` (objeto del dueño dentro de `maestro`)
+```js
+DB = {
+  sal,                       // sal de las cuentas de clientes
+  clientes:[{ id, n:"nombre interno/apodo (PRIVADO)", nc:"nombre visible", ref, tel, code:"XXXX-XXXX", nota, ni?,
+              compras:[{f:"AAAA-MM-DD", d:"artículo", c:cant, p:precio, ped?}], abonos:[{f, m:monto, d?, ni?}],
+              reg?:{ced, correo, edad, dir, ok, …}, creado }],
+  pedidos:[{ id, num:"P261202-XXX", f, n, tel, code, d, foto, est:"pendiente|entregado|completado", fe?, fc?, cta?, monto? }],
+  importados:[ids de paquetes ya cargados], enviados:[claves de avisos WhatsApp ya enviados],
+  // PRÉSTAMOS
+  prest:{ act, fuente:"nombre del Excel", lista:[{ id?, fi?:N°ficha_Excel, src?:"web", n:"CLIENTE/CUENTA", tel, pr:préstamo, in:interés,
+          ini:"AAAA-MM-DD", mod:"Diario|Semanal|Quincenal|Mensual|Bimestral|Trimestral|Semestral|Anual", cu:N°cuotas, nota,
+          ab:[{ f, m, w?:1 (registrado en la web), d?:nota }] }] },
+  prestCli:[{ id, n:"CLIENTE", tel, ced, nota }],   // clientes de préstamos (se sincronizan con la parte del nombre antes de "/")
+  prestEnv:{ "<clave>":"AAAA-MM-DD" }              // recordatorios ya enviados
+}
+```
+- **Privacidad:** `n`, `ref` y `ni` de los clientes son apodos internos, algunos groseros. **Nunca** se muestran al cliente ni se publican sin cifrar. El cliente solo ve `nc`.
+- Clave de un préstamo (`prInfo(p).key`): `p.id` si `src==="web"`, si no `"f"+fi+"·"+NOMBRE`.
+
+### 3.4 Cálculos de préstamos (`prInfo`, `prCuotas`, `prFecha`)
+- Total = `pr + in`. Cuota = total / cu (la última cuota ajusta el redondeo).
+- Fecha de la cuota k: meses con `PR_MESES` (EDATE, sin pasarse del fin de mes) o días (Semanal 7, Quincenal 15, Diario 1).
+- Estados (`PR_EST`): `pag` (pagado), `ven` (pasó la fecha final), `cven` (**cuota atrasada**), `mit` (más de la mitad del plazo), `ati` (a tiempo), `sinf` (sin fecha), `vac` (vacío). Es la misma lógica de "Alerta de tiempo" del Excel COBROS.
+- Los abonos se aplican **en orden** a las cuotas (`rest` es lo que falta de cada una).
+
+## 4. Seguridad e ingreso
+- `admin.html` y `admin-clientes.html` piden contraseña. Se compara SHA-256(`"dalacell·2026·"+clave`) con `CLAVE_FIJA` (o `TIENDA.claveAdmin`). Es una puerta básica: la protección real es el cifrado y la cuenta de GitHub.
+- Una sola sesión para las dos páginas (sessionStorage).
+- **Paquetes cifrados de importación** (`PEND`, `PNOM`, `PTEL`, `PART`, `PLIG`, `PPRE`): datos del Excel metidos en `admin-clientes.html`, cifrados con un **código de importación** de 12 caracteres (PBKDF2 150 000 + AES-GCM + gzip). Los códigos **no** están en el repositorio. Los tiene el dueño.
+- **No subas nunca** contraseñas, tokens ni códigos al repositorio: es público.
+
+## 5. Publicar
+1. **⚡ Publicar directo** (componente `GHPUB`, al final de las dos páginas de administración): el dueño pega una vez un **token de GitHub de grano fino** (solo este repositorio, *Contents: Read and write*). Se guarda en `localStorage["dalacell-gh-token"]`. Al publicar se hace `GET contents` (para el `sha`, con `Accept: application/vnd.github.object` para archivos de más de 1 MB) y luego `PUT contents` con el archivo en base64. Si falla se reintenta una vez (409/422). Hay mensajes claros para 401 y 403.
+2. **Manual (respaldo)**: copiar el archivo y pegarlo en `github.com/…/edit/main/<archivo>`, luego "Commit changes" dos veces.
+
+## 6. Guardar y respaldar
+- **Borrador**: cada cambio se guarda cifrado en `localStorage` (`DRAFT`). En productos se guarda sin cifrar en `localStorage["dalacell-admin-borrador"]`, y **Descartar cambios** vuelve a lo publicado.
+- **🕘 Historial automático**: IndexedDB `dalacell-respaldos`, almacén `hist`. Guarda una copia cifrada cada 5 minutos, al publicar y antes de volver atrás, hasta 80 copias. Se puede volver a cualquiera.
+- **💻 Guardar en mi compu** (Ctrl+S): `bkArmar()` arma **un solo HTML** con todos los archivos del sitio, `PARA_IA.md` y un `clientes.js` recién cifrado que incluye lo no publicado. En Chrome o Edge de computadora se escribe en una carpeta elegida (File System Access API, el permiso se guarda en IndexedDB `kv/carpeta`). En otros navegadores va a Descargas. Hay opción de guardar una copia sola cada vez que se publica.
+- El HTML de respaldo, al abrirlo, muestra cada archivo con **Copiar / Abrir GitHub / Crear** para restaurar el sitio completo. **♻️ Restaurar datos** carga solo el `DB` (necesita la misma contraseña).
+
+## 7. Mapa de `admin-clientes.html`
+Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin.html) · 👥 Clientes · 💰 Pagos · 📒 Cobros · 🛒 Pedidos.
+- **Clientes** (`renderList`, `renderEditor`): cuentas de la tienda, compras y abonos, código, ligar registros (`lmodal`), importar, Excel (SheetJS 0.18.5 desde cdnjs), "Pasar abonos al Excel" (JSZip).
+- **Pagos** (`pRender`): totales y abonos por periodo.
+- **Cobros** (`cRender`): dos modos (`prSetModo`):
+  - **🏪 Cuentas de la tienda**: hoja de cobro con estado 🔴/🟡/🟢 según los días sin abonar.
+  - **💵 Préstamos**: aviso 🔔 de vencidos, buscador arriba y sub-vistas (`prSetVista`):
+    - **📋 Préstamos** (`prRender`): agregar préstamo en línea (`prAdd`), KPIs, filtros, tabla, cola de recordatorios por WhatsApp (`prColaAbrir`).
+    - **💵 Abonar** (`abRender`): cobrar a varios a la vez.
+    - **👤 Clientes** (`clRender`): tarjetas; al tocarlas se abre la **ficha del cliente** (`clFicha`) para cobrar, ver pagos, enviar estado, editar y eliminar.
+    - **🗂️ Fichas** (`fxRender`): igual que la hoja del Excel. Se busca la ficha, se ve la proyección de cuotas, se editan o borran abonos en una copia de trabajo y se guarda con **💾 Guardar ficha**.
+  - **Componente de cobro** compartido: `cobRow` + `cobBind` + `cobGuardar` + `resRender` + `reciboTxt`. Si hace falta cobrar en otro lugar, **reutilízalo**, no dupliques.
+- **Pedidos** (`pdRender`).
+- Al final del script: Respaldo, historial, carpeta y el componente `GHPUB`.
+
+## 8. Estilo y convenciones
+- Sin frameworks ni compilación: HTML con `<style>` y `<script>` dentro. Variables CSS en `:root` (`--bg --surface --ink --muted --line --accent --ok --sale --warn --tile --chip --display --body`), con modo oscuro (`prefers-color-scheme` y `[data-theme]`).
+- Fuentes: Sora (títulos) e Inter (texto) desde Google Fonts. Librerías externas **solo desde cdnjs con versión fija**.
+- Ayudantes: `$`, `esc`, `money`, `norm`, `isoD`, `fLarga`, `tels8`, `toast`, `saveDraft`, `prNum`.
+- Botones que borran: **se tocan dos veces** (`data-armed`). Después de cambiar datos: `saveDraft()` y, si corresponde, decirle al dueño "Toca ⚡ Publicar cambios".
+- Textos de WhatsApp: `https://wa.me/506XXXXXXXX?text=…`, con `*negrita*` y viñetas `•`.
+- Fechas internas: siempre `AAAA-MM-DD`. Se muestran como `DD/MM/AAAA`.
+
+## 9. Cómo probar
+- Sirve la carpeta con `python3 -m http.server` y abre las páginas con Playwright/Chromium.
+- Para entrar al administrador en pruebas, cambia `CLAVE_FIJA` por el hash de una contraseña de prueba **solo en la copia de prueba**.
+- Datos de prueba de préstamos: carga el paquete `PPRE` con su código (lo tiene el dueño) o usa "📊 Traer del Excel" con `COBROS_ACTUALIZADO.xlsx`.
+- Para probar **⚡ Publicar** sin tocar GitHub, simula `api.github.com` con `page.route`.
+
+## 10. Cosas a tener en cuenta
+- GitHub Pages tarda 1 o 2 minutos en mostrar cambios. Para ver la versión nueva, abre con `?v=numero`.
+- Cuando el dueño sube archivos a mano, a veces pega uno en el lugar de otro. Revisa el `<title>` de cada archivo con `git log -- archivo`.
+- El borrador viejo del administrador de productos puede traer categorías viejas. Se arregla con **Descartar cambios** dos veces.
+- Algunos teléfonos del Excel de préstamos parecen inventados en serie (por ejemplo ROSI 7157…7176-6560). Revisa antes de mandar mensajes.
+- Pendiente o posible: dirección y horario reales en `index.html`, precios reales de los tenis, una lista de artículos que el dueño iba a mandar en Excel, y que un abogado revise el consentimiento.
