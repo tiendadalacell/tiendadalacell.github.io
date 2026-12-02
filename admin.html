@@ -98,15 +98,20 @@ h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15}
 .ico{width:32px;height:32px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;cursor:pointer;font-size:.95rem}
 .ico:disabled{opacity:.35;cursor:default}
 .nophoto{font-size:.7rem;color:var(--warn);font-weight:600}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .slot{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;min-width:0}
 .slot.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
 .slot .im{aspect-ratio:1;background:var(--tile);display:grid;place-items:center;color:var(--accent);overflow:hidden}
 .slot .im img{width:100%;height:100%;object-fit:cover}.slot .im svg{width:45%;height:45%}
 .slot .nm{font-size:.8rem;font-weight:600;padding:6px 8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .fl{display:flex;flex-direction:column;gap:4px;padding:6px 6px 4px}
+.slot .fl input,.slot .fl textarea{width:100%;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);padding:5px 7px;font:500 .8rem var(--body);min-width:0}
+.slot .fl input.pz{font-weight:700}.slot .fl textarea{resize:vertical;min-height:44px}
+.slot .fl input:focus,.slot .fl textarea:focus{border-color:var(--accent);outline:none}
+.slot .fl .miss{border-color:var(--warn)}
 .slot .pr{font-size:.76rem;color:var(--muted);padding:0 8px 6px}.slot .pr .w{color:var(--warn);font-weight:700}
 .slot .sb{display:flex;border-top:1px solid var(--line)}.slot .sb button{flex:1;border:0;background:transparent;padding:6px 0;cursor:pointer;font-size:.85rem;color:var(--ink)}.slot .sb button:disabled{opacity:.3}
-.slot .sb button.del{color:var(--sale)}.slot .sb button.del.armed{background:var(--sale);color:#fff;font-weight:700}
+.slot .sb button.del{color:var(--sale);font-weight:700;flex:1.6}.slot .sb button.del.armed{background:var(--sale);color:#fff;font-weight:700}
 .slot.empty{border-style:dashed;border-width:2px;align-items:center;justify-content:center;aspect-ratio:1;color:var(--muted);font-size:.8rem;text-align:center;gap:2px;background:transparent}
 .slot.empty b{font-size:1.5rem;color:var(--accent)}.slot.empty:hover{border-color:var(--accent);color:var(--accent)}
 .catvac{font-size:.78rem}
@@ -342,9 +347,10 @@ function renderList(){
       <div class="slots">${c.items.map((i,ii)=>!hit(i)?"":`
         <div class="slot ${cur&&cur.c===ci&&cur.i===ii?"sel":""}" data-pick="${ci},${ii}" title="Toca para editar">
           <div class="im">${pic(i)}</div>
-          <div class="nm">${esc(i.n)||'<span style="color:var(--warn)">Sin nombre</span>'}</div>
-          <div class="pr">${i.p?money(i.p):'<span class="w">Sin precio</span>'}${i.img?"":' · <span class="w">sin foto</span>'}</div>
-          <div class="sb"><button data-up="${ci},${ii}" ${ii===0||q?"disabled":""} title="Mover antes" aria-label="Mover antes">←</button><button data-down="${ci},${ii}" ${ii===c.items.length-1||q?"disabled":""} title="Mover después" aria-label="Mover después">→</button><button class="del" data-pdel="${ci},${ii}" title="Eliminar" aria-label="Eliminar producto">🗑</button></div>
+          <div class="fl"><input value="${esc(i.n)}" data-fn="${ci},${ii}" placeholder="Nombre" aria-label="Nombre del producto" class="${i.n?"":"miss"}">
+          <input class="pz ${i.p?"":"miss"}" type="number" min="0" step="1" inputmode="numeric" value="${i.p||""}" data-fp="${ci},${ii}" placeholder="₡ Precio" aria-label="Precio">
+          <textarea data-fd="${ci},${ii}" placeholder="Descripción (tallas, color…)" aria-label="Descripción">${esc(i.d)}</textarea></div>
+          <div class="sb"><button data-up="${ci},${ii}" ${ii===0||q?"disabled":""} title="Mover antes" aria-label="Mover antes">←</button><button data-down="${ci},${ii}" ${ii===c.items.length-1||q?"disabled":""} title="Mover después" aria-label="Mover después">→</button><button class="del" data-pdel="${ci},${ii}" title="Eliminar" aria-label="Eliminar producto">🗑 Borrar</button></div>
         </div>`).join("")}${q?"":Array.from({length:Math.max(0,20-c.items.length)},(_,k)=>`<button type="button" class="slot empty" data-slot="${ci}" aria-label="Agregar foto en ${esc(c.cat)}"><b>＋</b>Foto ${c.items.length+k+1}</button>`).join("")}</div>
       ${c.items.length>=20&&!q?`<p class="count" style="margin-top:6px">Esta categoría ya tiene ${c.items.length} productos. Para más usa <b>+ Producto</b>.</p>`:""}
     </div>`}).join("");
@@ -412,13 +418,14 @@ $("del").onclick=()=>{
 
 // --- Lista
 $("list").addEventListener("click",e=>{
+  if(e.target.closest("input,textarea"))return;
   const b=e.target.closest("button,[data-pick]");if(!b)return;
   const d=b.dataset;
   if(d.up||d.down){const [ci,ii]=(d.up||d.down).split(",").map(Number);const j=d.up?ii-1:ii+1;const a=C[ci].items;[a[ii],a[j]]=[a[j],a[ii]];if(cur&&cur.c===ci&&(cur.i===ii||cur.i===j))cur.i=cur.i===ii?j:ii;save();renderList();return}
   if(d.catup||d.catdown){const ci=Number(d.catup||d.catdown);const j=d.catup?ci-1:ci+1;[C[ci],C[j]]=[C[j],C[ci]];cur=null;save();renderList();renderEditor();return}
   if(d.slot!==undefined){slotCat=Number(d.slot);$("slotFile").click();return}
   if(d.pdel){const [ci,ii]=d.pdel.split(",").map(Number);
-    if(!b.dataset.armed){b.dataset.armed=1;b.classList.add("armed");b.textContent="¿Borrar?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.classList.remove("armed");b.textContent="🗑"}},3000);return}
+    if(!b.dataset.armed){b.dataset.armed=1;b.classList.add("armed");b.textContent="¿Seguro?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.classList.remove("armed");b.textContent="🗑 Borrar"}},3000);return}
     C[ci].items.splice(ii,1);if(cur&&cur.c===ci){if(cur.i===ii)cur=null;else if(cur.i>ii)cur.i--}save();renderList();renderEditor();toast("Producto eliminado");return}
   if(d.catvac){const ci=Number(d.catvac);
     if(!b.dataset.armed){b.dataset.armed=1;b.textContent=`¿Borrar los ${C[ci].items.length}?`;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Vaciar"}},3500);return}
@@ -429,7 +436,11 @@ $("list").addEventListener("click",e=>{
   if(d.pick){e.stopPropagation();const [ci,ii]=d.pick.split(",").map(Number);pickRow(ci,ii)}
 });
 $("pq").addEventListener("input",renderList);
-$("list").addEventListener("input",e=>{if(e.target.dataset.catname!==undefined){C[Number(e.target.dataset.catname)].cat=e.target.value;save();if(cur)renderEditor()}});
+$("list").addEventListener("input",e=>{const t=e.target,k=t.dataset.fn||t.dataset.fp||t.dataset.fd;
+  if(k){const [ci,ii]=k.split(",").map(Number),it=C[ci]&&C[ci].items[ii];if(!it)return;
+    if(t.dataset.fn!==undefined)it.n=t.value;else if(t.dataset.fp!==undefined)it.p=Number(t.value)||0;else it.d=t.value;
+    t.classList.toggle("miss",t.dataset.fd===undefined&&!t.value);save();
+    if(cur&&cur.c===ci&&cur.i===ii){$("fName").value=it.n||"";$("fPrice").value=it.p||"";$("fDesc").value=it.d||"";preview()}return}if(e.target.dataset.catname!==undefined){C[Number(e.target.dataset.catname)].cat=e.target.value;save();if(cur)renderEditor()}});
 $("addCat").onclick=()=>{C.push({cat:"Nueva categoría",items:[]});save();renderList();toast("Categoría creada: cámbiale el nombre en la lista")};
 $("addProd").onclick=()=>{
   if(!C.length)C.push({cat:"Productos",items:[]});
