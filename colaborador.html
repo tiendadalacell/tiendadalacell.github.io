@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Colaboradores · DALACELL</title><meta name="theme-color" content="#0E6BDB">
+<title>Colaboradores</title><meta name="theme-color" content="#FF6B5B">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#F3F5F8;--surface:#fff;--ink:#141A24;--muted:#5B6576;--line:#DFE3EA;--accent:#0E6BDB;--ok:#1FAF5A;--sale:#C2361F;--display:"Sora","Segoe UI",system-ui,sans-serif}
@@ -38,18 +38,42 @@ textarea{min-height:90px;resize:vertical}
 .tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:4px}.tag.s{background:#e0edff;color:#0b4fb3}.tag.e{background:#dcf5e3;color:#146c2e}
 .est.rechazado{background:#fde2e1;color:#b42318}.it.rechazado{border-left-color:var(--sale)}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:8}.zoom img{max-width:95vw;max-height:92vh;border-radius:10px}
-</style><link rel="icon" type="image/png" href="favicon-48.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+/* ===== COPIA: colores claros y llamativos ===== */
+:root,:root[data-theme]{--bg:#FFF7F0;--surface:#FFFFFF;--ink:#1F2430;--muted:#6B7180;--line:#F0E2D6;--accent:#FF5A5F;--accent-ink:#fff;--chip:#FFEDE2;--tile:#FFF1E8;--ok:#12A37A;--sale:#E0344B;--warn:#C27A00;color-scheme:light}
+body{background:radial-gradient(900px 500px at 100% -10%,rgba(255,196,77,.22),transparent 60%),radial-gradient(800px 500px at -10% 0,rgba(0,201,183,.14),transparent 60%),var(--bg);background-attachment:fixed}
+.btn.main{background:linear-gradient(135deg,#FF6B6B,#FF8E3C)!important;color:#fff!important;box-shadow:0 6px 16px -6px rgba(255,107,107,.7)}
+.btn.ok{background:linear-gradient(135deg,#14C9A0,#0FA6C8)!important;color:#fff!important;box-shadow:0 6px 16px -6px rgba(15,166,200,.6)}
+.panel,.clc,.cob,.card{border-radius:18px!important;border-color:#F3E6DB!important;box-shadow:0 10px 28px -16px rgba(255,120,80,.35)}
+input,select,textarea{background:#fff!important;border-color:#EEDFD2!important}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#FF8E3C!important;box-shadow:0 0 0 3px rgba(255,142,60,.2)}
+.gate{background:linear-gradient(160deg,#FF5F6D,#FF8E3C 45%,#FFC24B)}.gate .card{box-shadow:0 30px 70px -20px rgba(160,50,20,.45)!important}
+.glink{background:none;border:0;color:#FF5A5F;font-weight:700;cursor:pointer;text-decoration:underline;padding:4px;font-size:.92rem}
+</style><link rel="icon" type="image/png" href="icono-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cobros"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </head>
 <body>
 <div class="gate" id="gate"><form class="card" id="gF" autocomplete="off">
-  <h1>👥 Colaboradores</h1><p class="muted" style="margin:0">DALACELL · Pedidos y consultas</p>
+  <img src="icono-192.png" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto"><h1>👥 Colaboradores</h1><p class="muted" style="margin:0">DALACELL · Pedidos y consultas</p>
   <div><label for="gN">Su nombre</label><select id="gN"><option value="">Cargando…</option></select></div>
-  <div><label for="gP">Su clave</label><input id="gP" type="password" required></div>
+  <div><label for="gP">Su clave</label><input id="gP" type="password" required autocomplete="current-password"></div>
   <label style="display:flex;gap:8px;align-items:center;text-transform:none;font-weight:500;letter-spacing:0"><input type="checkbox" id="gR" style="width:auto"> Recordarme en este teléfono</label>
   <p class="err" id="gE" hidden></p><button class="btn main full" id="gB">Entrar</button>
   <button type="button" class="btn full" id="gReg">📝 Quiero ser colaborador</button>
-  <a href="admin-clientes.html" class="muted" style="text-align:center;font-size:.9rem">🔒 Soy la administradora</a>
+  <button type="button" class="glink" id="gOlv">¿Olvidó su clave?</button>
+  <a href="index.html" class="muted" style="text-align:center;font-size:.9rem">🔒 Soy el administrador</a>
+</form>
+<form class="card" id="xF" hidden autocomplete="off">
+  <h1>🆘 Olvidé mi clave</h1>
+  <p class="muted" style="margin:0">Con su <b>código de rescate</b> (se lo manda la administración a su WhatsApp) se pone una clave nueva.</p>
+  <div><label for="xN">Su nombre</label><select id="xN"></select></div>
+  <a class="btn ok full" id="xPedir" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">📲 Pedir mi código por WhatsApp</a>
+  <div><label for="xC">Código de rescate</label><input id="xC" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" spellcheck="false"></div>
+  <div><label for="xP">Clave nueva</label><input id="xP" type="password" autocomplete="new-password" placeholder="Mínimo 4 letras o números"></div>
+  <div><label for="xP2">Repita la clave nueva</label><input id="xP2" type="password" autocomplete="new-password"></div>
+  <p class="err" id="xE" hidden></p>
+  <button class="btn main full" id="xB">Poner clave nueva y entrar</button>
+  <button type="button" class="btn full" id="xV">← Volver</button>
 </form>
 <form class="card" id="rF" hidden autocomplete="off">
   <h1>📝 Inscribirme</h1><p class="muted" style="margin:0">Haga su cuenta. DALACELL la revisa y, cuando la acepte, ya puede entrar con su nombre y su clave.</p>
@@ -105,8 +129,11 @@ textarea{min-height:90px;resize:vertical}
   <div id="mios" hidden><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="btn small" id="rf">🔄 Actualizar</button></div><div id="lista"></div></div>
 </div>
 <div class="zoom" id="zoom" hidden><img alt="Foto"></div>
+<script>document.write('<script src="datos.js?v='+Date.now()+'"><\/script>')</script>
+<script>(function(){var a=(window.CLIENTES&&CLIENTES.acc)||null;window.NEG=(a&&a.negocio)||"el negocio";window.TIENDA={whatsapp:a&&a.tel?"506"+a.tel:""};
+document.addEventListener("DOMContentLoaded",function(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(n.nodeValue.indexOf("DALACELL")>=0)n.nodeValue=n.nodeValue.split("DALACELL").join(window.NEG)}document.title="Colaboradores · "+window.NEG})})();</script>
 <script>
-// ===== Colaboradores DALACELL: cifrado + GitHub (lo usan admin-clientes.html y colaborador.html) =====
+// ===== Colaboradores DALACELL: cifrado + GitHub (lo usan index.html y colaborador.html) =====
 window.COLAB=(()=>{
   const GH={owner:"tiendadalacell",repo:"tiendadalacell.github.io",branch:"main"};
   const ENC=new TextEncoder(),DEC=new TextDecoder();
@@ -116,9 +143,9 @@ window.COLAB=(()=>{
   const imp=raw=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,["encrypt","decrypt"]);
   async function enc(key,obj){const iv=rnd(12);const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,ENC.encode(JSON.stringify(obj))));return b64(iv)+"."+b64(ct)}
   async function dec(key,s){const[iv,ct]=String(s).split(".");return JSON.parse(DEC.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(iv)},key,unb64(ct))))}
-  async function passKey(pass,sal){const base=await crypto.subtle.importKey("raw",ENC.encode("dalacell-colab:"+pass),"PBKDF2",false,["deriveBits"]);
+  async function passKey(pass,sal){const base=await crypto.subtle.importKey("raw",ENC.encode("copia-colab:"+pass),"PBKDF2",false,["deriveBits"]);
     return imp(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(sal),iterations:150000,hash:"SHA-256"},base,256)))}
-  const url=p=>`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${p.split("/").map(encodeURIComponent).join("/")}`;
+  const url=p=>`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${("copia/"+p).split("/").map(encodeURIComponent).join("/")}`;
   const H=t=>({Authorization:"Bearer "+t,"X-GitHub-Api-Version":"2022-11-28"});
   function gerr(st){const e=new Error("gh");e.st=st;e.txt=st===401?"La llave de GitHub ya no sirve. Pídale a la administradora que le renueve el acceso.":st===403||st===404?"No hay permiso para guardar en la tienda.":st===409||st===422?"Alguien guardó al mismo tiempo. Intente otra vez.":"GitHub no respondió ("+st+"). Revise el internet.";return e}
   async function info(p,t){const r=await fetch(url(p)+"?ref="+GH.branch+"&_="+Date.now(),{headers:{...H(t),Accept:"application/vnd.github.object"},cache:"no-store"});if(r.status===404)return null;if(!r.ok)throw gerr(r.status);return r.json()}
@@ -142,7 +169,7 @@ window.COLAB=(()=>{
   function achicar(file,max=1280){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{
     const s=Math.min(1,max/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s),cv=document.createElement("canvas");cv.width=w;cv.height=h;
     const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,w,h);cx.drawImage(im,0,0,w,h);ok(cv.toDataURL("image/jpeg",.78))};im.src=fr.result};fr.readAsDataURL(file)})}
-  async function equipoPublico(){for(const u of[`colab/equipo.json?v=${Date.now()}`,`https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}/colab/equipo.json?v=${Date.now()}`]){
+  async function equipoPublico(){for(const u of[`colab/equipo.json?v=${Date.now()}`,`https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}/copia/colab/equipo.json?v=${Date.now()}`]){
     try{const r=await fetch(u,{cache:"no-store"});if(r.ok)return await r.json()}catch(_){}}return{l:[]}}
   const nid=()=>Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,"");
   // --- Inscripción de colaboradores: la clave nunca viaja; solo una llave pública
@@ -157,9 +184,21 @@ window.COLAB=(()=>{
   // Abre la entrada de un colaborador con su clave (sirve para las dos formas)
   async function abrir(c,pass){const pk=await passKey(pass,c.sal);if(c.w)return dec(pk,c.w);
     const{p}=await dec(pk,c.ep);const priv=await crypto.subtle.importKey("pkcs8",unb64(p),EC,false,["deriveKey"]);return dec(await compartida(priv,c.apub),c.w2)}
+  async function rescKey(code,sal){return passKey("rescate:"+String(code).toUpperCase().replace(/[^A-Z0-9]/g,""),sal)}
+  // El colaborador olvidó su clave: con el código de rescate pone una nueva y la guarda él mismo
+  async function rescatar(id,code,nueva){
+    const eq=await equipoPublico();const c=(eq.l||[]).find(x=>x.id===id);if(!c||!c.wr)throw Object.assign(new Error("x"),{txt:"Ese colaborador no tiene código de rescate. Pídale uno a la administración."});
+    let pay;try{pay=await dec(await rescKey(code,c.sr),c.wr)}catch(_){throw Object.assign(new Error("x"),{txt:"El código de rescate no es correcto."})}
+    if(!pay.t)throw Object.assign(new Error("x"),{txt:"El acceso está vencido. Pídale a la administración que lo renueve."});
+    const sal=b64(rnd(16)),w=await enc(await passKey(nueva,sal),pay),u=Date.now();
+    for(let i=0;i<3;i++){const inf=await info("colab/equipo.json",pay.t);if(!inf)throw Object.assign(new Error("x"),{txt:"No se encontró la lista de colaboradores."});
+      const txt=inf.content?DEC.decode(unb64(inf.content.replace(/\s/g,""))):await leer("colab/equipo.json",pay.t);const j=JSON.parse(txt);const e=(j.l||[]).find(x=>x.id===id);if(!e)throw Object.assign(new Error("x"),{txt:"Su acceso fue quitado."});
+      e.sal=sal;e.w=w;delete e.ep;delete e.apub;delete e.w2;e.u=u;
+      try{await escribir("colab/equipo.json",JSON.stringify(j),"Colaborador cambió su clave",pay.t,inf.sha);return Object.assign({},pay,{u})}
+      catch(er){if((er.st===409||er.st===422)&&i<2)continue;throw er}}}
   const b64u=s=>b64(ENC.encode(s)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
   const unb64u=s=>{s=String(s).replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return DEC.decode(unb64(s))};
-  return{GH,b64,unb64,rnd,imp,enc,dec,passKey,info,leer,escribir,cargar,cambiar,subirFoto,verFoto,achicar,equipoPublico,nid,solicitud,envolverSol,abrir,b64u,unb64u};
+  return{GH,b64,unb64,rnd,imp,enc,dec,passKey,info,leer,escribir,cargar,cambiar,subirFoto,verFoto,achicar,equipoPublico,nid,solicitud,envolverSol,abrir,b64u,unb64u,rescKey,rescatar};
 })();
 
 </script>
@@ -170,15 +209,15 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const toast=m=>{const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)};
 const fh=iso=>{try{const d=new Date(iso);return d.toLocaleDateString("es-CR",{day:"2-digit",month:"2-digit",year:"numeric"})+" "+d.toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})}catch(_){return""}};
 const EST={nuevo:"🕓 Enviado",respondido:"💬 Respondido",listo:"✅ Resuelto"};
-const SK="dalacell-colab-sesion";
+const SK="copia-colab-sesion";
 let S=null,K=null,items=[],tipo="pedido",fotos=[];
 const sget=k=>{try{return sessionStorage.getItem(k)||localStorage.getItem(k)}catch(_){return null}};
-async function vigente(s){try{const eq=await C.equipoPublico();const l=eq.l||[];if(!l.length)return true;const e=l.find(x=>x.id===s.id);if(!e)return"Su acceso fue quitado. Hable con DALACELL.";if((e.u||0)!==(s.u||0))return"Su clave cambió. Entre con la clave nueva.";return true}catch(_){return true}}
-function cerrar(msg){try{sessionStorage.removeItem(SK);localStorage.removeItem(SK)}catch(_){}try{sessionStorage.setItem("dalacell-colab-msg",msg)}catch(_){}location.reload()}
+async function vigente(s){try{const eq=await C.equipoPublico();const l=eq.l||[];if(!l.length)return true;const e=l.find(x=>x.id===s.id);if(!e)return"Su acceso fue quitado. Hable con "+NEG+".";if((e.u||0)!==(s.u||0))return"Su clave cambió. Entre con la clave nueva.";return true}catch(_){return true}}
+function cerrar(msg){try{sessionStorage.removeItem(SK);localStorage.removeItem(SK)}catch(_){}try{sessionStorage.setItem("copia-colab-msg",msg)}catch(_){}location.reload()}
 async function entrar(s){S=s;K=await C.imp(C.unb64(s.k));vigente(s).then(v=>{if(v!==true)cerrar(v)});$("gate").hidden=true;$("app").hidden=false;$("hola").textContent="👋 Hola, "+s.n;cargar();setInterval(()=>{if(!document.hidden)cargar(true)},60000)}
 // --- inscripción
-const TIENDA_WA="50670477013";
-const verR=k=>{$("gF").hidden=k!=="gF";$("rF").hidden=k!=="rF";$("rOk").hidden=k!=="rOk"};
+const TIENDA_WA=(window.TIENDA&&TIENDA.whatsapp)||"";
+const verR=k=>{$("gF").hidden=k!=="gF";$("rF").hidden=k!=="rF";$("rOk").hidden=k!=="rOk";$("xF").hidden=k!=="xF"};
 $("gReg").onclick=()=>{verR("rF");setTimeout(()=>$("rN").focus(),30)};
 $("rV").onclick=()=>verR("gF");$("rFin").onclick=()=>{verR("gF");location.hash="";location.reload()};
 $("rF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("rE").textContent=m;$("rE").hidden=!m};er("");
@@ -186,33 +225,47 @@ $("rF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("rE").textContent=m
   if(n.length<2)return er("Escriba su nombre.");if(tel.replace(/\D/g,"").length<8)return er("Escriba su teléfono de 8 números.");if(p.length<4)return er("La clave debe tener mínimo 4 letras o números.");if(p!==$("rP2").value)return er("Las dos claves no son iguales.");
   try{const eq=await C.equipoPublico();if((eq.l||[]).some(x=>x.n.toUpperCase()===n))return er("Ya hay un colaborador con ese nombre. Use otro (por ejemplo con su apellido).")}catch(_){}
   $("rB").disabled=true;$("rB").textContent="Creando…";
-  try{const sol=await C.solicitud(n,tel,p);const link=location.origin+location.pathname.replace(/colaborador\.html$/,"")+"admin-clientes.html#solicitud="+C.b64u(JSON.stringify(sol));
-    const txt=`Hola DALACELL, soy ${n} (${tel}). Quiero ser colaborador.\nPara aceptarme abra este enlace:\n${link}`;
+  try{const sol=await C.solicitud(n,tel,p);const link=location.origin+location.pathname.replace(/colaborador\.html$/,"")+"index.html#solicitud="+C.b64u(JSON.stringify(sol));
+    const txt=`Hola ${NEG}, soy ${n} (${tel}). Quiero ser colaborador.\nPara aceptarme abra este enlace:\n${link}`;
     $("rWa").href="https://wa.me/"+TIENDA_WA+"?text="+encodeURIComponent(txt);$("rOkN").textContent=n;
-    try{localStorage.setItem("dalacell-colab-solicitud",JSON.stringify({n,f:sol.f}))}catch(_){}
+    try{localStorage.setItem("copia-colab-solicitud",JSON.stringify({n,f:sol.f}))}catch(_){}
     ["rP","rP2"].forEach(k=>$(k).value="");verR("rOk")}
   catch(_){er("No se pudo crear la solicitud. Use Chrome o Safari actualizados.")}
   finally{$("rB").disabled=false;$("rB").textContent="Crear mi solicitud"}};
 // --- login
 (async()=>{
   try{const s=JSON.parse(sget(SK)||"null");if(s&&s.k&&s.t){await entrar(s);return}}catch(_){}
-  try{const m=sessionStorage.getItem("dalacell-colab-msg");if(m){sessionStorage.removeItem("dalacell-colab-msg");$("gE").textContent=m;$("gE").hidden=false}}catch(_){}
+  try{const m=sessionStorage.getItem("copia-colab-msg");if(m){sessionStorage.removeItem("copia-colab-msg");$("gE").textContent=m;$("gE").hidden=false}}catch(_){}
   const eq=await C.equipoPublico();const l=eq.l||[];
-  $("gN").innerHTML=l.length?'<option value="">Elija su nombre</option>'+l.map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join(""):'<option value="">Todavía no hay colaboradores</option>';if(!l.length){$("gE").textContent="La administradora debe agregarlo primero en Pedidos → ⚙️ Colaboradores.";$("gE").hidden=false}
-  try{const pend=JSON.parse(localStorage.getItem("dalacell-colab-solicitud")||"null");if(pend){const c=l.find(x=>x.n.toUpperCase()===String(pend.n).toUpperCase());
-    if(c){$("gN").value=c.id;localStorage.removeItem("dalacell-colab-solicitud");$("gE").hidden=true}else{$("gE").textContent="Su solicitud ("+pend.n+") todavía no ha sido aceptada.";$("gE").hidden=false}}}catch(_){}
+  $("gN").innerHTML=l.length?'<option value="">Elija su nombre</option>'+l.map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join(""):'<option value="">Todavía no hay colaboradores</option>';if(!l.length){$("gE").textContent="El administrador debe agregarlo primero en Pedidos → ⚙️ Colaboradores.";$("gE").hidden=false}
+  try{const pend=JSON.parse(localStorage.getItem("copia-colab-solicitud")||"null");if(pend){const c=l.find(x=>x.n.toUpperCase()===String(pend.n).toUpperCase());
+    if(c){$("gN").value=c.id;localStorage.removeItem("copia-colab-solicitud");$("gE").hidden=true}else{$("gE").textContent="Su solicitud ("+pend.n+") todavía no ha sido aceptada.";$("gE").hidden=false}}}catch(_){}
   if(location.hash==="#registro")$("gReg").click();
+  try{const u=localStorage.getItem("copia-colab-ultimo");if(u&&!$("gN").value&&l.some(x=>x.id===u))$("gN").value=u}catch(_){}
+  $("xN").innerHTML=$("gN").innerHTML;
+  const pedir=()=>{const c=l.find(x=>x.id===$("xN").value);$("xPedir").href="https://wa.me/"+TIENDA_WA+"?text="+encodeURIComponent(`Hola, soy ${c?c.n:"(escriba su nombre)"}, colaborador de ${NEG}. Olvidé mi clave. ¿Me manda mi código de rescate, por favor?`)};
+  $("gOlv").onclick=()=>{$("xN").value=$("gN").value;pedir();verR("xF")};$("xN").onchange=pedir;$("xV").onclick=()=>verR("gF");
+  if(location.hash==="#rescate")$("gOlv").click();
+  $("xF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("xE").textContent=m;$("xE").hidden=!m};er("");
+    const c=l.find(x=>x.id===$("xN").value);if(!c)return er("Elija su nombre.");
+    const code=$("xC").value,p=$("xP").value;if(code.replace(/[^A-Za-z0-9]/g,"").length!==12)return er("El código tiene 12 letras y números (XXXX-XXXX-XXXX).");
+    if(p.length<4)return er("La clave debe tener mínimo 4 letras o números.");if(p!==$("xP2").value)return er("Las dos claves no son iguales.");
+    $("xB").disabled=true;$("xB").textContent="Guardando…";
+    try{const s=await C.rescatar(c.id,code,p);const j=JSON.stringify(s);try{sessionStorage.setItem(SK,j);localStorage.setItem("copia-colab-ultimo",c.id)}catch(_){}
+      ["xC","xP","xP2"].forEach(k=>$(k).value="");toast("✅ Clave nueva guardada. Desde ahora entre con ella.");verR("gF");await entrar(s)}
+    catch(err){er((err&&err.txt)||"No se pudo guardar. Revise el internet e intente otra vez.")}
+    finally{$("xB").disabled=false;$("xB").textContent="Poner clave nueva y entrar"}};
   $("gF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("gE").textContent=m;$("gE").hidden=!m};er("");
     const c=l.find(x=>x.id===$("gN").value);if(!c)return er("Elija su nombre.");
     $("gB").disabled=true;$("gB").textContent="Entrando…";
     try{const s=await C.abrir(c,$("gP").value);if(!s.t)throw 0;s.u=c.u||0;
-      const j=JSON.stringify(s);try{sessionStorage.setItem(SK,j);if($("gR").checked)localStorage.setItem(SK,j)}catch(_){}$("gP").value="";await entrar(s)}
+      const j=JSON.stringify(s);try{sessionStorage.setItem(SK,j);if($("gR").checked)localStorage.setItem(SK,j);localStorage.setItem("copia-colab-ultimo",c.id)}catch(_){}$("gP").value="";await entrar(s)}
     catch(_){er("Clave incorrecta.")}finally{$("gB").disabled=false;$("gB").textContent="Entrar"}};
 })();
-$("salir").onclick=()=>{try{sessionStorage.removeItem(SK);localStorage.removeItem(SK)}catch(_){}location.href="admin-clientes.html"};
+$("salir").onclick=()=>{try{sessionStorage.removeItem(SK);localStorage.removeItem(SK)}catch(_){}location.href="index.html"};
 // --- pestañas
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  const t=b.dataset.t,m=t==="mios";$("nF").hidden=t!=="nuevo";$("abonos").hidden=t!=="abonos";$("mios").hidden=!m;if(t==="abonos")pintarAb();if(m){pintar();try{localStorage.setItem("dalacell-colab-visto-"+S.id,new Date().toISOString())}catch(_){}$("bd").hidden=true}};
+  const t=b.dataset.t,m=t==="mios";$("nF").hidden=t!=="nuevo";$("abonos").hidden=t!=="abonos";$("mios").hidden=!m;if(t==="abonos")pintarAb();if(m){pintar();try{localStorage.setItem("copia-colab-visto-"+S.id,new Date().toISOString())}catch(_){}$("bd").hidden=true}};
 $("tipo").onclick=e=>{const b=e.target.closest("button");if(!b)return;tipo=b.dataset.v;document.querySelectorAll("#tipo button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   $("dL").textContent=tipo==="consulta"?"¿Qué quiere preguntar?":"¿Qué quiere el cliente?"};
 // --- fotos
@@ -230,14 +283,14 @@ $("nF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("nE").textContent=m
     ["cn","tel","lugar","d"].forEach(k=>$(k).value="");fotos=[];pintarFotos();toast(tipo==="consulta"?"✅ Consulta enviada":"✅ Pedido enviado");
     document.querySelector('.tabs [data-t="mios"]').click()}
   catch(err){er(err.txt||"No se pudo enviar. Revise el internet e intente otra vez.")}
-  finally{b.disabled=false;b.textContent="📤 Enviar a DALACELL"}};
+  finally{b.disabled=false;b.textContent="📤 Enviar a ${NEG}"}};
 // --- abonos
 const hoyISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const money=n=>"₡"+Math.round(+n||0).toLocaleString("es-CR");
-let aFp="SINPE",aFoto="",aPer="hoy";try{aFp=localStorage.getItem("dalacell-colab-fp")||"SINPE"}catch(_){}
+let aFp="SINPE",aFoto="",aPer="hoy";try{aFp=localStorage.getItem("copia-colab-fp")||"SINPE"}catch(_){}
 function aIni(){$("aFe").value=hoyISO();$("aFe").max=hoyISO();document.querySelectorAll("#aFp button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===aFp));pintarAFoto()}
 function pintarAFoto(){$("aFotos").innerHTML=aFoto?`<div class="ft"><img src="${aFoto}" alt="Comprobante"><button type="button" data-q="1" aria-label="Quitar">×</button></div>`:'<label class="addf" for="aFi">🧾<br>Agregar foto</label>'}
-$("aFp").onclick=e=>{const b=e.target.closest("button");if(!b)return;aFp=b.dataset.v;try{localStorage.setItem("dalacell-colab-fp",aFp)}catch(_){}document.querySelectorAll("#aFp button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+$("aFp").onclick=e=>{const b=e.target.closest("button");if(!b)return;aFp=b.dataset.v;try{localStorage.setItem("copia-colab-fp",aFp)}catch(_){}document.querySelectorAll("#aFp button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
 $("aFi").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{aFoto=await C.achicar(f)}catch(_){toast("No se pudo leer la foto")}pintarAFoto()};
 $("aFotos").onclick=e=>{if(e.target.closest("[data-q]")){aFoto="";pintarAFoto()}};
 $("aF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("aE").textContent=m;$("aE").hidden=!m};er("");
@@ -259,21 +312,21 @@ function pintarAb(){const l=items.filter(it=>it.tipo==="abono"&&enPer(it.fa)).so
   const s=ok.filter(x=>x.fp==="SINPE").reduce((a,x)=>a+x.m,0),ef=ok.filter(x=>x.fp==="Efectivo").reduce((a,x)=>a+x.m,0);
   $("aRes").innerHTML=`<div class="s"><span>📱 SINPE</span><b>${money(s)}</b></div><div class="e"><span>💵 Efectivo</span><b>${money(ef)}</b></div><div class="t"><span>Total</span><b>${money(s+ef)}</b></div>`;
   $("aLista").innerHTML=l.length?l.map(it=>`<article class="card it ${it.est||"nuevo"}" style="margin:0 0 8px;padding:12px"><div class="ab"><div><b>${esc(it.cn)}</b><span class="tag ${it.fp==="SINPE"?"s":"e"}">${it.fp==="SINPE"?"📱 SINPE":"💵 Efectivo"}</span><div class="muted" style="font-size:.8rem">${esc(it.fa.split("-").reverse().join("/"))}${it.d?" · "+esc(it.d):""}${it.ap?" · aplicado a "+esc(it.ap.n):""}</div></div><div style="text-align:right"><div class="m">${money(it.m)}</div><span class="est ${it.est||"nuevo"}">${AEST[it.est||"nuevo"]}</span></div></div>
-    ${(it.msgs||[]).length?`<div class="msgs">${it.msgs.map(m=>`<div class="${m.de==="admin"?"adm":"yo"}"><small>${m.de==="admin"?"DALACELL":"Usted"} · ${fh(m.f)}</small>${esc(m.t)}</div>`).join("")}</div>`:""}</article>`).join(""):'<p class="muted">No hay abonos en ese periodo.</p>'}
+    ${(it.msgs||[]).length?`<div class="msgs">${it.msgs.map(m=>`<div class="${m.de==="admin"?"adm":"yo"}"><small>${m.de==="admin"?NEG:"Usted"} · ${fh(m.f)}</small>${esc(m.t)}</div>`).join("")}</div>`:""}</article>`).join(""):'<p class="muted">No hay abonos en ese periodo.</p>'}
 aIni();
 // --- mis pedidos
-async function cargar(silencio){try{const d=await C.cargar(S.id,K,S.t);items=d.items;let visto="";try{visto=localStorage.getItem("dalacell-colab-visto-"+S.id)||""}catch(_){}
+async function cargar(silencio){try{const d=await C.cargar(S.id,K,S.t);items=d.items;let visto="";try{visto=localStorage.getItem("copia-colab-visto-"+S.id)||""}catch(_){}
     const n=items.filter(it=>(it.msgs||[]).some(m=>m.de==="admin"&&m.f>visto)).length;$("bd").textContent=n;$("bd").hidden=!n||!$("mios").hidden;if(!$("mios").hidden)pintar()}
   catch(err){if(!silencio)toast(err.txt||"No se pudo cargar")}}
 $("rf").onclick=()=>cargar();
-function pintar(){const l=items.filter(it=>it.tipo!=="abono").sort((a,b)=>String(b.u||b.f).localeCompare(String(a.u||a.f)));let visto="";try{visto=localStorage.getItem("dalacell-colab-visto-"+S.id)||""}catch(_){}
+function pintar(){const l=items.filter(it=>it.tipo!=="abono").sort((a,b)=>String(b.u||b.f).localeCompare(String(a.u||a.f)));let visto="";try{visto=localStorage.getItem("copia-colab-visto-"+S.id)||""}catch(_){}
   $("lista").innerHTML=l.length?l.map(it=>{const nr=(it.msgs||[]).some(m=>m.de==="admin"&&m.f>visto);return`<article class="card it ${it.est||"nuevo"}">
     <div class="hd"><div><b>${it.tipo==="consulta"?"❓ Consulta":"🛒 Pedido"}</b><div class="muted" style="font-size:.82rem">${fh(it.f)}</div></div><span class="est ${it.est||"nuevo"}">${EST[it.est||"nuevo"]}</span></div>
-    ${nr?'<div class="nuevo-r">💬 Respuesta nueva de DALACELL</div>':""}
+    ${nr?'<div class="nuevo-r">💬 Respuesta nueva de '+NEG+'</div>':""}
     <div class="kv">${it.cn?`<div><span>Cliente</span><b>${esc(it.cn)}</b></div>`:""}${it.tel?`<div><span>Teléfono</span><b>${esc(it.tel)}</b></div>`:""}${it.lugar?`<div><span>Dónde lo vio</span><b>${esc(it.lugar)}</b></div>`:""}</div>
     <div style="white-space:pre-wrap">${esc(it.d)}</div>
     ${(it.fotos||[]).length?`<div class="fotos" style="margin-top:8px">${it.fotos.map(f=>`<img data-f="${esc(f)}" alt="Foto" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`).join("")}</div>`:""}
-    ${(it.msgs||[]).length?`<div class="msgs">${it.msgs.map(m=>`<div class="${m.de==="admin"?"adm":"yo"}"><small>${m.de==="admin"?"DALACELL":"Usted"} · ${fh(m.f)}</small>${esc(m.t)}</div>`).join("")}</div>`:""}
+    ${(it.msgs||[]).length?`<div class="msgs">${it.msgs.map(m=>`<div class="${m.de==="admin"?"adm":"yo"}"><small>${m.de==="admin"?NEG:"Usted"} · ${fh(m.f)}</small>${esc(m.t)}</div>`).join("")}</div>`:""}
     <form class="rp" data-id="${esc(it.id)}" style="display:flex;gap:6px;margin-top:8px"><input placeholder="Escribir un mensaje…"><button class="btn main small">Enviar</button></form></article>`}).join(""):'<p class="muted">Todavía no ha enviado pedidos ni consultas.</p>';
   $("lista").querySelectorAll("img[data-f]").forEach(async im=>{try{im.src=await C.verFoto(S.id,K,S.t,im.dataset.f)}catch(_){}});
 }
