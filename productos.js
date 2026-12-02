@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 1/12/2026, 7:58:43 p. m.
+// Archivo generado por admin.html — 2/12/2026, 8:30:00 p. m.
 window.TIENDA = {
  "nombre": "DALACELL",
  "whatsapp": "50670477013",
@@ -70,43 +70,19 @@ window.CATALOGO = [
   ]
  },
  {
-  "cat": "Celulares",
-  "items": []
- },
- {
   "cat": "Pantallas",
   "items": []
  },
  {
-  "cat": "Relojes",
+  "cat": "Celulares",
   "items": []
  },
  {
-  "cat": "Ropa",
+  "cat": "Lavadoras",
   "items": []
  },
  {
-  "cat": "Accesorios",
-  "items": []
- },
- {
-  "cat": "Computadoras",
-  "items": []
- },
- {
-  "cat": "Tablets",
-  "items": []
- },
- {
-  "cat": "Audio",
-  "items": []
- },
- {
-  "cat": "Hogar",
-  "items": []
- },
- {
-  "cat": "Otros",
+  "cat": "Relojes inteligentes",
   "items": []
  }
 ];
