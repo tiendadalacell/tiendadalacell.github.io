@@ -108,7 +108,7 @@ pre.ticket{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--lin
 
 <div class="sticky">
   <div class="wrap">
-    <input id="q" class="search" type="search" placeholder="Buscar: funda, cargador, lavadora, refrigerador…" aria-label="Buscar productos">
+    <input id="q" class="search" type="search" placeholder="Buscar: tenis, celular, pantalla, lavadora…" aria-label="Buscar productos">
     <div class="chips" id="chips" role="toolbar" aria-label="Categorías"></div>
     <div class="filters">
       <button class="toggle" id="fSale" aria-pressed="false">Solo ofertas</button>
@@ -175,6 +175,7 @@ try{cart=JSON.parse(localStorage.getItem("dalacell-cart")||"{}")||{}}catch(e){}
 const save=()=>{try{localStorage.setItem("dalacell-cart",JSON.stringify(cart))}catch(e){}};
 const $=id=>document.getElementById(id);
 try{const c=new URLSearchParams(location.search).get("cat")||decodeURIComponent(location.hash.slice(1));if(CATALOGO.some(x=>x.cat===c))cat=c}catch(e){}
+try{const qq=new URLSearchParams(location.search).get("q");if(qq)setTimeout(()=>{$("q").value=qq;render()},0)}catch(e){}
 
 function chips(){$("chips").innerHTML=["Todo",...CATALOGO.map(c=>c.cat)].map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("")}
 function ctl(id){const q=cart[id]||0;
@@ -256,4 +257,5 @@ chips();render();
 </script>
 </body>
 </html>
+
 
