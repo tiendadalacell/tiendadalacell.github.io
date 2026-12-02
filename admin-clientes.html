@@ -611,6 +611,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
       <div class="btns"><button class="btn main" id="pcSave">💾 Guardar ahora</button><button class="btn ghost" id="pcDir">📁 Elegir carpeta</button></div>
       <label class="pcchk"><input type="checkbox" id="pcAuto"> Guardar una copia en mi compu cada vez que publico</label>
       <p class="muted" id="pcInfo" style="margin:0"></p></div>
+    <div class="bkpc"><b>🔑 Que suba solo a la tienda (opcional)</b><p class="muted" style="margin:0" id="tkInfo"></p><div class="btns"><button class="btn ghost" id="tkGo">🔑 Conectar con GitHub</button></div></div>
     <details id="hiBox"><summary style="cursor:pointer;font-weight:700">🕘 Historial automático (este navegador guarda una copia cada 5 minutos)</summary><div id="hiList" class="hilist"></div></details>
     <p class="muted" style="margin:0">Un solo archivo con <b>todas las páginas</b> de la tienda, los <b>productos</b> y las <b>cuentas, préstamos y pedidos</b> (incluye lo que todavía no publicaste). Los datos de clientes van protegidos con tu contraseña.</p>
     <div class="btns"><button class="btn main" id="bkDown">⬇ Descargar respaldo</button><button class="btn ghost" id="bkCopy">📋 Copiar respaldo</button></div>
@@ -1736,6 +1737,8 @@ $("publish").onclick=async()=>{const b=$("publish");
   await saveDraft();const r=await pcGuardar(b,true);
   if(r&&r.ok){setStatus(dirty?"✓ Guardado en tu compu "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})+" · falta subir a la tienda":undefined)}};
 
+function tkInfo(){const t=window.GHPUB&&GHPUB.tok();$("tkInfo").innerHTML=t?"✅ Conectado: <b>💾 Guardar</b> sube todo solo a la tienda.":"Si lo conectas una vez, <b>💾 Guardar</b> también sube los cambios a la tienda solo, sin copiar ni pegar.";$("tkGo").textContent=t?"🔑 Cambiar o quitar":"🔑 Conectar con GitHub"}
+$("tkGo").onclick=()=>{$("bkmodal").hidden=true;$("scrim").hidden=true;GHPUB.config(()=>{ghLbl();setStatus();guardarNube(true)})};
 // --- Respaldo de todo el programa (un archivo que se abre solo y trae botones para copiar cada archivo)
 const BK_FILES=["index.html","catalogo.html","cuenta.html","pedido.html","admin.html","admin-clientes.html","productos.js","iconos.js","PARA_IA.md"],BK_OPC=new Set(["PARA_IA.md"]);
 let bkText="";
@@ -1763,7 +1766,7 @@ document.getElementById("L").onclick=async e=>{const b=e.target.closest("button[
 </div></body></html>`;
 }
 const bkErr=m=>{$("bkErr").textContent=m;$("bkErr").hidden=!m};
-$("bkBtn").onclick=()=>{pcInfo();hiRender();bkErr("");$("bkInfo").textContent="";$("bkPaste").value="";$("scrim").hidden=$("bkmodal").hidden=false};
+$("bkBtn").onclick=()=>{pcInfo();hiRender();tkInfo();bkErr("");$("bkInfo").textContent="";$("bkPaste").value="";$("scrim").hidden=$("bkmodal").hidden=false};
 $("bkClose").onclick=()=>{$("bkmodal").hidden=true;$("scrim").hidden=true};
 async function bkPreparar(b){const l=b.textContent;b.disabled=true;b.textContent="Preparando…";try{bkText=await bkArmar();$("bkInfo").textContent=`Respaldo listo (${Math.round(bkText.length/1024)} KB).`;return true}catch(e){$("bkInfo").textContent="";bkErr("No se pudo armar el respaldo. Revisa tu internet e inténtalo otra vez.");return false}finally{b.disabled=false;b.textContent=l}}
 $("bkDown").onclick=async e=>{if(!await bkPreparar(e.currentTarget))return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([bkText],{type:"text/html"}));a.download=`respaldo-dalacell-${isoD(new Date())}.html`;document.body.appendChild(a);a.click();a.remove();toast("Respaldo descargado. Guárdalo en tu Drive o correo.")};
@@ -2113,11 +2116,11 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
     const t=tok();
     abrir("🔑 Conectar (una sola vez)",`<p>Así <b>💾 Guardar</b> sube todo solo a la tienda. Se hace una vez en cada computadora o teléfono.</p>
       <ol><li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><b>Crear token en GitHub</b></a> (entra con tu cuenta <b>facturasbrianyzaack-sys</b>).</li>
-      <li><b>Token name:</b> DALACELL · <b>Expiration:</b> 1 año (o “No expiration”).</li>
-      <li><b>Resource owner:</b> <b>tiendadalacell</b>.</li>
+      <li><b>Token name:</b> un nombre nuevo, por ejemplo <b>DALACELL tienda 2</b> (si dice “already been taken”, cambia el nombre). <b>Expiration:</b> Custom → un año.</li>
+      <li><b>Resource owner:</b> cámbialo a <b>tiendadalacell</b> (no tu nombre).</li>
       <li><b>Repository access:</b> Only select repositories → <b>tiendadalacell.github.io</b>.</li>
       <li><b>Permissions → Repository permissions → Contents:</b> <b>Read and write</b>.</li>
-      <li>Toca <b>Generate token</b>, cópialo (empieza con <b>github_pat_</b>) y pégalo aquí:</li></ol>
+      <li>Toca <b>Generate token</b>, cópialo (empieza con <b>github_pat_</b>) y pégalo aquí:</li></ol><p>Si GitHub dice que el token espera aprobación, apruébalo en <a href="https://github.com/organizations/tiendadalacell/settings/personal-access-token-requests" target="_blank" rel="noopener"><b>solicitudes de tokens</b></a>.</p>
       <input id="ghTok" type="password" placeholder="github_pat_…" value="${t?"••••••••••••":""}" autocomplete="off" spellcheck="false" aria-label="Token de GitHub">
       <p>🔒 Se guarda solo en este navegador. No lo compartas con nadie.</p>
       <div class="msg" id="ghMsg"></div>
