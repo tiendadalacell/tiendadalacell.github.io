@@ -477,14 +477,14 @@ $("download").onclick=()=>{
   const blob=new Blob([buildFile()],{type:"text/javascript"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="productos.js";document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  toast("Descargado. Ahora súbelo a GitHub (pasos abajo).");
+  toast("💾 Guardado en tu compu (productos.js). Para que salga en la tienda, súbelo a GitHub (pasos abajo).");$("status").textContent="✓ Guardado en tu compu "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})+" · falta subir a la tienda";
 };
 // 💾 Guardar: sube productos.js a la tienda sin descargar ni pegar; también se guarda solo tras cada cambio
 let gT=null,gRun=false,gAgain=false,gLast=null;
 const cuerpoP=(t,c)=>"window.TIENDA = "+JSON.stringify(t,null,1)+";\nwindow.CATALOGO = "+JSON.stringify(c,null,1)+";\n";
 const autoOnP=()=>{try{return localStorage.getItem("dalacell-autoguardar")!=="0"}catch(_){return true}};
 async function guardarTienda(manual){
-  if(!(window.GHPUB&&GHPUB.tok())){GHPUB.config(()=>guardarTienda(true));return}
+  if(!(window.GHPUB&&GHPUB.tok())){if(manual)$("download").click();return}
   const empty=C.flatMap(c=>c.items).filter(i=>!i.n.trim()||!i.p);
   if(empty.length){$("status").textContent=`⚠ ${empty.length} producto(s) sin nombre o sin precio: complétalos y se guarda solo`;if(manual)toast(`Hay ${empty.length} producto(s) sin nombre o sin precio. Complétalos o bórralos.`);return}
   clearTimeout(gT);if(gRun){gAgain=true;return}
@@ -496,7 +496,7 @@ async function guardarTienda(manual){
   finally{gRun=false;b.disabled=false;b.textContent="💾 Guardar";if(gAgain){gAgain=false;programarP()}}}
 function programarP(){if(!(window.GHPUB&&GHPUB.tok())||!autoOnP())return;clearTimeout(gT);gT=setTimeout(()=>guardarTienda(false),10000);$("status").textContent="● Se guarda solo en unos segundos…"}
 $("ghPub").onclick=()=>guardarTienda(true);
-function modoGuardar(){const t=window.GHPUB&&GHPUB.tok();$("dlBanner").hidden=!!t;$("dlPanel").hidden=!!t;$("download").classList.toggle("small",!!t);$("download").textContent=t?"⬇ Descargar":"⬇ Descargar productos.js"}
+function modoGuardar(){const t=window.GHPUB&&GHPUB.tok();$("dlBanner").hidden=!!t;$("dlPanel").hidden=!!t;$("download").hidden=!t;$("download").classList.add("small");$("download").textContent="⬇ Descargar"}
 window.addEventListener("gh-cambio",modoGuardar);window.addEventListener("load",modoGuardar);
 $("openFile").onclick=()=>$("jsFile").click();
 $("jsFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{
@@ -619,7 +619,7 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
 </script>
 <!-- ⚡ Publicar directo en GitHub (sin copiar y pegar). El token se guarda solo en este navegador. -->
 <style>
-.ghbg[hidden],.ghm[hidden],#dlBanner[hidden],#dlPanel[hidden]{display:none!important}
+.ghbg[hidden],.ghm[hidden],#dlBanner[hidden],#dlPanel[hidden],#download[hidden]{display:none!important}
 .ghbg{position:fixed;inset:0;background:rgba(6,10,22,.55);z-index:90}
 .ghm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;background:var(--surface,#fff);color:var(--ink,#141A24);border-radius:18px;padding:22px;width:min(430px,calc(100% - 24px));max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:8px;box-shadow:0 20px 60px rgba(0,0,0,.35);font-size:.9rem;padding:18px}
 .ghm h2{margin:0;font-size:1.05rem}.ghm p,.ghm li{color:var(--muted,#5B6576);font-size:.84rem;margin:0}.ghm ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}.ghm li b{color:var(--ink,#141A24)}
@@ -686,5 +686,3 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
 
 </body>
 </html>
-
-
