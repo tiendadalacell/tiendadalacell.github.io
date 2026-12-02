@@ -265,6 +265,7 @@ body:not(.locked) .gate{display:none}
         </div>
       </div>
 
+      <div class="panel"><button type="button" class="btn ghost small" id="tkGoP" style="width:100%">🔑 Conectar con GitHub para que 💾 Guardar suba solo (opcional)</button></div>
       <div class="panel" id="dlPanel">
         <h2>Publicar los cambios</h2>
         <ol class="steps">
@@ -496,6 +497,8 @@ async function guardarTienda(manual){
   finally{gRun=false;b.disabled=false;b.textContent="💾 Guardar";if(gAgain){gAgain=false;programarP()}}}
 function programarP(){if(!(window.GHPUB&&GHPUB.tok())||!autoOnP())return;clearTimeout(gT);gT=setTimeout(()=>guardarTienda(false),10000);$("status").textContent="● Se guarda solo en unos segundos…"}
 $("ghPub").onclick=()=>guardarTienda(true);
+$("tkGoP").onclick=()=>GHPUB.config(()=>{modoGuardar();guardarTienda(true)});
+window.addEventListener("gh-cambio",()=>{const t=GHPUB.tok();$("tkGoP").textContent=t?"🔑 Conectado ✓ (cambiar o quitar)":"🔑 Conectar con GitHub para que 💾 Guardar suba solo (opcional)"});window.addEventListener("load",()=>window.dispatchEvent(new Event("gh-cambio")));
 function modoGuardar(){const t=window.GHPUB&&GHPUB.tok();$("dlBanner").hidden=!!t;$("dlPanel").hidden=!!t;$("download").hidden=!t;$("download").classList.add("small");$("download").textContent="⬇ Descargar"}
 window.addEventListener("gh-cambio",modoGuardar);window.addEventListener("load",modoGuardar);
 $("openFile").onclick=()=>$("jsFile").click();
@@ -652,11 +655,11 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
     const t=tok();
     abrir("🔑 Conectar (una sola vez)",`<p>Así <b>💾 Guardar</b> sube todo solo a la tienda. Se hace una vez en cada computadora o teléfono.</p>
       <ol><li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><b>Crear token en GitHub</b></a> (entra con tu cuenta <b>facturasbrianyzaack-sys</b>).</li>
-      <li><b>Token name:</b> DALACELL · <b>Expiration:</b> 1 año (o “No expiration”).</li>
-      <li><b>Resource owner:</b> <b>tiendadalacell</b>.</li>
+      <li><b>Token name:</b> un nombre nuevo, por ejemplo <b>DALACELL tienda 2</b> (si dice “already been taken”, cambia el nombre). <b>Expiration:</b> Custom → un año.</li>
+      <li><b>Resource owner:</b> cámbialo a <b>tiendadalacell</b> (no tu nombre).</li>
       <li><b>Repository access:</b> Only select repositories → <b>tiendadalacell.github.io</b>.</li>
       <li><b>Permissions → Repository permissions → Contents:</b> <b>Read and write</b>.</li>
-      <li>Toca <b>Generate token</b>, cópialo (empieza con <b>github_pat_</b>) y pégalo aquí:</li></ol>
+      <li>Toca <b>Generate token</b>, cópialo (empieza con <b>github_pat_</b>) y pégalo aquí:</li></ol><p>Si GitHub dice que el token espera aprobación, apruébalo en <a href="https://github.com/organizations/tiendadalacell/settings/personal-access-token-requests" target="_blank" rel="noopener"><b>solicitudes de tokens</b></a>.</p>
       <input id="ghTok" type="password" placeholder="github_pat_…" value="${t?"••••••••••••":""}" autocomplete="off" spellcheck="false" aria-label="Token de GitHub">
       <p>🔒 Se guarda solo en este navegador. No lo compartas con nadie.</p>
       <div class="msg" id="ghMsg"></div>
