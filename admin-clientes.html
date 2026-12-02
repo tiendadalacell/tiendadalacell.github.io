@@ -43,6 +43,9 @@ label{display:block;font-size:.74rem;font-weight:600;color:var(--muted);text-tra
 .gate{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
 .gate form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;width:100%;max-width:400px;display:flex;flex-direction:column;gap:14px}
 .gate p{margin:0;color:var(--muted)}
+.gbox{width:100%;max-width:400px;display:flex;flex-direction:column;gap:12px}
+.gsel{display:flex;gap:4px;background:var(--chip,#E8ECF2);border-radius:14px;padding:4px}.gsel button{flex:1;border:0;background:transparent;border-radius:11px;padding:11px 8px;font:700 .95rem inherit;font-family:inherit;cursor:pointer;color:var(--ink)}
+.gsel button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .err{color:var(--sale);font-weight:600;font-size:.9rem;margin:0}
 body.locked .app{display:none}
 body:not(.locked) .gate{display:none}
@@ -365,7 +368,8 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 </head>
 <body class="locked">
 
-<div class="gate">
+<div class="gate"><div class="gbox">
+  <div class="gsel" id="gSel" role="group" aria-label="Cómo entrar"><button type="button" data-g="adm" aria-pressed="true">🔒 Administrador</button><button type="button" data-g="col" aria-pressed="false">👥 Colaborador</button></div>
   <form id="gForm">
     <h1>🔒 Clientes</h1>
     <p>Escribe tu contraseña de administrador (la misma de productos).</p>
@@ -374,7 +378,16 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
     <p class="err" id="gErr" hidden></p>
     <button class="btn main" id="gBtn">Entrar</button>
   </form>
-</div>
+  <form id="gColF" hidden autocomplete="off">
+    <h1>👥 Colaborador</h1>
+    <p>Elija su nombre y escriba su clave. Solo verá sus propios pedidos y consultas.</p>
+    <div><label for="gColN">Su nombre</label><select id="gColN"><option value="">Cargando…</option></select></div>
+    <div><label for="gColP">Su clave</label><input id="gColP" type="password" autocomplete="off"></div>
+    <label class="check" style="text-transform:none;letter-spacing:0;font-weight:500;display:flex;gap:8px;align-items:center"><input type="checkbox" id="gColR" style="width:auto"> Recordarme en este teléfono</label>
+    <p class="err" id="gColE" hidden></p>
+    <button class="btn main" id="gColB">Entrar</button>
+  </form>
+</div></div>
 
 <div class="app">
   <div class="bar"><div class="wrap">
@@ -2340,6 +2353,27 @@ window.COLAB=(()=>{
     try{const r=await fetch(u,{cache:"no-store"});if(r.ok)return await r.json()}catch(_){}}return{l:[]}}
   const nid=()=>Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,"");
   return{GH,b64,unb64,rnd,imp,enc,dec,passKey,info,leer,escribir,cargar,cambiar,subirFoto,verFoto,achicar,equipoPublico,nid};
+})();
+</script>
+<script>
+// Inicio: escoger Administrador o Colaborador
+(function(){
+  const $=id=>document.getElementById(id),SK="dalacell-colab-sesion",MK="dalacell-modo-entrada";let equipo=null;
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  async function cargarEquipo(){if(equipo)return;$("gColN").innerHTML='<option value="">Cargando…</option>';const eq=await COLAB.equipoPublico();equipo=eq.l||[];
+    $("gColN").innerHTML=equipo.length?'<option value="">Elija su nombre</option>'+equipo.map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join(""):'<option value="">Todavía no hay colaboradores</option>';
+    if(!equipo.length){$("gColE").textContent="La administradora debe agregarlo primero en Pedidos → ⚙️ Colaboradores.";$("gColE").hidden=false}}
+  function modo(m){document.querySelectorAll("#gSel button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===m));$("gForm").hidden=m!=="adm";$("gColF").hidden=m!=="col";
+    try{localStorage.setItem(MK,m)}catch(_){}if(m==="col"){cargarEquipo();setTimeout(()=>$("gColN").focus(),30)}else setTimeout(()=>$("gPass").focus(),30)}
+  $("gSel").onclick=e=>{const b=e.target.closest("button");if(b)modo(b.dataset.g)};
+  $("gColF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("gColE").textContent=m;$("gColE").hidden=!m};er("");
+    const c=(equipo||[]).find(x=>x.id===$("gColN").value);if(!c)return er("Elija su nombre.");if(!$("gColP").value)return er("Escriba su clave.");
+    $("gColB").disabled=true;$("gColB").textContent="Entrando…";
+    try{const s=await COLAB.dec(await COLAB.passKey($("gColP").value,c.sal),c.w);if(!s.t)throw 0;const j=JSON.stringify(s);
+      try{sessionStorage.setItem(SK,j);if($("gColR").checked)localStorage.setItem(SK,j)}catch(_){}location.href="colaborador.html"}
+    catch(_){er("Clave incorrecta.");$("gColB").disabled=false;$("gColB").textContent="Entrar"}};
+  let m="adm";try{m=localStorage.getItem(MK)||"adm"}catch(_){}
+  if(m==="col")modo("col");
 })();
 </script>
 </body>
