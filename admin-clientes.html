@@ -176,6 +176,17 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .ctbl td.nm{min-width:170px}.ctbl td.nm a{color:var(--ink);font-weight:700;text-decoration:none}.ctbl td.nm a:hover{color:var(--accent)}
 .est{display:inline-block;font-size:.76rem;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
 .est.atr{background:color-mix(in srgb,var(--sale) 15%,transparent);color:var(--sale)}.est.med{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}.est.bien{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}.est.sin{background:var(--chip);color:var(--muted)}.est.can{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.cmodo{margin:10px 0 14px}.cmodo button{font-size:.95rem;padding:9px 16px}
+.prbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.prtbl td.nm{min-width:160px}.prtbl td.nm a{color:var(--ink);font-weight:700;text-decoration:none}.prtbl td.nm a:hover{color:var(--accent)}
+.prtbl td:nth-child(3),.prtbl td:nth-child(8),.prtbl td:nth-child(9){white-space:nowrap}
+.prtbl .msg{font-weight:700;white-space:nowrap}.prtbl .msg.r{color:var(--sale)}.prtbl .msg.y{color:var(--warn)}
+.prtbl .env{font-size:.78rem;color:var(--ok);font-weight:700;white-space:nowrap}
+.prtbl button.wa{border:0;cursor:pointer}
+.prprob{background:color-mix(in srgb,var(--warn) 12%,transparent);border-color:transparent}.prprob ul{margin:6px 0 0;padding-left:20px}
+.prfi{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.92rem}.prfi span{color:var(--muted)}.prfi b{text-align:right;font-variant-numeric:tabular-nums}
+.prc .ok{color:var(--ok);font-weight:700}.prc .no{color:var(--sale);font-weight:700}
+#prmodal textarea{min-height:150px}
 .ctbl .wa{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:#1FAF5A;color:#fff;text-decoration:none;font-size:.95rem}
 @media (max-width:900px){.cf{grid-template-columns:1fr}}
 .pdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
@@ -299,6 +310,39 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 
   <div class="wrap pagos" id="cobros" hidden>
     <div class="ctop"><h2 class="ptit">Cobros y saldos</h2><button class="btn xl" id="cXls">⬇ Descargar en Excel</button></div>
+    <div class="pchips cmodo" id="cModo" role="group" aria-label="Qué cobros ver"><button data-m="tienda" aria-pressed="true">🏪 Cuentas de la tienda</button><button data-m="prest" aria-pressed="false">💵 Préstamos</button></div>
+    <div id="cPrest" hidden>
+      <form class="pend" id="prPend" hidden autocomplete="off">
+        <b>💵 Tus préstamos del Excel COBROS están listos</b>
+        <span class="muted">Escribe el <b>código de préstamos</b> que te dio Claude y toca Cargar. O elige tu archivo COBROS del teléfono o la computadora.</span>
+        <input id="prCode" placeholder="XXXX-XXXX-XXXX" aria-label="Código de préstamos" spellcheck="false" autocapitalize="characters">
+        <p class="err" id="prErr" hidden></p>
+        <div class="btns"><button class="btn main" id="prGo">Cargar</button><button type="button" class="btn ghost prXlsBtn">📊 Elegir el Excel COBROS</button></div>
+      </form>
+      <div id="prMain" hidden>
+        <div class="prbar"><span class="muted" id="prAct"></span><button type="button" class="btn ghost small prXlsBtn">📊 Actualizar desde Excel</button></div>
+        <div class="pk prk" id="prK"></div>
+        <div class="panel cf" style="margin-top:14px">
+          <div><label for="prQ">Buscar cliente o teléfono</label><input id="prQ" type="search" placeholder="Ej. Rosi, 7157…" autocomplete="off"></div>
+          <div><label>Mostrar</label><div class="pchips" id="prVer"><button data-v="vyp" aria-pressed="true">⏰ Vencidos y por vencer</button><button data-v="ven">🔴 Solo vencidos</button><button data-v="pv">🟡 Solo por vencer</button><button data-v="saldo">Todos con saldo</button><button data-v="pag">✓ Pagados</button><button data-v="todos">Todos</button></div></div>
+          <div><label for="prDias">Por vencer: faltan (días)</label><input id="prDias" type="number" min="0" max="90" value="7" inputmode="numeric"></div>
+        </div>
+        <div class="panel" style="margin-top:14px">
+          <div class="asum" style="margin-bottom:10px;align-items:center"><span id="prRes"></span><button type="button" class="btn ok small" id="prSend">📲 Enviar recordatorio</button></div>
+          <div class="pscroll" style="max-height:70vh"><table class="ptbl ctbl prtbl" id="prTbl"></table></div>
+          <p class="pnote">Alerta igual que en tu Excel (según la fecha de término): 🔴 Vencido · 🟡 Mitad del tiempo · 🟢 A tiempo · ✓ Pagado. <b>Próximo pago</b> es la fecha de la siguiente cuota sin pagar y de ahí sale el aviso “Vencido hace… / Vence en…”. Toca un nombre para ver sus cuotas y abonos.</p>
+          <p class="pnote">Los abonos se siguen anotando en tu Excel COBROS. Después toca <b>📊 Actualizar desde Excel</b> y luego <b>⬆ Publicar cambios</b>.</p>
+          <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">✏️ Mensaje que se envía</summary>
+            <p class="muted" style="margin:6px 0">Puedes usar: {nombre} {cuenta} {cuota} {fecha} {estado} {saldo} {atrasado} {total} {abonado}</p>
+            <textarea id="prTpl" style="min-height:130px"></textarea>
+            <div class="btns" style="margin-top:6px"><button type="button" class="btn ghost small" id="prTplReset">Volver al mensaje original</button></div>
+          </details>
+        </div>
+        <div class="panel prprob" id="prProb" hidden style="margin-top:14px"></div>
+      </div>
+      <input type="file" id="prFile" accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12" hidden>
+    </div>
+    <div id="cTienda">
     <div class="pk" id="cK"></div>
     <div class="panel cf">
       <div><label for="cQ">Buscar cliente, teléfono o código</label><input id="cQ" type="search" placeholder="Ej. Noelia, 8888, K7RM…" autocomplete="off"></div>
@@ -306,6 +350,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
       <div><label for="cOrd">Ordenar por</label><select id="cOrd"><option value="saldo">Saldo (mayor primero)</option><option value="dias">Días sin abonar</option><option value="nombre">Nombre</option><option value="ultimo">Último abono (reciente)</option></select></div>
     </div>
     <div class="panel"><div class="pscroll" style="max-height:70vh"><table class="ptbl ctbl" id="cTbl"></table></div><p class="pnote">🔴 Atrasada: 30 días o más sin abonar · 🟡 Más o menos: de 15 a 29 días · 🟢 Al día: menos de 15 días. Toca un nombre para abrir su ficha.</p></div>
+    </div>
   </div>
 </div>
 
@@ -397,6 +442,11 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 </div>
 <div class="scrim" id="pdZoomBg" hidden style="z-index:70"></div><img id="pdZoom" alt="" hidden style="position:fixed;inset:0;margin:auto;max-width:94vw;max-height:90vh;z-index:71;border-radius:12px;background:#000">
 
+<div class="modal" id="prmodal" hidden role="dialog" aria-modal="true" aria-labelledby="prmTitle">
+  <h2 id="prmTitle">Préstamo</h2>
+  <div id="prBody" class="queue" style="display:flex;flex-direction:column;gap:12px"></div>
+  <div class="btns"><button class="btn ghost" id="prClose">Cerrar</button></div>
+</div>
 <div class="modal" id="cgmodal" hidden role="dialog" aria-modal="true" aria-labelledby="cgTitle">
   <h2 id="cgTitle">💳 Cargar pedido a una cuenta</h2>
   <p class="muted" id="cgInfo"></p>
@@ -461,7 +511,7 @@ let MK=null, MSAL=null, DB=null, cur=null, dirty=false;
 const compartidas=c=>DB.clientes.filter(x=>norm(x.code)===norm(c.code)).length;
 const totals=c=>{const t=(c.compras||[]).reduce((a,x)=>a+(+x.c||1)*(+x.p||0),0),p=(c.abonos||[]).reduce((a,x)=>a+(+x.m||0),0);return{t,p,s:t-p}};
 async function saveDraft(){
-  dirty=true;setStatus();try{pRender();cRender();pdRender()}catch(_){}
+  dirty=true;setStatus();try{pRender();cRender();pdRender();prRender()}catch(_){}
   try{const d=await aesEnc(MK,DB,true);sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d,t:Date.now()}))||setStatus("⚠ No se pudo guardar el borrador")}catch(e){}
 }
 function setStatus(m){const s=$("status");s.textContent=m||(dirty?"● Cambios sin publicar":"✓ Todo publicado");s.classList.toggle("dirty",dirty)}
@@ -602,7 +652,7 @@ $("publish").onclick=async()=>{
 $("mCopy").onclick=()=>copy(fileText,"Archivo copiado. Ahora abre GitHub.");
 $("mDown").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([fileText],{type:"text/javascript"}));a.download="clientes.js";document.body.appendChild(a);a.click();a.remove()};
 $("mClose").onclick=()=>{$("modal").hidden=true;$("scrim").hidden=$("imodal").hidden&&$("lmodal").hidden};
-$("scrim").onclick=()=>{$("scrim").hidden=$("modal").hidden=$("imodal").hidden=$("lmodal").hidden=$("xmodal").hidden=$("amodal").hidden=$("rmodal").hidden=$("pdmodal").hidden=$("cgmodal").hidden=true};
+$("scrim").onclick=()=>{$("scrim").hidden=$("modal").hidden=$("imodal").hidden=$("lmodal").hidden=$("xmodal").hidden=$("amodal").hidden=$("rmodal").hidden=$("pdmodal").hidden=$("cgmodal").hidden=$("prmodal").hidden=true};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("modal").hidden)$("mClose").click();if(!$("imodal").hidden)$("iClose").click();if(!$("lmodal").hidden)$("lClose").click()}});
 
 // --- Ligar registro (un código para varias cuentas)
@@ -906,7 +956,9 @@ async function xlsDescargar(nombre,hojas){
   XLSX.writeFile(wb,nombre);
 }
 $("cXls").onclick=async()=>{
-  const b=$("cXls"),lbl=b.textContent;b.disabled=true;b.textContent="Preparando…";
+  const b=$("cXls"),lbl=b.textContent;
+  if(cModo==="prest"){if(!(DB.prest&&DB.prest.lista))return toast("Primero carga tus préstamos");b.disabled=true;b.textContent="Preparando…";try{await prXls();toast("Excel descargado")}catch(e){toast("No se pudo crear el Excel. Revisa tu internet e inténtalo otra vez.")}finally{b.disabled=false;b.textContent=lbl}return}
+  b.disabled=true;b.textContent="Preparando…";
   try{
     const l=DB.clientes.map(cuentaInfo).sort((a,b2)=>b2.t.s-a.t.s);
     const cob=[["Cuenta","Nombre visible","Teléfono","Cédula","Correo","Edad","Dirección","Código","Vendido","Abonado","Saldo","Cantidad de abonos","Último abono","Monto último abono","Días sin abonar","Estado"]].concat(l.map(x=>[x.c.n,x.c.nc||"",x.c.tel||"",(x.c.reg&&x.c.reg.ced)||"",(x.c.reg&&x.c.reg.mail)||"",(x.c.reg&&x.c.reg.edad)||"",(x.c.reg&&x.c.reg.dir)||"",x.c.code,x.t.t,x.t.p,Math.max(0,x.t.s),x.n,x.u?fLarga(x.u.f):"",x.u?+x.u.m:"",x.dias??"",EST[x.e].replace(/^\S+ /,"")]));
@@ -921,6 +973,158 @@ $("cXls").onclick=async()=>{
   }catch(e){toast("No se pudo crear el Excel. Revisa tu internet e inténtalo otra vez.")}
   finally{b.disabled=false;b.textContent=lbl}
 };
+// Lee el Excel de COBROS (préstamos). Devuelve {lista, prob} o null si no es ese Excel.
+function leerPrestamos(wb,XLSX){
+  const sh=n=>wb.Sheets[Object.keys(wb.Sheets).find(k=>k.trim().toUpperCase()===n)];
+  const ac=sh("AGREGAR CLIENTES"),ix=sh("INDICE");
+  if(!ac)return null;
+  const rows=XLSX.utils.sheet_to_json(ac,{header:1,raw:true,defval:null});
+  const iso=v=>{if(typeof v==="number"&&v>20000&&v<80000)return new Date(Date.UTC(1899,11,30)+Math.round(v)*864e5).toISOString().slice(0,10);
+    if(typeof v==="string"){const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(v.trim());if(m)return `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;const k=/^(\d{4})-(\d{2})-(\d{2})/.exec(v.trim());if(k)return k[0]}return ""};
+  const num=v=>typeof v==="number"?Math.round(v):Math.round(+String(v??"").replace(/[^\d.-]/g,"")||0);
+  const tx=v=>String(v??"").trim();
+  const ab={},prob=[];
+  if(ix){
+    const r2=XLSX.utils.sheet_to_json(ix,{header:1,raw:true,defval:null});
+    for(let i=26;i<r2.length;i++){const r=r2[i]||[];const c=tx(r[2]),m=num(r[3]),anul=tx(r[8]).toUpperCase()==="ANULAR";
+      if(!c&&!m)continue;const fi=parseInt(c.slice(0,3),10);
+      if(anul||!(fi>0)||m<=0)continue;
+      (ab[fi]=ab[fi]||[]).push({f:iso(r[1]),m})}
+  }
+  const lista=[];
+  for(let i=4;i<Math.min(rows.length,504);i++){
+    const r=rows[i]||[],n=tx(r[0]);if(!n)continue;const fi=i-3;
+    lista.push({fi,n,pr:num(r[1]),in:num(r[2]),ini:iso(r[6]),mod:tx(r[7]),cu:Math.max(0,num(r[8])),tel:tx(r[11]),ab:(ab[fi]||[]).sort((a,b)=>String(a.f).localeCompare(String(b.f)))});
+  }
+  return {lista,prob};
+}
+
+// --- Cobros de préstamos (Excel COBROS): alerta de tiempo, cuotas y recordatorios por WhatsApp
+const PPRE={"id":"re27065bd17c","n":46,"sal":"QND+R2wURGQg6KSYH2ZPXA==","iv":"x6v8j2K6ibW4QAmN","d":"DleROe1Mspprf8pdGL3ZlFOs+fQI0kvpIcC2mhtmD1jzZLgE+9SOwazfTkhxo8pySMzMhmUHnggV1Ni8CJ/J1JQl3/9L/BHkqvsgrRXkOO9MjPPav8cvXDooc5QdFVsAbKW6x0It/5DEhnkrLM09GZKhCvhIKpwaZKaZvY5IhEBRWu1pGCIBjrqT/OCwUPu8UhfiMVav1+sfND3tbmYPNdtcDH01MvqKPEY+BnfjysbiQ9FefozumpncX9OkrG1Eby4OUMad7zn92yZuBj/3qQtEMO03FU7WdIKrNG0c9C3BBl4a1Fqx06241eXsSWRX6YowXi49B970/sQeagmKROPn8ouKZXuGLBene3YLLk67mcX9j5nbHbrOPt6CgIbpHnKaSQm2aEWkRI+l89BQQCNRiDnUAqLLd0xEtom2NJ5iswX1mD05O4+JSw4r9v8RNYeJWa6/JS/voxPLK4HEG9yZth3DCos/47wn1XHUKmtRJp4huXeChGE6gLu1+p05QsEXqxT9e8zx7JNjlRtJ16ApDlVAphlgCQDqKx1T4VnM5yD5lWTVUBsIBL0aU2e1qixW8/wk6iSYfx3TB+1YDrZPDxVfwrwVb7f/EubmKK+Yo5+UXiB3fgUsiUxGotNgR0R8WmWJktHb1UPbVXdc0WoVPw45vQOmQN+PW35eu0cOhdN+L1Sgs7pjkc+WDUfDbUS3SjhllSX2uXy7RrY5HDccQfbFu9LEn4h1R8CCD1M0xqLDHmF1NlPAFpRQtfR4h631d/AlF4MZx3C4MNPiVdBv3nzsNnB6DNIr7crgWdJ0oUNDK+zwkzh5C2W0/ZGTAapPtJ3ObYZh9JJ1gl6CgXTWFdHxXuci+nAJDAUO2TIAW7rZItYAPd+6FsghNl/cKa4cZ/s7v3pRgIlAJAFDPkdKkFGewQ7opBDnMI4w+SKjpU7fFJMjlpGa90hBvOR4byyqpCsP90rBwsULdN3/4FvdhyDvwmJXp7O18cIAYao5o5pBNX7/IIrqUSgNjJ/PTwCND8jyAZFgtYbtzlij4EWmquzF97spkUFspzKl9FrJzQr5NL8xQUykSVRKWa5qh/tk/Zv6ePDXc5vHrJiipiQ84nEc32WdhK2NdVq1qwj+3l1BaJmObB3JzHdk1oVPdCgbb/sfnjoH7jH0swCj+KbM4cCuoMGJqoSnr7MeaKFfb6BEZ9yQfZGmS6etLQf8xf8R0L3XthU1bubXKGXtBNkazX3vX1OEyYNC10KkW7KJbnapiVRXQ1JHxn0NgHSkZykt/NHRw/ul92TaWHk565t+U1TcpjMG2/Qo20+wi+/S45+FIgqjOfrQUdoHcmXrH+RjXLAsBl2zdb7mbXGW8nL6hcLYop2/9Lc3VzCG1Yo69lmnVJ8oGNJ9kFpgG0ELyyEWjiZgQNfy7Ncmmg9ajcp64Ripimj8/uGUwQzWuwKNvIvdA14Hjo3Uj9TF/ogsX1Y0etPs/C9Cj5t80+kQcRzPzReQf5GnOWr/zuQx9Cjdmqah+biqBGsuOT6GiuwQ/DGai2VFLoOlmwcF8hYay0aUWfijqQm/m83XGVDw6nohOOSZ"};
+let cModo="tienda";try{cModo=localStorage.getItem("dalacell-cobros-modo")||"tienda"}catch(_){}
+let prVer="vyp",prCola=[],prI=0;
+const PR_TPLK="dalacell-plantilla-prestamo";
+const PR_TPL_DEF="Hola {nombre}, te saludamos de DALACELL 👋\nTe recordamos el pago de *{cuenta}*:\n• Cuota: {cuota}\n• Fecha de pago: {fecha} ({estado})\n• Saldo pendiente: {saldo}\nCualquier consulta con gusto te ayudamos. ¡Gracias!";
+const PR_MESES={Mensual:1,Bimestral:2,Trimestral:3,Semestral:6,Anual:12};
+const dISO=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?new Date(+m[1],m[2]-1,+m[3]):null};
+function prFecha(ini,mod,k){const d=dISO(ini);if(!d)return"";const mm=PR_MESES[mod];
+  if(mm){const y=d.getFullYear(),m=d.getMonth()+mm*k,last=new Date(y,m+1,0).getDate();return isoD(new Date(y,m,Math.min(d.getDate(),last)))}
+  const x=new Date(d);x.setDate(x.getDate()+(mod==="Semanal"?7:mod==="Quincenal"?15:1)*k);return isoD(x)}
+const difDias=(a,b)=>Math.round((dISO(a)-dISO(b))/864e5);
+function prInfo(p){
+  const tot=(+p.pr||0)+(+p.in||0),abo=(p.ab||[]).reduce((s2,a)=>s2+(+a.m||0),0),saldo=tot-abo,cu=Math.max(1,+p.cu||1),hoy=isoD(new Date());
+  const conF=!!(p.ini&&p.mod&&(+p.cu>0)),term=conF?prFecha(p.ini,p.mod,+p.cu):"",cuota=tot/cu;
+  let e;
+  if(tot<=0&&abo<=0)e="vac";else if(tot>0&&saldo<=0)e="pag";else if(!term)e="sinf";else if(hoy>term)e="ven";
+  else e=dISO(hoy).getTime()>=dISO(p.ini).getTime()+(dISO(term)-dISO(p.ini))/2?"mit":"ati";
+  const k=cuota>0?Math.min(cu,Math.floor((abo+.5)/cuota)+1):1;
+  const prox=conF&&saldo>0?prFecha(p.ini,p.mod,k):"";
+  const montoProx=saldo>0?Math.max(0,Math.min(saldo,Math.round(k*cuota-abo))):0;
+  let venc=0;if(conF)for(let i=1;i<=cu;i++){if(prFecha(p.ini,p.mod,i)<hoy)venc=i;else break}
+  const atrasado=Math.max(0,Math.min(saldo,Math.round(venc*cuota-abo)));
+  const ult=(p.ab||[]).filter(a=>a.f).sort((a,b)=>b.f.localeCompare(a.f))[0];
+  return{p,tot,abo,saldo,cu,cuota:Math.round(cuota),k,term,prox,montoProx,atrasado,dias:prox?difDias(prox,hoy):null,e,ult,key:"f"+p.fi+"·"+norm(p.n)};
+}
+const PR_EST={ven:["atr","🔴 Vencido"],mit:["med","🟡 Mitad del tiempo"],ati:["bien","🟢 A tiempo"],pag:["can","✓ Pagado"],sinf:["sin","⚪ Sin fecha"],vac:["sin","— Sin préstamo"]};
+const prEstado=d=>d==null?"":d<0?`vencido hace ${-d} día${d===-1?"":"s"}`:d===0?"vence HOY":`vence en ${d} día${d===1?"":"s"}`;
+const tCase=t=>String(t||"").toLowerCase().replace(/(^|[\s\/(-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).trim();
+function prNombre(n){n=String(n||"").trim();if(n.includes("/"))return tCase(n.split("/")[0]);const w=n.split(/\s+/);return tCase(/^(HIJ[OA]|AMIG[OA]|SOBRIN[OA]|MAM[AÁ]|PAP[AÁ]|SE[ÑN]OR[A]?)$/i.test(w[0])?n:w[0])}
+const prCuenta=n=>{n=String(n||"").trim();if(n.includes("/"))return tCase(n.split("/").slice(1).join(" / ").trim())||"tu préstamo";const w=n.split(/\s+/);return w.length>1&&!/^(HIJ[OA]|AMIG[OA]|SOBRIN[OA]|MAM[AÁ]|PAP[AÁ]|SE[ÑN]OR[A]?)$/i.test(w[0])?tCase(w.slice(1).join(" ")):"tu préstamo"};
+const prTels=x=>tels8(x.p.tel);
+const prEnv=x=>(DB.prestEnv||{})[x.key];
+function prMensaje(x){
+  const tpl=$("prTpl").value||PR_TPL_DEF;
+  return tpl.replace(/\{nombre\}/g,prNombre(x.p.n)).replace(/\{cuenta\}/g,prCuenta(x.p.n)).replace(/\{cuota\}/g,money(x.montoProx||x.cuota)).replace(/\{fecha\}/g,fLarga(x.prox||x.term)).replace(/\{estado\}/g,prEstado(x.dias)||PR_EST[x.e][1].replace(/^\S+\s/,"").toLowerCase()).replace(/\{saldo\}/g,money(Math.max(0,x.saldo))).replace(/\{atrasado\}/g,money(x.atrasado)).replace(/\{total\}/g,money(x.tot)).replace(/\{abonado\}/g,money(x.abo)).replace(/ \(\)/g,"");
+}
+function prSetModo(m){cModo=m;try{localStorage.setItem("dalacell-cobros-modo",m)}catch(_){}
+  document.querySelectorAll("#cModo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
+  $("cPrest").hidden=m!=="prest";$("cTienda").hidden=m==="prest";$("cXls").textContent=m==="prest"?"⬇ Préstamos en Excel":"⬇ Descargar en Excel";
+  if(m==="prest")prRender();else cRender()}
+$("cModo").onclick=e=>{const b=e.target.closest("button");if(b)prSetModo(b.dataset.m)};
+$("prVer").onclick=e=>{const b=e.target.closest("button");if(!b)return;prVer=b.dataset.v;document.querySelectorAll("#prVer button").forEach(x=>x.setAttribute("aria-pressed",x===b));prRender()};
+$("prQ").oninput=$("prDias").oninput=()=>prRender();
+try{$("prDias").value=localStorage.getItem("dalacell-prest-dias")||7}catch(_){}
+$("prDias").onchange=()=>{try{localStorage.setItem("dalacell-prest-dias",$("prDias").value)}catch(_){}};
+try{$("prTpl").value=localStorage.getItem(PR_TPLK)||PR_TPL_DEF}catch(_){$("prTpl").value=PR_TPL_DEF}
+$("prTpl").oninput=e=>{try{localStorage.setItem(PR_TPLK,e.target.value)}catch(_){}};
+$("prTplReset").onclick=()=>{$("prTpl").value=PR_TPL_DEF;try{localStorage.removeItem(PR_TPLK)}catch(_){}toast("Mensaje original")};
+let prVis=[];
+function prRender(){
+  if($("cobros").hidden||!DB||cModo!=="prest")return;
+  const has=!!(DB.prest&&DB.prest.lista);$("prPend").hidden=has;$("prMain").hidden=!has;if(!has)return;
+  const av=Math.max(0,parseInt($("prDias").value)||0),q=$("prQ").value.trim().toLowerCase();
+  const all=DB.prest.lista.map(prInfo);
+  const S=(l,f)=>l.reduce((a,x)=>a+f(x),0),cnt=k=>all.filter(x=>x.e===k);
+  const porV=all.filter(x=>x.saldo>0&&x.dias!=null&&x.dias>=0&&x.dias<=av),venP=all.filter(x=>x.saldo>0&&x.dias!=null&&x.dias<0);
+  $("prAct").textContent=`📄 ${DB.prest.fuente?DB.prest.fuente+" · ":""}cargado el ${new Date(DB.prest.act).toLocaleDateString("es-CR",{day:"2-digit",month:"2-digit",year:"numeric"})} · ${all.filter(x=>x.e!=="vac").length} préstamos`;
+  $("prK").innerHTML=`<div class="hi"><span>Saldo pendiente</span><b>${money(S(all,x=>Math.max(0,x.saldo)))}</b><small>${all.filter(x=>x.saldo>0).length} con saldo</small></div><div><span>Total prestado</span><b>${money(S(all,x=>+x.p.pr||0))}</b><small>interés ${money(S(all,x=>+x.p.in||0))}</small></div><div><span>Total a cobrar</span><b>${money(S(all,x=>x.tot))}</b><small>préstamo + interés</small></div><div><span>Total abonado</span><b>${money(S(all,x=>x.abo))}</b><small>${S(all,x=>(x.p.ab||[]).length)} abonos</small></div>
+  <div><span>🔴 Pagos vencidos</span><b>${money(S(venP,x=>x.atrasado||x.montoProx))}</b><small>${venP.length} préstamos atrasados</small></div><div><span>⏰ Por vencer (${av} días)</span><b>${money(S(porV,x=>x.montoProx))}</b><small>${porV.length} pagos</small></div><div><span>Alerta de tiempo</span><b style="font-size:1.05rem">🔴 ${cnt("ven").length} · 🟡 ${cnt("mit").length} · 🟢 ${cnt("ati").length}</b><small>vencido · mitad · a tiempo</small></div><div><span>✓ Pagados</span><b>${cnt("pag").length}</b><small>${cnt("sinf").length} sin fecha de inicio</small></div>`;
+  let l=all.filter(x=>!q||[x.p.n,x.p.tel].join(" ").toLowerCase().includes(q)||String(x.p.tel).replace(/\D/g,"").includes(q.replace(/\D/g,"")||"~"));
+  l=l.filter(x=>prVer==="todos"?true:prVer==="pag"?x.e==="pag":x.saldo<=0?false:prVer==="saldo"?true:x.dias==null?false:prVer==="ven"?x.dias<0:prVer==="pv"?x.dias>=0&&x.dias<=av:x.dias<=av);
+  l.sort((a,b)=>(a.dias??1e9)-(b.dias??1e9)||b.saldo-a.saldo||a.p.n.localeCompare(b.p.n,"es"));
+  prVis=l;
+  const conTel=l.filter(x=>x.saldo>0&&prTels(x).length);
+  $("prRes").innerHTML=`<b>${l.length}</b> préstamo${l.length===1?"":"s"} · saldo <b>${money(S(l,x=>Math.max(0,x.saldo)))}</b>`;
+  $("prSend").textContent=conTel.length?`📲 Enviar recordatorio a ${conTel.length}`:"📲 Enviar recordatorio";$("prSend").disabled=!conTel.length;
+  const T=l.reduce((o,x)=>{o.p+=+x.p.pr||0;o.i+=+x.p.in||0;o.t+=x.tot;o.a+=x.abo;o.s+=Math.max(0,x.saldo);return o},{p:0,i:0,t:0,a:0,s:0});
+  $("prTbl").innerHTML=`<thead><tr><th>#</th><th>Cliente / cuenta</th><th>Teléfono</th><th class="n">Préstamo</th><th class="n">Interés</th><th class="n">Total</th><th class="n">Abonado</th><th class="n">Saldo</th><th>Inicio</th><th>Modalidad</th><th class="n">Cuota</th><th>Término</th><th>Alerta</th><th>Próximo pago</th><th>Mensaje</th><th></th></tr></thead><tbody>${l.length?l.map((x,i)=>{const t=prTels(x)[0],ev=prEnv(x),E=PR_EST[x.e];return`<tr><td class="muted">${i+1}</td><td class="nm"><a href="#" data-pf="${x.key}">${esc(x.p.n)}</a>${x.ult?`<br><small class="muted">último abono ${fLarga(x.ult.f)}</small>`:""}</td><td>${t?t.slice(0,4)+"-"+t.slice(4):'<span class="muted">—</span>'}</td><td class="n">${money(x.p.pr)}</td><td class="n">${money(x.p.in)}</td><td class="n">${money(x.tot)}</td><td class="n g">${money(x.abo)}</td><td class="n"><b>${x.saldo<0?"a favor "+money(-x.saldo):money(x.saldo)}</b></td><td>${x.p.ini?fLarga(x.p.ini):'<span class="muted">—</span>'}</td><td>${esc(x.p.mod||"—")}${x.p.cu?` · ${x.p.cu}`:""}</td><td class="n">${x.p.cu>1?money(x.cuota):'<span class="muted">—</span>'}</td><td>${x.term?fLarga(x.term):'<span class="muted">—</span>'}</td><td><span class="est ${E[0]}">${E[1]}</span></td><td>${x.prox?`${fLarga(x.prox)}${x.cu>1?`<br><small class="muted">cuota ${x.k} de ${x.cu} · ${money(x.montoProx)}</small>`:""}`:'<span class="muted">—</span>'}</td><td class="msg ${x.dias!=null&&x.dias<0?"r":x.dias!=null&&x.dias<=av?"y":""}">${x.dias!=null?prEstado(x.dias).replace(/^./,c=>c.toUpperCase()):""}</td><td>${t&&x.saldo>0?`<button class="wa" data-pw="${x.key}" title="Recordar por WhatsApp">💬</button>`:""}${ev?`<div class="env">✓ ${ev===isoD(new Date())?"hoy":fLarga(ev).slice(0,5)}</div>`:""}</td></tr>`}).join(""):`<tr><td colspan="16" class="muted" style="text-align:center;padding:18px">No hay préstamos con ese filtro.</td></tr>`}${l.length?`<tr class="tot"><td></td><td>Total (${l.length})</td><td></td><td class="n">${money(T.p)}</td><td class="n">${money(T.i)}</td><td class="n">${money(T.t)}</td><td class="n">${money(T.a)}</td><td class="n">${money(T.s)}</td><td colspan="8"></td></tr>`:""}</tbody>`;
+  const prob=all.filter(x=>(x.tot<=0&&x.abo>0)||x.saldo<0||(x.tot>0&&x.saldo>0&&!x.p.ini));
+  $("prProb").hidden=!prob.length;
+  $("prProb").innerHTML=prob.length?`<b>⚠ Para revisar en tu Excel</b><ul>${prob.map(x=>`<li><b>${esc(x.p.n)}</b>: ${x.tot<=0&&x.abo>0?`tiene abonos (${money(x.abo)}) pero el préstamo está en ₡0`:x.saldo<0?`abonó ${money(-x.saldo)} más de lo que debía`:"no tiene fecha de inicio, por eso no sale la fecha de pago"}</li>`).join("")}</ul>`:"";
+}
+const prBuscar=k=>DB.prest&&DB.prest.lista.map(prInfo).find(x=>x.key===k);
+$("prTbl").onclick=e=>{const a=e.target.closest("[data-pf]");if(a){e.preventDefault();const x=prBuscar(a.dataset.pf);if(x)prFicha(x);return}
+  const w=e.target.closest("[data-pw]");if(w){const x=prBuscar(w.dataset.pw);if(x)prColaAbrir([x])}};
+const prCerrar=()=>{$("prmodal").hidden=true;$("scrim").hidden=["modal","imodal","lmodal","xmodal","amodal","rmodal","pdmodal","cgmodal"].every(id=>!$(id)||$(id).hidden);prRender()};
+$("prClose").onclick=prCerrar;
+function prModal(t){$("prmTitle").textContent=t;$("scrim").hidden=$("prmodal").hidden=false}
+function prFicha(x){
+  const cuotas=[];if(x.p.ini&&x.p.mod&&x.p.cu>0){let acum=0;const hoy=isoD(new Date());for(let i=1;i<=x.cu;i++){const f=prFecha(x.p.ini,x.p.mod,i),m=i===x.cu?x.tot-Math.round(x.tot/x.cu)*(x.cu-1):Math.round(x.tot/x.cu);acum+=m;cuotas.push(`<tr><td>${i}</td><td>${fLarga(f)}</td><td class="n">${money(m)}</td><td>${x.abo>=acum-.5?'<span class="ok">✓ Pagada</span>':f<hoy?'<span class="no">Atrasada</span>':'<span class="muted">Pendiente</span>'}</td></tr>`)}}
+  const t=prTels(x)[0],E=PR_EST[x.e];
+  $("prBody").innerHTML=`<p class="qn" style="margin:0">${esc(x.p.n)}</p><p class="muted" style="margin:0">${t?"WhatsApp "+t.slice(0,4)+"-"+t.slice(4):"Sin teléfono"} · Ficha ${String(x.p.fi).padStart(3,"0")} · <span class="est ${E[0]}">${E[1]}</span></p>
+  <div class="prfi"><span>Préstamo</span><b>${money(x.p.pr)}</b><span>Interés</span><b>${money(x.p.in)}</b><span>Total a pagar</span><b>${money(x.tot)}</b><span>Abonado</span><b>${money(x.abo)}</b><span>Saldo pendiente</span><b>${money(Math.max(0,x.saldo))}</b><span>Modalidad</span><b>${esc(x.p.mod||"—")} · ${x.p.cu||"—"} cuota${x.p.cu==1?"":"s"}</b><span>Inicio</span><b>${x.p.ini?fLarga(x.p.ini):"—"}</b><span>Término</span><b>${x.term?fLarga(x.term):"—"}</b>${x.prox?`<span>Próximo pago</span><b>${fLarga(x.prox)} · ${money(x.montoProx)}</b>`:""}${x.atrasado?`<span>Atrasado</span><b style="color:var(--sale)">${money(x.atrasado)}</b>`:""}</div>
+  ${cuotas.length?`<div class="pscroll" style="max-height:34vh"><table class="ptbl prc"><thead><tr><th>N°</th><th>Vence</th><th class="n">Cuota</th><th>Estado</th></tr></thead><tbody>${cuotas.join("")}</tbody></table></div>`:""}
+  <div><b>Abonos (${(x.p.ab||[]).length})</b>${(x.p.ab||[]).length?`<table class="ptbl" style="margin-top:6px"><tbody>${x.p.ab.map(a=>`<tr><td>${fLarga(a.f)}</td><td class="n g">${money(a.m)}</td></tr>`).join("")}</tbody></table>`:'<p class="muted" style="margin:4px 0 0">Todavía no hay abonos.</p>'}</div>
+  ${t&&x.saldo>0?`<div class="btns"><button class="btn ok" id="prFw">💬 Enviar recordatorio por WhatsApp</button></div>`:""}`;
+  if(t&&x.saldo>0)$("prFw").onclick=()=>prColaAbrir([x]);
+  prModal("💵 Préstamo");
+}
+function prColaAbrir(l){prCola=l;prI=0;prModal("📲 Recordatorios de pago");prPaso()}
+function prPaso(){
+  if(prI>=prCola.length){$("prBody").innerHTML=`<p class="qn">✓ Terminaste</p><p class="muted">Avisaste a ${prCola.filter(x=>prEnv(x)).length} de ${prCola.length}.</p>`;return}
+  const x=prCola[prI],t=prTels(x)[0],ev=prEnv(x);
+  $("prBody").innerHTML=`<p class="muted" style="margin:0">Mensaje ${prI+1} de ${prCola.length}${ev?` · <b style="color:var(--ok)">ya enviado ${ev===isoD(new Date())?"hoy":"el "+fLarga(ev)}</b>`:""}</p><p class="qn" style="margin:0">${esc(x.p.n)}</p><p class="muted" style="margin:0">${t?"WhatsApp "+t.slice(0,4)+"-"+t.slice(4):"⚠ No tiene número"} · saldo ${money(Math.max(0,x.saldo))}</p>
+  <label for="prMsg" style="margin:0">Mensaje (puedes cambiarlo antes de enviar)</label><textarea id="prMsg">${esc(prMensaje(x))}</textarea>
+  <div class="btns">${t?`<a class="btn ok" id="prOpen" target="_blank" rel="noopener">📲 Abrir WhatsApp</a>`:""}<button class="btn main" id="prNext">${prI+1<prCola.length?"Siguiente →":"Terminar"}</button></div>`;
+  if(t){const upd=()=>{$("prOpen").href=`https://wa.me/506${t}?text=${encodeURIComponent($("prMsg").value)}`};upd();$("prMsg").oninput=upd;
+    $("prOpen").onclick=()=>{DB.prestEnv=Object.assign({},DB.prestEnv,{[x.key]:isoD(new Date())});saveDraft();setTimeout(()=>$("prNext").focus(),50)}}
+  $("prNext").onclick=()=>{prI++;prPaso()};
+}
+$("prSend").onclick=()=>{const l=prVis.filter(x=>x.saldo>0&&prTels(x).length);if(l.length)prColaAbrir(l)};
+document.querySelectorAll(".prXlsBtn").forEach(b=>b.onclick=()=>$("prFile").click());
+$("prFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  toast("Leyendo el Excel…");
+  try{await cargarXLSX();const wb=XLSX.read(new Uint8Array(await f.arrayBuffer()),{type:"array"});const r=leerPrestamos(wb,XLSX);
+    if(!r){toast("Ese archivo no es el Excel COBROS (le falta la hoja “Agregar Clientes”).");return}
+    if(!r.lista.length){toast("No encontré préstamos en ese Excel.");return}
+    DB.prest={act:new Date().toISOString(),fuente:f.name,lista:r.lista};await saveDraft();prRender();
+    toast(`${r.lista.filter(p=>p.pr||p.in||(p.ab||[]).length).length} préstamos cargados. Toca ⬆ Publicar cambios para guardarlos.`)}
+  catch(err){toast("No se pudo leer el Excel. Revisa tu internet e inténtalo otra vez.")}};
+$("prPend").onsubmit=async e=>{e.preventDefault();const pe=m=>{$("prErr").textContent=m;$("prErr").hidden=!m};pe("");
+  const code=norm($("prCode").value);if(code.length!==12)return pe("El código tiene 12 letras y números.");
+  if(!window.DecompressionStream)return pe("Este navegador es muy viejo. Actualiza Chrome o Safari.");
+  const b=$("prGo"),lbl=b.textContent;b.disabled=true;b.textContent="Cargando…";
+  try{const d=await abrirPaquete(PPRE,code);if(!d||!d.prest)return pe("Código incorrecto. Revísalo e inténtalo otra vez.");
+    DB.prest=d.prest;DB.importados=[...(DB.importados||[]),PPRE.id];await saveDraft();prRender();toast(`${d.prest.lista.filter(p=>p.pr||p.in||(p.ab||[]).length).length} préstamos cargados. Toca ⬆ Publicar cambios.`)}
+  catch(err){pe("No se pudo cargar. Recarga la página e inténtalo otra vez.")}
+  finally{b.disabled=false;b.textContent=lbl}};
+async function prXls(){
+  const l=DB.prest.lista.map(prInfo).sort((a,b)=>(a.dias??1e9)-(b.dias??1e9));
+  const rows=[["Cliente / cuenta","Teléfono","Préstamo","Interés","Total","Abonado","Saldo","Fecha de inicio","Modalidad","Cuotas","Monto cuota","Fecha de término","Alerta de tiempo","Próximo pago","Monto próximo pago","Atrasado","Mensaje","Último abono","Recordatorio enviado"]].concat(l.map(x=>[x.p.n,x.p.tel||"",+x.p.pr||0,+x.p.in||0,x.tot,x.abo,x.saldo,x.p.ini?fLarga(x.p.ini):"",x.p.mod||"",+x.p.cu||"",x.cuota,x.term?fLarga(x.term):"",PR_EST[x.e][1].replace(/^\S+\s/,""),x.prox?fLarga(x.prox):"",x.montoProx||"",x.atrasado||"",x.dias!=null?prEstado(x.dias):"",x.ult?fLarga(x.ult.f):"",prEnv(x)?fLarga(prEnv(x)):""]));
+  const ab=[["Fecha","Cliente / cuenta","Abono"]];l.forEach(x=>(x.p.ab||[]).forEach(a=>ab.push([fLarga(a.f),x.p.n,+a.m||0])));
+  await xlsDescargar(`prestamos-dalacell-${isoD(new Date())}.xlsx`,[["Préstamos",rows,[30,12,11,11,11,11,11,12,11,7,11,12,16,12,12,11,22,12,12]],["Abonos",ab,[12,30,12]]]);
+}
+
 // --- Pedidos: los registras desde el WhatsApp del cliente y marcas cuando se entregan o completan
 let pdEst="pendiente",pdFoto="",pdEdit=null;
 const EP={pendiente:"🕓 Pendiente",entregado:"📦 Entregado",completado:"✅ Completado"};
@@ -1011,13 +1215,13 @@ $("pdSave").onclick=()=>{
   saveDraft();$("pdClose").click();pdEst="pendiente";document.querySelectorAll("#pdEst button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.e==="pendiente"));pdRender();toast(pdEdit?"Pedido actualizado":`Pedido ${num} guardado. Recuerda publicar.`);
 };
 function vista(){
-  const h=location.hash,pag=h==="#pagos",cob=h==="#cobros",ped=h==="#pedidos";
+  const h=location.hash,pag=h==="#pagos",cob=h==="#cobros"||h==="#prestamos",ped=h==="#pedidos";if(h==="#prestamos")cModo="prest";
   $("pagos").hidden=!pag;$("cobros").hidden=!cob;$("pedidos").hidden=!ped;$("layout").hidden=pag||cob||ped;
   $("tabPed").setAttribute("aria-current",ped?"page":"false");
   $("tabPag").setAttribute("aria-current",pag?"page":"false");$("tabCob").setAttribute("aria-current",cob?"page":"false");$("tabCli").setAttribute("aria-current",pag||cob||ped?"false":"page");
   if(ped)pdRender();
   if(pag){if(!$("pDe").value&&!$("pA").value&&pR)pSetPreset(pR);else pRender()}
-  if(cob)cRender();
+  if(cob)prSetModo(cModo);
 }
 window.addEventListener("hashchange",vista);
 
@@ -1220,4 +1424,6 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
 </script>
 </body>
 </html>
+
+
 
