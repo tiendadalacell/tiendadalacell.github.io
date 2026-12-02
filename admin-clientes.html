@@ -261,6 +261,21 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .fxbar{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;background:var(--surface);border-top:1px solid var(--line);padding:12px 16px}.fxbar span{flex:1 1 220px;font-size:.88rem;color:var(--muted)}.fxbar.dirty{border-top:2px solid var(--warn)}.fxbar.dirty span{color:var(--warn);font-weight:700}
 .fxacts{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 16px}
 @media (max-width:700px){.fxgrid{grid-template-columns:1fr 1fr}.fxgrid div:nth-child(3n){border-right:1px solid var(--line)}.fxgrid div:nth-child(2n){border-right:0}}
+.ghtip{background:var(--tile);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:.92rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bkpc{background:var(--tile);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}.bkpc>b{font:800 1.05rem var(--display)}
+.pcchk{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--ink);font-weight:500;margin:0}.pcchk input{width:18px;height:18px}
+.hilist{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:40vh;overflow:auto}.hilist div{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:.88rem}
+.cltool{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#clBox:not([open]){display:none}
+.fxcli{background:var(--surface);border:2px solid var(--accent);border-radius:16px;padding:14px;margin-bottom:16px}
+.fxcli .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.fxcli .hd b{font:800 1.2rem var(--display)}
+.fxchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.fxchips button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:7px 11px;cursor:pointer;text-align:left;color:var(--ink);font-size:.86rem}
+.fxchips button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg));font-weight:700}.fxchips button small{display:block;color:var(--muted)}
+.fxchips button.late small{color:var(--sale);font-weight:700}
+#fxHere .fx{margin-top:12px}
+.alr{display:flex;flex-direction:column;gap:6px;margin-top:8px}.alr label{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:0;text-transform:none;letter-spacing:0;font-size:.92rem;color:var(--ink);font-weight:500;cursor:pointer}
+.alr input{width:18px;height:18px}.alr b.m{color:var(--sale);font-variant-numeric:tabular-nums}.alr small{color:var(--muted);display:block}.alr .env{color:var(--ok);font-weight:700;font-size:.78rem}
+.pral{align-items:stretch}.pral .t{flex:1 1 100%}.pral .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}
 .cmodo{margin:10px 0 14px}.cmodo button{font-size:.95rem;padding:9px 16px}
 .prbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .prtbl td.nm{min-width:160px}.prtbl td.nm a{color:var(--ink);font-weight:700;text-decoration:none}.prtbl td.nm a:hover{color:var(--accent)}
@@ -345,6 +360,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
     <button class="btn ghost" id="abn">💰 Abonos recibidos</button>
     <button class="btn ghost" id="bkBtn">💾 Respaldo</button>
     <button class="btn main" id="publish">⬆ Publicar cambios</button>
+    <button class="btn ghost small" id="ghCfgBtn" title="Conectar GitHub para publicar con un toque">⚙️ GitHub</button>
     <button class="btn ghost small" id="logout">Salir</button>
   </div></div>
 
@@ -407,9 +423,9 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
         <div class="btns"><button class="btn main" id="prGo">Cargar</button><button type="button" class="btn ghost prXlsBtn">📊 Elegir el Excel COBROS</button><button type="button" class="btn ok prNuevo">➕ Registrar un préstamo aquí</button></div>
       </form>
       <div id="prMain" hidden>
-        <div class="prbar"><span class="muted" id="prAct"></span><div class="btns" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ok prNuevo">➕ Nuevo préstamo</button><button type="button" class="btn ghost small prXlsBtn">📊 Traer del Excel</button></div></div>
+        <div class="prbar" hidden><span class="muted" id="prAct"></span><div class="btns" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ok prNuevo">➕ Nuevo préstamo</button><button type="button" class="btn ghost small prXlsBtn">📊 Traer del Excel</button></div></div>
         <div class="prtop"><input id="prQ" type="search" placeholder="🔍 Buscar cliente, cuenta o teléfono…" autocomplete="off" aria-label="Buscar en préstamos">
-          <div class="pchips" id="prVista" role="group" aria-label="Sección"><button data-v="lista" aria-pressed="true">📋 Préstamos</button><button data-v="abonar" aria-pressed="false">💵 Abonar</button><button data-v="clientes" aria-pressed="false">👤 Clientes</button><button data-v="ficha" aria-pressed="false">🗂️ Fichas</button></div></div>
+          <div class="pchips" id="prVista" role="group" aria-label="Sección" hidden><button data-v="lista" aria-pressed="true">📋 Préstamos</button><button data-v="abonar" aria-pressed="false">💵 Abonar</button><button data-v="clientes" aria-pressed="false">👤 Clientes</button><button data-v="ficha" aria-pressed="false">🗂️ Fichas</button></div></div>
         <div id="prVAbonar" hidden>
           <div class="panel">
             <h3 style="margin:0 0 10px;font:800 1.15rem var(--display)">💵 Registrar abonos</h3>
@@ -424,10 +440,13 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
           <div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px;font:800 1.1rem var(--display)">🧾 Pagos registrados</h3><p class="pnote" style="margin:0 0 8px">Para borrar un pago toca 🗑 dos veces: el monto vuelve al saldo del cliente.</p><div class="pscroll" style="max-height:50vh"><table class="ptbl" id="pgTbl"></table></div></div>
         </div>
         <div id="prVFicha" hidden>
-          <div class="panel fxs"><label for="fxQ">🔍 Buscar ficha (cliente, cuenta o teléfono)</label><input id="fxQ" type="search" placeholder="Ej. KEND, Rosi andrea, 7157…" autocomplete="off"><div id="fxHits" class="fxhits"></div></div>
+          <div class="panel fxs" hidden><label for="fxQ">🔍 Buscar ficha (cliente, cuenta o teléfono)</label><input id="fxQ" type="search" placeholder="Ej. KEND, Rosi andrea, 7157…" autocomplete="off"><div id="fxHits" class="fxhits"></div></div>
           <div id="fxBody"></div>
         </div>
         <div id="prVCli" hidden>
+          <div class="cltool"><button type="button" class="btn ok" id="ctNuevoP">➕ Nuevo préstamo</button><button type="button" class="btn ghost" id="ctNuevoC">👤 Nuevo cliente</button><button type="button" class="btn ghost small prXlsBtn">📊 Traer del Excel</button></div>
+          <div id="fxHere"></div>
+          <div id="addHere"></div>
           <details class="panel" id="clBox">
             <summary style="cursor:pointer;font:800 1.1rem var(--display)"><span id="clTit">➕ Nuevo cliente</span></summary>
             <form class="prform prinl" id="clF" autocomplete="off" style="margin-top:12px">
@@ -497,6 +516,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
   <h2 id="mTitle">Publicar cambios</h2>
   <p class="muted" id="mWork"></p>
   <div id="mSteps" hidden>
+    <p class="ghtip">⚡ <b>¿Más rápido?</b> Conecta GitHub una vez y <b>⬆ Publicar</b> sube todo solo, sin copiar ni pegar. <button type="button" class="btn ok small" id="mGh">Conectar GitHub</button></p>
     <ol>
       <li>Toca <b>Copiar archivo</b>.<div class="btns" style="margin-top:8px"><button class="btn main" id="mCopy">📋 Copiar archivo</button><button class="btn ghost small" id="mDown">⬇ Descargar</button></div></li>
       <li>Toca <b id="mLinkLbl">Abrir GitHub</b>. <div class="btns" style="margin-top:8px"><a class="btn ok" id="mLink" target="_blank" rel="noopener">Abrir GitHub</a></div></li>
@@ -583,6 +603,12 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 <div class="modal" id="bkmodal" hidden role="dialog" aria-modal="true" aria-labelledby="bkTitle">
   <h2 id="bkTitle">💾 Respaldo de todo el programa</h2>
   <div class="bkbox">
+    <div class="bkpc"><b>💻 Guardar todo en mi compu</b>
+      <p class="muted" style="margin:0" id="pcTxt">Guarda un archivo con <b>todo</b> (páginas, productos, cuentas, préstamos, pedidos) en una carpeta de tu computadora. Atajo: <b>Ctrl + S</b>.</p>
+      <div class="btns"><button class="btn main" id="pcSave">💾 Guardar ahora</button><button class="btn ghost" id="pcDir">📁 Elegir carpeta</button></div>
+      <label class="pcchk"><input type="checkbox" id="pcAuto"> Guardar una copia en mi compu cada vez que publico</label>
+      <p class="muted" id="pcInfo" style="margin:0"></p></div>
+    <details id="hiBox"><summary style="cursor:pointer;font-weight:700">🕘 Historial automático (este navegador guarda una copia cada 5 minutos)</summary><div id="hiList" class="hilist"></div></details>
     <p class="muted" style="margin:0">Un solo archivo con <b>todas las páginas</b> de la tienda, los <b>productos</b> y las <b>cuentas, préstamos y pedidos</b> (incluye lo que todavía no publicaste). Los datos de clientes van protegidos con tu contraseña.</p>
     <div class="btns"><button class="btn main" id="bkDown">⬇ Descargar respaldo</button><button class="btn ghost" id="bkCopy">📋 Copiar respaldo</button></div>
     <p class="muted" id="bkInfo" style="margin:0"></p>
@@ -668,6 +694,7 @@ const totals=c=>{const t=(c.compras||[]).reduce((a,x)=>a+(+x.c||1)*(+x.p||0),0),
 async function saveDraft(){
   dirty=true;setStatus();try{pRender();cRender();pdRender();prRender()}catch(_){}
   try{const d=await aesEnc(MK,DB,true);sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d,t:Date.now()}))||setStatus("⚠ No se pudo guardar el borrador")}catch(e){}
+  histGuardar("automática");
 }
 function setStatus(m){const s=$("status");s.textContent=m||(dirty?"● Cambios sin publicar":"✓ Todo publicado");s.classList.toggle("dirty",dirty)}
 
@@ -800,6 +827,9 @@ $("publish").onclick=async()=>{
     const r=await armarClientes(t=>$("mWork").textContent=t);const act=r.act;fileText=r.text;
     sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d:r.maestro.d,t:Date.parse(act),pub:act}));
     const first=!PUB;
+    if(window.GHPUB&&GHPUB.tok()){$("modal").hidden=true;$("scrim").hidden=true;
+      const ok=await GHPUB.publicar("clientes.js",fileText,`Cuentas y préstamos actualizados (${DB.clientes.length} cuentas)`,`${DB.clientes.length} cuentas, ${(DB.prest&&DB.prest.lista||[]).length} préstamos y ${(DB.pedidos||[]).length} pedidos guardados.`);
+      if(ok){dirty=false;setStatus("✓ Publicado");histGuardar("publicado",true);autoCompu()}else{dirty=true;setStatus()}return}
     $("mTitle").textContent="Listo para publicar";
     $("mWork").textContent=`${DB.clientes.length} ${DB.clientes.length===1?"cuenta lista":"cuentas listas"}. Sigue estos pasos:`;
     $("mLink").href=first?`${REPO}/new/main?filename=clientes.js`:`${REPO}/edit/main/clientes.js`;
@@ -1212,7 +1242,7 @@ $("prTplReset").onclick=()=>{$("prTpl").value=PR_TPL_DEF;try{localStorage.remove
 let prVis=[];
 function prRender(){
   if(!DB)return;if($("cobros").hidden||cModo!=="prest"){prAlertas();return}
-  if(!DB.prest)DB.prest={act:new Date().toISOString(),fuente:"",lista:[]};$("prPend").hidden=DB.prest.lista.length>0||hecho(PPRE);$("prMain").hidden=false;prAlertas();if(!$("qaF").value)qaPrev(),$("qaF").value=isoD(new Date()),qaPrev();$("qaNs").innerHTML=prClientes().map(c=>c.n).sort().map(x=>`<option value="${esc(x)}">`).join("");if(!$("abF").value)$("abF").value=isoD(new Date());$("prVLista").hidden=prVista!=="lista";$("prVAbonar").hidden=prVista!=="abonar";$("prVCli").hidden=prVista!=="clientes";$("prVFicha").hidden=prVista!=="ficha";if(prVista==="ficha"){fxRender();return}document.querySelectorAll("#prVista button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===prVista));if(prVista==="abonar"){abRender();pgRender();return}if(prVista==="clientes"){clRender();return}
+  if(!DB.prest)DB.prest={act:new Date().toISOString(),fuente:"",lista:[]};$("prPend").hidden=DB.prest.lista.length>0||hecho(PPRE);$("prMain").hidden=false;prAlertas();if(!$("qaF").value)qaPrev(),$("qaF").value=isoD(new Date()),qaPrev();$("qaNs").innerHTML=prClientes().map(c=>c.n).sort().map(x=>`<option value="${esc(x)}">`).join("");if(!$("abF").value)$("abF").value=isoD(new Date());$("prVLista").hidden=prVista!=="lista";$("prVAbonar").hidden=prVista!=="abonar";$("prVCli").hidden=prVista!=="clientes";$("prVFicha").hidden=prVista!=="ficha";if(prVista==="ficha"){fxRender();return}document.querySelectorAll("#prVista button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===prVista));if(prVista==="abonar"){abRender();pgRender();return}if(prVista==="clientes"){clRender();fxCliRender();return}
   const av=Math.max(0,parseInt($("prDias").value)||0),q=$("prQ").value.trim().toLowerCase();
   const all=DB.prest.lista.map(prInfo);
   const S=(l,f)=>l.reduce((a,x)=>a+f(x),0),cnt=k=>all.filter(x=>x.e===k);
@@ -1347,17 +1377,37 @@ $("prBody").addEventListener("click",e=>{const d=e.target.closest("[data-abdel]"
   const x=prBuscar(d.dataset.k);if(!x)return;x.p.ab.splice(+d.dataset.abdel,1);saveDraft();prFicha(prInfo(x.p));toast("Abono borrado")});
 // Avisos de vencidos al abrir la página
 let prAlertCerrada=false;try{prAlertCerrada=sessionStorage.getItem("dalacell-alerta-prest")===isoD(new Date())}catch(_){}
+let alSel=null;
 function prAlertas(){
   const w=$("prAlertWrap");if(!w)return;
-  const l=(DB&&DB.prest&&DB.prest.lista||[]).map(prInfo).filter(x=>x.saldo>0&&x.dias!=null);
-  const ven=l.filter(x=>x.dias<0),hoy=l.filter(x=>x.dias===0),pr=l.filter(x=>x.dias>0&&x.dias<=3);
-  const tab=$("tabCob");if(tab){const n=ven.length+hoy.length;tab.innerHTML="📒 Cobros"+(n?`<span class="bdg" title="Préstamos vencidos o que vencen hoy">${n}</span>`:"")}
-  const ver=!prAlertCerrada&&(ven.length||hoy.length);w.hidden=!ver;if(!ver)return;
-  const S=a=>money(a.reduce((s2,x)=>s2+(x.dias<0?(x.atrasado||x.montoProx):x.montoProx),0));
-  $("prAlert").innerHTML=`<span style="font-size:1.5rem">🔔</span><div class="t"><b>Préstamos</b><br>${ven.length?`🔴 <b>${ven.length}</b> vencido${ven.length===1?"":"s"} (${S(ven)})`:""}${ven.length&&hoy.length?" · ":""}${hoy.length?`🟡 <b>${hoy.length}</b> vence${hoy.length===1?"":"n"} HOY (${S(hoy)})`:""}${pr.length?` · ⏰ ${pr.length} en 3 días`:""}<br><small class="muted">${[...ven,...hoy].slice(0,4).map(x=>esc(x.p.n)).join(", ")}${ven.length+hoy.length>4?"…":""}</small></div><button class="btn ok small" id="prAlGo">📲 Avisar por WhatsApp</button><button class="x" id="prAlX" aria-label="Ocultar por hoy">×</button>`;
-  $("prAlGo").onclick=()=>{prVer=ven.length?"ven":"pv";document.querySelectorAll("#prVer button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===prVer));prRender();const l=prVis.filter(x=>x.saldo>0&&prTels(x).length);if(l.length)prColaAbrir(l)};
+  const tab=$("tabCob");
+  const cls=(DB&&DB.prest?prClientes():[]).map(c=>{const ps=prestDe(c).map(prInfo).filter(x=>x.saldo>0);const ven=ps.filter(x=>x.dias!=null&&x.dias<0),hoy=ps.filter(x=>x.dias===0);
+    return{c,ps,ven,hoy,atr:ps.reduce((a,x)=>a+x.atrasado,0),hoyM:hoy.reduce((a,x)=>a+x.montoProx,0)}}).filter(o=>o.ven.length||o.hoy.length).sort((a,b)=>b.atr-a.atr);
+  if(tab){tab.innerHTML="📒 Cobros"+(cls.length?`<span class="bdg" title="Clientes con pagos vencidos o que vencen hoy">${cls.length}</span>`:"")}
+  const ver=!prAlertCerrada&&cls.length;w.hidden=!ver;if(!ver)return;
+  if(!alSel)alSel=new Set(cls.map(o=>o.c.id));
+  const env=k=>(DB.prestEnv||{})["c:"+k];
+  const tot=cls.reduce((a,o)=>a+o.atr,0),totH=cls.reduce((a,o)=>a+o.hoyM,0);
+  $("prAlert").innerHTML=`<span style="font-size:1.5rem">🔔</span><div class="t"><b>${cls.length} cliente${cls.length===1?"":"s"} con pagos pendientes · Atrasado ${money(tot)}${totH?` · Vence hoy ${money(totH)}`:""}</b>
+    <div class="alr">${cls.map(o=>{const t=tels8(o.c.tel)[0],e=env(o.c.id);return`<label><input type="checkbox" data-al="${o.c.id}" ${alSel.has(o.c.id)?"checked":""} ${t?"":"disabled"}><span><b>${esc(o.c.n)}</b><small>${o.ven.length?`🔴 ${o.ven.length} vencido${o.ven.length===1?"":"s"}`:""}${o.ven.length&&o.hoy.length?" · ":""}${o.hoy.length?"🟡 vence hoy":""}${t?"":" · sin teléfono"}${e?` · <span class="env">✓ avisado ${e===isoD(new Date())?"hoy":fLarga(e).slice(0,5)}</span>`:""}</small></span><b class="m">${o.atr?"Atrasado "+money(o.atr):""}${o.atr&&o.hoyM?"<br>":""}${o.hoyM?`<span style="color:var(--warn)">Hoy ${money(o.hoyM)}</span>`:""}</b></label>`}).join("")}</div></div>
+    <div class="acts"><button class="btn ok small" id="prAlGo">📲 Avisar a los marcados</button><button class="btn ghost small" id="prAlAll">Marcar todos</button><button class="btn ghost small" id="prAlNone">Ninguno</button><button class="x" id="prAlX" aria-label="Ocultar por hoy" style="margin-left:auto">×</button></div>`;
+  const upd=()=>{const n=cls.filter(o=>alSel.has(o.c.id)&&tels8(o.c.tel)[0]).length;$("prAlGo").textContent=n?`📲 Avisar a ${n} marcado${n===1?"":"s"}`:"📲 Avisar a los marcados";$("prAlGo").disabled=!n};upd();
+  w.querySelectorAll("[data-al]").forEach(cb=>cb.onchange=()=>{cb.checked?alSel.add(cb.dataset.al):alSel.delete(cb.dataset.al);upd()});
+  $("prAlAll").onclick=()=>{cls.forEach(o=>alSel.add(o.c.id));prAlertas()};$("prAlNone").onclick=()=>{alSel.clear();prAlertas()};
+  $("prAlGo").onclick=()=>{const l=cls.filter(o=>alSel.has(o.c.id)&&tels8(o.c.tel)[0]);if(l.length)alCola(l)};
   $("prAlX").onclick=()=>{prAlertCerrada=true;try{sessionStorage.setItem("dalacell-alerta-prest",isoD(new Date()))}catch(_){}w.hidden=true};
 }
+function alMsg(o){const nom=tCase(String(o.c.n).split(/\s+/)[0]);let t=`Hola ${nom} 👋, te saludamos de DALACELL.\n`;
+  if(o.ven.length){t+=`Te recordamos que tienes pagos *atrasados*:\n`;o.ven.forEach(x=>{const vc=prCuotas(x).filter(q=>!q.pag&&q.ve);t+=`• *${prCuenta(x.p.n)}*: ${money(x.atrasado)}${vc.length?` (venció ${vc.map(q=>fLarga(q.f).slice(0,5)).join(", ")})`:""}\n`})}
+  if(o.hoy.length){t+=`${o.ven.length?"Y hoy":"Hoy"} vence:\n`;o.hoy.forEach(x=>{t+=`• *${prCuenta(x.p.n)}*: ${money(x.montoProx)}\n`})}
+  t+=`*Total a pagar: ${money(o.atr+o.hoyM)}*\nCualquier consulta con gusto te ayudamos. ¡Gracias!`;return t}
+function alCola(l){let i=0;const paso=()=>{if(i>=l.length){$("prBody").innerHTML=`<p class="qn">✓ Terminaste</p><p class="muted">Avisaste a ${l.filter(o=>(DB.prestEnv||{})["c:"+o.c.id]===isoD(new Date())).length} de ${l.length}.</p>`;prAlertas();return}
+  const o=l[i],t=tels8(o.c.tel)[0];$("prBody").innerHTML=`<p class="muted" style="margin:0">Mensaje ${i+1} de ${l.length}</p><p class="qn" style="margin:0">${esc(o.c.n)}</p><p class="muted" style="margin:0">WhatsApp ${t.slice(0,4)}-${t.slice(4)} · ${o.atr?"atrasado "+money(o.atr):"vence hoy "+money(o.hoyM)}</p>
+    <label for="alMsgT" style="margin:0">Mensaje (puedes cambiarlo)</label><textarea id="alMsgT">${esc(alMsg(o))}</textarea>
+    <div class="btns"><a class="btn ok" id="alOpen" target="_blank" rel="noopener">📲 Abrir WhatsApp</a><button class="btn main" id="alNext">${i+1<l.length?"Siguiente →":"Terminar"}</button></div>`;
+  const up=()=>{$("alOpen").href=`https://wa.me/506${t}?text=${encodeURIComponent($("alMsgT").value)}`};up();$("alMsgT").oninput=up;
+  $("alOpen").onclick=()=>{DB.prestEnv=Object.assign({},DB.prestEnv,{["c:"+o.c.id]:isoD(new Date())});saveDraft();setTimeout(()=>$("alNext").focus(),50)};
+  $("alNext").onclick=()=>{i++;paso()}};prModal("📲 Avisar pagos vencidos");paso()}
 
 // --- Agregar préstamo ahí mismo (sin ventana)
 const qa=()=>({n:UP($("qaN").value)+($("qaD").value.trim()?"/"+$("qaD").value.trim().toUpperCase():""),tel:$("qaT").value.trim(),pr:prNum($("qaP").value),in:prNum($("qaI").value),sal:$("qaS").value===""?null:prNum($("qaS").value),ini:$("qaF").value,mod:$("qaM").value,cu:Math.max(1,parseInt($("qaC").value)||1)});
@@ -1375,13 +1425,13 @@ $("prAdd").onsubmit=e=>{e.preventDefault();const d=qa(),er=m=>{$("qaErr").textCo
   if(d.sal!=null&&d.sal>tot)return er("El saldo no puede ser mayor que el total ("+money(tot)+").");
   const ab=[];if(d.sal!=null&&tot-d.sal>0)ab.push({f:isoD(new Date()),m:tot-d.sal,w:1,d:"Pagos anteriores"});
   const np={id:"w"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),src:"web",n:d.n,tel:d.tel,pr:d.pr,in:d.in,ini:d.ini,mod:d.mod,cu:d.cu,nota:"",ab,creado:isoD(new Date())};
-  prLista().push(np);cliGuardar(cliBase(np.n),np.tel);saveDraft();qaLimpiar();prVer="todos";document.querySelectorAll("#prVer button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==="todos"));$("prQ").value=np.n;prRender();
+  prLista().push(np);const ncl=cliGuardar(cliBase(np.n),np.tel);saveDraft();qaLimpiar();$("prAddBox").open=false;if(ncl){fxCli=ncl.id;fxKey=null;fxAbrir(prInfo(np).key)}prVer="todos";document.querySelectorAll("#prVer button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==="todos"));$("prQ").value=np.n;prRender();
   toast(`Préstamo de ${np.n} guardado. Recuerda ⬆ Publicar cambios.`)};
 // --- Pago ahí mismo en la lista
 
 // --- Préstamos: buscador arriba, clientes guardados y abonos de varios clientes a la vez
-let prVista="lista";try{prVista=localStorage.getItem("dalacell-prest-vista")||"lista"}catch(_){}
-function prSetVista(v){prVista=v;try{localStorage.setItem("dalacell-prest-vista",v)}catch(_){}
+let prVista="clientes";
+function prSetVista(v){v="clientes";prVista=v;try{localStorage.setItem("dalacell-prest-vista",v)}catch(_){}
   document.querySelectorAll("#prVista button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
   $("prVLista").hidden=v!=="lista";$("prVAbonar").hidden=v!=="abonar";$("prVCli").hidden=v!=="clientes";$("prVFicha").hidden=v!=="ficha";prRender()}
 $("prVista").onclick=e=>{const b=e.target.closest("button");if(b)prSetVista(b.dataset.v)};
@@ -1496,7 +1546,7 @@ function clRender(){
   const l=prClientes().map(c=>{const ps=prestDe(c).map(prInfo),act=ps.filter(x=>x.saldo>0);return{c,ps,act,saldo:act.reduce((a,x)=>a+x.saldo,0),atr:act.reduce((a,x)=>a+x.atrasado,0),venc:act.filter(x=>x.dias!=null&&x.dias<0).length,nx:act.filter(x=>x.prox).sort((a,b)=>a.prox.localeCompare(b.prox))[0]}})
     .filter(o=>!q||[o.c.n,o.c.tel,o.c.ced,...o.ps.map(x=>x.p.n)].join(" ").toLowerCase().includes(q)).sort((a,b)=>b.atr-a.atr||b.saldo-a.saldo||a.c.n.localeCompare(b.c.n,"es"));
   $("clRes").innerHTML=`<b>${l.length}</b> cliente${l.length===1?"":"s"} · saldo <b>${money(l.reduce((a,o)=>a+o.saldo,0))}</b>`;
-  $("clList").innerHTML=l.length?l.map(o=>{const t=tels8(o.c.tel)[0];return`<div class="clc${o.atr?" late":""}" data-open="${o.c.id}" tabindex="0" role="button" aria-label="Abrir ficha de ${esc(o.c.n)}">
+  $("clList").innerHTML=l.length?l.map(o=>{const t=tels8(o.c.tel)[0];return`<div class="clc${o.atr?" late":""}" data-open="${o.c.id}" tabindex="0" role="button" aria-label="Ver fichas de ${esc(o.c.n)}">
     <div class="top"><div class="n">${esc(o.c.n)}</div>${o.venc?`<span class="est atr">🔴 ${o.venc} vencido${o.venc===1?"":"s"}</span>`:o.saldo>0?`<span class="est bien">al día</span>`:`<span class="est can">✓ sin saldo</span>`}</div>
     <div class="m">${t?"📱 "+t.slice(0,4)+"-"+t.slice(4):"Sin teléfono"} · ${o.ps.length} préstamo${o.ps.length===1?"":"s"}</div>
     <div class="s">${money(o.saldo)}</div>
@@ -1504,10 +1554,11 @@ function clRender(){
     <div class="btns">${o.saldo>0?`<button class="btn main small" data-cl="abonar" data-id="${o.c.id}">💵 Cobrar</button>`:""}${o.saldo>0&&t?`<a class="btn ok small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(o.c,o.ps))}">📲 Estado</a>`:""}<button class="btn ghost small" data-cl="prest" data-id="${o.c.id}" title="Nuevo préstamo">➕</button><button class="btn ghost small" data-cl="edit" data-id="${o.c.id}" title="Editar">✏️</button></div></div>`}).join(""):'<p class="muted">No hay clientes con esa búsqueda. Guárdalo arriba.</p>';
 }
 function clEditar(c){clEdit=c;$("clBox").open=true;$("clTit").textContent="✏️ Editar cliente";$("clN").value=c.n;$("clT").value=c.tel||"";$("clC").value=c.ced||"";$("clNo").value=c.nota||"";$("clCancel").hidden=false;$("clSave").textContent="💾 Guardar cambios";setTimeout(()=>$("clF").scrollIntoView({behavior:"smooth"}),50)}
-$("clList").onclick=e=>{if(e.target.closest("a"))return;const b=e.target.closest("[data-cl]");const card=e.target.closest(".clc");if(!card)return;const c=prClientes().find(x=>x.id===(b?b.dataset.id:card.dataset.open));if(!c)return;const a=b?b.dataset.cl:"abonar";
+$("clList").onclick=e=>{if(e.target.closest("a"))return;const b=e.target.closest("[data-cl]");const card=e.target.closest(".clc");if(!card)return;const c=prClientes().find(x=>x.id===(b?b.dataset.id:card.dataset.open));if(!c)return;const a=b?b.dataset.cl:"ver";
   if(a==="edit"){clEditar(c);return}
-  if(a==="prest"){$("prQ").value="";prSetVista("lista");$("prAddBox").open=true;$("qaN").value=c.n;$("qaT").value=c.tel||"";qaPrev();$("prAddBox").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("qaD").focus(),300);return}
-  clFicha(c)};
+  if(a==="prest"){$("prAddBox").open=true;$("qaN").value=c.n;$("qaT").value=c.tel||"";qaPrev();$("prAddBox").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("qaD").focus(),300);return}
+  if(b&&a==="abonar"){clFicha(c);return}
+  clSel(c)};
 $("clList").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("clc")){e.preventDefault();e.target.click()}});
 function clReset(){clEdit=null;$("clF").reset();$("clTit").textContent="➕ Nuevo cliente";$("clCancel").hidden=true;$("clSave").textContent="💾 Guardar cliente";$("clErr").hidden=true}
 $("clCancel").onclick=clReset;
@@ -1542,7 +1593,7 @@ function clEstado(c,ps){const hoy=isoD(new Date());const l=ps.filter(x=>x.saldo>
 const DIAS_MOD={Diario:1,Semanal:7,Quincenal:15,Mensual:30,Bimestral:60,Trimestral:90,Semestral:180,Anual:365};
 let fxKey=null,fxWork=null,fxDirty=false;
 function fxAbrir(k){if(fxDirty&&k!==fxKey&&!confirm("Tienes cambios sin guardar en esta ficha. ¿Salir sin guardar?"))return;
-  const x=prBuscar(k);if(!x)return;fxKey=k;fxWork=(x.p.ab||[]).map(a=>({...a}));fxDirty=false;$("fxHits").innerHTML="";$("fxQ").value=x.p.n;if(prVista!=="ficha")prSetVista("ficha");else fxRender();window.scrollTo({top:$("prVFicha").offsetTop-80,behavior:"smooth"})}
+  const x=prBuscar(k);if(!x)return;fxKey=k;fxWork=(x.p.ab||[]).map(a=>({...a}));fxDirty=false;$("fxHits").innerHTML="";$("fxQ").value=x.p.n;const cc=cliDe(x.p.n);if(cc)fxCli=cc.id;fxCliRender()}
 function fxBuscar(){const q=$("fxQ").value.trim().toLowerCase(),qd=q.replace(/\D/g,"");if(!q){$("fxHits").innerHTML="";return}
   const ws=q.split(/[\s\/]+/).filter(Boolean);
   const l=(DB.prest&&DB.prest.lista||[]).map(prInfo).filter(x=>{const t=[x.p.n,x.p.tel,x.p.fi?String(x.p.fi).padStart(3,"0"):""].join(" ").toLowerCase();return ws.every(w=>t.includes(w))||(qd.length>=3&&String(x.p.tel).replace(/\D/g,"").includes(qd))}).sort((a,b)=>b.saldo-a.saldo).slice(0,12);
@@ -1582,14 +1633,14 @@ function fxRender(){
       <button type="button" class="btn ghost small" id="fxUndo" ${fxDirty?"":"disabled"}>Descartar</button><button type="button" class="btn ok" id="fxSave" ${fxDirty?"":"disabled"}>💾 Guardar ficha</button></div>
     <div class="btns fxacts">${t&&x.saldo>0&&c?`<a class="btn ok small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(c,[prInfo(x0.p)]))}">📲 Enviar estado</a>`:""}${c?`<button type="button" class="btn ghost small" id="fxCli">👤 Ficha del cliente</button>`:""}<button type="button" class="btn ghost small" id="fxEdit">✏️ Editar préstamo</button><button type="button" class="btn danger small" id="fxDelP">🗑 Eliminar ficha</button></div>
   </div>`;
-  $("fxSave").onclick=()=>{const x1=prBuscar(fxKey);if(!x1)return;const bad=fxWork.find(a=>prNum(a.m)>0&&!a.f);if(bad)return toast("Falta la fecha de un abono");
+  $("fxSave").onclick=()=>{setTimeout(()=>{clRender();fxCliRender()},0);const x1=prBuscar(fxKey);if(!x1)return;const bad=fxWork.find(a=>prNum(a.m)>0&&!a.f);if(bad)return toast("Falta la fecha de un abono");
     x1.p.ab=fxWork.filter(a=>prNum(a.m)>0&&a.f).map(a=>{const o={...a,m:prNum(a.m)};if(!("w" in o))o.w=1;return o}).sort((p,q)=>String(p.f).localeCompare(String(q.f)));
     fxWork=x1.p.ab.map(a=>({...a}));fxDirty=false;saveDraft();fxRender();toast("Ficha guardada. Recuerda ⬆ Publicar cambios.")};
   $("fxUndo").onclick=()=>{const x1=prBuscar(fxKey);fxWork=(x1.p.ab||[]).map(a=>({...a}));fxDirty=false;fxRender();toast("Cambios descartados")};
   $("fxEdit").onclick=()=>prForm(prBuscar(fxKey).p);
   if(c)$("fxCli").onclick=()=>clFicha(c,fxKey);
   $("fxDelP").onclick=e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent=`¿Seguro? Se borra el préstamo y sus ${(x0.p.ab||[]).length} abonos. Toca otra vez`;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑 Eliminar ficha"}},4000);return}
-    DB.prest.lista=DB.prest.lista.filter(p=>p!==x0.p);if(DB.prestEnv)delete DB.prestEnv[fxKey];fxKey=null;fxWork=null;fxDirty=false;saveDraft();$("fxQ").value="";fxRender();toast("Ficha eliminada. Recuerda ⬆ Publicar cambios.")};
+    DB.prest.lista=DB.prest.lista.filter(p=>p!==x0.p);if(DB.prestEnv)delete DB.prestEnv[fxKey];fxKey=null;fxWork=null;fxDirty=false;saveDraft();$("fxQ").value="";fxCliRender();clRender();toast("Ficha eliminada. Recuerda ⬆ Publicar cambios.")};
 }
 $("fxBody").addEventListener("change",e=>{const t=e.target,k=t.dataset.fxf??t.dataset.fxm;if(k==null)return;
   let a;if(k==="new"){a={w:1};fxWork.push(a)}else a=fxWork[+k];if(!a)return;
@@ -1599,12 +1650,67 @@ $("fxBody").addEventListener("change",e=>{const t=e.target,k=t.dataset.fxf??t.da
 $("fxBody").addEventListener("click",e=>{const b=e.target.closest("[data-fxdel]");if(!b)return;fxWork.splice(+b.dataset.fxdel,1);fxDirty=true;fxRender();toast("Abono quitado. Toca 💾 Guardar ficha para confirmar.")});
 window.addEventListener("beforeunload",e=>{if(fxDirty){e.preventDefault();e.returnValue=""}});
 
+// --- 💻 Guardar todo en mi compu (carpeta elegida) + 🕘 historial automático en este navegador
+const IDB=(()=>{let pr;const op=()=>pr||(pr=new Promise((ok,no)=>{const r=indexedDB.open("dalacell-respaldos",1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("kv");d.createObjectStore("hist",{keyPath:"t"})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+  const run=(st,mode,fn)=>op().then(d=>new Promise((ok,no)=>{const tx=d.transaction(st,mode),q=fn(tx.objectStore(st));let out;if(q)q.onsuccess=()=>{out=q.result};tx.oncomplete=()=>ok(out);tx.onerror=tx.onabort=()=>no(tx.error)}));
+  return{get:k=>run("kv","readonly",s2=>s2.get(k)),set:(k,v)=>run("kv","readwrite",s2=>s2.put(v,k)),hAll:()=>run("hist","readonly",s2=>s2.getAll()),hPut:v=>run("hist","readwrite",s2=>s2.put(v)),hDel:t=>run("hist","readwrite",s2=>s2.delete(t))}})();
+let histLast=0;
+async function histGuardar(motivo,forzar){try{if(!DB||!MK||!window.indexedDB)return;const now=Date.now();if(!forzar&&now-histLast<5*60e3)return;histLast=now;
+  await IDB.hPut({t:now,motivo,msal:MSAL,d:await aesEnc(MK,DB,true),n:DB.clientes.length,np:(DB.prest&&DB.prest.lista||[]).length});
+  const all=(await IDB.hAll()).sort((a,b)=>b.t-a.t);for(const h of all.slice(80))await IDB.hDel(h.t)}catch(_){}}
+async function hiRender(){const L=$("hiList");try{const all=(await IDB.hAll()).filter(h=>h.msal===MSAL).sort((a,b)=>b.t-a.t);
+  L.innerHTML=all.length?all.map(h=>`<div><span><b>${new Date(h.t).toLocaleString("es-CR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</b> · ${esc(h.motivo)} · ${h.n} cuentas · ${h.np} préstamos</span><button class="btn ghost small" data-hi="${h.t}">♻️ Volver a esta</button></div>`).join(""):'<p class="muted">Todavía no hay copias. Se guardan solas mientras trabajas.</p>'}catch(_){L.innerHTML='<p class="muted">Este navegador no permite guardar historial.</p>'}}
+$("hiList").onclick=async e=>{const b=e.target.closest("[data-hi]");if(!b)return;if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Seguro? Toca otra vez";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="♻️ Volver a esta"}},3500);return}
+  try{const h=(await IDB.hAll()).find(x=>x.t===+b.dataset.hi);if(!h)return;const nd=await aesDec(MK,h.d);if(!nd||!Array.isArray(nd.clientes))throw 0;await histGuardar("antes de volver atrás",true);DB=nd;cur=null;await saveDraft();renderList();renderEditor();showPend();prAlertas();vista();hiRender();
+    toast(`Volviste a la copia del ${new Date(h.t).toLocaleString("es-CR")}. Toca ⬆ Publicar cambios si quieres dejarla así.`)}catch(_){toast("No se pudo abrir esa copia.")}};
+const fsOK=!!window.showDirectoryPicker;
+async function carpeta(pedir){let h=null;try{h=await IDB.get("carpeta")}catch(_){}
+  if(!h&&pedir){h=await showDirectoryPicker({id:"dalacell",mode:"readwrite",startIn:"documents"});try{await IDB.set("carpeta",h)}catch(_){}}
+  if(!h)return null;const o={mode:"readwrite"};if(await h.queryPermission(o)!=="granted"){if(!pedir)return null;if(await h.requestPermission(o)!=="granted")return null}return h}
+async function guardarEnCompu(pedir){const txt=await bkArmar();const d=new Date(),nom=`respaldo-dalacell-${isoD(d)}-${p2(d.getHours())}${p2(d.getMinutes())}.html`;
+  if(fsOK){try{const h=await carpeta(pedir);if(h){const f=await h.getFileHandle(nom,{create:true});const w=await f.createWritable();await w.write(txt);await w.close();return{ok:1,nom,dir:h.name}}}catch(e){if(e&&e.name==="AbortError")return{cancel:1}}}
+  if(!pedir)return{};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/html"}));a.download=nom;document.body.appendChild(a);a.click();a.remove();return{ok:1,nom,bajado:1}}
+async function pcInfo(){let h=null;try{h=await IDB.get("carpeta")}catch(_){}let auto=false;try{auto=localStorage.getItem("dalacell-auto-compu")==="1"}catch(_){}
+  $("pcAuto").checked=auto;$("pcDir").hidden=!fsOK;$("pcAuto").closest("label").hidden=!fsOK;
+  $("pcInfo").innerHTML=fsOK?(h?`📁 Se guarda en la carpeta <b>${esc(h.name)}</b>.`:"Toca <b>📁 Elegir carpeta</b> una vez (por ejemplo Documentos → DALACELL). Después cada copia se guarda ahí sola."):"En este navegador el archivo se guarda en <b>Descargas</b>. En Chrome o Edge de computadora puedes elegir una carpeta."}
+async function pcGuardar(b,pedir){const l=b?b.textContent:"";if(b){b.disabled=true;b.textContent="Guardando…"}
+  try{const r=await guardarEnCompu(pedir);if(r.ok)toast(r.bajado?`Guardado en Descargas: ${r.nom}`:`💾 Guardado en tu compu (${r.dir}): ${r.nom}`);else if(!r.cancel&&pedir)toast("No se pudo guardar. Inténtalo otra vez.");pcInfo();return r}
+  catch(e){toast("No se pudo guardar. Revisa tu internet e inténtalo otra vez.")}finally{if(b){b.disabled=false;b.textContent=l}}}
+$("pcSave").onclick=e=>pcGuardar(e.currentTarget,true);
+$("pcDir").onclick=async()=>{try{await IDB.set("carpeta",null)}catch(_){}try{await carpeta(true);pcInfo();toast("Carpeta lista")}catch(e){if(!(e&&e.name==="AbortError"))toast("No se pudo usar esa carpeta")}};
+$("pcAuto").onchange=e=>{try{localStorage.setItem("dalacell-auto-compu",e.target.checked?"1":"0")}catch(_){}};
+async function autoCompu(){let on=false;try{on=localStorage.getItem("dalacell-auto-compu")==="1"}catch(_){}if(!on)return;const r=await guardarEnCompu(false).catch(()=>({}));if(r&&r.ok)toast(`También se guardó una copia en tu compu (${r.dir||"Descargas"}).`)}
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"&&DB&&MK){e.preventDefault();pcGuardar(null,true)}});
+$("ghCfgBtn").onclick=()=>GHPUB.config();
+$("mGh").onclick=()=>{$("modal").hidden=true;$("scrim").hidden=true;GHPUB.config(()=>$("publish").click())};
+const ghLbl=()=>{const t=window.GHPUB&&GHPUB.tok();$("publish").textContent=t?"⚡ Publicar cambios":"⬆ Publicar cambios";$("ghCfgBtn").textContent=t?"⚙️ GitHub ✓":"⚙️ GitHub"};
+window.addEventListener("gh-cambio",ghLbl);setTimeout(ghLbl,0);
+
+// --- Una sola vista: Clientes + Fichas (la ficha del cliente escogido sale arriba)
+let fxCli=null,fxVerPag=false;
+(function(){const f=$("prVFicha");$("fxHere").appendChild(f);f.hidden=false;$("addHere").appendChild($("prAddBox"));$("prAddBox").open=false;$("prAddBox").style.marginBottom="16px"})();
+$("ctNuevoP").onclick=()=>{$("prAddBox").open=true;$("prAddBox").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("qaN").focus(),300)};
+$("ctNuevoC").onclick=()=>{clReset();$("clBox").open=true;$("clBox").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("clN").focus(),300)};
+function fxCliRender(){const B=$("fxHere");const c=fxCli&&prClientes().find(x=>x.id===fxCli);
+  let bar=$("fxCliBar");if(!bar){bar=document.createElement("div");bar.id="fxCliBar";B.prepend(bar)}
+  if(!c){bar.innerHTML="";$("prVFicha").hidden=true;return}
+  const ps=prestDe(c).map(prInfo).sort((a,b)=>(b.saldo>0)-(a.saldo>0)||(a.dias??1e9)-(b.dias??1e9));
+  if(!fxKey||!ps.some(x=>x.key===fxKey)){const k=(ps[0]||{}).key;fxKey=k||null;fxWork=k?(prBuscar(k).p.ab||[]).map(a=>({...a})):null;fxDirty=false}
+  bar.innerHTML=`<div class="fxcli"><div class="hd"><b>🗂️ Fichas de ${esc(c.n)}</b><div class="btns" style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn main small" id="fxCob">💵 Cobrar</button><button type="button" class="btn ghost small" id="fxCerrar">✕ Cerrar</button></div></div>
+    ${ps.length?`<div class="fxchips">${ps.filter(x=>x.saldo>0||fxVerPag||x.key===fxKey).map(x=>`<button type="button" data-fx="${x.key}" aria-pressed="${x.key===fxKey}" class="${x.atrasado?"late":""}">${esc(String(x.p.n).includes("/")?prCuenta(x.p.n):"Préstamo"+(x.p.ini?" del "+fLarga(x.p.ini).slice(0,5):""))}<small>${x.saldo>0?(x.atrasado?"atrasado "+money(x.atrasado):"saldo "+money(x.saldo)):"✓ pagado"}</small></button>`).join("")}${ps.some(x=>x.saldo<=0)?`<button type="button" id="fxPagT" style="border-style:dashed">${fxVerPag?"Ocultar pagados":`✓ Ver ${ps.filter(x=>x.saldo<=0).length} pagados`}</button>`:""}</div>`:'<p class="muted">Este cliente todavía no tiene préstamos. Toca ➕ Nuevo préstamo.</p>'}</div>`;
+  $("prVFicha").hidden=!ps.length;
+  bar.querySelector("#fxCerrar").onclick=()=>{if(fxDirty&&!confirm("Tienes cambios sin guardar en la ficha. ¿Cerrar sin guardar?"))return;fxCli=null;fxKey=null;fxWork=null;fxDirty=false;fxCliRender()};
+  bar.querySelector("#fxCob").onclick=()=>clFicha(c,fxKey);
+  bar.querySelectorAll("[data-fx]").forEach(b=>b.onclick=()=>fxAbrir(b.dataset.fx));const pt=bar.querySelector("#fxPagT");if(pt)pt.onclick=()=>{fxVerPag=!fxVerPag;fxCliRender()};
+  if(ps.length)fxRender()}
+function clSel(c){if(fxDirty&&fxCli!==c.id&&!confirm("Tienes cambios sin guardar en la ficha. ¿Cambiar de cliente sin guardar?"))return;if(fxCli!==c.id){fxKey=null;fxWork=null;fxDirty=false}fxCli=c.id;fxCliRender();$("fxHere").scrollIntoView({behavior:"smooth",block:"start"})}
+
 // --- Respaldo de todo el programa (un archivo que se abre solo y trae botones para copiar cada archivo)
-const BK_FILES=["index.html","catalogo.html","cuenta.html","pedido.html","admin.html","admin-clientes.html","productos.js","iconos.js"];
+const BK_FILES=["index.html","catalogo.html","cuenta.html","pedido.html","admin.html","admin-clientes.html","productos.js","iconos.js","PARA_IA.md"],BK_OPC=new Set(["PARA_IA.md"]);
 let bkText="";
 async function bkArmar(){
   const out={};const v=Date.now();
-  for(const f of BK_FILES){$("bkInfo").textContent=`Guardando ${f}…`;const r=await fetch(f+"?v="+v,{cache:"no-store"});if(!r.ok)throw new Error(f);out[f]=await r.text()}
+  for(const f of BK_FILES){$("bkInfo").textContent=`Guardando ${f}…`;const r=await fetch(f+"?v="+v,{cache:"no-store"}).catch(()=>null);if(!r||!r.ok){if(BK_OPC.has(f))continue;throw new Error(f)}out[f]=await r.text()}
   const c=await armarClientes(t=>$("bkInfo").textContent=t);out["clientes.js"]=c.text;
   const fecha=new Date().toLocaleString("es-CR"),meta={tipo:"respaldo-dalacell",v:1,fecha,iso:new Date().toISOString(),cuentas:DB.clientes.length,prestamos:(DB.prest&&DB.prest.lista||[]).length,pedidos:(DB.pedidos||[]).length};
   const J=JSON.stringify({meta,files:out}).replace(/</g,"\\u003c");
@@ -1626,7 +1732,7 @@ document.getElementById("L").onclick=async e=>{const b=e.target.closest("button[
 </div></body></html>`;
 }
 const bkErr=m=>{$("bkErr").textContent=m;$("bkErr").hidden=!m};
-$("bkBtn").onclick=()=>{bkErr("");$("bkInfo").textContent="";$("bkPaste").value="";$("scrim").hidden=$("bkmodal").hidden=false};
+$("bkBtn").onclick=()=>{pcInfo();hiRender();bkErr("");$("bkInfo").textContent="";$("bkPaste").value="";$("scrim").hidden=$("bkmodal").hidden=false};
 $("bkClose").onclick=()=>{$("bkmodal").hidden=true;$("scrim").hidden=true};
 async function bkPreparar(b){const l=b.textContent;b.disabled=true;b.textContent="Preparando…";try{bkText=await bkArmar();$("bkInfo").textContent=`Respaldo listo (${Math.round(bkText.length/1024)} KB).`;return true}catch(e){$("bkInfo").textContent="";bkErr("No se pudo armar el respaldo. Revisa tu internet e inténtalo otra vez.");return false}finally{b.disabled=false;b.textContent=l}}
 $("bkDown").onclick=async e=>{if(!await bkPreparar(e.currentTarget))return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([bkText],{type:"text/html"}));a.download=`respaldo-dalacell-${isoD(new Date())}.html`;document.body.appendChild(a);a.click();a.remove();toast("Respaldo descargado. Guárdalo en tu Drive o correo.")};
@@ -1941,8 +2047,75 @@ window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.return
 document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]");if(!a)return;const h=a.getAttribute("href");if(!/\.html/.test(h))return;
   const u=new URL(h,location.href);if(u.origin!==location.origin)return;u.searchParams.set("v",Date.now().toString(36));a.href=u.pathname+u.search+u.hash},true);
 </script>
+<!-- ⚡ Publicar directo en GitHub (sin copiar y pegar). El token se guarda solo en este navegador. -->
+<style>
+.ghbg{position:fixed;inset:0;background:rgba(6,10,22,.55);z-index:90}
+.ghm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;background:var(--surface,#fff);color:var(--ink,#141A24);border-radius:18px;padding:22px;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.ghm h2{margin:0;font-size:1.25rem}.ghm p,.ghm li{color:var(--muted,#5B6576);font-size:.92rem;margin:0}.ghm ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}.ghm li b{color:var(--ink,#141A24)}
+.ghm input{width:100%;padding:11px 12px;border:1.5px solid var(--line,#DFE3EA);border-radius:10px;background:var(--bg,#F3F5F8);color:inherit;font:500 .95rem ui-monospace,Menlo,monospace}
+.ghm .row{display:flex;gap:8px;flex-wrap:wrap}.ghm .msg{font-weight:700;font-size:.92rem}.ghm .msg.ok{color:var(--ok,#1E7F4E)}.ghm .msg.err{color:var(--sale,#C2361F)}
+.ghm .gb{border:0;border-radius:11px;padding:10px 15px;font-weight:700;cursor:pointer;background:var(--chip,#E8ECF2);color:var(--ink,#141A24);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.ghm .gb.main{background:var(--accent,#0E6BDB);color:#fff}.ghm .gb.ok{background:#1FAF5A;color:#fff}.ghm .gb.danger{background:transparent;border:1px solid var(--line,#DFE3EA);color:var(--sale,#C2361F)}
+.ghm .big{font:800 1.1rem var(--display,inherit);color:var(--ok,#1E7F4E)}
+.ghspin{display:inline-block;width:18px;height:18px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ghs .7s linear infinite;vertical-align:-4px;margin-right:8px}@keyframes ghs{to{transform:rotate(1turn)}}
+</style>
+<div class="ghbg" id="ghBg" hidden></div>
+<div class="ghm" id="ghM" hidden role="dialog" aria-modal="true" aria-labelledby="ghT"><h2 id="ghT">⚡ Publicar directo</h2><div id="ghB"></div></div>
+<script>
+(function(){
+  const GH={owner:"tiendadalacell",repo:"tiendadalacell.github.io",branch:"main"},K="dalacell-gh-token";
+  const $=id=>document.getElementById(id);
+  const tok=()=>{try{return localStorage.getItem(K)||""}catch(_){return""}};
+  const b64=t=>{const u=new TextEncoder().encode(t);let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+  const H=t=>({Authorization:"Bearer "+t,"X-GitHub-Api-Version":"2022-11-28"});
+  const url=p=>`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${p.split("/").map(encodeURIComponent).join("/")}`;
+  async function sha(p,t){const r=await fetch(url(p)+"?ref="+GH.branch+"&_="+Date.now(),{headers:{...H(t),Accept:"application/vnd.github.object"},cache:"no-store"});if(r.status===404)return null;if(!r.ok)throw err(r.status);return(await r.json()).sha}
+  function err(st){const e=new Error("gh");e.st=st;e.txt=st===401?"El token no sirve o se venció. Pega uno nuevo en ⚙️ GitHub.":st===403||st===404?"El token no tiene permiso para escribir en la tienda. Revisa que tenga Contents: Read and write en tiendadalacell.github.io.":st===409||st===422?"GitHub cambió mientras publicabas. Toca otra vez.":"GitHub no respondió ("+st+"). Revisa tu internet e inténtalo otra vez.";return e}
+  async function put(p,text,msg){const t=tok();if(!t){const e=new Error("sin-token");e.txt="Primero conecta GitHub.";throw e}
+    for(let i=0;i<2;i++){const s=await sha(p,t);const r=await fetch(url(p),{method:"PUT",headers:{...H(t),Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:msg,content:b64(text),branch:GH.branch,...(s?{sha:s}:{})})});
+      if(r.ok)return r.json();if((r.status===409||r.status===422)&&i===0)continue;throw err(r.status)}}
+  function abrir(t,html){$("ghT").textContent=t;$("ghB").innerHTML=html;$("ghM").hidden=$("ghBg").hidden=false}
+  function cerrar(){$("ghM").hidden=$("ghBg").hidden=true}
+  $("ghBg").onclick=cerrar;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ghM").hidden)cerrar()});
+  function config(despues){
+    const t=tok();
+    abrir("⚙️ Conectar GitHub (una sola vez)",`<p>Con esto, <b>⬆ Publicar</b> sube los cambios solo, sin copiar ni pegar. Se hace una vez en cada computadora o teléfono.</p>
+      <ol><li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><b>Crear token en GitHub</b></a> (entra con tu cuenta <b>facturasbrianyzaack-sys</b>).</li>
+      <li><b>Token name:</b> DALACELL · <b>Expiration:</b> 1 año (o “No expiration”).</li>
+      <li><b>Resource owner:</b> <b>tiendadalacell</b>.</li>
+      <li><b>Repository access:</b> Only select repositories → <b>tiendadalacell.github.io</b>.</li>
+      <li><b>Permissions → Repository permissions → Contents:</b> <b>Read and write</b>.</li>
+      <li>Toca <b>Generate token</b>, cópialo (empieza con <b>github_pat_</b>) y pégalo aquí:</li></ol>
+      <input id="ghTok" type="password" placeholder="github_pat_…" value="${t?"••••••••••••":""}" autocomplete="off" spellcheck="false" aria-label="Token de GitHub">
+      <p>🔒 Se guarda solo en este navegador. No lo compartas con nadie.</p>
+      <div class="msg" id="ghMsg"></div>
+      <div class="row"><button class="gb main" id="ghSave">Guardar y probar</button>${t?'<button class="gb danger" id="ghDel">Quitar de este navegador</button>':""}<button class="gb" id="ghX">Cerrar</button></div>`);
+    $("ghX").onclick=cerrar;
+    if(t)$("ghDel").onclick=()=>{try{localStorage.removeItem(K)}catch(_){}cerrar();window.dispatchEvent(new Event("gh-cambio"))};
+    $("ghTok").onfocus=e=>{if(e.target.value.startsWith("•"))e.target.value=""};
+    $("ghSave").onclick=async()=>{const v=$("ghTok").value.trim(),m=$("ghMsg");if(v.startsWith("•")){cerrar();return}if(!v){m.className="msg err";m.textContent="Pega el token.";return}
+      m.className="msg";m.innerHTML='<span class="ghspin"></span>Probando…';
+      try{const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`,{headers:{...H(v),Accept:"application/vnd.github+json"}});
+        if(!r.ok)throw err(r.status);const j=await r.json();if(j.permissions&&j.permissions.push===false)throw err(403);
+        await sha("index.html",v);try{localStorage.setItem(K,v)}catch(_){}m.className="msg ok";m.textContent="✅ Conectado. Ya puedes publicar con un toque.";window.dispatchEvent(new Event("gh-cambio"));
+        if(despues)setTimeout(()=>{cerrar();despues()},900)}
+      catch(e){m.className="msg err";m.textContent=e.txt||"No se pudo probar. Revisa tu internet."}};
+  }
+  // publicar con pantalla de progreso; devuelve true si quedó publicado
+  async function publicar(p,text,msg,detalle){
+    if(!tok()){return new Promise(ok=>config(async()=>ok(await publicar(p,text,msg,detalle))))}
+    abrir("⬆ Publicando…",`<p><span class="ghspin"></span>Subiendo <b>${p}</b> a GitHub…</p>`);
+    try{await put(p,text,msg);
+      abrir("✅ Publicado",`<p class="big">¡Listo! Ya está en GitHub.</p><p>${detalle||""} En 1 o 2 minutos se ve en la tienda.</p><div class="row"><button class="gb main" id="ghOk">Listo</button></div>`);$("ghOk").onclick=cerrar;return true}
+    catch(e){abrir("⚠ No se pudo publicar",`<p class="msg err">${e.txt||"Algo falló."}</p><div class="row"><button class="gb main" id="ghRe">Intentar otra vez</button><button class="gb" id="ghCfg">⚙️ GitHub</button><button class="gb" id="ghX2">Cerrar</button></div>`);
+      $("ghRe").onclick=()=>publicar(p,text,msg,detalle);$("ghCfg").onclick=()=>config();$("ghX2").onclick=cerrar;return false}}
+  window.GHPUB={tok,config,publicar,put,cerrar};
+})();
+</script>
+
 </body>
 </html>
+
 
 
 
