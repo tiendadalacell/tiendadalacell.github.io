@@ -1255,7 +1255,7 @@ function prFecha(ini,mod,k){const d=dISO(ini);if(!d)return"";const mm=PR_MESES[m
   const x=new Date(d);x.setDate(x.getDate()+(mod==="Semanal"?7:mod==="Quincenal"?15:1)*k);return isoD(x)}
 const difDias=(a,b)=>Math.round((dISO(a)-dISO(b))/864e5);
 function prInfo(p){
-  const tot=(+p.pr||0)+(+p.in||0),abo=(p.ab||[]).reduce((s2,a)=>s2+(+a.m||0),0),saldo=tot-abo,cu=Math.max(1,+p.cu||1),hoy=isoD(new Date());
+  const tot=(+p.pr||0)+(+p.in||0),abo=(p.ab||[]).reduce((s2,a)=>s2+(+a.m||0),0),saldo=p.canc?0:tot-abo,cu=Math.max(1,+p.cu||1),hoy=isoD(new Date());
   const conF=!!(p.ini&&p.mod&&(+p.cu>0)),term=conF?prFecha(p.ini,p.mod,+p.cu):"",cuota=tot/cu;
   let e;
   if(tot<=0&&abo<=0)e="vac";else if(tot>0&&saldo<=0)e="pag";else if(!term)e="sinf";else if(hoy>term)e="ven";
@@ -1629,19 +1629,23 @@ function clEliminar(c){const ps=prestDe(c),keys=new Set(ps.map(p=>prInfo(p).key)
 let clEdit=null;
 function clRender(){
   const q=$("prQ").value.trim().toLowerCase();
-  const l=prClientes().map(c=>{const ps=prestDe(c).map(prInfo),act=ps.filter(x=>x.saldo>0);return{c,ps,act,saldo:act.reduce((a,x)=>a+x.saldo,0),atr:act.reduce((a,x)=>a+x.atrasado,0),venc:act.filter(x=>x.dias!=null&&x.dias<0).length,nx:act.filter(x=>x.prox).sort((a,b)=>a.prox.localeCompare(b.prox))[0]}})
+  const l=prClientes().map(c=>{const ps=prestDe(c).map(prInfo),act=ps.filter(x=>x.saldo>0);return{c,ps,act,canc:ps.filter(x=>x.p.canc),saldo:act.reduce((a,x)=>a+x.saldo,0),atr:act.reduce((a,x)=>a+x.atrasado,0),venc:act.filter(x=>x.dias!=null&&x.dias<0).length,nx:act.filter(x=>x.prox).sort((a,b)=>a.prox.localeCompare(b.prox))[0]}})
     .filter(o=>!q||[o.c.n,o.c.tel,o.c.ced,...o.ps.map(x=>x.p.n)].join(" ").toLowerCase().includes(q)).sort((a,b)=>b.atr-a.atr||b.saldo-a.saldo||a.c.n.localeCompare(b.c.n,"es"));
   $("clRes").innerHTML=`<b>${l.length}</b> cliente${l.length===1?"":"s"} · saldo <b>${money(l.reduce((a,o)=>a+o.saldo,0))}</b>`;
   $("clList").innerHTML=l.length?l.map(o=>{const t=tels8(o.c.tel)[0];return`<div class="clc${o.atr?" late":""}" data-open="${o.c.id}" tabindex="0" role="button" aria-label="Ver fichas de ${esc(o.c.n)}">
-    <div class="top"><div class="n">${esc(o.c.n)}</div>${o.venc?`<span class="est atr">🔴 ${o.venc} vencido${o.venc===1?"":"s"}</span>`:o.saldo>0?`<span class="est bien">al día</span>`:`<span class="est can">✓ sin saldo</span>`}</div>
+    <div class="top"><div class="n">${esc(o.c.n)}</div>${o.venc?`<span class="est atr">🔴 ${o.venc} vencido${o.venc===1?"":"s"}</span>`:o.saldo>0?`<span class="est bien">al día</span>`:o.canc.length?`<span class="est can">✅ Cancelado</span>`:`<span class="est can">✓ sin saldo</span>`}</div>
     <div class="m">${t?"📱 "+t.slice(0,4)+"-"+t.slice(4):"Sin teléfono"} · ${o.ps.length} préstamo${o.ps.length===1?"":"s"}</div>
     <div class="s">${money(o.saldo)}</div>
     <div class="m">${o.atr?`<span class="late">⚠ Atrasado ${money(o.atr)}</span>`:o.nx?`Próximo pago ${fLarga(o.nx.prox).slice(0,5)} · ${money(o.nx.montoProx)}`:"&nbsp;"}</div>
-    <div class="btns">${o.saldo>0?`<button class="btn main small" data-cl="abonar" data-id="${o.c.id}">💵 Cobrar</button>`:""}${o.saldo>0&&t?`<a class="btn ok small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(o.c,o.ps))}">📲 Estado</a>`:""}<button class="btn ghost small" data-cl="prest" data-id="${o.c.id}" title="Nuevo préstamo">➕</button><button class="btn ghost small" data-cl="edit" data-id="${o.c.id}" title="Editar">✏️</button></div></div>`}).join(""):'<p class="muted">No hay clientes con esa búsqueda. Guárdalo arriba.</p>';
+    <div class="btns">${o.saldo>0?`<button class="btn main small" data-cl="abonar" data-id="${o.c.id}">💵 Cobrar</button>`:""}${o.saldo>0&&t?`<a class="btn ok small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(o.c,o.ps))}">📲 Estado</a>`:""}${o.saldo>0?`<button class="btn ghost small" data-cl="cancelar" data-id="${o.c.id}" title="Marcar como cancelado">✅ Cancelado</button>`:o.canc.length?`<button class="btn ghost small" data-cl="reactivar" data-id="${o.c.id}" title="Quitar el cancelado">↩ Reactivar</button>`:""}<button class="btn ghost small" data-cl="prest" data-id="${o.c.id}" title="Nuevo préstamo">➕</button><button class="btn ghost small" data-cl="edit" data-id="${o.c.id}" title="Editar">✏️</button></div></div>`}).join(""):'<p class="muted">No hay clientes con esa búsqueda. Guárdalo arriba.</p>';
 }
 function clEditar(c){clEdit=c;$("clBox").open=true;$("clTit").textContent="✏️ Editar cliente";$("clN").value=c.n;$("clT").value=c.tel||"";$("clC").value=c.ced||"";$("clNo").value=c.nota||"";$("clCancel").hidden=false;$("clSave").textContent="💾 Guardar cambios";setTimeout(()=>$("clF").scrollIntoView({behavior:"smooth"}),50)}
 $("clList").onclick=e=>{if(e.target.closest("a"))return;const b=e.target.closest("[data-cl]");const card=e.target.closest(".clc");if(!card)return;const c=prClientes().find(x=>x.id===(b?b.dataset.id:card.dataset.open));if(!c)return;const a=b?b.dataset.cl:"ver";
   if(a==="edit"){clEditar(c);return}
+  if(a==="cancelar"){if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Seguro? Toque otra vez";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="✅ Cancelado"}},3500);return}
+    const act=prestDe(c).map(prInfo).filter(x=>x.saldo>0),tot=act.reduce((s2,x)=>s2+x.saldo,0),hoy=isoD(new Date());act.forEach(x=>{x.p.canc={f:hoy,s:x.saldo}});
+    saveDraft();clRender();toast(`${c.n} quedó CANCELADO (${money(tot)} ya no se cobran). Si fue un error, toque ↩ Reactivar.`);return}
+  if(a==="reactivar"){let tot=0;prestDe(c).forEach(p=>{if(p.canc){tot+=+p.canc.s||0;delete p.canc}});saveDraft();clRender();toast(`${c.n} vuelve a deber ${money(tot)}`);return}
   if(a==="prest"){$("prAddBox").open=true;$("qaN").value=c.n;$("qaT").value=c.tel||"";qaPrev();$("prAddBox").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("qaD").focus(),300);return}
   if(b&&a==="abonar"){clFicha(c);return}
   clSel(c)};
