@@ -86,6 +86,8 @@ DB = {
 - **No subas nunca** contraseñas, tokens ni códigos al repositorio: es público.
 
 ## 5. Publicar
+> **Decisión del dueño (2/12/2026): 💾 Guardar NO debe pedir códigos ni tokens.** Sin token, 💾 Guardar guarda en el navegador y en la compu (respaldo completo en `admin-clientes.html`; `productos.js` descargado en `admin.html`). Subir a la tienda es aparte: **⬆ Subir a la tienda** (copiar y pegar en GitHub). El código de `GHPUB` sigue ahí pero **nunca** abre el cuadro de conexión por su cuenta: solo actúa si ya hay un token guardado.
+
 1. **⚡ Publicar directo** (componente `GHPUB`, al final de las dos páginas de administración): el dueño pega una vez un **token de GitHub de grano fino** (solo este repositorio, *Contents: Read and write*). Se guarda en `localStorage["dalacell-gh-token"]`. Al publicar se hace `GET contents` (para el `sha`, con `Accept: application/vnd.github.object` para archivos de más de 1 MB) y luego `PUT contents` con el archivo en base64. Si falla se reintenta una vez (409/422). Hay mensajes claros para 401 y 403.
    - El botón se llama **💾 Guardar** (verde). Con el token conectado, **se guarda solo** 10–12 s después de cada cambio (`programarGuardado` / `programarP`), salvo que el dueño lo apague en **⚙️ Guardado automático** (`localStorage["dalacell-autoguardar"]="0"`). No sube nada si no hubo cambios (`gLastDB`, `gLast`). En `admin.html` no guarda si hay productos sin nombre o sin precio.
    - El componente `GHPUB` usa `.ghm[hidden]{display:none!important}`: `admin.html` no tiene una regla global para `[hidden]`, así que cualquier modal nuevo con `display:flex` necesita esa regla.
