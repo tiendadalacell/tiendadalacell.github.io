@@ -166,7 +166,8 @@ body:not(.locked) .gate{display:none}
     <nav class="atabs" aria-label="Secciones"><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="#productos" id="tabProd" aria-current="page">📦 Productos</a><a href="#inventario" id="tabInv">🗃️ Inventario</a><a href="admin-clientes.html">👥 Clientes</a><a href="admin-clientes.html#pagos">💰 Pagos</a><a href="admin-clientes.html#cobros">📒 Cobros</a><a href="admin-clientes.html#pedidos">🛒 Pedidos</a></nav>
     <h1><span class="brandName">DALACELL</span> · Administrar productos<small id="status">Cambios guardados en este navegador</small></h1>
     <a class="btn ghost" href="catalogo.html" target="_blank" rel="noopener">Ver tienda</a>
-    <button class="btn main" id="download">⬇ Descargar productos.js</button>
+    <button class="btn main" id="ghPub">⚡ Publicar</button>
+    <button class="btn ghost" id="download">⬇ Descargar productos.js</button>
     <button class="btn ghost" id="logout" title="Cerrar sesión">🔒 Salir</button>
   </div>
 </header>
@@ -477,6 +478,13 @@ $("download").onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   toast("Descargado. Ahora súbelo a GitHub (pasos abajo).");
 };
+$("ghPub").onclick=async()=>{
+  const empty=C.flatMap(c=>c.items).filter(i=>!i.n.trim()||!i.p);
+  if(empty.length){toast(`Hay ${empty.length} producto(s) sin nombre o sin precio. Complétalos o bórralos.`);return}
+  const n=C.reduce((a,c)=>a+c.items.length,0);
+  const ok=await GHPUB.publicar("productos.js",buildFile(),`Productos actualizados (${n})`,`${n} productos en ${C.length} categorías.`);
+  if(ok)$("status").textContent="✅ Publicado. Tus cambios ya están en la tienda.";
+};
 $("openFile").onclick=()=>$("jsFile").click();
 $("jsFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{
   try{const s=r.result;const t=JSON.parse(s.match(/window\.TIENDA\s*=\s*(\{[\s\S]*?\});\s*\n\s*window\.CATALOGO/)[1]);const c=JSON.parse(s.match(/window\.CATALOGO\s*=\s*(\[[\s\S]*\]);/)[1]);if(T.claveAdmin&&!t.claveAdmin)t.claveAdmin=T.claveAdmin;T=t;C=c;cur=null;save();renderStore();renderList();renderEditor();toast("Archivo abierto")}
@@ -596,5 +604,72 @@ loadInitial();renderStore();renderList();renderEditor();
 document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]");if(!a)return;const h=a.getAttribute("href");if(!/\.html/.test(h))return;
   const u=new URL(h,location.href);if(u.origin!==location.origin)return;u.searchParams.set("v",Date.now().toString(36));a.href=u.pathname+u.search+u.hash},true);
 </script>
+<!-- ⚡ Publicar directo en GitHub (sin copiar y pegar). El token se guarda solo en este navegador. -->
+<style>
+.ghbg{position:fixed;inset:0;background:rgba(6,10,22,.55);z-index:90}
+.ghm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;background:var(--surface,#fff);color:var(--ink,#141A24);border-radius:18px;padding:22px;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.ghm h2{margin:0;font-size:1.25rem}.ghm p,.ghm li{color:var(--muted,#5B6576);font-size:.92rem;margin:0}.ghm ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}.ghm li b{color:var(--ink,#141A24)}
+.ghm input{width:100%;padding:11px 12px;border:1.5px solid var(--line,#DFE3EA);border-radius:10px;background:var(--bg,#F3F5F8);color:inherit;font:500 .95rem ui-monospace,Menlo,monospace}
+.ghm .row{display:flex;gap:8px;flex-wrap:wrap}.ghm .msg{font-weight:700;font-size:.92rem}.ghm .msg.ok{color:var(--ok,#1E7F4E)}.ghm .msg.err{color:var(--sale,#C2361F)}
+.ghm .gb{border:0;border-radius:11px;padding:10px 15px;font-weight:700;cursor:pointer;background:var(--chip,#E8ECF2);color:var(--ink,#141A24);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.ghm .gb.main{background:var(--accent,#0E6BDB);color:#fff}.ghm .gb.ok{background:#1FAF5A;color:#fff}.ghm .gb.danger{background:transparent;border:1px solid var(--line,#DFE3EA);color:var(--sale,#C2361F)}
+.ghm .big{font:800 1.1rem var(--display,inherit);color:var(--ok,#1E7F4E)}
+.ghspin{display:inline-block;width:18px;height:18px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ghs .7s linear infinite;vertical-align:-4px;margin-right:8px}@keyframes ghs{to{transform:rotate(1turn)}}
+</style>
+<div class="ghbg" id="ghBg" hidden></div>
+<div class="ghm" id="ghM" hidden role="dialog" aria-modal="true" aria-labelledby="ghT"><h2 id="ghT">⚡ Publicar directo</h2><div id="ghB"></div></div>
+<script>
+(function(){
+  const GH={owner:"tiendadalacell",repo:"tiendadalacell.github.io",branch:"main"},K="dalacell-gh-token";
+  const $=id=>document.getElementById(id);
+  const tok=()=>{try{return localStorage.getItem(K)||""}catch(_){return""}};
+  const b64=t=>{const u=new TextEncoder().encode(t);let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+  const H=t=>({Authorization:"Bearer "+t,"X-GitHub-Api-Version":"2022-11-28"});
+  const url=p=>`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${p.split("/").map(encodeURIComponent).join("/")}`;
+  async function sha(p,t){const r=await fetch(url(p)+"?ref="+GH.branch+"&_="+Date.now(),{headers:{...H(t),Accept:"application/vnd.github.object"},cache:"no-store"});if(r.status===404)return null;if(!r.ok)throw err(r.status);return(await r.json()).sha}
+  function err(st){const e=new Error("gh");e.st=st;e.txt=st===401?"El token no sirve o se venció. Pega uno nuevo en ⚙️ GitHub.":st===403||st===404?"El token no tiene permiso para escribir en la tienda. Revisa que tenga Contents: Read and write en tiendadalacell.github.io.":st===409||st===422?"GitHub cambió mientras publicabas. Toca otra vez.":"GitHub no respondió ("+st+"). Revisa tu internet e inténtalo otra vez.";return e}
+  async function put(p,text,msg){const t=tok();if(!t){const e=new Error("sin-token");e.txt="Primero conecta GitHub.";throw e}
+    for(let i=0;i<2;i++){const s=await sha(p,t);const r=await fetch(url(p),{method:"PUT",headers:{...H(t),Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:msg,content:b64(text),branch:GH.branch,...(s?{sha:s}:{})})});
+      if(r.ok)return r.json();if((r.status===409||r.status===422)&&i===0)continue;throw err(r.status)}}
+  function abrir(t,html){$("ghT").textContent=t;$("ghB").innerHTML=html;$("ghM").hidden=$("ghBg").hidden=false}
+  function cerrar(){$("ghM").hidden=$("ghBg").hidden=true}
+  $("ghBg").onclick=cerrar;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ghM").hidden)cerrar()});
+  function config(despues){
+    const t=tok();
+    abrir("⚙️ Conectar GitHub (una sola vez)",`<p>Con esto, <b>⬆ Publicar</b> sube los cambios solo, sin copiar ni pegar. Se hace una vez en cada computadora o teléfono.</p>
+      <ol><li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><b>Crear token en GitHub</b></a> (entra con tu cuenta <b>facturasbrianyzaack-sys</b>).</li>
+      <li><b>Token name:</b> DALACELL · <b>Expiration:</b> 1 año (o “No expiration”).</li>
+      <li><b>Resource owner:</b> <b>tiendadalacell</b>.</li>
+      <li><b>Repository access:</b> Only select repositories → <b>tiendadalacell.github.io</b>.</li>
+      <li><b>Permissions → Repository permissions → Contents:</b> <b>Read and write</b>.</li>
+      <li>Toca <b>Generate token</b>, cópialo (empieza con <b>github_pat_</b>) y pégalo aquí:</li></ol>
+      <input id="ghTok" type="password" placeholder="github_pat_…" value="${t?"••••••••••••":""}" autocomplete="off" spellcheck="false" aria-label="Token de GitHub">
+      <p>🔒 Se guarda solo en este navegador. No lo compartas con nadie.</p>
+      <div class="msg" id="ghMsg"></div>
+      <div class="row"><button class="gb main" id="ghSave">Guardar y probar</button>${t?'<button class="gb danger" id="ghDel">Quitar de este navegador</button>':""}<button class="gb" id="ghX">Cerrar</button></div>`);
+    $("ghX").onclick=cerrar;
+    if(t)$("ghDel").onclick=()=>{try{localStorage.removeItem(K)}catch(_){}cerrar();window.dispatchEvent(new Event("gh-cambio"))};
+    $("ghTok").onfocus=e=>{if(e.target.value.startsWith("•"))e.target.value=""};
+    $("ghSave").onclick=async()=>{const v=$("ghTok").value.trim(),m=$("ghMsg");if(v.startsWith("•")){cerrar();return}if(!v){m.className="msg err";m.textContent="Pega el token.";return}
+      m.className="msg";m.innerHTML='<span class="ghspin"></span>Probando…';
+      try{const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`,{headers:{...H(v),Accept:"application/vnd.github+json"}});
+        if(!r.ok)throw err(r.status);const j=await r.json();if(j.permissions&&j.permissions.push===false)throw err(403);
+        await sha("index.html",v);try{localStorage.setItem(K,v)}catch(_){}m.className="msg ok";m.textContent="✅ Conectado. Ya puedes publicar con un toque.";window.dispatchEvent(new Event("gh-cambio"));
+        if(despues)setTimeout(()=>{cerrar();despues()},900)}
+      catch(e){m.className="msg err";m.textContent=e.txt||"No se pudo probar. Revisa tu internet."}};
+  }
+  // publicar con pantalla de progreso; devuelve true si quedó publicado
+  async function publicar(p,text,msg,detalle){
+    if(!tok()){return new Promise(ok=>config(async()=>ok(await publicar(p,text,msg,detalle))))}
+    abrir("⬆ Publicando…",`<p><span class="ghspin"></span>Subiendo <b>${p}</b> a GitHub…</p>`);
+    try{await put(p,text,msg);
+      abrir("✅ Publicado",`<p class="big">¡Listo! Ya está en GitHub.</p><p>${detalle||""} En 1 o 2 minutos se ve en la tienda.</p><div class="row"><button class="gb main" id="ghOk">Listo</button></div>`);$("ghOk").onclick=cerrar;return true}
+    catch(e){abrir("⚠ No se pudo publicar",`<p class="msg err">${e.txt||"Algo falló."}</p><div class="row"><button class="gb main" id="ghRe">Intentar otra vez</button><button class="gb" id="ghCfg">⚙️ GitHub</button><button class="gb" id="ghX2">Cerrar</button></div>`);
+      $("ghRe").onclick=()=>publicar(p,text,msg,detalle);$("ghCfg").onclick=()=>config();$("ghX2").onclick=cerrar;return false}}
+  window.GHPUB={tok,config,publicar,put,cerrar};
+})();
+</script>
+
 </body>
 </html>
+
