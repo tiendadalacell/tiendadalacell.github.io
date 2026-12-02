@@ -834,7 +834,7 @@ async function armarClientes(prog){
       cuentas[k.id]=await aesEnc(k.key,pay);
     }
     const maestro={sal:MSAL,d:await aesEnc(MK,DB,true)};
-    const out={v:1,iter:ITER,sal:DB.sal,actualizado:act,cuentas,maestro};
+    const out={v:1,iter:ITER,sal:DB.sal,actualizado:act,cuentas,maestro,clave:stored};
     const text=`// Cuentas de clientes de ${T.nombre||"DALACELL"} — generado el ${new Date().toLocaleString("es-CR")}.\n// Está cifrado: cada cliente solo puede abrir su cuenta con su código. Edítalo desde ${SITE}/admin-clientes.html\nwindow.CLIENTES = ${JSON.stringify(out)};\n`;
     return {act,text,maestro};
 }
@@ -1776,7 +1776,7 @@ async function guardarNube(manual){
   gCorriendo=true;
   const b=$("publish");b.disabled=true;b.innerHTML='<span class="ghspin"></span>Guardando…';setStatus("Guardando en la tienda…");
   try{const r=await armarClientes(()=>{});await GHPUB.put("clientes.js",r.text,`Guardado desde el administrador (${DB.clientes.length} cuentas, ${(DB.prest&&DB.prest.lista||[]).length} préstamos)`);
-    sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d:r.maestro.d,t:Date.parse(r.act),pub:r.act}));
+    sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d:r.maestro.d,t:Date.parse(r.act),pub:r.act,clave:stored}));
     gLastDB=snap;dirty=false;setStatus("✓ Guardado en la tienda "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"}));histGuardar("guardado",true);
     if(manual){toast("💾 Guardado. En 1 o 2 minutos se ve en la tienda.");autoCompu()}}
   catch(e){dirty=true;setStatus("⚠ No se guardó · toca 💾 Guardar");toast(e.txt||"No se pudo guardar. Revisa tu internet.")}
@@ -2092,7 +2092,7 @@ $("pend").onsubmit=e=>{e.preventDefault();cargarPend($("pCode").value,m=>{$("pEr
 // --- Entrar
 async function hashPw(t){const b=await crypto.subtle.digest("SHA-256",ENC.encode("dalacell·2026·"+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 const CLAVE_FIJA="5fb146a27e808f6fdc6c6d9d5cf36af381782740508dfef603bfc910565cc527";
-const stored=(T&&T.claveAdmin)||CLAVE_FIJA;
+let stored=(PUB&&PUB.clave)||(T&&T.claveAdmin)||CLAVE_FIJA;
 const readDraft=()=>{try{return JSON.parse(sget(localStorage,DRAFT)||"null")}catch(e){return null}};
 const pickSal=()=>(PUB&&PUB.maestro&&PUB.maestro.sal)||((readDraft()||{}).msal)||b64(rnd(16));
 async function start(raw){
@@ -2111,10 +2111,11 @@ $("gForm").onsubmit=async e=>{
   e.preventDefault();const er=m=>{$("gErr").textContent=m;$("gErr").hidden=false};$("gErr").hidden=true;
   if(!(window.crypto&&crypto.subtle))return er("Este navegador no sirve para esta página. Usa Chrome o Safari actualizados.");
   const p=$("gPass").value;
-  if(await hashPw(p)!==stored){$("gPass").value="";return er("Contraseña incorrecta. Intenta de nuevo.")}
+  const hp=await hashPw(p),drC=readDraft();let salNueva=null;
+  if(hp!==stored){if(drC&&drC.clave===hp&&drC.msal){salNueva=drC.msal}else{$("gPass").value="";return er("Contraseña incorrecta. Intenta de nuevo.")}}
   $("gBtn").disabled=true;$("gBtn").textContent="Abriendo…";
   try{
-    MSAL=pickSal();
+    MSAL=salNueva||pickSal();if(salNueva)stored=hp;
     const raw=await masterKeyRaw(p,MSAL);
     await start(raw);
     sset(sessionStorage,SKEY,JSON.stringify({s:MSAL,k:b64(raw)}));sset(sessionStorage,"dalacell-admin-abierto",await hashPw(p));$("gPass").value="";
@@ -2124,7 +2125,7 @@ $("gForm").onsubmit=async e=>{
 $("logout").onclick=()=>{try{sessionStorage.removeItem(SKEY);sessionStorage.removeItem("dalacell-admin-abierto")}catch(e){}location.reload()};
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 // Si ya entró en esta pestaña, no volver a pedir la contraseña
-(async()=>{try{const s=JSON.parse(sget(sessionStorage,SKEY)||"null");if(s&&s.s===pickSal()){MSAL=s.s;await start(unb64(s.k));return}}catch(e){}
+(async()=>{try{const s=JSON.parse(sget(sessionStorage,SKEY)||"null");const dr0=readDraft();if(s&&(s.s===pickSal()||(dr0&&dr0.clave&&dr0.msal===s.s))){MSAL=s.s;if(dr0&&dr0.msal===s.s&&dr0.clave)stored=dr0.clave;await start(unb64(s.k));return}}catch(e){}
   setTimeout(()=>$("gPass").focus(),50)})();
 })();
 </script>

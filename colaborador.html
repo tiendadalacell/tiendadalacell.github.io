@@ -15,7 +15,7 @@ textarea{min-height:90px;resize:vertical}
 .btn{border:0;border-radius:12px;padding:12px 16px;font:700 1rem Inter,sans-serif;cursor:pointer;background:#E8ECF2;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn.main{background:var(--accent);color:#fff}.btn.ok{background:var(--ok);color:#fff}.btn.small{padding:8px 12px;font-size:.88rem}.btn.danger{background:transparent;border:1px solid var(--line);color:var(--sale)}
 .btn:disabled{opacity:.55;cursor:default}.full{width:100%}
-.gate{min-height:100vh;display:grid;place-items:center;padding:16px}.gate .card{width:min(420px,100%);display:flex;flex-direction:column;gap:12px}
+.gate{min-height:100vh;display:grid;place-items:center;padding:16px}.gate .card{width:min(420px,100%);display:flex;flex-direction:column;gap:12px}.gate .card[hidden]{display:none!important}
 .err{color:var(--sale);font-weight:700;margin:0}.muted{color:var(--muted)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .tabs{display:flex;gap:6px;background:#E8ECF2;border-radius:14px;padding:4px;margin-bottom:14px}.tabs button{flex:1;border:0;background:transparent;border-radius:11px;padding:10px;font:700 .95rem Inter;cursor:pointer;color:var(--ink)}.tabs button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1)}
@@ -48,8 +48,26 @@ textarea{min-height:90px;resize:vertical}
   <div><label for="gP">Su clave</label><input id="gP" type="password" required></div>
   <label style="display:flex;gap:8px;align-items:center;text-transform:none;font-weight:500;letter-spacing:0"><input type="checkbox" id="gR" style="width:auto"> Recordarme en este teléfono</label>
   <p class="err" id="gE" hidden></p><button class="btn main full" id="gB">Entrar</button>
+  <button type="button" class="btn full" id="gReg">📝 Quiero ser colaborador</button>
   <a href="admin-clientes.html" class="muted" style="text-align:center;font-size:.9rem">🔒 Soy la administradora</a>
-</form></div>
+</form>
+<form class="card" id="rF" hidden autocomplete="off">
+  <h1>📝 Inscribirme</h1><p class="muted" style="margin:0">Haga su cuenta. DALACELL la revisa y, cuando la acepte, ya puede entrar con su nombre y su clave.</p>
+  <div><label for="rN">Su nombre</label><input id="rN" required maxlength="40" placeholder="Ej. ROSI"></div>
+  <div><label for="rT">Su teléfono (WhatsApp)</label><input id="rT" required inputmode="tel" placeholder="8888 8888"></div>
+  <div><label for="rP">Invente una clave</label><input id="rP" type="password" required minlength="4" placeholder="Mínimo 4 letras o números"></div>
+  <div><label for="rP2">Repita la clave</label><input id="rP2" type="password" required></div>
+  <p class="err" id="rE" hidden></p>
+  <button class="btn main full" id="rB">Crear mi solicitud</button>
+  <button type="button" class="btn full" id="rV">← Volver</button>
+</form>
+<div class="card" id="rOk" hidden>
+  <h1>✅ Solicitud lista</h1>
+  <p style="margin:0">Ahora toque <b>Enviar por WhatsApp</b> para mandársela a DALACELL. Cuando la acepten, entre con <b id="rOkN"></b> y la clave que inventó.</p>
+  <a class="btn ok full" id="rWa" target="_blank" rel="noopener">💬 Enviar por WhatsApp</a>
+  <p class="muted" style="margin:0;font-size:.85rem">Su clave no se envía: queda protegida en su solicitud.</p>
+  <button type="button" class="btn full" id="rFin">Listo, volver a entrar</button>
+</div></div>
 
 <div class="wrap" id="app" hidden>
   <div class="top"><div><h2 id="hola"></h2><p class="muted" style="margin:2px 0 0">Pedidos y consultas para DALACELL</p></div><button class="btn small" id="salir">Salir</button></div>
@@ -127,7 +145,21 @@ window.COLAB=(()=>{
   async function equipoPublico(){for(const u of[`colab/equipo.json?v=${Date.now()}`,`https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}/colab/equipo.json?v=${Date.now()}`]){
     try{const r=await fetch(u,{cache:"no-store"});if(r.ok)return await r.json()}catch(_){}}return{l:[]}}
   const nid=()=>Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,"");
-  return{GH,b64,unb64,rnd,imp,enc,dec,passKey,info,leer,escribir,cargar,cambiar,subirFoto,verFoto,achicar,equipoPublico,nid};
+  // --- Inscripción de colaboradores: la clave nunca viaja; solo una llave pública
+  const EC={name:"ECDH",namedCurve:"P-256"};
+  const ecdhPar=()=>crypto.subtle.generateKey(EC,true,["deriveKey"]);
+  async function compartida(priv,pubB64){const pub=await crypto.subtle.importKey("raw",unb64(pubB64),EC,false,[]);return crypto.subtle.deriveKey({name:"ECDH",public:pub},priv,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+  async function solicitud(n,tel,pass){const sal=b64(rnd(16)),pk=await passKey(pass,sal),kp=await ecdhPar();
+    const pub=b64(new Uint8Array(await crypto.subtle.exportKey("raw",kp.publicKey))),pr=b64(new Uint8Array(await crypto.subtle.exportKey("pkcs8",kp.privateKey)));
+    return{v:1,n,tel,sal,pub,ep:await enc(pk,{p:pr}),f:new Date().toISOString()}}
+  async function envolverSol(rpub,data){const kp=await ecdhPar();const key=await compartida(kp.privateKey,rpub);
+    return{apub:b64(new Uint8Array(await crypto.subtle.exportKey("raw",kp.publicKey))),w2:await enc(key,data)}}
+  // Abre la entrada de un colaborador con su clave (sirve para las dos formas)
+  async function abrir(c,pass){const pk=await passKey(pass,c.sal);if(c.w)return dec(pk,c.w);
+    const{p}=await dec(pk,c.ep);const priv=await crypto.subtle.importKey("pkcs8",unb64(p),EC,false,["deriveKey"]);return dec(await compartida(priv,c.apub),c.w2)}
+  const b64u=s=>b64(ENC.encode(s)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  const unb64u=s=>{s=String(s).replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return DEC.decode(unb64(s))};
+  return{GH,b64,unb64,rnd,imp,enc,dec,passKey,info,leer,escribir,cargar,cambiar,subirFoto,verFoto,achicar,equipoPublico,nid,solicitud,envolverSol,abrir,b64u,unb64u};
 })();
 
 </script>
@@ -141,16 +173,39 @@ const EST={nuevo:"🕓 Enviado",respondido:"💬 Respondido",listo:"✅ Resuelto
 const SK="dalacell-colab-sesion";
 let S=null,K=null,items=[],tipo="pedido",fotos=[];
 const sget=k=>{try{return sessionStorage.getItem(k)||localStorage.getItem(k)}catch(_){return null}};
-async function entrar(s){S=s;K=await C.imp(C.unb64(s.k));$("gate").hidden=true;$("app").hidden=false;$("hola").textContent="👋 Hola, "+s.n;cargar();setInterval(()=>{if(!document.hidden)cargar(true)},60000)}
+async function vigente(s){try{const eq=await C.equipoPublico();const l=eq.l||[];if(!l.length)return true;const e=l.find(x=>x.id===s.id);if(!e)return"Su acceso fue quitado. Hable con DALACELL.";if((e.u||0)!==(s.u||0))return"Su clave cambió. Entre con la clave nueva.";return true}catch(_){return true}}
+function cerrar(msg){try{sessionStorage.removeItem(SK);localStorage.removeItem(SK)}catch(_){}try{sessionStorage.setItem("dalacell-colab-msg",msg)}catch(_){}location.reload()}
+async function entrar(s){S=s;K=await C.imp(C.unb64(s.k));vigente(s).then(v=>{if(v!==true)cerrar(v)});$("gate").hidden=true;$("app").hidden=false;$("hola").textContent="👋 Hola, "+s.n;cargar();setInterval(()=>{if(!document.hidden)cargar(true)},60000)}
+// --- inscripción
+const TIENDA_WA="50670477013";
+const verR=k=>{$("gF").hidden=k!=="gF";$("rF").hidden=k!=="rF";$("rOk").hidden=k!=="rOk"};
+$("gReg").onclick=()=>{verR("rF");setTimeout(()=>$("rN").focus(),30)};
+$("rV").onclick=()=>verR("gF");$("rFin").onclick=()=>{verR("gF");location.hash="";location.reload()};
+$("rF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("rE").textContent=m;$("rE").hidden=!m};er("");
+  const n=$("rN").value.trim().toUpperCase(),tel=$("rT").value.trim(),p=$("rP").value;
+  if(n.length<2)return er("Escriba su nombre.");if(tel.replace(/\D/g,"").length<8)return er("Escriba su teléfono de 8 números.");if(p.length<4)return er("La clave debe tener mínimo 4 letras o números.");if(p!==$("rP2").value)return er("Las dos claves no son iguales.");
+  try{const eq=await C.equipoPublico();if((eq.l||[]).some(x=>x.n.toUpperCase()===n))return er("Ya hay un colaborador con ese nombre. Use otro (por ejemplo con su apellido).")}catch(_){}
+  $("rB").disabled=true;$("rB").textContent="Creando…";
+  try{const sol=await C.solicitud(n,tel,p);const link=location.origin+location.pathname.replace(/colaborador\.html$/,"")+"admin-clientes.html#solicitud="+C.b64u(JSON.stringify(sol));
+    const txt=`Hola DALACELL, soy ${n} (${tel}). Quiero ser colaborador.\nPara aceptarme abra este enlace:\n${link}`;
+    $("rWa").href="https://wa.me/"+TIENDA_WA+"?text="+encodeURIComponent(txt);$("rOkN").textContent=n;
+    try{localStorage.setItem("dalacell-colab-solicitud",JSON.stringify({n,f:sol.f}))}catch(_){}
+    ["rP","rP2"].forEach(k=>$(k).value="");verR("rOk")}
+  catch(_){er("No se pudo crear la solicitud. Use Chrome o Safari actualizados.")}
+  finally{$("rB").disabled=false;$("rB").textContent="Crear mi solicitud"}};
 // --- login
 (async()=>{
   try{const s=JSON.parse(sget(SK)||"null");if(s&&s.k&&s.t){await entrar(s);return}}catch(_){}
+  try{const m=sessionStorage.getItem("dalacell-colab-msg");if(m){sessionStorage.removeItem("dalacell-colab-msg");$("gE").textContent=m;$("gE").hidden=false}}catch(_){}
   const eq=await C.equipoPublico();const l=eq.l||[];
   $("gN").innerHTML=l.length?'<option value="">Elija su nombre</option>'+l.map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join(""):'<option value="">Todavía no hay colaboradores</option>';if(!l.length){$("gE").textContent="La administradora debe agregarlo primero en Pedidos → ⚙️ Colaboradores.";$("gE").hidden=false}
+  try{const pend=JSON.parse(localStorage.getItem("dalacell-colab-solicitud")||"null");if(pend){const c=l.find(x=>x.n.toUpperCase()===String(pend.n).toUpperCase());
+    if(c){$("gN").value=c.id;localStorage.removeItem("dalacell-colab-solicitud");$("gE").hidden=true}else{$("gE").textContent="Su solicitud ("+pend.n+") todavía no ha sido aceptada.";$("gE").hidden=false}}}catch(_){}
+  if(location.hash==="#registro")$("gReg").click();
   $("gF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("gE").textContent=m;$("gE").hidden=!m};er("");
     const c=l.find(x=>x.id===$("gN").value);if(!c)return er("Elija su nombre.");
     $("gB").disabled=true;$("gB").textContent="Entrando…";
-    try{const pk=await C.passKey($("gP").value,c.sal);const s=await C.dec(pk,c.w);if(!s.t)throw 0;
+    try{const s=await C.abrir(c,$("gP").value);if(!s.t)throw 0;s.u=c.u||0;
       const j=JSON.stringify(s);try{sessionStorage.setItem(SK,j);if($("gR").checked)localStorage.setItem(SK,j)}catch(_){}$("gP").value="";await entrar(s)}
     catch(_){er("Clave incorrecta.")}finally{$("gB").disabled=false;$("gB").textContent="Entrar"}};
 })();
