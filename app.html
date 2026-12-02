@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DALACELL Tienda</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Roboto,sans-serif;background:linear-gradient(160deg,#1278EB,#08347F);color:#fff;display:flex;flex-direction:column;align-items:center;padding:28px 18px 18px}
+img{width:132px;height:132px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.35);margin-top:10px}
+h1{margin:16px 0 2px;font-size:1.9rem;letter-spacing:.04em}p.s{margin:0 0 26px;color:#FFD34D;font-weight:800;letter-spacing:.3em;font-size:.95rem}
+a{display:flex;align-items:center;gap:14px;width:100%;max-width:420px;background:#fff;color:#141A24;text-decoration:none;border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+a:active{transform:scale(.98)}a .e{font-size:1.9rem;width:46px;text-align:center}a b{display:block;font-size:1.12rem}a small{color:#5B6576;font-size:.88rem}
+.pie{margin-top:auto;padding-top:18px;font-size:.78rem;opacity:.75;text-align:center}
+.inst{display:none;width:100%;max-width:420px;border:0;border-radius:18px;padding:16px;margin-bottom:14px;background:#FFD34D;color:#141A24;font:800 1.1rem system-ui;cursor:pointer}.ios{display:none;max-width:420px;background:rgba(255,255,255,.15);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:.92rem;line-height:1.4}
+.sin{display:none;background:#C2361F;color:#fff;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-weight:700;text-align:center;max-width:420px}
+</style><link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#0E6BDB"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</head><body>
+<img src="icono-512.png" alt="DALACELL Tienda">
+<h1>DALACELL</h1><p class="s">TIENDA</p>
+<button class="inst" id="inst">📲 Instalar la app en este celular</button><div class="ios" id="ios">📲 <b>Para instalarla en iPhone:</b> toque el botón <b>Compartir</b> (el cuadrito con la flecha ↑) y luego <b>"Agregar a pantalla de inicio"</b>.</div>
+<div class="sin" id="sin">📶 No hay internet. Conéctese para usar la tienda.</div>
+<a href="index.html"><span class="e">🛍️</span><span><b>Ver la tienda</b><small>Catálogo de productos y precios</small></span></a>
+<a href="admin-clientes.html"><span class="e">🔒</span><span><b>Administración</b><small>Clientes, cobros, préstamos y pedidos</small></span></a>
+<a href="colaborador.html"><span class="e">👥</span><span><b>Colaboradores</b><small>Pedidos, consultas y abonos</small></span></a>
+<div class="pie">Para volver a esta pantalla use el botón Atrás.</div>
+<script>function r(){document.getElementById("sin").style.display=navigator.onLine?"none":"block"}addEventListener("online",r);addEventListener("offline",r);r()
+let ev=null;const app=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;if(!app)document.getElementById("inst").style.display="block"});
+document.getElementById("inst").onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;document.getElementById("inst").style.display="none"};
+if(!app&&/iphone|ipad|ipod/i.test(navigator.userAgent))document.getElementById("ios").style.display="block";
+</script>
+</body></html>
