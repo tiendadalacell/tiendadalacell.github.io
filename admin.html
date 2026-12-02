@@ -166,7 +166,7 @@ body:not(.locked) .gate{display:none}
     <nav class="atabs" aria-label="Secciones"><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="#productos" id="tabProd" aria-current="page">📦 Productos</a><a href="#inventario" id="tabInv">🗃️ Inventario</a><a href="admin-clientes.html">👥 Clientes</a><a href="admin-clientes.html#pagos">💰 Pagos</a><a href="admin-clientes.html#cobros">📒 Cobros</a><a href="admin-clientes.html#pedidos">🛒 Pedidos</a></nav>
     <h1><span class="brandName">DALACELL</span> · Administrar productos<small id="status">Cambios guardados en este navegador</small></h1>
     <a class="btn ghost" href="catalogo.html" target="_blank" rel="noopener">Ver tienda</a>
-    <button class="btn main" id="ghPub">⚡ Publicar</button>
+    <button class="btn main" id="ghPub" style="background:#1FAF5A;color:#fff">💾 Guardar</button>
     <button class="btn ghost" id="download">⬇ Descargar productos.js</button>
     <button class="btn ghost" id="logout" title="Cerrar sesión">🔒 Salir</button>
   </div>
@@ -191,7 +191,7 @@ body:not(.locked) .gate{display:none}
 
 <main class="wrap">
   <div class="banner" id="passBanner" hidden style="background:var(--chip);color:var(--ink)">🔒 Tu contraseña todavía <b>no está publicada</b>. Toca <b>⬇ Descargar productos.js</b> y súbelo a GitHub para que se pida en cualquier computadora o celular.</div>
-  <div class="banner">Los cambios <b>no salen en la tienda</b> hasta que descargues <b>productos.js</b> y lo subas a GitHub. Abajo a la derecha están los pasos.</div>
+  <div class="banner" id="dlBanner">Los cambios <b>no salen en la tienda</b> hasta que descargues <b>productos.js</b> y lo subas a GitHub. Abajo a la derecha están los pasos.</div>
 
   <div class="cols">
     <div>
@@ -265,7 +265,7 @@ body:not(.locked) .gate{display:none}
         </div>
       </div>
 
-      <div class="panel">
+      <div class="panel" id="dlPanel">
         <h2>Publicar los cambios</h2>
         <ol class="steps">
           <li>Toca <b>⬇ Descargar productos.js</b> (arriba).</li>
@@ -314,9 +314,10 @@ let saveTimer;
 function save(){
   clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{
-    try{localStorage.setItem(KEY,JSON.stringify({T,C}));$("status").textContent="Tienes cambios sin publicar (guardados en este navegador)"}
+    try{localStorage.setItem(KEY,JSON.stringify({T,C}));if(!(window.GHPUB&&GHPUB.tok()&&autoOnP()))$("status").textContent="Tienes cambios sin publicar (guardados en este navegador)"}
     catch(e){$("status").textContent="⚠ Sin espacio para guardar el borrador: descarga productos.js pronto"}
   },300);
+  if(typeof programarP==="function")programarP();
 }
 const money=v=>(T.moneda||"₡")+Number(v||0).toLocaleString("en-US",{maximumFractionDigits:0});
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -478,13 +479,25 @@ $("download").onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   toast("Descargado. Ahora súbelo a GitHub (pasos abajo).");
 };
-$("ghPub").onclick=async()=>{
+// 💾 Guardar: sube productos.js a la tienda sin descargar ni pegar; también se guarda solo tras cada cambio
+let gT=null,gRun=false,gAgain=false,gLast=null;
+const cuerpoP=(t,c)=>"window.TIENDA = "+JSON.stringify(t,null,1)+";\nwindow.CATALOGO = "+JSON.stringify(c,null,1)+";\n";
+const autoOnP=()=>{try{return localStorage.getItem("dalacell-autoguardar")!=="0"}catch(_){return true}};
+async function guardarTienda(manual){
+  if(!(window.GHPUB&&GHPUB.tok())){GHPUB.config(()=>guardarTienda(true));return}
   const empty=C.flatMap(c=>c.items).filter(i=>!i.n.trim()||!i.p);
-  if(empty.length){toast(`Hay ${empty.length} producto(s) sin nombre o sin precio. Complétalos o bórralos.`);return}
-  const n=C.reduce((a,c)=>a+c.items.length,0);
-  const ok=await GHPUB.publicar("productos.js",buildFile(),`Productos actualizados (${n})`,`${n} productos en ${C.length} categorías.`);
-  if(ok)$("status").textContent="✅ Publicado. Tus cambios ya están en la tienda.";
-};
+  if(empty.length){$("status").textContent=`⚠ ${empty.length} producto(s) sin nombre o sin precio: complétalos y se guarda solo`;if(manual)toast(`Hay ${empty.length} producto(s) sin nombre o sin precio. Complétalos o bórralos.`);return}
+  clearTimeout(gT);if(gRun){gAgain=true;return}
+  if(gLast===null&&window.TIENDA)gLast=cuerpoP(window.TIENDA,window.CATALOGO||[]);const cuerpo=cuerpoP(T,C);if(!manual&&cuerpo===gLast){$("status").textContent="✓ Todo guardado en la tienda";return}
+  gRun=true;const b=$("ghPub");b.disabled=true;b.textContent="Guardando…";$("status").textContent="Guardando en la tienda…";
+  try{const n=C.reduce((a,c)=>a+c.items.length,0);await GHPUB.put("productos.js",buildFile(),`Productos guardados (${n})`);gLast=cuerpo;
+    $("status").textContent="✓ Guardado en la tienda "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})+" · se ve en 1 o 2 minutos";if(manual)toast("💾 Guardado en la tienda")}
+  catch(e){$("status").textContent="⚠ No se guardó · toca 💾 Guardar";toast(e.txt||"No se pudo guardar. Revisa tu internet.")}
+  finally{gRun=false;b.disabled=false;b.textContent="💾 Guardar";if(gAgain){gAgain=false;programarP()}}}
+function programarP(){if(!(window.GHPUB&&GHPUB.tok())||!autoOnP())return;clearTimeout(gT);gT=setTimeout(()=>guardarTienda(false),10000);$("status").textContent="● Se guarda solo en unos segundos…"}
+$("ghPub").onclick=()=>guardarTienda(true);
+function modoGuardar(){const t=window.GHPUB&&GHPUB.tok();$("dlBanner").hidden=!!t;$("dlPanel").hidden=!!t;$("download").classList.toggle("small",!!t);$("download").textContent=t?"⬇ Descargar":"⬇ Descargar productos.js"}
+window.addEventListener("gh-cambio",modoGuardar);window.addEventListener("load",modoGuardar);
 $("openFile").onclick=()=>$("jsFile").click();
 $("jsFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{
   try{const s=r.result;const t=JSON.parse(s.match(/window\.TIENDA\s*=\s*(\{[\s\S]*?\});\s*\n\s*window\.CATALOGO/)[1]);const c=JSON.parse(s.match(/window\.CATALOGO\s*=\s*(\[[\s\S]*\]);/)[1]);if(T.claveAdmin&&!t.claveAdmin)t.claveAdmin=T.claveAdmin;T=t;C=c;cur=null;save();renderStore();renderList();renderEditor();toast("Archivo abierto")}
@@ -606,9 +619,10 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
 </script>
 <!-- ⚡ Publicar directo en GitHub (sin copiar y pegar). El token se guarda solo en este navegador. -->
 <style>
+.ghbg[hidden],.ghm[hidden],#dlBanner[hidden],#dlPanel[hidden]{display:none!important}
 .ghbg{position:fixed;inset:0;background:rgba(6,10,22,.55);z-index:90}
-.ghm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;background:var(--surface,#fff);color:var(--ink,#141A24);border-radius:18px;padding:22px;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.ghm h2{margin:0;font-size:1.25rem}.ghm p,.ghm li{color:var(--muted,#5B6576);font-size:.92rem;margin:0}.ghm ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}.ghm li b{color:var(--ink,#141A24)}
+.ghm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;background:var(--surface,#fff);color:var(--ink,#141A24);border-radius:18px;padding:22px;width:min(430px,calc(100% - 24px));max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:8px;box-shadow:0 20px 60px rgba(0,0,0,.35);font-size:.9rem;padding:18px}
+.ghm h2{margin:0;font-size:1.05rem}.ghm p,.ghm li{color:var(--muted,#5B6576);font-size:.84rem;margin:0}.ghm ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}.ghm li b{color:var(--ink,#141A24)}
 .ghm input{width:100%;padding:11px 12px;border:1.5px solid var(--line,#DFE3EA);border-radius:10px;background:var(--bg,#F3F5F8);color:inherit;font:500 .95rem ui-monospace,Menlo,monospace}
 .ghm .row{display:flex;gap:8px;flex-wrap:wrap}.ghm .msg{font-weight:700;font-size:.92rem}.ghm .msg.ok{color:var(--ok,#1E7F4E)}.ghm .msg.err{color:var(--sale,#C2361F)}
 .ghm .gb{border:0;border-radius:11px;padding:10px 15px;font-weight:700;cursor:pointer;background:var(--chip,#E8ECF2);color:var(--ink,#141A24);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
@@ -617,7 +631,7 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
 .ghspin{display:inline-block;width:18px;height:18px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ghs .7s linear infinite;vertical-align:-4px;margin-right:8px}@keyframes ghs{to{transform:rotate(1turn)}}
 </style>
 <div class="ghbg" id="ghBg" hidden></div>
-<div class="ghm" id="ghM" hidden role="dialog" aria-modal="true" aria-labelledby="ghT"><h2 id="ghT">⚡ Publicar directo</h2><div id="ghB"></div></div>
+<div class="ghm" id="ghM" hidden role="dialog" aria-modal="true" aria-labelledby="ghT"><h2 id="ghT">Guardar</h2><div id="ghB"></div></div>
 <script>
 (function(){
   const GH={owner:"tiendadalacell",repo:"tiendadalacell.github.io",branch:"main"},K="dalacell-gh-token";
@@ -636,7 +650,7 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
   $("ghBg").onclick=cerrar;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ghM").hidden)cerrar()});
   function config(despues){
     const t=tok();
-    abrir("⚙️ Conectar GitHub (una sola vez)",`<p>Con esto, <b>⬆ Publicar</b> sube los cambios solo, sin copiar ni pegar. Se hace una vez en cada computadora o teléfono.</p>
+    abrir("🔑 Conectar (una sola vez)",`<p>Así <b>💾 Guardar</b> sube todo solo a la tienda. Se hace una vez en cada computadora o teléfono.</p>
       <ol><li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><b>Crear token en GitHub</b></a> (entra con tu cuenta <b>facturasbrianyzaack-sys</b>).</li>
       <li><b>Token name:</b> DALACELL · <b>Expiration:</b> 1 año (o “No expiration”).</li>
       <li><b>Resource owner:</b> <b>tiendadalacell</b>.</li>
@@ -672,4 +686,5 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
 
 </body>
 </html>
+
 
