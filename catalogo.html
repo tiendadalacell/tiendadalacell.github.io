@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="7";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="8";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL</title>
@@ -97,6 +97,7 @@ pre.ticket{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--lin
 .note{font-size:.82rem;color:var(--muted);margin:0}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:600;font-size:.88rem;z-index:40}
 @media (prefers-reduced-motion:no-preference){.drawer{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+.waq{display:flex;align-items:center;justify-content:center;gap:6px;background:#1FAF5A;color:#fff;border-radius:10px;padding:10px;font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -188,8 +189,8 @@ function card(i){
   return `<article class="prod"><div class="pic">${flag}${i.img?`<img src="${i.img}" alt="${i.n}" loading="lazy">`:svg(i.ic)}</div>
     <div class="name">${i.n}</div><p class="desc">${i.d}</p>
     ${i.t.includes("gratis")?`<span class="ship">Envío gratis</span>`:""}
-    <div class="pr"><span class="price">${money(i.p)}</span>${i.a?`<span class="old">${money(i.a)}</span>`:""}</div>
-    <div id="c-${i.id}">${ctl(i.id)}</div></article>`}
+    <div class="pr"><span class="price">${i.p?money(i.p):"Consultar precio"}</span>${i.a?`<span class="old">${money(i.a)}</span>`:""}</div>
+    ${i.p?`<div id="c-${i.id}">${ctl(i.id)}</div>`:`<a class="waq" target="_blank" rel="noopener" href="https://wa.me/${String(TIENDA.whatsapp||"50670477013").replace(/\D/g,"")}?text=${encodeURIComponent("Hola, ¿qué precio tiene "+i.n+"?")}">💬 Consultar precio</a>`}</article>`}
 function render(){
   const q=$("q").value.trim().toLowerCase(); let html="";
   for(const c of CATALOGO){

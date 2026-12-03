@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="index.html",V="7";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="index.html",V="8";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DALACELL</title>
@@ -364,7 +364,7 @@ footer a{color:var(--muted)}
 
   // Escenario del hero: 3 productos reales (con foto primero)
   const hero=[...all.filter(i=>i.img),...all.filter(i=>!i.img)].slice(0,3);
-  document.getElementById("stage").insertAdjacentHTML("afterbegin",hero.map((i,k)=>`<a class="card c${[2,1,3][k]}" href="catalogo.html" aria-label="${esc(i.n)}">${i.img?`<img src="${i.img}" alt="${esc(i.n)}">`:svg(i.ic)}${i.t.includes("nuevo")?'<span class="new">Nuevo</span>':""}<span class="tag">${money(i.p)}</span></a>`).join(""));
+  document.getElementById("stage").insertAdjacentHTML("afterbegin",hero.map((i,k)=>`<a class="card c${[2,1,3][k]}" href="catalogo.html" aria-label="${esc(i.n)}">${i.img?`<img src="${i.img}" alt="${esc(i.n)}">`:svg(i.ic)}${i.t.includes("nuevo")?'<span class="new">Nuevo</span>':""}<span class="tag">${i.p?money(i.p):"Consultar"}</span></a>`).join(""));
 
   // Cinta con lo que vende la tienda
   // Categorías reales de la tienda (con la foto de su primer producto)
@@ -377,9 +377,11 @@ footer a{color:var(--muted)}
   document.getElementById("track").innerHTML=once+once+once+once;
 
   // Recién llegados / ofertas
-  let pick=all.filter(i=>i.t.includes("oferta")&&i.a);
-  if(pick.length<4) pick=pick.concat(all.filter(i=>!pick.includes(i))).slice(0,4); else pick=pick.slice(0,4);
-  document.getElementById("ofertasGrid").innerHTML=pick.map(i=>`<a class="prod" href="catalogo.html"><div class="pic">${i.a?`<span class="flag">-${Math.round((1-i.p/i.a)*100)}%</span>`:""}${i.img?`<img src="${i.img}" alt="${esc(i.n)}" loading="lazy">`:svg(i.ic)}</div><span class="c">${esc(i.cat)}</span><span class="n">${esc(i.n)}</span><div class="pr"><span class="price">${money(i.p)}</span>${i.a?`<span class="old">${money(i.a)}</span>`:""}</div></a>`).join("");
+  // Un poco de cada categoría (primero ofertas y con foto), hasta 8
+  let pick=all.filter(i=>i.t.includes("oferta")&&i.a).slice(0,8);
+  const porCat=C.map(c=>(c.items||[]).map(i=>all.find(x=>x.id===i.id)).filter(i=>i&&i.img&&!pick.includes(i)));
+  for(let r=0;pick.length<8&&porCat.some(l=>l[r]);r++)porCat.forEach(l=>{if(l[r]&&pick.length<8)pick.push(l[r])});
+  document.getElementById("ofertasGrid").innerHTML=pick.map(i=>`<a class="prod" href="catalogo.html"><div class="pic">${i.a?`<span class="flag">-${Math.round((1-i.p/i.a)*100)}%</span>`:""}${i.img?`<img src="${i.img}" alt="${esc(i.n)}" loading="lazy">`:svg(i.ic)}</div><span class="c">${esc(i.cat)}</span><span class="n">${esc(i.n)}</span><div class="pr"><span class="price">${i.p?money(i.p):"Consultar"}</span>${i.a?`<span class="old">${money(i.a)}</span>`:""}</div></a>`).join("");
 
   if(T.whatsapp){document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{a.href=a.href.replace(/wa\.me\/\d+/,"wa.me/"+T.whatsapp)})}
   if(T.telefonoVisible) document.getElementById("telVis").textContent=T.telefonoVisible;
@@ -412,7 +414,7 @@ document.getElementById("y").textContent=d.getFullYear();
     return all.map(i=>{const w=ws([i.n,i.d,i.cat].join(" ")),wn=ws(i.n);if(!qw.every(x=>w.some(y=>y.startsWith(x))))return null;return{i,s:qw.filter(x=>wn.some(y=>y.startsWith(x))).length*2+(wn[0]&&wn[0].startsWith(qw[0])?1:0)}}).filter(Boolean).sort((a,b)=>b.s-a.s).map(o=>o.i)}
   function pintar(){const q=$("hsQ").value.trim(),L=$("hsL");if(!q){L.hidden=true;return}
     res=buscar(q).slice(0,8);sel=-1;const cats=C.filter(c=>ws(c.cat).some(w=>ws(q).every(x=>w.startsWith(x))));
-    L.innerHTML=(res.length?res.map((i,k)=>`<a href="catalogo.html?q=${encodeURIComponent(i.n)}" role="option" data-k="${k}"><span class="th">${i.img?`<img src="${i.img}" alt="">`:(window.svg?window.svg(i.ic||"chip"):"")}</span><span class="tx"><b>${mark(i.n,q)}</b><small>${esc(i.cat)}</small></span><span class="pz">${money(i.p)}</span></a>`).join(""):`<div class="no">No encontramos “${esc(q)}”. <a href="https://wa.me/${T.whatsapp||"50670477013"}?text=${encodeURIComponent("Hola DALACELL, ¿tienen "+q+"?")}" target="_blank" rel="noopener" style="display:inline;padding:0;border:0;color:#1FAF5A;font-weight:700">Pregúntanos por WhatsApp</a></div>`)
+    L.innerHTML=(res.length?res.map((i,k)=>`<a href="catalogo.html?q=${encodeURIComponent(i.n)}" role="option" data-k="${k}"><span class="th">${i.img?`<img src="${i.img}" alt="">`:(window.svg?window.svg(i.ic||"chip"):"")}</span><span class="tx"><b>${mark(i.n,q)}</b><small>${esc(i.cat)}</small></span><span class="pz">${i.p?money(i.p):"Consultar"}</span></a>`).join(""):`<div class="no">No encontramos “${esc(q)}”. <a href="https://wa.me/${T.whatsapp||"50670477013"}?text=${encodeURIComponent("Hola DALACELL, ¿tienen "+q+"?")}" target="_blank" rel="noopener" style="display:inline;padding:0;border:0;color:#1FAF5A;font-weight:700">Pregúntanos por WhatsApp</a></div>`)
       +cats.map(c=>`<a class="all" href="catalogo.html#${encodeURIComponent(c.cat)}">Ver todo en ${esc(c.cat)} →</a>`).join("")
       +(res.length?`<a class="all" href="catalogo.html?q=${encodeURIComponent(q)}">Ver todos los resultados de “${esc(q)}” →</a>`:"");
     L.hidden=false}
