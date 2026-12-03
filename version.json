@@ -1,9 +1,9 @@
 {
- "v": "2026-12-03-56",
- "notas": "Cobros: cancelar cuentas también desde la ficha del cliente.",
+ "v": "2026-12-03-57",
+ "notas": "Claves y contraseña solo desde el Panel.",
  "paginas": {
   "acceder.html": "15",
-  "admin-clientes.html": "36",
+  "admin-clientes.html": "37",
   "admin.html": "35",
   "app.html": "24",
   "aprobar.html": "3",
