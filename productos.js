@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 2/12/2026, 6:02:25 p. m.
+// Archivo generado por admin.html — 2/12/2026, 6:05:48 p. m.
 window.TIENDA = {
  "nombre": "DALACELL",
  "whatsapp": "50670477013",
@@ -127,7 +127,12 @@ window.CATALOGO = [
  {
   "cat": "Nueva categoría",
   "items": []
+ },
+ {
+  "cat": "Nueva categoría",
+  "items": []
  }
 ];
+window.PRODUCTOS_ACT = "2026-12-03T00:05:48.055Z";
 // Los productos sin nombre o sin precio se guardan, pero no salen en la tienda hasta completarlos
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&+i.p>0})})}).filter(function(c){return c.items.length});
