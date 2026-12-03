@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="12";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="14";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -209,6 +209,17 @@ body:not(.locked) .gate{display:none}
 .abulk[hidden]{display:none!important}.abulk select{width:auto}.afil select{width:auto!important;flex:0 0 auto}.afil input[type=search]{width:auto!important}.abulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#FFF4D6;border:1px solid #F2C94C;border-radius:12px;padding:8px 12px;margin-bottom:10px}
 .atbl th.ord{cursor:pointer;white-space:nowrap}.atbl th.ord:hover{color:var(--accent)}.atbl tr.ya td{background:#F3FBF6}.atbl td{white-space:nowrap}.atbl .iin{min-width:200px}
 .ist.nc{background:#F2F4F7;color:#5B6576}
+
+/* agregar con fotos */
+.iaf{flex-basis:100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}.iaf small{color:var(--muted)}
+#iaLote{flex-basis:100%}.ialh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#EEF5FF;border:1px solid #CFE0FA;border-radius:12px;padding:10px 12px;margin:8px 0}
+.iagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.iacard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.iaimg{position:relative;aspect-ratio:1;border-radius:9px;overflow:hidden;background:var(--tile)}.iaimg img{width:100%;height:100%;object-fit:cover}
+.iaimg span{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;font:700 .72rem var(--body);padding:1px 6px}
+.iax{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(194,54,31,.9);color:#fff;font-weight:800;cursor:pointer}
+.iacard input{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:8px;font-size:.88rem}
+.iadd #iaN{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface)}
 </style>
 </head>
 <body class="locked">
@@ -373,7 +384,9 @@ body:not(.locked) .gate{display:none}
       <div><label for="iaC">Categoría</label><select id="iaC"></select></div>
       <div><label for="iaP">Precio</label><input id="iaP" type="number" min="0" inputmode="numeric" placeholder="25000"></div>
       <div><label for="iaS">Existencias</label><input id="iaS" type="number" min="0" inputmode="numeric" placeholder="5"></div>
-      <button class="btn main" style="flex:0 0 auto">Agregar</button></form>
+      <button class="btn main" style="flex:0 0 auto">Agregar</button>
+      <div class="iaf"><button type="button" class="btn act" id="iaFotosB">📷 Agregar con fotos (hasta 50 de una vez)</button><input type="file" id="iaFotos" accept="image/*" multiple hidden><small>Se agregan en la categoría que elija arriba. Escriba el nombre y el precio de cada una.</small></div>
+      <div id="iaLote" hidden></div></form>
     <div class="panel"><div class="iscroll"><table class="itbl" id="iTbl"></table></div>
       <p class="inote">Escribe las existencias directo en la tabla. Los cambios se guardan aquí; para que salgan en la tienda, descarga y sube <b>productos.js</b> como siempre.</p></div>
     <div class="panel"><h2 style="margin-bottom:8px">Por categoría</h2><div class="iscroll"><table class="itbl" id="iCats"></table></div></div>
@@ -645,6 +658,29 @@ function iRender(){
 }
 $("iQ").oninput=iRender;$("iCat").onchange=iRender;
 function iaCats(){const v=$("iaC").value;$("iaC").innerHTML=C.map((cc,ci)=>`<option value="${ci}">${esc(cc.cat)}</option>`).join("")+`<option value="nueva">➕ Categoría nueva…</option>`;if(v&&v!=="nueva"&&+v<C.length)$("iaC").value=v}
+// --- Agregar muchos productos con fotos de una vez (hasta 50)
+let iaL=[];
+$("iaFotosB").onclick=()=>$("iaFotos").click();
+$("iaFotos").onchange=async e=>{let fs=[...e.target.files];e.target.value="";if(!fs.length)return;
+  const libres=50-iaL.length;if(fs.length>libres){toast(`Se pueden ${libres} fotos más (máximo 50 por vez).`);fs=fs.slice(0,libres)}if(!fs.length)return;
+  const b=$("iaFotosB");b.disabled=true;
+  for(let k=0;k<fs.length;k++){b.textContent=`Preparando foto ${k+1} de ${fs.length}…`;try{iaL.push({img:await fotoA(fs[k],800,.72),n:"",p:""})}catch(_){}}
+  b.disabled=false;b.textContent="📷 Agregar con fotos (hasta 50 de una vez)";iaPinta();setTimeout(()=>{const x=$("iaLote").querySelector("input");if(x)x.focus()},50)};
+function iaPinta(){const el=$("iaLote");el.hidden=!iaL.length;if(!iaL.length){el.innerHTML="";return}
+  const cat=$("iaC").value==="nueva"?"(categoría nueva)":(C[+$("iaC").value]||{}).cat||"";
+  el.innerHTML=`<div class="ialh"><b>${iaL.length} foto${iaL.length===1?"":"s"}</b> para <b>${esc(cat)}</b> · escriba nombre y precio<span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn act small" id="iaMas">＋ Más fotos</button><button type="button" class="btn danger small" id="iaNo">Cancelar</button><button type="button" class="btn main" id="iaSi">✅ Agregar ${iaL.length} producto${iaL.length===1?"":"s"}</button></span></div>
+  <div class="iagrid">${iaL.map((x,k)=>`<div class="iacard"><div class="iaimg"><img src="${x.img}" alt=""><button type="button" class="iax" data-iax="${k}" aria-label="Quitar">×</button><span>${k+1}</span></div><input data-ian="${k}" value="${esc(x.n)}" placeholder="Nombre *" aria-label="Nombre ${k+1}"><input data-iap="${k}" type="number" min="0" step="100" inputmode="numeric" value="${x.p}" placeholder="₡ Precio" aria-label="Precio ${k+1}"></div>`).join("")}</div>`}
+$("iaLote").addEventListener("input",e=>{const t=e.target;if(t.dataset.ian!==undefined)iaL[+t.dataset.ian].n=t.value;if(t.dataset.iap!==undefined)iaL[+t.dataset.iap].p=t.value});
+$("iaLote").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input")){e.preventDefault();const all=[...$("iaLote").querySelectorAll("input")];const i=all.indexOf(e.target);if(all[i+1])all[i+1].focus()}});
+$("iaLote").addEventListener("click",e=>{const t=e.target;
+  if(t.dataset.iax!==undefined){iaL.splice(+t.dataset.iax,1);iaPinta();return}
+  if(t.id==="iaMas"){$("iaFotos").click();return}
+  if(t.id==="iaNo"){if(confirm("¿Descartar estas fotos?")){iaL=[];iaPinta()}return}
+  if(t.id==="iaSi"){let ci=$("iaC").value;if(ci==="nueva"||ci===""){const nc=prompt("Nombre de la categoría nueva:");if(!nc||!nc.trim())return;C.push({cat:nc.trim(),items:[]});ci=C.length-1}ci=+ci;
+    const sin=iaL.filter(x=>!x.n.trim()).length;if(sin&&!confirm(`${sin} foto(s) no tienen nombre. Se guardan, pero no salen en la tienda hasta ponerles nombre. ¿Seguir?`))return;
+    [...iaL].reverse().forEach(x=>C[ci].items.unshift({id:newId(),n:x.n.trim(),d:"",p:Math.max(0,parseInt(x.p)||0),t:["nuevo"],ic:"chip",img:x.img}));
+    const n=iaL.length;iaL=[];iaPinta();save();renderList();iRender();toast(`✅ ${n} productos agregados en ${C[ci].cat}. Toque 💾 Guardar y luego 🚀 Publicar.`)}});
+$("iaC").addEventListener("change",()=>{if(iaL.length)iaPinta()});
 $("iAddF").onsubmit=e=>{e.preventDefault();const n=$("iaN").value.trim();if(!n){toast("Escriba el nombre del producto");$("iaN").focus();return}
   let ci=$("iaC").value;if(ci==="nueva"||ci===""){const nc=prompt("Nombre de la categoría nueva:");if(!nc||!nc.trim())return;C.push({cat:nc.trim(),items:[]});ci=C.length-1}ci=+ci;
   const it={id:newId(),n,d:"",p:Math.max(0,parseInt($("iaP").value)||0),t:[],ic:"chip"};const st=$("iaS").value;if(st!=="")it.s=Math.max(0,parseInt(st)||0);
@@ -804,6 +840,7 @@ renderStore();renderList();renderEditor();
     $("gConfirmBox").hidden=false;$("gPass").autocomplete="new-password";$("gBtn").textContent="Guardar contraseña y entrar";
     $("gForm").querySelector(".gforgot").hidden=true;
   }else if(get(sessionStorage,SK)===stored){open()}
+  else{try{const rr=JSON.parse(localStorage.getItem("dalacell-recordar")||"null");if(rr&&rr.h===stored){set(sessionStorage,SK,rr.h);set(sessionStorage,"dalacell-clientes-llave",JSON.stringify({s:rr.s,k:rr.k}));open()}else location.replace("entrar.html?ir="+encodeURIComponent("admin.html"+location.hash))}catch(_){}}
   $("gShow").onchange=e=>{$("gPass").type=$("gPass2").type=e.target.checked?"text":"password"};
   $("gForm").onsubmit=async e=>{
     e.preventDefault();$("gErr").hidden=true;
@@ -834,7 +871,7 @@ renderStore();renderList();renderEditor();
       set(sessionStorage,"dalacell-clientes-llave",JSON.stringify({s:C.maestro.sal,k:btoa(b)}));
     }catch(e){}
   }
-  $("logout").onclick=()=>{try{sessionStorage.removeItem(SK);sessionStorage.removeItem("dalacell-clientes-llave")}catch(e){}location.reload()};
+  $("logout").onclick=()=>{try{sessionStorage.removeItem(SK);sessionStorage.removeItem("dalacell-clientes-llave");localStorage.removeItem("dalacell-recordar")}catch(e){}location.href="entrar.html"};
   if(document.body.classList.contains("locked"))setTimeout(()=>$("gPass").focus(),50);
 })();
 </script>

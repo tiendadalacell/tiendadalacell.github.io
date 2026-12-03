@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="entrar.html",V="14";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Entrar · DALACELL</title>
+<link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#0B3E86"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:24px 16px;font-family:Inter,system-ui,sans-serif;color:#141A24;
+  background:radial-gradient(800px 500px at 90% 0%,rgba(95,208,255,.3),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(255,90,54,.25),transparent 60%),linear-gradient(160deg,#07214D,#0B3E86 55%,#0E6BDB)}
+.box{width:min(420px,100%);background:#fff;border-radius:26px;padding:30px 26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:14px}
+.logo{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:4px}.logo b{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#0E6BDB,#0B3E86);color:#fff;display:grid;place-items:center;font:800 1.8rem Sora;box-shadow:0 10px 24px -8px rgba(14,107,219,.7)}
+.logo span{font:800 1.5rem Sora;letter-spacing:.04em}.logo small{display:block;font:700 .66rem Inter;letter-spacing:.3em;color:#FF5A36}
+h1{margin:0;font:800 1.35rem Sora;text-align:center}p{margin:0}.sub{color:#5B6576;text-align:center;font-size:.92rem}
+label{font-weight:700;font-size:.85rem;color:#3B4556}
+.pw{position:relative}.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:1.1rem;cursor:pointer}
+input[type=password],input[type=text]{width:100%;padding:13px 14px;border:1.5px solid #DFE3EA;border-radius:12px;font:500 1.05rem Inter;outline:0}
+input:focus{border-color:#0E6BDB;box-shadow:0 0 0 3px rgba(14,107,219,.15)}
+.chk{display:flex;gap:9px;align-items:flex-start;font-weight:600;font-size:.92rem}.chk input{width:18px;height:18px;margin-top:1px}.chk small{display:block;color:#5B6576;font-weight:500}
+.btn{border:0;border-radius:12px;padding:14px;font:800 1rem Inter;cursor:pointer;background:linear-gradient(135deg,#FF5A36,#FF7A3C);color:#fff;box-shadow:0 10px 22px -10px rgba(255,90,54,.8)}
+.btn:disabled{opacity:.6}
+.link{background:none;border:0;color:#0E6BDB;font:700 .92rem Inter;cursor:pointer;text-decoration:underline;padding:0}
+.err{background:#FDECEA;color:#B42318;border-radius:10px;padding:10px 12px;font-weight:600;font-size:.9rem}
+.ok{background:#E9F8EF;color:#16733F;border-radius:10px;padding:12px;font-weight:600;font-size:.92rem;text-align:center}
+.ok b{display:block;font:800 1.4rem ui-monospace,Menlo,monospace;margin-top:6px;letter-spacing:.04em;color:#141A24}
+.pie{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #EEF1F5;padding-top:12px;font-size:.9rem}.pie a{color:#5B6576;text-decoration:none;font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<script>document.write('<script src="clientes.js?v='+Date.now()+'"><\/script><script src="tienda-productos.js?v='+Date.now()+'"><\/script>')</script>
+
+<form class="box" id="fE" autocomplete="on">
+  <div class="logo"><b>D</b><span>DALACELL<small>ADMINISTRACIÓN</small></span></div>
+  <h1>🔒 Entrar</h1>
+  <p class="sub">Una sola vez y entra a Panel, Productos, Clientes, Cobros y Pedidos.</p>
+  <input type="text" name="username" autocomplete="username" value="admin" hidden>
+  <label for="p">Contraseña</label>
+  <div class="pw"><input type="password" id="p" autocomplete="current-password" required><button type="button" id="ojo" aria-label="Mostrar contraseña">👁</button></div>
+  <label class="chk"><input type="checkbox" id="rec"><span>Mantener la sesión abierta en este aparato<small>Solo en su celular o compu personal. Con ⏻ Salir se cierra.</small></span></label>
+  <p class="err" id="e" hidden></p>
+  <button class="btn" id="b">Entrar</button>
+  <button type="button" class="link" id="olv">¿Olvidó su contraseña?</button>
+  <div class="pie"><a href="colaborador.html">👥 Soy colaborador</a><a href="index.html">🛍️ Ver la tienda</a></div>
+</form>
+
+<form class="box" id="fR" hidden autocomplete="off">
+  <div class="logo"><b>D</b><span>DALACELL<small>ADMINISTRACIÓN</small></span></div>
+  <h1>🆘 Olvidé mi contraseña</h1>
+  <p class="sub">Escriba el <b>código de rescate</b> que se mandó a su WhatsApp (XXXX-XXXX-XXXX).</p>
+  <input type="text" id="c" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.06em">
+  <p class="err" id="re" hidden></p>
+  <div class="ok" id="ro" hidden></div>
+  <button class="btn" id="rb">Recuperar</button>
+  <p class="sub" id="sinR" hidden>Todavía no hay código de rescate. Créelo en Clientes → 🔑 Contraseña → 🆘 Crear mi código de rescate.</p>
+  <button type="button" class="link" id="vol">← Volver</button>
+</form>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)},ENC=new TextEncoder(),DEC=new TextDecoder();
+  var PUB=window.CLIENTES||null,T=window.TIENDA||{};
+  var CLAVE_FIJA="5fb146a27e808f6fdc6c6d9d5cf36af381782740508dfef603bfc910565cc527";
+  var stored=(PUB&&PUB.clave)||(T&&T.claveAdmin)||CLAVE_FIJA;
+  var ir=new URLSearchParams(location.search).get("ir")||"panel.html";if(!/^[a-z0-9-]+\.html(#[\w-]*)?$/i.test(ir))ir="panel.html";
+  var unb64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
+  var b64=function(u){var s="";u.forEach(function(x){s+=String.fromCharCode(x)});return btoa(s)};
+  async function hash(t){var b=await crypto.subtle.digest("SHA-256",ENC.encode("dalacell·2026·"+t));return[].map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0")}).join("")}
+  async function pb(txt,sal,it){var base=await crypto.subtle.importKey("raw",ENC.encode(txt),"PBKDF2",false,["deriveBits"]);return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(sal),iterations:it||200000,hash:"SHA-256"},base,256))}
+  async function dec(raw,s){var key=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);var z=s.indexOf("z.")===0;if(z)s=s.slice(2);var p=s.split(".");
+    var pt=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(p[0])},key,unb64(p[1])));if(z)pt=new Uint8Array(await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());return JSON.parse(DEC.decode(pt))}
+  var ya=null;try{ya=JSON.parse(localStorage.getItem("dalacell-recordar")||"null")}catch(_){}
+  if((ya&&ya.h===stored)||sessionStorage.getItem("dalacell-admin-abierto")===stored){if(ya&&ya.h===stored){sessionStorage.setItem("dalacell-admin-abierto",ya.h);sessionStorage.setItem("dalacell-clientes-llave",JSON.stringify({s:ya.s,k:ya.k}))}location.replace(ir);return}
+  try{localStorage.setItem("dalacell-modo-entrada","adm")}catch(_){}
+  $("ojo").onclick=function(){$("p").type=$("p").type==="password"?"text":"password"};
+  async function entrar(p,recordar){var h=await hash(p);if(h!==stored)return false;
+    var k="";if(PUB&&PUB.maestro&&PUB.maestro.sal)k=b64(await pb("dalacell-dueno:"+p,PUB.maestro.sal));
+    sessionStorage.setItem("dalacell-admin-abierto",h);if(k)sessionStorage.setItem("dalacell-clientes-llave",JSON.stringify({s:PUB.maestro.sal,k:k}));
+    if(recordar)localStorage.setItem("dalacell-recordar",JSON.stringify({h:h,s:PUB&&PUB.maestro?PUB.maestro.sal:"",k:k}));else localStorage.removeItem("dalacell-recordar");
+    return true}
+  $("fE").onsubmit=async function(e){e.preventDefault();$("e").hidden=true;$("b").disabled=true;$("b").textContent="Abriendo…";
+    try{if(await entrar($("p").value,$("rec").checked)){location.replace(ir);return}$("e").textContent="Contraseña incorrecta.";$("e").hidden=false;$("p").value="";$("p").focus()}
+    catch(_){$("e").textContent="No se pudo entrar. Use Chrome o Safari actualizados.";$("e").hidden=false}
+    $("b").disabled=false;$("b").textContent="Entrar"};
+  $("olv").onclick=function(){$("fE").hidden=true;$("fR").hidden=false;$("sinR").hidden=!!(PUB&&PUB.resc);$("c").focus()};
+  $("vol").onclick=function(){$("fR").hidden=true;$("fE").hidden=false};
+  var recuperada="";
+  $("fR").onsubmit=async function(e){e.preventDefault();$("re").hidden=true;
+    if(recuperada){$("rb").disabled=true;await entrar(recuperada,false);location.replace("admin-clientes.html#clientes");return}
+    var R=PUB&&PUB.resc;if(!R){$("sinR").hidden=false;return}
+    var code=$("c").value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length!==12){$("re").textContent="El código tiene 12 letras y números.";$("re").hidden=false;return}
+    $("rb").disabled=true;$("rb").textContent="Revisando…";
+    try{var r=await dec(await pb("dalacell-rescate:"+code,R.s),R.w1);var p=(await dec(unb64(r.r),R.w2)).p;recuperada=p;
+      $("ro").innerHTML="✅ Su contraseña es:<b>"+p.replace(/[&<>]/g,"")+"</b><small>Anótela. Si quiere otra, cámbiela en Clientes → 🔑 Contraseña.</small>";$("ro").hidden=false;$("rb").textContent="Entrar ahora"}
+    catch(_){$("re").textContent="El código de rescate no es correcto.";$("re").hidden=false;$("rb").textContent="Recuperar"}
+    $("rb").disabled=false};
+  setTimeout(function(){$("p").focus()},60);
+})();
+</script>
+</body>
+</html>
