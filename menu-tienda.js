@@ -9,7 +9,8 @@
   var ico=function(n){for(var i=0;i<ICO.length;i++)if(ICO[i][0].test(n))return ICO[i][1];return"🛍️"};
   var cats=C.filter(function(c){return(c.items||[]).length});
   var css='\
-.dlx{position:sticky;top:0;z-index:60;font-family:Inter,system-ui,-apple-system,sans-serif}\
+@media (min-width:721px){.dlx{position:sticky;top:0}}\
+.dlx{position:relative;z-index:60;font-family:Inter,system-ui,-apple-system,sans-serif}\
 .dlx a{text-decoration:none}\
 .dlx-w{max-width:1240px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:14px}\
 .dlx-top{background:#08285A;color:#DDE8FF;font-size:.82rem}.dlx-top .dlx-w{min-height:34px;justify-content:space-between;flex-wrap:wrap}\

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="8";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="9";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL</title>
@@ -98,6 +98,21 @@ pre.ticket{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--lin
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:600;font-size:.88rem;z-index:40}
 @media (prefers-reduced-motion:no-preference){.drawer{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
 .waq{display:flex;align-items:center;justify-content:center;gap:6px;background:#1FAF5A;color:#fff;border-radius:10px;padding:10px;font-weight:700;text-decoration:none}
+
+/* catálogo con lista de categorías a la izquierda (como tiendas grandes) */
+@media (min-width:1000px){
+  .catlay{display:grid;grid-template-columns:270px 1fr;gap:0;max-width:1240px;margin:0 auto;align-items:start}
+  .cmain .wrap{max-width:none}
+  .cside{position:sticky;top:111px;background:#0F1626;color:#DDE5F2;border-radius:18px;padding:14px 10px 18px;max-height:calc(100vh - 120px);overflow:auto;margin-top:0}
+  .cside .ct{margin:2px 10px 10px;font:800 .74rem var(--body,Inter);letter-spacing:.14em;color:#FF7A59;text-transform:uppercase}
+  .cside input{width:100%;box-sizing:border-box;background:#152038;border:1px solid #2A3A5C;border-radius:12px;color:#fff;padding:10px 13px;font:500 .92rem var(--body,Inter);outline:0;margin-bottom:8px}
+  .cside button{display:flex;width:100%;align-items:center;gap:11px;border:0;background:transparent;color:#DDE5F2;font:500 1rem var(--body,Inter);padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left}
+  .cside button span{flex:1}.cside button small{color:#7F8CA6}
+  .cside button:hover{background:#1B2A4A;color:#fff}.cside button.on{background:#2A1B1B;background:#1B2A4A;color:#FF8A6B;box-shadow:inset 3px 0 0 #FF5A36}
+  .cmain .chips{display:none}
+  .sticky{top:111px}
+}
+@media (max-width:999px){.cside{display:none}}
 </style>
 </head>
 <body>
@@ -108,6 +123,7 @@ pre.ticket{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--lin
   <p class="sub">Agrega productos al carrito y envía tu pedido por WhatsApp. Te confirmamos existencia y entrega.</p>
 </header>
 
+<div class="catlay"><aside class="cside" id="cside" aria-label="Categorías"></aside><div class="cmain">
 <div class="sticky">
   <div class="wrap">
     <input id="q" class="search" type="search" placeholder="Buscar: tenis, celular, pantalla, lavadora…" aria-label="Buscar productos">
@@ -125,6 +141,7 @@ pre.ticket{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--lin
 </div>
 
 <main class="wrap" id="list"></main>
+</div></div>
 
 <div class="bar"><button id="openCart" disabled><span><span class="badge" id="count">0</span>Ver carrito</span><span id="barTotal">₡0</span></button></div>
 
@@ -180,7 +197,17 @@ const $=id=>document.getElementById(id);
 try{const c=new URLSearchParams(location.search).get("cat")||decodeURIComponent(location.hash.slice(1));if(CATALOGO.some(x=>x.cat===c))cat=c}catch(e){}
 try{const qq=new URLSearchParams(location.search).get("q");if(qq)setTimeout(()=>{$("q").value=qq;render()},0)}catch(e){}
 
-function chips(){$("chips").innerHTML=["Todo",...CATALOGO.map(c=>c.cat)].map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("")}
+function chips(){$("chips").innerHTML=["Todo",...CATALOGO.map(c=>c.cat)].map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");lado()}
+const ICOc=[[/zapater/i,"🗄️"],[/teni|zapat|calzad/i,"👟"],[/escritor|mueble|silla/i,"🪑"],[/maquill|belleza/i,"💄"],[/electr|audio|c[aá]mara/i,"🎧"],[/lavador|l[ií]nea blanca|hogar/i,"🧺"],[/ropa|conjunt/i,"👕"],[/celular/i,"📱"],[/pantall|tv/i,"📺"],[/reloj/i,"⌚"]];
+const icoC=n=>{for(const[r,e]of ICOc)if(r.test(n))return e;return n==="Todo"?"🛍️":"🏷️"};
+const escC=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function lado(){const el=$("cside");if(!el)return;const q=(el.querySelector("input")||{}).value||"";
+  const tot=CATALOGO.reduce((a,c)=>a+c.items.length,0);
+  const filas=[["Todo",tot],...CATALOGO.map(c=>[c.cat,c.items.length])].filter(([c])=>!q||c.toLowerCase().includes(q.toLowerCase()));
+  const lista=filas.map(([c,n])=>`<button type="button" data-lc="${escC(c)}" class="${c===cat?"on":""}"><b>${icoC(c)}</b><span>${c==="Todo"?"Todos los productos":escC(c)}</span><small>${n}</small></button>`).join("");
+  if(!el.querySelector("input")){el.innerHTML=`<p class="ct">Categorías</p><input type="search" placeholder="Buscar categoría…" aria-label="Buscar categoría"><div class="cl"></div>`;el.querySelector("input").oninput=lado;
+    el.addEventListener("click",e=>{const b=e.target.closest("[data-lc]");if(!b)return;const ch=document.querySelector(`#chips [data-c="${CSS.escape(b.dataset.lc)}"]`);if(ch)ch.click();window.scrollTo({top:0,behavior:"smooth"})})}
+  el.querySelector(".cl").innerHTML=lista}
 function ctl(id){const q=cart[id]||0;
   return q?`<div class="qty"><button data-dec="${id}" aria-label="Quitar uno">−</button><span>${q}</span><button data-inc="${id}" aria-label="Agregar uno">+</button></div>`
           :`<button class="add" data-inc="${id}">Agregar al carrito</button>`}
