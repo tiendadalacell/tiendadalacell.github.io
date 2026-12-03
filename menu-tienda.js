@@ -55,7 +55,7 @@
 .dlx-dest p{margin:0 0 10px;color:#FF7A59;font:800 .74rem Inter;letter-spacing:.14em}\
 .dlx-dest img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#fff}\
 .dlx-dest b{display:block;margin-top:10px;font-size:.95rem;line-height:1.3}.dlx-dest strong{display:block;color:#FF7A59;font:800 1.3rem Sora,system-ui;margin-top:6px}\
-.dlx-back{display:none}.dlx-ic{width:26px;height:26px;border-radius:7px;vertical-align:middle;display:inline-block}.dlx-pane h3 .dlx-ic{width:34px;height:34px;border-radius:9px}.dlx-grid i .dlx-ic{width:46px;height:46px;border-radius:9px}\
+.dlx-back{display:none}.dlx a.dlx-user{flex:none}.dlx-user i{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-style:normal;font-size:1.15rem}.dlx-ic{width:26px;height:26px;border-radius:7px;vertical-align:middle;display:inline-block}.dlx-pane h3 .dlx-ic{width:34px;height:34px;border-radius:9px}.dlx-grid i .dlx-ic{width:46px;height:46px;border-radius:9px}\
 @media (max-width:1000px){.dlx-wa span,.dlx-cart span,.dlx-dest{display:none}.dlx-cart{padding:5px}}\
 @media (max-width:720px){.dlx-top .izq{display:none}.dlx-top .dlx-w{justify-content:center}.dlx-main .dlx-w{flex-wrap:wrap;gap:10px;padding-block:10px}.dlx-logo span{font-size:1.1rem}.dlx-catbtn span{display:none}.dlx-catbtn{padding:11px 13px}.dlx-q{order:9;flex-basis:100%}.dlx-wa{margin-left:auto}\
 .dlx-mega{position:fixed;top:0;bottom:0;max-height:none}.dlx-side{width:100%;border:0}.dlx-mega.ver .dlx-side{display:none}.dlx-mega:not(.ver) .dlx-pane{display:none}.dlx-pane{padding:16px}.dlx-back{display:inline-block;border:0;background:#1B2A4A;color:#fff;border-radius:10px;padding:8px 12px;font:700 .9rem Inter;margin-bottom:10px}.dlx-side .dlx-cerrar{display:block!important}}\
@@ -64,13 +64,13 @@
   var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
   var waSvg='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.6-.1 1.2z"/></svg>';
   var h=document.createElement("div");h.className="dlx";h.innerHTML='\
-<div class="dlx-top"><div class="dlx-w"><span class="izq">🚚 Envío gratis desde <b>'+money(T.envioGratisDesde||40000)+'</b> · Pagá en <b>abonos</b> · SINPE, efectivo o tarjeta</span><span class="r"><a href="cuenta.html">Mi cuenta</a><a href="pedido.html">Hacer pedido</a><a class="tel" href="tel:'+esc(tel.replace(/\s/g,""))+'">📞 '+esc(tel)+'</a></span></div></div>\
+<div class="dlx-top"><div class="dlx-w"><span class="izq">🚚 Envío gratis desde <b>'+money(T.envioGratisDesde||40000)+'</b> · Pagá en <b>abonos</b> · SINPE, efectivo o tarjeta</span><span class="r"><a href="acceder.html">👤 Mi cuenta</a><a href="cuenta.html">Mi saldo</a><a href="pedido.html">Hacer pedido</a><a class="tel" href="tel:'+esc(tel.replace(/\s/g,""))+'">📞 '+esc(tel)+'</a></span></div></div>\
 <div class="dlx-main"><div class="dlx-w">\
 <a class="dlx-logo" href="index.html" aria-label="Inicio"><b>D</b><span>'+esc(T.nombre||"DALACELL")+'<small>TIENDA</small></span></a>\
 <button type="button" class="dlx-catbtn" aria-expanded="false"><i>☰</i><span>Categorías</span></button>\
 <form class="dlx-q" action="catalogo.html" role="search"><input name="q" type="search" placeholder="Buscá: «tenis», «escritorio», «maquillaje»" aria-label="Buscar productos" autocomplete="off"><button aria-label="Buscar">🔍</button></form>\
 <a class="dlx-wa" href="https://wa.me/'+wa+'" target="_blank" rel="noopener"><i>'+waSvg+'</i><span><small>Pedidos por WhatsApp</small><b>'+waTxt+'</b></span></a>\
-<a class="dlx-cart" href="catalogo.html"><i>🛒</i><em>0</em><span><small>Mi carrito</small><b>'+money(0)+'</b></span></a>\
+<a class="dlx-user" href="acceder.html" aria-label="Mi cuenta" title="Mi cuenta"><i>👤</i></a><a class="dlx-cart" href="catalogo.html"><i>🛒</i><em>0</em><span><small>Mi carrito</small><b>'+money(0)+'</b></span></a>\
 </div></div>\
 <div class="dlx-mega" hidden><div class="dlx-w"><div class="dlx-side"><button type="button" class="dlx-cerrar">✕ Cerrar</button><input type="search" placeholder="Buscar categoría…" aria-label="Buscar categoría"><div class="dlx-list"></div></div><div class="dlx-pane"></div><div class="dlx-dest"></div></div></div>';
   document.body.insertBefore(h,document.body.firstChild);
