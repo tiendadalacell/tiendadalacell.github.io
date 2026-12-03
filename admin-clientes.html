@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="19";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="22";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -407,6 +407,32 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
  .hbtn span{display:none}.hero .status{order:5;width:100%;text-align:center}
  .actrow .btn.act,.actrow .save{flex:1 1 auto}.actrow .save{margin-left:0;width:100%;order:9}
 }
+
+/* Cobros: tarjetas nuevas */
+#clRes{display:block;width:100%;flex:1}
+.clsum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:760px){.clsum{grid-template-columns:repeat(2,1fr)}}
+.clsum div{background:var(--surface,#fff);border-radius:16px;padding:12px 14px;box-shadow:0 1px 2px rgba(16,24,40,.06)}.clsum span{display:block;font-size:.72rem;font-weight:800;color:#667085;text-transform:uppercase;letter-spacing:.04em}.clsum b{font-size:1.3rem;font-variant-numeric:tabular-nums}.clsum .r b{color:#D92D20}.clsum .g b{color:#12805C}
+.cllist{gap:16px!important}
+.clc.c2{border:0;border-radius:20px;padding:0;gap:0;overflow:hidden;box-shadow:inset 0 4px 0 var(--k,#98A2B3),0 1px 2px rgba(16,24,40,.06),0 8px 24px -12px rgba(16,24,40,.18);transition:transform .2s,box-shadow .2s}
+.clc.c2:hover{transform:translateY(-3px);box-shadow:inset 0 4px 0 var(--k,#98A2B3),0 18px 34px -14px rgba(16,24,40,.28)}
+.clc.c2.r{--k:#F04438}.clc.c2.y{--k:#F79009}.clc.c2.g{--k:#17B26A}.clc.c2.n{--k:#98A2B3}.clc.c2.late{border-left:0}
+.c2 .hd{display:flex;align-items:center;gap:12px;padding:16px 16px 12px}
+.c2 .av{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#fff;flex:0 0 auto;background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 70%,#000))}
+.c2 .nm{flex:1;min-width:0}.c2 .nm b{display:block;font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.c2 .nm small{font-size:.83rem;color:#475467}.c2 .nm i{font-style:normal;color:#25D366}
+.c2 .st{font-size:.72rem;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}.c2 .st.r{background:#FEE4E2;color:#B42318}.c2 .st.g{background:#DCFAE6;color:#067647}.c2 .st.y{background:#FEF0C7;color:#B54708}.c2 .st.n{background:#F2F4F7;color:#475467}
+.c2 .mo{padding:0 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}.c2 .ics{display:flex;gap:6px}.c2 .ics .btn{width:38px;height:38px;padding:0;justify-content:center;border-radius:12px}.c2 .mo small{display:block;font-size:.72rem;font-weight:800;color:#98A2B3;text-transform:uppercase;letter-spacing:.05em}.c2 .mo .v{font-size:1.7rem;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.c2.r .mo .v{color:#D92D20}
+.c2 .bar{height:8px;background:#F2F4F7;border-radius:99px;margin:10px 16px 6px;overflow:hidden}.c2 .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--k),color-mix(in srgb,var(--k) 60%,#fff))}
+.c2 .meta{display:flex;justify-content:space-between;padding:0 16px;font-size:.8rem;color:#667085}
+.c2 .al{margin:10px 16px 0;padding:8px 10px;border-radius:12px;font-size:.84rem;font-weight:700}.c2 .al.r{background:#FEF3F2;color:#B42318}.c2 .al.g{background:#F6FEF9;color:#067647}.c2 .al.y{background:#FFFAEB;color:#B54708}.c2 .al.n{background:#F2F4F7;color:#475467}
+.c2 .c2s{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0;max-height:none!important;overflow:visible}.c2 .c2s.corta{max-height:64px!important;overflow:hidden}
+.c2 .c2s span{font-size:.74rem;font-weight:700;padding:4px 9px;border-radius:999px;background:#F2F4F7;color:#475467}.c2 .c2s span.d{background:#EFF8FF;color:#175CD3}.c2 .c2s span.hit{outline:2px solid #FDB022}
+.c2 .clmas{align-self:flex-start;border:0;background:none;padding:6px 16px 0;font:800 .78rem var(--body,system-ui);color:#0E6BDB;cursor:pointer}
+.c2 .btns{display:flex;gap:6px;padding:14px 16px 16px;margin-top:auto;align-items:center;flex-wrap:nowrap}.c2 .btns>*{flex:1 1 0;justify-content:center}
+.c2 .btns .btn{border-radius:12px;font-weight:800;white-space:nowrap;padding:9px 10px;font-size:.84rem;min-width:0}.c2 .btns .btn.main{flex:1 1 auto;justify-content:center}
+.c2 .btns [data-cl="prest"],.c2 .btns [data-cl="edit"]{width:38px;flex:0 0 38px;padding-left:0;padding-right:0;justify-content:center}
+.clps{grid-column:1/-1;width:100%;margin-top:16px;border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}.clps h4{margin:0 0 4px;font-size:1rem}.clps h4 small{font-weight:500;color:var(--muted);font-size:.82rem}
+.clpr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg,#F3F5F8);border-radius:14px;padding:10px 12px;border-left:4px solid #F79009}.clpr.ok{border-left-color:#17B26A}
+.clpr small{display:block;color:var(--muted);font-size:.82rem}.clpb{display:flex;gap:6px;flex-wrap:wrap}
 </style>
 <link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#0E6BDB"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
@@ -471,6 +497,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
       <input id="q" type="search" placeholder="Buscar cliente…" aria-label="Buscar cliente">
       <div class="tools"><select id="fil" aria-label="Mostrar"><option value="">Todos</option><option value="debe">Con saldo pendiente</option><option value="ok">Al día</option></select><button class="btn ghost small" id="imp">📥 Importar</button></div>
       <button class="btn ok" id="lnk">✅ Aceptar registro de un cliente</button>
+      <button class="btn ghost" id="sbLig" type="button">🔗 Ligar cuentas registradas</button>
       <label class="btn ghost" style="margin:0;text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--ink)">📤 Pasar abonos al Excel<input type="file" id="rFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label>
       <label class="btn xl" style="margin:0;text-transform:none;letter-spacing:0;font-size:.95rem;color:#fff">📊 Actualizar desde Excel<input type="file" id="xFile" accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label>
       <div class="rows" id="rows"></div>
@@ -557,6 +584,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
               <div class="wide"><label for="clNo">Nota / dirección (opcional)</label><input id="clNo"></div>
               <p class="err wide" id="clErr" hidden></p>
               <div class="btns wide"><button class="btn main" id="clSave">💾 Guardar cliente</button><button type="button" class="btn ghost" id="clCancel" hidden>Cancelar</button></div>
+              <div id="clPs" class="clps" hidden></div>
             </form>
           </details>
           <div class="asum" style="margin:14px 0 8px"><span id="clRes"></span></div>
@@ -802,10 +830,26 @@ async function clientKey(code,sal){
 
 // --- Estado
 let MK=null, MSAL=null, DB=null, cur=null, dirty=false;
+window.__acDB=()=>DB;window.__acVista=()=>vista();
 // DB = {sal, clientes:[{id,n (solo dueño),nc (lo ve el cliente),ref (solo dueño),tel,code,nota,compras:[{f,d,c,p,ni}],abonos:[{f,m,d,ni}],creado}]}  ni = nota solo para el dueño
 const compartidas=c=>DB.clientes.filter(x=>norm(x.code)===norm(c.code)).length;
 const totals=c=>{const t=(c.compras||[]).reduce((a,x)=>a+(+x.c||1)*(+x.p||0),0),p=(c.abonos||[]).reduce((a,x)=>a+(+x.m||0),0);return{t,p,s:t-p}};
-async function saveDraft(){
+// ---- 🔑 Cualquier cambio pide la clave del dueño (con opción de no volver a pedirla por 10 minutos) ----
+let gSnap=null,ultAccion=0,ckAbierto=null;["pointerdown","keydown"].forEach(t=>addEventListener(t,e=>{if(e.isTrusted)ultAccion=Date.now()},true));
+const claveVig=()=>{try{return +sessionStorage.getItem("dalacell-clave-ok-hasta")>Date.now()}catch(_){return false}};
+function pedirClaveCambio(){if(ckAbierto)return ckAbierto;ckAbierto=new Promise(res=>{const d=document.createElement("div");d.style.cssText="position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:99998;display:grid;place-items:center;padding:16px";
+  d.innerHTML='<form style="background:#fff;color:#141A24;border-radius:18px;padding:20px;width:min(400px,100%);font:400 16px system-ui"><h3 style="margin:0 0 6px">🔑 Clave del dueño</h3><p style="margin:0 0 10px;color:#4B5563">Para guardar este cambio escriba su clave.</p><input type="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #DDE3EA;border-radius:12px;font-size:1rem"><label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.9rem;color:#4B5563"><input type="checkbox" class="rec"> No volver a pedirla por 10 minutos</label><p class="e" style="color:#C2361F;font-weight:700;margin:8px 0 0" hidden>Clave incorrecta.</p><div style="display:flex;gap:8px;margin-top:12px"><button type="button" style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:700;cursor:pointer">Cancelar cambio</button><button style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;background:#0E6BDB;color:#fff;cursor:pointer">Guardar</button></div></form>';
+  document.body.appendChild(d);const f=d.querySelector("form"),i=d.querySelector("input[type=password]");setTimeout(()=>i.focus(),50);
+  const fin=v=>{d.remove();ckAbierto=null;res(v)};d.querySelector("button[type=button]").onclick=()=>fin(false);
+  f.onsubmit=async e=>{e.preventDefault();if(await hashPw(i.value)===stored){if(d.querySelector(".rec").checked)try{sessionStorage.setItem("dalacell-clave-ok-hasta",String(Date.now()+10*60000))}catch(_){}fin(true)}else{i.value="";d.querySelector(".e").hidden=false}}});return ckAbierto}
+async function saveDraft(){let ahora="";try{ahora=JSON.stringify(DB)}catch(_){}
+  if(gSnap===null||ahora===gSnap||claveVig()||Date.now()-ultAccion>15000){gSnap=ahora;return saveDraft0()}
+  if(await pedirClaveCambio()){try{gSnap=JSON.stringify(DB)}catch(_){}return saveDraft0()}
+  try{DB=JSON.parse(gSnap)}catch(_){}
+  try{if($("prmodal")&&!$("prmodal").hidden)prCerrar()}catch(_){}try{clReset()}catch(_){}
+  try{renderList();renderEditor()}catch(_){}try{pRender();cRender();pdRender();prRender()}catch(_){}try{clRender()}catch(_){}
+  toast("✋ Cambio cancelado: no se guardó")}
+async function saveDraft0(){
   dirty=true;setStatus();try{pRender();cRender();pdRender();prRender()}catch(_){}
   try{const d=await aesEnc(MK,DB,true);sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d,t:Date.now()}))||setStatus("⚠ No se pudo guardar el borrador")}catch(e){}
   histGuardar("automática");
@@ -1749,16 +1793,30 @@ function clRender(){
   const q=$("prQ").value.trim().toLowerCase();
   const l=prClientes().map(c=>{const ps=prestDe(c).map(prInfo),act=ps.filter(x=>x.saldo>0);return{c,ps,act,canc:ps.filter(x=>x.p.canc),saldo:act.reduce((a,x)=>a+x.saldo,0),atr:act.reduce((a,x)=>a+x.atrasado,0),venc:act.filter(x=>x.dias!=null&&x.dias<0).length,nx:act.filter(x=>x.prox).sort((a,b)=>a.prox.localeCompare(b.prox))[0]}})
     .filter(o=>!q||[o.c.n,o.c.tel,o.c.ced,...o.ps.map(x=>x.p.n)].join(" ").toLowerCase().includes(q)).sort((a,b)=>b.atr-a.atr||b.saldo-a.saldo||a.c.n.localeCompare(b.c.n,"es"));
-  $("clRes").innerHTML=`<b>${l.length}</b> cliente${l.length===1?"":"s"} · saldo <b>${money(l.reduce((a,o)=>a+o.saldo,0))}</b>`;
-  $("clList").innerHTML=l.length?l.map(o=>{const t=tels8(o.c.tel)[0];return`<div class="clc${o.atr?" late":""}" data-open="${o.c.id}" tabindex="0" role="button" aria-label="Ver fichas de ${esc(o.c.n)}">
-    <div class="top"><div class="n">${esc(o.c.n)}</div>${o.venc?`<span class="est atr">🔴 ${o.venc} vencido${o.venc===1?"":"s"}</span>`:o.saldo>0?`<span class="est bien">al día</span>`:o.canc.length?`<span class="est can">✅ Cancelado</span>`:`<span class="est can">✓ sin saldo</span>`}</div>
-    <div class="m">${t?"📱 "+t.slice(0,4)+"-"+t.slice(4):"Sin teléfono"} · ${o.ps.length} préstamo${o.ps.length===1?"":"s"}</div>
-    <div class="s">${money(o.saldo)}</div>
-    <div class="m">${o.atr?`<span class="late">⚠ Atrasado ${money(o.atr)}</span>`:o.nx?`Próximo pago ${fLarga(o.nx.prox).slice(0,5)} · ${money(o.nx.montoProx)}`:"&nbsp;"}</div>
-    ${o.ps.some(x=>/\//.test(x.p.n))?`<div class="clsub">${o.ps.slice().sort((a,b)=>b.saldo-a.saldo||String(a.p.n).localeCompare(String(b.p.n),"es")).map(x=>{const nn=String(x.p.n).includes("/")?String(x.p.n).split("/").slice(1).join("/").trim():String(x.p.n);return`<span class="${x.saldo>0?"d":""}${q&&String(x.p.n).toLowerCase().includes(q)?" hit":""}" title="${esc(x.p.n)}">${esc(nn||x.p.n)}${x.saldo>0?" · "+money(x.saldo):""}</span>`}).join("")}</div>`:""}
-    <div class="btns">${o.saldo>0?`<button class="btn main small" data-cl="abonar" data-id="${o.c.id}">💵 Cobrar</button>`:""}${o.saldo>0&&t?`<a class="btn ok small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(o.c,o.ps))}">📲 Estado</a>`:""}${o.saldo>0?`<button class="btn ghost small" data-cl="cancelar" data-id="${o.c.id}" title="Marcar como cancelado">✅ Cancelado</button>`:o.canc.length?`<button class="btn ghost small" data-cl="reactivar" data-id="${o.c.id}" title="Quitar el cancelado">↩ Reactivar</button>`:""}<button class="btn ghost small" data-cl="prest" data-id="${o.c.id}" title="Nuevo préstamo">➕</button><button class="btn ghost small" data-cl="edit" data-id="${o.c.id}" title="Editar">✏️</button></div></div>`}).join(""):'<p class="muted">No hay clientes con esa búsqueda. Guárdalo arriba.</p>';
+  const ini2=n=>String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase(),hoyI=isoD(new Date()),en7=isoD(new Date(Date.now()+7*864e5));
+  const tS=l.reduce((a,o)=>a+o.saldo,0),tA=l.reduce((a,o)=>a+o.atr,0),tW=l.reduce((a,o)=>a+o.act.filter(x=>x.prox&&x.prox<=en7).reduce((s2,x)=>s2+(+x.montoProx||0),0),0),nOk=l.filter(o=>o.saldo>0&&!o.atr).length;
+  $("clRes").innerHTML=`<div class="clsum"><div><span>Por cobrar · ${l.length} cliente${l.length===1?"":"s"}</span><b>${money(tS)}</b></div><div class="r"><span>🔴 Atrasado</span><b>${money(tA)}</b></div><div><span>📅 Cobros esta semana</span><b>${money(tW)}</b></div><div class="g"><span>🟢 Al día</span><b>${nOk} cliente${nOk===1?"":"s"}</b></div></div>`;
+  $("clList").innerHTML=l.length?l.map(o=>{const t=tels8(o.c.tel)[0],tot=o.ps.reduce((a,x)=>a+(+x.tot||0),0),abo=o.ps.reduce((a,x)=>a+(+x.abo||0),0),pct=tot>0?Math.max(0,Math.min(100,Math.round(abo/tot*100))):0;
+    const pronto=!o.atr&&o.nx&&o.nx.prox<=isoD(new Date(Date.now()+3*864e5)),col=o.atr?"r":o.saldo<=0?"n":pronto?"y":"g";
+    const dPr=o.nx?Math.round((dISO(o.nx.prox)-dISO(hoyI))/864e5):null;
+    const subs=o.ps.some(x=>/\//.test(x.p.n))?o.ps.slice().sort((a,b)=>b.saldo-a.saldo||String(a.p.n).localeCompare(String(b.p.n),"es")).map(x=>{const nn=String(x.p.n).includes("/")?String(x.p.n).split("/").slice(1).join("/").trim():String(x.p.n);return`<span class="${x.saldo>0?"d":""}${q&&String(x.p.n).toLowerCase().includes(q)?" hit":""}" title="${esc(x.p.n)}">${esc(nn||x.p.n)}${x.saldo>0?" · "+money(x.saldo):""}</span>`}):[];
+    return`<div class="clc c2 ${col}" data-open="${o.c.id}" tabindex="0" role="button" aria-label="Ver fichas de ${esc(o.c.n)}">
+    <div class="hd"><div class="av">${esc(ini2(o.c.n))}</div><div class="nm"><b>${esc(o.c.n)}</b><small>${t?`<i>●</i> ${t.slice(0,4)}-${t.slice(4)}`:"Sin teléfono"} · ${o.ps.length} préstamo${o.ps.length===1?"":"s"}</small></div>${o.venc?`<span class="st r">${o.venc} vencido${o.venc===1?"":"s"}</span>`:o.saldo>0?(pronto?`<span class="st y">${dPr<=0?"vence hoy":"vence en "+dPr+" día"+(dPr===1?"":"s")}</span>`:`<span class="st g">al día</span>`):o.canc.length?`<span class="st n">✅ Cancelado</span>`:`<span class="st n">✓ sin saldo</span>`}</div>
+    <div class="mo"><div><small>Saldo</small><div class="v">${money(o.saldo)}</div></div><div class="ics"><button class="btn ghost small" data-cl="prest" data-id="${o.c.id}" title="Nuevo préstamo">➕</button><button class="btn ghost small" data-cl="edit" data-id="${o.c.id}" title="Editar">✏️</button></div></div>
+    ${tot>0?`<div class="bar"><i style="width:${pct}%"></i></div><div class="meta"><span>Pagado ${pct}%</span><span>de ${money(tot)}</span></div>`:""}
+    ${o.atr?`<div class="al r">⚠ Atrasado ${money(o.atr)}</div>`:o.nx?`<div class="al ${col}">📅 Próximo pago ${fLarga(o.nx.prox).slice(0,5)} · ${money(o.nx.montoProx)}</div>`:""}
+    ${subs.length?`<div class="clsub c2s${subs.length>4?" corta":""}">${subs.join("")}</div>${subs.length>4?`<button type="button" class="clmas">Ver los ${subs.length} préstamos ▾</button>`:""}`:""}
+    <div class="btns">${o.saldo>0?`<button class="btn main small" data-cl="abonar" data-id="${o.c.id}">💵 Cobrar</button>`:""}${o.saldo>0&&t?`<a class="btn ok small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(o.c,o.ps))}">📲 Estado</a>`:""}${o.saldo>0?`<button class="btn ghost small" data-cl="cancelar" data-id="${o.c.id}" title="Marcar como cancelado">✅ Cancelado</button>`:o.canc.length?`<button class="btn ghost small" data-cl="reactivar" data-id="${o.c.id}" title="Quitar el cancelado">↩ Reactivar</button>`:""}</div>
+  </div>`}).join(""):`<div class="muted" style="padding:20px">No hay clientes con ese nombre.</div>`;
 }
-function clEditar(c){clEdit=c;$("clBox").open=true;$("clTit").textContent="✏️ Editar cliente";$("clN").value=c.n;$("clT").value=c.tel||"";$("clC").value=c.ced||"";$("clNo").value=c.nota||"";$("clCancel").hidden=false;$("clSave").textContent="💾 Guardar cambios";setTimeout(()=>$("clF").scrollIntoView({behavior:"smooth"}),50)}
+function clPsRender(c){const ps=prestDe(c).map(prInfo),box=$("clPs");if(!ps.length){box.hidden=true;return}
+  box.hidden=false;box.innerHTML=`<h4>💵 Préstamos de ${esc(c.n)} <small>(${ps.length}) · aquí puede corregir montos, fechas, cuotas y abonos</small></h4>`+ps.map((x,i)=>`<div class="clpr${x.saldo>0?"":" ok"}"><div><b>${esc(String(x.p.n).includes("/")?String(x.p.n).split("/").slice(1).join("/").trim()||x.p.n:x.p.n)}</b><small>Prestado ${money(+x.p.pr||0)}${+x.p.in?` · interés ${money(+x.p.in)}`:""} · ${x.p.cu||1} cuota${(+x.p.cu||1)===1?"":"s"} ${esc(x.p.mod||"")}${x.ini?` · desde ${fLarga(x.ini)}`:""}</small><small>Abonado ${money(x.abo)} · <b>${x.saldo>0?"debe "+money(x.saldo):"✅ pagado"}</b></small></div>
+    <div class="clpb"><button type="button" class="btn ghost small" data-cpe="${i}">✏️ Corregir préstamo</button><button type="button" class="btn ghost small" data-cpa="${i}">📒 Abonos</button></div></div>`).join("")+`<button type="button" class="btn ghost small" id="clPsNew">➕ Agregar otro préstamo a este cliente</button>`;
+  box.querySelectorAll("[data-cpe]").forEach(b=>b.onclick=()=>prForm(ps[+b.dataset.cpe].p));
+  box.querySelectorAll("[data-cpa]").forEach(b=>b.onclick=()=>clFicha(c,ps[+b.dataset.cpa].key));
+  $("clPsNew").onclick=()=>{const k=document.querySelector(`#clList [data-cl="prest"][data-id="${CSS.escape(c.id)}"]`);if(k)k.click()}}
+function clEditar(c){clEdit=c;clPsRender(c);$("clBox").open=true;$("clTit").textContent="✏️ Editar cliente";$("clN").value=c.n;$("clT").value=c.tel||"";$("clC").value=c.ced||"";$("clNo").value=c.nota||"";$("clCancel").hidden=false;$("clSave").textContent="💾 Guardar cambios";setTimeout(()=>{$("clBox").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{$("clN").focus();$("clN").select()},450)},50)}
+$("clList").addEventListener("click",e=>{const m=e.target.closest(".clmas");if(!m)return;e.stopPropagation();const sub=m.previousElementSibling;const ab=sub.classList.toggle("corta");m.textContent=ab?`Ver los ${sub.children.length} préstamos ▾`:"Ver menos ▴"},true);
 $("clList").onclick=e=>{if(e.target.closest("a"))return;const b=e.target.closest("[data-cl]");const card=e.target.closest(".clc");if(!card)return;const c=prClientes().find(x=>x.id===(b?b.dataset.id:card.dataset.open));if(!c)return;const a=b?b.dataset.cl:"ver";
   if(a==="edit"){clEditar(c);return}
   if(a==="cancelar"){if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Seguro? Toque otra vez";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="✅ Cancelado"}},3500);return}
@@ -1769,7 +1827,7 @@ $("clList").onclick=e=>{if(e.target.closest("a"))return;const b=e.target.closest
   if(b&&a==="abonar"){clFicha(c);return}
   clSel(c)};
 $("clList").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("clc")){e.preventDefault();e.target.click()}});
-function clReset(){clEdit=null;$("clF").reset();$("clTit").textContent="➕ Nuevo cliente";$("clCancel").hidden=true;$("clSave").textContent="💾 Guardar cliente";$("clErr").hidden=true}
+function clReset(){clEdit=null;$("clPs").hidden=true;$("clPs").innerHTML="";$("clF").reset();$("clTit").textContent="➕ Nuevo cliente";$("clCancel").hidden=true;$("clSave").textContent="💾 Guardar cliente";$("clErr").hidden=true}
 $("clCancel").onclick=clReset;
 $("clF").onsubmit=e=>{e.preventDefault();const n=UP($("clN").value),er=m=>{$("clErr").textContent=m;$("clErr").hidden=!m};if(!n)return er("Escribe el nombre.");
   const otro=prClientes().find(x=>UP(x.n)===n&&x!==clEdit);if(otro)return er("Ya existe un cliente con ese nombre.");
@@ -2278,6 +2336,7 @@ async function start(raw){
   else if(PUB&&PUB.maestro){DB=await aesDec(MK,PUB.maestro.d);dirty=false;try{gLastDB=JSON.stringify(DB)}catch(_){}}
   else DB={sal:b64(rnd(16)),clientes:[]};
   setStatus();if(pending){setStatus("Falta pegar el archivo en GitHub");$("status").classList.add("dirty")}
+  try{gSnap=JSON.stringify(DB)}catch(_){}
   document.body.classList.remove("locked");renderList();renderEditor();showPend();vista();prAlertas();try{ghLbl();setStatus()}catch(_){}
 }
 $("gShow").onchange=e=>{$("gPass").type=e.target.checked?"text":"password"};
@@ -2665,16 +2724,46 @@ window.COLAB=(()=>{
     d.querySelector("button[type=button]").onclick=function(){d.remove();res(false)};
     f.onsubmit=async function(e){e.preventDefault();var h=[].map.call(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dalacell·2026·"+i.value))),function(x){return x.toString(16).padStart(2,"0")}).join("");
       var ok=(window.CLIENTES&&CLIENTES.clave)||"5fb146a27e808f6fdc6c6d9d5cf36af381782740508dfef603bfc910565cc527";if(h===ok){d.remove();res(true)}else{i.value="";d.querySelector(".e").hidden=false}}})}
-  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#publish");if(!b||pasa)return;e.preventDefault();e.stopImmediatePropagation();
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#publish");if(!b||pasa)return;try{if(+sessionStorage.getItem("dalacell-clave-ok-hasta")>Date.now())return}catch(_){}e.preventDefault();e.stopImmediatePropagation();
     pedir().then(function(ok){if(!ok)return;pasa=true;try{b.click()}finally{pasa=false}try{window.SEGU&&SEGU.avisar("💾 Bryan (dueño) guardó cambios de clientes, cobros o préstamos.","💾 DALACELL: clientes guardados")}catch(_){}})},true)})();</script>
 <script>/* Atajos desde el Panel: #contrasena, #rescate, #colaboradores, #respaldo */
 (function(){function esperar(f,go,n){n=n||0;if(f())return go();if(n>80)return;setTimeout(function(){esperar(f,go,n+1)},250)}
-  function listo(){try{return!!DB}catch(_){return false}}
+  function listo(){try{return!!(window.__acDB&&__acDB())}catch(_){return false}}
   function ruta(){var h=location.hash;
-    if(h==="#contrasena"||h==="#rescate"){esperar(listo,function(){history.replaceState(null,"","#clientes");try{vista()}catch(_){}var b=document.getElementById("chPass");if(b)b.click();if(h==="#rescate")setTimeout(function(){var r=document.getElementById("rescB");if(r)r.scrollIntoView({behavior:"smooth",block:"center"})},400)})}
+    if(h==="#contrasena"||h==="#rescate"){esperar(listo,function(){history.replaceState(null,"","#clientes");try{__acVista()}catch(_){}var b=document.getElementById("chPass");if(b)b.click();if(h==="#rescate")setTimeout(function(){var r=document.getElementById("rescB");if(r)r.scrollIntoView({behavior:"smooth",block:"center"})},400)})}
     else if(h==="#colaboradores"){esperar(listo,function(){location.hash="#pedidos";setTimeout(function(){var b=document.getElementById("coGest"),x=document.getElementById("coGestBox");if(b&&x&&x.hidden)b.click();else if(b)b.scrollIntoView({behavior:"smooth"})},400)})}
-    else if(h==="#respaldo"){esperar(listo,function(){history.replaceState(null,"","#clientes");try{vista()}catch(_){}var b=document.getElementById("bkBtn");if(b)b.click()})}}
+    else if(h==="#respaldo"){esperar(listo,function(){history.replaceState(null,"","#clientes");try{__acVista()}catch(_){}var b=document.getElementById("bkBtn");if(b)b.click()})}}
   ruta();addEventListener("hashchange",ruta)})();</script>
+<script src="supabase-config.js"></script>
+<script>/* © Bryan Hernández Chaves. Ligar cuentas registradas (Supabase) con el estado de cuenta de cada cliente */
+(function(){var b=document.getElementById("sbLig");if(!b)return;
+  var esc=function(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var dig=function(t){return String(t||"").replace(/\D/g,"").slice(-8)};
+  function ses(){var S=window.SUPA||{};if(!S.url)return null;var ref=(/https:\/\/([^.]+)\./.exec(S.url)||[])[1];try{var x=JSON.parse(localStorage.getItem("sb-"+ref+"-auth-token")||"null");if(x&&x.access_token&&(!x.expires_at||x.expires_at*1000>Date.now()))return{S:S,t:x.access_token,email:(x.user||{}).email}}catch(_){}return null}
+  function cls(){try{var d=window.__acDB&&__acDB();return(d&&d.clientes)||[]}catch(_){return[]}}
+  function modal(html){var d=document.getElementById("sbM");if(!d){d=document.createElement("div");d.id="sbM";d.style.cssText="position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:95;display:grid;place-items:center;padding:16px";document.body.appendChild(d);d.addEventListener("click",function(e){if(e.target===d)d.remove()})}
+    d.innerHTML='<div style="background:#fff;color:#141A24;border-radius:18px;padding:20px;width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;font:400 15px system-ui">'+html+'</div>';return d}
+  async function api(s,path,opt){opt=opt||{};var r=await fetch(s.S.url+path,Object.assign({},opt,{headers:Object.assign({apikey:s.S.key,Authorization:"Bearer "+s.t,"Content-Type":"application/json"},opt.headers||{})}));if(!r.ok)throw new Error((await r.text())||r.status);return r.status===204?null:r.json()}
+  async function abrir(){var s=ses();
+    if(!s){modal('<h3 style="margin:0 0 8px">🔗 Ligar cuentas registradas</h3><p>Primero entre a su cuenta de dueño en <b>Mi cuenta</b> con <b>brianyzaack@gmail.com</b>, en este mismo aparato.</p><p><a href="acceder.html" target="_blank" rel="noopener" style="font-weight:800">Abrir Mi cuenta →</a> y vuelva a tocar este botón.</p><button type="button" onclick="this.closest(\'#sbM\').remove()" style="border:0;border-radius:12px;padding:10px 16px;font-weight:700">Cerrar</button>');return}
+    var d=modal('<p>Cargando cuentas registradas…</p>'),L=[];
+    try{L=await api(s,"/rest/v1/clientes_tienda?select=*&order=creado.desc")}catch(e){d.querySelector("div").innerHTML='<p style="color:#C2361F">No se pudo leer: '+esc(e.message).slice(0,200)+'</p><p>¿Ya corrió el código <b>LIGAR_CUENTAS.sql</b> en Supabase?</p>';return}
+    var C=cls();var porTel={};C.forEach(function(c){var t=dig(c.tel);if(t)(porTel[t]=porTel[t]||[]).push(c)});
+    var opts=function(sel){return'<option value="">— Elegir cliente —</option>'+C.slice().sort(function(a,b){return String(a.n).localeCompare(b.n,"es")}).map(function(c){return'<option value="'+esc(c.id)+'"'+(c.id===sel?" selected":"")+(c.code?"":" disabled")+'>'+esc(c.n)+(c.tel?" · "+esc(c.tel):"")+(c.code?"":" (sin código)")+'</option>'}).join("")};
+    var filas=L.map(function(u){var lig=u.codigo?C.find(function(c){return c.code&&String(c.code).replace(/\W/g,"").toUpperCase()===String(u.codigo).replace(/\W/g,"").toUpperCase()}):null;var sug=!lig&&(porTel[dig(u.telefono)]||[]).filter(function(c){return c.code})[0];
+      return'<tr data-u="'+esc(u.id)+'"><td><b>'+esc(u.nombre||"(sin nombre)")+'</b><br><small>'+esc(u.email||"")+'</small><br><small>📱 '+esc(u.telefono||"—")+'</small></td><td>'+(lig?'<span style="color:#1E7F4E;font-weight:800">✅ Ligada a '+esc(lig.n)+'</span>':u.codigo?'<span style="color:#B76E00">Ligada (código '+esc(u.codigo)+')</span>':(sug?'<span style="color:#0E6BDB">💡 Coincide el teléfono con <b>'+esc(sug.n)+'</b></span>':'<span style="color:#667085">Sin ligar</span>'))+'<br><select class="sbSel" style="margin-top:6px;width:100%;padding:8px;border-radius:10px;border:1px solid #DDE3EA">'+opts((lig||sug||{}).id)+'</select></td><td style="white-space:nowrap"><button type="button" class="sbOk" style="border:0;border-radius:10px;padding:9px 12px;background:#0E6BDB;color:#fff;font-weight:800;cursor:pointer">🔗 Ligar</button> '+(u.codigo?'<button type="button" class="sbNo" style="border:0;border-radius:10px;padding:9px 12px;background:#FDECEA;color:#C2361F;font-weight:800;cursor:pointer">Quitar</button>':"")+'</td></tr>'}).join("");
+    var nSug=L.filter(function(u){return!u.codigo&&(porTel[dig(u.telefono)]||[]).some(function(c){return c.code})}).length;
+    d.querySelector("div").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">🔗 Ligar cuentas registradas ('+L.length+')</h3><button type="button" id="sbX" style="border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer">Cerrar</button></div>'
+      +'<p style="color:#4B5563;margin:8px 0 12px">Al ligar, ese cliente ve su <b>estado de cuenta</b> al entrar con su correo y contraseña. Solo usted puede ligar.</p>'
+      +(nSug?'<button type="button" id="sbAuto" style="border:0;border-radius:12px;padding:11px 14px;background:#1FAF5A;color:#fff;font-weight:800;cursor:pointer;margin-bottom:10px">⚡ Ligar automáticamente los '+nSug+' que coinciden por teléfono</button>':"")
+      +(L.length?'<table style="width:100%;border-collapse:collapse"><tbody>'+filas+'</tbody></table>':'<p>Todavía nadie se ha registrado.</p>')+'<p style="color:#667085;font-size:.85rem">Los clientes “sin código” no se pueden ligar todavía: ábralos y toque <b>Cambiar código</b>, luego <b>💾 Guardar</b> para publicar.</p>';
+    d.querySelector("#sbX").onclick=function(){d.remove()};
+    async function ligar(uid,cid,tr){var c=C.find(function(x){return x.id===cid});try{await api(s,"/rest/v1/rpc/ligar_cuenta",{method:"POST",body:JSON.stringify({p_id:uid,p_codigo:c?c.code:""})});return true}catch(e){alert("No se pudo: "+String(e.message).slice(0,160));return false}}
+    d.querySelectorAll("tr[data-u]").forEach(function(tr){var uid=tr.dataset.u;
+      tr.querySelector(".sbOk").onclick=async function(){var cid=tr.querySelector(".sbSel").value;if(!cid)return alert("Elija el cliente");if(await ligar(uid,cid,tr)){try{window.SEGU&&SEGU.avisar("🔗 Se ligó una cuenta registrada con un cliente.","🔗 DALACELL: cuenta ligada")}catch(_){}abrir()}};
+      var q=tr.querySelector(".sbNo");if(q)q.onclick=async function(){if(!confirm("¿Quitar el estado de cuenta a esta persona?"))return;if(await ligar(uid,"",tr))abrir()}});
+    var au=d.querySelector("#sbAuto");if(au)au.onclick=async function(){au.disabled=true;au.textContent="Ligando…";var n=0;for(var i=0;i<L.length;i++){var u=L[i];if(u.codigo)continue;var c=(porTel[dig(u.telefono)]||[]).filter(function(x){return x.code})[0];if(c&&await ligar(u.id,c.id))n++}try{window.SEGU&&SEGU.avisar("🔗 Se ligaron "+n+" cuentas registradas por teléfono.","🔗 DALACELL: cuentas ligadas")}catch(_){}abrir()}}
+  b.onclick=abrir})();</script>
 <style id="nocopia">body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,a{-webkit-user-drag:none}@media print{body{display:none!important}}</style>
 <script>/* © Bryan Hernández Chaves. No copiar ni compartir sin la clave del dueño (permiso.html) */(function(){var P=null;try{P=JSON.parse(localStorage.getItem("dalacell-copia-ok")||"null")}catch(_){}
 if(P&&(P.hasta===0||P.hasta>Date.now())){var st=document.getElementById("nocopia");if(st)st.disabled=true;return}
