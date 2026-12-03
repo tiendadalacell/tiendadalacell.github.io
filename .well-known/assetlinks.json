@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.tiendadalacell.twa",
+    "sha256_cert_fingerprints": ["6A:B2:17:02:FC:79:49:BD:84:90:9F:06:47:AE:C4:7D:90:53:A8:EA:5B:8D:09:60:68:01:DB:2B:E8:E0:79:21"]
+  }
+}]
