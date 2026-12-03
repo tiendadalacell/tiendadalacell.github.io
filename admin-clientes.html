@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="32";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="34";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -170,7 +170,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .coit .top{display:flex;justify-content:space-between;gap:8px}.coit .meta{color:var(--muted,#777);font-size:.82rem}.cotipo{font-weight:800}
 .coest{font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;background:#eef2f7;height:fit-content;white-space:nowrap}.coest.nuevo{background:#e0edff;color:#0b4fb3}.coest.listo{background:#dcf5e3;color:#146c2e}.coest.respondido{background:#fff4d6;color:#7a5a00}
 .cogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}.cogrid span{display:block;font-size:.75rem;color:var(--muted,#777);text-transform:uppercase}
-.clvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.clvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;align-items:start}
 .clv{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .clv h3{margin:0;font:800 1.05rem var(--display);display:flex;align-items:center;gap:8px}.clv h3 small{font:600 .78rem Inter,system-ui;color:var(--muted);margin-left:auto}
 .clv p{margin:0;color:var(--muted);font-size:.9rem}.clv .row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;flex-wrap:wrap}
@@ -2310,6 +2310,7 @@ function clvRender(){const el=$("clvBox");if(!el||!DB)return;const S=window.SEG|
       <div class="acts"><a class="btn main small" href="admin.html#seguridad">➕ Agregar subadministrador</a></div></div>
     ${clvPersonas(false)}${clvPersonas(true)}
     <div class="clv"><h3>🔗 Llave de GitHub<small>${gh?"✅ conectada":"⚠️ sin conectar"}</small></h3><p>Permite guardar y publicar en la página. Queda solo en este aparato.</p><div class="acts"><button class="btn ${gh?"ghost":"main"} small" data-clvx="gh">${gh?"Cambiar llave":"Conectar"}</button></div></div>
+    <div class="clv"><h3>📣 Avisos de seguridad<small>${S.mail?"✅ correo":"sin correo"}${S.wa?" · ✅ WhatsApp":""}</small></h3><p>Adónde le llegan los avisos y las autorizaciones: ${esc(S.mail||"brianyzaack@gmail.com")}${S.wa?" · "+esc(S.wa):""}.</p><div class="acts"><a class="btn ghost small" href="admin.html#seguridad">Cambiar correo o WhatsApp</a></div></div>
     <div class="clv"><h3>🔓 Permiso para copiar<small>con su clave</small></h3><p>Da permiso por un tiempo para copiar o compartir en este aparato.</p><div class="acts"><a class="btn ghost small" href="permiso.html">Abrir permiso</a></div></div>
     <div class="clv"><h3>☁️ Supabase (clientes registrados)<small>${window.SUPA&&SUPA.url?"✅ conectada":"sin conectar"}</small></h3><p>Las cuentas de los clientes usan su propia clave (la crean ellos en Mi cuenta).</p><div class="acts"><a class="btn ghost small" href="admin.html#supabase">Ver conexión</a></div></div>`}
 document.addEventListener("click",async e=>{const box=e.target.closest("#clvBox");if(!box)return;

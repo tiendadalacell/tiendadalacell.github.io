@@ -1,9 +1,9 @@
 {
- "v": "2026-12-03-50",
- "notas": "Pedidos: botón 🎬 Ver ejemplo con mensajero.",
+ "v": "2026-12-03-52",
+ "notas": "Panel: claves y contraseñas en un solo lugar.",
  "paginas": {
   "acceder.html": "15",
-  "admin-clientes.html": "32",
+  "admin-clientes.html": "34",
   "admin.html": "35",
   "app.html": "24",
   "aprobar.html": "3",
@@ -12,7 +12,7 @@
   "cuenta.html": "11",
   "entrar.html": "19",
   "index.html": "14",
-  "panel.html": "23",
+  "panel.html": "24",
   "pedido.html": "7",
   "equipo.html": "1"
  }
