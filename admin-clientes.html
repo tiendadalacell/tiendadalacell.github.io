@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="38";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="39";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -177,6 +177,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .clv .row b{flex:1;min-width:120px}.clv .row small{display:block;color:var(--muted);font-weight:500}.clv .row .lk{font-size:.78rem;background:#eef2f7;border-radius:999px;padding:2px 8px;color:var(--muted)}
 .clv form{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:end}.clv form input{padding:9px 10px}@media(max-width:640px){.clv form{grid-template-columns:1fr}}
 .clv .acts{display:flex;gap:6px;flex-wrap:wrap}.pdmres{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 12px}.pdmres>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.pdmres b{font:800 1rem var(--display)}.pdmres small{display:block;color:var(--muted)}
+.pdchat{margin-top:8px;border-top:1px dashed rgba(0,0,0,.15);padding-top:8px}.pdchh{font-weight:700;font-size:.88rem}.pdnl{background:#C2361F;color:#fff;border-radius:999px;padding:1px 8px;font-size:.74rem;margin-left:4px}.pdmsgs{display:flex;flex-direction:column;gap:5px;margin:6px 0;max-height:220px;overflow:auto}.pdmsgs div{background:#fff;border:1px solid #E6E9EF;border-radius:12px;padding:6px 9px;max-width:88%;white-space:pre-wrap;font-size:.9rem;align-self:flex-start}.pdmsgs div.yo{background:#E0EDFF;border-color:#C9DDFB;align-self:flex-end}.pdmsgs small{display:block;color:var(--muted);font-size:.7rem}.pdchat input{padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit}
 .pdmen{background:#fff7e0;border:1px solid #f1dc9c;border-radius:12px;padding:8px 10px;font-size:.9rem}.pdmen.ok{background:#e9f8ee;border-color:#b5e3c3}.pdmen .cofotos{margin-top:6px}.pdmen .cofotos img{width:72px;height:72px}
 .cofotos{display:flex;gap:8px;flex-wrap:wrap}.cofotos img{width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#f3f5f8}
 .comsgs{display:flex;flex-direction:column;gap:6px}.comsgs div{background:#f3f5f8;border-radius:12px;padding:8px 10px;max-width:85%;white-space:pre-wrap}.comsgs div.yo{background:#e0edff;align-self:flex-end}.comsgs small{display:block;color:var(--muted,#777);font-size:.72rem}
@@ -2181,7 +2182,7 @@ function pdRender(){
   const q=$("pdQ").value.trim().toLowerCase();
   pdMenRes(all);
   const l=all.filter(p=>(!pdEst||(pdEst==="men"?!!p.men:p.est===pdEst))&&(!q||[p.num,p.n,p.tel,p.d,p.code].join(" ").toLowerCase().includes(q))).sort((a,b)=>String(b.f).localeCompare(String(a.f))||String(b.num).localeCompare(String(a.num)));
-  $("pdList").innerHTML=l.length?l.map(p=>{const t=tels8(p.tel)[0],ctas=cuentasDe(p.code,p.tel);return`<article class="pd ${p.est}"><div class="top"><div><div class="num">${esc(p.num)}</div><div class="meta">Recibido el ${fLarga(p.f)}${p.fe?` · entregado ${fLarga(p.fe)}`:""}${p.fc?` · completado ${fLarga(p.fc)}`:""}</div></div><span class="pest ${p.est}">${EP[p.est]}</span></div>
+  $("pdList").innerHTML=l.length?l.map(p=>{const t=tels8(p.tel)[0],ctas=cuentasDe(p.code,p.tel);return`<article class="pd ${p.est}"><div class="top"><div><div class="num">${esc(p.num)}</div><div class="meta">Recibido el ${fLarga(p.f)}${p.fe?` · entregado ${fLarga(p.fe)}`:""}${p.fc?` · completado ${fLarga(p.fc)}`:""}</div></div><span style="display:flex;gap:6px;align-items:center">${pdNoLeidos(p.id)?`<span class="pdnl">💬 ${pdNoLeidos(p.id)}</span>`:""}<span class="pest ${p.est}">${EP[p.est]}</span></span></div>
     <div class="who"><b>${esc(p.n||"Sin nombre")}</b><span>${t?"WhatsApp "+t.slice(0,4)+"-"+t.slice(4):"Sin número"}${ctas.length?` · 🔗 ${ctas.length} cuenta${ctas.length===1?"":"s"}`:""}</span></div>
     ${p.foto?`<img src="${p.foto}" alt="Foto del pedido ${esc(p.num)}" data-zoom="1">`:""}
     <div class="desc">${esc(p.d)}</div>${p.monto&&!p.cta?`<div class="meta">💰 Cobrar: <b>${money(p.monto)}</b></div>`:""}${p.dir?`<div class="meta">📍 ${esc(p.dir)}</div>`:""}${pdMenHTML(p)}${p.cta?`<div class="meta">💳 Cargado a <b>${esc((DB.clientes.find(c=>c.id===p.cta)||{}).n||"cuenta borrada")}</b> por ${money(p.monto||0)}</div>`:""}
@@ -2192,8 +2193,8 @@ function pdFotosCargar(){$("pdList").querySelectorAll("img[data-cof]").forEach(a
 const FPI={Efectivo:"💵",SINPE:"📱",Transferencia:"🏦","Ya pagado":"✅"};
 function pdMenHTML(p){if(!p.men)return"";const c=coLista().find(x=>x.id===p.men),m=p.ment,n=c?c.n:"mensajero borrado";
   if(!m)return`<div class="pdmen">🛵 Mensajero: <b>${esc(n)}</b> · todavía no se le ha enviado</div>`;
-  if(m.est!=="entregado")return`<div class="pdmen">🛵 <b>${esc(n)}</b> · 📤 enviado ${coFH(m.fs)} · 🕓 en camino</div>`;
-  return`<div class="pdmen ok">🛵 <b>${esc(n)}</b> · ✅ entregado ${coFH(m.fe)}<br>${FPI[m.fp]||""} Pagó <b>${esc(m.fp||"")}</b>${m.fp!=="Ya pagado"?` · cobró <b>${money(m.cob)}</b>`:""}${m.nota?`<br>📝 ${esc(m.nota)}`:""}${p.abAp?`<br>💵 Pasado a la cuenta de <b>${esc(p.abAp.n)}</b>`:""}${(m.fotos||[]).length?`<div class="cofotos">${m.fotos.map(f=>`<img alt="Foto de la entrega" data-zoom="1" data-cof="${esc(m.cid)}|${esc(f)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`).join("")}</div>`:""}</div>`}
+  if(m.est!=="entregado")return`<div class="pdmen">🛵 <b>${esc(n)}</b> · 📤 enviado ${coFH(m.fs)} · 🕓 en camino${pdChatHTML(p,n)}</div>`;
+  return`<div class="pdmen ok">🛵 <b>${esc(n)}</b> · ✅ entregado ${coFH(m.fe)}<br>${FPI[m.fp]||""} Pagó <b>${esc(m.fp||"")}</b>${m.fp!=="Ya pagado"?` · cobró <b>${money(m.cob)}</b>`:""}${m.nota?`<br>📝 ${esc(m.nota)}`:""}${p.abAp?`<br>💵 Pasado a la cuenta de <b>${esc(p.abAp.n)}</b>`:""}${(m.fotos||[]).length?`<div class="cofotos">${m.fotos.map(f=>`<img alt="Foto de la entrega" data-zoom="1" data-cof="${esc(m.cid)}|${esc(f)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`).join("")}</div>`:""}${pdChatHTML(p,n)}</div>`}
 function pdMenBtns(p){let h="";if(p.men&&(!p.ment||p.ment.est!=="entregado"))h+=`<button class="btn ok small" data-pe="${p.id}" data-a="mensajero">${p.ment?"📲 Avisar por WhatsApp":"🛵 Enviar al mensajero"}</button>`;
   if(p.ment&&p.ment.est==="entregado"&&p.ment.fp!=="Ya pagado"&&p.ment.cob>0&&!p.abAp)h+=`<button class="btn main small" data-pe="${p.id}" data-a="abono">💵 Pasar ${money(p.ment.cob)} a la cuenta</button>`;return h}
 async function pdMandar(p,b){const c=coLista().find(x=>x.id===p.men);if(!c){toast("Elija el mensajero con ✏️");return}
@@ -2220,7 +2221,26 @@ function pdAbono(p){const m=p.ment;if(!m)return;let c=p.cta&&DB.clientes.find(x=
 function pdSyncEnt(){let ch=0;for(const x of coItems){const it=x.it;if(!it||it.tipo!=="entrega")continue;const p=(DB.pedidos||[]).find(y=>y.id===it.pid);if(!p)continue;
   const m={cid:x.c.id,est:it.est,fs:(p.ment&&p.ment.fs)||it.f,fotoP:!!(p.ment&&p.ment.fotoP)};if(it.est==="entregado")Object.assign(m,{fe:it.fe,fp:it.fp,cob:it.cob||0,nota:it.nota||"",fotos:it.fotos||[]});
   if(JSON.stringify(m)!==JSON.stringify(p.ment)){p.ment=m;ch=1;if(it.est==="entregado"&&p.est==="pendiente"){p.est="entregado";p.fe=isoD(new Date(it.fe))}}}
-  if(ch){saveDraft();pdRender();toast("🛵 Hay entregas nuevas de los mensajeros")}}
+  let nuevos=0;for(const x of coItems){const it=x.it;if(!it||it.tipo!=="entrega"||!it.pid)continue;const ms=it.msgs||[],prev=pdChat.get(it.pid)||[];if(ms.length>prev.length&&prev.length&&ms[ms.length-1].de!=="admin")nuevos++;if(JSON.stringify(ms)!==JSON.stringify(prev)){pdChat.set(it.pid,ms);ch=ch||2}}
+  const escribiendo=$("pdList").contains(document.activeElement)&&document.activeElement.tagName==="INPUT";
+  if(ch===1){saveDraft();toast("🛵 Hay entregas nuevas de los mensajeros")}if(ch&&!escribiendo)pdRender();if(nuevos)toast("💬 Tiene mensajes nuevos de los mensajeros")}
+const pdChat=new Map();
+const pdVisto=id=>{try{return localStorage.getItem("dalacell-pdchat-visto-"+id)||""}catch(_){return""}};
+const pdNoLeidos=id=>(pdChat.get(id)||[]).filter(m=>m.de!=="admin"&&m.f>pdVisto(id)).length;
+function pdChatHTML(p,n){const ms=pdChat.get(p.id)||[],nl=pdNoLeidos(p.id);
+  return`<div class="pdchat"><div class="pdchh">💬 Chat con ${esc(n)}${nl?` <span class="pdnl">${nl} nuevo${nl===1?"":"s"}</span>`:""}</div>
+    ${ms.length?`<div class="pdmsgs">${ms.slice(-8).map(m=>`<div class="${m.de==="admin"?"yo":""}"><small>${m.de==="admin"?"Usted":esc(n)} · ${coFH(m.f)}</small>${esc(m.t)}</div>`).join("")}</div>`:`<p class="muted" style="margin:4px 0;font-size:.85rem">Escríbale aquí. Solo lo ven usted y ${esc(n)}.</p>`}
+    <form data-pchat="${p.id}" style="display:flex;gap:6px"><input placeholder="Escribir a ${esc(n)}…" autocomplete="off" style="flex:1;min-width:0"><button class="btn main small">Enviar</button></form></div>`}
+$("pdList").addEventListener("focusin",e=>{const f=e.target.closest("[data-pchat]");if(f){try{localStorage.setItem("dalacell-pdchat-visto-"+f.dataset.pchat,new Date().toISOString())}catch(_){}const b=f.parentElement.querySelector(".pdnl");if(b)b.remove()}});
+$("pdList").addEventListener("submit",async e=>{const f=e.target.closest("[data-pchat]");if(!f)return;e.preventDefault();const inp=f.querySelector("input"),txt=inp.value.trim();if(!txt)return;
+  const p=(DB.pedidos||[]).find(x=>x.id===f.dataset.pchat);if(!p||!p.ment)return;const c=coLista().find(x=>x.id===p.ment.cid);if(!c){toast("Ese mensajero ya no existe");return}if(!coTok()){toast("Conecte la llave de GitHub (Panel → Claves)");return}
+  const bt=f.querySelector("button");bt.disabled=true;bt.textContent="…";const ahora=new Date().toISOString();
+  try{const d=await COLAB.cambiar(c.id,await coKey(c),coTok(),x=>{const it=x.items.find(y=>y.id==="e-"+p.id);if(it){(it.msgs=it.msgs||[]).push({de:"admin",t:txt,f:ahora});it.u=ahora}},`Mensaje para ${c.n}`);
+    const it=d.items.find(y=>y.id==="e-"+p.id);pdChat.set(p.id,(it&&it.msgs)||[]);try{localStorage.setItem("dalacell-pdchat-visto-"+p.id,ahora)}catch(_){}
+    coItems=coItems.filter(x=>!(x.c===c&&x.it)).concat(d.items.map(i=>({c,it:i})));inp.value="";pdRender();
+    const g=document.querySelector(`[data-pchat="${p.id}"] input`);if(g)g.focus()}
+  catch(err){toast(err.txt||"No se pudo enviar. Revise el internet.");bt.disabled=false;bt.textContent="Enviar"}});
+setInterval(()=>{try{if(DB&&!$("pedidos").hidden&&!document.hidden&&coLista().length&&coTok())coCargar()}catch(_){}},40000);
 $("pdList").onclick=e=>{
   const z=e.target.closest("[data-zoom]");if(z){$("pdZoom").src=z.src;$("pdZoom").hidden=$("pdZoomBg").hidden=false;return}
   const b=e.target.closest("[data-pe]");if(!b)return;const p=(DB.pedidos||[]).find(x=>x.id===b.dataset.pe);if(!p)return;const a=b.dataset.a;

@@ -1,14 +1,14 @@
 {
- "v": "2026-12-03-58",
- "notas": "Pedidos: al guardar con mensajero, le llega solo a sus Entregas.",
+ "v": "2026-12-03-59",
+ "notas": "Nuevo: chat entre usted y el mensajero en cada pedido.",
  "paginas": {
   "acceder.html": "15",
-  "admin-clientes.html": "38",
+  "admin-clientes.html": "39",
   "admin.html": "35",
   "app.html": "24",
   "aprobar.html": "3",
   "catalogo.html": "18",
-  "colaborador.html": "9",
+  "colaborador.html": "10",
   "cuenta.html": "11",
   "entrar.html": "19",
   "index.html": "16",
