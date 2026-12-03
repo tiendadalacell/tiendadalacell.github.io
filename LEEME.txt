@@ -1,14 +1,10 @@
-DALACELL PARA WINDOWS
-© 2026 Bryan Hernández Chaves. Todos los derechos reservados.
+LLAVE DE LA APLICACION DALACELL (Android)
+Propiedad de Bryan Hernandez Chaves.
 
-CÓMO INSTALAR
-1. Descomprima esta carpeta (clic derecho → Extraer todo).
-2. Doble clic en INSTALAR_DALACELL.cmd
-   Si Windows muestra "Windows protegió su PC": toque "Más información" → "Ejecutar de todas formas".
-3. Listo: queda el ícono DALACELL en el Escritorio y en el menú Inicio.
-   Se abre como programa propio, sin barra de dirección, y siempre con la versión más nueva.
+Guarde este archivo en un lugar seguro (correo, USB, Google Drive).
+Sirve para hacer futuras actualizaciones de la aplicacion.
+Si se pierde, la proxima version tendria que instalarse desde cero.
 
-Usa Google Chrome (o Microsoft Edge si no tiene Chrome), así sus sesiones, ventas y gastos
-guardados en Chrome se ven igual en el programa.
-
-PARA QUITARLO: doble clic en DESINSTALAR_DALACELL.cmd (no borra datos).
+Archivo: dalacell-app.jks
+Nombre (alias): dalacell
+Clave: DalacellApp2026
