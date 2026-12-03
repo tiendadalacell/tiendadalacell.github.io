@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="35";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="36";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1896,35 +1896,36 @@ $("clList").addEventListener("click",e=>{const sb=e.target.closest("[data-sel]")
 $("clList").addEventListener("click",e=>{const m=e.target.closest(".clmas");if(!m)return;e.stopPropagation();const sub=m.previousElementSibling;const ab=sub.classList.toggle("corta");m.textContent=ab?`Ver los ${sub.children.length} préstamos ▾`:"Ver menos ▴"},true);
 $("clList").onclick=e=>{if(e.target.closest("a"))return;const b=e.target.closest("[data-cl]");const card=e.target.closest(".clc");if(!card)return;const c=prClientes().find(x=>x.id===(b?b.dataset.id:card.dataset.open));if(!c)return;const a=b?b.dataset.cl:"ver";
   if(a==="edit"){qaEditarCliente(c);return}
-  if(a==="cancelar"){cancElegir(c,"cancelar");return}
+  if(a==="cancelar"){cancElegir(c,"cancelar",clSelK.get(c.id));return}
   if(a==="reactivar"){cancElegir(c,"reactivar");return}
   if(a==="prest"){qaLimpiar();$("prAddBox").open=true;$("qaN").value=c.n;$("qaT").value=c.tel||"";qaPrev();qaYa();$("prAddBox").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("qaD").focus(),300);return}
   if(b&&a==="abonar"){clFicha(c);return}
   clSel(c)};
 
 // ✅ Cancelar / ↩ Reactivar préstamos: elegir cuáles, confirmar y poder deshacer
-function cancElegir(c,modo){const can=modo==="cancelar";
-  const l=can?prestDe(c).map(prInfo).filter(x=>x.saldo>0).map(x=>({p:x.p,m:x.saldo})):prestDe(c).filter(p=>p.canc).map(p=>({p,m:+p.canc.s||0}));
+function cancElegir(c,modo,pre){const can=modo==="cancelar";
+  const l=can?prestDe(c).map(prInfo).filter(x=>x.saldo>0).map(x=>({p:x.p,m:x.saldo,k:x.key})):prestDe(c).filter(p=>p.canc).map(p=>({p,m:+p.canc.s||0,k:prInfo(p).key}));
   if(!l.length){toast(can?"No tiene préstamos con saldo":"No tiene préstamos cancelados");return}
   const d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:99990;background:rgba(10,20,40,.55);display:grid;place-items:center;padding:16px";
   d.innerHTML=`<form style="background:#fff;color:#141A24;border-radius:18px;padding:18px;width:min(460px,100%);max-height:88vh;overflow:auto;font:400 15px Inter,system-ui;box-shadow:0 20px 50px rgba(0,0,0,.35)">
     <h3 style="margin:0 0 4px;font:800 1.15rem var(--display)">${can?"✅ Cancelar préstamos de ":"↩ Reactivar préstamos de "}${esc(c.n)}</h3>
-    <p style="margin:0 0 12px;color:#5B6576">${can?"Marque solo los que ya <b>no</b> se van a cobrar. Los demás siguen igual.":"Marque los que vuelven a deber."}</p>
+    <p style="margin:0 0 12px;color:#5B6576">${can?`Tiene ${l.length} cuenta${l.length===1?"":"s"} con saldo (total ${money(l.reduce((a,x)=>a+x.m,0))}). Marque solo las que ya <b>no</b> se van a cobrar; las demás siguen igual.`:"Marque las que vuelven a deber."}</p>
     <label style="text-transform:none;letter-spacing:0;font-size:14px;color:#141A24;margin:0;display:flex;gap:8px;align-items:center;font-weight:700;padding:6px 0;border-bottom:1px solid #DFE3EA"><input type="checkbox" class="ctodos" style="width:20px;height:20px"> Marcar todos</label>
-    ${l.map((x,i)=>`<label style="text-transform:none;letter-spacing:0;font-size:15px;font-weight:500;color:#141A24;margin:0;display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #EEF1F5;cursor:pointer"><input type="checkbox" data-ci="${i}" style="width:20px;height:20px;flex:none"><span style="flex:1"><b>${esc(x.p.n||"Préstamo")}</b>${!can&&x.p.canc&&x.p.canc.f?`<small style="display:block;color:#5B6576">cancelado el ${fLarga(x.p.canc.f)}</small>`:""}</span><b style="white-space:nowrap">${money(x.m)}</b></label>`).join("")}
+    ${l.map((x,i)=>`<label style="text-transform:none;letter-spacing:0;font-size:15px;font-weight:500;color:#141A24;margin:0;display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #EEF1F5;cursor:pointer"><input type="checkbox" data-ci="${i}" ${pre&&x.k===pre?"checked":""} style="width:20px;height:20px;flex:none"><span style="flex:1"><b>${esc(x.p.n||"Préstamo")}</b>${!can&&x.p.canc&&x.p.canc.f?`<small style="display:block;color:#5B6576">cancelado el ${fLarga(x.p.canc.f)}</small>`:""}</span><b style="white-space:nowrap">${money(x.m)}</b></label>`).join("")}
     <p class="cerr" style="color:#C2361F;font-weight:700;margin:8px 0 0" hidden></p>
     <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn ${can?"danger":"ok"} cgo" style="${can?"background:#C2361F;color:#fff;border:0":""}">${can?"Cancelar marcados":"Reactivar marcados"}</button><button type="button" class="btn ghost cx">No, volver</button></div></form>`;
   document.body.appendChild(d);const f=d.querySelector("form"),cks=()=>[...d.querySelectorAll("[data-ci]")],upd=()=>{const s=cks().filter(k=>k.checked).map(k=>l[+k.dataset.ci]);const tot=s.reduce((a,x)=>a+x.m,0);d.querySelector(".cgo").textContent=s.length?`${can?"Cancelar":"Reactivar"} ${s.length} · ${money(tot)}`:(can?"Cancelar marcados":"Reactivar marcados")};
   d.querySelector(".ctodos").onchange=e=>{cks().forEach(k=>k.checked=e.target.checked);upd()};d.addEventListener("change",e=>{if(e.target.dataset.ci!==undefined)upd()});
-  d.querySelector(".cx").onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()};
+  d.querySelector(".cx").onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()};upd();
   f.onsubmit=e=>{e.preventDefault();const s=cks().filter(k=>k.checked).map(k=>l[+k.dataset.ci]);if(!s.length){const p=d.querySelector(".cerr");p.textContent="Marque al menos uno.";p.hidden=false;return}
     const antes=s.map(x=>({p:x.p,canc:x.p.canc?JSON.parse(JSON.stringify(x.p.canc)):null})),hoy=isoD(new Date()),tot=s.reduce((a,x)=>a+x.m,0);
-    s.forEach(x=>{if(can)x.p.canc={f:hoy,s:x.m};else delete x.p.canc});d.remove();saveDraft();clRender();try{prRender()}catch(_){}
-    deshacerToast(`${can?"✅ Cancelado":"↩ Reactivado"}: ${s.length} préstamo${s.length===1?"":"s"} de ${c.n} (${money(tot)})`,()=>{antes.forEach(o=>{if(o.canc)o.p.canc=o.canc;else delete o.p.canc});saveDraft();clRender();try{prRender()}catch(_){}toast("Listo, quedó como antes")})}}
+    s.forEach(x=>{if(can)x.p.canc={f:hoy,s:x.m};else delete x.p.canc});d.remove();saveDraft();clRender();try{prRender()}catch(_){}try{if(fxCli===c.id)fxCliRender()}catch(_){}
+    deshacerToast(`${can?"✅ Cancelado":"↩ Reactivado"}: ${s.length} préstamo${s.length===1?"":"s"} de ${c.n} (${money(tot)})`,()=>{antes.forEach(o=>{if(o.canc)o.p.canc=o.canc;else delete o.p.canc});saveDraft();clRender();try{prRender()}catch(_){}try{if(fxCli===c.id)fxCliRender()}catch(_){}toast("Listo, quedó como antes")})}}
 function deshacerToast(msg,fn){const o=document.getElementById("dshT");if(o)o.remove();const t=document.createElement("div");t.id="dshT";
   t.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99995;background:#141A24;color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 34px rgba(0,0,0,.35);font:600 15px Inter,system-ui;max-width:94vw";
   t.innerHTML=`<span>${esc(msg)}</span><button type="button" style="border:0;border-radius:10px;padding:9px 14px;background:#FFD54A;color:#141A24;font:800 14px Inter,system-ui;cursor:pointer;white-space:nowrap">↩ Deshacer</button>`;
   document.body.appendChild(t);const h=setTimeout(()=>t.remove(),12000);t.querySelector("button").onclick=()=>{clearTimeout(h);t.remove();fn()}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fxcanc]");if(!b)return;const c=fxCli&&prClientes().find(x=>x.id===fxCli);if(c)cancElegir(c,b.dataset.fxcanc,fxKey)});
 $("clList").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("clc")){e.preventDefault();e.target.click()}});
 function clReset(){clEdit=null;try{$("clBox").hidden=true}catch(_){}$("clPs").hidden=true;$("clPs").innerHTML="";$("clF").reset();$("clTit").textContent="➕ Nuevo cliente";$("clCancel").hidden=true;$("clSave").textContent="💾 Guardar cliente";$("clErr").hidden=true}
 $("clCancel").onclick=clReset;
@@ -1985,7 +1986,7 @@ function fxRender(){
       <td class="x">${o?`<button type="button" class="fxdel" data-fxdel="${o.i}" title="Borrar este abono">🗑</button>`:""}</td></tr>`)}
   const pagadas=cs.filter(q=>q.pag).length;
   B.innerHTML=`<div class="fx">
-    <div class="fxband"><div><b>FICHA DE CRÉDITO · ${esc(x.p.n)}</b><small>${t?"📱 "+t.slice(0,4)+"-"+t.slice(4):"Sin teléfono"}${x.p.fi?" · Ficha N° "+String(x.p.fi).padStart(3,"0"):" · Registrado en la página"}</small></div><span class="fxest ${x.saldo<=0?"ok":E[0]}">${x.saldo<=0?"PAGADO":E[1].replace(/^\S+\s/,"").toUpperCase()}</span></div>
+    <div class="fxband"><div><b>FICHA DE CRÉDITO · ${esc(x.p.n)}</b><small>${t?"📱 "+t.slice(0,4)+"-"+t.slice(4):"Sin teléfono"}${x.p.fi?" · Ficha N° "+String(x.p.fi).padStart(3,"0"):" · Registrado en la página"}</small></div><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${x.p.canc?`<button type="button" class="btn small" data-fxcanc="reactivar" style="background:#fff;color:#141A24">↩ Reactivar</button>`:x.saldo>0?`<button type="button" class="btn small" data-fxcanc="cancelar" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4)">✅ Cancelar este préstamo</button>`:""}<span class="fxest ${x.saldo<=0?"ok":E[0]}">${x.p.canc?"CANCELADO":x.saldo<=0?"PAGADO":E[1].replace(/^\S+\s/,"").toUpperCase()}</span></span></div>
     <div class="fxgrid">
       <div><span>Préstamo</span><b>${money(x.p.pr)}</b></div><div><span>Interés</span><b>${money((+x.p.in||0)+(x.p.ints||[]).reduce((a,b)=>a+(+b.m||0),0))}${(x.p.ints||[]).length?` <small>(${money(x.p.in)} + ${money((x.p.ints||[]).reduce((a,b)=>a+(+b.m||0),0))} agregado)</small>`:""}</b></div><div><span>Total a pagar</span><b>${money(x.tot)}</b></div>
       <div><span>Número de cuotas</span><b>${x.p.cu||"—"}</b></div><div><span>Días entre cuotas</span><b>${DIAS_MOD[x.p.mod]||"—"} <small>${esc(x.p.mod||"")}</small></b></div><div><span>Cuotas pagadas</span><b>${pagadas} de ${cs.length||"—"}</b></div>
@@ -2085,11 +2086,11 @@ function fxCliRender(){const B=$("fxHere");const c=fxCli&&prClientes().find(x=>x
   if(!c){bar.innerHTML="";$("prVFicha").hidden=true;return}
   const ps=prestDe(c).map(prInfo).sort((a,b)=>(b.saldo>0)-(a.saldo>0)||(a.dias??1e9)-(b.dias??1e9));
   if(!fxKey||!ps.some(x=>x.key===fxKey)){const k=(ps[0]||{}).key;fxKey=k||null;fxWork=k?(prBuscar(k).p.ab||[]).map(a=>({...a})):null;fxDirty=false}
-  bar.innerHTML=`<div class="fxcli"><div class="hd"><b>🗂️ Fichas de ${esc(c.n)}</b><div class="btns" style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn main small" id="fxCob">💵 Cobrar</button><button type="button" class="btn ghost small" id="fxCerrar">✕ Cerrar</button></div></div>
-    ${ps.length?`<div class="fxchips">${ps.filter(x=>x.saldo>0||fxVerPag||x.key===fxKey).map(x=>`<button type="button" data-fx="${x.key}" aria-pressed="${x.key===fxKey}" class="${x.atrasado?"late":""}">${esc(String(x.p.n).includes("/")?prCuenta(x.p.n):"Préstamo"+(x.p.ini?" del "+fLarga(x.p.ini).slice(0,5):""))}<small>${x.saldo>0?(x.atrasado?"atrasado "+money(x.atrasado):"saldo "+money(x.saldo)):"✓ pagado"}</small></button>`).join("")}${ps.some(x=>x.saldo<=0)?`<button type="button" id="fxPagT" style="border-style:dashed">${fxVerPag?"Ocultar pagados":`✓ Ver ${ps.filter(x=>x.saldo<=0).length} pagados`}</button>`:""}</div>`:'<p class="muted">Este cliente todavía no tiene préstamos. Toca ➕ Nuevo préstamo.</p>'}</div>`;
+  bar.innerHTML=`<div class="fxcli"><div class="hd"><b>🗂️ Fichas de ${esc(c.n)}</b><div class="btns" style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn main small" id="fxCob">💵 Cobrar</button>${ps.some(x=>x.saldo>0)?`<button type="button" class="btn ghost small" id="fxCanc">✅ Cancelar cuentas</button>`:""}${ps.some(x=>x.p.canc)?`<button type="button" class="btn ghost small" id="fxReac">↩ Reactivar</button>`:""}<button type="button" class="btn ghost small" id="fxCerrar">✕ Cerrar</button></div></div>
+    ${ps.length?`<div class="fxchips">${ps.filter(x=>x.saldo>0||fxVerPag||x.key===fxKey).map(x=>`<button type="button" data-fx="${x.key}" aria-pressed="${x.key===fxKey}" class="${x.atrasado?"late":""}">${esc(String(x.p.n).includes("/")?prCuenta(x.p.n):"Préstamo"+(x.p.ini?" del "+fLarga(x.p.ini).slice(0,5):""))}<small>${x.saldo>0?(x.atrasado?"atrasado "+money(x.atrasado):"saldo "+money(x.saldo)):x.p.canc?"✓ cancelado":"✓ pagado"}</small></button>`).join("")}${ps.some(x=>x.saldo<=0)?`<button type="button" id="fxPagT" style="border-style:dashed">${fxVerPag?"Ocultar pagados":`✓ Ver ${ps.filter(x=>x.saldo<=0).length} pagados o cancelados`}</button>`:""}</div>`:'<p class="muted">Este cliente todavía no tiene préstamos. Toca ➕ Nuevo préstamo.</p>'}</div>`;
   $("prVFicha").hidden=!ps.length;
   bar.querySelector("#fxCerrar").onclick=()=>{if(fxDirty&&!confirm("Tienes cambios sin guardar en la ficha. ¿Cerrar sin guardar?"))return;fxCli=null;fxKey=null;fxWork=null;fxDirty=false;fxCliRender()};
-  bar.querySelector("#fxCob").onclick=()=>clFicha(c,fxKey);
+  bar.querySelector("#fxCob").onclick=()=>clFicha(c,fxKey);const fcn=bar.querySelector("#fxCanc"),frc=bar.querySelector("#fxReac");if(fcn)fcn.onclick=()=>cancElegir(c,"cancelar",fxKey);if(frc)frc.onclick=()=>cancElegir(c,"reactivar",fxKey);
   bar.querySelectorAll("[data-fx]").forEach(b=>b.onclick=()=>fxAbrir(b.dataset.fx));const pt=bar.querySelector("#fxPagT");if(pt)pt.onclick=()=>{fxVerPag=!fxVerPag;fxCliRender()};
   if(ps.length)fxRender()}
 function clSel(c){if(fxDirty&&fxCli!==c.id&&!confirm("Tienes cambios sin guardar en la ficha. ¿Cambiar de cliente sin guardar?"))return;if(fxCli!==c.id){fxKey=null;fxWork=null;fxDirty=false}fxCli=c.id;fxCliRender();$("fxHere").scrollIntoView({behavior:"smooth",block:"start"})}
