@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados. Prohibida su copia, reproducción, distribución o modificación sin autorización escrita del titular. -->
 <html lang="es"><head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="20";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="21";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DALACELL Tienda</title>
 <style>
@@ -35,7 +35,10 @@ p.s{margin:2px 0 4px;color:#FFD34D;font-weight:800;letter-spacing:.35em;font-siz
 .card.c1{background:linear-gradient(150deg,#FF8A3D,#F2416B)}.card.c2{background:linear-gradient(150deg,#22C1A6,#0E7C86)}.card.c3{background:linear-gradient(150deg,#7B5CFF,#4732C9)}.card.c4{background:linear-gradient(150deg,#25D366,#128C4A)}
 .card.c5{background:linear-gradient(150deg,#334155,#0F172A)}.card.c6{background:linear-gradient(150deg,#475569,#1E293B)}
 .card.lej{opacity:.55;filter:saturate(.7)}
-.pts{display:flex;gap:8px;justify-content:center;margin-top:-8px}.pts i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.35);transition:all .3s}.pts i.on{width:26px;background:#FFD34D}
+.nav{display:flex;align-items:center;gap:14px;margin-top:-8px}.fl{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font:800 1.6rem/1 system-ui;cursor:pointer;backdrop-filter:blur(6px);transition:transform .15s,background .15s}.fl:hover{background:rgba(255,255,255,.32);transform:scale(1.08)}.fl:active{transform:scale(.92)}
+.pts i{cursor:pointer}.car{cursor:grab}.car.arr{cursor:grabbing;scroll-snap-type:none}.car.arr .card{pointer-events:none}
+.mano .pc{display:none}@media (hover:hover) and (pointer:fine){.mano .pc{display:inline}}
+.pts{display:flex;gap:8px;justify-content:center}.pts i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.35);transition:all .3s}.pts i.on{width:26px;background:#FFD34D}
 .mano{margin-top:10px;font-size:.85rem;opacity:.8;animation:mano 2.4s ease-in-out infinite}@keyframes mano{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
 .rap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:calc(100% - 36px);max-width:420px;margin-top:16px}
 .rap a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:16px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);color:#fff;text-decoration:none;font-size:.75rem;font-weight:700;transition:transform .2s,background .2s}
@@ -57,8 +60,8 @@ p.s{margin:2px 0 4px;color:#FFD34D;font-weight:800;letter-spacing:.35em;font-siz
   <a class="card c3" href="cuenta.html"><span class="num">03</span><span class="ic">👤</span><b>Mi cuenta</b><small>Regístrese o vea su saldo con su código</small><span class="ir">Abrir →</span></a>
   <a class="card c4" href="pedido.html"><span class="num">04</span><span class="ic">🛒</span><b>Hacer un pedido</b><small>Rápido, por WhatsApp</small><span class="ir">Pedir →</span></a>
 </div>
-<div class="pts" id="pts"></div>
-<div class="mano" id="mano">👉 Deslice para ver más</div>
+<div class="nav"><button type="button" class="fl" id="flI" aria-label="Anterior">‹</button><div class="pts" id="pts"></div><button type="button" class="fl" id="flD" aria-label="Siguiente">›</button></div>
+<div class="mano" id="mano">👉 Deslice para ver más <span class="pc">· o use las flechas ← → del teclado</span></div>
 <div class="rap" id="rap">
   <a href="catalogo.html#carrito"><span>🧺</span>Carrito</a><a href="catalogo.html?q=tenis"><span>👟</span>Tenis</a><a href="catalogo.html?q=celular"><span>📱</span>Celulares</a><a id="waT" href="https://wa.me/50670477013" target="_blank" rel="noopener"><span>💬</span>WhatsApp</a>
 </div>
@@ -102,6 +105,18 @@ p.s{margin:2px 0 4px;color:#FFD34D;font-weight:800;letter-spacing:.35em;font-siz
   var lazo=false;function loop(){lazo=true;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);cx.clearRect(0,0,innerWidth,innerHeight);
     P=P.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.08;p.l-=.025;if(p.l<=0)return false;cx.globalAlpha=p.l;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2.6,0,6.28);cx.fill();return true});
     if(P.length)requestAnimationFrame(loop);else{lazo=false;cx.clearRect(0,0,innerWidth,innerHeight)}}
+  // Computadora: flechas del teclado, botones ‹ ›, rueda del mouse, arrastrar con el mouse y tocar los puntitos
+  function actual(){var cx=car.scrollLeft+car.clientWidth/2,b=0,m=1e9;cards().forEach(function(c,i){var d=Math.abs(c.offsetLeft+c.offsetWidth/2-cx);if(d<m){m=d;b=i}});return b}
+  function ir(i){var L=cards();i=Math.max(0,Math.min(L.length-1,i));var c=L[i];car.scrollTo({left:c.offsetLeft+c.offsetWidth/2-car.clientWidth/2,behavior:"smooth"})}
+  $("flI").onclick=function(){ir(actual()-1)};$("flD").onclick=function(){ir(actual()+1)};
+  $("pts").addEventListener("click",function(e){var i=[].indexOf.call($("pts").children,e.target);if(i>=0)ir(i)});
+  addEventListener("keydown",function(e){if(/input|textarea|select/i.test((e.target||{}).tagName||""))return;
+    if(e.key==="ArrowRight"){e.preventDefault();ir(actual()+1)}else if(e.key==="ArrowLeft"){e.preventDefault();ir(actual()-1)}
+    else if(e.key==="Enter"&&document.activeElement===document.body){var c=cards()[actual()];if(c)c.click()}});
+  var rq=0;car.addEventListener("wheel",function(e){if(Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();var t=Date.now();if(t-rq<350)return;rq=t;ir(actual()+(e.deltaY>0?1:-1))},{passive:false});
+  var arr=null;car.addEventListener("mousedown",function(e){if(e.button!==0)return;arr={x:e.clientX,s:car.scrollLeft,m:false}});
+  addEventListener("mousemove",function(e){if(!arr)return;var dx=e.clientX-arr.x;if(Math.abs(dx)>6){arr.m=true;car.classList.add("arr")}if(arr.m)car.scrollLeft=arr.s-dx});
+  addEventListener("mouseup",function(){if(!arr)return;var m=arr.m;arr=null;car.classList.remove("arr");if(m){ir(actual());var bloq=function(ev){ev.preventDefault();ev.stopPropagation();car.removeEventListener("click",bloq,true)};car.addEventListener("click",bloq,true);setTimeout(function(){car.removeEventListener("click",bloq,true)},50)}});
   puntos();setTimeout(pinta,30);addEventListener("resize",pinta);
 })();
 </script>
