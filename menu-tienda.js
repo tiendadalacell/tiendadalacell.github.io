@@ -6,7 +6,8 @@
   var wa=String(T.whatsapp||"50670477013").replace(/\D/g,""),tel=T.telefono||"+506 7047 7013";
   var waTxt=wa.slice(-8).replace(/(\d{4})(\d{4})/,"$1-$2");
   var ICO=[[/zapater/i,"🗄️"],[/teni|zapat|calzad/i,"👟"],[/escritor|mueble|silla|mesa/i,"🪑"],[/zapater/i,"🗄️"],[/maquill|belleza|cosm/i,"💄"],[/electr|audio|aud[ií]f|c[aá]mara/i,"🎧"],[/lavador|l[ií]nea blanca|hogar/i,"🧺"],[/ropa|camis|conjunt/i,"👕"],[/celular|tel[eé]f/i,"📱"],[/pantall|tv|tele/i,"📺"],[/reloj/i,"⌚"],[/computad|laptop/i,"💻"],[/juguet|niñ/i,"🧸"],[/accesor/i,"🔌"]];
-  var ico=function(n){for(var i=0;i<ICO.length;i++)if(ICO[i][0].test(n))return ICO[i][1];return"🛍️"};
+  var ICOF=[[/zapater/i,"cat-zapateras"],[/teni|calzad/i,"cat-tenis"],[/escritor|mueble/i,"cat-escritorios"],[/electr|audio|aud[ií]f|c[aá]mara/i,"cat-electronica"],[/lavador/i,"cat-lavadoras"],[/maquill|belleza/i,"cat-maquillaje"],[/ropa|conjunt|camis/i,"cat-ropa"]];
+  var ico=function(n){for(var i=0;i<ICOF.length;i++)if(ICOF[i][0].test(n))return'<img class="dlx-ic" src="'+ICOF[i][1]+'.svg" alt="">';for(i=0;i<ICO.length;i++)if(ICO[i][0].test(n))return ICO[i][1];return"🛍️"};window.DLX_ICO=ico;
   var cats=C.filter(function(c){return(c.items||[]).length});
   var css='\
 @media (min-width:721px){.dlx{position:sticky;top:0}}\
@@ -54,7 +55,7 @@
 .dlx-dest p{margin:0 0 10px;color:#FF7A59;font:800 .74rem Inter;letter-spacing:.14em}\
 .dlx-dest img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#fff}\
 .dlx-dest b{display:block;margin-top:10px;font-size:.95rem;line-height:1.3}.dlx-dest strong{display:block;color:#FF7A59;font:800 1.3rem Sora,system-ui;margin-top:6px}\
-.dlx-back{display:none}\
+.dlx-back{display:none}.dlx-ic{width:26px;height:26px;border-radius:7px;vertical-align:middle;display:inline-block}.dlx-pane h3 .dlx-ic{width:34px;height:34px;border-radius:9px}.dlx-grid i .dlx-ic{width:46px;height:46px;border-radius:9px}\
 @media (max-width:1000px){.dlx-wa span,.dlx-cart span,.dlx-dest{display:none}.dlx-cart{padding:5px}}\
 @media (max-width:720px){.dlx-top .izq{display:none}.dlx-top .dlx-w{justify-content:center}.dlx-main .dlx-w{flex-wrap:wrap;gap:10px;padding-block:10px}.dlx-logo span{font-size:1.1rem}.dlx-catbtn span{display:none}.dlx-catbtn{padding:11px 13px}.dlx-q{order:9;flex-basis:100%}.dlx-wa{margin-left:auto}\
 .dlx-mega{position:fixed;top:0;bottom:0;max-height:none}.dlx-side{width:100%;border:0}.dlx-mega.ver .dlx-side{display:none}.dlx-mega:not(.ver) .dlx-pane{display:none}.dlx-pane{padding:16px}.dlx-back{display:inline-block;border:0;background:#1B2A4A;color:#fff;border-radius:10px;padding:8px 12px;font:700 .9rem Inter;margin-bottom:10px}.dlx-side .dlx-cerrar{display:block!important}}\
@@ -92,10 +93,12 @@
   document.addEventListener("keydown",function(e){if(e.key==="Escape")abrir(false)});
   // carrito
   function carrito(){var cart={};try{cart=JSON.parse(localStorage.getItem("dalacell-cart")||"{}")||{}}catch(_){}
-    var n=0,t=0,todos={};TODO.forEach(function(c){(c.items||[]).forEach(function(i){todos[i.id]=i})});
+    var n=0,t=0,todos={};C.forEach(function(c){(c.items||[]).forEach(function(i){if(+i.p>0)todos[i.id]=i})});
     Object.keys(cart).forEach(function(k){var q=+cart[k]||0;if(q>0&&todos[k]){n+=q;t+=q*(+todos[k].p||0)}});
     $(".dlx-cart em").textContent=n;$(".dlx-cart b").textContent=money(t)}
-  carrito();addEventListener("storage",carrito);setInterval(carrito,2000);
+  carrito();addEventListener("storage",carrito);addEventListener("carrito",carrito);setInterval(carrito,2000);
+  $(".dlx-cart").addEventListener("click",function(e){if(/catalogo\.html/.test(location.pathname)){e.preventDefault();dispatchEvent(new Event("abrir-carrito"))}});
+  $(".dlx-cart").href="catalogo.html#carrito";
   // si la página tiene su propio menú arriba, se esconde
   var vieja=document.querySelector(".hero nav");if(vieja)vieja.style.display="none";
 })();

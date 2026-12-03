@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+<defs><linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A0A06"/><stop offset="1" stop-color="#6B1E0E"/></linearGradient>
+<radialGradient id="rt" cx=".8" cy=".3" r=".6"><stop offset="0" stop-color="#5FD0FF" stop-opacity=".35"/><stop offset="1" stop-color="#5FD0FF" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="420" rx="28" fill="url(#gt)"/><rect width="1200" height="420" rx="28" fill="url(#rt)"/>
+<g opacity=".08" stroke="#fff"><path d="M300 0 L40 420"/><path d="M360 0 L100 420"/><path d="M420 0 L160 420"/><path d="M480 0 L220 420"/><path d="M540 0 L280 420"/><path d="M600 0 L340 420"/><path d="M660 0 L400 420"/><path d="M720 0 L460 420"/><path d="M780 0 L520 420"/><path d="M840 0 L580 420"/><path d="M900 0 L640 420"/><path d="M960 0 L700 420"/><path d="M1020 0 L760 420"/><path d="M1080 0 L820 420"/><path d="M1140 0 L880 420"/><path d="M1200 0 L940 420"/><path d="M1260 0 L1000 420"/><path d="M1320 0 L1060 420"/><path d="M1380 0 L1120 420"/><path d="M1440 0 L1180 420"/></g>
+<text x="70" y="150" font-family="Sora,Segoe UI,Arial,sans-serif" font-weight="800" font-size="74" fill="#fff">Nuevos tenis</text>
+<text x="70" y="235" font-family="Sora,Segoe UI,Arial,sans-serif" font-weight="800" font-size="74" fill="#FF5A36">ya llegaron.</text>
+<text x="72" y="292" font-family="Inter,Segoe UI,Arial,sans-serif" font-weight="500" font-size="26" fill="#C9D6F2">Running, retro y de montaña. Para toda la familia.</text>
+<g transform="translate(72 322)"><rect width="250" height="58" rx="29" fill="#FF5A36"/><text x="125" y="38" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-weight="800" font-size="22" fill="#fff">Ver catálogo →</text></g>
+<g transform="translate(600 40)">
+<circle cx="300" cy="170" r="180" fill="#FF5A36" opacity=".18"/><circle cx="300" cy="170" r="120" fill="#FF5A36" opacity=".18"/>
+<g transform="translate(40 110) rotate(-10) scale(1.55)"><g class="tenis">
+  <path d="M18 128 Q16 150 40 152 L272 152 Q300 150 298 128 Z" fill="#FFFFFF"/>
+  <path d="M18 128 L298 128 L298 136 L18 136 Z" fill="#FF5A36"/>
+  <path d="M26 128 L34 74 Q38 56 58 56 L104 62 Q118 40 150 42 Q170 44 186 62 L214 82 Q262 92 288 108 Q302 118 298 128 Z" fill="#0E6BDB"/>
+  <path d="M104 62 Q118 40 150 42 Q170 44 186 62 L172 66 Q160 54 148 54 Q126 54 116 70 Z" fill="#0B3E86"/>
+  <path d="M34 74 Q38 56 58 56 L70 58 L62 128 L26 128 Z" fill="#0B3E86"/>
+  <path d="M84 116 L150 76 L132 100 L196 92 L120 132 L140 108 Z" fill="#FFD34D"/>
+  <g stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"><path d="M150 60 L166 72"/><path d="M162 54 L178 66"/><path d="M174 50 L188 62"/></g>
+  <path d="M240 98 Q270 104 288 116" stroke="#5FD0FF" stroke-width="5" fill="none" stroke-linecap="round"/>
+</g>
+</g>
+<g transform="translate(470 40)"><path d="M0 -40 L11 -12 L42 -12 L17 6 L27 36 L0 18 L-27 36 L-17 6 L-42 -12 L-11 -12 Z" fill="#FFD34D"/><text y="8" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="14" fill="#06142E">NUEVO</text></g>
+<text x="150" y="345" font-family="Inter,Arial" font-weight="700" font-size="22" fill="#C9D6F2">Tallas de la 24 a la 45</text>
+</g>
+</svg>
