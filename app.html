@@ -1,12 +1,12 @@
 <!doctype html>
 <!-- © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados. Prohibida su copia, reproducción, distribución o modificación sin autorización escrita del titular. -->
 <html lang="es"><head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="21";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="23";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DALACELL Tienda</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html,body{height:100%}html{overflow-x:hidden}.car{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Roboto,sans-serif;color:#fff;overflow-x:hidden;background:#06204F;display:flex;flex-direction:column;align-items:center;padding:calc(22px + env(safe-area-inset-top,0px)) 0 calc(14px + env(safe-area-inset-bottom,0px))}
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#1E86FF 0%,#0B4DB8 45%,#06204F 100%)}
 .bl{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:flota 14s ease-in-out infinite;will-change:transform}
@@ -57,7 +57,7 @@ p.s{margin:2px 0 4px;color:#FFD34D;font-weight:800;letter-spacing:.35em;font-siz
 <div class="car" id="car">
   <a class="card c1" href="index.html"><span class="num">01</span><span class="ic">🛍️</span><b>Ver la tienda</b><small>Ofertas, novedades y lo más vendido</small><span class="ir">Entrar →</span></a>
   <a class="card c2" href="catalogo.html"><span class="num">02</span><span class="ic">🗂️</span><b>Catálogo</b><small>Todos los productos por categoría</small><span class="ir">Ver todo →</span></a>
-  <a class="card c3" href="cuenta.html"><span class="num">03</span><span class="ic">👤</span><b>Mi cuenta</b><small>Regístrese o vea su saldo con su código</small><span class="ir">Abrir →</span></a>
+  <a class="card c3" href="acceder.html"><span class="num">03</span><span class="ic">👤</span><b>Mi cuenta</b><small>Entre o cree su cuenta y vea su saldo</small><span class="ir">Abrir →</span></a>
   <a class="card c4" href="pedido.html"><span class="num">04</span><span class="ic">🛒</span><b>Hacer un pedido</b><small>Rápido, por WhatsApp</small><span class="ir">Pedir →</span></a>
 </div>
 <div class="nav"><button type="button" class="fl" id="flI" aria-label="Anterior">‹</button><div class="pts" id="pts"></div><button type="button" class="fl" id="flD" aria-label="Siguiente">›</button></div>

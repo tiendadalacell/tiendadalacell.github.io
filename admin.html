@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="33";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="34";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -282,7 +282,7 @@ body:not(.locked) .gate{display:none}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gcats,.gfp{display:flex;flex-wrap:wrap;gap:6px}.gcats button,.gfp button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 11px;font:600 .85rem var(--body);cursor:pointer}
 .gcats button[aria-pressed=true],.gfp button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
-.gcaja{margin-top:12px}.gct td{padding:8px 10px!important}.gct .ge td:last-child{color:#1E7F4E;font-weight:700}.gct .gs td:last-child{color:#C2361F;font-weight:700}
+.gcaja{margin-top:12px}.itbl.gct{min-width:0}.gct td{padding:8px 10px!important}.gct .ge td:last-child{color:#1E7F4E;font-weight:700}.gct .gs td:last-child{color:#C2361F;font-weight:700}
 .gtop{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.gtop input,.gtop select,.gtop .btn{width:auto!important;padding:8px;border:1px solid var(--line);border-radius:10px}.gtop input{flex:1;min-width:160px}
 .gav{background:#FFF7E0;border:1px solid #F3D27A;border-radius:12px;padding:10px 12px;margin-bottom:8px}.gav.urg{background:#FDECEA;border-color:#F5C2BC}
 .gavtop{max-width:1180px;margin:10px auto 0;padding:0 16px}.gavtop div{background:#FFF7E0;border:1px solid #F3D27A;border-radius:12px;padding:8px 12px;margin-bottom:6px;font-size:.9rem}.gavtop div.urg{background:#FDECEA;border-color:#F5C2BC}
@@ -1278,6 +1278,7 @@ $("seg").addEventListener("click",async e=>{const b=e.target.closest("button");i
   if(b.dataset.sp){const k=b.dataset.sp;sPermSel.has(k)?sPermSel.delete(k):sPermSel.add(k);b.setAttribute("aria-pressed",sPermSel.has(k));return}
   if(b.dataset.sdel){const x=S.subs[+b.dataset.sdel];if(!confirm(`¿Eliminar a ${x.n}? Ya no podrá entrar.`))return;S.subs.splice(+b.dataset.sdel,1);sRender();toast("Toque 💾 Guardar seguridad");return}
   if(b.dataset.spw){const x=S.subs[+b.dataset.spw];const p=prompt(`Nueva contraseña para ${x.n} (mínimo 6):`);if(!p||p.length<6)return;x.sal=Math.random().toString(36).slice(2,10);x.h=await SEGU.subHash(x.u,p,x.sal);toast("Contraseña cambiada. Toque 💾 Guardar seguridad");return}
+  if(b.id==="sGuardar"||b.id==="sProbar"){const k=$("sCmb").value.trim();if(k&&(/^\+/.test(k)||k.replace(/\D/g,"").length>=8)){alert("Eso parece un número de teléfono, no la clave de CallMeBot.\n\nLa clave de CallMeBot es el número corto que le llega por WhatsApp de CallMeBot (ej. 123456). Si no la tiene, deje ese espacio vacío.");$("sCmb").focus();return}}
   if(b.id==="sProbar"){const o=window.SEG;window.SEG={...segLocal(),wa:$("sWa").value.replace(/\D/g,"").replace(/^(\d{8})$/,"506$1"),mail:$("sMail").value.trim(),cmb:$("sCmb").value.trim()};
     await SEGU.avisar("📨 Aviso de prueba: así le van a llegar los avisos de seguridad de DALACELL.","📨 DALACELL: aviso de prueba");window.SEG=o;toast("📨 Prueba enviada. Revise su correo (y WhatsApp si puso la clave de CallMeBot).");return}
   if(b.id==="sGuardar"){S.wa=$("sWa").value.replace(/\D/g,"").replace(/^(\d{8})$/,"506$1");S.mail=$("sMail").value.trim();S.cmb=$("sCmb").value.trim();
