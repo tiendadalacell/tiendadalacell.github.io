@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head>
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="15";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="16";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DALACELL Tienda</title>
 <style>
@@ -19,9 +19,17 @@ a:active{transform:scale(.98)}a .e{font-size:1.9rem;width:46px;text-align:center
 <button class="inst" id="inst">📲 Instalar la app en este celular</button><div class="ios" id="ios">📲 <b>Para instalarla en iPhone:</b> toque el botón <b>Compartir</b> (el cuadrito con la flecha ↑) y luego <b>"Agregar a pantalla de inicio"</b>.</div>
 <div class="sin" id="sin">📶 No hay internet. Conéctese para usar la tienda.</div>
 <a href="index.html"><span class="e">🛍️</span><span><b>Ver la tienda</b><small>Catálogo de productos y precios</small></span></a>
+<a href="catalogo.html"><span class="e">🗂️</span><span><b>Catálogo</b><small>Todos los productos por categoría</small></span></a>
+<a href="cuenta.html"><span class="e">👤</span><span><b>Mi cuenta</b><small>Regístrese o vea su saldo con su código</small></span></a>
+<a href="pedido.html"><span class="e">🛒</span><span><b>Hacer un pedido</b><small>Por WhatsApp, rápido</small></span></a>
+<div id="priv" hidden>
 <a href="entrar.html"><span class="e">🔒</span><span><b>Administración</b><small>Clientes, cobros, préstamos y pedidos</small></span></a>
 <a href="colaborador.html"><span class="e">👥</span><span><b>Colaboradores</b><small>Pedidos, consultas y abonos</small></span></a>
+</div>
 <div class="pie">Para volver a esta pantalla use el botón Atrás.</div>
+<script>/* Administración y colaboradores escondidos: solo salen en los aparatos del dueño o de colaboradores, o tocando el logo 5 veces */
+(function(){var p=document.getElementById("priv"),ver=function(){p.hidden=false};try{if(localStorage.getItem("dalacell-recordar")||localStorage.getItem("dalacell-admin-visto")||localStorage.getItem("dalacell-colab-sesion")||sessionStorage.getItem("dalacell-colab-sesion")||sessionStorage.getItem("dalacell-admin-abierto"))ver()}catch(_){}
+var n=0,t=0,logo=document.querySelector("body>img");if(logo)logo.addEventListener("click",function(){var a=Date.now();n=a-t<800?n+1:1;t=a;if(n>=5){ver();try{localStorage.setItem("dalacell-admin-visto","1")}catch(_){}p.scrollIntoView({behavior:"smooth"})}})})();</script>
 <script>function r(){document.getElementById("sin").style.display=navigator.onLine?"none":"block"}addEventListener("online",r);addEventListener("offline",r);r()
 let ev=null;const app=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;if(!app)document.getElementById("inst").style.display="block"});

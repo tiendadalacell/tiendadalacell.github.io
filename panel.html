@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="panel.html",V="15";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="panel.html",V="16";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Panel · DALACELL</title>
 <link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#0B3E86"><link rel="manifest" href="manifest.webmanifest">
@@ -74,6 +74,14 @@ body.locked .app{display:none}body:not(.locked) .gate{display:none}
     <button type="button" class="tile" id="tReg"><i>🧾</i><div><b>Clientes registrados</b><small>Cuentas creadas en la tienda</small></div><span class="bd" id="bdReg" hidden></span></button>
   </div>
 
+  <h2>💸 Gastos y tarjetas</h2>
+  <div class="tiles">
+    <a class="tile" href="admin.html#gastos"><i>💸</i><div><b>Gastos</b><small id="gtG">Comida, pensión, gasolina y más</small></div><span class="bd" id="bdGas" hidden></span></a>
+    <a class="tile" href="admin.html#gastos"><i>💳</i><div><b>Tarjetas</b><small id="gtT">Walmart, Visa y otras</small></div><span class="bd" id="bdTar" hidden></span></a>
+    <a class="tile" href="admin.html#gastos"><i>💰</i><div><b>Caja y ganancia real</b><small>Abonos menos gastos y compras</small></div></a>
+    <a class="tile" href="admin.html#articulos"><i>📋</i><div><b>Ventas</b><small>Lista como en Excel</small></div></a>
+  </div>
+
   <h2>⚙️ Seguridad y respaldo</h2>
   <div class="tiles">
     <a class="tile" href="admin-clientes.html#clientes"><i>🔑</i><div><b>Cambiar contraseña</b><small>Botón 🔑 Contraseña arriba en Clientes</small></div></a>
@@ -144,6 +152,14 @@ body.locked .app{display:none}body:not(.locked) .gate{display:none}
 })();
 </script>
 <style id="nocopia">body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,a{-webkit-user-drag:none}</style>
-<script>/* No copiar ni compartir: sin menú de mantener presionado, sin copiar texto ni arrastrar */(function(){var ok=function(t){return t&&t.closest&&t.closest("input,textarea,[contenteditable]")};document.addEventListener("contextmenu",function(e){if(!ok(e.target))e.preventDefault()});document.addEventListener("copy",function(e){if(!ok(document.activeElement))e.preventDefault()});document.addEventListener("cut",function(e){if(!ok(document.activeElement))e.preventDefault()});document.addEventListener("dragstart",function(e){e.preventDefault()});document.addEventListener("selectstart",function(e){if(!ok(e.target))e.preventDefault()})})()</script>
+<script>/* No copiar ni compartir: sin menú de mantener presionado, sin copiar texto ni arrastrar */(function(){var ok=function(t){return t&&t.closest&&t.closest("input,textarea,[contenteditable]")};document.addEventListener("contextmenu",function(e){if(!ok(e.target))e.preventDefault()});document.addEventListener("copy",function(e){if(!ok(document.activeElement))e.preventDefault()});document.addEventListener("cut",function(e){if(!ok(document.activeElement))e.preventDefault()});document.addEventListener("dragstart",function(e){e.preventDefault()});document.addEventListener("selectstart",function(e){if(!ok(e.target))e.preventDefault()})})()
+;(function(){try{var G=JSON.parse(localStorage.getItem("dalacell-gastos")||"null");if(!G)return;var m=new Date(),p=function(n){return String(n).padStart(2,"0")},mes=m.getFullYear()+"-"+p(m.getMonth()+1),hoy=mes+"-"+p(m.getDate());
+  var money=function(v){return"₡"+Math.round(+v||0).toLocaleString("es-CR")};
+  var gm=(G.G||[]).filter(function(g){return String(g.f).slice(0,7)===mes&&g.cat!=="Artículo para vender"}).reduce(function(a,g){return a+(+g.m||0)},0);
+  document.getElementById("gtG").textContent="Este mes: "+money(gm);
+  var deb=0,av=0;(G.T||[]).forEach(function(t){var c=(G.G||[]).filter(function(g){return g.fp==="T:"+t.id}).reduce(function(a,g){return a+(+g.m||0)},0),pg=(G.P||[]).filter(function(x){return x.t===t.id}).reduce(function(a,x){return a+(+x.m||0)},0),s=c-pg;if(s>0){deb+=s;var d=Math.min(+t.pago||1,28),f=mes+"-"+p(d);var dias=Math.round((new Date(f+"T12:00")-new Date(hoy+"T12:00"))/864e5);if(dias<=5&&dias>=-15)av++}});
+  document.getElementById("gtT").textContent="Deben: "+money(deb);
+  if(av){var b=document.getElementById("bdTar");b.hidden=false;b.textContent=av+" por pagar"}}catch(_){}})();
+</script>
 </body>
 </html>
