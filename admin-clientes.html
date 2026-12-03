@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="39";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="40";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -177,6 +177,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .clv .row b{flex:1;min-width:120px}.clv .row small{display:block;color:var(--muted);font-weight:500}.clv .row .lk{font-size:.78rem;background:#eef2f7;border-radius:999px;padding:2px 8px;color:var(--muted)}
 .clv form{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:end}.clv form input{padding:9px 10px}@media(max-width:640px){.clv form{grid-template-columns:1fr}}
 .clv .acts{display:flex;gap:6px;flex-wrap:wrap}.pdmres{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 12px}.pdmres>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.pdmres b{font:800 1rem var(--display)}.pdmres small{display:block;color:var(--muted)}
+.pdchav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#FDECEA;border:1px solid #F5C2BC;color:#8A1C10;border-radius:14px;padding:10px 14px;margin:0 0 12px}.tnl{background:#C2361F;color:#fff;border-radius:999px;padding:0 7px;font-size:.72rem;margin-left:5px}
 .pdchat{margin-top:8px;border-top:1px dashed rgba(0,0,0,.15);padding-top:8px}.pdchh{font-weight:700;font-size:.88rem}.pdnl{background:#C2361F;color:#fff;border-radius:999px;padding:1px 8px;font-size:.74rem;margin-left:4px}.pdmsgs{display:flex;flex-direction:column;gap:5px;margin:6px 0;max-height:220px;overflow:auto}.pdmsgs div{background:#fff;border:1px solid #E6E9EF;border-radius:12px;padding:6px 9px;max-width:88%;white-space:pre-wrap;font-size:.9rem;align-self:flex-start}.pdmsgs div.yo{background:#E0EDFF;border-color:#C9DDFB;align-self:flex-end}.pdmsgs small{display:block;color:var(--muted);font-size:.7rem}.pdchat input{padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit}
 .pdmen{background:#fff7e0;border:1px solid #f1dc9c;border-radius:12px;padding:8px 10px;font-size:.9rem}.pdmen.ok{background:#e9f8ee;border-color:#b5e3c3}.pdmen .cofotos{margin-top:6px}.pdmen .cofotos img{width:72px;height:72px}
 .cofotos{display:flex;gap:8px;flex-wrap:wrap}.cofotos img{width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#f3f5f8}
@@ -546,6 +547,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
       <div><label for="pdQ">Buscar</label><input id="pdQ" type="search" placeholder="Nombre, teléfono, número de pedido o producto" autocomplete="off"></div>
       <div><label>Mostrar</label><div class="pchips" id="pdEst"><button data-e="pendiente" aria-pressed="true">🕓 Pendientes</button><button data-e="entregado">📦 Entregados</button><button data-e="completado">✅ Completados</button><button data-e="men">🛵 Mensajeros</button><button data-e="">Todos</button></div></div>
     </div>
+    <div id="pdChatAv" class="pdchav" hidden></div>
     <div id="pdMRes" class="pdmres" hidden></div>
     <div id="pdList" class="pdl"></div>
     <div class="panel" id="coBox" style="margin-top:18px">
@@ -2181,6 +2183,7 @@ function pdRender(){
   $("pdK").innerHTML=`<div class="hi"><span>🕓 Pendientes</span><b>${c("pendiente")}</b><small>por entregar</small></div><div><span>📦 Entregados</span><b>${c("entregado")}</b><small>falta completar</small></div><div><span>✅ Completados</span><b>${c("completado")}</b><small>terminados</small></div><div><span>Total</span><b>${all.length}</b><small>pedidos registrados</small></div>`;
   const q=$("pdQ").value.trim().toLowerCase();
   pdMenRes(all);
+  {const n=pdChatTotal(),el=$("pdChatAv");if(el){el.hidden=!n;el.innerHTML=n?`💬 <b>${n} mensaje${n===1?"":"s"} sin leer</b> de los mensajeros <button type="button" class="btn main small" id="pdChatVer">Ver ahora</button>`:""}}
   const l=all.filter(p=>(!pdEst||(pdEst==="men"?!!p.men:p.est===pdEst))&&(!q||[p.num,p.n,p.tel,p.d,p.code].join(" ").toLowerCase().includes(q))).sort((a,b)=>String(b.f).localeCompare(String(a.f))||String(b.num).localeCompare(String(a.num)));
   $("pdList").innerHTML=l.length?l.map(p=>{const t=tels8(p.tel)[0],ctas=cuentasDe(p.code,p.tel);return`<article class="pd ${p.est}"><div class="top"><div><div class="num">${esc(p.num)}</div><div class="meta">Recibido el ${fLarga(p.f)}${p.fe?` · entregado ${fLarga(p.fe)}`:""}${p.fc?` · completado ${fLarga(p.fc)}`:""}</div></div><span style="display:flex;gap:6px;align-items:center">${pdNoLeidos(p.id)?`<span class="pdnl">💬 ${pdNoLeidos(p.id)}</span>`:""}<span class="pest ${p.est}">${EP[p.est]}</span></span></div>
     <div class="who"><b>${esc(p.n||"Sin nombre")}</b><span>${t?"WhatsApp "+t.slice(0,4)+"-"+t.slice(4):"Sin número"}${ctas.length?` · 🔗 ${ctas.length} cuenta${ctas.length===1?"":"s"}`:""}</span></div>
@@ -2223,7 +2226,11 @@ function pdSyncEnt(){let ch=0;for(const x of coItems){const it=x.it;if(!it||it.t
   if(JSON.stringify(m)!==JSON.stringify(p.ment)){p.ment=m;ch=1;if(it.est==="entregado"&&p.est==="pendiente"){p.est="entregado";p.fe=isoD(new Date(it.fe))}}}
   let nuevos=0;for(const x of coItems){const it=x.it;if(!it||it.tipo!=="entrega"||!it.pid)continue;const ms=it.msgs||[],prev=pdChat.get(it.pid)||[];if(ms.length>prev.length&&prev.length&&ms[ms.length-1].de!=="admin")nuevos++;if(JSON.stringify(ms)!==JSON.stringify(prev)){pdChat.set(it.pid,ms);ch=ch||2}}
   const escribiendo=$("pdList").contains(document.activeElement)&&document.activeElement.tagName==="INPUT";
-  if(ch===1){saveDraft();toast("🛵 Hay entregas nuevas de los mensajeros")}if(ch&&!escribiendo)pdRender();if(nuevos)toast("💬 Tiene mensajes nuevos de los mensajeros")}
+  if(ch===1){saveDraft();toast("🛵 Hay entregas nuevas de los mensajeros")}if(ch&&!escribiendo&&!$("pedidos").hidden)pdRender();pdChatAvisar()}
+let pdNlAntes=0;
+function pdChatTotal(){return(DB&&DB.pedidos||[]).reduce((a,p)=>a+pdNoLeidos(p.id),0)}
+function pdChatAvisar(){const n=pdChatTotal(),tab=$("tabPed");if(tab){let s=tab.querySelector(".tnl");if(n){if(!s){s=document.createElement("span");s.className="tnl";tab.appendChild(s)}s.textContent="💬"+n}else if(s)s.remove()}
+  if(n>pdNlAntes)toast(`💬 Tiene ${n} mensaje${n===1?"":"s"} sin leer de los mensajeros (en 🛒 Pedidos)`);pdNlAntes=n}
 const pdChat=new Map();
 const pdVisto=id=>{try{return localStorage.getItem("dalacell-pdchat-visto-"+id)||""}catch(_){return""}};
 const pdNoLeidos=id=>(pdChat.get(id)||[]).filter(m=>m.de!=="admin"&&m.f>pdVisto(id)).length;
@@ -2231,7 +2238,9 @@ function pdChatHTML(p,n){const ms=pdChat.get(p.id)||[],nl=pdNoLeidos(p.id);
   return`<div class="pdchat"><div class="pdchh">💬 Chat con ${esc(n)}${nl?` <span class="pdnl">${nl} nuevo${nl===1?"":"s"}</span>`:""}</div>
     ${ms.length?`<div class="pdmsgs">${ms.slice(-8).map(m=>`<div class="${m.de==="admin"?"yo":""}"><small>${m.de==="admin"?"Usted":esc(n)} · ${coFH(m.f)}</small>${esc(m.t)}</div>`).join("")}</div>`:`<p class="muted" style="margin:4px 0;font-size:.85rem">Escríbale aquí. Solo lo ven usted y ${esc(n)}.</p>`}
     <form data-pchat="${p.id}" style="display:flex;gap:6px"><input placeholder="Escribir a ${esc(n)}…" autocomplete="off" style="flex:1;min-width:0"><button class="btn main small">Enviar</button></form></div>`}
-$("pdList").addEventListener("focusin",e=>{const f=e.target.closest("[data-pchat]");if(f){try{localStorage.setItem("dalacell-pdchat-visto-"+f.dataset.pchat,new Date().toISOString())}catch(_){}const b=f.parentElement.querySelector(".pdnl");if(b)b.remove()}});
+$("pdList").addEventListener("focusin",e=>{const f=e.target.closest("[data-pchat]");if(f){try{localStorage.setItem("dalacell-pdchat-visto-"+f.dataset.pchat,new Date().toISOString())}catch(_){}const b=f.parentElement.querySelector(".pdnl");if(b)b.remove();pdNlAntes=pdChatTotal();pdChatAvisar();const av=$("pdChatAv");if(av&&!pdChatTotal())av.hidden=true}});
+document.addEventListener("click",e=>{if(e.target.id!=="pdChatVer")return;pdEst="";document.querySelectorAll("#pdEst button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.e===""));pdRender();
+  const p=(DB.pedidos||[]).find(x=>pdNoLeidos(x.id));if(p)setTimeout(()=>{const f=document.querySelector(`[data-pchat="${p.id}"]`);if(f){f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>f.querySelector("input").focus({preventScroll:true}),500)}},100)});
 $("pdList").addEventListener("submit",async e=>{const f=e.target.closest("[data-pchat]");if(!f)return;e.preventDefault();const inp=f.querySelector("input"),txt=inp.value.trim();if(!txt)return;
   const p=(DB.pedidos||[]).find(x=>x.id===f.dataset.pchat);if(!p||!p.ment)return;const c=coLista().find(x=>x.id===p.ment.cid);if(!c){toast("Ese mensajero ya no existe");return}if(!coTok()){toast("Conecte la llave de GitHub (Panel → Claves)");return}
   const bt=f.querySelector("button");bt.disabled=true;bt.textContent="…";const ahora=new Date().toISOString();
@@ -2240,7 +2249,8 @@ $("pdList").addEventListener("submit",async e=>{const f=e.target.closest("[data-
     coItems=coItems.filter(x=>!(x.c===c&&x.it)).concat(d.items.map(i=>({c,it:i})));inp.value="";pdRender();
     const g=document.querySelector(`[data-pchat="${p.id}"] input`);if(g)g.focus()}
   catch(err){toast(err.txt||"No se pudo enviar. Revise el internet.");bt.disabled=false;bt.textContent="Enviar"}});
-setInterval(()=>{try{if(DB&&!$("pedidos").hidden&&!document.hidden&&coLista().length&&coTok())coCargar()}catch(_){}},40000);
+setInterval(()=>{try{if(DB&&!document.hidden&&coLista().length&&coTok())coCargar()}catch(_){}},40000);
+(function primera(n){n=n||0;let ok=false;try{ok=!!(DB&&window.GHPUB&&coLista().length&&coTok())}catch(_){}if(!ok){if(n<40)setTimeout(()=>primera(n+1),1500);return}setTimeout(()=>{try{coCargar()}catch(_){}},800)})();
 $("pdList").onclick=e=>{
   const z=e.target.closest("[data-zoom]");if(z){$("pdZoom").src=z.src;$("pdZoom").hidden=$("pdZoomBg").hidden=false;return}
   const b=e.target.closest("[data-pe]");if(!b)return;const p=(DB.pedidos||[]).find(x=>x.id===b.dataset.pe);if(!p)return;const a=b.dataset.a;
