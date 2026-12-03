@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Bryan Hernández Chaves"><meta name="robots" content="noindex">
+<title>Permiso del dueño · DALACELL</title><link rel="icon" href="favicon-48.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#0E6BDB,#0A3E8C);font:400 16px/1.5 system-ui,-apple-system,Roboto,sans-serif;color:#141A24;-webkit-user-select:none;user-select:none}
+.c{background:#fff;border-radius:20px;padding:24px 22px;width:min(420px,calc(100% - 32px));box-shadow:0 20px 50px rgba(0,0,0,.3)}
+h1{font-size:1.35rem;margin:0 0 6px}p{margin:6px 0;color:#4B5563}label{display:block;font-size:.75rem;font-weight:800;color:#667085;text-transform:uppercase;margin:14px 0 4px}
+input,select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #DDE3EA;border-radius:12px;font-size:1rem;-webkit-user-select:text;user-select:text}
+button{width:100%;margin-top:14px;border:0;border-radius:12px;padding:13px;font:800 1rem system-ui;cursor:pointer;background:#0E6BDB;color:#fff}
+button.q{background:#FDECEA;color:#C2361F}.err{color:#C2361F;font-weight:700}.ok{background:#EAF7EF;border:1px solid #BFE6CD;border-radius:12px;padding:10px 12px;color:#1E7F4E;font-weight:700}
+.pie{text-align:center;font-size:12px;color:#7B8594;margin-top:16px}a{color:#0E6BDB}</style></head><body>
+<div class="c">
+  <h1>🔑 Permiso del dueño</h1>
+  <p>Solo <b>Bryan Hernández Chaves</b> puede dar permiso para copiar o compartir el contenido de DALACELL en este aparato.</p>
+  <div id="est"></div>
+  <form id="f" autocomplete="off">
+    <label for="k">Clave del dueño</label><input id="k" type="password" placeholder="Su contraseña de administrador" required>
+    <label for="t">¿Por cuánto tiempo?</label>
+    <select id="t"><option value="3600000">1 hora</option><option value="86400000">1 día</option><option value="604800000">1 semana</option><option value="0">Siempre en este aparato</option></select>
+    <button>🔓 Dar permiso en este aparato</button>
+    <p class="err" id="e" hidden></p>
+  </form>
+  <button type="button" class="q" id="quitar" hidden>🔒 Quitar el permiso</button>
+  <p class="pie">© 2026 Bryan Hernández Chaves · DALACELL · <a href="aviso-legal.html">Aviso legal</a> · <a href="index.html">Tienda</a></p>
+</div>
+<script>document.write('<script src="clientes.js?v='+Date.now()+'"><\/script>')</script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},K="dalacell-copia-ok";
+  var CLAVE_FIJA="5fb146a27e808f6fdc6c6d9d5cf36af381782740508dfef603bfc910565cc527";
+  var stored=(window.CLIENTES&&window.CLIENTES.clave)||CLAVE_FIJA;
+  async function hash(t){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dalacell·2026·"+t));return[].map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0")}).join("")}
+  function leer(){try{return JSON.parse(localStorage.getItem(K)||"null")}catch(_){return null}}
+  function pinta(){var p=leer(),v=p&&(p.hasta===0||p.hasta>Date.now());$("quitar").hidden=!v;
+    $("est").innerHTML=v?'<p class="ok">✅ Este aparato tiene permiso '+(p.hasta===0?"siempre":"hasta el "+new Date(p.hasta).toLocaleString("es-CR"))+'.</p>':'<p>🔒 Ahora este aparato <b>no</b> puede copiar ni compartir.</p>'}
+  $("f").onsubmit=async function(e){e.preventDefault();var h=await hash($("k").value);$("k").value="";
+    if(h!==stored){$("e").hidden=false;$("e").textContent="Clave incorrecta. Solo el dueño puede dar permiso.";return}
+    var ms=+$("t").value;try{localStorage.setItem(K,JSON.stringify({hasta:ms?Date.now()+ms:0,dado:new Date().toISOString()}))}catch(_){}
+    $("e").hidden=true;pinta()};
+  $("quitar").onclick=function(){try{localStorage.removeItem(K)}catch(_){}pinta()};
+  pinta();
+})();
+</script>
+</body></html>
