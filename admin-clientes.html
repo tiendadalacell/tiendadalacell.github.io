@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="42";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="43";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2260,7 +2260,7 @@ $("pdList").addEventListener("submit",async e=>{const f=e.target.closest("[data-
     coItems=coItems.filter(x=>!(x.c===c&&x.it)).concat(d.items.map(i=>({c,it:i})));inp.value="";pdRender();
     const g=document.querySelector(`[data-pchat="${p.id}"] input`);if(g)g.focus()}
   catch(err){toast(err.txt||"No se pudo enviar. Revise el internet.");bt.disabled=false;bt.textContent="Enviar"}});
-setInterval(()=>{try{if(DB&&!document.hidden&&coLista().length&&coTok())coCargar()}catch(_){}},40000);
+setInterval(()=>{try{if(DB&&!document.hidden&&coLista().length&&coTok())coCargar(true)}catch(_){}},10000);document.addEventListener("visibilitychange",()=>{try{if(!document.hidden&&DB&&coLista().length&&coTok())coCargar()}catch(_){}});
 (function primera(n){n=n||0;let ok=false;try{ok=!!(DB&&window.GHPUB&&coLista().length&&coTok())}catch(_){}if(!ok){if(n<40)setTimeout(()=>primera(n+1),1500);return}setTimeout(()=>{try{coCargar()}catch(_){}},800)})();
 $("pdList").onclick=e=>{
   const z=e.target.closest("[data-zoom]");if(z){$("pdZoom").src=z.src;$("pdZoom").hidden=$("pdZoomBg").hidden=false;return}
@@ -2663,11 +2663,11 @@ function coGestRender(){
       const c=coLista().find(x=>x.id===dl.dataset.codel);if(!c)return;DB.colabs=coLista().filter(x=>x!==c);saveDraft();
       try{await coPublicarEquipo()}catch(_){}toast(`${c.n} ya no puede entrar`);coGestRender();coRender()}};
 }
-async function coCargar(){
+async function coCargar(sil){
   if(coCargando)return;const t=coTok(),l=coLista();
   if(!l.length){coItems=[];coRender();return}
   if(!t){$("coList").innerHTML='<p class="muted">Para ver los pedidos de los colaboradores conecte GitHub con el botón 💾 Guardar.</p>';return}
-  coCargando=true;$("coAct").disabled=true;$("coAct").textContent="Cargando…";
+  coCargando=true;if(!sil){$("coAct").disabled=true;$("coAct").textContent="Cargando…"}
   const out=[];
   for(const c of l){try{const K=await coKey(c);const d=await COLAB.cargar(c.id,K,t);d.items.forEach(it=>out.push({c,it}))}catch(err){out.push({c,err:err.txt||"No se pudo leer"})}}
   coItems=out;coCargando=false;$("coAct").disabled=false;$("coAct").textContent="🔄 Actualizar";coRender();try{pdSyncEnt()}catch(_){}
