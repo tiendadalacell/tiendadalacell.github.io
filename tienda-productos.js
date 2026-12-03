@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — ordenado por categorías
+// Archivo generado por admin.html — 2/12/2026, 7:18:01 p. m.
 window.TIENDA = {
  "nombre": "DALACELL",
  "whatsapp": "50670477013",
@@ -15,7 +15,7 @@ window.CATALOGO = [
     "id": "t1",
     "n": "Tenis running negro con detalle plateado",
     "d": "Suela alta y cómoda para caminar o correr. Tallas 36 al 40.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -26,7 +26,7 @@ window.CATALOGO = [
     "id": "t2",
     "n": "Tenis running todo negro",
     "d": "Diseño limpio, todo negro. Tallas 40 al 43.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -427,6 +427,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-03T00:35:57.000Z";
+window.PRODUCTOS_ACT = "2026-12-03T01:18:01.337Z";
 // Los productos sin nombre se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()})})}).filter(function(c){return c.items.length});
