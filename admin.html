@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="19";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="21";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -259,6 +259,32 @@ body:not(.locked) .gate{display:none}
 .atbl.xgrid td[data-xc="fl"] .ist{white-space:nowrap}
 .atbl .xpag{margin-left:4px;border:1px solid #BFE6CD;background:#EAF7EF;color:#1E7F4E;border-radius:8px;padding:2px 6px;font:700 .72rem var(--body);cursor:pointer;white-space:nowrap}
 .atbl.xgrid td[data-xc="fl"]{white-space:nowrap}
+/* 💸 gastos y tarjetas */
+.gper{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.gper label{font-size:.75rem;font-weight:800;color:var(--muted);display:flex;flex-direction:column;gap:3px}.gper input{padding:8px;border:1px solid var(--line);border-radius:10px}
+.ak .neg b{color:#C2361F}.ak .gcatk{grid-column:1/-1}.ak .gcatk em{display:inline-block;font-style:normal;margin:6px 8px 0 0;padding:4px 10px;border-radius:999px;background:#F3F5F8;font-size:.85rem}.ak .gcatk em b{display:inline;font-size:.85rem}
+.gsub{margin:18px 0 10px;font:800 1.1rem var(--display)}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.gcard{position:relative;border-radius:18px;padding:18px 18px 14px;color:#fff;min-height:180px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 24px -12px rgba(15,23,42,.5);overflow:hidden}
+.gcard::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.gcard.wm{background:linear-gradient(135deg,#0B5FC9,#0A3E8C)}.gcard.wm .gcn::before{content:"✳ ";color:#FFC220}
+.gcard.visa{background:linear-gradient(135deg,#1A1F71,#2B3AA8 60%,#C9A227)}.gcard.otra{background:linear-gradient(135deg,#334155,#0F172A)}
+.gchip{width:40px;height:30px;border-radius:6px;background:linear-gradient(135deg,#F5D77A,#C9A227);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.gcn{font:800 1.25rem var(--display);letter-spacing:.04em;text-transform:uppercase}
+.gcs small{display:block;opacity:.8;font-size:.75rem}.gcs b{font:800 1.6rem var(--display)}
+.gcf{display:flex;flex-direction:column;font-size:.82rem;opacity:.95}
+.gcfg{position:absolute;top:10px;right:12px;z-index:2}.gcfg summary{cursor:pointer;list-style:none;font-size:1.1rem}.gcfg[open]{position:absolute;inset:0;background:rgba(15,23,42,.94);padding:14px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.gcfg label{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;align-items:center}.gcfg input{width:120px;padding:5px 7px;border-radius:8px;border:0}
+.gcard.gnew{background:var(--surface);color:var(--accent);border:2px dashed var(--line);box-shadow:none;align-items:center;justify-content:center;cursor:pointer;font:700 1rem var(--body)}.gcard.gnew::after{display:none}.gcard.gnew b{font-size:1.6rem}
+.gcols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}@media(max-width:820px){.gcols{grid-template-columns:1fr}}
+.gform{padding:16px}.gform h3{margin:0 0 10px}.gform label{display:block;font-size:.75rem;font-weight:800;color:var(--muted);margin:8px 0 3px;text-transform:uppercase}.gform input,.gform select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:1rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gcats,.gfp{display:flex;flex-wrap:wrap;gap:6px}.gcats button,.gfp button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 11px;font:600 .85rem var(--body);cursor:pointer}
+.gcats button[aria-pressed=true],.gfp button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.gcaja{margin-top:12px}.gct td{padding:8px 10px!important}.gct .ge td:last-child{color:#1E7F4E;font-weight:700}.gct .gs td:last-child{color:#C2361F;font-weight:700}
+.gtop{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.gtop input,.gtop select,.gtop .btn{width:auto!important;padding:8px;border:1px solid var(--line);border-radius:10px}.gtop input{flex:1;min-width:160px}
+.gav{background:#FFF7E0;border:1px solid #F3D27A;border-radius:12px;padding:10px 12px;margin-bottom:8px}.gav.urg{background:#FDECEA;border-color:#F5C2BC}
+.gavtop{max-width:1180px;margin:10px auto 0;padding:0 16px}.gavtop div{background:#FFF7E0;border:1px solid #F3D27A;border-radius:12px;padding:8px 12px;margin-bottom:6px;font-size:.9rem}.gavtop div.urg{background:#FDECEA;border-color:#F5C2BC}
+#tabGas[data-n]:not([data-n=""])::after{content:attr(data-n);margin-left:5px;background:#C2361F;color:#fff;border-radius:999px;padding:0 6px;font-size:.72rem}
 </style>
 </head>
 <body class="locked">
@@ -269,7 +295,7 @@ body:not(.locked) .gate{display:none}
     <div class="hact"><a class="btn hbtn" href="catalogo.html" target="_blank" rel="noopener" title="Ver la tienda">🛍️<span> Ver tienda</span></a><button class="btn hbtn" id="logout" title="Cerrar sesión">⏻<span> Salir</span></button></div>
   </div></div>
   <div class="wrap tabrow">
-    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="#productos" id="tabProd" aria-current="page">📦 Productos</a><a href="#inventario" id="tabInv">🗃️ Inventario</a><a href="#articulos" id="tabArt">📋 Artículos y ventas</a><a href="admin-clientes.html">👥 Clientes</a><a href="admin-clientes.html#pagos">💰 Pagos</a><a href="admin-clientes.html#cobros">📒 Cobros</a><a href="admin-clientes.html#pedidos">🛒 Pedidos</a></nav>
+    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="#productos" id="tabProd" aria-current="page">📦 Productos</a><a href="#inventario" id="tabInv">🗃️ Inventario</a><a href="#articulos" id="tabArt">📋 Artículos y ventas</a><a href="#gastos" id="tabGas">💸 Gastos</a><a href="admin-clientes.html">👥 Clientes</a><a href="admin-clientes.html#pagos">💰 Pagos</a><a href="admin-clientes.html#cobros">📒 Cobros</a><a href="admin-clientes.html#pedidos">🛒 Pedidos</a></nav>
   </div>
   <div class="wrap actrow">
     <button type="button" id="conx" class="conx" title="Estado de la conexión">…</button>
@@ -434,6 +460,38 @@ body:not(.locked) .gate{display:none}
         </form></details>
       <div class="abulk" id="aBulk" hidden><b id="aSelN">0</b> seleccionados → <select id="aBCat"></select><button type="button" class="btn main small" id="aBGo">➕ Agregar al catálogo</button></div>
       <div class="panel"><div class="iscroll"><table class="itbl atbl" id="aTbl"></table></div></div>
+    </div>
+  </section>
+  <section id="gas" hidden>
+    <div class="ctop"><h2 class="itit">💸 Gastos y tarjetas <small style="font:500 .85rem var(--body);color:var(--muted)">se rebajan de sus ganancias y de su caja</small></h2>
+      <div class="gper"><label>📅 Desde <input type="date" id="gD1"></label><label>Hasta <input type="date" id="gD2"></label>
+        <button type="button" class="btn act small" data-gper="hoy">Hoy</button><button type="button" class="btn act small" data-gper="mes">Este mes</button><button type="button" class="btn act small" data-gper="ant">Mes pasado</button><button type="button" class="btn act small" data-gper="anio">Este año</button></div></div>
+    <div id="gAvisos"></div>
+    <div class="ak" id="gK"></div>
+    <div class="gcaja" id="gCaja"></div>
+    <h3 class="gsub">💳 Mis tarjetas</h3>
+    <div class="gcards" id="gCards"></div>
+    <div class="gcols">
+      <form class="panel gform" id="gF" autocomplete="off">
+        <h3>➕ Anotar gasto</h3>
+        <div class="gcats" id="gCats"></div>
+        <div class="g2"><div><label>Fecha</label><input id="gFe" type="date" required></div><div><label>Monto ₡</label><input id="gM" type="number" min="0" step="50" inputmode="numeric" required placeholder="0"></div></div>
+        <label>Detalle</label><input id="gDe" placeholder="Ej. Almuerzo, pensión de diciembre, gasolina…">
+        <label>¿Cómo lo pagó?</label><div class="gfp" id="gFp"></div>
+        <button class="btn main" style="width:100%;margin-top:10px">💾 Guardar gasto</button>
+      </form>
+      <form class="panel gform" id="gPF" autocomplete="off">
+        <h3>💳 Pagar tarjeta</h3>
+        <label>Tarjeta</label><select id="gPT"></select>
+        <div class="g2"><div><label>Fecha</label><input id="gPFe" type="date" required></div><div><label>Monto ₡</label><input id="gPM" type="number" min="0" step="50" inputmode="numeric" required placeholder="0"></div></div>
+        <label>¿Con qué pagó?</label><div class="gfp" id="gPFp"></div>
+        <button class="btn main" style="width:100%;margin-top:10px">✅ Registrar pago</button>
+        <p class="anota" style="margin:10px 0 0">Las compras con tarjeta se van sumando a la tarjeta. El dinero sale de su caja cuando usted paga la tarjeta.</p>
+      </form>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <div class="gtop"><h3 style="margin:0">📒 Movimientos</h3><input id="gQ" type="search" placeholder="Buscar…"><select id="gFil"><option value="">Todo</option><option value="g">Solo gastos</option><option value="tar">Solo con tarjeta</option><option value="pag">Pagos de tarjetas</option></select><button type="button" class="btn xls small" id="gXls">⬇ Descargar</button></div>
+      <div class="iscroll"><table class="itbl atbl" id="gTbl"></table></div>
     </div>
   </section>
   <section id="inv" hidden>
@@ -816,8 +874,13 @@ function pvLeerExcel(wb){for(const sn of wb.SheetNames){const rows=XLSX.utils.sh
   for(let h=0;h<Math.min(rows.length,30);h++){const H=(rows[h]||[]).map(aNorm);const ni=H.findIndex(x=>x==="PUNTO DE VENTA"),ti=H.findIndex(x=>/TEL[EÉ]FONO/.test(x)&&/P[AÁ]GINA|WEB/.test(x));if(ni<0||ti<0)continue;
     let n=0;for(let k=h+1;k<rows.length;k++){const x=rows[k]||[];const nom=String(x[ni]||"").trim();if(!nom){if(n>3)break;continue}const d=pvParse(x[ti]);const ya=pvDe(nom);if(ya){if(!ya.tel&&d.tel)ya.tel=d.tel;if(!ya.web&&d.web)ya.web=d.web}else PV.push({n:nom,tel:d.tel,web:d.web});n++}
     pvGuardar();return n}}return 0}
+const PV_BASE=[["WALMART", "PAGINA www.walmart.co.cr"], ["INTELEC", "PAGINA www.intelec.co.cr"], ["GOLLO", "PAGINA www.gollo.com"], ["ADN", "PAGINA www.adntienda.com"], ["MONGE", "PAGINA www.tiendamonge.com"], ["JAVIER", "6121-5622"], ["JULY", "7229-0486"], ["NEOS", "8728-5353"], ["MUNDO CELULAR", "6035-8829"], ["TULIO", "7184-5500"], ["ABRAHAM", "6400-4484"], ["CARLOS MENDIETA", "7221-1335"], ["DORA", "7029-3266"], ["IMPOCOL CHATA", "6118-8769"], ["IMPOCOL ROPA DEPORTIVA", "6327-6500"], ["IMPOCOL RELOJES Y CADENAS", "6195-1791"], ["COMPU BEST COMPUTER", "PAGINA www.bestcomputersa.com"], ["UNIMAR", "PAGINA www.unimart.com"], ["PASIFICO", "PAGINA www.pacifiko.cr"], ["EXTREMETECHCR", "PAGINA www.extremetechcr.com"], ["INNOVACELL", "PAGINA innovacellcr.com"], ["TECHZILLA", "PAGINA www.techzilla.cr"], ["VERDUGO", "PAGINA www.verdugotienda.com"], ["PLANET", "PAGINA planetgroupcr.com"], ["KTL MARCE", "7025-6213"], ["VORTEX VENTAS DE CELULARES SMALL", "6072-4638"], ["CUÑADO DE JANK V", "7260-3921"], ["GAEL CORDERO", "6046-5396"], ["IRVIN CONTROLES Y CELULARES", "6066-1068"], ["CHINO DE GUADALUPE", ""], ["FUNKIS", "6310-1386"]];
+// llena número / página de cada proveedor: lista del Excel + teléfonos de las ventas
+function pvAuto(){let cambio=0;const pon=(n,txt)=>{const d=pvParse(txt);if(!n||(!d.tel&&!d.web))return;let p=pvDe(n);if(!p){p={n:n.trim(),tel:"",web:""};PV.push(p);cambio=1}
+    if(!p.tel&&d.tel){p.tel=d.tel;cambio=1}if(!p.web&&d.web){p.web=d.web;cambio=1}};
+  PV_BASE.forEach(([n,t])=>pon(n,t));if(AV)AV.L.forEach(v=>{if(v.pv&&v.tel)pon(v.pv,v.tel)});if(cambio)pvGuardar();return cambio}
 function pvTraer(){if(!AV)return 0;let n=0;AV.L.forEach(v=>{const p=v.pv&&pvDe(v.pv);if(!p)return;const c=p.tel||p.web;if(c&&!String(v.tel||"").trim()){v.tel=c;n++}});if(n)xGuardar();return n}
-function pvRender(){const ventas=new Map();(AV?AV.L:[]).forEach(v=>{if(!v.pv)return;const k=aNorm(v.pv);const o=ventas.get(k)||{n:0,c:0,g:0};o.n++;o.c+=+v.c||0;o.g+=+v.g||0;ventas.set(k,o)});
+function pvRender(){pvAuto();pvTraer();const ventas=new Map();(AV?AV.L:[]).forEach(v=>{if(!v.pv)return;const k=aNorm(v.pv);const o=ventas.get(k)||{n:0,c:0,g:0};o.n++;o.c+=+v.c||0;o.g+=+v.g||0;ventas.set(k,o)});
   (AV?AV.L:[]).forEach(v=>{if(v.pv&&!pvDe(v.pv))PV.push({n:v.pv.trim(),tel:"",web:""})});
   const q=aNorm($("aQ").value);const l=PV.filter(p=>!q||aNorm([p.n,p.tel,p.web].join(" ")).includes(q)).sort((a,b)=>a.n.localeCompare(b.n,"es"));
   $("aTbl").innerHTML=`<thead><tr><th>Proveedor / punto de venta</th><th>Teléfono</th><th>Página web</th><th class="n">Compras</th><th class="n">Total comprado</th><th class="n">Ganancia</th><th>Contactar</th><th class="xdc">Eliminar</th></tr></thead><tbody>
@@ -890,7 +953,7 @@ const aTh=(k,t,n)=>`<th class="${n?"n ":""}ord" data-ord="${k}">${t}${aOrd.k===k
 function aRender(){
   if(!$("vF").value)$("vF").value=aHoy();
   if(!AV){$("aBody").hidden=false;$("aXls").hidden=true;$("aK").innerHTML="";$("aTbl").innerHTML='<tbody><tr><td class="inote">Cargue su Excel o agregue la primera venta con el formulario de arriba.</td></tr></tbody>';return}
-  AV.L.forEach((v,k)=>{if(!v.id)v.id="x"+k;aCalc(v)});vListas();
+  AV.L.forEach((v,k)=>{if(!v.id)v.id="x"+k;aCalc(v)});pvAuto();pvTraer();vListas();
   $("aBody").hidden=false;$("aXls").hidden=false;
   $("aInfo").innerHTML=`📄 <b>${esc(AV.archivo)}</b> · hoja “${esc(AV.hoja)}” · ${AV.L.length} ventas · leído ${new Date(AV.fecha).toLocaleString("es-CR")}. <b>Solo en este aparato</b>: clientes, costos y ganancias no se suben a internet.`;
   const meses=[...new Set(AV.L.map(v=>v.f.slice(0,7)).filter(Boolean))].sort().reverse(),pm=$("aMes").value;
@@ -959,11 +1022,113 @@ $("aXls").onclick=async()=>{await cargarXLSX();const L=aFiltrar(),wb=XLSX.utils.
   const a=[["Artículo","Veces vendido","Costo","Precio dado","Ganancia total","Proveedor","Última venta","En catálogo"]].concat(aArts(L).map(x=>[x.n,x.veces,x.c,x.p,x.gan,x.pv,x.f,aEnCat().get(x.k)||""]));
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(v),"Ventas");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Proveedor","Teléfono","Página web"]].concat(PV.map(p=>[p.n,p.tel,p.web]))),"Proveedores");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),"Artículos");XLSX.writeFile(wb,"articulos-y-ventas-"+new Date().toISOString().slice(0,10)+".xlsx")};
 function vistaP(){
-  const inv=location.hash==="#inventario",art=location.hash==="#articulos",otra=inv||art;
-  $("inv").hidden=!inv;$("art").hidden=!art;document.querySelector(".cols").hidden=otra;document.querySelectorAll("main>.banner").forEach(x=>x.style.display=otra?"none":"");
+  const inv=location.hash==="#inventario",art=location.hash==="#articulos",gas=location.hash==="#gastos",otra=inv||art||gas;
+  $("inv").hidden=!inv;$("art").hidden=!art;$("gas").hidden=!gas;$("tabGas").setAttribute("aria-current",gas?"page":"false");if(gas){if(!AV){try{AV=JSON.parse(localStorage.getItem(AK)||"null")}catch(_){}}if(AV)AV.L.forEach(v=>aCalc(v));gRender()}document.querySelector(".cols").hidden=otra;document.querySelectorAll("main>.banner").forEach(x=>x.style.display=otra?"none":"");
   $("tabInv").setAttribute("aria-current",inv?"page":"false");$("tabArt").setAttribute("aria-current",art?"page":"false");$("tabProd").setAttribute("aria-current",otra?"false":"page");
   if(inv)iRender();if(art)aRender();
 }
+// ===== 💸 Gastos y tarjetas (solo en este aparato) =====
+const GK="dalacell-gastos";let GS=null;
+try{GS=JSON.parse(localStorage.getItem(GK)||"null")}catch(_){}
+if(!GS)GS={G:[],P:[],T:[{id:"wm",n:"Walmart",est:"wm",pago:15,corte:28,lim:0,venc:""},{id:"visa",n:"Visa",est:"visa",pago:10,corte:25,lim:0,venc:""}]};
+const gGuardar=()=>{try{localStorage.setItem(GK,JSON.stringify(GS))}catch(_){toast("No se pudo guardar en este aparato")}};
+const GCATS=[["🍽️","Comida"],["👶","Pensión"],["⛽","Gasolina"],["💡","Luz, agua, internet"],["🏠","Alquiler"],["🚌","Transporte"],["💊","Salud"],["📱","Celular"],["🛍️","Compras casa"],["📦","Envíos"],["🧾","Otros"]];
+let gCat="Comida",gFpSel="Efectivo",gPFpSel="SINPE";
+const gId=()=>"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const gEnRango=f=>{const a=$("gD1").value,b=$("gD2").value;return f&&(!a||f>=a)&&(!b||f<=b)};
+const gTar=id=>GS.T.find(t=>t.id===id);
+const gIco=c=>(GCATS.find(x=>x[1]===c)||["🧾"])[0];
+function gSaldoT(t){const c=GS.G.filter(g=>g.fp==="T:"+t.id).reduce((a,g)=>a+(+g.m||0),0),p=GS.P.filter(x=>x.t===t.id).reduce((a,x)=>a+(+x.m||0),0);return c-p}
+function gProxPago(t){const h=aHoy(),y=+h.slice(0,4),m=+h.slice(5,7),dia=Math.min(+t.pago||1,28),p=n=>String(n).padStart(2,"0");const f=`${y}-${p(m)}-${p(dia)}`;
+  if(h<=f)return f;const pagoMes=GS.P.some(x=>x.t===t.id&&x.f>=`${y}-${p(m)}-01`);if(!pagoMes)return f;const n=new Date(y,m,dia);return`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(dia)}`}
+function gVencTarjeta(t){if(!/^\d{2}\/\d{2}$/.test(t.venc||""))return null;const[mm,aa]=t.venc.split("/").map(Number);const fin=new Date(2000+aa,mm,0);return fin.toISOString().slice(0,10)}
+function gAvisosLista(){const h=aHoy(),out=[];GS.T.forEach(t=>{const s=gSaldoT(t);if(s>0){const f=gProxPago(t),d=aDiasEntre(h,f);if(d<=5)out.push({t:"pago",msg:`💳 <b>${esc(t.n)}</b>: pague ${money(s)} — ${d<0?`venció hace ${-d} días`:d===0?"<b>vence HOY</b>":`vence en ${d} días`} (${fechaC(f)})`,urg:d<=1})}
+  const v=gVencTarjeta(t);if(v){const d=aDiasEntre(h,v);if(d<=45)out.push({t:"venc",msg:`🪪 La tarjeta <b>${esc(t.n)}</b> ${d<0?"ya se venció":`se vence en ${d} días`} (${t.venc}). Pida la nueva.`,urg:d<=7})}});return out}
+function gAvisoGlobal(){const l=gAvisosLista();let b=$("gAvisoTop");if(!l.length){if(b)b.remove();const tg=$("tabGas");if(tg)tg.dataset.n="";return}
+  const tg=$("tabGas");if(tg)tg.dataset.n=l.length;
+  if(!b){b=document.createElement("div");b.id="gAvisoTop";b.className="gavtop";const m=document.querySelector("main");m.insertBefore(b,m.firstChild)}
+  b.innerHTML=l.map(x=>`<div class="${x.urg?"urg":""}">${x.msg} <a href="#gastos">Ver</a></div>`).join("")}
+// --- abonos de clientes (SINPE / efectivo) desde la base cifrada
+let gDBc=null;
+async function gAbrirClientes(){if(gDBc)return gDBc;const PUB=window.CLIENTES;let s=null;try{s=JSON.parse(sessionStorage.getItem("dalacell-clientes-llave")||"null")}catch(_){}
+  if(!(PUB&&PUB.maestro&&s&&s.s===PUB.maestro.sal))return null;
+  const unb=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+  const abrir=async d=>{try{const key=await crypto.subtle.importKey("raw",unb(s.k),"AES-GCM",false,["decrypt"]);let z=d.indexOf("z.")===0;if(z)d=d.slice(2);const p=d.split(".");
+    let pt=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb(p[0])},key,unb(p[1])));if(z)pt=new Uint8Array(await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());return JSON.parse(new TextDecoder().decode(pt))}catch(_){return null}};
+  let db=null;try{const dr=JSON.parse(localStorage.getItem("dalacell-clientes-borrador")||"null");if(dr&&dr.msal===PUB.maestro.sal&&dr.d)db=await abrir(dr.d)}catch(_){}
+  if(!db)db=await abrir(PUB.maestro.d);gDBc=db;return db}
+function gAbonos(db){const L=[];if(!db)return L;
+  (db.clientes||[]).forEach(c=>(c.abonos||[]).forEach(a=>L.push({f:String(a.f||"").slice(0,10),m:+a.m||0,fp:a.fp||"",de:c.n||""})));
+  ((db.prest&&db.prest.lista)||[]).forEach(p=>(p.ab||[]).forEach(a=>L.push({f:String(a.f||"").slice(0,10),m:+a.m||0,fp:a.fp||"",de:(p.n||p.c||"Préstamo")})));return L}
+const gFpN=fp=>/sinpe/i.test(fp)?"SINPE":/efec/i.test(fp)?"Efectivo":"";
+async function gRender(){
+  if(!$("gD1").value&&!$("gD2").value){const h=aHoy();$("gD1").value=h.slice(0,8)+"01";$("gD2").value=h}
+  if(!$("gFe").value)$("gFe").value=aHoy();if(!$("gPFe").value)$("gPFe").value=aHoy();
+  $("gCats").innerHTML=GCATS.map(([i,n])=>`<button type="button" data-gcat="${esc(n)}" aria-pressed="${n===gCat}">${i} ${esc(n)}</button>`).join("");
+  const fps=(sel,attr)=>[["Efectivo","💵 Efectivo"],["SINPE","📱 SINPE"],...GS.T.map(t=>["T:"+t.id,"💳 "+t.n])].filter(x=>attr!=="gpfp"||!x[0].startsWith("T:")).map(([v,l])=>`<button type="button" data-${attr}="${esc(v)}" aria-pressed="${v===sel}">${esc(l)}</button>`).join("");
+  $("gFp").innerHTML=fps(gFpSel,"gfp");$("gPFp").innerHTML=fps(gPFpSel,"gpfp");
+  $("gPT").innerHTML=GS.T.map(t=>`<option value="${t.id}">${esc(t.n)} · debe ${money(Math.max(0,gSaldoT(t)))}</option>`).join("");
+  // tarjetas
+  $("gCards").innerHTML=GS.T.map(t=>{const s=gSaldoT(t),f=gProxPago(t),d=aDiasEntre(aHoy(),f),mes=GS.G.filter(g=>g.fp==="T:"+t.id&&gEnRango(g.f)).reduce((a,g)=>a+(+g.m||0),0);
+    return`<div class="gcard ${t.est||"otra"}"><div class="gchip"></div><div class="gcn">${esc(t.n)}</div><div class="gcs"><small>Debe</small><b>${money(Math.max(0,s))}</b></div>
+      <div class="gcf"><span>Compras del período: <b>${money(mes)}</b></span><span>${s>0?`Pagar antes del <b>${fechaC(f)}</b> · ${d<0?"VENCIDA":d===0?"HOY":d+" días"}`:"Al día ✅"}</span></div>
+      <details class="gcfg"><summary>⚙️</summary><label>Nombre <input data-tc="n" data-t="${t.id}" value="${esc(t.n)}"></label><label>Día de pago <input type="number" min="1" max="28" data-tc="pago" data-t="${t.id}" value="${+t.pago||""}"></label><label>Vence (MM/AA) <input data-tc="venc" data-t="${t.id}" placeholder="08/28" value="${esc(t.venc||"")}"></label><label>Límite ₡ <input type="number" data-tc="lim" data-t="${t.id}" value="${+t.lim||""}"></label>${t.lim?`<small>Disponible: ${money(t.lim-Math.max(0,s))}</small>`:""}<button type="button" class="btn act small" data-tdel="${t.id}">🗑 Quitar tarjeta</button></details></div>`}).join("")+`<button type="button" class="gcard gnew" id="gTNew"><b>➕</b><span>Agregar otra tarjeta</span></button>`;
+  // números del período
+  const G=GS.G.filter(g=>gEnRango(g.f)),P=GS.P.filter(p=>gEnRango(p.f));
+  const V=(AV?AV.L:[]).filter(v=>gEnRango(v.f)),gan=V.reduce((a,v)=>a+(+v.g||0),0),compras=V.reduce((a,v)=>a+(+v.c||0),0);
+  const tGas=G.reduce((a,g)=>a+(+g.m||0),0),neta=gan-tGas;
+  const porCat=new Map();G.forEach(g=>porCat.set(g.cat,(porCat.get(g.cat)||0)+(+g.m||0)));
+  $("gK").innerHTML=`<div><span>Ganancia de ventas</span><b>${money(gan)}</b><small>${V.length} ventas en el período</small></div><div class="neg"><span>Gastos</span><b>− ${money(tGas)}</b><small>${G.length} gastos (incluye tarjetas)</small></div><div class="${neta<0?"neg":"hi"}"><span>Ganancia real</span><b>${money(neta)}</b><small>ganancia − gastos</small></div><div><span>Tarjetas (deben)</span><b>${money(GS.T.reduce((a,t)=>a+Math.max(0,gSaldoT(t)),0))}</b><small>${GS.T.length} tarjetas</small></div>`
+    +(porCat.size?`<div class="gcatk"><span>Gastos por tipo</span>${[...porCat].sort((a,b)=>b[1]-a[1]).map(([c,m])=>`<em>${gIco(c)} ${esc(c)} <b>${money(m)}</b></em>`).join("")}</div>`:"");
+  // caja: abonos SINPE/efectivo − gastos pagados − pagos tarjeta − compras de artículos
+  const db=await gAbrirClientes(),AB=gAbonos(db).filter(a=>gEnRango(a.f));
+  const ent={SINPE:0,Efectivo:0,"":0};AB.forEach(a=>ent[gFpN(a.fp)]+=a.m);
+  const sal={SINPE:0,Efectivo:0};G.forEach(g=>{if(g.fp==="SINPE"||g.fp==="Efectivo")sal[g.fp]+=+g.m||0});P.forEach(p=>{sal[p.fp==="Efectivo"?"Efectivo":"SINPE"]+=+p.m||0});
+  const tEnt=ent.SINPE+ent.Efectivo+ent[""],tSal=sal.SINPE+sal.Efectivo+compras,queda=tEnt-tSal;
+  $("gCaja").innerHTML=`<div class="panel"><h3 style="margin:0 0 8px">💰 Caja del período</h3>${db?"":`<p class="anota" style="margin:0 0 8px">🔒 Para sumar los abonos de los clientes, entre una vez a <a href="admin-clientes.html">Clientes</a> en este aparato.</p>`}
+    <table class="itbl gct"><tbody>
+    <tr class="ge"><td>➕ Abonos de clientes por 📱 SINPE</td><td class="n">${money(ent.SINPE)}</td></tr>
+    <tr class="ge"><td>➕ Abonos de clientes en 💵 efectivo</td><td class="n">${money(ent.Efectivo)}</td></tr>
+    ${ent[""]?`<tr class="ge"><td>➕ Abonos sin forma de pago anotada</td><td class="n">${money(ent[""])}</td></tr>`:""}
+    <tr class="gs"><td>➖ Gastos pagados por SINPE</td><td class="n">− ${money(sal.SINPE-P.filter(p=>p.fp!=="Efectivo").reduce((a,p)=>a+(+p.m||0),0))}</td></tr>
+    <tr class="gs"><td>➖ Gastos pagados en efectivo</td><td class="n">− ${money(sal.Efectivo-P.filter(p=>p.fp==="Efectivo").reduce((a,p)=>a+(+p.m||0),0))}</td></tr>
+    <tr class="gs"><td>➖ Pagos de tarjetas</td><td class="n">− ${money(P.reduce((a,p)=>a+(+p.m||0),0))}</td></tr>
+    <tr class="gs"><td>➖ Artículos comprados (costo de las ventas)</td><td class="n">− ${money(compras)}</td></tr>
+    <tr class="tot"><td>${queda<0?"⚠️ Faltante":"✅ Le queda"}</td><td class="n" style="color:${queda<0?"#C2361F":"#1E7F4E"}">${money(queda)}</td></tr></tbody></table></div>`;
+  // avisos
+  const av=gAvisosLista();$("gAvisos").innerHTML=av.map(x=>`<div class="gav ${x.urg?"urg":""}">${x.msg}</div>`).join("");gAvisoGlobal();
+  gTabla()}
+function gTabla(){const q=aNorm($("gQ").value),fil=$("gFil").value;
+  let L=[...GS.G.map(g=>({...g,k:"g"})),...GS.P.map(p=>({...p,k:"p",cat:"Pago de tarjeta",d:"Pago "+((gTar(p.t)||{}).n||"")}))].filter(x=>gEnRango(x.f));
+  if(fil==="g")L=L.filter(x=>x.k==="g");if(fil==="tar")L=L.filter(x=>x.k==="g"&&String(x.fp).startsWith("T:"));if(fil==="pag")L=L.filter(x=>x.k==="p");
+  if(q)L=L.filter(x=>aNorm([x.d,x.cat,x.fp].join(" ")).includes(q));L.sort((a,b)=>String(b.f).localeCompare(String(a.f)));
+  const fpT=fp=>fp.startsWith("T:")?"💳 "+esc((gTar(fp.slice(2))||{}).n||"Tarjeta"):fp==="SINPE"?"📱 SINPE":"💵 Efectivo";
+  $("gTbl").innerHTML=`<thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Pagó con</th><th class="n">Monto</th><th class="xdc">Eliminar</th></tr></thead><tbody>${L.map(x=>`<tr${x.k==="p"?' class="web"':""}><td>${fechaC(x.f)}</td><td>${x.k==="p"?"💳":gIco(x.cat)} ${esc(x.cat)}</td><td>${esc(x.d||"")}</td><td>${fpT(x.fp||"")}</td><td class="n"><b>${money(x.m)}</b></td><td class="xdc"><button type="button" class="xdel" data-gdel="${x.k}:${x.id}" title="Eliminar">${XDEL}</button></td></tr>`).join("")||'<tr><td colspan="6" class="inote">No hay gastos en estas fechas.</td></tr>'}
+    <tr class="tot"><td colspan="4">Total gastos (sin contar pagos de tarjeta)</td><td class="n">${money(L.filter(x=>x.k==="g").reduce((a,x)=>a+(+x.m||0),0))}</td><td></td></tr></tbody>`}
+$("gF").onsubmit=e=>{e.preventDefault();const m=+$("gM").value||0;if(m<=0)return toast("Escriba el monto");
+  GS.G.push({id:gId(),f:$("gFe").value||aHoy(),m,cat:gCat,d:$("gDe").value.trim(),fp:gFpSel});gGuardar();$("gM").value="";$("gDe").value="";
+  toast(`✅ Gasto guardado: ${gCat} ${money(m)}${gFpSel.startsWith("T:")?" (se sumó a la tarjeta)":""}`);gRender();$("gM").focus()};
+$("gPF").onsubmit=e=>{e.preventDefault();const m=+$("gPM").value||0;if(m<=0)return toast("Escriba el monto");const t=$("gPT").value;
+  GS.P.push({id:gId(),f:$("gPFe").value||aHoy(),m,t,fp:gPFpSel});gGuardar();$("gPM").value="";toast(`✅ Pago de ${(gTar(t)||{}).n} registrado: ${money(m)}`);gRender()};
+$("gas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.gcat){gCat=b.dataset.gcat;$("gCats").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));return}
+  if(b.dataset.gfp){gFpSel=b.dataset.gfp;$("gFp").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));return}
+  if(b.dataset.gpfp){gPFpSel=b.dataset.gpfp;$("gPFp").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));return}
+  if(b.dataset.gper){const h=aHoy(),y=+h.slice(0,4),m=+h.slice(5,7),p=n=>String(n).padStart(2,"0");let a,z=h;
+    if(b.dataset.gper==="hoy")a=h;else if(b.dataset.gper==="mes")a=h.slice(0,8)+"01";else if(b.dataset.gper==="anio")a=y+"-01-01";else{const d=new Date(y,m-2,1),f=new Date(y,m-1,0);a=`${d.getFullYear()}-${p(d.getMonth()+1)}-01`;z=`${f.getFullYear()}-${p(f.getMonth()+1)}-${p(f.getDate())}`}
+    $("gD1").value=a;$("gD2").value=z;gRender();return}
+  if(b.id==="gTNew"){const n=prompt("Nombre de la tarjeta (ej. BAC, Gollo, Mastercard):");if(!n||!n.trim())return;GS.T.push({id:gId(),n:n.trim(),est:"otra",pago:15,corte:28,lim:0,venc:""});gGuardar();gRender();toast("💳 Tarjeta agregada. Toque ⚙️ para poner el día de pago.");return}
+  if(b.dataset.tdel){const t=gTar(b.dataset.tdel);if(!t)return;if(!confirm(`¿Quitar la tarjeta ${t.n}? Sus gastos quedan guardados.`))return;GS.T=GS.T.filter(x=>x!==t);gGuardar();gRender();return}
+  if(b.dataset.gdel){if(!b.dataset.armed){b.dataset.armed=1;b.classList.add("arm");b.textContent="¿Eliminar?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.classList.remove("arm");b.innerHTML=XDEL}},3000);return}
+    const[k,id]=b.dataset.gdel.split(":");if(k==="g")GS.G=GS.G.filter(x=>x.id!==id);else GS.P=GS.P.filter(x=>x.id!==id);gGuardar();gRender();toast("Eliminado");return}
+  if(b.id==="gXls"){(async()=>{await cargarXLSX();const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Fecha","Tipo","Detalle","Pagó con","Monto"]].concat(GS.G.map(g=>[g.f,g.cat,g.d,g.fp.startsWith("T:")?(gTar(g.fp.slice(2))||{}).n:g.fp,g.m])).concat(GS.P.map(p=>[p.f,"Pago de tarjeta",(gTar(p.t)||{}).n,p.fp,p.m]))),"Gastos");
+    XLSX.writeFile(wb,"gastos-dalacell.xlsx")})();return}});
+$("gas").addEventListener("change",e=>{const t=e.target;if(t.id==="gD1"||t.id==="gD2"){gRender();return}if(t.id==="gFil"){gTabla();return}
+  if(t.dataset.tc){const c=gTar(t.dataset.t);if(!c)return;const k=t.dataset.tc;c[k]=k==="pago"?Math.max(1,Math.min(28,+t.value||1)):k==="lim"?(+t.value||0):t.value.trim();gGuardar();toast("💳 Tarjeta guardada");
+    if(k!=="n"){const op=t.closest("details");gRender();}}});
+$("gQ").addEventListener("input",gTabla);
+setTimeout(gAvisoGlobal,800);
 window.addEventListener("hashchange",vistaP);setTimeout(vistaP,0); // después de cargar los productos
 
 $("discard").onclick=()=>{const b=$("discard");
