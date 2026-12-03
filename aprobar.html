@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta name="author" content="Bryan Hernández Chaves"><title>Autorizar cambio · DALACELL</title><link rel="icon" href="favicon-48.png">
+<script>(function(){var P="aprobar.html",V="1";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var v=j&&j.paginas&&j.paginas[P];if(v&&v!==V&&!sessionStorage.getItem("v-"+P+v)){sessionStorage.setItem("v-"+P+v,1);location.replace(P+"?v="+v+location.hash)}}).catch(function(){})}catch(_){}})()</script>
+<style>body{margin:0;min-height:100vh;background:linear-gradient(160deg,#0E6BDB,#0A3E8C);font:400 16px/1.5 system-ui,-apple-system,Roboto,sans-serif;color:#141A24;display:grid;place-items:center;padding:16px;box-sizing:border-box}
+.c{background:#fff;border-radius:20px;padding:22px;width:min(460px,100%);box-shadow:0 20px 50px rgba(0,0,0,.3)}h1{font-size:1.3rem;margin:0 0 10px}
+.req{background:#F3F5F8;border-radius:14px;padding:12px 14px;white-space:pre-wrap;font-size:.95rem}.req b{display:block;font-size:1.05rem}
+label{display:block;font-size:.75rem;font-weight:800;color:#667085;text-transform:uppercase;margin:14px 0 4px}input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #DDE3EA;border-radius:12px;font-size:1rem}
+.bt{display:flex;gap:10px;margin-top:16px}.bt button,.bt a{flex:1;border:0;border-radius:12px;padding:13px;font:800 1rem system-ui;cursor:pointer;text-align:center;text-decoration:none}
+.si{background:#1FAF5A;color:#fff}.no{background:#FDECEA;color:#C2361F}.wa{background:#25D366;color:#fff;display:block;margin-top:12px}
+.err{color:#C2361F;font-weight:700}.ok{background:#EAF7EF;border:1px solid #BFE6CD;border-radius:12px;padding:12px;color:#1E7F4E;font-weight:700}.pie{text-align:center;font-size:12px;color:#7B8594;margin-top:14px}</style></head><body>
+<div class="c">
+  <h1>🔐 Autorizar un cambio</h1>
+  <div id="box"></div>
+  <p class="pie">© 2026 Bryan Hernández Chaves · DALACELL</p>
+</div>
+<script>document.write('<script src="clientes.js?v='+Date.now()+'"><\/script><script src="seguridad.js?v='+Date.now()+'"><\/script><script src="seg-comun.js?v='+Date.now()+'"><\/script>')</script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var CLAVE_FIJA="5fb146a27e808f6fdc6c6d9d5cf36af381782740508dfef603bfc910565cc527",stored=(window.CLIENTES&&window.CLIENTES.clave)||CLAVE_FIJA;
+  async function hash(t){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dalacell·2026·"+t));return[].map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0")}).join("")}
+  var req=null;try{req=SEGU.jDec(location.hash.replace(/^#r=/,""))}catch(_){}
+  if(!req||!req.id){$("box").innerHTML='<p class="err">Este enlace no es válido.</p>';return}
+  var sub=SEGU.subDe(req.u),tok="";try{tok=localStorage.getItem("dalacell-gh-token")||""}catch(_){}
+  var viejo=Date.now()-req.t>24*3600000;
+  $("box").innerHTML='<div class="req"><b>'+esc(req.n||req.u)+' pide permiso para: '+esc(req.acc)+'</b>'+esc(req.res||"")+'\n\n🕒 '+new Date(req.t).toLocaleString("es-CR")+'</div>'
+    +(sub?"":'<p class="err">⚠️ Ese usuario no está en su lista de subadministradores (o está desactivado). Rechácelo si no lo conoce.</p>')
+    +(viejo?'<p class="err">⚠️ Esta solicitud tiene más de un día.</p>':"")
+    +'<form id="f" autocomplete="off"><label for="k">Su clave de dueño</label><input id="k" type="password" required>'
+    +(tok?"":'<label for="t">Token de GitHub de la tienda</label><input id="t" placeholder="github_pat_…" required><small>Es el mismo que usa para 💾 Guardar. En este aparato no está guardado.</small>')
+    +'<p class="err" id="e" hidden></p><div class="bt"><button type="button" class="no" id="no">❌ Rechazar</button><button class="si">✅ Autorizar</button></div></form><div id="res"></div>';
+  $("f").onsubmit=async function(e){e.preventDefault();$("e").hidden=true;
+    if(await hash($("k").value)!==stored){$("k").value="";$("e").textContent="Clave incorrecta.";$("e").hidden=false;return}
+    var t=tok||($("t")&&$("t").value.trim());if(!t){$("e").textContent="Falta el token.";$("e").hidden=false;return}
+    var code=await SEGU.aprobar(req,t),link=location.origin+"/admin.html#ok="+code;
+    var msg="✅ DALACELL: Bryan AUTORIZÓ: "+req.acc+".\nAbra este enlace en el mismo aparato donde lo pidió (sirve 30 minutos, una sola vez):\n"+link;
+    $("f").hidden=true;$("res").innerHTML='<p class="ok">✅ Autorizado. Ahora mándele el permiso:</p>'+(sub&&sub.tel?'<a class="bt wa" href="'+SEGU.waLink(sub.tel,msg)+'" target="_blank" rel="noopener">📲 Enviar permiso a '+esc(sub.n)+' por WhatsApp</a>':'<a class="bt wa" href="https://wa.me/?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">📲 Enviar permiso por WhatsApp</a>');
+    SEGU.avisar("✅ Usted autorizó a "+(req.n||req.u)+": "+req.acc+"\n"+(req.res||""),"✅ DALACELL: cambio autorizado")};
+  $("no").onclick=function(){var msg="❌ DALACELL: Bryan NO autorizó: "+req.acc+".";$("f").hidden=true;
+    $("res").innerHTML='<p class="err">Rechazado.</p>'+(sub&&sub.tel?'<a class="bt wa" href="'+SEGU.waLink(sub.tel,msg)+'" target="_blank" rel="noopener">📲 Avisarle a '+esc(sub.n)+'</a>':"");
+    SEGU.avisar("❌ Usted rechazó a "+(req.n||req.u)+": "+req.acc,"❌ DALACELL: cambio rechazado")};
+})();
+</script>
+</body></html>
