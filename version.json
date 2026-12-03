@@ -1,1 +1,1 @@
-{"v": "2026-12-02-3", "notas": "Productos ordenados por categoría y aviso de conexión.", "paginas": {"admin.html": "3", "admin-clientes.html": "3", "colaborador.html": "3", "index.html": "3", "app.html": "3"}}
+{"v": "2026-12-02-4", "notas": "Productos: categorías, ➕ en cada categoría e inventario con agregar y eliminar.", "paginas": {"admin.html": "4", "admin-clientes.html": "4", "colaborador.html": "4", "index.html": "4", "app.html": "4", "catalogo.html": "4", "cuenta.html": "4", "pedido.html": "4"}}
