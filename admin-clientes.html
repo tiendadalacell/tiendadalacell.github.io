@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="44";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="45";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2252,9 +2252,9 @@ function pdChatHTML(p,n){const ms=pdChat.get(p.id)||[],nl=pdNoLeidos(p.id);
 $("pdList").addEventListener("focusin",e=>{const f=e.target.closest("[data-pchat]");if(f){try{localStorage.setItem("dalacell-pdchat-visto-"+f.dataset.pchat,new Date().toISOString())}catch(_){}const b=f.parentElement.querySelector(".pdnl");if(b)b.remove();pdNlAntes=pdChatTotal();pdChatAvisar();try{window.__dlxChatPintar&&window.__dlxChatPintar()}catch(_){}const av=$("pdChatAv");if(av&&!pdChatTotal())av.hidden=true}});
 document.addEventListener("click",e=>{if(e.target.id!=="pdChatVer")return;pdEst="";document.querySelectorAll("#pdEst button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.e===""));pdRender();
   const p=(DB.pedidos||[]).find(x=>pdNoLeidos(x.id));if(p)setTimeout(()=>{const f=document.querySelector(`[data-pchat="${p.id}"]`);if(f){f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>f.querySelector("input").focus({preventScroll:true}),500)}},100)});
-$("pdList").addEventListener("click",async e=>{const b=e.target.closest("[data-pchdel]");if(!b)return;
-  if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Borrar todo el chat? Toque otra vez";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑 Borrar chat"}},4000);return}
-  const p=(DB.pedidos||[]).find(x=>x.id===b.dataset.pchdel);if(!p||!p.ment)return;const c=coLista().find(x=>x.id===p.ment.cid);if(!c||!coTok()){toast("Conecte la llave de GitHub (Panel → Claves)");return}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-pchdel]");if(!b)return;
+  e.preventDefault();e.stopPropagation();const p=(DB.pedidos||[]).find(x=>x.id===b.dataset.pchdel);if(!p||!p.ment){toast("No se encontró ese pedido");return}
+  const nm=(coLista().find(x=>x.id===p.ment.cid)||{}).n||"el mensajero";if(!confirm(`¿Borrar todo el chat con ${nm} de este pedido? Se borra para los dos.`))return;const c=coLista().find(x=>x.id===p.ment.cid);if(!c||!coTok()){toast("Conecte la llave de GitHub (Panel → Claves)");return}
   b.disabled=true;b.textContent="Borrando…";
   try{const d=await COLAB.cambiar(c.id,await coKey(c),coTok(),x=>{const it=x.items.find(y=>y.id==="e-"+p.id);if(it){it.msgs=[];it.u=new Date().toISOString()}},`Chat borrado con ${c.n}`);
     pdChat.set(p.id,[]);coItems=coItems.filter(x=>!(x.c===c&&x.it)).concat(d.items.map(i=>({c,it:i})));pdRender();pdChatAvisar();toast("🗑 Chat borrado (también para "+c.n+")")}

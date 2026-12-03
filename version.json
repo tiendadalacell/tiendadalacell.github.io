@@ -1,9 +1,9 @@
 {
- "v": "2026-12-03-65",
- "notas": "Chat: opción de borrar el chat.",
+ "v": "2026-12-03-66",
+ "notas": "Chat: borrar chat con confirmación.",
  "paginas": {
   "acceder.html": "15",
-  "admin-clientes.html": "44",
+  "admin-clientes.html": "45",
   "admin.html": "36",
   "app.html": "24",
   "aprobar.html": "3",
