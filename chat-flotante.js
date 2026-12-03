@@ -41,6 +41,6 @@
         out.push({pid:it.pid,t:"🛵 "+c.n+" · Pedido "+it.ped,nl:ms.filter(function(m){return m.de!=="admin"&&m.f>v}).length,ult:(u.de==="admin"?"Usted: ":c.n+": ")+u.t,u:u.f,ir:"admin-clientes.html#pedidos"})})}catch(_){}}
     lista=out;pintar()}
   window.__dlxChatPintar=function(){desdePagina()};
-  setTimeout(leer,1500);setInterval(function(){if(!document.hidden)leer()},40000);
+  setTimeout(leer,1500);setInterval(function(){if(!document.hidden)leer()},12000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden)leer()});
 })();

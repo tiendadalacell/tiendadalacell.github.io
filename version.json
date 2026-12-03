@@ -1,14 +1,14 @@
 {
- "v": "2026-12-03-63",
- "notas": "Chat 💬 y pedidos de mensajeros en todos los aparatos.",
+ "v": "2026-12-03-64",
+ "notas": "Chat más rápido.",
  "paginas": {
   "acceder.html": "15",
-  "admin-clientes.html": "42",
+  "admin-clientes.html": "43",
   "admin.html": "36",
   "app.html": "24",
   "aprobar.html": "3",
   "catalogo.html": "18",
-  "colaborador.html": "11",
+  "colaborador.html": "12",
   "cuenta.html": "11",
   "entrar.html": "19",
   "index.html": "16",
