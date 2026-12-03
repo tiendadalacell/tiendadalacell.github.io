@@ -18,10 +18,10 @@
     b.title=n?("Tiene "+n+" mensaje"+(n===1?"":"s")+" nuevo"+(n===1?"":"s")):"Chat con "+(esMens?"DALACELL":"los mensajeros");
     if(antes>=0&&n>antes){try{navigator.vibrate&&navigator.vibrate(120)}catch(_){}}antes=n;
     var l=lista.slice().sort(function(a,c){return(c.nl-a.nl)||String(c.u).localeCompare(String(a.u))}).slice(0,15);
-    p.innerHTML="<h4>💬 "+(esMens?"Chat con DALACELL":"Chats con mensajeros")+"</h4>"+(l.length?l.map(function(x){return'<a href="'+x.ir+'" data-pid="'+esc(x.pid)+'"><b>'+esc(x.t)+'</b>'+(x.nl?' <span class="n">· '+x.nl+' nuevo'+(x.nl===1?"":"s")+'</span>':"")+'<small>'+esc(x.ult||"Sin mensajes todavía")+(x.u?" · "+fh(x.u):"")+'</small></a>'}).join(""):"<p>Todavía no hay conversaciones. Se abren solas cuando un pedido tiene mensajero.</p>")}
+    p.innerHTML="<h4 style='display:flex;align-items:center;gap:8px'><span style='flex:1'>💬 "+(esMens?"Chats con DALACELL":"Chats")+"</span><button type='button' data-todos style='border:0;border-radius:10px;padding:7px 10px;background:#0E6BDB;color:#fff;font:700 13px system-ui;cursor:pointer'>"+(esMens?"Ver chats":"Abrir chats / ➕ Nuevo")+"</button></h4>"+(l.length?l.map(function(x){return'<a href="'+x.ir+'" data-pid="'+esc(x.pid)+'"><b>'+esc(x.t)+'</b>'+(x.nl?' <span class="n">· '+x.nl+' nuevo'+(x.nl===1?"":"s")+'</span>':"")+'<small>'+esc(x.ult||"Sin mensajes todavía")+(x.u?" · "+fh(x.u):"")+'</small></a>'}).join(""):"<p>Todavía no hay conversaciones. Se abren solas cuando un pedido tiene mensajero.</p>")}
   b.onclick=function(){p.hidden=!p.hidden;if(!p.hidden)pintar()};
   document.addEventListener("click",function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))p.hidden=true});
-  p.addEventListener("click",function(e){var a=e.target.closest("a[data-pid]");if(!a)return;try{sessionStorage.setItem("dalacell-chat-ir",a.dataset.pid)}catch(_){}
+  p.addEventListener("click",function(e){if(e.target.closest("[data-todos]")){p.hidden=true;if(typeof window.__dlxChatAbrir==="function")window.__dlxChatAbrir();else location.href="admin-clientes.html#chats";return}var a=e.target.closest("a[data-pid]");if(!a)return;try{sessionStorage.setItem("dalacell-chat-ir",a.dataset.pid)}catch(_){}
     if(typeof window.__dlxChatIr==="function"){e.preventDefault();p.hidden=true;window.__dlxChatIr(a.dataset.pid)}});
   // Dentro del administrador de clientes la página ya trae los datos
   function desdePagina(){if(typeof window.__dlxChatDatos!=="function")return false;try{lista=window.__dlxChatDatos()||[]}catch(_){lista=[]}pintar();return true}
@@ -39,6 +39,10 @@
     for(var i=0;i<ks.length;i++){var c=ks[i];try{var r2=await fetch(GH+"colab/"+c.id+".json?ref=main&_="+Date.now(),{headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github.raw"},cache:"no-store"});if(!r2.ok)continue;
       var d2=await dec(c.k,JSON.parse(await r2.text()).d);(d2.items||[]).forEach(function(it){if(it.tipo!=="entrega"||!it.pid)return;var ms=it.msgs||[];if(!ms.length)return;var v=ls("dalacell-pdchat-visto-"+it.pid),u=ms[ms.length-1];
         out.push({pid:it.pid,t:"🛵 "+c.n+" · Pedido "+it.ped,nl:ms.filter(function(m){return m.de!=="admin"&&m.f>v}).length,ult:(u.de==="admin"?"Usted: ":c.n+": ")+u.t,u:u.f,ir:"admin-clientes.html#pedidos"})})}catch(_){}}
+    var cv=[];try{cv=JSON.parse(sessionStorage.getItem("dalacell-chat-convs")||"[]")}catch(_){}
+    for(var j=0;j<cv.length;j++){var q=cv[j];try{var r3=await fetch(GH+"colab/chat-"+q.id+".json?ref=main&_="+Date.now(),{headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github.raw"},cache:"no-store"});if(!r3.ok)continue;
+      var d3=await dec(q.k,JSON.parse(await r3.text()).d),ms=d3.msgs||[],v3=ls("dalacell-chv-"+q.id),u3=ms[ms.length-1];
+      out.push({pid:"conv:"+q.id,t:"💬 "+q.n,nl:ms.filter(function(m){return m.de!=="admin"&&m.f>v3}).length,ult:u3?((u3.de==="admin"?"Usted: ":(u3.n||"")+": ")+u3.t):"Chat en blanco",u:u3?u3.f:"",ir:"admin-clientes.html#chats"})}catch(_){}}
     lista=out;pintar()}
   window.__dlxChatPintar=function(){desdePagina()};
   setTimeout(leer,1500);setInterval(function(){if(!document.hidden)leer()},12000);

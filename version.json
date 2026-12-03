@@ -1,14 +1,14 @@
 {
- "v": "2026-12-03-66",
- "notas": "Chat: borrar chat con confirmación.",
+ "v": "2026-12-03-67",
+ "notas": "Nuevo: chats con varias personas (grupos), vaciar y agregar personas.",
  "paginas": {
   "acceder.html": "15",
-  "admin-clientes.html": "45",
+  "admin-clientes.html": "46",
   "admin.html": "36",
   "app.html": "24",
   "aprobar.html": "3",
   "catalogo.html": "18",
-  "colaborador.html": "12",
+  "colaborador.html": "13",
   "cuenta.html": "11",
   "entrar.html": "19",
   "index.html": "16",
