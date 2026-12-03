@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="panel.html",V="11";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Panel · DALACELL</title>
+<link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#0B3E86"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F3F5F8;--s:#fff;--i:#141A24;--m:#5B6576;--l:#DFE3EA;--a:#0E6BDB;--hot:#FF5A36;--ok:#1E7F4E}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--i);font:400 16px/1.45 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.hero{background:linear-gradient(120deg,#0B3E86 0%,#0E6BDB 55%,#2E9BFF 100%);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.hrow{display:flex;align-items:center;gap:12px;padding-block:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}.brand .logo{width:44px;height:44px;border-radius:13px;background:#fff;color:#0E6BDB;display:grid;place-items:center;font:800 1.4rem Sora}
+.brand small{display:block;font:600 .72rem Inter;letter-spacing:.08em;text-transform:uppercase;opacity:.85}.brand h1{margin:0;font:800 1.35rem Sora}
+.hb{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);padding:8px 13px;border-radius:10px;font:600 .88rem Inter;text-decoration:none;cursor:pointer}
+h2{font:800 1.2rem Sora;margin:26px 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}
+.kpi{background:var(--s);border:1px solid var(--l);border-radius:16px;padding:14px 16px}.kpi span{display:block;color:var(--m);font-size:.82rem;font-weight:600}.kpi b{display:block;font:800 1.45rem Sora;margin-top:4px}.kpi small{color:var(--m)}
+.kpi.hot{background:linear-gradient(135deg,#FF5A36,#FF8A3C);color:#fff;border:0}.kpi.hot span,.kpi.hot small{color:rgba(255,255,255,.9)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{display:flex;gap:12px;align-items:flex-start;background:var(--s);border:1px solid var(--l);border-radius:16px;padding:16px;text-decoration:none;color:var(--i);transition:transform .12s,box-shadow .15s,border-color .15s;cursor:pointer;text-align:left;font:inherit}
+.tile:hover{transform:translateY(-2px);border-color:var(--a);box-shadow:0 10px 24px -14px rgba(14,107,219,.5)}
+.tile i{font-style:normal;font-size:1.6rem;width:46px;height:46px;border-radius:12px;background:#EAF2FF;display:grid;place-items:center;flex:none}
+.tile b{display:block;font-size:1rem}.tile small{color:var(--m);font-size:.84rem}
+.tile .bd{margin-left:auto;background:var(--hot);color:#fff;border-radius:999px;font:800 .75rem Inter;padding:2px 8px;align-self:center}
+.card{background:var(--s);border:1px solid var(--l);border-radius:16px;padding:16px}
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#07214D,#0E6BDB)}
+.gbox{background:#fff;border-radius:20px;padding:26px;width:min(380px,100%);display:flex;flex-direction:column;gap:12px}
+.gbox h1{margin:0;font:800 1.4rem Sora}input{width:100%;padding:12px;border:1px solid var(--l);border-radius:10px;font:500 1rem Inter}
+.btn{border:0;border-radius:10px;padding:12px 16px;font:700 1rem Inter;cursor:pointer;background:var(--a);color:#fff}.btn.g{background:#EEF2F7;color:var(--i)}
+.err{color:#C2361F;font-weight:600;margin:0}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:9px 8px;border-bottom:1px solid var(--l);text-align:left}th{font-size:.75rem;color:var(--m);text-transform:uppercase;letter-spacing:.05em}
+.wa{background:#1FAF5A;color:#fff;border-radius:8px;padding:5px 10px;text-decoration:none;font-weight:700;font-size:.82rem}
+.nota{color:var(--m);font-size:.88rem}
+body.locked .app{display:none}body:not(.locked) .gate{display:none}
+</style>
+</head>
+<body class="locked">
+<script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script><script src="tienda-borrador.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script><script src="supabase-config.js?v='+Date.now()+'"><\/script>')</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<div class="gate"><form class="gbox" id="gF">
+  <h1>🔒 Panel de administración</h1><p class="nota" style="margin:0">La misma contraseña de Clientes y Productos.</p>
+  <input type="password" id="gP" autocomplete="current-password" placeholder="Contraseña">
+  <p class="err" id="gE" hidden></p><button class="btn">Entrar</button>
+</form></div>
+
+<div class="app">
+<header class="hero"><div class="wrap hrow">
+  <div class="brand"><span class="logo">D</span><div><small>DALACELL · Administración</small><h1>Panel de la tienda</h1></div></div>
+  <a class="hb" href="index.html" target="_blank" rel="noopener">🛍️ Ver tienda</a><button class="hb" id="salir">⏻ Salir</button>
+</div></header>
+<main class="wrap" style="padding-bottom:50px">
+  <div class="kpis" id="kpis"></div>
+
+  <h2>🛍️ Tienda</h2>
+  <div class="tiles">
+    <a class="tile" href="admin.html#productos"><i>📦</i><div><b>Productos</b><small>Fotos, nombres, precios y categorías</small></div><span class="bd" id="bdSin" hidden></span></a>
+    <a class="tile" href="admin.html#inventario"><i>🗃️</i><div><b>Inventario</b><small>Existencias, agregar y eliminar</small></div></a>
+    <a class="tile" href="admin.html#productos"><i>🚀</i><div><b>Publicar en la tienda</b><small>Lo guardado no se ve hasta publicar</small></div><span class="bd" id="bdPub" hidden>Pendiente</span></a>
+    <a class="tile" href="admin.html#productos"><i>🏪</i><div><b>Datos de la tienda</b><small>Nombre, WhatsApp y envíos</small></div></a>
+    <a class="tile" href="catalogo.html" target="_blank" rel="noopener"><i>🖼️</i><div><b>Ver catálogo</b><small>Como lo ven sus clientes</small></div></a>
+  </div>
+
+  <h2>👥 Clientes y cobros</h2>
+  <div class="tiles">
+    <a class="tile" href="admin-clientes.html#clientes"><i>👥</i><div><b>Clientes y saldos</b><small>Compras, abonos y códigos</small></div></a>
+    <a class="tile" href="admin-clientes.html#pagos"><i>💰</i><div><b>Pagos</b><small>Abonos recibidos</small></div></a>
+    <a class="tile" href="admin-clientes.html#cobros"><i>📒</i><div><b>Cobros y préstamos</b><small>Cuotas, atrasos y recordatorios</small></div><span class="bd" id="bdVen" hidden></span></a>
+    <a class="tile" href="admin-clientes.html#pedidos"><i>🛒</i><div><b>Pedidos</b><small>Pedidos y colaboradores</small></div><span class="bd" id="bdPed" hidden></span></a>
+    <button type="button" class="tile" id="tReg"><i>🧾</i><div><b>Clientes registrados</b><small>Cuentas creadas en la tienda</small></div><span class="bd" id="bdReg" hidden></span></button>
+  </div>
+
+  <h2>⚙️ Seguridad y respaldo</h2>
+  <div class="tiles">
+    <a class="tile" href="admin-clientes.html#clientes"><i>🔑</i><div><b>Cambiar contraseña</b><small>Botón 🔑 Contraseña arriba en Clientes</small></div></a>
+    <a class="tile" href="admin-clientes.html#clientes"><i>💾</i><div><b>Respaldo</b><small>Botón 💾 Respaldo en Clientes</small></div></a>
+    <a class="tile" href="colaborador.html" target="_blank" rel="noopener"><i>🤝</i><div><b>Página de colaboradores</b><small>Donde entran sus colaboradores</small></div></a>
+  </div>
+
+  <section id="sReg" hidden>
+    <h2>🧾 Clientes registrados</h2>
+    <div class="card" id="regBox"></div>
+  </section>
+</main>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)},ENC=new TextEncoder(),DEC=new TextDecoder();
+  var money=function(v){return"₡"+Math.round(+v||0).toLocaleString("es-CR")};
+  var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+  var SK="dalacell-admin-abierto",LK="dalacell-clientes-llave";
+  var CLAVE_FIJA="5fb146a27e808f6fdc6c6d9d5cf36af381782740508dfef603bfc910565cc527";
+  var PUB=window.CLIENTES||null,stored=(PUB&&PUB.clave)||(window.TIENDA&&TIENDA.claveAdmin)||CLAVE_FIJA;
+  async function hash(t){var b=await crypto.subtle.digest("SHA-256",ENC.encode("dalacell·2026·"+t));return[].map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0")}).join("")}
+  var unb64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
+  async function llave(pass){var base=await crypto.subtle.importKey("raw",ENC.encode("dalacell-dueno:"+pass),"PBKDF2",false,["deriveBits"]);
+    var raw=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(PUB.maestro.sal),iterations:200000,hash:"SHA-256"},base,256));var b="";raw.forEach(function(x){b+=String.fromCharCode(x)});return btoa(b)}
+  async function abrirDB(kb64){try{var key=await crypto.subtle.importKey("raw",unb64(kb64),"AES-GCM",false,["decrypt"]);var s=PUB.maestro.d,z=s.indexOf("z.")===0;if(z)s=s.slice(2);var p=s.split(".");
+    var pt=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(p[0])},key,unb64(p[1])));if(z)pt=new Uint8Array(await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());return JSON.parse(DEC.decode(pt))}catch(_){return null}}
+  function kpi(t,v,s,c){return'<div class="kpi'+(c?" "+c:"")+'"><span>'+t+'</span><b>'+v+'</b>'+(s?'<small>'+s+'</small>':"")+'</div>'}
+  async function entrar(){document.body.classList.remove("locked");
+    var C=window.CATALOGO_TODO||window.CATALOGO||[],B=window.BORRADOR;if(B&&Date.parse(B.act)>Date.parse(window.PRODUCTOS_ACT||0))C=B.C;
+    var it=[].concat.apply([],C.map(function(c){return c.items||[]})),sinP=it.filter(function(i){return!(+i.p>0)}).length;
+    var pend=B&&Date.parse(B.act)>Date.parse(window.PRODUCTOS_ACT||0);
+    if(sinP){$("bdSin").hidden=false;$("bdSin").textContent=sinP+" sin precio"}if(pend)$("bdPub").hidden=false;
+    var h=kpi("Productos",it.length,C.length+" categorías")+kpi("Sin precio",sinP,"salen como “Consultar”")+(pend?kpi("Sin publicar","Sí","toque 🚀 Publicar","hot"):kpi("Tienda","Al día","todo publicado"));
+    var s=null;try{s=JSON.parse(sessionStorage.getItem(LK)||"null")}catch(_){}
+    var DB=s&&PUB&&PUB.maestro&&s.s===PUB.maestro.sal?await abrirDB(s.k):null;
+    if(DB){var cl=DB.clientes||[],sal=0;cl.forEach(function(c){var t=(c.compras||[]).reduce(function(a,x){return a+(+x.p||0)*(+x.c||1)},0),ab=(c.abonos||[]).reduce(function(a,x){return a+(+x.m||0)},0);sal+=Math.max(0,t-ab)});
+      var pr=(DB.prest&&DB.prest.lista)||[],ps=0,pv=0,hoy=new Date().toISOString().slice(0,10);
+      pr.forEach(function(p){var tot=(+p.pr||0)+(+p.in||0)+(p.ints||[]).reduce(function(a,x){return a+(+x.m||0)},0),ab=(p.ab||[]).reduce(function(a,x){return a+(+x.m||0)},0),sd=p.canc?0:tot-ab;if(sd>0){ps+=sd;pv++}});
+      var ped=(DB.pedidos||[]).filter(function(p){return p.est==="pendiente"}).length;
+      h+=kpi("Clientes",cl.length,"cuentas de la tienda")+kpi("Por cobrar (tienda)",money(sal))+kpi("Préstamos activos",pv,money(ps)+" por cobrar")+kpi("Pedidos pendientes",ped,"",ped?"hot":"");
+      if(ped){$("bdPed").hidden=false;$("bdPed").textContent=ped}if(pv){$("bdVen").hidden=false;$("bdVen").textContent=pv}}
+    else h+=kpi("Clientes y cobros","🔒","entre una vez a Clientes para ver los números");
+    $("kpis").innerHTML=h;regContar()}
+  // --- Clientes registrados (base de datos)
+  var CF=window.SUPA||{},sb=CF.url&&CF.key&&window.supabase?supabase.createClient(CF.url,CF.key):null;
+  async function regContar(){if(!sb)return;try{var u=(await sb.auth.getUser()).data.user;if(!u)return;var r=await sb.from("clientes_tienda").select("id",{count:"exact",head:true});if(r.count!=null){$("bdReg").hidden=false;$("bdReg").textContent=r.count}}catch(_){}}
+  $("tReg").onclick=async function(){$("sReg").hidden=false;$("sReg").scrollIntoView({behavior:"smooth"});var box=$("regBox");
+    if(!sb){box.innerHTML='<p class="nota">Todavía no está conectada la base de datos de clientes. Cuando cree su proyecto en Supabase y me pase los datos, aquí aparecen todas las cuentas registradas.</p>';return}
+    var u=(await sb.auth.getUser()).data.user;
+    if(!u||(CF.admin&&u.email!==CF.admin)){box.innerHTML='<form id="sbF" style="display:flex;flex-direction:column;gap:10px;max-width:380px"><b>Entre con su cuenta de administrador de la base de datos</b><input id="sbE" type="email" placeholder="Correo" value="'+esc(CF.admin||"")+'"><input id="sbP" type="password" placeholder="Contraseña"><p class="err" id="sbErr" hidden></p><button class="btn">Entrar</button><p class="nota" style="margin:0">Es la cuenta que usted creó en “Mi cuenta” con su correo de administrador.</p></form>';
+      $("sbF").onsubmit=async function(e){e.preventDefault();var r=await sb.auth.signInWithPassword({email:$("sbE").value.trim(),password:$("sbP").value});if(r.error){$("sbErr").hidden=false;$("sbErr").textContent="Correo o contraseña incorrectos.";return}$("tReg").click()};return}
+    box.innerHTML='<p class="nota">Cargando…</p>';var r=await sb.from("clientes_tienda").select("*").order("creado",{ascending:false});
+    if(r.error){box.innerHTML='<p class="err">No se pudo leer la lista. Revise que corrió el código SQL completo en Supabase.</p>';return}
+    var L=r.data||[];$("bdReg").hidden=false;$("bdReg").textContent=L.length;
+    box.innerHTML='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px"><input id="rq" placeholder="Buscar nombre, correo o teléfono" style="flex:1;min-width:200px"><button class="btn g" id="rcsv">⬇ Descargar lista</button></div><div style="overflow:auto"><table><thead><tr><th>Nombre</th><th>Correo</th><th>WhatsApp</th><th>Cédula</th><th>Dirección</th><th>Registro</th><th></th></tr></thead><tbody id="rtb"></tbody></table></div><p class="nota">Las contraseñas no se pueden ver: la base de datos las guarda cifradas. Si un cliente la olvida, toca “¿Ha olvidado su contraseña?” y le llega un enlace a su correo.</p>';
+    function pinta(){var q=$("rq").value.toLowerCase();$("rtb").innerHTML=L.filter(function(x){return!q||[x.nombre,x.email,x.telefono].join(" ").toLowerCase().indexOf(q)>=0}).map(function(x){var t=String(x.telefono||"").replace(/\D/g,"");return'<tr><td><b>'+esc(x.nombre)+'</b></td><td>'+esc(x.email)+'</td><td>'+esc(t)+'</td><td>'+esc(x.cedula)+'</td><td>'+esc(x.direccion)+'</td><td>'+esc(String(x.creado||"").slice(0,10))+'</td><td>'+(t?'<a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+(t.length===8?"506"+t:t)+'">WhatsApp</a>':"")+'</td></tr>'}).join("")||'<tr><td colspan="7" class="nota">Todavía no hay clientes registrados.</td></tr>'}
+    $("rq").oninput=pinta;pinta();
+    $("rcsv").onclick=function(){var rows=[["Nombre","Correo","WhatsApp","Cédula","Dirección","Registro"]].concat(L.map(function(x){return[x.nombre,x.email,x.telefono,x.cedula,x.direccion,String(x.creado||"").slice(0,10)]}));
+      var csv="﻿"+rows.map(function(r){return r.map(function(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'}).join(",")}).join("\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="clientes-registrados.csv";a.click()}};
+  // --- Entrar con la contraseña de administrador
+  $("gF").onsubmit=async function(e){e.preventDefault();var p=$("gP").value,h=await hash(p);if(h!==stored){$("gE").hidden=false;$("gE").textContent="Contraseña incorrecta.";$("gP").value="";return}
+    try{sessionStorage.setItem(SK,h);if(PUB&&PUB.maestro)sessionStorage.setItem(LK,JSON.stringify({s:PUB.maestro.sal,k:await llave(p)}))}catch(_){}$("gP").value="";entrar()};
+  $("salir").onclick=function(){try{sessionStorage.removeItem(SK);sessionStorage.removeItem(LK)}catch(_){}location.reload()};
+  if(sessionStorage.getItem(SK)===stored)entrar();else setTimeout(function(){$("gP").focus()},50);
+})();
+</script>
+</body>
+</html>
