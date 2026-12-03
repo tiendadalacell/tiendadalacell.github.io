@@ -1,9 +1,9 @@
 {
- "v": "2026-12-03T22:44:34.704Z",
- "notas": "Mejoras en la app",
+ "v": "2026-12-03-62",
+ "notas": "Nuevo: botón 💬 de chat con avisos en todas las páginas del administrador.",
  "paginas": {
   "acceder.html": "15",
-  "admin-clientes.html": "39",
+  "admin-clientes.html": "40",
   "admin.html": "35",
   "app.html": "24",
   "aprobar.html": "3",
