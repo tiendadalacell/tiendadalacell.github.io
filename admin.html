@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="21";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="23";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -285,6 +285,15 @@ body:not(.locked) .gate{display:none}
 .gav{background:#FFF7E0;border:1px solid #F3D27A;border-radius:12px;padding:10px 12px;margin-bottom:8px}.gav.urg{background:#FDECEA;border-color:#F5C2BC}
 .gavtop{max-width:1180px;margin:10px auto 0;padding:0 16px}.gavtop div{background:#FFF7E0;border:1px solid #F3D27A;border-radius:12px;padding:8px 12px;margin-bottom:6px;font-size:.9rem}.gavtop div.urg{background:#FDECEA;border-color:#F5C2BC}
 #tabGas[data-n]:not([data-n=""])::after{content:attr(data-n);margin-left:5px;background:#C2361F;color:#fff;border-radius:999px;padding:0 6px;font-size:.72rem}
+.atbl .acl{max-width:220px;font-size:.85rem;color:var(--ink)}.atbl .acl small{color:var(--muted)}
+.atbl.xgrid tr.tot td.ftot{max-width:none;width:auto;min-width:350px}
+.atbl.xart{border-collapse:separate;border-spacing:0}
+.atbl.xart th:first-child,.atbl.xart td:first-child{position:sticky;left:0;z-index:2;background:#fff;width:40px;min-width:40px;max-width:40px}
+.atbl.xart .fa1{position:sticky;left:40px;z-index:2;background:#fff;min-width:170px;max-width:170px;width:170px}
+.atbl.xart .fa2{position:sticky;left:210px;z-index:2;background:#fff;min-width:220px;max-width:220px;width:220px;box-shadow:3px 0 4px -2px rgba(15,23,42,.18)}
+.atbl.xart .fa2 .iin{min-width:0!important}
+.atbl.xart thead th:first-child,.atbl.xart thead .fa1,.atbl.xart thead .fa2{z-index:3;background:var(--surface,#F6F8FB)}
+.atbl.xart tr.ya td:first-child,.atbl.xart tr.ya .fa1,.atbl.xart tr.ya .fa2{background:#F1FAF4}
 </style>
 </head>
 <body class="locked">
@@ -886,9 +895,9 @@ function pvRender(){pvAuto();pvTraer();const ventas=new Map();(AV?AV.L:[]).forEa
   $("aTbl").innerHTML=`<thead><tr><th>Proveedor / punto de venta</th><th>Teléfono</th><th>Página web</th><th class="n">Compras</th><th class="n">Total comprado</th><th class="n">Ganancia</th><th>Contactar</th><th class="xdc">Eliminar</th></tr></thead><tbody>
     <tr class="nueva"><td><input class="xc" data-pn="nuevo" placeholder="Nuevo proveedor…"></td><td><input class="xc" data-pt="nuevo" placeholder="8888-8888"></td><td><input class="xc" data-pw="nuevo" placeholder="www.tienda.com"></td><td colspan="5"><button type="button" class="btn main small" id="pvAdd">➕ Agregar proveedor</button></td></tr>
     ${l.map(p=>{const k=aNorm(p.n),o=ventas.get(k)||{n:0,c:0,g:0},i=PV.indexOf(p);return`<tr><td><input class="xc b" data-pn="${i}" value="${esc(p.n)}"></td><td><input class="xc" data-pt="${i}" value="${esc(p.tel)}" placeholder="—"></td><td><input class="xc" data-pw="${i}" value="${esc(p.web)}" placeholder="—"></td><td class="n">${o.n}</td><td class="n">${money(o.c)}</td><td class="n">${money(o.g)}</td><td>${pvLink(p.n)}</td><td class="xdc"><button type="button" class="xdel" data-pdel="${i}" title="Eliminar proveedor" aria-label="Eliminar proveedor">${XDEL}</button></td></tr>`}).join("")}</tbody>`;
-  $("aTbl").classList.remove("xgrid");$("aBulk").hidden=true}
+  $("aTbl").classList.remove("xgrid","xart");$("aBulk").hidden=true}
 // ===== Ventas escritas en fila, como en Excel =====
-const XCOLS=[["cl","Cliente","text","dlCl"],["a","Artículo","text","dlA"],["f","Fecha de compra","date"],["c","Compra","num"],["p","Precio dado","num"],["g","Ganancia","calc"],["dd","Días desde la compra","calc"],["lim","Tiempo para pagar","sel",["","15 DÍAS","1 MES","2 MESES","3 MESES","6 MESES","1 AÑO","2 AÑOS"]],["ft","Fecha límite","calc"],["fl","Días para pagar","calc"],["al2","Alerta","calc"],["pv","Proveedor","text","dlPv"],["tel","Tel. / página proveedor","text"],["fac","Factura","text"],["rev","Revendedor","text","dlRev"]];
+const XCOLS=[["cl","Cliente","text","dlCl"],["a","Artículo","text","dlA"],["c","Compra","num"],["p","Precio dado","num"],["fac","Factura","text"],["pv","Proveedor","text","dlPv"],["tel","Tel. / página proveedor","text"],["g","Ganancia","calc"],["f","Fecha de compra","date"],["dd","Días desde la compra","calc"],["lim","Tiempo para pagar","sel",["","15 DÍAS","1 MES","2 MESES","3 MESES","6 MESES","1 AÑO","2 AÑOS"]],["ft","Fecha límite","calc"],["fl","Días para pagar","calc"],["al2","Alerta","calc"],["rev","Revendedor","text","dlRev"]];
 // ---- contar días
 const aDiasEntre=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
 function aDias(v){const h=aHoy();v.dd=v.f?aDiasEntre(v.f,h):null;v.fl=(v.ft&&(+v.s||0)>0)?aDiasEntre(h,v.ft):null;return v}
@@ -946,22 +955,27 @@ $("aFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)
   catch(err){toast("No se pudo leer el Excel. Revise su internet e intente otra vez.")}finally{b.disabled=false;b.textContent=lbl}};
 function aFiltrar(){const d1=$("aD1").value,d2=$("aD2").value,q=aNorm($("aQ").value),mes=$("aMes").value,pv=$("aProv").value,oc=$("aOcul").checked;
   return AV.L.filter(v=>(!oc||!aNoProd(v.a))&&(!mes||String(v.f||"").slice(0,7)===mes)&&(!d1||(v.f&&v.f>=d1))&&(!d2||(v.f&&v.f<=d2))&&(!pv||v.pv===pv)&&(!q||aNorm([v.a,v.cl,v.pv,v.fac,v.rev,v.tel].join(" ")).includes(q)))}
-function aArts(L){const g=new Map();L.forEach(v=>{const k=aNorm(v.a);let o=g.get(k);if(!o){o={k,n:aTitulo(v.a),veces:0,c:0,p:0,gan:0,f:"",pv:""};g.set(k,o)}
+function aArts(L){const g=new Map();L.forEach(v=>{const k=aNorm(v.a);let o=g.get(k);if(!o){o={k,n:aTitulo(v.a),veces:0,c:0,p:0,gan:0,f:"",pv:"",cls:new Set()};g.set(k,o)}if(v.cl)o.cls.add(String(v.cl).trim());
     o.veces++;o.gan+=v.g;if(!o.f||v.f>=o.f){o.f=v.f;if(v.c)o.c=v.c;if(v.p)o.p=v.p;if(v.pv)o.pv=v.pv}else{if(!o.c&&v.c)o.c=v.c;if(!o.p&&v.p)o.p=v.p;if(!o.pv&&v.pv)o.pv=v.pv}});return[...g.values()]}
 function aOrdenar(l,num){const{k,d}=aOrd;return l.sort((a,b)=>{const x=a[k],y=b[k];return(typeof x==="number"?x-y:String(x||"").localeCompare(String(y||""),"es"))*d})}
 const aTh=(k,t,n)=>`<th class="${n?"n ":""}ord" data-ord="${k}">${t}${aOrd.k===k?(aOrd.d>0?" ▲":" ▼"):""}</th>`;
+const AFK="dalacell-ventas-filtros";
+function aFilGuardar(){try{localStorage.setItem(AFK,JSON.stringify({q:$("aQ").value,d1:$("aD1").value,d2:$("aD2").value,mes:$("aMes").value,pv:$("aProv").value,vista:aVista}))}catch(_){}}
+(function(){try{const f=JSON.parse(localStorage.getItem(AFK)||"null");if(!f)return;$("aQ").value=f.q||"";$("aD1").value=f.d1||"";$("aD2").value=f.d2||"";if(f.vista)aVista=f.vista;window._aFilMes=f.mes;window._aFilPv=f.pv}catch(_){}})();
 function aRender(){
   if(!$("vF").value)$("vF").value=aHoy();
   if(!AV){$("aBody").hidden=false;$("aXls").hidden=true;$("aK").innerHTML="";$("aTbl").innerHTML='<tbody><tr><td class="inote">Cargue su Excel o agregue la primera venta con el formulario de arriba.</td></tr></tbody>';return}
   AV.L.forEach((v,k)=>{if(!v.id)v.id="x"+k;aCalc(v)});pvAuto();pvTraer();vListas();
   $("aBody").hidden=false;$("aXls").hidden=false;
   $("aInfo").innerHTML=`📄 <b>${esc(AV.archivo)}</b> · hoja “${esc(AV.hoja)}” · ${AV.L.length} ventas · leído ${new Date(AV.fecha).toLocaleString("es-CR")}. <b>Solo en este aparato</b>: clientes, costos y ganancias no se suben a internet.`;
-  const meses=[...new Set(AV.L.map(v=>v.f.slice(0,7)).filter(Boolean))].sort().reverse(),pm=$("aMes").value;
+  if(window._aFilMes!==undefined){$("aMes").innerHTML=`<option>${esc(window._aFilMes)}</option>`;$("aMes").value=window._aFilMes;delete window._aFilMes}
+  if(window._aFilPv!==undefined){$("aProv").innerHTML=`<option>${esc(window._aFilPv)}</option>`;$("aProv").value=window._aFilPv;delete window._aFilPv}
+  const meses=[...new Set(AV.L.map(v=>(v.f||"").slice(0,7)).filter(Boolean))].sort().reverse(),pm=$("aMes").value;
   $("aMes").innerHTML=`<option value="">Todos los meses</option>`+meses.map(m=>`<option value="${m}" ${m===pm?"selected":""}>${new Date(m+"-02").toLocaleDateString("es-CR",{month:"long",year:"numeric"})}</option>`).join("");
   const provs=[...new Set(AV.L.map(v=>v.pv).filter(Boolean))].sort(),pp=$("aProv").value;
   $("aProv").innerHTML=`<option value="">Todos los proveedores</option>`+provs.map(p=>`<option ${p===pp?"selected":""}>${esc(p)}</option>`).join("");
   document.querySelectorAll(".aseg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.av===aVista));$("aNoCatL").hidden=aVista!=="arts";
-  const L=aFiltrar(),tc=L.reduce((a,v)=>a+v.c,0),tp=L.reduce((a,v)=>a+v.p,0),tg=L.reduce((a,v)=>a+v.g,0),enc=aEnCat();
+  aFilGuardar();const L=aFiltrar(),tc=L.reduce((a,v)=>a+v.c,0),tp=L.reduce((a,v)=>a+v.p,0),tg=L.reduce((a,v)=>a+v.g,0),enc=aEnCat();
   const arts=aArts(L);
   $("aK").innerHTML=`<div><span>Ventas</span><b>${L.length}</b><small>${arts.length} artículos distintos</small></div><div><span>Compra (costo)</span><b>${money(tc)}</b></div><div><span>Precio dado</span><b>${money(tp)}</b></div><div class="hi"><span>Ganancia</span><b>${money(tg)}</b><small>${tp?Math.round(tg/tp*100):0}% de margen</small></div><div><span>En el catálogo</span><b>${arts.filter(a=>enc.has(a.k)).length} / ${arts.length}</b><small>artículos ya publicados o guardados</small></div>`;
   const cats=[...new Set([...C.map(c=>c.cat),...CATG.map(x=>x[1]),"Otros"])];
@@ -969,12 +983,12 @@ function aRender(){
   if(aVista==="arts"){
     let l=arts;if($("aNoCat").checked)l=l.filter(a=>!enc.has(a.k));l=aOrdenar(l);
     $("aBCat").innerHTML=`<option value="">Categoría sugerida</option>`+cats.map(c=>`<option>${esc(c)}</option>`).join("");
-    $("aTbl").innerHTML=`<thead><tr><th><input type="checkbox" id="aAll" aria-label="Seleccionar todos"></th>${aTh("n","Artículo")}${aTh("veces","Vendido",1)}${aTh("c","Costo",1)}${aTh("p","Precio dado",1)}${aTh("gan","Ganancia total",1)}${aTh("pv","Proveedor")}${aTh("f","Última venta")}<th>Catálogo</th><th>Categoría</th><th class="n">Precio en tienda</th><th></th></tr></thead><tbody>${l.map(a=>{const en=enc.get(a.k);return`<tr class="${en?"ya":""}"><td>${en?"":`<input type="checkbox" data-asel="${esc(a.k)}" ${aSel.has(a.k)?"checked":""}>`}</td><td><input class="iin" data-anom="${esc(a.k)}" value="${esc(a.n)}" aria-label="Nombre para el catálogo"></td><td class="n">${a.veces}×</td><td class="n">${money(a.c)}</td><td class="n">${money(a.p)}</td><td class="n">${money(a.gan)}</td><td>${esc(a.pv)}</td><td>${a.f?fechaC(a.f):"—"}</td><td>${en?`<span class="ist ok">✓ ${esc(en)}</span>`:`<span class="ist nc">No está</span>`}</td><td>${en?"":`<select class="icat" data-acat="${esc(a.k)}">${cats.map(c=>`<option ${c===aCatDe(a.n)?"selected":""}>${esc(c)}</option>`).join("")}</select>`}</td><td class="n">${en?"":`<input class="ipr" type="number" min="0" step="100" data-apr="${esc(a.k)}" value="${a.p||""}" placeholder="₡">`}</td><td>${en?"":`<button type="button" class="btn main small" data-aadd="${esc(a.k)}">➕ Agregar</button>`}</td></tr>`}).join("")||`<tr><td colspan="12" class="inote">Nada coincide.</td></tr>`}</tbody>`;
+    $("aTbl").innerHTML=`<thead><tr><th><input type="checkbox" id="aAll" aria-label="Seleccionar todos"></th><th class="fa1">Clientes</th>${aTh("n","Artículo").replace('<th class="','<th class="fa2 ')}${aTh("c","Compra",1)}${aTh("p","Precio dado",1)}${aTh("pv","Proveedor")}${aTh("veces","Vendido",1)}${aTh("gan","Ganancia total",1)}${aTh("f","Última venta")}<th>Catálogo</th><th>Categoría</th><th class="n">Precio en tienda</th><th></th></tr></thead><tbody>${l.map(a=>{const en=enc.get(a.k);return`<tr class="${en?"ya":""}"><td>${en?"":`<input type="checkbox" data-asel="${esc(a.k)}" ${aSel.has(a.k)?"checked":""}>`}</td><td class="acl fa1">${[...a.cls].slice(0,4).map(esc).join(", ")}${a.cls.size>4?` <small>+${a.cls.size-4}</small>`:""}</td><td class="fa2"><input class="iin" data-anom="${esc(a.k)}" value="${esc(a.n)}" aria-label="Nombre para el catálogo"></td><td class="n">${money(a.c)}</td><td class="n">${money(a.p)}</td><td>${esc(a.pv)}</td><td class="n">${a.veces}×</td><td class="n">${money(a.gan)}</td><td>${a.f?fechaC(a.f):"—"}</td><td>${en?`<span class="ist ok">✓ ${esc(en)}</span>`:`<span class="ist nc">No está</span>`}</td><td>${en?"":`<select class="icat" data-acat="${esc(a.k)}">${cats.map(c=>`<option ${c===aCatDe(a.n)?"selected":""}>${esc(c)}</option>`).join("")}</select>`}</td><td class="n">${en?"":`<input class="ipr" type="number" min="0" step="100" data-apr="${esc(a.k)}" value="${a.p||""}" placeholder="₡">`}</td><td>${en?"":`<button type="button" class="btn main small" data-aadd="${esc(a.k)}">➕ Agregar</button>`}</td></tr>`}).join("")||`<tr><td colspan="13" class="inote">Nada coincide.</td></tr>`}</tbody>`;
   }else{
     const l=aOrdenar(L.map(v=>aDias(Object.assign({},v,{n:v.a}))));
-    $("aTbl").innerHTML=`<thead><tr>${XCOLS.map(([k,t,ty])=>aTh(k==="a"?"n":k,t,ty==="num"||k==="g")).join("")}<th class="xdc">Eliminar</th></tr></thead><tbody>${xFila(null)}${l.map(v=>xFila(v)).join("")}<tr class="tot"><td colspan="3" class="fx1">Total (${l.length} ventas)</td><td class="n">${money(tc)}</td><td class="n">${money(tp)}</td><td class="n">${money(tg)}</td><td colspan="10"></td></tr></tbody>`;
+    $("aTbl").innerHTML=`<thead><tr>${XCOLS.map(([k,t,ty])=>aTh(k==="a"?"n":k,t,ty==="num"||k==="g")).join("")}<th class="xdc">Eliminar</th></tr></thead><tbody>${xFila(null)}${l.map(v=>xFila(v)).join("")}<tr class="tot"><td colspan="2" class="fx1 ftot">Total (${l.length} ventas)</td><td class="n">${money(tc)}</td><td class="n">${money(tp)}</td><td colspan="3"></td><td class="n">${money(tg)}</td><td colspan="8"></td></tr></tbody>`;
   }
-  $("aTbl").classList.toggle("xgrid",aVista==="ventas");$("aBulk").hidden=aVista!=="arts"||!aSel.size;$("aSelN").textContent=aSel.size}
+  $("aTbl").classList.toggle("xgrid",aVista==="ventas");$("aTbl").classList.toggle("xart",aVista==="arts");$("aBulk").hidden=aVista!=="arts"||!aSel.size;$("aSelN").textContent=aSel.size}
 const fechaC=f=>{const[y,m,d]=f.split("-");return`${d}/${m}/${y}`};
 function aAgregar(k,cat,nom,precio){if(!C.some(c=>c.cat===cat))C.push({cat,items:[]});const ci=C.findIndex(c=>c.cat===cat);
   C[ci].items.unshift({id:newId(),n:nom,d:"",p:Math.max(0,parseInt(precio)||0),t:["nuevo"],ic:"chip"});aSel.delete(k)}
@@ -1298,5 +1312,7 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
   document.addEventListener("visibilitychange",function(){if(!document.hidden)revisar()});
 })();
 </script>
+<style id="nocopia">body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,a{-webkit-user-drag:none}</style>
+<script>/* No copiar ni compartir: sin menú de mantener presionado, sin copiar texto ni arrastrar */(function(){var ok=function(t){return t&&t.closest&&t.closest("input,textarea,[contenteditable]")};document.addEventListener("contextmenu",function(e){if(!ok(e.target))e.preventDefault()});document.addEventListener("copy",function(e){if(!ok(document.activeElement))e.preventDefault()});document.addEventListener("cut",function(e){if(!ok(document.activeElement))e.preventDefault()});document.addEventListener("dragstart",function(e){e.preventDefault()});document.addEventListener("selectstart",function(e){if(!ok(e.target))e.preventDefault()})})()</script>
 </body>
 </html>
