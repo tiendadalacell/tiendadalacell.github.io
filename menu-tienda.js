@@ -64,7 +64,7 @@
   var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
   var waSvg='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.6-.1 1.2z"/></svg>';
   var h=document.createElement("div");h.className="dlx";h.innerHTML='\
-<div class="dlx-top"><div class="dlx-w"><span class="izq">🚚 Envío gratis desde <b>'+money(T.envioGratisDesde||40000)+'</b> · Pagá en <b>abonos</b> · SINPE, efectivo o tarjeta</span><span class="r"><a href="acceder.html">👤 Mi cuenta</a><a href="cuenta.html">Mi saldo</a><a href="pedido.html">Hacer pedido</a><a class="tel" href="tel:'+esc(tel.replace(/\s/g,""))+'">📞 '+esc(tel)+'</a></span></div></div>\
+<div class="dlx-top"><div class="dlx-w"><span class="izq">🚚 Envío gratis desde <b>'+money(T.envioGratisDesde||40000)+'</b> · Pagá en <b>abonos</b> · SINPE, efectivo o tarjeta</span><span class="r"><a href="acceder.html">👤 Mi cuenta</a><a href="pedido.html">Hacer pedido</a><a class="tel" href="tel:'+esc(tel.replace(/\s/g,""))+'">📞 '+esc(tel)+'</a></span></div></div>\
 <div class="dlx-main"><div class="dlx-w">\
 <a class="dlx-logo" href="index.html" aria-label="Inicio"><b>D</b><span>'+esc(T.nombre||"DALACELL")+'<small>TIENDA</small></span></a>\
 <button type="button" class="dlx-catbtn" aria-expanded="false"><i>☰</i><span>Categorías</span></button>\

@@ -2,7 +2,7 @@
 <!-- © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados. Prohibida su copia, reproducción, distribución o modificación sin autorización escrita del titular. -->
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="index.html",V="14";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="index.html",V="15";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DALACELL</title>
@@ -237,7 +237,7 @@ footer a{color:var(--muted)}
         <a href="#credito">Abonos</a>
         <a href="#tienda">Tienda</a>
         <a href="pedido.html">Hacer pedido</a>
-        <a class="pill" href="cuenta.html">Mi cuenta</a>
+        <a class="pill" href="acceder.html">Mi cuenta</a>
       </div>
     </nav>
     <div class="hero-body">
@@ -261,7 +261,7 @@ footer a{color:var(--muted)}
         </div>
       </div>
       <div class="stage" id="stage" aria-label="Productos destacados">
-        <a class="bubble" href="cuenta.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span><b>¿Ya eres cliente?</b><small>Revisa tu saldo con tu código →</small></span></a>
+        <a class="bubble" href="acceder.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span><b>¿Ya eres cliente?</b><small>Entra a tu cuenta y mira tu saldo →</small></span></a>
       </div>
     </div>
   </div>
@@ -296,7 +296,7 @@ footer a{color:var(--muted)}
     <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><div><b>Envío gratis</b>En compras desde <span class="envioGratis">₡40,000</span></div></div>
     <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Garantía</b>12 meses en línea blanca</div></div>
     <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><div><b>Pagos</b>Efectivo, tarjeta y SINPE</div></div>
-    <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><div><b>Tu saldo en línea</b>Revísalo con tu código</div></div>
+    <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><div><b>Tu saldo en línea</b>Revísalo entrando a tu cuenta</div></div>
   </div>
 </div>
 
@@ -324,7 +324,7 @@ footer a{color:var(--muted)}
           </ol>
           <div class="ctas">
             <a class="btn hot" href="https://wa.me/50670477013?text=Hola%20DALACELL%2C%20quiero%20comprar%20en%20abonos" target="_blank" rel="noopener">Quiero comprar en abonos</a>
-            <a class="btn line" href="cuenta.html">Ver mi saldo</a>
+            <a class="btn line" href="acceder.html">Ver mi saldo</a>
           </div>
         </div>
         <div>
@@ -365,15 +365,15 @@ footer a{color:var(--muted)}
     <div class="wrap faq" style="max-width:780px">
       <div class="head"><div><div class="eyebrow">Dudas</div><h2>Preguntas frecuentes</h2></div></div>
       <details><summary>¿Cómo hago un pedido?</summary><p>Entra al catálogo, agrega los productos al carrito y toca "Enviar por WhatsApp". Te confirmamos existencia, precio final y hora de entrega.</p></details>
-      <details><summary>¿Puedo pagar en abonos?</summary><p>Sí. Escríbenos por WhatsApp con el producto que quieres y te decimos la prima y los abonos. Cada cliente recibe un código para ver su saldo en "Mi cuenta".</p></details>
-      <details><summary>¿Cómo veo mi saldo?</summary><p>Entra a <a href="cuenta.html">Mi cuenta</a> y escribe tu código personal. Ves tus compras, tus abonos y lo que te falta, y puedes guardarlo como imagen.</p></details>
+      <details><summary>¿Puedo pagar en abonos?</summary><p>Sí. Escríbenos por WhatsApp con el producto que quieres y te decimos la prima y los abonos. Al crear tu cuenta en "Mi cuenta" ves tu saldo cuando quieras.</p></details>
+      <details><summary>¿Cómo veo mi saldo?</summary><p>Entra a <a href="acceder.html">Mi cuenta</a> con tu correo o teléfono. Ahí ves tus compras, tus abonos y lo que te falta.</p></details>
       <details><summary>¿Cómo hago un pedido especial?</summary><p>Entra a <a href="pedido.html">Hacer un pedido</a>, escribe tu nombre y lo que necesitas y, si quieres, agrega una foto. Te llega un número de pedido y lo envías por WhatsApp.</p></details>
       <details><summary>¿Cuánto cuesta el envío?</summary><p><span class="envioCosto">₡2,500</span> dentro del área metropolitana. Es gratis en compras desde <span class="envioGratis">₡40,000</span>.</p></details>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="y"></span> <span class="brandName">DALACELL</span></span><span><a href="cuenta.html">Mi cuenta</a> · <a href="pedido.html">Hacer un pedido</a> · Precios en colones, IVA incluido. Sujetos a existencia.</span></div></footer>
+<footer><div class="wrap"><span>© <span id="y"></span> <span class="brandName">DALACELL</span></span><span><a href="acceder.html">Mi cuenta</a> · <a href="pedido.html">Hacer un pedido</a> · Precios en colones, IVA incluido. Sujetos a existencia.</span></div></footer>
 <a class="wa-float" href="https://wa.me/50670477013" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
 
 <script src="iconos.js"></script>
