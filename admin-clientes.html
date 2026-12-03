@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="29";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="31";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -170,6 +170,14 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .coit .top{display:flex;justify-content:space-between;gap:8px}.coit .meta{color:var(--muted,#777);font-size:.82rem}.cotipo{font-weight:800}
 .coest{font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;background:#eef2f7;height:fit-content;white-space:nowrap}.coest.nuevo{background:#e0edff;color:#0b4fb3}.coest.listo{background:#dcf5e3;color:#146c2e}.coest.respondido{background:#fff4d6;color:#7a5a00}
 .cogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}.cogrid span{display:block;font-size:.75rem;color:var(--muted,#777);text-transform:uppercase}
+.clvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.clv{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.clv h3{margin:0;font:800 1.05rem var(--display);display:flex;align-items:center;gap:8px}.clv h3 small{font:600 .78rem Inter,system-ui;color:var(--muted);margin-left:auto}
+.clv p{margin:0;color:var(--muted);font-size:.9rem}.clv .row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;flex-wrap:wrap}
+.clv .row b{flex:1;min-width:120px}.clv .row small{display:block;color:var(--muted);font-weight:500}.clv .row .lk{font-size:.78rem;background:#eef2f7;border-radius:999px;padding:2px 8px;color:var(--muted)}
+.clv form{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:end}.clv form input{padding:9px 10px}@media(max-width:640px){.clv form{grid-template-columns:1fr}}
+.clv .acts{display:flex;gap:6px;flex-wrap:wrap}.pdmres{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 12px}.pdmres>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.pdmres b{font:800 1rem var(--display)}.pdmres small{display:block;color:var(--muted)}
+.pdmen{background:#fff7e0;border:1px solid #f1dc9c;border-radius:12px;padding:8px 10px;font-size:.9rem}.pdmen.ok{background:#e9f8ee;border-color:#b5e3c3}.pdmen .cofotos{margin-top:6px}.pdmen .cofotos img{width:72px;height:72px}
 .cofotos{display:flex;gap:8px;flex-wrap:wrap}.cofotos img{width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#f3f5f8}
 .comsgs{display:flex;flex-direction:column;gap:6px}.comsgs div{background:#f3f5f8;border-radius:12px;padding:8px 10px;max-width:85%;white-space:pre-wrap}.comsgs div.yo{background:#e0edff;align-self:flex-end}.comsgs small{display:block;color:var(--muted,#777);font-size:.72rem}
 .coresp textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px;font:inherit;background:var(--bg)}.coresp .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
@@ -481,7 +489,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
     </div>
    </div></div>
    <div class="wrap tabrow">
-    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="admin.html">📦 Productos</a><a href="admin.html#inventario">🗃️ Inventario</a><a href="#clientes" id="tabCli" aria-current="page">👥 Clientes</a><a href="#pagos" id="tabPag">💰 Pagos</a><a href="#cobros" id="tabCob">📒 Cobros</a><a href="#pedidos" id="tabPed">🛒 Pedidos</a></nav>
+    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="admin.html">📦 Productos</a><a href="admin.html#inventario">🗃️ Inventario</a><a href="#clientes" id="tabCli" aria-current="page">👥 Clientes</a><a href="#pagos" id="tabPag">💰 Pagos</a><a href="#cobros" id="tabCob">📒 Cobros</a><a href="#pedidos" id="tabPed">🛒 Pedidos</a><a href="#claves" id="tabClv">🔐 Claves</a></nav>
    </div>
    <div class="wrap actrow">
     <button class="btn act" id="abn">💰 Abonos recibidos</button>
@@ -535,8 +543,9 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
     <div class="pk" id="pdK"></div>
     <div class="panel cf" style="grid-template-columns:1fr 1.4fr">
       <div><label for="pdQ">Buscar</label><input id="pdQ" type="search" placeholder="Nombre, teléfono, número de pedido o producto" autocomplete="off"></div>
-      <div><label>Mostrar</label><div class="pchips" id="pdEst"><button data-e="pendiente" aria-pressed="true">🕓 Pendientes</button><button data-e="entregado">📦 Entregados</button><button data-e="completado">✅ Completados</button><button data-e="">Todos</button></div></div>
+      <div><label>Mostrar</label><div class="pchips" id="pdEst"><button data-e="pendiente" aria-pressed="true">🕓 Pendientes</button><button data-e="entregado">📦 Entregados</button><button data-e="completado">✅ Completados</button><button data-e="men">🛵 Mensajeros</button><button data-e="">Todos</button></div></div>
     </div>
+    <div id="pdMRes" class="pdmres" hidden></div>
     <div id="pdList" class="pdl"></div>
     <div class="panel" id="coBox" style="margin-top:18px">
       <div class="ctop" style="margin:0 0 10px"><h3 style="margin:0;font:800 1.2rem var(--display)">👥 Pedidos y consultas de colaboradores</h3><div class="btns" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost small" id="coAct">🔄 Actualizar</button><button type="button" class="btn main small" id="coGest">⚙️ Colaboradores</button></div></div>
@@ -544,6 +553,12 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
       <div class="pchips" id="coEst"><button data-e="abonos">💵 Abonos <small></small></button><button data-e="nuevo" aria-pressed="true">🆕 Nuevos <small></small></button><button data-e="respondido">💬 Respondidos <small></small></button><button data-e="listo">✅ Resueltos <small></small></button><button data-e="">Todos <small></small></button></div>
       <div id="coList"></div>
     </div>
+  </div>
+
+  <div class="wrap pagos" id="claves" hidden>
+    <div class="ctop"><h2 class="ptit">🔐 Contraseñas y accesos</h2></div>
+    <p class="muted" style="margin:-6px 0 14px">Todas las claves del programa, separadas por lugar. Desde aquí las cambia, agrega o quita.</p>
+    <div id="clvBox" class="clvg"></div>
   </div>
 
   <div class="wrap pagos" id="cobros" hidden>
@@ -734,7 +749,10 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
   <p class="muted">Pega el mensaje de WhatsApp del pedido. Los datos se llenan solos. Agrega la foto que te mandó el cliente.</p>
   <textarea id="pdMsg" placeholder="Pega aquí el mensaje del pedido…" style="min-height:80px"></textarea>
   <div class="lgrid"><div><label for="pdNum">N.º de pedido</label><input id="pdNum"></div><div><label for="pdN">Nombre</label><input id="pdN"></div><div><label for="pdT">WhatsApp</label><input id="pdT" inputmode="tel"></div></div>
+  <div><label for="pdCli">Cliente de su lista (opcional)</label><input id="pdCli" list="pdCliL" placeholder="Escriba el nombre y tóquelo en la lista…" autocomplete="off"><datalist id="pdCliL"></datalist></div>
   <div><label for="pdD">Descripción</label><textarea id="pdD" style="min-height:70px"></textarea></div>
+  <div class="lgrid"><div><label for="pdMonto">Monto a cobrar (₡)</label><input id="pdMonto" type="number" min="0" step="1" inputmode="numeric"></div><div style="grid-column:span 2"><label for="pdDir">Dirección de entrega</label><input id="pdDir" placeholder="Ej. San José, frente al parque, casa verde"></div></div>
+  <div><label for="pdMen">🛵 Mensajero</label><select id="pdMen"></select></div>
   <div class="pdfoto"><label class="btn ghost small" style="margin:0;text-transform:none;letter-spacing:0;font-size:.88rem;color:var(--ink)">📷 Agregar foto<input type="file" id="pdFile" accept="image/*" hidden></label><img id="pdImg" alt="" hidden><button class="btn danger small" id="pdFotoDel" hidden>Quitar foto</button></div>
   <p class="link" id="pdMatch" hidden></p>
   <p class="err" id="pdErr" hidden></p>
@@ -2127,7 +2145,7 @@ $("bkRest").onclick=async e=>{bkErr("");const b=e.currentTarget;const t=$("bkPas
   catch(_){bkErr("No se pudo abrir el respaldo con tu contraseña.")}};
 
 // --- Pedidos: los registras desde el WhatsApp del cliente y marcas cuando se entregan o completan
-let pdEst="pendiente",pdFoto="",pdEdit=null;
+let pdEst="pendiente",pdFoto="",pdEdit=null,pdCliMap=new Map(),pdCliCode="";
 const EP={pendiente:"🕓 Pendiente",entregado:"📦 Entregado",completado:"✅ Completado"};
 const cuentasDe=(code,tel)=>DB.clientes.filter(c=>(code&&norm(c.code)===norm(code))||(tel&&c.tel&&mismoTel(c.tel,tel)));
 $("pdEst").onclick=e=>{const b=e.target.closest("button");if(!b)return;pdEst=b.dataset.e;document.querySelectorAll("#pdEst button").forEach(x=>x.setAttribute("aria-pressed",x===b));pdRender()};
@@ -2138,19 +2156,54 @@ function pdRender(){
   const all=DB.pedidos||[],c=k=>all.filter(p=>p.est===k).length;
   $("pdK").innerHTML=`<div class="hi"><span>🕓 Pendientes</span><b>${c("pendiente")}</b><small>por entregar</small></div><div><span>📦 Entregados</span><b>${c("entregado")}</b><small>falta completar</small></div><div><span>✅ Completados</span><b>${c("completado")}</b><small>terminados</small></div><div><span>Total</span><b>${all.length}</b><small>pedidos registrados</small></div>`;
   const q=$("pdQ").value.trim().toLowerCase();
-  const l=all.filter(p=>(!pdEst||p.est===pdEst)&&(!q||[p.num,p.n,p.tel,p.d,p.code].join(" ").toLowerCase().includes(q))).sort((a,b)=>String(b.f).localeCompare(String(a.f))||String(b.num).localeCompare(String(a.num)));
+  pdMenRes(all);
+  const l=all.filter(p=>(!pdEst||(pdEst==="men"?!!p.men:p.est===pdEst))&&(!q||[p.num,p.n,p.tel,p.d,p.code].join(" ").toLowerCase().includes(q))).sort((a,b)=>String(b.f).localeCompare(String(a.f))||String(b.num).localeCompare(String(a.num)));
   $("pdList").innerHTML=l.length?l.map(p=>{const t=tels8(p.tel)[0],ctas=cuentasDe(p.code,p.tel);return`<article class="pd ${p.est}"><div class="top"><div><div class="num">${esc(p.num)}</div><div class="meta">Recibido el ${fLarga(p.f)}${p.fe?` · entregado ${fLarga(p.fe)}`:""}${p.fc?` · completado ${fLarga(p.fc)}`:""}</div></div><span class="pest ${p.est}">${EP[p.est]}</span></div>
     <div class="who"><b>${esc(p.n||"Sin nombre")}</b><span>${t?"WhatsApp "+t.slice(0,4)+"-"+t.slice(4):"Sin número"}${ctas.length?` · 🔗 ${ctas.length} cuenta${ctas.length===1?"":"s"}`:""}</span></div>
     ${p.foto?`<img src="${p.foto}" alt="Foto del pedido ${esc(p.num)}" data-zoom="1">`:""}
-    <div class="desc">${esc(p.d)}</div>${p.cta?`<div class="meta">💳 Cargado a <b>${esc((DB.clientes.find(c=>c.id===p.cta)||{}).n||"cuenta borrada")}</b> por ${money(p.monto||0)}</div>`:""}
-    <div class="acts">${p.est==="pendiente"?`<button class="btn ok small" data-pe="${p.id}" data-a="entregado">📦 Marcar entregado</button>`:""}${p.est!=="completado"?`<button class="btn main small" data-pe="${p.id}" data-a="completado">✅ Completar</button>`:`<button class="btn ghost small" data-pe="${p.id}" data-a="pendiente">↩ Volver a pendiente</button>`}${t?`<a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(p.est==="pendiente"?`Hola ${String(p.n||"").split(" ")[0]}, recibimos tu pedido ${p.num} en DALACELL. Te avisamos cuando esté listo.`:p.est==="entregado"?`Hola ${String(p.n||"").split(" ")[0]}, tu pedido ${p.num} de DALACELL fue entregado. ¡Gracias por tu compra!`:`Hola ${String(p.n||"").split(" ")[0]}, tu pedido ${p.num} de DALACELL está completado. ¡Gracias!`)}">💬 WhatsApp</a>`:""}<button class="btn ghost small" data-pe="${p.id}" data-a="cargar">💳 ${p.cta?"Cargado":"Cargar a cuenta"}</button><button class="btn ghost small" data-pe="${p.id}" data-a="editar">✏️</button><button class="btn danger small" data-pe="${p.id}" data-a="borrar">🗑</button></div></article>`}).join(""):`<div class="panel"><p class="muted">${all.length?"No hay pedidos con este filtro.":"Todavía no hay pedidos. Cuando un cliente te mande uno por WhatsApp, toca <b>+ Registrar pedido</b> y pega su mensaje."}</p></div>`;
+    <div class="desc">${esc(p.d)}</div>${p.monto&&!p.cta?`<div class="meta">💰 Cobrar: <b>${money(p.monto)}</b></div>`:""}${p.dir?`<div class="meta">📍 ${esc(p.dir)}</div>`:""}${pdMenHTML(p)}${p.cta?`<div class="meta">💳 Cargado a <b>${esc((DB.clientes.find(c=>c.id===p.cta)||{}).n||"cuenta borrada")}</b> por ${money(p.monto||0)}</div>`:""}
+    <div class="acts">${p.est==="pendiente"?`<button class="btn ok small" data-pe="${p.id}" data-a="entregado">📦 Marcar entregado</button>`:""}${p.est!=="completado"?`<button class="btn main small" data-pe="${p.id}" data-a="completado">✅ Completar</button>`:`<button class="btn ghost small" data-pe="${p.id}" data-a="pendiente">↩ Volver a pendiente</button>`}${t?`<a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(p.est==="pendiente"?`Hola ${String(p.n||"").split(" ")[0]}, recibimos tu pedido ${p.num} en DALACELL. Te avisamos cuando esté listo.`:p.est==="entregado"?`Hola ${String(p.n||"").split(" ")[0]}, tu pedido ${p.num} de DALACELL fue entregado. ¡Gracias por tu compra!`:`Hola ${String(p.n||"").split(" ")[0]}, tu pedido ${p.num} de DALACELL está completado. ¡Gracias!`)}">💬 WhatsApp</a>`:""}${pdMenBtns(p)}<button class="btn ghost small" data-pe="${p.id}" data-a="cargar">💳 ${p.cta?"Cargado":"Cargar a cuenta"}</button><button class="btn ghost small" data-pe="${p.id}" data-a="editar">✏️</button><button class="btn danger small" data-pe="${p.id}" data-a="borrar">🗑</button></div></article>`}).join(""):`<div class="panel"><p class="muted">${all.length?"No hay pedidos con este filtro.":"Todavía no hay pedidos. Cuando un cliente te mande uno por WhatsApp, toca <b>+ Registrar pedido</b> y pega su mensaje."}</p></div>`;
+  pdFotosCargar();
 }
+function pdFotosCargar(){$("pdList").querySelectorAll("img[data-cof]").forEach(async im=>{const[id,f]=im.dataset.cof.split("|");const c=coLista().find(x=>x.id===id);if(!c||!coTok())return;try{im.src=await COLAB.verFoto(id,await coKey(c),coTok(),f)}catch(_){im.alt="No se pudo cargar"}})}
+const FPI={Efectivo:"💵",SINPE:"📱",Transferencia:"🏦","Ya pagado":"✅"};
+function pdMenHTML(p){if(!p.men)return"";const c=coLista().find(x=>x.id===p.men),m=p.ment,n=c?c.n:"mensajero borrado";
+  if(!m)return`<div class="pdmen">🛵 Mensajero: <b>${esc(n)}</b> · todavía no se le ha enviado</div>`;
+  if(m.est!=="entregado")return`<div class="pdmen">🛵 <b>${esc(n)}</b> · 📤 enviado ${coFH(m.fs)} · 🕓 en camino</div>`;
+  return`<div class="pdmen ok">🛵 <b>${esc(n)}</b> · ✅ entregado ${coFH(m.fe)}<br>${FPI[m.fp]||""} Pagó <b>${esc(m.fp||"")}</b>${m.fp!=="Ya pagado"?` · cobró <b>${money(m.cob)}</b>`:""}${m.nota?`<br>📝 ${esc(m.nota)}`:""}${p.abAp?`<br>💵 Pasado a la cuenta de <b>${esc(p.abAp.n)}</b>`:""}${(m.fotos||[]).length?`<div class="cofotos">${m.fotos.map(f=>`<img alt="Foto de la entrega" data-zoom="1" data-cof="${esc(m.cid)}|${esc(f)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`).join("")}</div>`:""}</div>`}
+function pdMenBtns(p){let h="";if(p.men&&(!p.ment||p.ment.est!=="entregado"))h+=`<button class="btn ok small" data-pe="${p.id}" data-a="mensajero">🛵 ${p.ment?"Reenviar":"Enviar"} al mensajero</button>`;
+  if(p.ment&&p.ment.est==="entregado"&&p.ment.fp!=="Ya pagado"&&p.ment.cob>0&&!p.abAp)h+=`<button class="btn main small" data-pe="${p.id}" data-a="abono">💵 Pasar ${money(p.ment.cob)} a la cuenta</button>`;return h}
+async function pdMandar(p,b){const c=coLista().find(x=>x.id===p.men);if(!c){toast("Elija el mensajero con ✏️");return}
+  if(!coTok()){toast("Primero conecte GitHub con el botón 💾 Guardar");return}
+  const t=tels8(c.tel)[0],tp=tels8(p.tel)[0];
+  const txt=`🛵 Pedido ${p.num} para entregar\nCliente: ${p.n}${tp?" · "+tp.slice(0,4)+"-"+tp.slice(4):""}\n${p.dir?"Dirección: "+p.dir+"\n":""}Artículos: ${p.d||"(ver foto)"}\nCobrar: ${p.monto?money(p.monto):"—"}\n\nCuando lo entregue, márquelo aquí:\n${SITE}/colaborador.html#entregas`;
+  if(t)window.open("https://wa.me/506"+t+"?text="+encodeURIComponent(txt),"_blank","noopener");
+  b.disabled=true;b.textContent="Enviando…";
+  try{const K=await coKey(c),ahora=new Date().toISOString(),iid="e-"+p.id;
+    if(p.ment&&p.ment.cid&&p.ment.cid!==c.id){const o=coLista().find(x=>x.id===p.ment.cid);if(o)try{await COLAB.cambiar(o.id,await coKey(o),coTok(),d=>{d.items=d.items.filter(x=>x.id!==iid)},"Pedido pasado a otro mensajero")}catch(_){}}
+    let fotosP=null;if(p.foto&&!(p.ment&&p.ment.cid===c.id&&p.ment.fotoP)){try{fotosP=[await COLAB.subirFoto(c.id,K,coTok(),p.foto)]}catch(_){}}
+    await COLAB.cambiar(c.id,K,coTok(),d=>{let it=d.items.find(x=>x.id===iid);const base={tipo:"entrega",pid:p.id,ped:p.num,cn:p.n,tel:p.tel||"",dir:p.dir||"",d:p.d||"",monto:p.monto||0,u:ahora};if(fotosP)base.fotosP=fotosP;
+      if(it)Object.assign(it,base);else d.items.push({id:iid,f:ahora,est:"asignado",fotos:[],msgs:[],...base})},`Pedido ${p.num} para ${c.n}`);
+    p.ment={cid:c.id,est:"asignado",fs:ahora,fotoP:!!(fotosP||(p.ment&&p.ment.fotoP))};saveDraft();pdRender();toast(`🛵 Pedido ${p.num} enviado a ${c.n}`+(t?"":". No tiene WhatsApp guardado: avísele usted."))}
+  catch(err){toast(err.txt||"No se pudo enviar. Revise el internet.");b.disabled=false;b.textContent="🛵 Enviar al mensajero"}}
+function pdAbono(p){const m=p.ment;if(!m)return;let c=p.cta&&DB.clientes.find(x=>x.id===p.cta);if(!c)c=cuentasDe(p.code,p.tel)[0];
+  if(!c){toast("Este cliente no tiene cuenta. Use 💳 Cargar a cuenta primero.");return}
+  const men=(coLista().find(x=>x.id===m.cid)||{}).n||"mensajero";
+  if(!confirm(`¿Pasar el pago de ${money(m.cob)} (${m.fp}) a la cuenta de ${c.n}?`))return;
+  c.abonos.push({f:isoD(m.fe?new Date(m.fe):new Date()),m:m.cob,d:"",ni:`Entrega del pedido ${p.num} · cobró ${men}`,fp:m.fp});c.abonos.sort((q,r)=>String(q.f).localeCompare(String(r.f)));
+  p.abAp={n:c.n,f:new Date().toISOString()};saveDraft();try{renderList()}catch(_){}pdRender();toast(`💵 Abono de ${money(m.cob)} pasado a ${c.n}. Recuerde publicar.`)}
+function pdSyncEnt(){let ch=0;for(const x of coItems){const it=x.it;if(!it||it.tipo!=="entrega")continue;const p=(DB.pedidos||[]).find(y=>y.id===it.pid);if(!p)continue;
+  const m={cid:x.c.id,est:it.est,fs:(p.ment&&p.ment.fs)||it.f,fotoP:!!(p.ment&&p.ment.fotoP)};if(it.est==="entregado")Object.assign(m,{fe:it.fe,fp:it.fp,cob:it.cob||0,nota:it.nota||"",fotos:it.fotos||[]});
+  if(JSON.stringify(m)!==JSON.stringify(p.ment)){p.ment=m;ch=1;if(it.est==="entregado"&&p.est==="pendiente"){p.est="entregado";p.fe=isoD(new Date(it.fe))}}}
+  if(ch){saveDraft();pdRender();toast("🛵 Hay entregas nuevas de los mensajeros")}}
 $("pdList").onclick=e=>{
   const z=e.target.closest("[data-zoom]");if(z){$("pdZoom").src=z.src;$("pdZoom").hidden=$("pdZoomBg").hidden=false;return}
   const b=e.target.closest("[data-pe]");if(!b)return;const p=(DB.pedidos||[]).find(x=>x.id===b.dataset.pe);if(!p)return;const a=b.dataset.a;
   if(a==="borrar"){if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Borrar?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑"}},3000);return}DB.pedidos=DB.pedidos.filter(x=>x!==p);saveDraft();pdRender();toast("Pedido borrado");return}
   if(a==="editar"){pdAbrir(p);return}
   if(a==="cargar"){cgAbrir(p);return}
+  if(a==="mensajero"){pdMandar(p,b);return}
+  if(a==="abono"){pdAbono(p);return}
   p.est=a;if(a==="entregado")p.fe=isoD(new Date());if(a==="completado"){p.fc=isoD(new Date());if(!p.fe)p.fe=p.fc}if(a==="pendiente"){delete p.fe;delete p.fc}
   saveDraft();pdRender();toast(a==="entregado"?"Pedido marcado como entregado":a==="completado"?"Pedido completado":"Pedido otra vez pendiente");
 };
@@ -2185,7 +2238,12 @@ function pdAbrir(p){
   pdEdit=p||null;pdFoto=p&&p.foto||"";
   $("pdTitle").textContent=p?"✏️ Editar pedido":"🛒 Registrar pedido";$("pdMsg").value="";$("pdErr").hidden=true;
   $("pdNum").value=p?p.num:"";$("pdN").value=p?p.n:"";$("pdT").value=p?p.tel:"";$("pdD").value=p?p.d:"";
-  $("pdImg").hidden=!pdFoto;$("pdFotoDel").hidden=!pdFoto;if(pdFoto)$("pdImg").src=pdFoto;pdMatch();
+  $("pdImg").hidden=!pdFoto;$("pdFotoDel").hidden=!pdFoto;if(pdFoto)$("pdImg").src=pdFoto;
+  pdCliCode="";$("pdCli").value="";pdCliMap=new Map();(DB.clientes||[]).forEach(c=>{const t=tels8(c.tel)[0];const k=c.n+(t?" · "+t.slice(0,4)+"-"+t.slice(4):"");if(!pdCliMap.has(k))pdCliMap.set(k,c)});
+  $("pdCliL").innerHTML=[...pdCliMap.keys()].map(k=>`<option value="${esc(k)}">`).join("");
+  $("pdMonto").value=p&&p.monto||"";$("pdDir").value=p&&p.dir||"";
+  const ml=coLista(),mm=ml.filter(c=>c.men),mo=ml.filter(c=>!c.men),op=c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`;$("pdMen").innerHTML='<option value="">— Sin mensajero —</option>'+(mm.length?`<optgroup label="🛵 Mensajeros">${mm.map(op).join("")}</optgroup>`:"")+(mo.length?`<optgroup label="👥 Colaboradores">${mo.map(op).join("")}</optgroup>`:"")+(ml.length?"":'<option value="" disabled>Agregue mensajeros en 🔐 Claves</option>');$("pdMen").value=p&&p.men||"";
+  pdMatch();
   $("scrim").hidden=$("pdmodal").hidden=false;setTimeout(()=>$("pdMsg").focus(),30);
 }
 function pdMatch(){const l=cuentasDe(pdEdit&&pdEdit.code||($("pdMsg").value.match(/c[oó]digo\s*:\s*([A-Za-z0-9-]{8,9})/i)||[])[1],$("pdT").value);$("pdMatch").hidden=!l.length;$("pdMatch").textContent=l.length?`🔗 Este cliente tiene ${l.length} cuenta${l.length===1?"":"s"}: ${l.slice(0,3).map(c=>c.n).join(", ")}${l.length>3?"…":""}. Verá el estado del pedido en “Mi cuenta”.`:""}
@@ -2199,6 +2257,7 @@ $("pdMsg").oninput=()=>{const t=$("pdMsg").value;
   const d=t.match(/pedido\s*:\s*([\s\S]*?)(?:\n\(foto adjunta\)|$)/i);if(d)$("pdD").value=d[1].trim();
   pdMatch();};
 $("pdT").oninput=pdMatch;
+$("pdCli").oninput=()=>{const c=pdCliMap.get($("pdCli").value);if(!c)return;$("pdN").value=c.n;$("pdT").value=c.tel||"";pdCliCode=c.code||"";pdMatch()};
 $("pdFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
   try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)});
     const k=Math.min(1,640/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement("canvas");cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
@@ -2208,19 +2267,64 @@ $("pdSave").onclick=()=>{
   const er=m=>{$("pdErr").textContent=m;$("pdErr").hidden=!m};er("");
   const n=$("pdN").value.trim(),tel=$("pdT").value.trim(),d=$("pdD").value.trim();
   if(!n)return er("Falta el nombre del cliente.");if(!d&&!pdFoto)return er("Escribe qué pidió o agrega la foto.");
-  const code=(($("pdMsg").value.match(/c[oó]digo\s*:\s*([A-Za-z0-9-]{8,9})/i)||[])[1]||(pdEdit&&pdEdit.code)||"").toUpperCase();
+  const code=(($("pdMsg").value.match(/c[oó]digo\s*:\s*([A-Za-z0-9-]{8,9})/i)||[])[1]||pdCliCode||(pdEdit&&pdEdit.code)||"").toUpperCase();
+  const monto=Math.max(0,Math.round(+$("pdMonto").value||0)),dir=$("pdDir").value.trim(),men=$("pdMen").value;
   const hoy=isoD(new Date());let num=$("pdNum").value.trim().toUpperCase();
   if(!num){const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",r=rnd(3);num="P"+hoy.slice(2).replace(/-/g,"")+"-"+[...r].map(b=>A[b%31]).join("")}
   if(!pdEdit&&(DB.pedidos||[]).some(x=>x.num===num))return er(`El pedido ${num} ya está registrado.`);
-  if(pdEdit)Object.assign(pdEdit,{num,n,tel,d,foto:pdFoto,code:code||pdEdit.code||""});
-  else DB.pedidos=[{id:"pd"+Date.now().toString(36),num,f:hoy,n,tel,code,d,foto:pdFoto,est:"pendiente"},...(DB.pedidos||[])];
+  if(pdEdit){Object.assign(pdEdit,{num,n,tel,d,foto:pdFoto,code:code||pdEdit.code||"",dir,men});if(!pdEdit.cta)pdEdit.monto=monto}
+  else DB.pedidos=[{id:"pd"+Date.now().toString(36),num,f:hoy,n,tel,code,d,foto:pdFoto,est:"pendiente",monto,dir,men},...(DB.pedidos||[])];
   saveDraft();$("pdClose").click();pdEst="pendiente";document.querySelectorAll("#pdEst button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.e==="pendiente"));pdRender();toast(pdEdit?"Pedido actualizado":`Pedido ${num} guardado. Recuerda publicar.`);
 };
+
+// --- 🛵 Resumen de mensajeros (Pedidos → 🛵 Mensajeros)
+function pdMenRes(all){const el=$("pdMRes");if(pdEst!=="men"){el.hidden=true;return}const hoy=isoD(new Date()),por=new Map();
+  all.filter(p=>p.men).forEach(p=>{const o=por.get(p.men)||{pen:0,hoy:0,cob:{}};if(!p.ment||p.ment.est!=="entregado")o.pen++;else if(isoD(new Date(p.ment.fe))===hoy){o.hoy++;if(p.ment.fp!=="Ya pagado")o.cob[p.ment.fp]=(o.cob[p.ment.fp]||0)+(+p.ment.cob||0)}por.set(p.men,o)});
+  const ms=coLista().filter(c=>c.men||por.has(c.id));el.hidden=false;
+  el.innerHTML=ms.length?ms.map(c=>{const o=por.get(c.id)||{pen:0,hoy:0,cob:{}},tot=Object.values(o.cob).reduce((a,b)=>a+b,0);return`<div><b>🛵 ${esc(c.n)}</b><small>🕓 ${o.pen} por entregar · ✅ ${o.hoy} entregado${o.hoy===1?"":"s"} hoy</small><small>Cobrado hoy: <b>${money(tot)}</b>${Object.entries(o.cob).map(([k,v])=>` · ${esc(k)} ${money(v)}`).join("")}</small></div>`}).join(""):'<div><b>Todavía no hay mensajeros</b><small>Agréguelos en 🔐 Claves → Mensajeros.</small></div>'}
+// --- 🔐 Contraseñas y accesos: todas las claves por lugar
+async function coAgregarPersona(n,tel,clave,men){n=String(n||"").trim().toUpperCase();
+  if(n.length<2)throw{txt:"Escriba el nombre."};if(String(clave||"").length<4)throw{txt:"La clave debe tener mínimo 4 letras o números."};
+  if(!coTok())throw{txt:"Primero conecte GitHub (🔗 Llave de GitHub, abajo)."};
+  if(coLista().some(c=>c.n.toLowerCase()===n.toLowerCase()))throw{txt:"Ya hay alguien con ese nombre. Agregue el apellido."};
+  const c={id:COLAB.nid(),n,tel:String(tel||"").trim(),k:COLAB.b64(COLAB.rnd(32)),creado:isoD(new Date())};if(men)c.men=true;
+  await coEnvolver(c,clave);coLista().push(c);saveDraft();await coPublicarEquipo();return c}
+function clvPersonas(men){const l=coLista().filter(c=>!!c.men===men);const tipo=men?"mensajero":"colaborador";
+  return`<div class="clv"><h3>${men?"🛵 Mensajeros":"👥 Colaboradores"}<small>${l.length} ${men?"mensajero":"colaborador"}${l.length===1?"":"es"}</small></h3>
+    <p>Entran en <b>${SITE.replace("https://","")}/colaborador.html</b> con su nombre y su clave.${men?" Ven sus entregas en 🛵 Entregas.":" Mandan pedidos, consultas y abonos."}</p>
+    ${l.map(c=>{const t=tels8(c.tel)[0];return`<div class="row"><b>${esc(c.n)}<small>${t?"📱 "+t.slice(0,4)+"-"+t.slice(4):"sin teléfono"} · clave ${c.u?"cambiada "+coFH(new Date(c.u).toISOString()):"desde "+esc(String(c.creado||"").split("-").reverse().join("/"))}</small></b><span class="lk">🔒 cifrada</span>
+      <button class="btn ghost small" data-clvk="${c.id}">🔑 Cambiar clave</button><button class="btn ghost small" data-clvm="${c.id}">${men?"👥 Pasar a colaborador":"🛵 Hacer mensajero"}</button><button class="btn danger small" data-clvd="${c.id}">🗑</button></div>`}).join("")||`<p>Todavía no hay ${tipo}es.</p>`}
+    <form data-clva="${men?1:0}" autocomplete="off"><div><label>Nombre</label><input name="n" placeholder="${men?"Ej. CARLOS":"Ej. YIPI"}"></div><div><label>WhatsApp</label><input name="t" inputmode="tel" placeholder="8888 8888"></div><div><label>Clave</label><input name="c" placeholder="Mínimo 4"></div><button class="btn main small">➕ Agregar</button></form>
+    <p class="err" data-clve="${men?1:0}" hidden></p></div>`}
+function clvRender(){const el=$("clvBox");if(!el||!DB)return;const S=window.SEG||{},subs=(S.subs||[]),gh=!!coTok();
+  el.innerHTML=`<div class="clv"><h3>🔑 Dueño (administrador)<small>solo usted</small></h3><p>Su clave para entrar, guardar cambios, autorizar a los subadministradores y dar permiso de copiar.</p>
+      <div class="row"><b>Bryan Hernández Chaves<small>Se cambia en todo el programa</small></b><span class="lk">🔒 cifrada</span><button class="btn main small" data-clvx="pass">🔑 Cambiar mi contraseña</button></div>
+      <div class="row"><b>🆘 Código de rescate<small>Por si olvida la contraseña · llega a su WhatsApp y correo</small></b><button class="btn ghost small" data-clvx="resc">Ver o crear</button></div></div>
+    <div class="clv"><h3>👤 Subadministradores<small>${subs.length}</small></h3><p>Entran con su usuario y clave. Sus cambios necesitan su autorización.</p>
+      ${subs.map(s=>`<div class="row"><b>${esc(s.n||s.u)}<small>usuario ${esc(s.u||"")} · ${(s.p||[]).length} permiso${(s.p||[]).length===1?"":"s"}${s.off?" · ⛔ pausado":""}</small></b><span class="lk">🔒 cifrada</span><a class="btn ghost small" href="admin.html#seguridad">🔑 Cambiar clave o permisos</a></div>`).join("")||"<p>Todavía no hay subadministradores.</p>"}
+      <div class="acts"><a class="btn main small" href="admin.html#seguridad">➕ Agregar subadministrador</a></div></div>
+    ${clvPersonas(false)}${clvPersonas(true)}
+    <div class="clv"><h3>🔗 Llave de GitHub<small>${gh?"✅ conectada":"⚠️ sin conectar"}</small></h3><p>Permite guardar y publicar en la página. Queda solo en este aparato.</p><div class="acts"><button class="btn ${gh?"ghost":"main"} small" data-clvx="gh">${gh?"Cambiar llave":"Conectar"}</button></div></div>
+    <div class="clv"><h3>🔓 Permiso para copiar<small>con su clave</small></h3><p>Da permiso por un tiempo para copiar o compartir en este aparato.</p><div class="acts"><a class="btn ghost small" href="permiso.html">Abrir permiso</a></div></div>
+    <div class="clv"><h3>☁️ Supabase (clientes registrados)<small>${window.SUPA&&SUPA.url?"✅ conectada":"sin conectar"}</small></h3><p>Las cuentas de los clientes usan su propia clave (la crean ellos en Mi cuenta).</p><div class="acts"><a class="btn ghost small" href="admin.html#supabase">Ver conexión</a></div></div>`}
+document.addEventListener("click",async e=>{const box=e.target.closest("#clvBox");if(!box)return;
+  const x=e.target.closest("[data-clvx]");if(x){const k=x.dataset.clvx;if(k==="pass")$("chPass").click();else if(k==="resc"){location.hash="#clientes";setTimeout(()=>{$("chPass").click();setTimeout(()=>{const r=$("rescB");if(r)r.scrollIntoView({behavior:"smooth",block:"center"})},300)},200)}else if(k==="gh"){try{GHPUB.config()}catch(_){}}return}
+  const k=e.target.closest("[data-clvk]");if(k){const c=coLista().find(y=>y.id===k.dataset.clvk);if(!c)return;const clave=prompt(`Nueva clave para ${c.n} (mínimo 4):`);if(!clave)return;if(clave.length<4){toast("Mínimo 4 letras o números");return}
+    if(!coTok()){toast("Primero conecte la llave de GitHub");return}k.disabled=true;try{await coEnvolver(c,clave);saveDraft();await coPublicarEquipo();toast(`🔑 Clave de ${c.n} cambiada`);clvRender()}catch(err){toast(err.txt||"No se pudo cambiar");k.disabled=false}return}
+  const m=e.target.closest("[data-clvm]");if(m){const c=coLista().find(y=>y.id===m.dataset.clvm);if(!c)return;if(c.men)delete c.men;else c.men=true;saveDraft();try{await coPublicarEquipo()}catch(_){}toast(c.men?`🛵 ${c.n} ahora es mensajero`:`👥 ${c.n} ahora es colaborador`);clvRender();return}
+  const d=e.target.closest("[data-clvd]");if(d){if(!d.dataset.armed){d.dataset.armed=1;d.textContent="¿Quitar?";setTimeout(()=>{if(d.isConnected){delete d.dataset.armed;d.textContent="🗑"}},3000);return}
+    const c=coLista().find(y=>y.id===d.dataset.clvd);if(!c)return;DB.colabs=coLista().filter(y=>y!==c);saveDraft();try{await coPublicarEquipo()}catch(_){}toast(`${c.n} ya no puede entrar`);clvRender()}});
+document.addEventListener("submit",async e=>{const f=e.target.closest("[data-clva]");if(!f)return;e.preventDefault();const men=f.dataset.clva==="1",er=$("clvBox").querySelector(`[data-clve="${f.dataset.clva}"]`);er.hidden=true;
+  const b=f.querySelector("button");b.disabled=true;b.textContent="Guardando…";
+  try{const c=await coAgregarPersona(f.n.value,f.t.value,f.c.value,men);toast(`✅ ${c.n} agregado. En 1 o 2 minutos puede entrar con su clave.`);clvRender()}
+  catch(err){er.textContent=err.txt||"No se pudo guardar. Revise el internet.";er.hidden=false;b.disabled=false;b.textContent="➕ Agregar"}});
 function vista(){
-  const h=location.hash,pag=h==="#pagos",cob=h==="#cobros"||h==="#prestamos",ped=h==="#pedidos";if(h==="#prestamos")cModo="prest";
-  $("pagos").hidden=!pag;$("cobros").hidden=!cob;$("pedidos").hidden=!ped;$("layout").hidden=pag||cob||ped;
+  let h=location.hash;if(h==="#mensajeros"){pdEst="men";h="#pedidos"}
+  const pag=h==="#pagos",cob=h==="#cobros"||h==="#prestamos",ped=h==="#pedidos",clv=h==="#claves";if(h==="#prestamos")cModo="prest";
+  $("pagos").hidden=!pag;$("cobros").hidden=!cob;$("pedidos").hidden=!ped;$("claves").hidden=!clv;$("layout").hidden=pag||cob||ped||clv;$("tabClv").setAttribute("aria-current",clv?"page":"false");if(clv)clvRender();
+  document.querySelectorAll("#pdEst button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.e===pdEst));
   $("tabPed").setAttribute("aria-current",ped?"page":"false");
-  $("tabPag").setAttribute("aria-current",pag?"page":"false");$("tabCob").setAttribute("aria-current",cob?"page":"false");$("tabCli").setAttribute("aria-current",pag||cob||ped?"false":"page");
+  $("tabPag").setAttribute("aria-current",pag?"page":"false");$("tabCob").setAttribute("aria-current",cob?"page":"false");$("tabCli").setAttribute("aria-current",pag||cob||ped||clv?"false":"page");
   if(ped)pdRender();
   if(pag){if(!$("pDe").value&&!$("pA").value&&pR)pSetPreset(pR);else pRender()}
   if(cob)prSetModo(cModo);
@@ -2432,7 +2536,7 @@ async function coKey(c){return COLAB.imp(COLAB.unb64(c.k))}
 async function coPublicarEquipo(){
   // Los que se inscribieron solos: se les renueva el acceso con la llave actual sin saber su clave
   for(const c of coLista())if(c.rpub&&c.ep&&!c.w&&coTok()){Object.assign(c,await COLAB.envolverSol(c.rpub,{id:c.id,n:c.n,k:c.k,t:coTok()}))}
-  await GHPUB.put("colab/equipo.json",JSON.stringify({v:2,l:coLista().map(c=>({id:c.id,n:c.n,sal:c.sal,w:c.w,ep:c.ep,apub:c.apub,w2:c.w2,u:c.u||0}))}),"Colaboradores actualizados");
+  await GHPUB.put("colab/equipo.json",JSON.stringify({v:2,l:coLista().map(c=>({id:c.id,n:c.n,sal:c.sal,w:c.w,ep:c.ep,apub:c.apub,w2:c.w2,u:c.u||0,men:!!c.men}))}),"Colaboradores actualizados");
 }
 const coSol=()=>(DB.colabSol=DB.colabSol||[]);
 function coSolAgregar(txt){let t=String(txt||"").trim();const i=t.indexOf("#solicitud=");if(i>=0)t=t.slice(i+11);t=t.split(/\s/)[0];
@@ -2491,7 +2595,7 @@ async function coCargar(){
   coCargando=true;$("coAct").disabled=true;$("coAct").textContent="Cargando…";
   const out=[];
   for(const c of l){try{const K=await coKey(c);const d=await COLAB.cargar(c.id,K,t);d.items.forEach(it=>out.push({c,it}))}catch(err){out.push({c,err:err.txt||"No se pudo leer"})}}
-  coItems=out;coCargando=false;$("coAct").disabled=false;$("coAct").textContent="🔄 Actualizar";coRender();
+  coItems=out;coCargando=false;$("coAct").disabled=false;$("coAct").textContent="🔄 Actualizar";coRender();try{pdSyncEnt()}catch(_){}
 }
 let coCtasMap=new Map();
 function coSugerir(cn){const q=String(cn||"").trim().toUpperCase();if(!q)return"";const ks=[...coCtasMap.keys()];
@@ -2510,7 +2614,7 @@ function coAbonoCard(c,it,t){const est=it.est||"nuevo",fa=String(it.fa||"").spli
   </article>`}
 function coRender(){
   const el=$("coList");if(!el)return;
-  const ok=coItems.filter(x=>x.it),cnt=k=>ok.filter(x=>(x.it.est||"nuevo")===k).length;
+  const ok=coItems.filter(x=>x.it&&x.it.tipo!=="entrega"),cnt=k=>ok.filter(x=>(x.it.est||"nuevo")===k).length;
   const pend=ok.filter(x=>x.it.tipo==="abono"&&!["listo","rechazado"].includes(x.it.est)).length;
   document.querySelectorAll("#coEst button").forEach(b=>{const k=b.dataset.e;b.setAttribute("aria-pressed",k===coFiltro);const n=k==="abonos"?pend:k?cnt(k):ok.length;b.querySelector("small")&&(b.querySelector("small").textContent=n||"")});
   const l=ok.filter(x=>coFiltro==="abonos"?x.it.tipo==="abono":(!coFiltro||(x.it.est||"nuevo")===coFiltro)).sort((a,b)=>String(b.it.u||b.it.f).localeCompare(String(a.it.u||a.it.f)));
@@ -2770,7 +2874,8 @@ window.COLAB=(()=>{
   b.onclick=function(){if(!GHPUB.tok()){GHPUB.config();return}
     var n=prompt("¿Qué cambió? (lo verán en el aviso)","Mejoras en la app");if(n===null)return;
     var v=new Date().toISOString();b.disabled=true;b.textContent="Avisando…";
-    GHPUB.put("version.json",JSON.stringify({v:v,notas:n.slice(0,140)}),"Aviso de actualización").then(function(){b.textContent="✅ Aviso enviado";setTimeout(function(){b.textContent="📣 Avisar actualización";b.disabled=false},3000)})
+    fetch("https://raw.githubusercontent.com/tiendadalacell/tiendadalacell.github.io/main/version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}}).then(function(j){j=j&&typeof j==="object"?j:{};j.v=v;j.notas=n.slice(0,140);
+    return GHPUB.put("version.json",JSON.stringify(j,null,1),"Aviso de actualización")}).then(function(){b.textContent="✅ Aviso enviado";setTimeout(function(){b.textContent="📣 Avisar actualización";b.disabled=false},3000)})
       .catch(function(e){alert(e.txt||"No se pudo avisar. Revise el internet.");b.textContent="📣 Avisar actualización";b.disabled=false})}})();
 </script>
 <div class="dlx-legal" style="text-align:center;font:500 12px/1.5 system-ui,-apple-system,Roboto,sans-serif;color:#7B8594;padding:18px 14px calc(18px + env(safe-area-inset-bottom,0px));clear:both">© 2026 <b>Bryan Hernández Chaves</b> · DALACELL. Todos los derechos reservados. · <a href="aviso-legal.html" style="color:inherit">Aviso legal</a></div>
@@ -2790,7 +2895,7 @@ window.COLAB=(()=>{
   function listo(){try{return!!(window.__acDB&&__acDB())}catch(_){return false}}
   function ruta(){var h=location.hash;
     if(h==="#contrasena"||h==="#rescate"){esperar(listo,function(){history.replaceState(null,"","#clientes");try{__acVista()}catch(_){}var b=document.getElementById("chPass");if(b)b.click();if(h==="#rescate")setTimeout(function(){var r=document.getElementById("rescB");if(r)r.scrollIntoView({behavior:"smooth",block:"center"})},400)})}
-    else if(h==="#colaboradores"){esperar(listo,function(){location.hash="#pedidos";setTimeout(function(){var b=document.getElementById("coGest"),x=document.getElementById("coGestBox");if(b&&x&&x.hidden)b.click();else if(b)b.scrollIntoView({behavior:"smooth"})},400)})}
+    else if(h==="#colaboradores"){esperar(listo,function(){location.hash="#claves"})}
     else if(h==="#respaldo"){esperar(listo,function(){history.replaceState(null,"","#clientes");try{__acVista()}catch(_){}var b=document.getElementById("bkBtn");if(b)b.click()})}}
   ruta();addEventListener("hashchange",ruta)})();</script>
 <script src="supabase-config.js"></script>

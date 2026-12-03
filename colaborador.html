@@ -2,7 +2,7 @@
 <!-- © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados. Prohibida su copia, reproducción, distribución o modificación sin autorización escrita del titular. -->
 
 <html lang="es"><head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="colaborador.html",V="8";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="colaborador.html",V="9";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Colaboradores · DALACELL</title><meta name="theme-color" content="#0E6BDB">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
@@ -41,6 +41,11 @@ textarea{min-height:90px;resize:vertical}
 .per{margin-bottom:10px}.ab{display:flex;justify-content:space-between;gap:8px;align-items:center}.ab .m{font:800 1.1rem var(--display);white-space:nowrap}
 .tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:4px}.tag.s{background:#e0edff;color:#0b4fb3}.tag.e{background:#dcf5e3;color:#146c2e}
 .est.rechazado{background:#fde2e1;color:#b42318}.it.rechazado{border-left-color:var(--sale)}
+@media(max-width:560px){.tabs{flex-wrap:wrap}.tabs button{flex:1 1 calc(50% - 6px)}}
+.it.ent{border-left-color:#c9a227}.it.ent.hecho{border-left-color:var(--ok)}.est.ent{background:#fff4d6;color:#7a5a00}.est.hecho{background:#dcf5e3;color:#146c2e}
+.cobrar{display:flex;justify-content:space-between;align-items:center;background:#f3f5f8;border-radius:12px;padding:10px 12px;margin:8px 0}.cobrar b{font:800 1.35rem var(--display)}
+.eacts{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.efp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.efp button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px;font:700 .95rem Inter;cursor:pointer;color:var(--ink)}.efp button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ent .f{gap:10px;margin-top:6px}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:8}.zoom img{max-width:95vw;max-height:92vh;border-radius:10px}
 </style><link rel="icon" type="image/png" href="favicon-48.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
@@ -75,7 +80,7 @@ textarea{min-height:90px;resize:vertical}
 
 <div class="wrap" id="app" hidden>
   <div class="top"><div><h2 id="hola"></h2><p class="muted" style="margin:2px 0 0">Pedidos y consultas para DALACELL</p></div><button class="btn small" id="salir">Salir</button></div>
-  <div class="tabs"><button data-t="nuevo" aria-pressed="true">➕ Pedido</button><button data-t="abonos" aria-pressed="false">💵 Abonos</button><button data-t="mios" aria-pressed="false">📋 Mis pedidos <span class="bd" id="bd" hidden></span></button></div>
+  <div class="tabs"><button data-t="nuevo" aria-pressed="true">➕ Pedido</button><button data-t="abonos" aria-pressed="false">💵 Abonos</button><button data-t="mios" aria-pressed="false">📋 Mis pedidos <span class="bd" id="bd" hidden></span></button><button data-t="entregas" aria-pressed="false">🛵 Entregas <span class="bd" id="bdE" hidden></span></button></div>
 
   <form class="card f" id="nF" autocomplete="off">
     <div><label>¿Qué es?</label><div class="chips" id="tipo"><button type="button" data-v="pedido" aria-pressed="true">🛒 Pedido</button><button type="button" data-v="consulta" aria-pressed="false">❓ Consulta</button></div></div>
@@ -106,6 +111,7 @@ textarea{min-height:90px;resize:vertical}
       <div class="res" id="aRes"></div><div id="aLista"></div></div>
   </div>
 
+  <div id="entregas" hidden><div class="ab" style="margin-bottom:10px"><b id="eRes" style="font:800 1.05rem var(--display)"></b><button class="btn small" id="eRf">🔄 Actualizar</button></div><div id="eLista"></div></div>
   <div id="mios" hidden><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="btn small" id="rf">🔄 Actualizar</button></div><div id="lista"></div></div>
 </div>
 <div class="zoom" id="zoom" hidden><img alt="Foto"></div>
@@ -179,7 +185,8 @@ let S=null,K=null,items=[],tipo="pedido",fotos=[];
 const sget=k=>{try{return sessionStorage.getItem(k)||localStorage.getItem(k)}catch(_){return null}};
 async function vigente(s){try{const eq=await C.equipoPublico();const l=eq.l||[];if(!l.length)return true;const e=l.find(x=>x.id===s.id);if(!e)return"Su acceso fue quitado. Hable con DALACELL.";if((e.u||0)!==(s.u||0))return"Su clave cambió. Entre con la clave nueva.";return true}catch(_){return true}}
 function cerrar(msg){try{sessionStorage.removeItem(SK);localStorage.removeItem(SK)}catch(_){}try{sessionStorage.setItem("dalacell-colab-msg",msg)}catch(_){}location.reload()}
-async function entrar(s){S=s;K=await C.imp(C.unb64(s.k));vigente(s).then(v=>{if(v!==true)cerrar(v)});$("gate").hidden=true;$("app").hidden=false;$("hola").textContent="👋 Hola, "+s.n;cargar();setInterval(()=>{if(!document.hidden)cargar(true)},60000)}
+async function entrar(s){S=s;K=await C.imp(C.unb64(s.k));vigente(s).then(v=>{if(v!==true)cerrar(v)});$("gate").hidden=true;$("app").hidden=false;$("hola").textContent="👋 Hola, "+s.n;C.equipoPublico().then(eq=>{const e=(eq.l||[]).find(x=>x.id===s.id);if(e&&e.men){$("hola").textContent="🛵 Hola, "+s.n;const b=document.querySelector('.tabs [data-t="entregas"]');if(b&&location.hash!=="#pedido")b.click()}}).catch(()=>{});
+  cargar().then(()=>{if(location.hash==="#entregas"){const b=document.querySelector('.tabs [data-t="entregas"]');if(b)b.click()}});setInterval(()=>{if(!document.hidden)cargar(true)},60000)}
 // --- inscripción
 const TIENDA_WA="50670477013";
 const verR=k=>{$("gF").hidden=k!=="gF";$("rF").hidden=k!=="rF";$("rOk").hidden=k!=="rOk"};
@@ -213,10 +220,10 @@ $("rF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("rE").textContent=m
       const j=JSON.stringify(s);try{sessionStorage.setItem(SK,j);if($("gR").checked)localStorage.setItem(SK,j)}catch(_){}$("gP").value="";await entrar(s)}
     catch(_){er("Clave incorrecta.")}finally{$("gB").disabled=false;$("gB").textContent="Entrar"}};
 })();
-$("salir").onclick=()=>{try{sessionStorage.removeItem(SK);localStorage.removeItem(SK)}catch(_){}location.href="admin-clientes.html"};
+$("salir").onclick=()=>{try{sessionStorage.removeItem(SK);localStorage.removeItem(SK)}catch(_){}location.href=/DalacellEquipo/.test(navigator.userAgent)?"equipo.html":"admin-clientes.html"};
 // --- pestañas
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  const t=b.dataset.t,m=t==="mios";$("nF").hidden=t!=="nuevo";$("abonos").hidden=t!=="abonos";$("mios").hidden=!m;if(t==="abonos")pintarAb();if(m){pintar();try{localStorage.setItem("dalacell-colab-visto-"+S.id,new Date().toISOString())}catch(_){}$("bd").hidden=true}};
+  const t=b.dataset.t,m=t==="mios";$("nF").hidden=t!=="nuevo";$("abonos").hidden=t!=="abonos";$("mios").hidden=!m;$("entregas").hidden=t!=="entregas";if(t==="entregas")pintarE();if(t==="abonos")pintarAb();if(m){pintar();try{localStorage.setItem("dalacell-colab-visto-"+S.id,new Date().toISOString())}catch(_){}$("bd").hidden=true}};
 $("tipo").onclick=e=>{const b=e.target.closest("button");if(!b)return;tipo=b.dataset.v;document.querySelectorAll("#tipo button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   $("dL").textContent=tipo==="consulta"?"¿Qué quiere preguntar?":"¿Qué quiere el cliente?"};
 // --- fotos
@@ -267,10 +274,49 @@ function pintarAb(){const l=items.filter(it=>it.tipo==="abono"&&enPer(it.fa)).so
 aIni();
 // --- mis pedidos
 async function cargar(silencio){try{const d=await C.cargar(S.id,K,S.t);items=d.items;let visto="";try{visto=localStorage.getItem("dalacell-colab-visto-"+S.id)||""}catch(_){}
-    const n=items.filter(it=>(it.msgs||[]).some(m=>m.de==="admin"&&m.f>visto)).length;$("bd").textContent=n;$("bd").hidden=!n||!$("mios").hidden;if(!$("mios").hidden)pintar()}
+    const n=items.filter(it=>(it.msgs||[]).some(m=>m.de==="admin"&&m.f>visto)).length;$("bd").textContent=n;$("bd").hidden=!n||!$("mios").hidden;if(!$("mios").hidden)pintar();const pe=items.filter(it=>it.tipo==="entrega"&&it.est!=="entregado").length;$("bdE").textContent=pe;$("bdE").hidden=!pe;if(!$("entregas").hidden)pintarE()}
   catch(err){if(!silencio)toast(err.txt||"No se pudo cargar")}}
+
+// --- 🛵 Entregas (pedidos que DALACELL le manda al mensajero)
+const eSt=new Map();const FPS=["Efectivo","SINPE","Transferencia","Ya pagado"],FPI={Efectivo:"💵",SINPE:"📱",Transferencia:"🏦","Ya pagado":"✅"};
+const est8=t=>{const d=String(t||"").replace(/\D/g,"");return d.length>=8?d.slice(-8):""};
+function eS(it){if(!eSt.has(it.id))eSt.set(it.id,{fp:"",cob:it.monto||"",fotos:[],nota:""});return eSt.get(it.id)}
+function pintarE(){const all=items.filter(it=>it.tipo==="entrega"),pen=all.filter(it=>it.est!=="entregado").sort((a,b)=>String(a.f).localeCompare(String(b.f))),hec=all.filter(it=>it.est==="entregado").sort((a,b)=>String(b.fe).localeCompare(String(a.fe))).slice(0,30);
+  $("eRes").textContent=pen.length?`${pen.length} pedido${pen.length===1?"":"s"} por entregar`:"✅ No tiene entregas pendientes";
+  const card=it=>{const t=est8(it.tel);if(it.est==="entregado")return`<article class="card it ent hecho"><div class="hd"><div><b>🛵 Pedido ${esc(it.ped)}</b><div class="muted" style="font-size:.82rem">${esc(it.cn)}</div></div><span class="est hecho">✅ Entregado</span></div>
+      <div class="kv"><div><span>Entregado</span><b>${fh(it.fe)}</b></div><div><span>Cómo pagó</span><b>${FPI[it.fp]||""} ${esc(it.fp)}</b></div><div><span>Cobrado</span><b>${it.fp==="Ya pagado"?"—":money(it.cob)}</b></div></div>
+      ${it.nota?`<div class="muted">📝 ${esc(it.nota)}</div>`:""}${(it.fotos||[]).length?`<div class="fotos" style="margin-top:8px">${it.fotos.map(f=>`<img data-f="${esc(f)}" alt="Foto" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`).join("")}</div>`:""}</article>`;
+    const s=eS(it);return`<article class="card it ent" data-e="${esc(it.id)}"><div class="hd"><div><b>🛵 Pedido ${esc(it.ped)}</b><div class="muted" style="font-size:.82rem">Enviado ${fh(it.f)}</div></div><span class="est ent">🕓 Por entregar</span></div>
+      <div class="kv"><div><span>Cliente</span><b>${esc(it.cn||"—")}</b></div><div><span>Teléfono</span><b>${t?t.slice(0,4)+"-"+t.slice(4):"—"}</b></div>${it.dir?`<div style="grid-column:1/-1"><span>Dirección</span><b>${esc(it.dir)}</b></div>`:""}</div>
+      ${it.d?`<div style="white-space:pre-wrap">📦 ${esc(it.d)}</div>`:""}${(it.fotosP||[]).length?`<div class="fotos" style="margin-top:8px">${it.fotosP.map(f=>`<img data-f="${esc(f)}" alt="Foto del pedido" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`).join("")}</div>`:""}
+      <div class="cobrar"><span>Cobrar al cliente</span><b>${it.monto?money(it.monto):"—"}</b></div>
+      <div class="eacts">${t?`<a class="btn small" href="tel:+506${t}">📞 Llamar</a><a class="btn small" target="_blank" rel="noopener" href="https://wa.me/506${t}">💬 WhatsApp</a>`:""}${it.dir?`<a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(it.dir)}">🗺 Mapa</a>`:""}</div>
+      <div class="f"><div><label>¿Cómo pagó?</label><div class="efp">${FPS.map(v=>`<button type="button" data-efp="${v}" aria-pressed="${s.fp===v}">${FPI[v]} ${v}</button>`).join("")}</div></div>
+        <div ${s.fp==="Ya pagado"?"hidden":""} data-cobw><label>¿Cuánto cobró? (₡)</label><input type="number" min="0" step="1" inputmode="numeric" data-ecob value="${esc(s.cob)}"></div>
+        <div><label>Fotos (de la entrega o del comprobante)</label><div class="fotos">${s.fotos.map((u,i)=>`<div class="ft"><img src="${u}" alt="Foto ${i+1}"><button type="button" data-eq="${i}" aria-label="Quitar foto">×</button></div>`).join("")}${s.fotos.length<4?`<label class="addf" for="efi-${esc(it.id)}">📷<br>Agregar foto</label>`:""}</div><input type="file" id="efi-${esc(it.id)}" data-efi accept="image/*" multiple hidden></div>
+        <div><label>Nota (opcional)</label><input data-enota value="${esc(s.nota)}" placeholder="Ej. lo recibió la mamá, quedó debiendo ₡2 000…"></div>
+        <p class="err" data-eerr hidden></p>
+        <button type="button" class="btn ok full" data-eok>✅ Marcar entregado</button></div></article>`};
+  $("eLista").innerHTML=(pen.length?pen.map(card).join(""):"")+(hec.length?`<h3 style="margin:16px 0 8px">Entregados</h3>`+hec.map(card).join(""):"")+(!all.length?'<p class="muted">Cuando DALACELL le mande un pedido para entregar, aparece aquí.</p>':"");
+  $("eLista").querySelectorAll("img[data-f]").forEach(async im=>{try{im.src=await C.verFoto(S.id,K,S.t,im.dataset.f)}catch(_){}});}
+$("eRf").onclick=()=>cargar();
+$("eLista").addEventListener("input",e=>{const a=e.target.closest("[data-e]");if(!a)return;const s=eSt.get(a.dataset.e);if(!s)return;if(e.target.matches("[data-ecob]"))s.cob=e.target.value;if(e.target.matches("[data-enota]"))s.nota=e.target.value});
+$("eLista").addEventListener("change",async e=>{if(!e.target.matches("[data-efi]"))return;const a=e.target.closest("[data-e]"),s=eSt.get(a.dataset.e);const fs=[...e.target.files];e.target.value="";
+  for(const f of fs){if(s.fotos.length>=4){toast("Máximo 4 fotos");break}try{s.fotos.push(await C.achicar(f))}catch(_){toast("No se pudo leer una foto")}}pintarE()});
+$("eLista").addEventListener("click",async e=>{const im=e.target.closest("img");if(im&&!e.target.closest("[data-eq]")){$("zoom").querySelector("img").src=im.src;$("zoom").hidden=false;return}
+  const a=e.target.closest("[data-e]");if(!a)return;const id=a.dataset.e,s=eSt.get(id);if(!s)return;
+  const fp=e.target.closest("[data-efp]");if(fp){s.fp=fp.dataset.efp;a.querySelectorAll("[data-efp]").forEach(x=>x.setAttribute("aria-pressed",x===fp));a.querySelector("[data-cobw]").hidden=s.fp==="Ya pagado";return}
+  const q=e.target.closest("[data-eq]");if(q){s.fotos.splice(+q.dataset.eq,1);pintarE();return}
+  const ok=e.target.closest("[data-eok]");if(!ok)return;const er=m=>{const p=a.querySelector("[data-eerr]");p.textContent=m;p.hidden=!m};er("");
+  if(!s.fp)return er("Toque cómo pagó el cliente.");const cob=Math.round(+s.cob||0);if(s.fp!=="Ya pagado"&&!(cob>0))return er("Escriba cuánto le cobró.");
+  ok.disabled=true;
+  try{const ids=[];for(let i=0;i<s.fotos.length;i++){ok.textContent=`Subiendo foto ${i+1} de ${s.fotos.length}…`;ids.push(await C.subirFoto(S.id,K,S.t,s.fotos[i]))}
+    ok.textContent="Guardando…";const ahora=new Date().toISOString();
+    const d=await C.cambiar(S.id,K,S.t,x=>{const it=x.items.find(y=>y.id===id);if(it)Object.assign(it,{est:"entregado",fe:ahora,u:ahora,fp:s.fp,cob:s.fp==="Ya pagado"?0:cob,fotos:[...(it.fotos||[]),...ids],nota:s.nota.trim()})},`Entrega hecha por ${S.n}`);
+    items=d.items;eSt.delete(id);toast("✅ Entrega registrada. DALACELL ya lo puede ver.");cargar(true);pintarE()}
+  catch(err){er(err.txt||"No se pudo guardar. Revise el internet e intente otra vez.");ok.disabled=false;ok.textContent="✅ Marcar entregado"}});
 $("rf").onclick=()=>cargar();
-function pintar(){const l=items.filter(it=>it.tipo!=="abono").sort((a,b)=>String(b.u||b.f).localeCompare(String(a.u||a.f)));let visto="";try{visto=localStorage.getItem("dalacell-colab-visto-"+S.id)||""}catch(_){}
+function pintar(){const l=items.filter(it=>it.tipo!=="abono"&&it.tipo!=="entrega").sort((a,b)=>String(b.u||b.f).localeCompare(String(a.u||a.f)));let visto="";try{visto=localStorage.getItem("dalacell-colab-visto-"+S.id)||""}catch(_){}
   $("lista").innerHTML=l.length?l.map(it=>{const nr=(it.msgs||[]).some(m=>m.de==="admin"&&m.f>visto);return`<article class="card it ${it.est||"nuevo"}">
     <div class="hd"><div><b>${it.tipo==="consulta"?"❓ Consulta":"🛒 Pedido"}</b><div class="muted" style="font-size:.82rem">${fh(it.f)}</div></div><span class="est ${it.est||"nuevo"}">${EST[it.est||"nuevo"]}</span></div>
     ${nr?'<div class="nuevo-r">💬 Respuesta nueva de DALACELL</div>':""}
