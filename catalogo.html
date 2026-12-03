@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="10";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="14";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL</title>
@@ -124,6 +124,7 @@ pre.ticket{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--lin
 .lx{border:0;background:transparent;cursor:pointer;font-size:1rem;opacity:.7}.lx:hover{opacity:1}
 @media (max-width:480px){.line{grid-template-columns:44px 1fr 26px!important}.line .qty{grid-column:2}.line .p{grid-column:2}.line .lx{grid-row:1;grid-column:3}}
 .empty{text-align:center;padding:18px 0}.empty small{color:var(--muted)}
+.ctaCuenta{display:flex;gap:10px;align-items:center;background:#EEF5FF;border:1px solid #CFE0FA;border-radius:12px;padding:10px 12px;color:#24406B;text-decoration:none;font-size:.9rem;margin:10px 0}.ctaCuenta b{color:#0E6BDB}
 </style>
 </head>
 <body>
@@ -177,6 +178,7 @@ pre.ticket{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--lin
       <div class="t"><span>Total</span><span id="tot">₡0</span></div>
     </div>
     <p class="hint" id="hint"></p>
+    <a class="ctaCuenta" href="acceder.html">👤 <span><b>¿Tiene cuenta?</b> Ingrese o regístrese para guardar sus datos y ver sus pedidos.</span></a>
     <button class="primary" id="confirm">Generar pedido</button>
     <div id="ticketBox" hidden>
       <pre class="ticket" id="ticket"></pre>

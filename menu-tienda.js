@@ -55,8 +55,8 @@
 .dlx-dest p{margin:0 0 10px;color:#FF7A59;font:800 .74rem Inter;letter-spacing:.14em}\
 .dlx-dest img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#fff}\
 .dlx-dest b{display:block;margin-top:10px;font-size:.95rem;line-height:1.3}.dlx-dest strong{display:block;color:#FF7A59;font:800 1.3rem Sora,system-ui;margin-top:6px}\
-.dlx-back{display:none}.dlx a.dlx-user{flex:none}.dlx-user i{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-style:normal;font-size:1.15rem}.dlx-ic{width:26px;height:26px;border-radius:7px;vertical-align:middle;display:inline-block}.dlx-pane h3 .dlx-ic{width:34px;height:34px;border-radius:9px}.dlx-grid i .dlx-ic{width:46px;height:46px;border-radius:9px}\
-@media (max-width:1000px){.dlx-wa span,.dlx-cart span,.dlx-dest{display:none}.dlx-cart{padding:5px}}\
+.dlx-back{display:none}.dlx a.dlx-user{flex:none;display:flex;align-items:center;gap:9px;color:#fff}.dlx-user small{display:block;font-size:.72rem;opacity:.85}.dlx-user b{font-size:1rem}.dlx-user i{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-style:normal;font-size:1.15rem}.dlx-ic{width:26px;height:26px;border-radius:7px;vertical-align:middle;display:inline-block}.dlx-pane h3 .dlx-ic{width:34px;height:34px;border-radius:9px}.dlx-grid i .dlx-ic{width:46px;height:46px;border-radius:9px}\
+@media (max-width:1000px){.dlx-user span,.dlx-wa span,.dlx-cart span,.dlx-dest{display:none}.dlx-cart{padding:5px}}\
 @media (max-width:720px){.dlx-top .izq{display:none}.dlx-top .dlx-w{justify-content:center}.dlx-main .dlx-w{flex-wrap:wrap;gap:10px;padding-block:10px}.dlx-logo span{font-size:1.1rem}.dlx-catbtn span{display:none}.dlx-catbtn{padding:11px 13px}.dlx-q{order:9;flex-basis:100%}.dlx-wa{margin-left:auto}\
 .dlx-mega{position:fixed;top:0;bottom:0;max-height:none}.dlx-side{width:100%;border:0}.dlx-mega.ver .dlx-side{display:none}.dlx-mega:not(.ver) .dlx-pane{display:none}.dlx-pane{padding:16px}.dlx-back{display:inline-block;border:0;background:#1B2A4A;color:#fff;border-radius:10px;padding:8px 12px;font:700 .9rem Inter;margin-bottom:10px}.dlx-side .dlx-cerrar{display:block!important}}\
 .dlx-side .dlx-cerrar{display:none;border:0;background:#FF5A36;color:#fff;border-radius:10px;padding:10px 14px;font:800 .95rem Inter;margin-bottom:10px;width:100%}\
@@ -70,7 +70,7 @@
 <button type="button" class="dlx-catbtn" aria-expanded="false"><i>☰</i><span>Categorías</span></button>\
 <form class="dlx-q" action="catalogo.html" role="search"><input name="q" type="search" placeholder="Buscá: «tenis», «escritorio», «maquillaje»" aria-label="Buscar productos" autocomplete="off"><button aria-label="Buscar">🔍</button></form>\
 <a class="dlx-wa" href="https://wa.me/'+wa+'" target="_blank" rel="noopener"><i>'+waSvg+'</i><span><small>Pedidos por WhatsApp</small><b>'+waTxt+'</b></span></a>\
-<a class="dlx-user" href="acceder.html" aria-label="Mi cuenta" title="Mi cuenta"><i>👤</i></a><a class="dlx-cart" href="catalogo.html"><i>🛒</i><em>0</em><span><small>Mi carrito</small><b>'+money(0)+'</b></span></a>\
+<a class="dlx-user" href="acceder.html" aria-label="Ingresar o registrarse" title="Mi cuenta"><i>👤</i><span><small>Hola, ingresá</small><b>Mi cuenta</b></span></a><a class="dlx-cart" href="catalogo.html"><i>🛒</i><em>0</em><span><small>Mi carrito</small><b>'+money(0)+'</b></span></a>\
 </div></div>\
 <div class="dlx-mega" hidden><div class="dlx-w"><div class="dlx-side"><button type="button" class="dlx-cerrar">✕ Cerrar</button><input type="search" placeholder="Buscar categoría…" aria-label="Buscar categoría"><div class="dlx-list"></div></div><div class="dlx-pane"></div><div class="dlx-dest"></div></div></div>';
   document.body.insertBefore(h,document.body.firstChild);

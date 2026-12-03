@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="11";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="14";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -750,6 +750,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
   <label style="text-transform:none;letter-spacing:0;font-weight:500;display:flex;gap:8px;align-items:center"><input type="checkbox" id="chpVer" style="width:auto"> Mostrar contraseñas</label>
   <p class="err" id="chpE" hidden></p>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn main" id="chpB">Cambiar contraseña</button><button type="button" class="btn ghost" id="chpX">Cancelar</button></div>
+  <button type="button" class="btn ghost small" id="rescB">🆘 Crear mi código de rescate (por si olvido la contraseña)</button>
 </form></div>
 
 <script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script>')</script>
@@ -926,7 +927,7 @@ async function armarClientes(prog){
       cuentas[k.id]=await aesEnc(k.key,pay);
     }
     const maestro={sal:MSAL,d:await aesEnc(MK,DB,true)};
-    const out={v:1,iter:ITER,sal:DB.sal,actualizado:act,cuentas,maestro,clave:stored};
+    const out={v:1,iter:ITER,sal:DB.sal,actualizado:act,cuentas,maestro,clave:stored};if(DB.resc)out.resc=DB.resc;
     const text=`// Cuentas de clientes de ${T.nombre||"DALACELL"} — generado el ${new Date().toLocaleString("es-CR")}.\n// Está cifrado: cada cliente solo puede abrir su cuenta con su código. Edítalo desde ${SITE}/admin-clientes.html\nwindow.CLIENTES = ${JSON.stringify(out)};\n`;
     return {act,text,maestro};
 }
@@ -2293,10 +2294,13 @@ $("gForm").onsubmit=async e=>{
   }catch(err){er("La contraseña es correcta, pero los clientes se guardaron con una contraseña anterior. Escribe la contraseña vieja.");}
   finally{$("gBtn").disabled=false;$("gBtn").textContent="Entrar"}
 };
-$("logout").onclick=()=>{try{sessionStorage.removeItem(SKEY);sessionStorage.removeItem("dalacell-admin-abierto")}catch(e){}location.reload()};
+$("logout").onclick=()=>{try{sessionStorage.removeItem(SKEY);sessionStorage.removeItem("dalacell-admin-abierto");localStorage.removeItem("dalacell-recordar")}catch(e){}location.href="entrar.html"};
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 // Si ya entró en esta pestaña, no volver a pedir la contraseña
-(async()=>{try{const s=JSON.parse(sget(sessionStorage,SKEY)||"null");const dr0=readDraft();if(s&&(s.s===pickSal()||(dr0&&dr0.clave&&dr0.msal===s.s))){MSAL=s.s;if(dr0&&dr0.msal===s.s&&dr0.clave)stored=dr0.clave;await start(unb64(s.k));return}}catch(e){}
+(async()=>{try{const rr=JSON.parse(sget(localStorage,"dalacell-recordar")||"null");if(rr&&rr.h===stored&&!sget(sessionStorage,SKEY)){sset(sessionStorage,SKEY,JSON.stringify({s:rr.s,k:rr.k}));sset(sessionStorage,"dalacell-admin-abierto",rr.h)}}catch(_){}
+  try{const s=JSON.parse(sget(sessionStorage,SKEY)||"null");const dr0=readDraft();if(s&&(s.s===pickSal()||(dr0&&dr0.clave&&dr0.msal===s.s))){MSAL=s.s;if(dr0&&dr0.msal===s.s&&dr0.clave)stored=dr0.clave;await start(unb64(s.k));return}}catch(e){}
+  let modo="adm";try{modo=localStorage.getItem("dalacell-modo-entrada")||"adm"}catch(_){}
+  if(modo!=="col"&&!sessionStorage.getItem("dalacell-sol")){location.replace("entrar.html?ir="+encodeURIComponent("admin-clientes.html"+location.hash));return}
   setTimeout(()=>$("gPass").focus(),50)})();
 // --- 👥 Colaboradores: pedidos y consultas que mandan desde colaborador.html
 const CO_EST={nuevo:"🆕 Nuevo",respondido:"💬 Respondido",listo:"✅ Resuelto"},CO_ESTA={nuevo:"🕓 Por aplicar",respondido:"🕓 Por aplicar",listo:"✅ Aplicado",rechazado:"✖ Rechazado"};
@@ -2438,12 +2442,27 @@ function coIniciar(){
 $("chPass").onclick=()=>{if(!DB)return;$("chpF").reset();$("chpE").hidden=true;$("chpBg").hidden=false;setTimeout(()=>$("chpA").focus(),30)};
 $("chpX").onclick=()=>{$("chpBg").hidden=true};
 $("chpVer").onchange=e=>{["chpA","chpN","chpN2"].forEach(k=>$(k).type=e.target.checked?"text":"password")};
+// 🆘 Código de rescate del administrador: se manda a su WhatsApp; con él la página le devuelve su contraseña
+$("rescB").onclick=async()=>{const a=prompt("Para crear su código de rescate, escriba su contraseña actual:");if(!a)return;
+  if(await hashPw(a)!==stored)return toast("Contraseña incorrecta.");
+  if(!(window.GHPUB&&GHPUB.tok()))return toast("Primero conecte la tienda con 💾 Guardar.");
+  const ALFR="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let code="";while(code.length<12){for(const b of rnd(24)){if(b<248&&code.length<12)code+=ALFR[b%31]}}code=code.slice(0,4)+"-"+code.slice(4,8)+"-"+code.slice(8);
+  const R=rnd(32),sal=b64(rnd(16));
+  const base=await crypto.subtle.importKey("raw",ENC.encode("dalacell-rescate:"+norm(code)),"PBKDF2",false,["deriveBits"]);
+  const kek=await importAes(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(sal),iterations:200000,hash:"SHA-256"},base,256)));
+  DB.rescR=b64(R);DB.resc={s:sal,w1:await aesEnc(kek,{r:b64(R)}),w2:await aesEnc(await importAes(R),{p:a})};
+  await saveDraft();try{await guardarNube(true)}catch(_){}
+  const tel=(prompt("¿A qué WhatsApp le mando el código? (su número)",String(WA||"").replace(/^506/,""))||"").replace(/\D/g,"");
+  const msg=`🔐 Código de rescate de administrador DALACELL:\n\n${code}\n\nSi olvida su contraseña, entre a ${SITE}/entrar.html y toque “¿Olvidó su contraseña?”. No se lo dé a nadie.`;
+  if(tel)window.open(`https://wa.me/${tel.length===8?"506"+tel:tel}?text=${encodeURIComponent(msg)}`,"_blank");
+  alert("Su código de rescate es:\n\n"+code+"\n\nSe abrió WhatsApp para mandárselo. Guárdelo bien.");$("chpBg").hidden=true};
 $("chpF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("chpE").textContent=m;$("chpE").hidden=!m};er("");
   const a=$("chpA").value,n=$("chpN").value;
   if(await hashPw(a)!==stored)return er("La contraseña actual no es correcta.");
   if(n.length<6)return er("La nueva debe tener mínimo 6 letras o números.");if(n!==$("chpN2").value)return er("Las dos contraseñas nuevas no son iguales.");if(n===a)return er("La nueva es igual a la actual.");
   if(!(window.GHPUB&&GHPUB.tok()))return er("Primero conecte la tienda con el botón 💾 Guardar. Si no, la contraseña nueva no llega a los otros aparatos.");
   if(DB.clientes.some(c=>!String(c.n||"").trim()))return er("Hay un cliente sin nombre. Póngale nombre antes de cambiar la contraseña.");
+  if(DB.rescR&&DB.resc){try{DB.resc=Object.assign({},DB.resc,{w2:await aesEnc(await importAes(unb64(DB.rescR)),{p:n})})}catch(_){}}
   const b=$("chpB");b.disabled=true;b.textContent="Protegiendo los datos…";clearTimeout(gTimer);
   for(let i=0;i<40&&gCorriendo;i++)await new Promise(r=>setTimeout(r,250));
   const viejo={MK,MSAL,stored};
