@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="acceder.html",V="13";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="acceder.html",V="15";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi cuenta · DALACELL</title>
 <link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#0B3E86"><link rel="manifest" href="manifest.webmanifest">
@@ -37,10 +37,13 @@ input:focus{border-color:#5FD0FF;box-shadow:0 0 0 3px rgba(95,208,255,.22)}
 .aviso{max-width:640px;margin:0 auto;background:rgba(255,211,77,.15);border:1px solid rgba(255,211,77,.5);border-radius:16px;padding:20px;color:#FFF3C4;line-height:1.6}
 [hidden]{display:none!important}
 @media (max-width:760px){.box{grid-template-columns:1fr}.col{padding:6px 0}.col+.col{border-left:0;border-top:1px solid rgba(255,255,255,.18);margin-top:26px;padding-top:26px}.dos{grid-template-columns:1fr}}
+.estado{margin-top:18px}.est-no{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.3);border-radius:14px;padding:14px;line-height:1.5}
+.est-t{font-size:1.15rem;margin:0 0 10px}.est-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.est-k div{background:#fff;color:#141A24;border-radius:14px;padding:10px 12px}.est-k span{display:block;font-size:.75rem;color:#667085;font-weight:700}.est-k b{font-size:1.05rem}.est-k .deb b{color:#C2361F}.est-k .ok b{color:#1E7F4E}
+.est-s{margin-top:10px;max-height:420px;overflow:auto;background:#fff;color:#141A24;border-radius:14px}.est-s table{width:100%;border-collapse:collapse;font-size:.88rem}.est-s th{position:sticky;top:0;background:#F3F5F8;text-align:left;padding:8px;font-size:.72rem;text-transform:uppercase;color:#667085}.est-s td{padding:8px;border-top:1px solid #EEF1F5}.est-s .n{text-align:right;white-space:nowrap}.est-s .ab{color:#1E7F4E;font-weight:700}
 </style>
 </head>
 <body>
-<script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script>')</script>
 <script>document.write('<script src="menu-tienda.js?v='+Date.now()+'"><\/script>')</script>
 <script>document.write('<script src="supabase-config.js?v='+Date.now()+'"><\/script>')</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -100,11 +103,12 @@ input:focus{border-color:#5FD0FF;box-shadow:0 0 0 3px rgba(95,208,255,.22)}
     <div class="yo"><b id="yoIni">?</b><div><h1 style="margin:0" id="yoN">Hola</h1><span id="yoE" style="color:#C9D6F2"></span></div></div>
     <div class="acc">
       <a href="catalogo.html">🛍️ Seguir comprando</a>
-      <a href="cuenta.html">📒 Mi estado de cuenta</a>
+      <a href="#estado" id="yoEst">📒 Mi estado de cuenta</a>
       <a href="#" id="yoWa" target="_blank" rel="noopener">💬 Escribir a la tienda</a>
       <button type="button" id="yoEdit">✏️ Mis datos</button>
       <button type="button" id="salir">⏻ Cerrar sesión</button>
     </div>
+    <div id="estado" class="estado"></div>
     <form id="fDat" hidden style="margin-top:18px">
       <label for="dN">Nombre</label><input id="dN">
       <div class="dos"><div><label for="dT">WhatsApp</label><input id="dT" inputmode="tel"></div><div><label for="dC">Cédula</label><input id="dC"></div></div>
@@ -126,8 +130,28 @@ input:focus{border-color:#5FD0FF;box-shadow:0 0 0 3px rgba(95,208,255,.22)}
   if(!C.url||!C.key||!window.supabase){$("sinConf").hidden=false;return}
   var sb=supabase.createClient(C.url,C.key,{auth:{persistSession:true,detectSessionInUrl:true}});
   var trad=function(m){m=String(m||"");if(/Invalid login/i.test(m))return"Correo o contraseña incorrectos.";if(/already registered|already exists/i.test(m))return"Ese correo ya tiene cuenta. Use “Acceder” o “¿Ha olvidado su contraseña?”.";if(/Password should be|at least 6/i.test(m))return"La contraseña debe tener al menos 6 letras o números.";if(/rate limit/i.test(m))return"Demasiados intentos. Espere unos minutos e intente otra vez.";if(/Email not confirmed/i.test(m))return"Falta confirmar su correo: revise su bandeja de entrada.";return"No se pudo. Revise su internet e intente otra vez."};
+  // ---- Estado de cuenta: solo si la tienda ligó esta cuenta (por correo o teléfono) ----
+  var esc=function(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var money=function(n){return"₡"+Math.round(+n||0).toLocaleString("es-CR")},fd=function(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?m[3]+"/"+m[2]+"/"+m[1]:"—"};
+  var unb64=function(t){return Uint8Array.from(atob(t),function(c){return c.charCodeAt(0)})};
+  async function abrirEstado(code){var D=window.CLIENTES||{};if(!D.cuentas||!D.sal)return null;code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,"");
+    var base=await crypto.subtle.importKey("raw",new TextEncoder().encode("dalacell:"+code),"PBKDF2",false,["deriveBits"]);
+    var bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(D.sal),iterations:D.iter||120000,hash:"SHA-256"},base,384));
+    var id=[].map.call(bits.slice(0,12),function(x){return x.toString(16).padStart(2,"0")}).join("");var blob=D.cuentas[id];if(!blob)return null;
+    var key=await crypto.subtle.importKey("raw",bits.slice(16,48),"AES-GCM",false,["decrypt"]);var pr=blob.split(".");
+    return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(pr[0])},key,unb64(pr[1]))))}
+  async function estadoCuenta(p){var box=$("estado");
+    if(!p||!p.codigo){box.innerHTML='<div class="est-no">📒 <b>Su estado de cuenta todavía no está ligado.</b><br>La tienda lo liga con su número de WhatsApp o su correo. Si ya nos compró, escríbanos y se lo activamos.</div>';return}
+    box.innerHTML='<p class="est-no">Cargando su estado de cuenta…</p>';var c=null;try{c=await abrirEstado(p.codigo)}catch(_){}
+    if(!c){box.innerHTML='<div class="est-no">📒 Su cuenta está ligada, pero todavía no hay movimientos publicados. Intente más tarde.</div>';return}
+    var ev=[];(c.compras||[]).forEach(function(x){var q=+x.c||1;ev.push({f:x.f||"",d:(x.d||"Compra")+(q>1?" ("+q+")":""),m:q*(+x.p||0),t:"c"})});(c.abonos||[]).forEach(function(x){ev.push({f:x.f||"",d:"Abono"+(x.d?" · "+x.d:""),m:+x.m||0,t:"a"})});
+    ev.forEach(function(e,i){e.i=i});ev.sort(function(a,b){return a.f<b.f?-1:a.f>b.f?1:a.i-b.i});var sl=0,tc=0,ta=0;ev.forEach(function(e){if(e.t==="c"){sl+=e.m;tc+=e.m}else{sl-=e.m;ta+=e.m}e.s=sl});
+    box.innerHTML='<h2 class="est-t">📒 Mi estado de cuenta</h2><div class="est-k"><div><span>Compras</span><b>'+money(tc)+'</b></div><div><span>Abonado</span><b>'+money(ta)+'</b></div><div class="'+(sl>0?"deb":"ok")+'"><span>Saldo</span><b>'+(sl>0?money(sl):"Al día ✅")+'</b></div></div>'
+      +'<div class="est-s"><table><thead><tr><th>Fecha</th><th>Detalle</th><th class="n">Monto</th><th class="n">Saldo</th></tr></thead><tbody>'+ev.slice().reverse().map(function(e){return'<tr><td>'+fd(e.f)+'</td><td>'+esc(e.d)+'</td><td class="n '+(e.t==="a"?"ab":"")+'">'+(e.t==="a"?"−":"")+money(e.m)+'</td><td class="n">'+money(e.s)+'</td></tr>'}).join("")+'</tbody></table></div>'
+      +(c.nota?'<p class="est-no">💬 '+esc(c.nota)+'</p>':"")}
   async function mostrarYo(u){var p=null;try{var r=await sb.from("clientes_tienda").select("*").eq("id",u.id).maybeSingle();p=r.data}catch(_){}
     var n=(p&&p.nombre)||(u.user_metadata&&u.user_metadata.nombre)||u.email;$("yoN").textContent="Hola, "+String(n).split(" ")[0];$("yoE").textContent=u.email;$("yoIni").textContent=String(n).trim().charAt(0).toUpperCase();
+    estadoCuenta(p);
     $("dN").value=(p&&p.nombre)||"";$("dT").value=(p&&p.telefono)||"";$("dC").value=(p&&p.cedula)||"";$("dD").value=(p&&p.direccion)||"";ver("vYo")}
   $("abrirReg").onclick=function(){$("fReg").hidden=false;$("abrirReg").hidden=true;$("regTxt").hidden=true;$("rN").focus()};
   $("olv").onclick=function(){$("oE").value=$("inE").value;ver("vOlv")};
@@ -171,5 +195,6 @@ document.addEventListener("dragstart",function(e){e.preventDefault()});
 document.addEventListener("selectstart",function(e){if(!ok(e.target))e.preventDefault()});
 document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==="u"||k==="s"||k==="p"||(e.shiftKey&&(k==="i"||k==="j"||k==="c"))))e.preventDefault();if(k==="f12")e.preventDefault()});
 if(navigator.share){try{navigator.share=function(){return Promise.reject(new Error("Compartir requiere permiso del dueño"))}}catch(_){}}})()</script>
+<script src="atras.js" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="26";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="28";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -440,6 +440,8 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .c2 .c2s button{font:700 .74rem var(--body,system-ui);padding:4px 9px;border-radius:999px;background:#F2F4F7;color:#475467;border:2px solid transparent;cursor:pointer}.c2 .c2s button.d{background:#EFF8FF;color:#175CD3}.c2 .c2s button.on{border-color:#0E6BDB;background:#0E6BDB;color:#fff}.c2 .c2s button.hit{outline:2px solid #FDB022}
 .c2 .selx{margin:8px 16px 0;padding:9px 11px;border-radius:12px;background:#F8FAFC;border:1px solid #EAECF0;font-size:.84rem;color:#344054;display:flex;flex-direction:column;gap:3px}.c2 .selx .tcl{margin-top:3px;padding-top:5px;border-top:1px dashed #D0D5DD;color:#475467}.c2 .selx a{color:#0E6BDB;font-weight:800}
 .c2 .ics .cdel{color:#B42318}.c2 .ics .cdel:hover{background:#FEF3F2;border-color:#FDA29B}
+.fpc[data-fpk]{cursor:pointer;transition:transform .15s,box-shadow .15s}.fpc[data-fpk]:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(16,24,40,.35)}
+.fpcl{margin:12px 0;background:var(--surface,#fff);border:1px solid var(--line,#E4E7EC);border-radius:14px;padding:10px 12px}.fpclt{font-weight:800;margin-bottom:8px}.fpclt small{font-weight:500;color:var(--muted)}.fpcr{cursor:pointer}.fpcr:hover td{background:#F5F8FF}
 </style>
 <link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#0E6BDB"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
@@ -1748,9 +1750,11 @@ function fpTag(a){const f=fpDe(a);return f==="SINPE"?'<span class="fpt s">📱 S
 function fpTxt(a){const f=fpDe(a);return f?" por "+f:""}
 function fpEnPer(f){if(!f)return fpPer==="todo";const h=isoD(new Date());if(fpPer==="hoy")return f===h;if(fpPer==="7"){const d=new Date();d.setDate(d.getDate()-6);return f>=isoD(d)&&f<=h}if(fpPer==="mes")return f.slice(0,7)===h.slice(0,7);return true}
 function fpCards(l){const o={SINPE:{m:0,n:0},Efectivo:{m:0,n:0},"":{m:0,n:0}};l.forEach(a=>{const k=fpDe(a);o[k].m+=+a.m||0;o[k].n++});const tm=o.SINPE.m+o.Efectivo.m+o[""].m,tn=o.SINPE.n+o.Efectivo.n+o[""].n,ab=n=>`${n} abono${n===1?"":"s"}`;
-  return`<div class="fpres"><div class="fpc s"><span>📱 SINPE</span><b>${money(o.SINPE.m)}</b><small>${ab(o.SINPE.n)}</small></div><div class="fpc e"><span>💵 Efectivo</span><b>${money(o.Efectivo.m)}</b><small>${ab(o.Efectivo.n)}</small></div>${o[""].n?`<div class="fpc"><span>Sin indicar</span><b>${money(o[""].m)}</b><small>${ab(o[""].n)} de antes</small></div>`:""}<div class="fpc t"><span>Total cobrado</span><b>${money(tm)}</b><small>${ab(tn)}</small></div></div>`}
-function fpFiltros(){const P=[["hoy","Hoy"],["7","7 días"],["mes","Este mes"],["todo","Todo"]],V=[["","Todos"],["SINPE","📱 SINPE"],["Efectivo","💵 Efectivo"]];
+  return`<div class="fpres"><div class="fpc s" data-fpk="SINPE" role="button" tabindex="0" title="Ver quiénes pagaron por SINPE"><span>📱 SINPE</span><b>${money(o.SINPE.m)}</b><small>${ab(o.SINPE.n)}</small></div><div class="fpc e" data-fpk="Efectivo" role="button" tabindex="0" title="Ver quiénes pagaron en efectivo"><span>💵 Efectivo</span><b>${money(o.Efectivo.m)}</b><small>${ab(o.Efectivo.n)}</small></div>${o[""].n?`<div class="fpc" data-fpk="sin" role="button" tabindex="0" title="Ver los abonos sin forma de pago"><span>Sin indicar</span><b>${money(o[""].m)}</b><small>${ab(o[""].n)} de antes</small></div>`:""}<div class="fpc t" data-fpk="" role="button" tabindex="0" title="Ver todos"><span>Total cobrado</span><b>${money(tm)}</b><small>${ab(tn)}</small></div></div>`}
+function fpFiltros(){const P=[["hoy","Hoy"],["7","7 días"],["mes","Este mes"],["todo","Todo"]],V=[["","Todos"],["SINPE","📱 SINPE"],["Efectivo","💵 Efectivo"],["sin","❔ Sin indicar"]];
   return`<div class="fpbar"><div class="pchips" data-fpper>${P.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${fpPer===k}">${t}</button>`).join("")}</div><div class="pchips" data-fpver>${V.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${fpVer===k}">${t}</button>`).join("")}</div></div>`}
+document.addEventListener("click",e=>{const k=e.target.closest("[data-fpk]");if(k){fpVer=fpVer===k.dataset.fpk?"":k.dataset.fpk;try{pgRender()}catch(_){}try{cFpRender()}catch(_){}return}});
+const fpOk=a=>!fpVer||(fpVer==="sin"?!fpDe(a):fpDe(a)===fpVer);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fpper] button,[data-fpver] button");if(!b)return;if(b.closest("[data-fpper]"))fpPer=b.dataset.k;else fpVer=b.dataset.k;try{pgRender()}catch(_){}try{cFpRender()}catch(_){}});
 // Abonos con fecha equivocada (en el futuro o muy vieja): corregir o borrar
 function rarosLista(){const h=isoD(new Date()),r=[],mal=f=>!!f&&(f>h||f<"2015-01-01");if(!DB)return r;
@@ -1767,8 +1771,14 @@ function rarosRender(){const el=$("rarosBox");if(!el)return;const l=rarosLista()
     if(o.t==="c"){const c=DB.clientes.find(x=>x.id===o.id);if(c)c.abonos=c.abonos.filter(x=>x!==o.a)}else o.p.ab=o.p.ab.filter(x=>x!==o.a);
     saveDraft();toast(`Abono de ${money(o.a.m)} borrado de ${o.n}`);rarosRender()}}
 // Abonos de las cuentas de la tienda, por forma de pago
-function cFpRender(){const el=$("cFpBox");if(!el||!DB)return;const l=[];DB.clientes.forEach(c=>(c.abonos||[]).forEach(a=>{if(fpEnPer(a.f))l.push({c,a})}));l.sort((x,y)=>String(y.a.f).localeCompare(String(x.a.f)));const v=l.filter(o=>!fpVer||fpDe(o.a)===fpVer);
-  el.innerHTML=`<h3 style="margin:0 0 8px;font:800 1.1rem var(--display)">💳 Abonos por SINPE y efectivo</h3>${fpFiltros()}${fpCards(l.map(o=>o.a))}${v.length?`<details><summary style="cursor:pointer;font-weight:700">Ver los ${v.length} abono${v.length===1?"":"s"}</summary><div class="pscroll" style="max-height:45vh"><table class="ptbl"><tbody>${v.slice(0,300).map(o=>`<tr><td>${fLarga(o.a.f)}</td><td>${esc(o.c.n)}${o.a.d?`<br><small class="muted">${esc(o.a.d)}</small>`:""}</td><td>${fpTag(o.a)||'<small class="muted">sin indicar</small>'}</td><td class="n g">${money(o.a.m)}</td></tr>`).join("")}</tbody></table></div></details>`:'<p class="muted" style="margin:0">No hay abonos en ese periodo.</p>'}`}
+function cFpRender(){const el=$("cFpBox");if(!el||!DB)return;const l=[];DB.clientes.forEach(c=>(c.abonos||[]).forEach(a=>{if(fpEnPer(a.f))l.push({c,a})}));l.sort((x,y)=>String(y.a.f).localeCompare(String(x.a.f)));const v=l.filter(o=>fpOk(o.a));
+  const g=new Map();v.forEach(o=>{const x=g.get(o.c)||{c:o.c,m:0,n:0,u:"",fp:new Set()};x.m+=+o.a.m||0;x.n++;if(!x.u||o.a.f>x.u)x.u=o.a.f;x.fp.add(fpDe(o.a)||"sin");g.set(o.c,x)});const G=[...g.values()].sort((x,y)=>y.m-x.m);
+  const tit=fpVer==="SINPE"?"📱 Clientes que pagaron por SINPE":fpVer==="Efectivo"?"💵 Clientes que pagaron en efectivo":fpVer==="sin"?"❔ Clientes con abonos sin forma de pago":"👥 Clientes que abonaron";
+  const fpI=k=>k==="SINPE"?"📱":k==="Efectivo"?"💵":"❔";
+  el.innerHTML=`<h3 style="margin:0 0 8px;font:800 1.1rem var(--display)">💳 Abonos por SINPE y efectivo</h3>${fpFiltros()}${fpCards(l.map(o=>o.a))}
+  ${G.length?`<div class="fpcl"><div class="fpclt">${tit} <small>(${G.length} cliente${G.length===1?"":"s"} · ${money(G.reduce((a,x)=>a+x.m,0))})</small></div><div class="pscroll" style="max-height:45vh"><table class="ptbl"><thead><tr><th>Cliente</th><th>Forma</th><th class="n">Abonos</th><th>Último</th><th class="n">Total</th></tr></thead><tbody>${G.map(x=>`<tr class="fpcr" data-fpcli="${esc(x.c.id)}"><td><b>${esc(x.c.n)}</b></td><td>${[...x.fp].map(fpI).join(" ")}</td><td class="n">${x.n}</td><td>${fLarga(x.u)}</td><td class="n g"><b>${money(x.m)}</b></td></tr>`).join("")}</tbody></table></div></div>`:""}
+  ${v.length?`<details${fpVer?" open":""}><summary style="cursor:pointer;font-weight:700">Ver los ${v.length} abono${v.length===1?"":"s"} uno por uno</summary><div class="pscroll" style="max-height:45vh"><table class="ptbl"><tbody>${v.slice(0,300).map(o=>`<tr><td>${fLarga(o.a.f)}</td><td>${esc(o.c.n)}${o.a.d?`<br><small class="muted">${esc(o.a.d)}</small>`:""}</td><td>${fpTag(o.a)||'<small class="muted">sin indicar</small>'}</td><td class="n g">${money(o.a.m)}</td></tr>`).join("")}</tbody></table></div></details>`:'<p class="muted" style="margin:0">No hay abonos en ese periodo.</p>'}`;
+  el.querySelectorAll("[data-fpcli]").forEach(tr=>tr.onclick=()=>{const c=DB.clientes.find(x=>x.id===tr.dataset.fpcli);if(c){try{location.hash="#clientes";cur=c.id;renderList();renderEditor();scrollTo({top:0,behavior:"smooth"})}catch(_){}}})}
 // Vista Abonar (varios clientes)
 let abHechos=[];
 function abRender(){
@@ -1890,7 +1900,7 @@ $("clF").onsubmit=e=>{e.preventDefault();const n=UP($("clN").value),er=m=>{$("cl
 function pgRender(){const q=$("prQ").value.trim().toLowerCase();const r=[];
   (DB.prest&&DB.prest.lista||[]).forEach(p=>(p.ab||[]).forEach((a,i)=>{if(!q||[p.n,p.tel].join(" ").toLowerCase().includes(q))r.push({p,a,i})}));
   r.sort((x,y)=>String(y.a.f).localeCompare(String(x.a.f)));
-  const rp=r.filter(o=>fpEnPer(o.a.f));if($("pgFpBox"))$("pgFpBox").innerHTML=fpFiltros()+fpCards(rp.map(o=>o.a));const rv=rp.filter(o=>!fpVer||fpDe(o.a)===fpVer);
+  const rp=r.filter(o=>fpEnPer(o.a.f));if($("pgFpBox"))$("pgFpBox").innerHTML=fpFiltros()+fpCards(rp.map(o=>o.a));const rv=rp.filter(o=>fpOk(o.a));
   $("pgTbl").innerHTML=rv.length?`<thead><tr><th>Fecha</th><th>Cliente / cuenta</th><th>Forma</th><th class="n">Pago</th><th></th></tr></thead><tbody>${rv.slice(0,300).map(o=>`<tr><td>${fLarga(o.a.f)}${o.a.d?`<br><small class="muted">${esc(o.a.d)}</small>`:""}</td><td>${esc(o.p.n)}${o.a.w?"":' <small class="muted">· Excel</small>'}</td><td>${fpTag(o.a)||'<small class="muted">—</small>'}</td><td class="n g">${money(o.a.m)}</td><td><button class="btn danger small" data-pgdel="1" data-k="${prInfo(o.p).key}" data-i="${o.i}">🗑</button></td></tr>`).join("")}</tbody>`:'<tbody><tr><td class="muted">No hay pagos en ese periodo.</td></tr></tbody>'}
 $("pgTbl").onclick=e=>{const b=e.target.closest("[data-pgdel]");if(!b)return;
   if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Borrar?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑"}},3000);return}
@@ -2824,6 +2834,7 @@ document.addEventListener("dragstart",function(e){e.preventDefault()});
 document.addEventListener("selectstart",function(e){if(!ok(e.target))e.preventDefault()});
 document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==="u"||k==="s"||k==="p"||(e.shiftKey&&(k==="i"||k==="j"||k==="c"))))e.preventDefault();if(k==="f12")e.preventDefault()});
 if(navigator.share){try{navigator.share=function(){return Promise.reject(new Error("Compartir requiere permiso del dueño"))}}catch(_){}}})()</script>
+<script src="atras.js" defer></script>
 </body>
 </html>
 
