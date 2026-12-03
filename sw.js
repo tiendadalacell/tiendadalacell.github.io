@@ -1,7 +1,7 @@
 // DALACELL Tienda: permite instalar la app.
 // Siempre trae la versión más nueva de cada página desde internet (no usa copias guardadas),
 // así todos los celulares con la app reciben los cambios apenas se suben a GitHub.
-const VERSION = "2026-12-03-38";
+const VERSION = "2026-12-03-39";
 self.addEventListener("install",()=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{

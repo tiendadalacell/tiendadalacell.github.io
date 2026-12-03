@@ -1,6 +1,6 @@
 {
- "v": "2026-12-03-52",
- "notas": "Panel: claves y contraseñas en un solo lugar.",
+ "v": "2026-12-03-53",
+ "notas": "Tienda más rápida y textos de Mi cuenta actualizados.",
  "paginas": {
   "acceder.html": "15",
   "admin-clientes.html": "34",
@@ -11,9 +11,9 @@
   "colaborador.html": "9",
   "cuenta.html": "11",
   "entrar.html": "19",
-  "index.html": "14",
+  "index.html": "15",
   "panel.html": "24",
-  "pedido.html": "7",
+  "pedido.html": "8",
   "equipo.html": "1"
  }
 }
