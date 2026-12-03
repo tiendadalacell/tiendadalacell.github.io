@@ -1,9 +1,9 @@
 {
- "v": "2026-12-03-55",
- "notas": "Cobros: cancelar o reactivar préstamos eligiendo cuáles, con Deshacer.",
+ "v": "2026-12-03-56",
+ "notas": "Cobros: cancelar cuentas también desde la ficha del cliente.",
  "paginas": {
   "acceder.html": "15",
-  "admin-clientes.html": "35",
+  "admin-clientes.html": "36",
   "admin.html": "35",
   "app.html": "24",
   "aprobar.html": "3",
