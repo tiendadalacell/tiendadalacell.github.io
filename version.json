@@ -1,6 +1,6 @@
 {
- "v": "2026-12-03-59",
- "notas": "Nuevo: chat entre usted y el mensajero en cada pedido.",
+ "v": "2026-12-03-60",
+ "notas": "Panel: barra de secciones y Resumen en un botón.",
  "paginas": {
   "acceder.html": "15",
   "admin-clientes.html": "39",
@@ -12,7 +12,7 @@
   "cuenta.html": "11",
   "entrar.html": "19",
   "index.html": "16",
-  "panel.html": "24",
+  "panel.html": "25",
   "pedido.html": "8",
   "equipo.html": "1"
  }
