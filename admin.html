@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="30";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="28";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -298,8 +298,6 @@ body:not(.locked) .gate{display:none}
 .atbl.xart tr.ya td:first-child,.atbl.xart tr.ya .fa1,.atbl.xart tr.ya .fa2{background:#F1FAF4}
 .gcx{font-size:.78rem;opacity:.85;margin-top:-4px}
 .gmov .xc{min-width:110px}.gmov select.xc{min-width:150px}.gmov td{padding:3px 4px!important}
-.sperm{display:flex;flex-wrap:wrap;gap:6px}.sperm button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 11px;font:600 .85rem var(--body);cursor:pointer}.sperm button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
-body.modo-sub #tabSeg{display:none}#ckM,#soM{max-width:440px}
 </style>
 </head>
 <body class="locked">
@@ -310,7 +308,7 @@ body.modo-sub #tabSeg{display:none}#ckM,#soM{max-width:440px}
     <div class="hact"><a class="btn hbtn" href="catalogo.html" target="_blank" rel="noopener" title="Ver la tienda">🛍️<span> Ver tienda</span></a><button class="btn hbtn" id="logout" title="Cerrar sesión">⏻<span> Salir</span></button></div>
   </div></div>
   <div class="wrap tabrow">
-    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="#productos" id="tabProd" aria-current="page">📦 Productos</a><a href="#inventario" id="tabInv">🗃️ Inventario</a><a href="#articulos" id="tabArt">📋 Artículos y ventas</a><a href="#gastos" id="tabGas">💸 Gastos</a><a href="#seguridad" id="tabSeg">🛡️ Seguridad</a><a href="admin-clientes.html">👥 Clientes</a><a href="admin-clientes.html#pagos">💰 Pagos</a><a href="admin-clientes.html#cobros">📒 Cobros</a><a href="admin-clientes.html#pedidos">🛒 Pedidos</a></nav>
+    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="#productos" id="tabProd" aria-current="page">📦 Productos</a><a href="#inventario" id="tabInv">🗃️ Inventario</a><a href="#articulos" id="tabArt">📋 Artículos y ventas</a><a href="#gastos" id="tabGas">💸 Gastos</a><a href="admin-clientes.html">👥 Clientes</a><a href="admin-clientes.html#pagos">💰 Pagos</a><a href="admin-clientes.html#cobros">📒 Cobros</a><a href="admin-clientes.html#pedidos">🛒 Pedidos</a></nav>
   </div>
   <div class="wrap actrow">
     <button type="button" id="conx" class="conx" title="Estado de la conexión">…</button>
@@ -509,46 +507,6 @@ body.modo-sub #tabSeg{display:none}#ckM,#soM{max-width:440px}
       <p class="gav" id="gFuera" hidden></p><div class="iscroll"><table class="itbl atbl gmov" id="gTbl"></table></div>
     </div>
   </section>
-  <section id="seg" hidden>
-    <div class="ctop"><h2 class="itit">🛡️ Seguridad <small style="font:500 .85rem var(--body);color:var(--muted)">subadministradores, permisos y avisos</small></h2>
-      <button type="button" class="btn main" id="sGuardar">💾 Guardar seguridad</button></div>
-    <div class="gcols">
-      <div class="panel gform">
-        <h3>📣 Avisos al dueño (únicos medios de recuperación)</h3>
-        <label>WhatsApp del dueño</label><input id="sWa" inputmode="tel" placeholder="7047 7013">
-        <label>Correo del dueño</label><input id="sMail" type="email" placeholder="correo@gmail.com">
-        <label>Clave de CallMeBot (para que el WhatsApp llegue solo)</label><input id="sCmb" placeholder="Ej. 123456">
-        <details class="anota" style="margin-top:8px"><summary><b>¿Cómo saco la clave de CallMeBot?</b></summary>
-          <ol style="margin:6px 0 0;padding-left:18px"><li>Guarde en sus contactos el número <b>+34 644 51 95 23</b> (CallMeBot).</li><li>Mándele por WhatsApp este mensaje: <b>I allow callmebot to send me messages</b></li><li>Le responde con su <b>apikey</b> (un número). Póngalo aquí.</li></ol>
-          <p style="margin:6px 0 0">El <b>correo</b> llega sin clave: la primera vez le llega un correo de <b>FormSubmit</b> para activarlo; tóquelo una vez.</p></details>
-        <button type="button" class="btn act" id="sProbar" style="margin-top:10px">📨 Mandar aviso de prueba</button>
-      </div>
-      <form class="panel gform" id="sF" autocomplete="off">
-        <h3>➕ Nuevo subadministrador</h3>
-        <div class="g2"><div><label>Nombre</label><input id="sN" required placeholder="Ej. Karla"></div><div><label>WhatsApp</label><input id="sT" inputmode="tel" placeholder="8888 8888"></div></div>
-        <div class="g2"><div><label>Usuario</label><input id="sU" required placeholder="karla" autocapitalize="none"></div><div><label>Contraseña</label><input id="sP" required minlength="6" placeholder="mínimo 6" autocomplete="new-password"></div></div>
-        <label>Permisos</label><div class="sperm" id="sPerm"></div>
-        <button class="btn main" style="width:100%;margin-top:10px">➕ Agregar</button>
-      </form>
-    </div>
-    <div class="panel gform" style="margin-top:14px" id="supaBox">
-      <h3>☁️ Conectar Supabase (base de datos de clientes registrados)</h3>
-      <ol class="anota" style="margin:0 0 8px;padding-left:22px">
-        <li>Entre a <a href="https://supabase.com/dashboard" target="_blank" rel="noopener"><b>supabase.com</b></a> con Google (<b>brianyzaack@gmail.com</b>) → <b>New project</b> → nombre <b>dalacell</b>, invente una contraseña, región <b>East US</b> → <b>Create</b>. Espere 2 minutos.</li>
-        <li>Menú izquierdo → <b>SQL Editor</b> → pegue todo el archivo <a href="PEGAR_EN_SUPABASE.sql" target="_blank" rel="noopener"><b>PEGAR_EN_SUPABASE.sql</b></a> → <b>Run</b>.</li>
-        <li>Menú izquierdo → <b>Project Settings → API Keys / Data API</b>: copie el <b>Project URL</b> y la clave <b>anon public</b> (o <b>publishable</b>) y péguelos aquí abajo → <b>Guardar conexión</b>.</li>
-        <li>Abra <a href="acceder.html" target="_blank" rel="noopener"><b>Mi cuenta (acceder)</b></a> y regístrese con <b>brianyzaack@gmail.com</b>: con esa cuenta ve la lista en el Panel.</li></ol>
-      <div class="g2"><div><label>Project URL</label><input id="spU" placeholder="https://xxxx.supabase.co"></div><div><label>Clave anon / publishable</label><input id="spK" placeholder="eyJ… o sb_publishable_…"></div></div>
-      <button type="button" class="btn main" id="spG" style="margin-top:10px">☁️ Guardar conexión</button> <span id="spE" class="anota"></span>
-    </div>
-    <div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px">👥 Subadministradores</h3><div class="iscroll"><table class="itbl atbl" id="sTbl"></table></div>
-      <p class="anota" style="margin:10px 0 0">Los subadministradores entran en <b>entrar.html</b> → <b>“Soy subadministrador”</b>. Pueden trabajar, pero para <b>guardar, publicar, modificar o borrar</b> le llega a usted una solicitud por WhatsApp y correo, y solo pasa si usted la autoriza con su clave. Después de cambiar algo aquí toque <b>💾 Guardar seguridad</b>.</p></div>
-  </section>
-  <div class="ghbg" id="ckBg" hidden></div>
-  <form class="ghm" id="ckM" hidden autocomplete="off" role="dialog" aria-modal="true"><h2 id="ckT">🔑 Clave del dueño</h2><p id="ckX" style="margin:0 0 10px">Para guardar escriba su clave.</p>
-    <input id="ckP" type="password" placeholder="Su contraseña" style="width:100%;padding:12px;border:1px solid #DDE3EA;border-radius:12px;font-size:1rem;box-sizing:border-box">
-    <p class="msg err" id="ckE" hidden></p><div class="row" style="margin-top:12px"><button type="button" class="gb" id="ckNo">Cancelar</button><button class="gb main">Continuar</button></div></form>
-  <div class="ghm" id="soM" hidden role="dialog" aria-modal="true"><h2>⏳ Esperando autorización</h2><div id="soB"></div></div>
   <section id="inv" hidden>
     <div class="ctop"><h2 class="itit">Inventario</h2><button class="btn xls" id="iXls" type="button">⬇ Descargar en Excel</button></div>
     <div class="ik" id="iK"></div>
@@ -575,7 +533,7 @@ body.modo-sub #tabSeg{display:none}#ckM,#soM{max-width:440px}
 
 <script src="iconos.js"></script>
 <!-- productos.js siempre se carga nuevo (sin copia vieja) -->
-<script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script><script src="tienda-borrador.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script><script src="seguridad.js?v='+Date.now()+'"><\/script><script src="seg-comun.js?v='+Date.now()+'"><\/script><script src="supabase-config.js?v='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script><script src="tienda-borrador.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script>')</script>
 <script>// Lo guardado sin publicar (borrador) manda en el administrador; la tienda solo ve lo publicado
 window.PUB_ACT=window.PRODUCTOS_ACT||"";if(window.BORRADOR&&Date.parse(BORRADOR.act)>Date.parse(window.PRODUCTOS_ACT||0)){window.TIENDA=BORRADOR.T;window.CATALOGO_TODO=BORRADOR.C;window.CATALOGO=BORRADOR.C;window.PRODUCTOS_ACT=BORRADOR.act}</script>
 <script>
@@ -769,11 +727,11 @@ S.forEach(([id,k,num])=>$(id).oninput=e=>{let v=e.target.value;if(k==="whatsapp"
 // --- Descargar / abrir / descartar
 function buildBorr(){return "// Borrador de productos (NO se ve en la tienda hasta tocar Publicar)\nwindow.BORRADOR = "+JSON.stringify({act:window.__actNuevo=new Date().toISOString(),T,C})+";\n"}
 function pubEstado(){const b=$("pubBtn");if(!b)return;const pend=Date.parse(window.PUB_ACT||0)<actBase;b.classList.toggle("pend",pend);b.textContent=pend?"🚀 Publicar en la tienda (hay cambios)":"🚀 Publicar en la tienda"}
-async function publicar(yaOk){if(!(window.GHPUB&&GHPUB.tok())){GHPUB.config();return}
-  if(!yaOk&&!confirm("¿Publicar ahora? Los clientes verán todos los cambios en la tienda en 1 o 2 minutos."))return;
+async function publicar(){if(!(window.GHPUB&&GHPUB.tok())){GHPUB.config();return}
+  if(!confirm("¿Publicar ahora? Los clientes verán todos los cambios en la tienda en 1 o 2 minutos."))return;
   await guardarTienda(true,true);const b=$("pubBtn");b.disabled=true;b.textContent="Publicando…";
   try{await fotosAArchivos();const n=C.reduce((a,c)=>a+c.items.length,0);await GHPUB.put("tienda-productos.js",buildFile(),`Productos publicados (${n})`);window.PUB_ACT=window.__actNuevo;actBase=Math.max(actBase,Date.parse(window.__actNuevo));
-    $("status").textContent="🚀 Publicado en la tienda "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})+" · se ve en 1 o 2 minutos";toast("🚀 Publicado. En 1 o 2 minutos se ve en la tienda.");try{SEGU.avisar(`🚀 ${QUIEN()} publicó la tienda (${n} productos).`,"🚀 DALACELL: tienda publicada")}catch(_){}}
+    $("status").textContent="🚀 Publicado en la tienda "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})+" · se ve en 1 o 2 minutos";toast("🚀 Publicado. En 1 o 2 minutos se ve en la tienda.")}
   catch(e){toast(e.txt||"No se pudo publicar. Revise el internet.")}finally{b.disabled=false;pubEstado()}}
 function buildFile(){
   return "// Archivo generado por admin.html — "+new Date().toLocaleString("es-CR")+"\nwindow.TIENDA = "+JSON.stringify(T,null,1)+";\nwindow.CATALOGO = "+JSON.stringify(C,null,1)+";\nwindow.PRODUCTOS_ACT = "+JSON.stringify(window.__actNuevo=new Date().toISOString())+";\n"+
@@ -790,7 +748,7 @@ $("download").onclick=()=>{
 // 💾 Guardar: sube productos.js a la tienda sin descargar ni pegar; también se guarda solo tras cada cambio
 let gT=null,gRun=false,gAgain=false,gLast=null;
 const cuerpoP=(t,c)=>"window.TIENDA = "+JSON.stringify(t,null,1)+";\nwindow.CATALOGO = "+JSON.stringify(c,null,1)+";\n";
-const autoOnP=()=>false; // ahora se guarda en internet solo con 💾 Guardar y la clave del dueño
+const autoOnP=()=>{try{return localStorage.getItem("dalacell-autoguardar")!=="0"}catch(_){return true}};
 // Fotos: se suben como archivos aparte (fotos/xxxx.jpg) para que la tienda cargue rápido con muchos clientes a la vez
 const FSK="dalacell-fotos-subidas";
 async function fotosAArchivos(){const L=C.flatMap(c=>c.items).filter(i=>typeof i.img==="string"&&i.img.startsWith("data:image"));if(!L.length)return 0;
@@ -801,7 +759,7 @@ async function fotosAArchivos(){const L=C.flatMap(c=>c.items).filter(i=>typeof i
     if(!ya[p]){await GHPUB.putB64(p,m[2],"Foto de producto");ya[p]=1;try{localStorage.setItem(FSK,JSON.stringify(ya))}catch(_){}}
     i.img=p}
   try{save()}catch(_){}return n}
-async function guardarTienda(manual,sinAviso,conAviso){
+async function guardarTienda(manual,sinAviso){
   if(!(window.GHPUB&&GHPUB.tok())){if(manual)$("download").click();return}
   const empty=C.flatMap(c=>c.items).filter(i=>!i.n.trim()||!i.p);
   const faltan=empty.length;
@@ -811,13 +769,12 @@ async function guardarTienda(manual,sinAviso,conAviso){
   try{const rem=await actRemota();if(rem&&rem>actBase){if(!manual){conexion("otro");$("status").textContent="⚠ Otro aparato guardó cambios: toque 🔄 Traer o 💾 Guardar";return}
     if(!confirm("Otro aparato guardó productos después de que usted abrió esta página.\n\nAceptar = guardar lo de este aparato (reemplaza lo del otro)\nCancelar = no guardar"))return}}catch(_){}
   gRun=true;const b=$("ghPub");b.disabled=true;b.textContent="Guardando…";$("status").textContent="Guardando en la tienda…";
-  try{await fotosAArchivos();const n=C.reduce((a,c)=>a+c.items.length,0);const resu=conAviso?diffResumen():"";await GHPUB.put("tienda-borrador.js",buildBorr(),`Productos guardados sin publicar (${n})`);if(conAviso)try{SEGU.avisar(`💾 ${QUIEN()} guardó cambios de productos.
-${resu}`,"💾 DALACELL: cambios guardados")}catch(_){}gLast=cuerpoP(T,C);actBase=Date.parse(window.__actNuevo);try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d){d.t=actBase+1;localStorage.setItem(KEY,JSON.stringify(d))}}catch(_){}conexion("ok");
+  try{await fotosAArchivos();const n=C.reduce((a,c)=>a+c.items.length,0);await GHPUB.put("tienda-borrador.js",buildBorr(),`Productos guardados sin publicar (${n})`);gLast=cuerpoP(T,C);actBase=Date.parse(window.__actNuevo);try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d){d.t=actBase+1;localStorage.setItem(KEY,JSON.stringify(d))}}catch(_){}conexion("ok");
     $("status").textContent="✓ Guardado "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})+" · todavía NO se ve en la tienda (toque 🚀 Publicar)";pubEstado();if(manual&&!sinAviso)toast("💾 Guardado. Los clientes no lo ven hasta que toque 🚀 Publicar.")}
   catch(e){conexion(navigator.onLine?"err":"off");$("status").textContent="⚠ No se guardó · toca 💾 Guardar";toast(e.txt||"No se pudo guardar. Revisa tu internet.")}
   finally{gRun=false;b.disabled=false;b.textContent="💾 Guardar";if(gAgain){gAgain=false;programarP()}}}
 function programarP(){if(!(window.GHPUB&&GHPUB.tok())||!autoOnP())return;clearTimeout(gT);gT=setTimeout(()=>guardarTienda(false),4000);$("status").textContent="● Se guarda solo en unos segundos…"}
-setTimeout(pubEstado,500);
+$("ghPub").onclick=()=>guardarTienda(true);$("pubBtn").onclick=publicar;setTimeout(pubEstado,500);
 $("tkGoP").onclick=()=>GHPUB.config(()=>{modoGuardar();guardarTienda(true)});
 window.addEventListener("gh-cambio",()=>{const t=GHPUB.tok();$("tkGoP").textContent=t?"🔑 Conectado ✓ (cambiar o quitar)":"🔑 Conectar con GitHub para que 💾 Guardar suba solo (opcional)"});window.addEventListener("load",()=>window.dispatchEvent(new Event("gh-cambio")));
 function modoGuardar(){const t=window.GHPUB&&GHPUB.tok();$("dlBanner").hidden=true;$("dlPanel").hidden=true;$("download").hidden=true;$("tkChip").hidden=!!t}
@@ -1093,7 +1050,7 @@ $("aXls").onclick=async()=>{await cargarXLSX();const L=aFiltrar(),wb=XLSX.utils.
   const a=[["Artículo","Veces vendido","Costo","Precio dado","Ganancia total","Proveedor","Última venta","En catálogo"]].concat(aArts(L).map(x=>[x.n,x.veces,x.c,x.p,x.gan,x.pv,x.f,aEnCat().get(x.k)||""]));
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(v),"Ventas");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Proveedor","Teléfono","Página web"]].concat(PV.map(p=>[p.n,p.tel,p.web]))),"Proveedores");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),"Artículos");XLSX.writeFile(wb,"articulos-y-ventas-"+new Date().toISOString().slice(0,10)+".xlsx")};
 function vistaP(){
-  const inv=location.hash==="#inventario",art=location.hash==="#articulos",gas=location.hash==="#gastos",seg=location.hash==="#seguridad"&&!window.SUB,otra=inv||art||gas||seg;$("seg").hidden=!seg;$("tabSeg").setAttribute("aria-current",seg?"page":"false");if(seg&&window.SEGU){sRender();spPinta()}
+  const inv=location.hash==="#inventario",art=location.hash==="#articulos",gas=location.hash==="#gastos",otra=inv||art||gas;
   $("inv").hidden=!inv;$("art").hidden=!art;$("gas").hidden=!gas;$("tabGas").setAttribute("aria-current",gas?"page":"false");if(gas){if(!AV){try{AV=JSON.parse(localStorage.getItem(AK)||"null")}catch(_){}}if(AV)AV.L.forEach(v=>aCalc(v));gRender()}document.querySelector(".cols").hidden=otra;document.querySelectorAll("main>.banner").forEach(x=>x.style.display=otra?"none":"");
   $("tabInv").setAttribute("aria-current",inv?"page":"false");$("tabArt").setAttribute("aria-current",art?"page":"false");$("tabProd").setAttribute("aria-current",otra?"false":"page");
   if(inv)iRender();if(art)aRender();
@@ -1214,79 +1171,6 @@ $("gas").addEventListener("change",e=>{const t=e.target;
     if(k!=="n"){const op=t.closest("details");gRender();}}});
 $("gQ").addEventListener("input",gTabla);
 setTimeout(gAvisoGlobal,800);
-// ===== 🛡️ Seguridad: clave del dueño al guardar, subadministradores y autorizaciones =====
-const QUIEN=()=>window.SUB?`${window.SUB.n} (subadministrador)`:"Bryan (dueño)";
-function pedirClave(txt){return new Promise(res=>{$("ckX").textContent=txt||"Para guardar escriba su clave.";$("ckE").hidden=true;$("ckP").value="";$("ckM").hidden=$("ckBg").hidden=false;setTimeout(()=>$("ckP").focus(),50);
-  const fin=v=>{$("ckM").hidden=$("ckBg").hidden=true;$("ckM").onsubmit=$("ckNo").onclick=null;res(v)};
-  $("ckNo").onclick=()=>fin(false);$("ckM").onsubmit=async e=>{e.preventDefault();if(await window.__claveOk($("ckP").value))fin(true);else{$("ckE").textContent="Clave incorrecta.";$("ckE").hidden=false;$("ckP").value=""}}})}
-function baseCat(){const B=window.BORRADOR;return(B&&Date.parse(B.act)>Date.parse(window.PRODUCTOS_ACT||0)?B.C:(window.CATALOGO_TODO||window.CATALOGO||[]))}
-function diffResumen(){const A=new Map(),N=new Map();baseCat().forEach(c=>(c.items||[]).forEach(i=>A.set(i.id,{...i,cat:c.cat})));C.forEach(c=>c.items.forEach(i=>N.set(i.id,{...i,cat:c.cat})));
-  const nu=[],bo=[],mo=[];N.forEach((i,id)=>{const a=A.get(id);if(!a)nu.push(i.n||"(sin nombre)");else if(a.n!==i.n||+a.p!==+i.p||a.d!==i.d||a.img!==i.img||a.cat!==i.cat)mo.push((a.n!==i.n?`${a.n} → ${i.n}`:i.n)+(+a.p!==+i.p?` (₡${a.p||0} → ₡${i.p||0})`:"")+(a.cat!==i.cat?` [${a.cat} → ${i.cat}]`:""))});
-  A.forEach((a,id)=>{if(!N.has(id))bo.push(a.n||"(sin nombre)")});
-  const l=(t,x)=>x.length?`${t} (${x.length}): ${x.slice(0,8).join(", ")}${x.length>8?"…":""}\n`:"";
-  return(l("➕ Nuevos",nu)+l("✏️ Modificados",mo)+l("🗑 Borrados",bo)).trim()||"Sin cambios en productos"}
-async function solicitar(acc){if(!window.SEGU)return toast("Falta seg-comun.js");const res=diffResumen();
-  const {link}=await SEGU.nuevaSolicitud({u:SUB.u,n:SUB.n,acc,res});
-  const msg=`🔐 DALACELL: ${SUB.n} pide autorización para: ${acc}\n${res}\n\nAprobar o rechazar: ${link}`;
-  SEGU.avisar(msg,"🔐 DALACELL: piden autorización");
-  $("soB").innerHTML=`<p><b>${esc(acc)}</b></p><p style="white-space:pre-wrap;background:#F3F5F8;border-radius:12px;padding:10px">${esc(res)}</p>
-    <p>1️⃣ Mande la solicitud al dueño:</p><a class="gb ok" style="display:block;text-align:center" href="${SEGU.waLink((window.SEG||{}).wa,msg)}" target="_blank" rel="noopener">📲 Pedir autorización por WhatsApp</a>
-    <p>2️⃣ Cuando el dueño autorice, le llega un enlace: <b>ábralo en este mismo aparato</b> o péguelo aquí:</p><input id="soC" placeholder="Pegue el enlace de autorización" style="width:100%;padding:11px;border:1px solid #DDE3EA;border-radius:12px;box-sizing:border-box">
-    <p class="msg err" id="soE" hidden></p><div class="row" style="margin-top:10px"><button class="gb" id="soX" type="button">Cerrar</button><button class="gb main" id="soOk" type="button">Usar autorización</button></div>`;
-  $("soM").hidden=$("ckBg").hidden=false;$("soX").onclick=()=>{$("soM").hidden=$("ckBg").hidden=true};
-  $("soOk").onclick=()=>{const v=$("soC").value.trim(),m=/ok=([\w-]+)/.exec(v);usarAutorizacion(m?m[1]:v)}}
-async function usarAutorizacion(code){try{const r=await SEGU.abrirAprobacion(code);$("soM").hidden=$("ckBg").hidden=true;
-    const K="dalacell-gh-token",prev=localStorage.getItem(K);localStorage.setItem(K,r.tok);
-    try{if(/Publicar/.test(r.acc))await publicar(true);else await guardarTienda(true,false,true)}finally{if(prev)localStorage.setItem(K,prev);else localStorage.removeItem(K)}
-    localStorage.removeItem("dalacell-solicitud");toast("✅ Autorizado y guardado");}
-  catch(e){if($("soE")){$("soE").textContent=e.message||"No sirvió la autorización.";$("soE").hidden=false}else toast(e.message||"No sirvió la autorización.")}}
-window.addEventListener("hashchange",()=>{if(/#ok=/.test(location.hash))okDesdeHash()});
-window.addEventListener("storage",e=>{if(e.key==="dalacell-autorizado"&&e.newValue){usarAutorizacion(e.newValue);localStorage.removeItem("dalacell-autorizado")}});
-function okDesdeHash(){const m=/#ok=([\w-]+)/.exec(location.hash);if(!m)return;history.replaceState(null,"",location.pathname+"#productos");
-  setTimeout(()=>usarAutorizacion(m[1]),1200)}
-// --- botones Guardar / Publicar
-$("ghPub").onclick=async()=>{if(window.SUB)return solicitar("Guardar cambios de productos");if(await pedirClave("Para guardar los cambios escriba su clave de dueño."))guardarTienda(true,false,true)};
-$("pubBtn").onclick=async()=>{if(window.SUB)return solicitar("Publicar en la tienda");if(await pedirClave("Para publicar en la tienda escriba su clave de dueño."))publicar(true)};
-// --- modo subadministrador
-function modoSub(s){window.SUB=s;document.body.classList.add("modo-sub");const P=new Set(s.p||[]);
-  const ok={"#productos":P.has("prod"),"#inventario":P.has("prod"),"#articulos":P.has("ventas"),"#gastos":P.has("gastos")};
-  document.querySelectorAll(".atabs a").forEach(a=>{const h=a.getAttribute("href");if(h in ok){a.hidden=!ok[h]}else if(h!=="index.html")a.hidden=true});
-  if(P.has("pedidos")){const a=document.createElement("a");a.href="colaborador.html";a.textContent="🛒 Pedidos y abonos";document.querySelector(".atabs").appendChild(a)}
-  ["tkChip","download"].forEach(id=>{const x=$(id);if(x)x.hidden=true});$("conx").hidden=true;
-  if(!P.has("prod")){$("ghPub").hidden=$("pubBtn").hidden=true}
-  $("status").textContent="👤 "+s.n+" · subadministrador";
-  const cur=location.hash||"#productos";if(cur in ok&&!ok[cur]){const f=Object.keys(ok).find(k=>ok[k]);location.hash=f||"#articulos"}
-  $("logout").onclick=()=>{try{sessionStorage.removeItem("dalacell-sub");localStorage.removeItem("dalacell-sub-rec")}catch(_){}location.href="entrar.html"}}
-// --- sección Seguridad (solo dueño)
-let SEGL=null,sPermSel=new Set(["prod"]);
-function segLocal(){if(!SEGL)SEGL=JSON.parse(JSON.stringify(window.SEG||{wa:"50670477013",mail:"brianyzaack@gmail.com",cmb:"",subs:[]}));return SEGL}
-function sRender(){const S=segLocal();$("sWa").value=S.wa||"";$("sMail").value=S.mail||"";$("sCmb").value=S.cmb||"";
-  $("sPerm").innerHTML=Object.entries(SEGU.PERM).map(([k,t])=>`<button type="button" data-sp="${k}" aria-pressed="${sPermSel.has(k)}">${t}</button>`).join("");
-  $("sTbl").innerHTML=`<thead><tr><th>Nombre</th><th>Usuario</th><th>WhatsApp</th>${Object.entries(SEGU.PERM).map(([k,t])=>`<th>${t.split(" ")[0]} ${t.split(" ").slice(1,2).join(" ")}</th>`).join("")}<th>Activo</th><th>Contraseña</th><th class="xdc">Eliminar</th></tr></thead><tbody>${(S.subs||[]).map((x,i)=>`<tr><td><b>${esc(x.n)}</b></td><td>${esc(x.u)}</td><td>${esc(x.tel||"")}</td>${Object.keys(SEGU.PERM).map(k=>`<td style="text-align:center"><input type="checkbox" data-sx="${i}" data-k="${k}" ${(x.p||[]).includes(k)?"checked":""}></td>`).join("")}<td style="text-align:center"><input type="checkbox" data-son="${i}" ${x.off?"":"checked"}></td><td><button type="button" class="btn act small" data-spw="${i}">🔑 Cambiar</button></td><td class="xdc"><button type="button" class="xdel" data-sdel="${i}" title="Eliminar">${XDEL}</button></td></tr>`).join("")||'<tr><td colspan="9" class="inote">Todavía no hay subadministradores.</td></tr>'}</tbody>`}
-$("seg").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const S=segLocal();
-  if(b.dataset.sp){const k=b.dataset.sp;sPermSel.has(k)?sPermSel.delete(k):sPermSel.add(k);b.setAttribute("aria-pressed",sPermSel.has(k));return}
-  if(b.dataset.sdel){const x=S.subs[+b.dataset.sdel];if(!confirm(`¿Eliminar a ${x.n}? Ya no podrá entrar.`))return;S.subs.splice(+b.dataset.sdel,1);sRender();toast("Toque 💾 Guardar seguridad");return}
-  if(b.dataset.spw){const x=S.subs[+b.dataset.spw];const p=prompt(`Nueva contraseña para ${x.n} (mínimo 6):`);if(!p||p.length<6)return;x.sal=Math.random().toString(36).slice(2,10);x.h=await SEGU.subHash(x.u,p,x.sal);toast("Contraseña cambiada. Toque 💾 Guardar seguridad");return}
-  if(b.id==="sProbar"){const o=window.SEG;window.SEG={...segLocal(),wa:$("sWa").value.replace(/\D/g,"").replace(/^(\d{8})$/,"506$1"),mail:$("sMail").value.trim(),cmb:$("sCmb").value.trim()};
-    await SEGU.avisar("📨 Aviso de prueba: así le van a llegar los avisos de seguridad de DALACELL.","📨 DALACELL: aviso de prueba");window.SEG=o;toast("📨 Prueba enviada. Revise su correo (y WhatsApp si puso la clave de CallMeBot).");return}
-  if(b.id==="sGuardar"){S.wa=$("sWa").value.replace(/\D/g,"").replace(/^(\d{8})$/,"506$1");S.mail=$("sMail").value.trim();S.cmb=$("sCmb").value.trim();
-    if(!S.wa||!S.mail)return toast("Ponga el WhatsApp y el correo del dueño");if(!(window.GHPUB&&GHPUB.tok()))return GHPUB.config();
-    if(!await pedirClave("Para guardar la seguridad escriba su clave de dueño."))return;S.act=new Date().toISOString();
-    try{await GHPUB.put("seguridad.js","// © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados.\n// Seguridad: avisos al dueño y subadministradores (las contraseñas van cifradas, nunca en texto)\nwindow.SEG = "+JSON.stringify(S)+";\n","Seguridad actualizada");window.SEG=JSON.parse(JSON.stringify(S));
-      SEGU.avisar(`🛡️ Se cambió la seguridad. Subadministradores: ${S.subs.map(x=>x.n+(x.off?" (desactivado)":"")).join(", ")||"ninguno"}`,"🛡️ DALACELL: seguridad cambiada");toast("🛡️ Seguridad guardada. En 1 o 2 minutos aplica en todos los aparatos.")}catch(er){toast(er.txt||"No se pudo guardar")}}});
-$("seg").addEventListener("change",e=>{const t=e.target,S=segLocal();if(t.dataset.sx!==undefined){const x=S.subs[+t.dataset.sx],k=t.dataset.k;x.p=(x.p||[]).filter(z=>z!==k);if(t.checked)x.p.push(k);toast("Toque 💾 Guardar seguridad")}
-  if(t.dataset.son!==undefined){S.subs[+t.dataset.son].off=!t.checked;toast("Toque 💾 Guardar seguridad")}});
-function spPinta(){const S=window.SUPA||{};$("spU").value=S.url||"";$("spK").value=S.key||"";$("spE").textContent=S.url?"✅ Conectada":"Todavía no está conectada"}
-$("spG").onclick=async()=>{const u=$("spU").value.trim().replace(/\/$/,""),k=$("spK").value.trim();
-  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(u))return toast("El Project URL debe ser como https://xxxx.supabase.co");if(k.length<20)return toast("Pegue la clave anon o publishable completa");
-  if(!(window.GHPUB&&GHPUB.tok()))return GHPUB.config();if(!await pedirClave("Para conectar la base de datos escriba su clave de dueño."))return;
-  $("spE").textContent="Probando…";try{const r=await fetch(u+"/rest/v1/registros?select=id&limit=1",{headers:{apikey:k,Authorization:"Bearer "+k}});if(r.status===404||r.status===401&&!(await r.text()).includes("permission")){$("spE").textContent="⚠ Revise: ¿corrió el código SQL (paso 2) y copió bien la clave?";return}}catch(_){$("spE").textContent="⚠ No responde. Revise el Project URL.";return}
-  try{await GHPUB.put("supabase-config.js",`// © 2026 Bryan Hernández Chaves · DALACELL\n// Conexión a la base de datos de clientes (Supabase). La clave anon/publishable es pública: es seguro ponerla aquí.\nwindow.SUPA = ${JSON.stringify({url:u,key:k,admin:"brianyzaack@gmail.com"})};\n`,"Conectar Supabase");
-    window.SUPA={url:u,key:k,admin:"brianyzaack@gmail.com"};spPinta();SEGU.avisar("☁️ Se conectó la base de datos Supabase de DALACELL.","☁️ DALACELL: base de datos conectada");toast("☁️ Conectada. En 1 o 2 minutos funciona en toda la tienda.")}catch(er){toast(er.txt||"No se pudo guardar")}};
-$("sF").onsubmit=async e=>{e.preventDefault();const S=segLocal(),u=$("sU").value.trim().toLowerCase().replace(/\s+/g,"");if(!u)return;
-  if(S.subs.some(x=>x.u===u))return toast("Ese usuario ya existe");if($("sP").value.length<6)return toast("La contraseña debe tener 6 o más");
-  const sal=Math.random().toString(36).slice(2,10);S.subs.push({n:$("sN").value.trim(),u,tel:$("sT").value.replace(/\D/g,""),p:[...sPermSel],sal,h:await SEGU.subHash(u,$("sP").value,sal),c:new Date().toISOString()});
-  $("sF").reset();sRender();toast(`➕ ${u} agregado. Toque 💾 Guardar seguridad para activarlo.`)};
 window.addEventListener("hashchange",vistaP);setTimeout(vistaP,0); // después de cargar los productos
 
 $("discard").onclick=()=>{const b=$("discard");
@@ -1325,7 +1209,6 @@ renderStore();renderList();renderEditor();
   const stored=(window.CLIENTES&&window.CLIENTES.clave)||(window.TIENDA&&window.TIENDA.claveAdmin)||CLAVE_FIJA||(T&&T.claveAdmin)||get(localStorage,PK); // la misma contraseña de Clientes (si la cambió allá, sirve aquí)
   const creating=!stored;
   const open=()=>{document.body.classList.remove("locked")};
-  window.__claveOk=async p=>(await hash(p))===stored;
   const err=m=>{$("gErr").textContent=m;$("gErr").hidden=false};
   if(creating){
     $("gTitle").textContent="Crea tu contraseña";
@@ -1333,8 +1216,7 @@ renderStore();renderList();renderEditor();
     $("gConfirmBox").hidden=false;$("gPass").autocomplete="new-password";$("gBtn").textContent="Guardar contraseña y entrar";
     $("gForm").querySelector(".gforgot").hidden=true;
   }else if(get(sessionStorage,SK)===stored){open()}
-  else{try{const rr=JSON.parse(localStorage.getItem("dalacell-recordar")||"null");if(rr&&rr.h===stored){set(sessionStorage,SK,rr.h);set(sessionStorage,"dalacell-clientes-llave",JSON.stringify({s:rr.s,k:rr.k}));open()}else{const sb=window.SEGU&&SEGU.subSesion();if(sb){open();modoSub(sb)}else location.replace("entrar.html?ir="+encodeURIComponent("admin.html"+location.hash))}}catch(_){}}
-  if(/#ok=/.test(location.hash))okDesdeHash();
+  else{try{const rr=JSON.parse(localStorage.getItem("dalacell-recordar")||"null");if(rr&&rr.h===stored){set(sessionStorage,SK,rr.h);set(sessionStorage,"dalacell-clientes-llave",JSON.stringify({s:rr.s,k:rr.k}));open()}else location.replace("entrar.html?ir="+encodeURIComponent("admin.html"+location.hash))}catch(_){}}
   $("gShow").onchange=e=>{$("gPass").type=$("gPass2").type=e.target.checked?"text":"password"};
   $("gForm").onsubmit=async e=>{
     e.preventDefault();$("gErr").hidden=true;
