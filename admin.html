@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="16";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="17";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -243,6 +243,18 @@ body:not(.locked) .gate{display:none}
 .atbl td{padding:3px 4px!important;border-right:1px solid #EEF1F5}.atbl tr.nueva td{background:#EAF7EF}.atbl tr.nueva .xc{background:#fff;border-color:#BFE6CD}
 .atbl .xg{font-weight:800}.atbl .xpv{white-space:nowrap}.atbl .xpv .xc{display:inline-block;width:calc(100% - 46px)}.pvl{text-decoration:none;margin-left:2px}
 .pvinfo{display:block;margin-top:3px;color:var(--muted);font-size:.8rem}
+
+/* columnas fijas Cliente y Artículo, eliminar al final */
+.atbl.xgrid{border-collapse:separate;border-spacing:0}
+.atbl.xgrid .fx1,.atbl.xgrid th:nth-child(1){position:sticky;left:0;z-index:2;min-width:170px;max-width:170px;width:170px;background:#fff;box-shadow:none}
+.atbl.xgrid .fx2,.atbl.xgrid th:nth-child(2){position:sticky;left:170px;z-index:2;min-width:180px;max-width:180px;width:180px;background:#fff;box-shadow:3px 0 4px -2px rgba(15,23,42,.18)}
+.atbl.xgrid thead th:nth-child(1),.atbl.xgrid thead th:nth-child(2){z-index:3;background:var(--surface,#F6F8FB)}
+.atbl.xgrid tr.nueva .fx1,.atbl.xgrid tr.nueva .fx2{background:#EAF7EF}.atbl.xgrid tr.web .fx1,.atbl.xgrid tr.web .fx2{background:#FFFBEA}.atbl.xgrid tr.tot .fx1{background:#F1F4F8}
+.atbl.xgrid .fx1 .xc,.atbl.xgrid .fx2 .xc{min-width:0}
+.atbl .xdc{width:44px;min-width:44px!important;text-align:center}
+.atbl .xdel{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid transparent;border-radius:8px;background:transparent;color:#9AA3AF;cursor:pointer;padding:0;font:700 .72rem var(--body)}
+.atbl .xdel:hover{color:#C2361F;background:#FDECEA;border-color:#F5C2BC}.atbl .xdel.arm{width:auto;padding:0 8px;color:#fff;background:#C2361F}
+.atbl.xgrid .xpv .xc{width:calc(100% - 28px)!important}.atbl .xpv{min-width:170px}
 </style>
 </head>
 <body class="locked">
@@ -800,22 +812,24 @@ function pvLeerExcel(wb){for(const sn of wb.SheetNames){const rows=XLSX.utils.sh
   for(let h=0;h<Math.min(rows.length,30);h++){const H=(rows[h]||[]).map(aNorm);const ni=H.findIndex(x=>x==="PUNTO DE VENTA"),ti=H.findIndex(x=>/TEL[EÉ]FONO/.test(x)&&/P[AÁ]GINA|WEB/.test(x));if(ni<0||ti<0)continue;
     let n=0;for(let k=h+1;k<rows.length;k++){const x=rows[k]||[];const nom=String(x[ni]||"").trim();if(!nom){if(n>3)break;continue}const d=pvParse(x[ti]);const ya=pvDe(nom);if(ya){if(!ya.tel&&d.tel)ya.tel=d.tel;if(!ya.web&&d.web)ya.web=d.web}else PV.push({n:nom,tel:d.tel,web:d.web});n++}
     pvGuardar();return n}}return 0}
+function pvTraer(){if(!AV)return 0;let n=0;AV.L.forEach(v=>{const p=v.pv&&pvDe(v.pv);if(!p)return;const c=p.tel||p.web;if(c&&!String(v.tel||"").trim()){v.tel=c;n++}});if(n)xGuardar();return n}
 function pvRender(){const ventas=new Map();(AV?AV.L:[]).forEach(v=>{if(!v.pv)return;const k=aNorm(v.pv);const o=ventas.get(k)||{n:0,c:0,g:0};o.n++;o.c+=+v.c||0;o.g+=+v.g||0;ventas.set(k,o)});
   (AV?AV.L:[]).forEach(v=>{if(v.pv&&!pvDe(v.pv))PV.push({n:v.pv.trim(),tel:"",web:""})});
   const q=aNorm($("aQ").value);const l=PV.filter(p=>!q||aNorm([p.n,p.tel,p.web].join(" ")).includes(q)).sort((a,b)=>a.n.localeCompare(b.n,"es"));
-  $("aTbl").innerHTML=`<thead><tr><th></th><th>Proveedor / punto de venta</th><th>Teléfono</th><th>Página web</th><th class="n">Compras</th><th class="n">Total comprado</th><th class="n">Ganancia</th><th>Contactar</th></tr></thead><tbody>
-    <tr class="nueva"><td>➕</td><td><input class="xc" data-pn="nuevo" placeholder="Nuevo proveedor…"></td><td><input class="xc" data-pt="nuevo" placeholder="8888-8888"></td><td><input class="xc" data-pw="nuevo" placeholder="www.tienda.com"></td><td colspan="4"><button type="button" class="btn main small" id="pvAdd">Agregar proveedor</button></td></tr>
-    ${l.map(p=>{const k=aNorm(p.n),o=ventas.get(k)||{n:0,c:0,g:0},i=PV.indexOf(p);return`<tr><td><button type="button" class="ied" data-pdel="${i}" title="Borrar">🗑</button></td><td><input class="xc b" data-pn="${i}" value="${esc(p.n)}"></td><td><input class="xc" data-pt="${i}" value="${esc(p.tel)}" placeholder="—"></td><td><input class="xc" data-pw="${i}" value="${esc(p.web)}" placeholder="—"></td><td class="n">${o.n}</td><td class="n">${money(o.c)}</td><td class="n">${money(o.g)}</td><td>${pvLink(p.n)}</td></tr>`}).join("")}</tbody>`;
-  $("aBulk").hidden=true}
+  $("aTbl").innerHTML=`<thead><tr><th>Proveedor / punto de venta</th><th>Teléfono</th><th>Página web</th><th class="n">Compras</th><th class="n">Total comprado</th><th class="n">Ganancia</th><th>Contactar</th><th class="xdc">Eliminar</th></tr></thead><tbody>
+    <tr class="nueva"><td><input class="xc" data-pn="nuevo" placeholder="Nuevo proveedor…"></td><td><input class="xc" data-pt="nuevo" placeholder="8888-8888"></td><td><input class="xc" data-pw="nuevo" placeholder="www.tienda.com"></td><td colspan="5"><button type="button" class="btn main small" id="pvAdd">➕ Agregar proveedor</button></td></tr>
+    ${l.map(p=>{const k=aNorm(p.n),o=ventas.get(k)||{n:0,c:0,g:0},i=PV.indexOf(p);return`<tr><td><input class="xc b" data-pn="${i}" value="${esc(p.n)}"></td><td><input class="xc" data-pt="${i}" value="${esc(p.tel)}" placeholder="—"></td><td><input class="xc" data-pw="${i}" value="${esc(p.web)}" placeholder="—"></td><td class="n">${o.n}</td><td class="n">${money(o.c)}</td><td class="n">${money(o.g)}</td><td>${pvLink(p.n)}</td><td class="xdc"><button type="button" class="xdel" data-pdel="${i}" title="Eliminar proveedor" aria-label="Eliminar proveedor">${XDEL}</button></td></tr>`}).join("")}</tbody>`;
+  $("aTbl").classList.remove("xgrid");$("aBulk").hidden=true}
 // ===== Ventas escritas en fila, como en Excel =====
-const XCOLS=[["f","Fecha","date"],["cl","Cliente","text","dlCl"],["tel","Teléfono","text"],["a","Artículo","text","dlA"],["pv","Proveedor","text","dlPv"],["fac","Factura","text"],["rev","Revendedor","text","dlRev"],["c","Compra","num"],["p","Precio dado","num"],["g","Ganancia","calc"],["s","Saldo","num"],["lim","Tiempo","sel",["","15 DÍAS","1 MES","2 MESES","3 MESES","6 MESES","1 AÑO","2 AÑOS"]],["ft","Término","calc"],["al2","Alerta","calc"],["gar","Garantía","sel",["","1 MES","3 MESES","6 MESES","1 AÑO","2 AÑOS","3 AÑOS","5 AÑOS"]],["gh","Garantía hasta","calc"]];
+const XCOLS=[["cl","Cliente","text","dlCl"],["a","Artículo","text","dlA"],["f","Fecha","date"],["pv","Proveedor","text","dlPv"],["tel","Tel. / página proveedor","text"],["fac","Factura","text"],["rev","Revendedor","text","dlRev"],["c","Compra","num"],["p","Precio dado","num"],["g","Ganancia","calc"],["s","Saldo","num"],["lim","Tiempo","sel",["","15 DÍAS","1 MES","2 MESES","3 MESES","6 MESES","1 AÑO","2 AÑOS"]],["ft","Término","calc"],["al2","Alerta","calc"],["gar","Garantía","sel",["","1 MES","3 MESES","6 MESES","1 AÑO","2 AÑOS","3 AÑOS","5 AÑOS"]],["gh","Garantía hasta","calc"]];
 function xCelda(v,col){const[k,,t,o]=col,val=v?v[k]:"";const id=v?v.id:"nuevo";
   if(t==="calc"){if(k==="g")return`<td class="n xg" data-xc="${k}" style="color:${(+val||0)<0?"#C2361F":"#1E7F4E"}">${v?money(val):""}</td>`;
     if(k==="al2")return`<td data-xc="${k}">${val?`<span class="ist ${/VENC/i.test(val)?"ago":/MITAD/i.test(val)?"bajo":"ok"}">${esc(val)}</span>`:""}</td>`;
     return`<td data-xc="${k}">${val?fechaC(val)+(k==="gh"?(val>=aHoy()?" ✅":" ⛔"):""):""}</td>`}
   if(t==="sel"){const cur=String(val||"").toUpperCase().trim();return`<td><select class="xc" data-x="${id}" data-k="${k}">${o.map(x=>`<option ${x===cur?"selected":""} value="${x}">${x||(k==="lim"?"Contado":"Sin garantía")}</option>`).join("")}${cur&&!o.includes(cur)?`<option selected>${esc(cur)}</option>`:""}</select></td>`}
-  return`<td${k==="pv"?' class="xpv"':""}><input class="xc${t==="num"?" n":""}${k==="cl"||k==="a"?" b":""}" data-x="${id}" data-k="${k}" ${t==="date"?'type="date"':t==="num"?'type="number" min="0" step="100" inputmode="numeric"':""} ${o?`list="${o}"`:""} value="${esc(val??"")}" ${!v&&k==="cl"?'placeholder="Nuevo: cliente…"':!v&&k==="a"?'placeholder="artículo…"':""}>${k==="pv"&&v?`<span class="xpl">${pvLink(val)}</span>`:""}</td>`}
-function xFila(v){return`<tr class="${v?(v.web?"web":""):"nueva"}" data-row="${v?v.id:"nuevo"}"><td class="acts">${v?`<button type="button" class="ied" data-vdel="${v.id}" title="Borrar">🗑</button>`:"➕"}</td>${XCOLS.map(c=>xCelda(v,c)).join("")}</tr>`}
+  return`<td${k==="tel"?' class="xpv"':k==="cl"?' class="fx1"':k==="a"?' class="fx2"':""}><input class="xc${t==="num"?" n":""}${k==="cl"||k==="a"?" b":""}" data-x="${id}" data-k="${k}" ${t==="date"?'type="date"':t==="num"?'type="number" min="0" step="100" inputmode="numeric"':""} ${o?`list="${o}"`:""} value="${esc(val??"")}" ${!v&&k==="cl"?'placeholder="Nuevo: cliente…"':!v&&k==="a"?'placeholder="artículo…"':""}>${k==="tel"&&v?`<span class="xpl">${pvLink(v.pv)}</span>`:""}</td>`}
+const XDEL=`<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h2v-8h-2zm4 0v8h2v-8h-2z"/></svg>`;
+function xFila(v){return`<tr class="${v?(v.web?"web":""):"nueva"}" data-row="${v?v.id:"nuevo"}">${XCOLS.map(c=>xCelda(v,c)).join("")}<td class="xdc">${v?`<button type="button" class="xdel" data-vdel="${v.id}" title="Eliminar venta" aria-label="Eliminar venta">${XDEL}</button>`:""}</td></tr>`}
 function xRecalc(tr,v){aCalc(v);["g","ft","al2","gh"].forEach(k=>{const td=tr.querySelector(`[data-xc="${k}"]`);if(td)td.outerHTML=xCelda(v,XCOLS.find(c=>c[0]===k))})}
 let xNuevo={};
 function xGuardar(){try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){}}
@@ -851,7 +865,7 @@ $("aFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)
     if(!r){toast("No encontré la lista de ventas (columnas Cliente y ARTICULO) en ese Excel.");return}
     const prev=AV?AV.L.filter(v=>v.web):[];const ed=AV?new Map(AV.L.filter(v=>!v.web&&v.ed).map(v=>[v.id,v])):new Map();
     AV={archivo:f.name,hoja:r.hoja,fecha:new Date().toISOString(),L:[...prev,...r.L.map(v=>ed.get(v.id)||v)]};try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){toast("El Excel es muy grande para guardarlo en este aparato; igual lo puede usar ahora.")}
-    const np=pvLeerExcel(wb);aSel.clear();aVista="ventas";aOrd={k:"f",d:-1};aRender();toast(`✅ ${r.L.length} ventas leídas de “${r.hoja}”${np?` y ${np} proveedores`:""}`)}
+    const np=pvLeerExcel(wb);pvTraer();aSel.clear();aVista="ventas";aOrd={k:"f",d:-1};aRender();toast(`✅ ${r.L.length} ventas leídas de “${r.hoja}”${np?` y ${np} proveedores`:""}`)}
   catch(err){toast("No se pudo leer el Excel. Revise su internet e intente otra vez.")}finally{b.disabled=false;b.textContent=lbl}};
 function aFiltrar(){const d1=$("aD1").value,d2=$("aD2").value,q=aNorm($("aQ").value),mes=$("aMes").value,pv=$("aProv").value,oc=$("aOcul").checked;
   return AV.L.filter(v=>(!oc||!aNoProd(v.a))&&(!mes||String(v.f||"").slice(0,7)===mes)&&(!d1||(v.f&&v.f>=d1))&&(!d2||(v.f&&v.f<=d2))&&(!pv||v.pv===pv)&&(!q||aNorm([v.a,v.cl,v.pv,v.fac,v.rev,v.tel].join(" ")).includes(q)))}
@@ -881,18 +895,18 @@ function aRender(){
     $("aTbl").innerHTML=`<thead><tr><th><input type="checkbox" id="aAll" aria-label="Seleccionar todos"></th>${aTh("n","Artículo")}${aTh("veces","Vendido",1)}${aTh("c","Costo",1)}${aTh("p","Precio dado",1)}${aTh("gan","Ganancia total",1)}${aTh("pv","Proveedor")}${aTh("f","Última venta")}<th>Catálogo</th><th>Categoría</th><th class="n">Precio en tienda</th><th></th></tr></thead><tbody>${l.map(a=>{const en=enc.get(a.k);return`<tr class="${en?"ya":""}"><td>${en?"":`<input type="checkbox" data-asel="${esc(a.k)}" ${aSel.has(a.k)?"checked":""}>`}</td><td><input class="iin" data-anom="${esc(a.k)}" value="${esc(a.n)}" aria-label="Nombre para el catálogo"></td><td class="n">${a.veces}×</td><td class="n">${money(a.c)}</td><td class="n">${money(a.p)}</td><td class="n">${money(a.gan)}</td><td>${esc(a.pv)}</td><td>${a.f?fechaC(a.f):"—"}</td><td>${en?`<span class="ist ok">✓ ${esc(en)}</span>`:`<span class="ist nc">No está</span>`}</td><td>${en?"":`<select class="icat" data-acat="${esc(a.k)}">${cats.map(c=>`<option ${c===aCatDe(a.n)?"selected":""}>${esc(c)}</option>`).join("")}</select>`}</td><td class="n">${en?"":`<input class="ipr" type="number" min="0" step="100" data-apr="${esc(a.k)}" value="${a.p||""}" placeholder="₡">`}</td><td>${en?"":`<button type="button" class="btn main small" data-aadd="${esc(a.k)}">➕ Agregar</button>`}</td></tr>`}).join("")||`<tr><td colspan="12" class="inote">Nada coincide.</td></tr>`}</tbody>`;
   }else{
     const l=aOrdenar(L.map(v=>Object.assign({},v,{n:v.a})));
-    $("aTbl").innerHTML=`<thead><tr><th></th>${XCOLS.map(([k,t,ty])=>aTh(k==="a"?"n":k,t,ty==="num"||k==="g")).join("")}</tr></thead><tbody>${xFila(null)}${l.map(v=>xFila(v)).join("")}<tr class="tot"><td></td><td colspan="7">Total (${l.length} ventas)</td><td class="n">${money(tc)}</td><td class="n">${money(tp)}</td><td class="n">${money(tg)}</td><td class="n">${money(l.reduce((a,v)=>a+(+v.s||0),0))}</td><td colspan="5"></td></tr></tbody>`;
+    $("aTbl").innerHTML=`<thead><tr>${XCOLS.map(([k,t,ty])=>aTh(k==="a"?"n":k,t,ty==="num"||k==="g")).join("")}<th class="xdc">Eliminar</th></tr></thead><tbody>${xFila(null)}${l.map(v=>xFila(v)).join("")}<tr class="tot"><td colspan="7" class="fx1">Total (${l.length} ventas)</td><td class="n">${money(tc)}</td><td class="n">${money(tp)}</td><td class="n">${money(tg)}</td><td class="n">${money(l.reduce((a,v)=>a+(+v.s||0),0))}</td><td colspan="6"></td></tr></tbody>`;
   }
-  $("aBulk").hidden=aVista!=="arts"||!aSel.size;$("aSelN").textContent=aSel.size}
+  $("aTbl").classList.toggle("xgrid",aVista==="ventas");$("aBulk").hidden=aVista!=="arts"||!aSel.size;$("aSelN").textContent=aSel.size}
 const fechaC=f=>{const[y,m,d]=f.split("-");return`${d}/${m}/${y}`};
 function aAgregar(k,cat,nom,precio){if(!C.some(c=>c.cat===cat))C.push({cat,items:[]});const ci=C.findIndex(c=>c.cat===cat);
   C[ci].items.unshift({id:newId(),n:nom,d:"",p:Math.max(0,parseInt(precio)||0),t:["nuevo"],ic:"chip"});aSel.delete(k)}
-$("art").addEventListener("click",e=>{const t=e.target;
+$("art").addEventListener("click",e=>{const t=e.target.closest("button")||e.target;
   if(t.id==="pvAdd"){const n=$("aTbl").querySelector('[data-pn="nuevo"]').value.trim();if(!n)return toast("Escriba el nombre del proveedor");if(pvDe(n))return toast("Ese proveedor ya está");const d=pvParse($("aTbl").querySelector('[data-pw="nuevo"]').value);PV.push({n,tel:$("aTbl").querySelector('[data-pt="nuevo"]').value.trim(),web:d.web||$("aTbl").querySelector('[data-pw="nuevo"]').value.trim()});pvGuardar();pvRender();vListas();toast("🏪 Proveedor agregado: "+n);return}
-  if(t.dataset.pdel){if(!t.dataset.armed){t.dataset.armed=1;t.textContent="¿Borrar?";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent="🗑"}},3000);return}PV.splice(+t.dataset.pdel,1);pvGuardar();pvRender();return}
+  if(t.dataset.pdel){if(!t.dataset.armed){t.dataset.armed=1;t.classList.add("arm");t.textContent="¿Eliminar?";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.classList.remove("arm");t.innerHTML=XDEL}},3000);return}PV.splice(+t.dataset.pdel,1);pvGuardar();pvRender();return}
   if(t.id==="aLimp"){["aQ","aD1","aD2"].forEach(k=>$(k).value="");$("aMes").value="";$("aProv").value="";aRender();return}
   if(t.dataset.ved){vEditar(t.dataset.ved);return}
-  if(t.dataset.vdel){if(!t.dataset.armed){t.dataset.armed=1;t.textContent="¿Borrar?";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent="🗑"}},3000);return}AV.L=AV.L.filter(v=>v.id!==t.dataset.vdel);try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){}aRender();toast("Venta borrada");return}
+  if(t.dataset.vdel){if(!t.dataset.armed){t.dataset.armed=1;t.classList.add("arm");t.textContent="¿Eliminar?";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.classList.remove("arm");t.innerHTML=XDEL}},3000);return}AV.L=AV.L.filter(v=>v.id!==t.dataset.vdel);try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){}aRender();toast("Venta borrada");return}
   if(t.dataset.av){aVista=t.dataset.av;aOrd=aVista==="arts"?{k:"n",d:1}:{k:"f",d:-1};aRender();return}
   const o=t.closest("[data-ord]");if(o){const k=o.dataset.ord;aOrd=aOrd.k===k?{k,d:-aOrd.d}:{k,d:["veces","gan","p","c","g","s","f"].includes(k)?-1:1};aRender();return}
   if(t.dataset.aadd!==undefined){const k=t.dataset.aadd,q=s=>$("aTbl").querySelector(`[${s}="${CSS.escape(k)}"]`);const nom=(q("data-anom")||{}).value||aTitulo(k);
@@ -902,13 +916,15 @@ $("art").addEventListener("click",e=>{const t=e.target;
 $("art").addEventListener("change",e=>{const t=e.target;
   if(t.dataset.x){const k=t.dataset.k,val=t.type==="number"?(+t.value||0):t.value.trim();
     if(t.dataset.x==="nuevo"){xNuevo[k]=val;if(k==="a"||k==="pv"){const u=[...AV.L].reverse().find(x=>aNorm(k==="a"?x.a:x.pv)===aNorm(val));}
-      if(k==="cl"&&!xNuevo.tel){const u=AV.L.find(x=>aNorm(x.cl)===aNorm(val)&&x.tel);if(u){xNuevo.tel=u.tel;const i=t.closest("tr").querySelector('[data-k="tel"]');if(i)i.value=u.tel}}
+      if(k==="pv"&&!xNuevo.tel){const p=pvDe(val);if(p&&(p.tel||p.web)){xNuevo.tel=p.tel||p.web;const i=t.closest("tr").querySelector('[data-k="tel"]');if(i)i.value=xNuevo.tel}}
+      if(false&&k==="cl"&&!xNuevo.tel){const u=AV.L.find(x=>aNorm(x.cl)===aNorm(val)&&x.tel);if(u){xNuevo.tel=u.tel;const i=t.closest("tr").querySelector('[data-k="tel"]');if(i)i.value=u.tel}}
       if(k==="a"){const u=[...AV.L].reverse().find(x=>aNorm(x.a)===aNorm(val));if(u){const tr=t.closest("tr");[["c",u.c],["p",u.p],["pv",u.pv]].forEach(([kk,vv])=>{if(!xNuevo[kk]&&vv){xNuevo[kk]=vv;const i=tr.querySelector(`[data-k="${kk}"]`);if(i)i.value=vv}})}}
       if(xNuevo.cl&&xNuevo.a){const v=Object.assign({id:"w"+Date.now().toString(36),web:1,f:aHoy(),cl:"",tel:"",a:"",pv:"",fac:"",rev:"",c:0,p:0,s:0,lim:"",gar:"",ft:""},xNuevo);v.ft=aSumar(v.f,v.lim);aCalc(v);AV.L.unshift(v);xNuevo={};xGuardar();
         const sig=k;aRender();toast("➕ Venta agregada: "+v.a);const f=$("aTbl").querySelector(`tr[data-row="${v.id}"] [data-k="${sig==="a"?"pv":"a"}"]`);if(f)f.focus()}
       return}
-    const v=AV.L.find(x=>x.id===t.dataset.x);if(!v)return;v[k]=val;if(k==="f"||k==="lim")v.ft=aSumar(v.f,v.lim);if(!v.web)v.ed=1;xRecalc(t.closest("tr"),v);xGuardar();
-    if(k==="pv"){const sp=t.parentNode.querySelector(".xpl");if(sp)sp.innerHTML=pvLink(val)}return}
+    const v=AV.L.find(x=>x.id===t.dataset.x);if(!v)return;const pvAnt=v.pv;v[k]=val;
+    if(k==="pv"){const p=pvDe(val),pa=pvDe(pvAnt||"");if(p&&(p.tel||p.web)&&(!v.tel||(pa&&(v.tel===pa.tel||v.tel===pa.web)))){v.tel=p.tel||p.web;const i=t.closest("tr").querySelector('[data-k="tel"]');if(i)i.value=v.tel}}if(k==="f"||k==="lim")v.ft=aSumar(v.f,v.lim);if(!v.web)v.ed=1;xRecalc(t.closest("tr"),v);xGuardar();
+    if(k==="pv"){const sp=t.closest("tr").querySelector(".xpl");if(sp)sp.innerHTML=pvLink(val)}return}
   if(t.dataset.pn!==undefined||t.dataset.pt!==undefined||t.dataset.pw!==undefined){const i=t.dataset.pn??t.dataset.pt??t.dataset.pw;if(i==="nuevo")return;const p=PV[+i];if(!p)return;
     if(t.dataset.pn!==undefined)p.n=t.value.trim();if(t.dataset.pt!==undefined)p.tel=t.value.trim();if(t.dataset.pw!==undefined)p.web=t.value.trim().replace(/^https?:\/\//,"");pvGuardar();toast("Proveedor guardado");return}
   if(t.dataset.asel!==undefined){t.checked?aSel.add(t.dataset.asel):aSel.delete(t.dataset.asel);$("aBulk").hidden=!aSel.size;$("aSelN").textContent=aSel.size;return}
