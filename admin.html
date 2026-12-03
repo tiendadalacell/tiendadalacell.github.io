@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="11";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="12";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -199,6 +199,16 @@ body:not(.locked) .gate{display:none}
 .itbl .ifoto{font-size:.78rem;color:var(--accent);text-decoration:none;padding-left:8px}
 .itbl .ipr{width:110px;text-align:right;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-weight:700;background:var(--surface)}.itbl .ipr.miss{border-color:#E8A400;background:#FFF8E1}
 .itbl .icat{border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--surface);max-width:150px}
+
+/* artículos y ventas */
+.anota{background:#EEF5FF;border:1px solid #CFE0FA;border-radius:12px;padding:10px 14px;color:#24406B;font-size:.9rem;margin:0 0 12px}
+.ak{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}.ak div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.ak span{display:block;color:var(--muted);font-size:.8rem;font-weight:600}.ak b{display:block;font:800 1.25rem var(--display)}.ak small{color:var(--muted)}.ak .hi{background:linear-gradient(135deg,#1FAF5A,#16924A);color:#fff;border:0}.ak .hi span,.ak .hi small{color:rgba(255,255,255,.9)}
+.aseg{display:flex;gap:6px;background:var(--chip);border-radius:12px;padding:4px;margin-bottom:10px;max-width:max-content;flex-wrap:wrap}.aseg button{border:0;background:transparent;border-radius:9px;padding:9px 14px;font:700 .9rem var(--body);cursor:pointer;color:var(--muted)}.aseg button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.afil{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.afil input[type=search]{flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.afil select{padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.achk{display:flex;gap:6px;align-items:center;font-size:.85rem;font-weight:600;color:var(--muted)}.achk input{width:auto}
+.abulk[hidden]{display:none!important}.abulk select{width:auto}.afil select{width:auto!important;flex:0 0 auto}.afil input[type=search]{width:auto!important}.abulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#FFF4D6;border:1px solid #F2C94C;border-radius:12px;padding:8px 12px;margin-bottom:10px}
+.atbl th.ord{cursor:pointer;white-space:nowrap}.atbl th.ord:hover{color:var(--accent)}.atbl tr.ya td{background:#F3FBF6}.atbl td{white-space:nowrap}.atbl .iin{min-width:200px}
+.ist.nc{background:#F2F4F7;color:#5B6576}
 </style>
 </head>
 <body class="locked">
@@ -209,7 +219,7 @@ body:not(.locked) .gate{display:none}
     <div class="hact"><a class="btn hbtn" href="catalogo.html" target="_blank" rel="noopener" title="Ver la tienda">🛍️<span> Ver tienda</span></a><button class="btn hbtn" id="logout" title="Cerrar sesión">⏻<span> Salir</span></button></div>
   </div></div>
   <div class="wrap tabrow">
-    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="#productos" id="tabProd" aria-current="page">📦 Productos</a><a href="#inventario" id="tabInv">🗃️ Inventario</a><a href="admin-clientes.html">👥 Clientes</a><a href="admin-clientes.html#pagos">💰 Pagos</a><a href="admin-clientes.html#cobros">📒 Cobros</a><a href="admin-clientes.html#pedidos">🛒 Pedidos</a></nav>
+    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="#productos" id="tabProd" aria-current="page">📦 Productos</a><a href="#inventario" id="tabInv">🗃️ Inventario</a><a href="#articulos" id="tabArt">📋 Artículos y ventas</a><a href="admin-clientes.html">👥 Clientes</a><a href="admin-clientes.html#pagos">💰 Pagos</a><a href="admin-clientes.html#cobros">📒 Cobros</a><a href="admin-clientes.html#pedidos">🛒 Pedidos</a></nav>
   </div>
   <div class="wrap actrow">
     <button type="button" id="conx" class="conx" title="Estado de la conexión">…</button>
@@ -331,6 +341,25 @@ body:not(.locked) .gate{display:none}
       </div>
     </div>
   </div>
+  <section id="art" hidden>
+    <div class="ctop"><h2 class="itit">📋 Artículos y ventas <small style="font:500 .85rem var(--body);color:var(--muted)">desde su Excel PEDIDOS_DIARIOS</small></h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn main" id="aCargar" type="button">📊 Cargar Excel</button><button class="btn xls" id="aXls" type="button" hidden>⬇ Descargar lista</button></div>
+      <input type="file" id="aFile" accept=".xlsx,.xlsm,.xls" hidden></div>
+    <p class="anota" id="aInfo">Elija su Excel <b>PEDIDOS_DIARIOS</b>. Se lee aquí en su aparato: <b>los nombres de clientes, costos y ganancias NO se suben a internet</b>. Solo se publican los artículos que usted agregue al catálogo (nombre y precio).</p>
+    <div id="aBody" hidden>
+      <div class="ak" id="aK"></div>
+      <div class="aseg" role="tablist"><button type="button" data-av="arts" aria-pressed="true">🏷️ Artículos (para el catálogo)</button><button type="button" data-av="ventas" aria-pressed="false">🧾 Lista de ventas (como el Excel)</button></div>
+      <div class="afil">
+        <input id="aQ" type="search" placeholder="Buscar artículo, cliente o proveedor…" autocomplete="off">
+        <select id="aMes"><option value="">Todos los meses</option></select>
+        <select id="aProv"><option value="">Todos los proveedores</option></select>
+        <label class="achk"><input type="checkbox" id="aOcul" checked> Ocultar préstamos y favores</label>
+        <label class="achk" id="aNoCatL"><input type="checkbox" id="aNoCat"> Solo los que no están en el catálogo</label>
+      </div>
+      <div class="abulk" id="aBulk" hidden><b id="aSelN">0</b> seleccionados → <select id="aBCat"></select><button type="button" class="btn main small" id="aBGo">➕ Agregar al catálogo</button></div>
+      <div class="panel"><div class="iscroll"><table class="itbl atbl" id="aTbl"></table></div></div>
+    </div>
+  </section>
   <section id="inv" hidden>
     <div class="ctop"><h2 class="itit">Inventario</h2><button class="btn xls" id="iXls" type="button">⬇ Descargar en Excel</button></div>
     <div class="ik" id="iK"></div>
@@ -649,11 +678,86 @@ $("iXls").onclick=async()=>{
   }catch(e){toast("No se pudo crear el Excel. Revisa tu internet e inténtalo otra vez.")}
   finally{b.disabled=false;b.textContent=lbl}
 };
+
+// ===== 📋 Artículos y ventas desde el Excel PEDIDOS_DIARIOS (solo en este aparato) =====
+const AK="dalacell-ventas-excel";let AV=null,aVista="arts",aSel=new Set(),aOrd={k:"n",d:1};
+try{AV=JSON.parse(localStorage.getItem(AK)||"null")}catch(_){}
+const aNorm=t=>String(t||"").trim().replace(/\s+/g," ").toUpperCase();
+const aTitulo=t=>String(t||"").trim().toLowerCase().replace(/\s+/g," ").replace(/(^|\s|\/)(\S)/g,(m,a,b)=>a+b.toUpperCase());
+const aNoProd=n=>/PRESTAM|FAVOR|^P$|^SOBRIN|^\(SIN|^COSAS$|GASOLINA|^ABONO/.test(aNorm(n));
+const aFecha=v=>{if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);if(typeof v==="number"&&v>20000&&v<80000)return new Date(Date.UTC(1899,11,30)+v*864e5).toISOString().slice(0,10);const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||""))||/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(v||""));if(!m)return"";return m[1].length===4?`${m[1]}-${m[2]}-${m[3]}`:`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`};
+const aNum=v=>typeof v==="number"?v:(+String(v??"").replace(/[^\d.-]/g,"")||0);
+const CATG=[[/teni|sandal|taco|zapat|chancl|bota/i,"Tenis"],[/pantall|tv|celular|aud[ií]f|parlant|c[aá]mara|proyector|compu|laptop|table|tablet|reloj|alexa|memoria|cargador|intercomunic|consola|control/i,"Electrónica"],[/lavador|secador/i,"Lavadoras"],[/vaporer|sart[eé]n|hervidor|aspirador|microond|freidor|arroce|licuador|plancha|abanico|cocina|olla|refri|horno|cafeter|luz|l[aá]mpara|ventilad/i,"Hogar"],[/camis|joger|jogger|boxer|buso|pantal[oó]n|short|ropa|blusa|vestido|conjunt|media/i,"Ropa"],[/perfum|colonia|maquill|cepillo|crema|belleza|baby ?liss/i,"Belleza"],[/escritor|mueble|sill[oó]n|silla|mesa|cama|ropero/i,"Muebles"],[/coche|bebé|bebe|juguet/i,"Bebés y juguetes"],[/casco|moto|bici/i,"Motos y bicis"]];
+const aCatDe=n=>{for(const[r,c]of CATG)if(r.test(n))return c;return"Otros"};
+const aEnCat=()=>{const m=new Map();C.forEach((c,ci)=>c.items.forEach(i=>m.set(aNorm(i.n),c.cat)));return m};
+function aLeer(wb){let mejor=null;
+  for(const sn of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:null});
+    for(let h=0;h<rows.length;h++){const r=rows[h]||[];const H=r.map(x=>aNorm(x));
+      const ci=H.findIndex(x=>x==="CLIENTE"),ai=H.findIndex(x=>x==="ARTICULO"||x==="ARTÍCULO");if(ci<0||ai<0)continue;
+      const col=re=>H.findIndex(x=>re.test(x));const c={compra:col(/^COMPRA$/),precio:col(/^PRECIO DADO/),gan:col(/^GANANCIA$/),saldo:col(/^SALDO/),fi:col(/^FECHA DE INICIO|^FECHA INICIO/),lim:col(/^TIEMPO L/),ft:col(/^FECHA DE T|^FECHA T/),al:col(/^ALERTA/),fac:col(/^FACTURA/),pv:col(/^PUNTO DE VENTA/),tel:col(/^TELEFONO$|^TELÉFONO$/)};
+      const L=[];for(let k=h+1;k<rows.length;k++){const x=rows[k]||[];if(aNorm(x[ci])==="CLIENTE")break;const art=String(x[ai]??"").trim();if(!art)continue;
+        L.push({cl:String(x[ci]??"").trim(),a:art,c:aNum(x[c.compra]),p:aNum(x[c.precio]),g:c.gan>=0?aNum(x[c.gan]):aNum(x[c.precio])-aNum(x[c.compra]),s:c.saldo>=0?aNum(x[c.saldo]):0,f:aFecha(x[c.fi]),lim:c.lim>=0?String(x[c.lim]??""):"",ft:aFecha(x[c.ft]),al:c.al>=0?String(x[c.al]??""):"",fac:c.fac>=0?String(x[c.fac]??""):"",pv:c.pv>=0?String(x[c.pv]??"").trim():"",tel:c.tel>=0?String(x[c.tel]??"").replace(/^🌐 ?WEB: ?/,"").trim():""})}
+      if(!mejor||L.length>mejor.L.length)mejor={hoja:sn,L}}}
+  return mejor&&mejor.L.length?mejor:null}
+$("aCargar").onclick=()=>$("aFile").click();
+$("aFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const b=$("aCargar"),lbl=b.textContent;b.disabled=true;b.textContent="Leyendo…";
+  try{await cargarXLSX();const wb=XLSX.read(new Uint8Array(await f.arrayBuffer()),{type:"array",cellDates:true});const r=aLeer(wb);
+    if(!r){toast("No encontré la lista de ventas (columnas Cliente y ARTICULO) en ese Excel.");return}
+    AV={archivo:f.name,hoja:r.hoja,fecha:new Date().toISOString(),L:r.L};try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){toast("El Excel es muy grande para guardarlo en este aparato; igual lo puede usar ahora.")}
+    aSel.clear();aRender();toast(`✅ ${r.L.length} ventas leídas de la hoja “${r.hoja}”`)}
+  catch(err){toast("No se pudo leer el Excel. Revise su internet e intente otra vez.")}finally{b.disabled=false;b.textContent=lbl}};
+function aFiltrar(){const q=aNorm($("aQ").value),mes=$("aMes").value,pv=$("aProv").value,oc=$("aOcul").checked;
+  return AV.L.filter(v=>(!oc||!aNoProd(v.a))&&(!mes||v.f.slice(0,7)===mes)&&(!pv||v.pv===pv)&&(!q||aNorm([v.a,v.cl,v.pv,v.fac].join(" ")).includes(q)))}
+function aArts(L){const g=new Map();L.forEach(v=>{const k=aNorm(v.a);let o=g.get(k);if(!o){o={k,n:aTitulo(v.a),veces:0,c:0,p:0,gan:0,f:"",pv:""};g.set(k,o)}
+    o.veces++;o.gan+=v.g;if(!o.f||v.f>=o.f){o.f=v.f;if(v.c)o.c=v.c;if(v.p)o.p=v.p;if(v.pv)o.pv=v.pv}else{if(!o.c&&v.c)o.c=v.c;if(!o.p&&v.p)o.p=v.p;if(!o.pv&&v.pv)o.pv=v.pv}});return[...g.values()]}
+function aOrdenar(l,num){const{k,d}=aOrd;return l.sort((a,b)=>{const x=a[k],y=b[k];return(typeof x==="number"?x-y:String(x||"").localeCompare(String(y||""),"es"))*d})}
+const aTh=(k,t,n)=>`<th class="${n?"n ":""}ord" data-ord="${k}">${t}${aOrd.k===k?(aOrd.d>0?" ▲":" ▼"):""}</th>`;
+function aRender(){
+  if(!AV){$("aBody").hidden=true;$("aXls").hidden=true;return}
+  $("aBody").hidden=false;$("aXls").hidden=false;
+  $("aInfo").innerHTML=`📄 <b>${esc(AV.archivo)}</b> · hoja “${esc(AV.hoja)}” · ${AV.L.length} ventas · leído ${new Date(AV.fecha).toLocaleString("es-CR")}. <b>Solo en este aparato</b>: clientes, costos y ganancias no se suben a internet.`;
+  const meses=[...new Set(AV.L.map(v=>v.f.slice(0,7)).filter(Boolean))].sort().reverse(),pm=$("aMes").value;
+  $("aMes").innerHTML=`<option value="">Todos los meses</option>`+meses.map(m=>`<option value="${m}" ${m===pm?"selected":""}>${new Date(m+"-02").toLocaleDateString("es-CR",{month:"long",year:"numeric"})}</option>`).join("");
+  const provs=[...new Set(AV.L.map(v=>v.pv).filter(Boolean))].sort(),pp=$("aProv").value;
+  $("aProv").innerHTML=`<option value="">Todos los proveedores</option>`+provs.map(p=>`<option ${p===pp?"selected":""}>${esc(p)}</option>`).join("");
+  document.querySelectorAll(".aseg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.av===aVista));$("aNoCatL").hidden=aVista!=="arts";
+  const L=aFiltrar(),tc=L.reduce((a,v)=>a+v.c,0),tp=L.reduce((a,v)=>a+v.p,0),tg=L.reduce((a,v)=>a+v.g,0),enc=aEnCat();
+  const arts=aArts(L);
+  $("aK").innerHTML=`<div><span>Ventas</span><b>${L.length}</b><small>${arts.length} artículos distintos</small></div><div><span>Compra (costo)</span><b>${money(tc)}</b></div><div><span>Precio dado</span><b>${money(tp)}</b></div><div class="hi"><span>Ganancia</span><b>${money(tg)}</b><small>${tp?Math.round(tg/tp*100):0}% de margen</small></div><div><span>En el catálogo</span><b>${arts.filter(a=>enc.has(a.k)).length} / ${arts.length}</b><small>artículos ya publicados o guardados</small></div>`;
+  const cats=[...new Set([...C.map(c=>c.cat),...CATG.map(x=>x[1]),"Otros"])];
+  if(aVista==="arts"){
+    let l=arts;if($("aNoCat").checked)l=l.filter(a=>!enc.has(a.k));l=aOrdenar(l);
+    $("aBCat").innerHTML=`<option value="">Categoría sugerida</option>`+cats.map(c=>`<option>${esc(c)}</option>`).join("");
+    $("aTbl").innerHTML=`<thead><tr><th><input type="checkbox" id="aAll" aria-label="Seleccionar todos"></th>${aTh("n","Artículo")}${aTh("veces","Vendido",1)}${aTh("c","Costo",1)}${aTh("p","Precio dado",1)}${aTh("gan","Ganancia total",1)}${aTh("pv","Proveedor")}${aTh("f","Última venta")}<th>Catálogo</th><th>Categoría</th><th class="n">Precio en tienda</th><th></th></tr></thead><tbody>${l.map(a=>{const en=enc.get(a.k);return`<tr class="${en?"ya":""}"><td>${en?"":`<input type="checkbox" data-asel="${esc(a.k)}" ${aSel.has(a.k)?"checked":""}>`}</td><td><input class="iin" data-anom="${esc(a.k)}" value="${esc(a.n)}" aria-label="Nombre para el catálogo"></td><td class="n">${a.veces}×</td><td class="n">${money(a.c)}</td><td class="n">${money(a.p)}</td><td class="n">${money(a.gan)}</td><td>${esc(a.pv)}</td><td>${a.f?fechaC(a.f):"—"}</td><td>${en?`<span class="ist ok">✓ ${esc(en)}</span>`:`<span class="ist nc">No está</span>`}</td><td>${en?"":`<select class="icat" data-acat="${esc(a.k)}">${cats.map(c=>`<option ${c===aCatDe(a.n)?"selected":""}>${esc(c)}</option>`).join("")}</select>`}</td><td class="n">${en?"":`<input class="ipr" type="number" min="0" step="100" data-apr="${esc(a.k)}" value="${a.p||""}" placeholder="₡">`}</td><td>${en?"":`<button type="button" class="btn main small" data-aadd="${esc(a.k)}">➕ Agregar</button>`}</td></tr>`}).join("")||`<tr><td colspan="12" class="inote">Nada coincide.</td></tr>`}</tbody>`;
+  }else{
+    const l=aOrdenar(L.map(v=>Object.assign({},v,{n:v.a})));
+    $("aTbl").innerHTML=`<thead><tr>${aTh("f","Fecha")}${aTh("cl","Cliente")}${aTh("n","Artículo")}${aTh("c","Compra",1)}${aTh("p","Precio dado",1)}${aTh("g","Ganancia",1)}${aTh("s","Saldo",1)}${aTh("pv","Proveedor")}<th>Factura</th><th>Tiempo</th><th>Alerta</th></tr></thead><tbody>${l.map(v=>`<tr><td>${v.f?fechaC(v.f):"—"}</td><td><b>${esc(v.cl)}</b></td><td>${esc(v.a)}</td><td class="n">${money(v.c)}</td><td class="n">${money(v.p)}</td><td class="n" style="color:${v.g<0?"#C2361F":"#1E7F4E"};font-weight:700">${money(v.g)}</td><td class="n">${v.s?money(v.s):"—"}</td><td>${esc(v.pv)}</td><td>${esc(v.fac)}</td><td>${esc(v.lim)}</td><td>${v.al?`<span class="ist ${/VENC/i.test(v.al)?"ago":/MITAD/i.test(v.al)?"bajo":"ok"}">${esc(v.al)}</span>`:""}</td></tr>`).join("")+`<tr class="tot"><td colspan="3">Total (${l.length} ventas)</td><td class="n">${money(tc)}</td><td class="n">${money(tp)}</td><td class="n">${money(tg)}</td><td colspan="5"></td></tr>`}</tbody>`;
+  }
+  $("aBulk").hidden=aVista!=="arts"||!aSel.size;$("aSelN").textContent=aSel.size}
+const fechaC=f=>{const[y,m,d]=f.split("-");return`${d}/${m}/${y}`};
+function aAgregar(k,cat,nom,precio){if(!C.some(c=>c.cat===cat))C.push({cat,items:[]});const ci=C.findIndex(c=>c.cat===cat);
+  C[ci].items.unshift({id:newId(),n:nom,d:"",p:Math.max(0,parseInt(precio)||0),t:["nuevo"],ic:"chip"});aSel.delete(k)}
+$("art").addEventListener("click",e=>{const t=e.target;
+  if(t.dataset.av){aVista=t.dataset.av;aOrd=aVista==="arts"?{k:"n",d:1}:{k:"f",d:-1};aRender();return}
+  const o=t.closest("[data-ord]");if(o){const k=o.dataset.ord;aOrd=aOrd.k===k?{k,d:-aOrd.d}:{k,d:["veces","gan","p","c","g","s","f"].includes(k)?-1:1};aRender();return}
+  if(t.dataset.aadd!==undefined){const k=t.dataset.aadd,q=s=>$("aTbl").querySelector(`[${s}="${CSS.escape(k)}"]`);const nom=(q("data-anom")||{}).value||aTitulo(k);
+    aAgregar(k,(q("data-acat")||{}).value||"Otros",nom.trim(),(q("data-apr")||{}).value);save();renderList();aRender();toast("➕ Agregado al catálogo: "+nom+" · toque 🚀 Publicar cuando quiera que se vea")}
+  if(t.id==="aBGo"){let n=0;for(const k of[...aSel]){const q=s=>$("aTbl").querySelector(`[${s}="${CSS.escape(k)}"]`);const nom=(q("data-anom")||{}).value||aTitulo(k);aAgregar(k,$("aBCat").value||(q("data-acat")||{}).value||aCatDe(nom),nom.trim(),(q("data-apr")||{}).value);n++}
+    save();renderList();aRender();toast(`➕ ${n} artículos agregados al catálogo (quedan como “Nuevo”). Póngales foto en Productos.`)}});
+$("art").addEventListener("change",e=>{const t=e.target;
+  if(t.dataset.asel!==undefined){t.checked?aSel.add(t.dataset.asel):aSel.delete(t.dataset.asel);$("aBulk").hidden=!aSel.size;$("aSelN").textContent=aSel.size;return}
+  if(t.id==="aAll"){$("aTbl").querySelectorAll("[data-asel]").forEach(x=>{x.checked=t.checked;t.checked?aSel.add(x.dataset.asel):aSel.delete(x.dataset.asel)});$("aBulk").hidden=!aSel.size;$("aSelN").textContent=aSel.size;return}
+  if(["aMes","aProv","aOcul","aNoCat"].includes(t.id))aRender()});
+$("aQ").addEventListener("input",()=>{clearTimeout($("aQ")._t);$("aQ")._t=setTimeout(aRender,150)});
+$("aXls").onclick=async()=>{await cargarXLSX();const L=aFiltrar(),wb=XLSX.utils.book_new();
+  const v=[["Fecha","Cliente","Artículo","Compra","Precio dado","Ganancia","Saldo","Proveedor","Factura","Tiempo","Alerta"]].concat(L.map(x=>[x.f,x.cl,x.a,x.c,x.p,x.g,x.s,x.pv,x.fac,x.lim,x.al]));
+  const a=[["Artículo","Veces vendido","Costo","Precio dado","Ganancia total","Proveedor","Última venta","En catálogo"]].concat(aArts(L).map(x=>[x.n,x.veces,x.c,x.p,x.gan,x.pv,x.f,aEnCat().get(x.k)||""]));
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(v),"Ventas");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),"Artículos");XLSX.writeFile(wb,"articulos-y-ventas-"+new Date().toISOString().slice(0,10)+".xlsx")};
 function vistaP(){
-  const inv=location.hash==="#inventario";
-  $("inv").hidden=!inv;document.querySelector(".cols").hidden=inv;document.querySelectorAll("main>.banner").forEach(x=>x.style.display=inv?"none":"");
-  $("tabInv").setAttribute("aria-current",inv?"page":"false");$("tabProd").setAttribute("aria-current",inv?"false":"page");
-  if(inv)iRender();
+  const inv=location.hash==="#inventario",art=location.hash==="#articulos",otra=inv||art;
+  $("inv").hidden=!inv;$("art").hidden=!art;document.querySelector(".cols").hidden=otra;document.querySelectorAll("main>.banner").forEach(x=>x.style.display=otra?"none":"");
+  $("tabInv").setAttribute("aria-current",inv?"page":"false");$("tabArt").setAttribute("aria-current",art?"page":"false");$("tabProd").setAttribute("aria-current",otra?"false":"page");
+  if(inv)iRender();if(art)aRender();
 }
 window.addEventListener("hashchange",vistaP);setTimeout(vistaP,0); // después de cargar los productos
 
