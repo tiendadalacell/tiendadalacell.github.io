@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="15";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="16";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -231,6 +231,18 @@ body:not(.locked) .gate{display:none}
 .ag .calc{background:#F3FBF6;border:1px dashed #9AD8B4;border-radius:10px;padding:8px 10px}.ag output{display:block;font:800 1.1rem var(--display)}.ag .calc small{color:var(--muted);font-weight:600}
 #vX[hidden],#aXls[hidden]{display:none!important}.abtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .atbl .acts{white-space:nowrap}.atbl .ied{border:0;background:transparent;cursor:pointer;font-size:.95rem;padding:2px 4px}.atbl tr.web td{background:#FFFBEA}.atbl .vn{display:block;color:var(--muted);font-size:.78rem}
+
+/* filtros ordenados */
+.afil{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.afil label{display:block;font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.afil .af1{flex:1 1 240px}.afil .af1 input{width:100%!important}.afil .af2 input,.afil .af2 select{padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+/* cuadrícula tipo Excel */
+.atbl .xc{width:100%;min-width:90px;border:1px solid transparent;background:transparent;border-radius:6px;padding:6px 6px;font:500 .88rem var(--body);color:var(--ink)}
+.atbl .xc.n{text-align:right;min-width:95px}.atbl .xc.b{font-weight:700;min-width:140px}.atbl input[type=date].xc{min-width:130px}
+.atbl .xc:hover{border-color:var(--line);background:var(--surface)}.atbl .xc:focus{outline:0;border-color:var(--accent);background:#fff;box-shadow:0 0 0 2px rgba(14,107,219,.15)}
+.atbl td{padding:3px 4px!important;border-right:1px solid #EEF1F5}.atbl tr.nueva td{background:#EAF7EF}.atbl tr.nueva .xc{background:#fff;border-color:#BFE6CD}
+.atbl .xg{font-weight:800}.atbl .xpv{white-space:nowrap}.atbl .xpv .xc{display:inline-block;width:calc(100% - 46px)}.pvl{text-decoration:none;margin-left:2px}
+.pvinfo{display:block;margin-top:3px;color:var(--muted);font-size:.8rem}
 </style>
 </head>
 <body class="locked">
@@ -370,11 +382,14 @@ body:not(.locked) .gate{display:none}
     <p class="anota" id="aInfo">Elija su Excel <b>PEDIDOS_DIARIOS</b>. Se lee aquí en su aparato: <b>los nombres de clientes, costos y ganancias NO se suben a internet</b>. Solo se publican los artículos que usted agregue al catálogo (nombre y precio).</p>
     <div id="aBody" hidden>
       <div class="ak" id="aK"></div>
-      <div class="aseg" role="tablist"><button type="button" data-av="arts" aria-pressed="true">🏷️ Artículos (para el catálogo)</button><button type="button" data-av="ventas" aria-pressed="false">🧾 Lista de ventas (como el Excel)</button></div>
+      <div class="aseg" role="tablist"><button type="button" data-av="ventas" aria-pressed="false">🧾 Ventas (escribir como en Excel)</button><button type="button" data-av="arts" aria-pressed="true">🏷️ Artículos (para el catálogo)</button><button type="button" data-av="provs" aria-pressed="false">🏪 Proveedores</button></div>
       <div class="afil">
-        <input id="aQ" type="search" placeholder="Buscar artículo, cliente o proveedor…" autocomplete="off">
-        <select id="aMes"><option value="">Todos los meses</option></select>
-        <select id="aProv"><option value="">Todos los proveedores</option></select>
+        <div class="af1"><label>🔎 Buscar por nombre</label><input id="aQ" type="search" placeholder="Cliente, artículo, factura, teléfono…" autocomplete="off"></div>
+        <div class="af2"><label>📅 Desde</label><input id="aD1" type="date"></div>
+        <div class="af2"><label>Hasta</label><input id="aD2" type="date"></div>
+        <div class="af2"><label>Mes</label><select id="aMes"><option value="">Todos los meses</option></select></div>
+        <div class="af2"><label>🏪 Proveedor</label><select id="aProv"><option value="">Todos los proveedores</option></select></div>
+        <button type="button" class="btn act small" id="aLimp" style="align-self:flex-end">✖ Limpiar</button>
         <label class="achk"><input type="checkbox" id="aOcul" checked> Ocultar préstamos y favores</label>
         <label class="achk" id="aNoCatL"><input type="checkbox" id="aNoCat"> Solo los que no están en el catálogo</label>
       </div>
@@ -385,7 +400,7 @@ body:not(.locked) .gate{display:none}
             <div><label>Cliente</label><input id="vCl" list="dlCl" required placeholder="Nombre del cliente"></div>
             <div><label>Teléfono</label><input id="vTel" inputmode="tel" placeholder="8888 8888"></div>
             <div><label>Artículo</label><input id="vA" list="dlA" required placeholder="Ej. Pantalla 50"></div>
-            <div><label>Proveedor / punto de venta</label><input id="vPv" list="dlPv" placeholder="Ej. INTELEC"></div>
+            <div><label>Proveedor / punto de venta</label><input id="vPv" list="dlPv" placeholder="Ej. INTELEC"><small id="vPvInfo" class="pvinfo"></small></div>
             <div><label>Factura</label><input id="vFac" placeholder="N° de factura"></div>
             <div><label>Revendedor</label><input id="vRev" list="dlRev" placeholder="Quién lo vendió (opcional)"></div>
             <div><label>Compra (costo) ₡</label><input id="vC" type="number" min="0" step="100" inputmode="numeric"></div>
@@ -753,7 +768,7 @@ $("iXls").onclick=async()=>{
 };
 
 // ===== 📋 Artículos y ventas desde el Excel PEDIDOS_DIARIOS (solo en este aparato) =====
-const AK="dalacell-ventas-excel";let AV=null,aVista="arts",aSel=new Set(),aOrd={k:"n",d:1};
+const AK="dalacell-ventas-excel";let AV=null,aVista="ventas",aSel=new Set(),aOrd={k:"f",d:-1};
 try{AV=JSON.parse(localStorage.getItem(AK)||"null")}catch(_){}
 const aNorm=t=>String(t||"").trim().replace(/\s+/g," ").toUpperCase();
 const aTitulo=t=>String(t||"").trim().toLowerCase().replace(/\s+/g," ").replace(/(^|\s|\/)(\S)/g,(m,a,b)=>a+b.toUpperCase());
@@ -773,6 +788,37 @@ function aLeer(wb){let mejor=null;
       if(!mejor||L.length>mejor.L.length)mejor={hoja:sn,L}}}
   return mejor&&mejor.L.length?mejor:null}
 
+
+// ===== 🏪 Proveedores (teléfono o página web) =====
+const PK2="dalacell-proveedores";let PV=[];try{PV=JSON.parse(localStorage.getItem(PK2)||"[]")||[]}catch(_){}
+const pvGuardar=()=>{try{localStorage.setItem(PK2,JSON.stringify(PV))}catch(_){}};
+const pvParse=t=>{t=String(t||"").replace(/^\s*(PAGINA|PÁGINA|WEB)\s*:?\s*/i,"").replace(/^🌐 ?WEB: ?/,"").trim();if(!t)return{tel:"",web:""};
+  if(/[a-z]\.[a-z]/i.test(t)&&!/^\d/.test(t))return{tel:"",web:t.replace(/^https?:\/\//,"")};return{tel:t.replace(/[^\d+ -]/g,"").trim(),web:""}};
+const pvDe=n=>PV.find(p=>aNorm(p.n)===aNorm(n));
+const pvLink=n=>{const p=pvDe(n);if(!p)return"";const t=String(p.tel||"").replace(/\D/g,"");return(t?`<a class="pvl" href="https://wa.me/${t.length===8?"506"+t:t}" target="_blank" rel="noopener" title="WhatsApp ${esc(p.tel)}">📞</a>`:"")+(p.web?`<a class="pvl" href="https://${esc(p.web)}" target="_blank" rel="noopener" title="${esc(p.web)}">🌐</a>`:"")};
+function pvLeerExcel(wb){for(const sn of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:false,defval:""});
+  for(let h=0;h<Math.min(rows.length,30);h++){const H=(rows[h]||[]).map(aNorm);const ni=H.findIndex(x=>x==="PUNTO DE VENTA"),ti=H.findIndex(x=>/TEL[EÉ]FONO/.test(x)&&/P[AÁ]GINA|WEB/.test(x));if(ni<0||ti<0)continue;
+    let n=0;for(let k=h+1;k<rows.length;k++){const x=rows[k]||[];const nom=String(x[ni]||"").trim();if(!nom){if(n>3)break;continue}const d=pvParse(x[ti]);const ya=pvDe(nom);if(ya){if(!ya.tel&&d.tel)ya.tel=d.tel;if(!ya.web&&d.web)ya.web=d.web}else PV.push({n:nom,tel:d.tel,web:d.web});n++}
+    pvGuardar();return n}}return 0}
+function pvRender(){const ventas=new Map();(AV?AV.L:[]).forEach(v=>{if(!v.pv)return;const k=aNorm(v.pv);const o=ventas.get(k)||{n:0,c:0,g:0};o.n++;o.c+=+v.c||0;o.g+=+v.g||0;ventas.set(k,o)});
+  (AV?AV.L:[]).forEach(v=>{if(v.pv&&!pvDe(v.pv))PV.push({n:v.pv.trim(),tel:"",web:""})});
+  const q=aNorm($("aQ").value);const l=PV.filter(p=>!q||aNorm([p.n,p.tel,p.web].join(" ")).includes(q)).sort((a,b)=>a.n.localeCompare(b.n,"es"));
+  $("aTbl").innerHTML=`<thead><tr><th></th><th>Proveedor / punto de venta</th><th>Teléfono</th><th>Página web</th><th class="n">Compras</th><th class="n">Total comprado</th><th class="n">Ganancia</th><th>Contactar</th></tr></thead><tbody>
+    <tr class="nueva"><td>➕</td><td><input class="xc" data-pn="nuevo" placeholder="Nuevo proveedor…"></td><td><input class="xc" data-pt="nuevo" placeholder="8888-8888"></td><td><input class="xc" data-pw="nuevo" placeholder="www.tienda.com"></td><td colspan="4"><button type="button" class="btn main small" id="pvAdd">Agregar proveedor</button></td></tr>
+    ${l.map(p=>{const k=aNorm(p.n),o=ventas.get(k)||{n:0,c:0,g:0},i=PV.indexOf(p);return`<tr><td><button type="button" class="ied" data-pdel="${i}" title="Borrar">🗑</button></td><td><input class="xc b" data-pn="${i}" value="${esc(p.n)}"></td><td><input class="xc" data-pt="${i}" value="${esc(p.tel)}" placeholder="—"></td><td><input class="xc" data-pw="${i}" value="${esc(p.web)}" placeholder="—"></td><td class="n">${o.n}</td><td class="n">${money(o.c)}</td><td class="n">${money(o.g)}</td><td>${pvLink(p.n)}</td></tr>`}).join("")}</tbody>`;
+  $("aBulk").hidden=true}
+// ===== Ventas escritas en fila, como en Excel =====
+const XCOLS=[["f","Fecha","date"],["cl","Cliente","text","dlCl"],["tel","Teléfono","text"],["a","Artículo","text","dlA"],["pv","Proveedor","text","dlPv"],["fac","Factura","text"],["rev","Revendedor","text","dlRev"],["c","Compra","num"],["p","Precio dado","num"],["g","Ganancia","calc"],["s","Saldo","num"],["lim","Tiempo","sel",["","15 DÍAS","1 MES","2 MESES","3 MESES","6 MESES","1 AÑO","2 AÑOS"]],["ft","Término","calc"],["al2","Alerta","calc"],["gar","Garantía","sel",["","1 MES","3 MESES","6 MESES","1 AÑO","2 AÑOS","3 AÑOS","5 AÑOS"]],["gh","Garantía hasta","calc"]];
+function xCelda(v,col){const[k,,t,o]=col,val=v?v[k]:"";const id=v?v.id:"nuevo";
+  if(t==="calc"){if(k==="g")return`<td class="n xg" data-xc="${k}" style="color:${(+val||0)<0?"#C2361F":"#1E7F4E"}">${v?money(val):""}</td>`;
+    if(k==="al2")return`<td data-xc="${k}">${val?`<span class="ist ${/VENC/i.test(val)?"ago":/MITAD/i.test(val)?"bajo":"ok"}">${esc(val)}</span>`:""}</td>`;
+    return`<td data-xc="${k}">${val?fechaC(val)+(k==="gh"?(val>=aHoy()?" ✅":" ⛔"):""):""}</td>`}
+  if(t==="sel"){const cur=String(val||"").toUpperCase().trim();return`<td><select class="xc" data-x="${id}" data-k="${k}">${o.map(x=>`<option ${x===cur?"selected":""} value="${x}">${x||(k==="lim"?"Contado":"Sin garantía")}</option>`).join("")}${cur&&!o.includes(cur)?`<option selected>${esc(cur)}</option>`:""}</select></td>`}
+  return`<td${k==="pv"?' class="xpv"':""}><input class="xc${t==="num"?" n":""}${k==="cl"||k==="a"?" b":""}" data-x="${id}" data-k="${k}" ${t==="date"?'type="date"':t==="num"?'type="number" min="0" step="100" inputmode="numeric"':""} ${o?`list="${o}"`:""} value="${esc(val??"")}" ${!v&&k==="cl"?'placeholder="Nuevo: cliente…"':!v&&k==="a"?'placeholder="artículo…"':""}>${k==="pv"&&v?`<span class="xpl">${pvLink(val)}</span>`:""}</td>`}
+function xFila(v){return`<tr class="${v?(v.web?"web":""):"nueva"}" data-row="${v?v.id:"nuevo"}"><td class="acts">${v?`<button type="button" class="ied" data-vdel="${v.id}" title="Borrar">🗑</button>`:"➕"}</td>${XCOLS.map(c=>xCelda(v,c)).join("")}</tr>`}
+function xRecalc(tr,v){aCalc(v);["g","ft","al2","gh"].forEach(k=>{const td=tr.querySelector(`[data-xc="${k}"]`);if(td)td.outerHTML=xCelda(v,XCOLS.find(c=>c[0]===k))})}
+let xNuevo={};
+function xGuardar(){try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){}}
 // ---- fórmulas de ventas (como el Excel)
 const aSumar=(f,t)=>{if(!f||!t)return"";const m=/(\d+)\s*(D[IÍ]A|SEMANA|MES|AÑO|ANO)/i.exec(String(t).toUpperCase());if(!m)return"";const n=+m[1],u=m[2],d=new Date(f+"T12:00:00");
   if(/D/.test(u[0]))d.setDate(d.getDate()+n);else if(/SEMANA/.test(u))d.setDate(d.getDate()+7*n);else if(/MES/.test(u))d.setMonth(d.getMonth()+n);else d.setFullYear(d.getFullYear()+n);return d.toISOString().slice(0,10)};
@@ -784,7 +830,8 @@ function vCalc(){const c=+$("vC").value||0,p=+$("vP").value||0,g=p-c;$("vG").tex
   const gh=aSumar(f,$("vGar").value);$("vGh").textContent=gh?fechaC(gh):"—";$("vGe").textContent=gh?(gh>=aHoy()?"✅ Vigente":"⛔ Vencida"):""}
 ["vF","vC","vP","vS","vLim","vGar"].forEach(k=>$(k).addEventListener("input",vCalc));
 let vEdit=null;
-function vListas(){const u=k=>[...new Set(AV.L.map(v=>v[k]).filter(Boolean))].sort().map(x=>`<option value="${esc(x)}">`).join("");$("dlCl").innerHTML=u("cl");$("dlA").innerHTML=u("a");$("dlPv").innerHTML=u("pv");$("dlRev").innerHTML=u("rev")}
+function vListas(){const u=k=>[...new Set(AV.L.map(v=>v[k]).filter(Boolean))].sort().map(x=>`<option value="${esc(x)}">`).join("");$("dlCl").innerHTML=u("cl");$("dlA").innerHTML=u("a");$("dlPv").innerHTML=[...new Set([...PV.map(p=>p.n),...AV.L.map(v=>v.pv).filter(Boolean)])].sort().map(x=>`<option value="${esc(x)}">${esc((pvDe(x)||{}).tel||(pvDe(x)||{}).web||"")}</option>`).join("");$("dlRev").innerHTML=u("rev")}
+$("vPv").addEventListener("input",()=>{const p=pvDe($("vPv").value);$("vPvInfo").innerHTML=p?(p.tel?`📞 ${esc(p.tel)} `:"")+(p.web?`🌐 ${esc(p.web)} `:"")+pvLink(p.n):""});
 $("vCl").addEventListener("change",()=>{const v=AV&&AV.L.find(x=>aNorm(x.cl)===aNorm($("vCl").value)&&x.tel);if(v&&!$("vTel").value)$("vTel").value=v.tel});
 $("vA").addEventListener("change",()=>{const v=AV&&[...AV.L].reverse().find(x=>aNorm(x.a)===aNorm($("vA").value));if(v){if(!$("vC").value&&v.c)$("vC").value=v.c;if(!$("vP").value&&v.p)$("vP").value=v.p;if(!$("vPv").value&&v.pv)$("vPv").value=v.pv;vCalc()}});
 function vLimpiar(){$("aF").reset();$("vF").value=aHoy();vEdit=null;$("vB").textContent="➕ Agregar venta";$("vX").hidden=true;vCalc()}
@@ -804,10 +851,10 @@ $("aFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)
     if(!r){toast("No encontré la lista de ventas (columnas Cliente y ARTICULO) en ese Excel.");return}
     const prev=AV?AV.L.filter(v=>v.web):[];const ed=AV?new Map(AV.L.filter(v=>!v.web&&v.ed).map(v=>[v.id,v])):new Map();
     AV={archivo:f.name,hoja:r.hoja,fecha:new Date().toISOString(),L:[...prev,...r.L.map(v=>ed.get(v.id)||v)]};try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){toast("El Excel es muy grande para guardarlo en este aparato; igual lo puede usar ahora.")}
-    aSel.clear();aRender();toast(`✅ ${r.L.length} ventas leídas de la hoja “${r.hoja}”`)}
+    const np=pvLeerExcel(wb);aSel.clear();aVista="ventas";aOrd={k:"f",d:-1};aRender();toast(`✅ ${r.L.length} ventas leídas de “${r.hoja}”${np?` y ${np} proveedores`:""}`)}
   catch(err){toast("No se pudo leer el Excel. Revise su internet e intente otra vez.")}finally{b.disabled=false;b.textContent=lbl}};
-function aFiltrar(){const q=aNorm($("aQ").value),mes=$("aMes").value,pv=$("aProv").value,oc=$("aOcul").checked;
-  return AV.L.filter(v=>(!oc||!aNoProd(v.a))&&(!mes||String(v.f||"").slice(0,7)===mes)&&(!pv||v.pv===pv)&&(!q||aNorm([v.a,v.cl,v.pv,v.fac,v.rev,v.tel].join(" ")).includes(q)))}
+function aFiltrar(){const d1=$("aD1").value,d2=$("aD2").value,q=aNorm($("aQ").value),mes=$("aMes").value,pv=$("aProv").value,oc=$("aOcul").checked;
+  return AV.L.filter(v=>(!oc||!aNoProd(v.a))&&(!mes||String(v.f||"").slice(0,7)===mes)&&(!d1||(v.f&&v.f>=d1))&&(!d2||(v.f&&v.f<=d2))&&(!pv||v.pv===pv)&&(!q||aNorm([v.a,v.cl,v.pv,v.fac,v.rev,v.tel].join(" ")).includes(q)))}
 function aArts(L){const g=new Map();L.forEach(v=>{const k=aNorm(v.a);let o=g.get(k);if(!o){o={k,n:aTitulo(v.a),veces:0,c:0,p:0,gan:0,f:"",pv:""};g.set(k,o)}
     o.veces++;o.gan+=v.g;if(!o.f||v.f>=o.f){o.f=v.f;if(v.c)o.c=v.c;if(v.p)o.p=v.p;if(v.pv)o.pv=v.pv}else{if(!o.c&&v.c)o.c=v.c;if(!o.p&&v.p)o.p=v.p;if(!o.pv&&v.pv)o.pv=v.pv}});return[...g.values()]}
 function aOrdenar(l,num){const{k,d}=aOrd;return l.sort((a,b)=>{const x=a[k],y=b[k];return(typeof x==="number"?x-y:String(x||"").localeCompare(String(y||""),"es"))*d})}
@@ -827,19 +874,23 @@ function aRender(){
   const arts=aArts(L);
   $("aK").innerHTML=`<div><span>Ventas</span><b>${L.length}</b><small>${arts.length} artículos distintos</small></div><div><span>Compra (costo)</span><b>${money(tc)}</b></div><div><span>Precio dado</span><b>${money(tp)}</b></div><div class="hi"><span>Ganancia</span><b>${money(tg)}</b><small>${tp?Math.round(tg/tp*100):0}% de margen</small></div><div><span>En el catálogo</span><b>${arts.filter(a=>enc.has(a.k)).length} / ${arts.length}</b><small>artículos ya publicados o guardados</small></div>`;
   const cats=[...new Set([...C.map(c=>c.cat),...CATG.map(x=>x[1]),"Otros"])];
+  if(aVista==="provs"){pvRender();return}
   if(aVista==="arts"){
     let l=arts;if($("aNoCat").checked)l=l.filter(a=>!enc.has(a.k));l=aOrdenar(l);
     $("aBCat").innerHTML=`<option value="">Categoría sugerida</option>`+cats.map(c=>`<option>${esc(c)}</option>`).join("");
     $("aTbl").innerHTML=`<thead><tr><th><input type="checkbox" id="aAll" aria-label="Seleccionar todos"></th>${aTh("n","Artículo")}${aTh("veces","Vendido",1)}${aTh("c","Costo",1)}${aTh("p","Precio dado",1)}${aTh("gan","Ganancia total",1)}${aTh("pv","Proveedor")}${aTh("f","Última venta")}<th>Catálogo</th><th>Categoría</th><th class="n">Precio en tienda</th><th></th></tr></thead><tbody>${l.map(a=>{const en=enc.get(a.k);return`<tr class="${en?"ya":""}"><td>${en?"":`<input type="checkbox" data-asel="${esc(a.k)}" ${aSel.has(a.k)?"checked":""}>`}</td><td><input class="iin" data-anom="${esc(a.k)}" value="${esc(a.n)}" aria-label="Nombre para el catálogo"></td><td class="n">${a.veces}×</td><td class="n">${money(a.c)}</td><td class="n">${money(a.p)}</td><td class="n">${money(a.gan)}</td><td>${esc(a.pv)}</td><td>${a.f?fechaC(a.f):"—"}</td><td>${en?`<span class="ist ok">✓ ${esc(en)}</span>`:`<span class="ist nc">No está</span>`}</td><td>${en?"":`<select class="icat" data-acat="${esc(a.k)}">${cats.map(c=>`<option ${c===aCatDe(a.n)?"selected":""}>${esc(c)}</option>`).join("")}</select>`}</td><td class="n">${en?"":`<input class="ipr" type="number" min="0" step="100" data-apr="${esc(a.k)}" value="${a.p||""}" placeholder="₡">`}</td><td>${en?"":`<button type="button" class="btn main small" data-aadd="${esc(a.k)}">➕ Agregar</button>`}</td></tr>`}).join("")||`<tr><td colspan="12" class="inote">Nada coincide.</td></tr>`}</tbody>`;
   }else{
     const l=aOrdenar(L.map(v=>Object.assign({},v,{n:v.a})));
-    $("aTbl").innerHTML=`<thead><tr><th></th>${aTh("f","Fecha")}${aTh("cl","Cliente")}${aTh("tel","Teléfono")}${aTh("n","Artículo")}${aTh("pv","Proveedor")}${aTh("fac","Factura")}${aTh("rev","Revendedor")}${aTh("c","Compra",1)}${aTh("p","Precio dado",1)}${aTh("g","Ganancia",1)}${aTh("s","Saldo",1)}<th>Tiempo</th>${aTh("ft","Término")}<th>Alerta</th><th>Garantía</th>${aTh("gh","Garantía hasta")}</tr></thead><tbody>${l.map(v=>{const al=v.al2||v.al||"";return`<tr class="${v.web?"web":""}"><td class="acts"><button type="button" class="ied" data-ved="${v.id}" title="Editar">✏️</button>${v.web?`<button type="button" class="ied" data-vdel="${v.id}" title="Borrar">🗑</button>`:""}</td><td>${v.f?fechaC(v.f):"—"}</td><td><b>${esc(v.cl)}</b></td><td>${esc(v.tel)}</td><td>${esc(v.a)}${v.nota?`<small class="vn">${esc(v.nota)}</small>`:""}</td><td>${esc(v.pv)}</td><td>${esc(v.fac)}</td><td>${esc(v.rev)}</td><td class="n">${money(v.c)}</td><td class="n">${money(v.p)}</td><td class="n" style="color:${v.g<0?"#C2361F":"#1E7F4E"};font-weight:700">${money(v.g)}</td><td class="n">${v.s?money(v.s):"—"}</td><td>${esc(v.lim)}</td><td>${v.ft?fechaC(v.ft):"—"}</td><td>${al?`<span class="ist ${/VENC/i.test(al)?"ago":/MITAD/i.test(al)?"bajo":/PAGADO/i.test(al)?"ok":"ok"}">${esc(al)}</span>`:""}</td><td>${esc(v.gar)}</td><td>${v.gh?`${fechaC(v.gh)} ${v.gh>=aHoy()?"✅":"⛔"}`:"—"}</td></tr>`}).join("")+`<tr class="tot"><td></td><td colspan="7">Total (${l.length} ventas)</td><td class="n">${money(tc)}</td><td class="n">${money(tp)}</td><td class="n">${money(tg)}</td><td class="n">${money(l.reduce((a,v)=>a+(+v.s||0),0))}</td><td colspan="5"></td></tr>`}</tbody>`;
+    $("aTbl").innerHTML=`<thead><tr><th></th>${XCOLS.map(([k,t,ty])=>aTh(k==="a"?"n":k,t,ty==="num"||k==="g")).join("")}</tr></thead><tbody>${xFila(null)}${l.map(v=>xFila(v)).join("")}<tr class="tot"><td></td><td colspan="7">Total (${l.length} ventas)</td><td class="n">${money(tc)}</td><td class="n">${money(tp)}</td><td class="n">${money(tg)}</td><td class="n">${money(l.reduce((a,v)=>a+(+v.s||0),0))}</td><td colspan="5"></td></tr></tbody>`;
   }
   $("aBulk").hidden=aVista!=="arts"||!aSel.size;$("aSelN").textContent=aSel.size}
 const fechaC=f=>{const[y,m,d]=f.split("-");return`${d}/${m}/${y}`};
 function aAgregar(k,cat,nom,precio){if(!C.some(c=>c.cat===cat))C.push({cat,items:[]});const ci=C.findIndex(c=>c.cat===cat);
   C[ci].items.unshift({id:newId(),n:nom,d:"",p:Math.max(0,parseInt(precio)||0),t:["nuevo"],ic:"chip"});aSel.delete(k)}
 $("art").addEventListener("click",e=>{const t=e.target;
+  if(t.id==="pvAdd"){const n=$("aTbl").querySelector('[data-pn="nuevo"]').value.trim();if(!n)return toast("Escriba el nombre del proveedor");if(pvDe(n))return toast("Ese proveedor ya está");const d=pvParse($("aTbl").querySelector('[data-pw="nuevo"]').value);PV.push({n,tel:$("aTbl").querySelector('[data-pt="nuevo"]').value.trim(),web:d.web||$("aTbl").querySelector('[data-pw="nuevo"]').value.trim()});pvGuardar();pvRender();vListas();toast("🏪 Proveedor agregado: "+n);return}
+  if(t.dataset.pdel){if(!t.dataset.armed){t.dataset.armed=1;t.textContent="¿Borrar?";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent="🗑"}},3000);return}PV.splice(+t.dataset.pdel,1);pvGuardar();pvRender();return}
+  if(t.id==="aLimp"){["aQ","aD1","aD2"].forEach(k=>$(k).value="");$("aMes").value="";$("aProv").value="";aRender();return}
   if(t.dataset.ved){vEditar(t.dataset.ved);return}
   if(t.dataset.vdel){if(!t.dataset.armed){t.dataset.armed=1;t.textContent="¿Borrar?";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent="🗑"}},3000);return}AV.L=AV.L.filter(v=>v.id!==t.dataset.vdel);try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){}aRender();toast("Venta borrada");return}
   if(t.dataset.av){aVista=t.dataset.av;aOrd=aVista==="arts"?{k:"n",d:1}:{k:"f",d:-1};aRender();return}
@@ -849,14 +900,27 @@ $("art").addEventListener("click",e=>{const t=e.target;
   if(t.id==="aBGo"){let n=0;for(const k of[...aSel]){const q=s=>$("aTbl").querySelector(`[${s}="${CSS.escape(k)}"]`);const nom=(q("data-anom")||{}).value||aTitulo(k);aAgregar(k,$("aBCat").value||(q("data-acat")||{}).value||aCatDe(nom),nom.trim(),(q("data-apr")||{}).value);n++}
     save();renderList();aRender();toast(`➕ ${n} artículos agregados al catálogo (quedan como “Nuevo”). Póngales foto en Productos.`)}});
 $("art").addEventListener("change",e=>{const t=e.target;
+  if(t.dataset.x){const k=t.dataset.k,val=t.type==="number"?(+t.value||0):t.value.trim();
+    if(t.dataset.x==="nuevo"){xNuevo[k]=val;if(k==="a"||k==="pv"){const u=[...AV.L].reverse().find(x=>aNorm(k==="a"?x.a:x.pv)===aNorm(val));}
+      if(k==="cl"&&!xNuevo.tel){const u=AV.L.find(x=>aNorm(x.cl)===aNorm(val)&&x.tel);if(u){xNuevo.tel=u.tel;const i=t.closest("tr").querySelector('[data-k="tel"]');if(i)i.value=u.tel}}
+      if(k==="a"){const u=[...AV.L].reverse().find(x=>aNorm(x.a)===aNorm(val));if(u){const tr=t.closest("tr");[["c",u.c],["p",u.p],["pv",u.pv]].forEach(([kk,vv])=>{if(!xNuevo[kk]&&vv){xNuevo[kk]=vv;const i=tr.querySelector(`[data-k="${kk}"]`);if(i)i.value=vv}})}}
+      if(xNuevo.cl&&xNuevo.a){const v=Object.assign({id:"w"+Date.now().toString(36),web:1,f:aHoy(),cl:"",tel:"",a:"",pv:"",fac:"",rev:"",c:0,p:0,s:0,lim:"",gar:"",ft:""},xNuevo);v.ft=aSumar(v.f,v.lim);aCalc(v);AV.L.unshift(v);xNuevo={};xGuardar();
+        const sig=k;aRender();toast("➕ Venta agregada: "+v.a);const f=$("aTbl").querySelector(`tr[data-row="${v.id}"] [data-k="${sig==="a"?"pv":"a"}"]`);if(f)f.focus()}
+      return}
+    const v=AV.L.find(x=>x.id===t.dataset.x);if(!v)return;v[k]=val;if(k==="f"||k==="lim")v.ft=aSumar(v.f,v.lim);if(!v.web)v.ed=1;xRecalc(t.closest("tr"),v);xGuardar();
+    if(k==="pv"){const sp=t.parentNode.querySelector(".xpl");if(sp)sp.innerHTML=pvLink(val)}return}
+  if(t.dataset.pn!==undefined||t.dataset.pt!==undefined||t.dataset.pw!==undefined){const i=t.dataset.pn??t.dataset.pt??t.dataset.pw;if(i==="nuevo")return;const p=PV[+i];if(!p)return;
+    if(t.dataset.pn!==undefined)p.n=t.value.trim();if(t.dataset.pt!==undefined)p.tel=t.value.trim();if(t.dataset.pw!==undefined)p.web=t.value.trim().replace(/^https?:\/\//,"");pvGuardar();toast("Proveedor guardado");return}
   if(t.dataset.asel!==undefined){t.checked?aSel.add(t.dataset.asel):aSel.delete(t.dataset.asel);$("aBulk").hidden=!aSel.size;$("aSelN").textContent=aSel.size;return}
   if(t.id==="aAll"){$("aTbl").querySelectorAll("[data-asel]").forEach(x=>{x.checked=t.checked;t.checked?aSel.add(x.dataset.asel):aSel.delete(x.dataset.asel)});$("aBulk").hidden=!aSel.size;$("aSelN").textContent=aSel.size;return}
-  if(["aMes","aProv","aOcul","aNoCat"].includes(t.id))aRender()});
+  if(["aMes","aProv","aOcul","aNoCat","aD1","aD2"].includes(t.id))aRender()});
+$("aTbl").addEventListener("keydown",e=>{const t=e.target;if(e.key!=="Enter"||!t.matches(".xc"))return;e.preventDefault();t.blur();t.dispatchEvent(new Event("change",{bubbles:true}));
+  const td=t.closest("td"),tr=td.parentNode,ci=[...tr.children].indexOf(td);let n=tr.nextElementSibling;while(n&&!n.children[ci]?.querySelector(".xc"))n=n.nextElementSibling;const f=n&&n.children[ci].querySelector(".xc");if(f){f.focus();f.select&&f.select()}});
 $("aQ").addEventListener("input",()=>{clearTimeout($("aQ")._t);$("aQ")._t=setTimeout(aRender,150)});
 $("aXls").onclick=async()=>{await cargarXLSX();const L=aFiltrar(),wb=XLSX.utils.book_new();
   const v=[["Fecha","Cliente","Teléfono","Artículo","Proveedor","Factura","Revendedor","Compra","Precio dado","Ganancia","Saldo","Tiempo","Fecha de término","Alerta","Garantía","Garantía hasta","Notas"]].concat(L.map(x=>[x.f,x.cl,x.tel,x.a,x.pv,x.fac,x.rev,x.c,x.p,x.g,x.s,x.lim,x.ft,x.al2||x.al,x.gar,x.gh,x.nota||""]));
   const a=[["Artículo","Veces vendido","Costo","Precio dado","Ganancia total","Proveedor","Última venta","En catálogo"]].concat(aArts(L).map(x=>[x.n,x.veces,x.c,x.p,x.gan,x.pv,x.f,aEnCat().get(x.k)||""]));
-  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(v),"Ventas");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),"Artículos");XLSX.writeFile(wb,"articulos-y-ventas-"+new Date().toISOString().slice(0,10)+".xlsx")};
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(v),"Ventas");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Proveedor","Teléfono","Página web"]].concat(PV.map(p=>[p.n,p.tel,p.web]))),"Proveedores");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),"Artículos");XLSX.writeFile(wb,"articulos-y-ventas-"+new Date().toISOString().slice(0,10)+".xlsx")};
 function vistaP(){
   const inv=location.hash==="#inventario",art=location.hash==="#articulos",otra=inv||art;
   $("inv").hidden=!inv;$("art").hidden=!art;document.querySelector(".cols").hidden=otra;document.querySelectorAll("main>.banner").forEach(x=>x.style.display=otra?"none":"");
