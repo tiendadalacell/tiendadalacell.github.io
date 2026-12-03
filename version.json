@@ -1,1 +1,18 @@
-{"v": "2026-12-03-44", "notas": "Botón Atrás en todas las páginas.", "paginas": {"acceder.html": "15", "admin-clientes.html": "28", "admin.html": "33", "app.html": "22", "aprobar.html": "2", "catalogo.html": "17", "colaborador.html": "8", "cuenta.html": "11", "entrar.html": "19", "index.html": "14", "panel.html": "22", "pedido.html": "7"}}
+{
+ "v": "2026-12-03-45",
+ "notas": "Botón Atrás en todas las páginas.",
+ "paginas": {
+  "acceder.html": "15",
+  "admin-clientes.html": "29",
+  "admin.html": "34",
+  "app.html": "23",
+  "aprobar.html": "3",
+  "catalogo.html": "17",
+  "colaborador.html": "8",
+  "cuenta.html": "11",
+  "entrar.html": "19",
+  "index.html": "14",
+  "panel.html": "22",
+  "pedido.html": "7"
+ }
+}

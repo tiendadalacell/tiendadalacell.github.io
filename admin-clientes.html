@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="28";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="29";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -892,7 +892,7 @@ function renderEditor(){
   const compras=c.compras.map((x,i)=>({x,i})).sort((a,b)=>byDate(a.x,b.x)), abonos=c.abonos.map((x,i)=>({x,i})).sort((a,b)=>byDate(a.x,b.x));
   E.innerHTML=`
   <div class="ehead"><button class="btn ghost small back" id="eBack">← Lista</button><h2>${esc(c.n||"Cliente nuevo")}</h2>
-    <a class="btn ghost small" href="${SITE}/cuenta.html#${c.code}" target="_blank" rel="noopener" title="Funciona después de publicar">👁 Ver como cliente</a></div>
+    <a class="btn ghost small" href="${SITE}/acceder.html" target="_blank" rel="noopener" title="Página donde el cliente entra a su cuenta">👁 Página del cliente</a></div>
   <div class="grid2">
     <div><label for="eN">Nombre (solo tú lo ves)</label><input id="eN" value="${esc(c.n)}" placeholder="Ej. Ana López"></div>
     <div><label for="eNC">Nombre visible (opcional)</label><input id="eNC" value="${esc(c.nc)}" placeholder="Ej. Ana"></div>
@@ -947,7 +947,7 @@ function renderEditor(){
   $("eCopy").onclick=()=>copy(c.code,"Código copiado");
   $("eSend").onclick=()=>{
     let tel=String(c.tel||"").replace(/\D/g,"");if(tel.length===8)tel="506"+tel;
-    const msg=`Hola${c.nc?" "+c.nc.trim().split(/\s+/)[0]:""}, en ${T.nombre||"DALACELL"} ya puedes ver tu saldo y tus compras aquí:\n${SITE}/cuenta.html#${c.code}\n\nTu código personal es: ${c.code}\nNo lo compartas con nadie.`;
+    const msg=`Hola${c.nc?" "+c.nc.trim().split(/\s+/)[0]:""}, en ${T.nombre||"DALACELL"} ya puedes ver tu saldo y tus compras aquí:\n${SITE}/acceder.html\n\nEntra o crea tu cuenta con este mismo número de teléfono.`;
     window.open("https://wa.me/"+tel+"?text="+encodeURIComponent(msg),"_blank","noopener");
     if(dirty)toast("Recuerda publicar los cambios para que el código funcione");
   };
@@ -1069,7 +1069,7 @@ function ligar(nuevo){
   saveDraft();renderList();if(cur)renderEditor();
   const n2=lSel.size+otros.length,t=tels8(tel)[0];
   $("lDone").hidden=false;$("lDone").innerHTML=`✅ <b>Registro aceptado.</b> ${n2} ${n2===1?"cuenta ligada":"cuentas ligadas"} al código <b>${nice}</b>. Ahora avísale por WhatsApp y después toca <b>⬆ Publicar cambios</b>.${!cons?"<br>⚠ El mensaje no traía el consentimiento aceptado.":""}${cred&&!$("lFoto").checked?"<br>⚠ Pidió crédito y no marcaste que recibiste la foto de la cédula.":""}`;
-  if(t){$("lWa").hidden=false;$("lWa").href=`https://wa.me/506${t}?text=${encodeURIComponent(`Hola ${(nom||"").split(" ")[0]}, tu registro en ${T.nombre||"DALACELL"} fue confirmado ✅\nTu código personal es: ${nice}\nEn unos minutos podrás ver tus cuentas y saldos aquí: ${SITE}/cuenta.html#${nice}\nNo compartas tu código con nadie.`)}`}
+  if(t){$("lWa").hidden=false;$("lWa").href=`https://wa.me/506${t}?text=${encodeURIComponent(`Hola ${(nom||"").split(" ")[0]}, tu registro en ${T.nombre||"DALACELL"} fue confirmado ✅\nEn unos minutos podrás ver tus cuentas y saldos aquí: ${SITE}/acceder.html\nEntra con tu correo o teléfono.`)}`}
   $("lGo").hidden=true;$("lNew").hidden=true;$("lClose").textContent="Cerrar";
   if(nuevo)$("lDone").insertAdjacentHTML("afterbegin","➕ <b>Cliente nuevo agregado a tu lista.</b> ");
 }
@@ -1221,7 +1221,7 @@ $("aQ").oninput=aRender;$("aDe").onchange=()=>{if(!$("aA").value||$("aA").value<
 $("aTpl").oninput=e=>{try{localStorage.setItem(TPLK,e.target.value)}catch(_){}};
 function aMensaje(x){
   const nom=String(x.c.nc||"").trim().split(/\s+/)[0]||"";
-  return ($("aTpl").value||TPL_DEF).replace(/\{nombre\}/g,nom).replace(/\{abono\}/g,money(x.a.m)).replace(/\{fecha\}/g,fLarga(x.a.f)).replace(/\{saldo\}/g,money(Math.max(0,totals(x.c).s))).replace(/\{enlace\}/g,SITE+"/cuenta.html#"+x.c.code).replace(/Hola ,/g,"Hola,");
+  return ($("aTpl").value||TPL_DEF).replace(/\{nombre\}/g,nom).replace(/\{abono\}/g,money(x.a.m)).replace(/\{fecha\}/g,fLarga(x.a.f)).replace(/\{saldo\}/g,money(Math.max(0,totals(x.c).s))).replace(/\{enlace\}/g,SITE+"/acceder.html").replace(/Hola ,/g,"Hola,");
 }
 function aPaso(){
   if(aI>=aCola.length){$("aCola").innerHTML=`<p class="qn">✓ Terminaste</p><p class="muted">Avisaste a ${aCola.filter(x=>enviado(x.k)).length} de ${aCola.length}.</p>`;$("aGo").hidden=true;$("aClose").textContent="Volver a la lista";return}
@@ -1310,7 +1310,7 @@ function cRender(){
   cFpRender();rarosRender();
   const l=cDatos();
   const T=l.reduce((o,x)=>{o.v+=x.t.t;o.a+=x.t.p;o.s+=Math.max(0,x.t.s);o.n+=x.n;return o},{v:0,a:0,s:0,n:0});
-  $("cTbl").innerHTML=`<thead><tr><th>#</th><th>Cuenta / cliente</th><th>Teléfono</th><th>Código</th><th class="n">Vendido</th><th class="n">Abonado</th><th class="n">Saldo</th><th class="n">Abonos</th><th>Último abono</th><th class="n">Días</th><th>Estado</th><th></th></tr></thead><tbody>${l.map((x,i)=>{const t=tels8(x.c.tel)[0];return`<tr><td class="muted">${i+1}</td><td class="nm"><a href="#clientes" data-open="${x.c.id}">${esc(x.c.n)}</a>${x.c.nc?`<br><small class="muted">${esc(x.c.nc)}</small>`:""}</td><td>${t?t.slice(0,4)+"-"+t.slice(4):'<span class="muted">—</span>'}</td><td style="font-family:ui-monospace,Menlo,monospace;font-size:.82rem">${esc(x.c.code)}</td><td class="n">${money(x.t.t)}</td><td class="n g">${money(x.t.p)}</td><td class="n"><b>${x.t.s<=0?"Al día":money(x.t.s)}</b></td><td class="n">${x.n}</td><td>${x.u?`${fLarga(x.u.f)}<br><small class="muted">${money(x.u.m)}</small>`:'<span class="muted">—</span>'}</td><td class="n">${x.dias??"—"}</td><td><span class="est ${x.e}">${EST[x.e]}</span></td><td>${t&&x.t.s>0?`<a class="wa" title="Recordar por WhatsApp" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(`Hola${x.c.nc?" "+x.c.nc.trim().split(/\s+/)[0]:""}, te saludamos de DALACELL. Tu saldo pendiente es ${money(x.t.s)}${x.u?` y tu último abono fue el ${fLarga(x.u.f)}`:""}.\nMira tu estado de cuenta aquí: ${SITE}/cuenta.html#${x.c.code}`)}">💬</a>`:""}</td></tr>`}).join("")}<tr class="tot"><td></td><td>Total (${l.length} cuentas)</td><td></td><td></td><td class="n">${money(T.v)}</td><td class="n">${money(T.a)}</td><td class="n">${money(T.s)}</td><td class="n">${T.n}</td><td colspan="4"></td></tr></tbody>`;
+  $("cTbl").innerHTML=`<thead><tr><th>#</th><th>Cuenta / cliente</th><th>Teléfono</th><th>Código</th><th class="n">Vendido</th><th class="n">Abonado</th><th class="n">Saldo</th><th class="n">Abonos</th><th>Último abono</th><th class="n">Días</th><th>Estado</th><th></th></tr></thead><tbody>${l.map((x,i)=>{const t=tels8(x.c.tel)[0];return`<tr><td class="muted">${i+1}</td><td class="nm"><a href="#clientes" data-open="${x.c.id}">${esc(x.c.n)}</a>${x.c.nc?`<br><small class="muted">${esc(x.c.nc)}</small>`:""}</td><td>${t?t.slice(0,4)+"-"+t.slice(4):'<span class="muted">—</span>'}</td><td style="font-family:ui-monospace,Menlo,monospace;font-size:.82rem">${esc(x.c.code)}</td><td class="n">${money(x.t.t)}</td><td class="n g">${money(x.t.p)}</td><td class="n"><b>${x.t.s<=0?"Al día":money(x.t.s)}</b></td><td class="n">${x.n}</td><td>${x.u?`${fLarga(x.u.f)}<br><small class="muted">${money(x.u.m)}</small>`:'<span class="muted">—</span>'}</td><td class="n">${x.dias??"—"}</td><td><span class="est ${x.e}">${EST[x.e]}</span></td><td>${t&&x.t.s>0?`<a class="wa" title="Recordar por WhatsApp" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(`Hola${x.c.nc?" "+x.c.nc.trim().split(/\s+/)[0]:""}, te saludamos de DALACELL. Tu saldo pendiente es ${money(x.t.s)}${x.u?` y tu último abono fue el ${fLarga(x.u.f)}`:""}.\nMira tu estado de cuenta aquí: ${SITE}/acceder.html`)}">💬</a>`:""}</td></tr>`}).join("")}<tr class="tot"><td></td><td>Total (${l.length} cuentas)</td><td></td><td></td><td class="n">${money(T.v)}</td><td class="n">${money(T.a)}</td><td class="n">${money(T.s)}</td><td class="n">${T.n}</td><td colspan="4"></td></tr></tbody>`;
 }
 $("cTbl").onclick=e=>{const a=e.target.closest("[data-open]");if(!a)return;e.preventDefault();cur=DB.clientes.find(c=>c.id===a.dataset.open);location.hash="clientes";renderList();renderEditor();$("layout").classList.add("editing");window.scrollTo(0,0)};
 async function xlsDescargar(nombre,hojas){
@@ -2082,7 +2082,7 @@ $("publish").onclick=async()=>{const b=$("publish");
 function tkInfo(){const t=window.GHPUB&&GHPUB.tok();$("tkInfo").innerHTML=t?"✅ Conectado: <b>💾 Guardar</b> sube todo solo a la tienda.":"Si lo conectas una vez, <b>💾 Guardar</b> también sube los cambios a la tienda solo, sin copiar ni pegar.";$("tkGo").textContent=t?"🔑 Cambiar o quitar":"🔑 Conectar con GitHub"}
 $("tkGo").onclick=()=>{$("bkmodal").hidden=true;$("scrim").hidden=true;GHPUB.config(()=>{ghLbl();setStatus();guardarNube(true)})};
 // --- Respaldo de todo el programa (un archivo que se abre solo y trae botones para copiar cada archivo)
-const BK_FILES=["index.html","catalogo.html","cuenta.html","pedido.html","admin.html","admin-clientes.html","productos.js","iconos.js","PARA_IA.md"],BK_OPC=new Set(["PARA_IA.md"]);
+const BK_FILES=["app.html", "index.html", "catalogo.html", "pedido.html", "cuenta.html", "acceder.html", "entrar.html", "panel.html", "admin.html", "admin-clientes.html", "colaborador.html", "aprobar.html", "permiso.html", "aviso-legal.html", "tienda-productos.js", "tienda-borrador.js", "clientes.js", "iconos.js", "menu-tienda.js", "seg-comun.js", "seguridad.js", "supabase-config.js", "atras.js", "sw.js", "version.json", "manifest.webmanifest", "LICENSE"],BK_OPC=new Set(["tienda-borrador.js", "seguridad.js", "supabase-config.js", "LICENSE", "menu-tienda.js"]);
 let bkText="";
 async function bkArmar(){
   const out={};const v=Date.now();
