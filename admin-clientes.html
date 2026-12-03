@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="37";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="38";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2194,21 +2194,23 @@ function pdMenHTML(p){if(!p.men)return"";const c=coLista().find(x=>x.id===p.men)
   if(!m)return`<div class="pdmen">🛵 Mensajero: <b>${esc(n)}</b> · todavía no se le ha enviado</div>`;
   if(m.est!=="entregado")return`<div class="pdmen">🛵 <b>${esc(n)}</b> · 📤 enviado ${coFH(m.fs)} · 🕓 en camino</div>`;
   return`<div class="pdmen ok">🛵 <b>${esc(n)}</b> · ✅ entregado ${coFH(m.fe)}<br>${FPI[m.fp]||""} Pagó <b>${esc(m.fp||"")}</b>${m.fp!=="Ya pagado"?` · cobró <b>${money(m.cob)}</b>`:""}${m.nota?`<br>📝 ${esc(m.nota)}`:""}${p.abAp?`<br>💵 Pasado a la cuenta de <b>${esc(p.abAp.n)}</b>`:""}${(m.fotos||[]).length?`<div class="cofotos">${m.fotos.map(f=>`<img alt="Foto de la entrega" data-zoom="1" data-cof="${esc(m.cid)}|${esc(f)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`).join("")}</div>`:""}</div>`}
-function pdMenBtns(p){let h="";if(p.men&&(!p.ment||p.ment.est!=="entregado"))h+=`<button class="btn ok small" data-pe="${p.id}" data-a="mensajero">🛵 ${p.ment?"Reenviar":"Enviar"} al mensajero</button>`;
+function pdMenBtns(p){let h="";if(p.men&&(!p.ment||p.ment.est!=="entregado"))h+=`<button class="btn ok small" data-pe="${p.id}" data-a="mensajero">${p.ment?"📲 Avisar por WhatsApp":"🛵 Enviar al mensajero"}</button>`;
   if(p.ment&&p.ment.est==="entregado"&&p.ment.fp!=="Ya pagado"&&p.ment.cob>0&&!p.abAp)h+=`<button class="btn main small" data-pe="${p.id}" data-a="abono">💵 Pasar ${money(p.ment.cob)} a la cuenta</button>`;return h}
 async function pdMandar(p,b){const c=coLista().find(x=>x.id===p.men);if(!c){toast("Elija el mensajero con ✏️");return}
   if(!coTok()){toast("Primero conecte GitHub con el botón 💾 Guardar");return}
   const t=tels8(c.tel)[0],tp=tels8(p.tel)[0];
   const txt=`🛵 Pedido ${p.num} para entregar\nCliente: ${p.n}${tp?" · "+tp.slice(0,4)+"-"+tp.slice(4):""}\n${p.dir?"Dirección: "+p.dir+"\n":""}Artículos: ${p.d||"(ver foto)"}\nCobrar: ${p.monto?money(p.monto):"—"}\n\nCuando lo entregue, márquelo aquí:\n${SITE}/colaborador.html#entregas`;
   if(t)window.open("https://wa.me/506"+t+"?text="+encodeURIComponent(txt),"_blank","noopener");
-  b.disabled=true;b.textContent="Enviando…";
+  if(b){b.disabled=true;b.textContent="Enviando…"}
+  if(await pdEnviarLista(p,c))toast(`🛵 Pedido ${p.num} enviado a ${c.n}`+(t?"":". No tiene WhatsApp guardado: avísele usted."));else if(b){b.disabled=false;b.textContent="🛵 Enviar al mensajero"}}
+async function pdEnviarLista(p,c){c=c||coLista().find(x=>x.id===p.men);if(!c||!coTok())return false;
   try{const K=await coKey(c),ahora=new Date().toISOString(),iid="e-"+p.id;
     if(p.ment&&p.ment.cid&&p.ment.cid!==c.id){const o=coLista().find(x=>x.id===p.ment.cid);if(o)try{await COLAB.cambiar(o.id,await coKey(o),coTok(),d=>{d.items=d.items.filter(x=>x.id!==iid)},"Pedido pasado a otro mensajero")}catch(_){}}
     let fotosP=null;if(p.foto&&!(p.ment&&p.ment.cid===c.id&&p.ment.fotoP)){try{fotosP=[await COLAB.subirFoto(c.id,K,coTok(),p.foto)]}catch(_){}}
     await COLAB.cambiar(c.id,K,coTok(),d=>{let it=d.items.find(x=>x.id===iid);const base={tipo:"entrega",pid:p.id,ped:p.num,cn:p.n,tel:p.tel||"",dir:p.dir||"",d:p.d||"",monto:p.monto||0,u:ahora};if(fotosP)base.fotosP=fotosP;
       if(it)Object.assign(it,base);else d.items.push({id:iid,f:ahora,est:"asignado",fotos:[],msgs:[],...base})},`Pedido ${p.num} para ${c.n}`);
-    p.ment={cid:c.id,est:"asignado",fs:ahora,fotoP:!!(fotosP||(p.ment&&p.ment.fotoP))};saveDraft();pdRender();toast(`🛵 Pedido ${p.num} enviado a ${c.n}`+(t?"":". No tiene WhatsApp guardado: avísele usted."))}
-  catch(err){toast(err.txt||"No se pudo enviar. Revise el internet.");b.disabled=false;b.textContent="🛵 Enviar al mensajero"}}
+    p.ment={cid:c.id,est:"asignado",fs:ahora,fotoP:!!(fotosP||(p.ment&&p.ment.fotoP))};saveDraft();pdRender();return true}
+  catch(err){toast(err.txt||"No se pudo enviar al mensajero. Revise el internet.");return false}}
 function pdAbono(p){const m=p.ment;if(!m)return;let c=p.cta&&DB.clientes.find(x=>x.id===p.cta);if(!c)c=cuentasDe(p.code,p.tel)[0];
   if(!c){toast("Este cliente no tiene cuenta. Use 💳 Cargar a cuenta primero.");return}
   const men=(coLista().find(x=>x.id===m.cid)||{}).n||"mensajero";
@@ -2303,6 +2305,9 @@ $("pdSave").onclick=()=>{
   if(pdEdit){Object.assign(pdEdit,{num,n,tel,d,foto:pdFoto,code:code||pdEdit.code||"",dir,men});if(!pdEdit.cta)pdEdit.monto=monto}
   else DB.pedidos=[{id:"pd"+Date.now().toString(36),num,f:hoy,n,tel,code,d,foto:pdFoto,est:"pendiente",monto,dir,men},...(DB.pedidos||[])];
   saveDraft();$("pdClose").click();pdEst="pendiente";document.querySelectorAll("#pdEst button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.e==="pendiente"));pdRender();toast(pdEdit?"Pedido actualizado":`Pedido ${num} guardado. Recuerda publicar.`);
+  {const p=pdEdit||DB.pedidos[0];if(p&&p.men&&!(p.ment&&p.ment.est==="entregado")){const c=coLista().find(x=>x.id===p.men);
+    if(!coTok())toast("Para que le llegue al mensajero, conecte la llave de GitHub (Panel → Claves).");
+    else if(c)pdEnviarLista(p,c).then(ok=>{if(ok)toast(`🛵 Ya le aparece a ${c.n} en sus Entregas. Toque 📲 Avisar por WhatsApp si quiere avisarle.`)})}}
 };
 
 // --- 🛵 Resumen de mensajeros (Pedidos → 🛵 Mensajeros)
