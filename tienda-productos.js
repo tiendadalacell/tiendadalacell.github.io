@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 2/12/2026, 7:25:40 p. m.
+// Archivo generado por admin.html — 2/12/2026, 8:59:43 p. m.
 window.TIENDA = {
  "nombre": "DALACELL",
  "whatsapp": "50670477013",
@@ -11,6 +11,186 @@ window.CATALOGO = [
  {
   "cat": "Tenis",
   "items": [
+   {
+    "id": "pmx6ydjsw79p",
+    "n": "Tenis Retro",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswal4",
+    "n": "Tenis Negras",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswrtn",
+    "n": "Tenis Para Jeferson",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswy1g",
+    "n": "Tenis Apuntarle A La Cuenta",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswim7",
+    "n": "Tenis Vance",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswkq1",
+    "n": "Tenis Rosada",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw6mw",
+    "n": "Zapatos Colombianos",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswkfz",
+    "n": "Tenis 41",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswsk4",
+    "n": "Tenis 37",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswbg4",
+    "n": "Tenis 41 Iatfor",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswjbb",
+    "n": "Tenis 37 Iatfor",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswcgq",
+    "n": "Mueble Zapatera",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw6js",
+    "n": "Tenis/Javier",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswprx",
+    "n": "Tenis/Julio",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvwjy",
+    "n": "Tacos",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsv36l",
+    "n": "Tenis",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvaiz",
+    "n": "Sandalias",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6wae4t36u",
+    "n": "Amigo Tenis",
+    "d": "",
+    "p": 22000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
    {
     "id": "t1",
     "n": "Tenis running negro con detalle plateado",
@@ -291,6 +471,496 @@ window.CATALOGO = [
   "cat": "Electrónica",
   "items": [
    {
+    "id": "pmx6ydjswaan",
+    "n": "Pantalla Xaomi 65 Pulgadas",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswfwy",
+    "n": "Compu Best Computer Paga Con El Aguinaldo",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw59p",
+    "n": "Intercomunicador",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw5sg",
+    "n": "Audifonos De Iphone",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswfso",
+    "n": "Relojes Yzaack/Pepis",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswa2e",
+    "n": "Celular 15c",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswzzw",
+    "n": "Celular Blackwide 10c",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswizp",
+    "n": "Celular Hotway K28 Ultra",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswokn",
+    "n": "Martin Celular",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw6ao",
+    "n": "Pantalla 43 Jvc",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswt10",
+    "n": "Celular Note 15 5g",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswo6p",
+    "n": "Reloj Runmeet",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsww0m",
+    "n": "Cargador Iphone",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswwn2",
+    "n": "Cargador 16 Pro Max",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswm7t",
+    "n": "Milton Pantalla 50 Xaomi Extremetech",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswlbo",
+    "n": "Pantalla 58 Westinhouse",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswe2c",
+    "n": "Audifonos Tipo C",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw4oo",
+    "n": "Reparacion Pantalla Honor",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswdfh",
+    "n": "Camara Wed",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw3bb",
+    "n": "Pantalla 58",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswv3f",
+    "n": "Memoria Micro Sd",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswvya",
+    "n": "Celular V60 Zte",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswa8k",
+    "n": "Celular V60",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw1y1",
+    "n": "Pantalla 43",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswqip",
+    "n": "Tarejta Memoria",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswdcc",
+    "n": "Camara",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswu70",
+    "n": "Pantalla 32",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswmii",
+    "n": "Reloj Inteligente",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswxtp",
+    "n": "Compu",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswfnc",
+    "n": "Reloj",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw4ce",
+    "n": "Memorias 3",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswfr1",
+    "n": "Camara Pequeña",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswfpa",
+    "n": "Camara Grande",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsv97l",
+    "n": "Lapiz Para Table",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvmg9",
+    "n": "Camaras",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvu0d",
+    "n": "Table",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsv7yu",
+    "n": "Intercomunicadores",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvtuz",
+    "n": "Celular 4/128",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvuik",
+    "n": "Pantalla 65",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvvnc",
+    "n": "Celular Hotway 15 Pro",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsv3xv",
+    "n": "Proyector",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsv3hq",
+    "n": "Celular Bleway",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvpqs",
+    "n": "Parlante",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvfqj",
+    "n": "Control",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvddl",
+    "n": "Pantalla",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6wah69dy0",
+    "n": "Audifinos",
+    "d": "",
+    "p": 5000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6wagpxxad",
+    "n": "Audifono",
+    "d": "",
+    "p": 5000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6wag5x739",
+    "n": "Audifonos",
+    "d": "",
+    "p": 12000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6wacenrbx",
+    "n": "Alexa",
+    "d": "",
+    "p": 45000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
     "id": "pmx6qopzut8h",
     "n": "Audífonos inalámbricos M39",
     "d": "",
@@ -317,6 +987,36 @@ window.CATALOGO = [
  {
   "cat": "Lavadoras",
   "items": [
+   {
+    "id": "pmx6ydjsw6le",
+    "n": "Lavadora Mabe",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvie9",
+    "n": "Lavadora",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvs6o",
+    "n": "Hidrolavadora",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
    {
     "id": "pmx6qoq77m4z",
     "n": "Mini lavadora inalámbrica",
@@ -416,6 +1116,76 @@ window.CATALOGO = [
   "cat": "Ropa",
   "items": [
    {
+    "id": "pmx6ydjsw06f",
+    "n": "Medias",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswxnr",
+    "n": "Boxer",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvp7g",
+    "n": "Joger",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvhcf",
+    "n": "Conjunto",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvgls",
+    "n": "Camisa",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6waa6xt3z",
+    "n": "2 Jogger",
+    "d": "",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6w2ghr2gd",
+    "n": "1 Jogger",
+    "d": "",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
     "id": "pmx2oqa20ppe",
     "n": "Conjunto playero adulto y niño",
     "d": "Tallas adulto S-M-L-XL, niño 2-4-6-8-10, juvenil 12-14-16.",
@@ -430,6 +1200,14 @@ window.CATALOGO = [
   "cat": "CELULARES",
   "items": [
    {
+    "id": "pmx6wzrw0z1n",
+    "n": "XAOMI",
+    "d": "",
+    "p": 0,
+    "t": [],
+    "ic": "chip"
+   },
+   {
     "id": "pmx6v93iuxkh",
     "n": "CELULAR",
     "d": "",
@@ -438,8 +1216,1288 @@ window.CATALOGO = [
     "ic": "chip"
    }
   ]
+ },
+ {
+  "cat": "Hogar",
+  "items": [
+   {
+    "id": "pmx6ydjswggz",
+    "n": "Cocina/ Ester",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw14w",
+    "n": "Refrigeradora",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswbwk",
+    "n": "Hervidora",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw0vp",
+    "n": "Cocina",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswyey",
+    "n": "Ventilador",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswq86",
+    "n": "Arrocera",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswtty",
+    "n": "Refrigeradora De Según",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswww6",
+    "n": "Luz Y Ventilador",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw4rt",
+    "n": "Hervidor",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswyta",
+    "n": "Vaporera Tibas",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswait",
+    "n": "Sarten Pequeño",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw4i1",
+    "n": "Sarten Mediano",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswuow",
+    "n": "Freidor",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswjqw",
+    "n": "Microondas",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswp9h",
+    "n": "Plancha De Ropa",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswjf6",
+    "n": "Plancha De Pelo",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw7hx",
+    "n": "Vaporera",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvb13",
+    "n": "Luz",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvgyd",
+    "n": "Plancha",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvqwi",
+    "n": "Sarten",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvwm6",
+    "n": "Ninja Licuadora",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvgmm",
+    "n": "Plancha Baby Liss",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6waholtg9",
+    "n": "Aspiradora",
+    "d": "",
+    "p": 85000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6waawfxrk",
+    "n": "Abanico Luz",
+    "d": "",
+    "p": 10000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   }
+  ]
+ },
+ {
+  "cat": "Otros",
+  "items": [
+   {
+    "id": "pmx6ydjswnua",
+    "n": "Redmin Note 15 Pro 8/256 Walmart",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswo07",
+    "n": "Arreglo De Iphone",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw4x1",
+    "n": "Comoda",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswlk1",
+    "n": "Patines",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw9da",
+    "n": "Pre/Isack",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswzv6",
+    "n": "Earphone",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswkke",
+    "n": "Pre",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswfdm",
+    "n": "Hija",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswy8x",
+    "n": "Iphone 13 Promas /+506 6072 4638 Vortex",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswq6s",
+    "n": "Presta",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsww7k",
+    "n": "Capa",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw4on",
+    "n": "Relo Cubbit",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswpbg",
+    "n": "Cofemaker",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswkx7",
+    "n": "Oppo A5m",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsws3a",
+    "n": "Oscal Flat",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw7m2",
+    "n": "Coolpad Cp12",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswar1",
+    "n": "Lapz",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw425",
+    "n": "Faja",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswswy",
+    "n": "Patrona",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw5fg",
+    "n": "Lonchera",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswo7a",
+    "n": "Llave Maya",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswx2e",
+    "n": "Pretsamo Ella",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswb5i",
+    "n": "Medidores De Precion",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswnbv",
+    "n": "Cadena Rosi Falta",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswenb",
+    "n": "Doña Kathia",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswns0",
+    "n": "Iphone 13 Pro Max",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswtmz",
+    "n": "Manivela Play 5",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswtyw",
+    "n": "Mario",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswqfq",
+    "n": "Tripodi",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswin8",
+    "n": "Microfono",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw17x",
+    "n": "Hija De Johana",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswrb1",
+    "n": "Municipalidad",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswkeo",
+    "n": "Gasto De Cosas",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswydj",
+    "n": "Microbus",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw76t",
+    "n": "Bateria",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw83k",
+    "n": "Celulcar Tecno C20",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswv6n",
+    "n": "Sanadalias",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw36x",
+    "n": "Estuche Y Tremperado",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw81k",
+    "n": "Cosas Pres",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw6jt",
+    "n": "Doña Mari",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswtj4",
+    "n": "Procesador",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw3g7",
+    "n": "Poco X7 Pro",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswser",
+    "n": "Cable Usb Tipo A Tipo C",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswhy0",
+    "n": "Gorra Im",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswpjw",
+    "n": "Gorra Negra Jeferson",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw5nu",
+    "n": "Gorra Roja",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswt5n",
+    "n": "Gorra Azul",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswdbt",
+    "n": "Maquina De Soldar",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswbmn",
+    "n": "Miouyse",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw8fl",
+    "n": "Guantes",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswdlg",
+    "n": "Prstamo",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswz0d",
+    "n": "Lochera",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswnfw",
+    "n": "Trapeador",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw73k",
+    "n": "Sudifonos",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswy6f",
+    "n": "Set De Cuchillos",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw7qy",
+    "n": "Juego De Cobija",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswvan",
+    "n": "Percolador",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswdj7",
+    "n": "Power Bank",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswf1k",
+    "n": "Temperado",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvfj0",
+    "n": "Lentes",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsv7j9",
+    "n": "Teclado",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvq9e",
+    "n": "Estuches Y Temperado",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvvbr",
+    "n": "Estuche",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvbpg",
+    "n": "Holder",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvrca",
+    "n": "Botella",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvy9e",
+    "n": "Cable",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvu93",
+    "n": "Inflador",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvf85",
+    "n": "Disco Duro",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvhl7",
+    "n": "Base De Play",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvg97",
+    "n": "Estante De Play",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvzkl",
+    "n": "Prestmo",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvs5g",
+    "n": "Baterias",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvohk",
+    "n": "Anteojos",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsv2vl",
+    "n": "Cinta",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsv25e",
+    "n": "Infinix Hot 601",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvy99",
+    "n": "Hotway",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvowr",
+    "n": "Sueta",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6waevuf2x",
+    "n": "Andrea",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6waddr7zl",
+    "n": "Amiga De Kenia Andrea",
+    "d": "",
+    "p": 10000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   }
+  ]
+ },
+ {
+  "cat": "Bebés y juguetes",
+  "items": [
+   {
+    "id": "pmx6ydjsvrfi",
+    "n": "Coche",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   }
+  ]
+ },
+ {
+  "cat": "Motos y bicis",
+  "items": [
+   {
+    "id": "pmx6ydjsw4qu",
+    "n": "Moto Sobrina",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw9wj",
+    "n": "Aro De Moto",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvypm",
+    "n": "Moto",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvrmg",
+    "n": "Casco De Moto",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvbvm",
+    "n": "Casco",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvjqn",
+    "n": "Motorola",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   }
+  ]
+ },
+ {
+  "cat": "Muebles",
+  "items": [
+   {
+    "id": "pmx6ydjsw63t",
+    "n": "Ropero",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswv0o",
+    "n": "Mueble Marina Ropero",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswth6",
+    "n": "Silla",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswqlo",
+    "n": "Mueble July",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswda0",
+    "n": "Mueble",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswh2q",
+    "n": "Mueble De Urna",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswsj2",
+    "n": "Cobertor De Sillas",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvmxh",
+    "n": "Sillones",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsv9vb",
+    "n": "Muebles 2",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsvumx",
+    "n": "Juego Muebles",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   }
+  ]
+ },
+ {
+  "cat": "Belleza",
+  "items": [
+   {
+    "id": "pmx6ydjsw42o",
+    "n": "Perfume Hombre 2",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswkua",
+    "n": "Cepillo",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswrgc",
+    "n": "Colonia A El",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjsw6uj",
+    "n": "Colonia Hijo",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmx6ydjswxky",
+    "n": "Perfume",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   }
+  ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-03T01:25:40.656Z";
+window.PRODUCTOS_ACT = "2026-12-03T02:59:43.806Z";
 // Los productos sin nombre se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()})})}).filter(function(c){return c.items.length});
