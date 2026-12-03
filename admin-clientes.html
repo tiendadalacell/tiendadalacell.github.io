@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="41";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="42";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2221,7 +2221,11 @@ function pdAbono(p){const m=p.ment;if(!m)return;let c=p.cta&&DB.clientes.find(x=
   if(!confirm(`¿Pasar el pago de ${money(m.cob)} (${m.fp}) a la cuenta de ${c.n}?`))return;
   c.abonos.push({f:isoD(m.fe?new Date(m.fe):new Date()),m:m.cob,d:"",ni:`Entrega del pedido ${p.num} · cobró ${men}`,fp:m.fp});c.abonos.sort((q,r)=>String(q.f).localeCompare(String(r.f)));
   p.abAp={n:c.n,f:new Date().toISOString()};saveDraft();try{renderList()}catch(_){}pdRender();toast(`💵 Abono de ${money(m.cob)} pasado a ${c.n}. Recuerde publicar.`)}
-function pdSyncEnt(){let ch=0;for(const x of coItems){const it=x.it;if(!it||it.tipo!=="entrega")continue;const p=(DB.pedidos||[]).find(y=>y.id===it.pid);if(!p)continue;
+function pdSyncEnt(){let ch=0;
+  // Pedidos hechos en otro aparato: se recuperan desde la lista del mensajero
+  for(const x of coItems){const it=x.it;if(!it||it.tipo!=="entrega"||!it.pid)continue;if((DB.pedidos||[]).some(y=>y.id===it.pid))continue;
+    DB.pedidos=[{id:it.pid,num:it.ped||"",f:isoD(new Date(it.f||Date.now())),n:it.cn||"",tel:it.tel||"",code:"",d:it.d||"",foto:"",est:"pendiente",monto:+it.monto||0,dir:it.dir||"",men:x.c.id},...(DB.pedidos||[])];ch=1}
+  for(const x of coItems){const it=x.it;if(!it||it.tipo!=="entrega")continue;const p=(DB.pedidos||[]).find(y=>y.id===it.pid);if(!p)continue;
   const m={cid:x.c.id,est:it.est,fs:(p.ment&&p.ment.fs)||it.f,fotoP:!!(p.ment&&p.ment.fotoP)};if(it.est==="entregado")Object.assign(m,{fe:it.fe,fp:it.fp,cob:it.cob||0,nota:it.nota||"",fotos:it.fotos||[]});
   if(JSON.stringify(m)!==JSON.stringify(p.ment)){p.ment=m;ch=1;if(it.est==="entregado"&&p.est==="pendiente"){p.est="entregado";p.fe=isoD(new Date(it.fe))}}}
   let nuevos=0;for(const x of coItems){const it=x.it;if(!it||it.tipo!=="entrega"||!it.pid)continue;const ms=it.msgs||[],prev=pdChat.get(it.pid)||[];if(ms.length>prev.length&&prev.length&&ms[ms.length-1].de!=="admin")nuevos++;if(JSON.stringify(ms)!==JSON.stringify(prev)){pdChat.set(it.pid,ms);ch=ch||2}}

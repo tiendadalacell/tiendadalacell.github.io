@@ -1,9 +1,9 @@
 {
- "v": "2026-12-03-62",
- "notas": "Nuevo: botón 💬 de chat con avisos en todas las páginas del administrador.",
+ "v": "2026-12-03-63",
+ "notas": "Chat 💬 y pedidos de mensajeros en todos los aparatos.",
  "paginas": {
   "acceder.html": "15",
-  "admin-clientes.html": "41",
+  "admin-clientes.html": "42",
   "admin.html": "36",
   "app.html": "24",
   "aprobar.html": "3",
