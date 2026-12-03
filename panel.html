@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="panel.html",V="24";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="panel.html",V="25";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Panel · DALACELL</title>
 <link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#0B3E86"><link rel="manifest" href="manifest.webmanifest">
@@ -19,6 +19,8 @@
 .brand small{display:block;font:600 .72rem Inter;letter-spacing:.08em;text-transform:uppercase;opacity:.85}.brand h1{margin:0;font:800 1.35rem Sora}
 .hb{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);padding:8px 13px;border-radius:10px;font:600 .88rem Inter;text-decoration:none;cursor:pointer}
 h2{font:800 1.2rem Sora;margin:26px 0 12px}
+.ptabs{display:flex;gap:4px;background:#E8ECF2;border-radius:14px;padding:5px;margin:16px 0 4px;overflow-x:auto;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}.ptabs a{flex:1 0 auto;text-align:center;text-decoration:none;color:#5B6576;font:600 .92rem Inter,system-ui;padding:9px 12px;border-radius:9px;white-space:nowrap}.ptabs a:hover{color:#141A24}.ptabs a[aria-current=page]{background:#fff;color:#0E6BDB;box-shadow:0 1px 3px rgba(0,0,0,.12)}.ptabs i{font-style:normal;background:#C2361F;color:#fff;border-radius:999px;padding:0 6px;font-size:.72rem;margin-left:4px}
+.resbox{background:#fff;border:1px solid #DFE3EA;border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 10px 30px -12px rgba(9,20,40,.25)}.reshd{display:flex;justify-content:space-between;align-items:center}.reshd b{font:800 1.05rem Sora,Inter,system-ui}.hb2{border:1px solid #DFE3EA;background:#fff;border-radius:10px;padding:7px 12px;font:600 .85rem Inter;cursor:pointer}.resbox .kpis{margin-top:10px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}
 .kpi{background:var(--s);border:1px solid var(--l);border-radius:16px;padding:14px 16px}.kpi span{display:block;color:var(--m);font-size:.82rem;font-weight:600}.kpi b{display:block;font:800 1.45rem Sora;margin-top:4px}.kpi small{color:var(--m)}
 .kpi.hot{background:linear-gradient(135deg,#FF5A36,#FF8A3C);color:#fff;border:0}.kpi.hot span,.kpi.hot small{color:rgba(255,255,255,.9)}
@@ -53,10 +55,11 @@ body.locked .app{display:none}body:not(.locked) .gate{display:none}
 <div class="app">
 <header class="hero"><div class="wrap hrow">
   <div class="brand"><span class="logo">D</span><div><small>DALACELL · Administración</small><h1>Panel de la tienda</h1></div></div>
-  <a class="hb" href="index.html" target="_blank" rel="noopener">🛍️ Ver tienda</a><button class="hb" id="salir">⏻ Salir</button>
+  <button type="button" class="hb" id="resB" aria-expanded="false">📊 Resumen</button><a class="hb" href="index.html" target="_blank" rel="noopener">🛍️ Ver tienda</a><button class="hb" id="salir">⏻ Salir</button>
 </div></header>
 <main class="wrap" style="padding-bottom:50px">
-  <div class="kpis" id="kpis"></div>
+  <nav class="ptabs" aria-label="Secciones"><a href="panel.html" aria-current="page">📊 Panel</a><a href="index.html" target="_blank" rel="noopener">🏠 Tienda</a><a href="admin.html">📦 Productos</a><a href="admin.html#inventario">🗃️ Inventario</a><a href="admin-clientes.html#clientes">👥 Clientes</a><a href="admin-clientes.html#pagos">💰 Pagos</a><a href="admin-clientes.html#cobros">📒 Cobros<i id="ptCob" hidden></i></a><a href="admin-clientes.html#pedidos">🛒 Pedidos</a></nav>
+  <div class="resbox" id="resBox" hidden><div class="reshd"><b>📊 Resumen</b><button type="button" class="hb2" id="resX">✕ Cerrar</button></div><div class="kpis" id="kpis"></div></div>
 
   <h2>🛍️ Tienda</h2>
   <div class="tiles">
@@ -132,9 +135,10 @@ body.locked .app{display:none}body:not(.locked) .gate{display:none}
       pr.forEach(function(p){var tot=(+p.pr||0)+(+p.in||0)+(p.ints||[]).reduce(function(a,x){return a+(+x.m||0)},0),ab=(p.ab||[]).reduce(function(a,x){return a+(+x.m||0)},0),sd=p.canc?0:tot-ab;if(sd>0){ps+=sd;pv++}});
       var ped=(DB.pedidos||[]).filter(function(p){return p.est==="pendiente"}).length;
       h+=kpi("Clientes",cl.length,"cuentas de la tienda")+kpi("Por cobrar (tienda)",money(sal))+kpi("Préstamos activos",pv,money(ps)+" por cobrar")+kpi("Pedidos pendientes",ped,"",ped?"hot":"");
-      if(ped){$("bdPed").hidden=false;$("bdPed").textContent=ped}if(pv){$("bdVen").hidden=false;$("bdVen").textContent=pv}}
+      if(ped){$("bdPed").hidden=false;$("bdPed").textContent=ped}if(pv){$("bdVen").hidden=false;$("bdVen").textContent=pv;$("ptCob").hidden=false;$("ptCob").textContent=pv}}
     else h+=kpi("Clientes y cobros","🔒","entre una vez a Clientes para ver los números");
     $("kpis").innerHTML=h;regContar()}
+  (function(){var b=$("resB"),x=$("resBox");function t(v){x.hidden=!v;b.setAttribute("aria-expanded",v);if(v)x.scrollIntoView({behavior:"smooth",block:"nearest"})}b.onclick=function(){t(x.hidden)};$("resX").onclick=function(){t(false)}})();
   // --- Clientes registrados (base de datos)
   var CF=window.SUPA||{},sb=CF.url&&CF.key&&window.supabase?supabase.createClient(CF.url,CF.key):null;
   async function regContar(){if(!sb)return;try{var u=(await sb.auth.getUser()).data.user;if(!u)return;var r=await sb.from("clientes_tienda").select("id",{count:"exact",head:true});if(r.count!=null){$("bdReg").hidden=false;$("bdReg").textContent=r.count}}catch(_){}}
