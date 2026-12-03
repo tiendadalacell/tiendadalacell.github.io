@@ -1,17 +1,17 @@
 {
- "v": "2026-12-03-53",
- "notas": "Tienda más rápida y textos de Mi cuenta actualizados.",
+ "v": "2026-12-03-54",
+ "notas": "Tienda: celular con 2 productos por fila y encabezado más ordenado.",
  "paginas": {
   "acceder.html": "15",
   "admin-clientes.html": "34",
   "admin.html": "35",
   "app.html": "24",
   "aprobar.html": "3",
-  "catalogo.html": "17",
+  "catalogo.html": "18",
   "colaborador.html": "9",
   "cuenta.html": "11",
   "entrar.html": "19",
-  "index.html": "15",
+  "index.html": "16",
   "panel.html": "24",
   "pedido.html": "8",
   "equipo.html": "1"
