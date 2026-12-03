@@ -1,0 +1,14 @@
+DALACELL PARA WINDOWS
+© 2026 Bryan Hernández Chaves. Todos los derechos reservados.
+
+CÓMO INSTALAR
+1. Descomprima esta carpeta (clic derecho → Extraer todo).
+2. Doble clic en INSTALAR_DALACELL.cmd
+   Si Windows muestra "Windows protegió su PC": toque "Más información" → "Ejecutar de todas formas".
+3. Listo: queda el ícono DALACELL en el Escritorio y en el menú Inicio.
+   Se abre como programa propio, sin barra de dirección, y siempre con la versión más nueva.
+
+Usa Google Chrome (o Microsoft Edge si no tiene Chrome), así sus sesiones, ventas y gastos
+guardados en Chrome se ven igual en el programa.
+
+PARA QUITARLO: doble clic en DESINSTALAR_DALACELL.cmd (no borra datos).
