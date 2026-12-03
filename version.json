@@ -1,9 +1,9 @@
 {
- "v": "2026-12-03-49",
- "notas": "Nuevo: 🔐 Claves, 🛵 Mensajeros y app del Equipo.",
+ "v": "2026-12-03-50",
+ "notas": "Pedidos: botón 🎬 Ver ejemplo con mensajero.",
  "paginas": {
   "acceder.html": "15",
-  "admin-clientes.html": "31",
+  "admin-clientes.html": "32",
   "admin.html": "35",
   "app.html": "24",
   "aprobar.html": "3",
