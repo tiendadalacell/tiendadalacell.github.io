@@ -1,9 +1,9 @@
 {
- "v": "2026-12-03-57",
- "notas": "Claves y contraseña solo desde el Panel.",
+ "v": "2026-12-03-58",
+ "notas": "Pedidos: al guardar con mensajero, le llega solo a sus Entregas.",
  "paginas": {
   "acceder.html": "15",
-  "admin-clientes.html": "37",
+  "admin-clientes.html": "38",
   "admin.html": "35",
   "app.html": "24",
   "aprobar.html": "3",
