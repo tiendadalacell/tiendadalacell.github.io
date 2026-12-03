@@ -1,1 +1,19 @@
-{"v":"2026-12-03T20:57:12.476Z","notas":"Mejoras en la app"}
+{
+ "v": "2026-12-03-49",
+ "notas": "Nuevo: 🔐 Claves, 🛵 Mensajeros y app del Equipo.",
+ "paginas": {
+  "acceder.html": "15",
+  "admin-clientes.html": "31",
+  "admin.html": "35",
+  "app.html": "24",
+  "aprobar.html": "3",
+  "catalogo.html": "17",
+  "colaborador.html": "9",
+  "cuenta.html": "11",
+  "entrar.html": "19",
+  "index.html": "14",
+  "panel.html": "23",
+  "pedido.html": "7",
+  "equipo.html": "1"
+ }
+}
