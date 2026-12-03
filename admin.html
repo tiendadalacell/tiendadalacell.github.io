@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="34";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="35";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -255,6 +255,7 @@ body:not(.locked) .gate{display:none}
 .atbl.xgrid .fx1 .xc,.atbl.xgrid .fx2 .xc{min-width:0}
 .atbl .xdc{width:44px;min-width:44px!important;text-align:center}
 .atbl .xdel{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid transparent;border-radius:8px;background:transparent;color:#9AA3AF;cursor:pointer;padding:0;font:700 .72rem var(--body)}
+.atbl .xsel{width:18px;height:18px;vertical-align:middle;margin:0 4px 0 0;accent-color:#C2361F;cursor:pointer}.atbl tr.marc td{background:#FDECEA!important}.atbl .xall{display:inline-flex;gap:4px;align-items:center;font-size:.72rem;cursor:pointer;text-transform:none}.atbl .xall input{accent-color:#C2361F}
 .atbl .xdel:hover{color:#C2361F;background:#FDECEA;border-color:#F5C2BC}.atbl .xdel.arm{width:auto;padding:0 8px;color:#fff;background:#C2361F}
 .atbl.xgrid .xpv .xc{width:calc(100% - 28px)!important}.atbl .xpv{min-width:170px}
 .atbl .xdd{white-space:nowrap;color:var(--muted);font-weight:700}.atbl .xdd small{font-weight:500}
@@ -473,7 +474,7 @@ body.modo-sub #tabSeg{display:none}#ckM,#soM{max-width:440px}
           <div class="abtns"><button class="btn main" id="vB">➕ Agregar venta</button><button type="button" class="btn act" id="vX" hidden>Cancelar edición</button></div>
           <datalist id="dlCl"></datalist><datalist id="dlA"></datalist><datalist id="dlPv"></datalist><datalist id="dlRev"></datalist>
         </form></details>
-      <div class="abulk" id="aBulk" hidden><b id="aSelN">0</b> seleccionados → <select id="aBCat"></select><button type="button" class="btn main small" id="aBGo">➕ Agregar al catálogo</button></div>
+      <div class="abulk" id="aBulk" hidden><b id="aSelN">0</b> marcados<span id="aBCatW"> → <select id="aBCat"></select><button type="button" class="btn main small" id="aBGo">➕ Agregar al catálogo</button></span><button type="button" class="btn small" id="aBDel" style="background:#C2361F;color:#fff">🗑 Eliminar marcados</button><button type="button" class="btn ghost small" id="aBNo">Desmarcar</button></div>
       <div class="panel"><div class="iscroll"><table class="itbl atbl" id="aTbl"></table></div></div>
     </div>
   </section>
@@ -909,7 +910,7 @@ $("iXls").onclick=async()=>{
 };
 
 // ===== 📋 Artículos y ventas desde el Excel PEDIDOS_DIARIOS (solo en este aparato) =====
-const AK="dalacell-ventas-excel";let AV=null,aVista="ventas",aSel=new Set(),aOrd={k:"f",d:-1};
+const AK="dalacell-ventas-excel";let AV=null,aVista="ventas",aSel=new Set(),vSel=new Set(),aOrd={k:"f",d:-1};
 try{AV=JSON.parse(localStorage.getItem(AK)||"null")}catch(_){}
 const aNorm=t=>String(t||"").trim().replace(/\s+/g," ").toUpperCase();
 const aTitulo=t=>String(t||"").trim().toLowerCase().replace(/\s+/g," ").replace(/(^|\s|\/)(\S)/g,(m,a,b)=>a+b.toUpperCase());
@@ -973,7 +974,7 @@ function xCelda(v,col){const[k,,t,o]=col,val=v?v[k]:"";const id=v?v.id:"nuevo";
   if(t==="sel"){const cur=String(val||"").toUpperCase().trim();return`<td><select class="xc" data-x="${id}" data-k="${k}">${o.map(x=>`<option ${x===cur?"selected":""} value="${x}">${x||(k==="lim"?"Contado":"Sin garantía")}</option>`).join("")}${cur&&!o.includes(cur)?`<option selected>${esc(cur)}</option>`:""}</select></td>`}
   return`<td${k==="tel"?' class="xpv"':k==="cl"?' class="fx1"':k==="a"?' class="fx2"':""}><input class="xc${t==="num"?" n":""}${k==="cl"||k==="a"?" b":""}" data-x="${id}" data-k="${k}" ${t==="date"?'type="date"':t==="num"?'type="number" min="0" step="100" inputmode="numeric"':""} ${o?`list="${o}"`:""} value="${esc(val??"")}" ${!v&&k==="cl"?'placeholder="Nuevo: cliente…"':!v&&k==="a"?'placeholder="artículo…"':""}>${k==="tel"&&v?`<span class="xpl">${pvLink(v.pv)}</span>`:""}</td>`}
 const XDEL=`<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h2v-8h-2zm4 0v8h2v-8h-2z"/></svg>`;
-function xFila(v){return`<tr class="${v?(v.web?"web":""):"nueva"}" data-row="${v?v.id:"nuevo"}">${XCOLS.map(c=>xCelda(v,c)).join("")}<td class="xdc">${v?`<button type="button" class="xdel" data-vdel="${v.id}" title="Eliminar venta" aria-label="Eliminar venta">${XDEL}</button>`:""}</td></tr>`}
+function xFila(v){return`<tr class="${v?(v.web?"web":""):"nueva"}${v&&vSel.has(v.id)?" marc":""}" data-row="${v?v.id:"nuevo"}">${XCOLS.map(c=>xCelda(v,c)).join("")}<td class="xdc">${v?`<input type="checkbox" class="xsel" data-vsel="${v.id}" ${vSel.has(v.id)?"checked":""} aria-label="Marcar venta"><button type="button" class="xdel" data-vdel="${v.id}" title="Eliminar venta" aria-label="Eliminar venta">${XDEL}</button>`:""}</td></tr>`}
 function xRecalc(tr,v){aCalc(v);["g","dd","ft","fl","al2","gh"].forEach(k=>{const td=tr.querySelector(`[data-xc="${k}"]`);if(td)td.outerHTML=xCelda(v,XCOLS.find(c=>c[0]===k))})}
 let xNuevo={};
 function xGuardar(){try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){}}
@@ -1041,12 +1042,13 @@ function aRender(){
   if(aVista==="arts"){
     let l=arts;if($("aNoCat").checked)l=l.filter(a=>!enc.has(a.k));l=aOrdenar(l);
     $("aBCat").innerHTML=`<option value="">Categoría sugerida</option>`+cats.map(c=>`<option>${esc(c)}</option>`).join("");
-    $("aTbl").innerHTML=`<thead><tr><th><input type="checkbox" id="aAll" aria-label="Seleccionar todos"></th><th class="fa1">Clientes</th>${aTh("n","Artículo").replace('<th class="','<th class="fa2 ')}${aTh("c","Compra",1)}${aTh("p","Precio dado",1)}${aTh("pv","Proveedor")}${aTh("veces","Vendido",1)}${aTh("gan","Ganancia total",1)}${aTh("f","Última venta")}<th>Catálogo</th><th>Categoría</th><th class="n">Precio en tienda</th><th></th></tr></thead><tbody>${l.map(a=>{const en=enc.get(a.k);return`<tr class="${en?"ya":""}"><td>${en?"":`<input type="checkbox" data-asel="${esc(a.k)}" ${aSel.has(a.k)?"checked":""}>`}</td><td class="acl fa1">${[...a.cls].slice(0,4).map(esc).join(", ")}${a.cls.size>4?` <small>+${a.cls.size-4}</small>`:""}</td><td class="fa2"><input class="iin" data-anom="${esc(a.k)}" value="${esc(a.n)}" aria-label="Nombre para el catálogo"></td><td class="n">${money(a.c)}</td><td class="n">${money(a.p)}</td><td>${esc(a.pv)}</td><td class="n">${a.veces}×</td><td class="n">${money(a.gan)}</td><td>${a.f?fechaC(a.f):"—"}</td><td>${en?`<span class="ist ok">✓ ${esc(en)}</span>`:`<span class="ist nc">No está</span>`}</td><td>${en?"":`<select class="icat" data-acat="${esc(a.k)}">${cats.map(c=>`<option ${c===aCatDe(a.n)?"selected":""}>${esc(c)}</option>`).join("")}</select>`}</td><td class="n">${en?"":`<input class="ipr" type="number" min="0" step="100" data-apr="${esc(a.k)}" value="${a.p||""}" placeholder="₡">`}</td><td>${en?"":`<button type="button" class="btn main small" data-aadd="${esc(a.k)}">➕ Agregar</button>`}</td></tr>`}).join("")||`<tr><td colspan="13" class="inote">Nada coincide.</td></tr>`}</tbody>`;
+    $("aTbl").innerHTML=`<thead><tr><th><input type="checkbox" id="aAll" aria-label="Seleccionar todos"></th><th class="fa1">Clientes</th>${aTh("n","Artículo").replace('<th class="','<th class="fa2 ')}${aTh("c","Compra",1)}${aTh("p","Precio dado",1)}${aTh("pv","Proveedor")}${aTh("veces","Vendido",1)}${aTh("gan","Ganancia total",1)}${aTh("f","Última venta")}<th>Catálogo</th><th>Categoría</th><th class="n">Precio en tienda</th><th></th></tr></thead><tbody>${l.map(a=>{const en=enc.get(a.k);return`<tr class="${en?"ya":""}"><td><input type="checkbox" data-asel="${esc(a.k)}" ${aSel.has(a.k)?"checked":""} aria-label="Marcar ${esc(a.n)}"></td><td class="acl fa1">${[...a.cls].slice(0,4).map(esc).join(", ")}${a.cls.size>4?` <small>+${a.cls.size-4}</small>`:""}</td><td class="fa2"><input class="iin" data-anom="${esc(a.k)}" value="${esc(a.n)}" aria-label="Nombre para el catálogo"></td><td class="n">${money(a.c)}</td><td class="n">${money(a.p)}</td><td>${esc(a.pv)}</td><td class="n">${a.veces}×</td><td class="n">${money(a.gan)}</td><td>${a.f?fechaC(a.f):"—"}</td><td>${en?`<span class="ist ok">✓ ${esc(en)}</span>`:`<span class="ist nc">No está</span>`}</td><td>${en?"":`<select class="icat" data-acat="${esc(a.k)}">${cats.map(c=>`<option ${c===aCatDe(a.n)?"selected":""}>${esc(c)}</option>`).join("")}</select>`}</td><td class="n">${en?"":`<input class="ipr" type="number" min="0" step="100" data-apr="${esc(a.k)}" value="${a.p||""}" placeholder="₡">`}</td><td>${en?"":`<button type="button" class="btn main small" data-aadd="${esc(a.k)}">➕ Agregar</button>`}</td></tr>`}).join("")||`<tr><td colspan="13" class="inote">Nada coincide.</td></tr>`}</tbody>`;
   }else{
     const l=aOrdenar(L.map(v=>aDias(Object.assign({},v,{n:v.a}))));
-    $("aTbl").innerHTML=`<thead><tr>${XCOLS.map(([k,t,ty])=>aTh(k==="a"?"n":k,t,ty==="num"||k==="g")).join("")}<th class="xdc">Eliminar</th></tr></thead><tbody>${xFila(null)}${l.map(v=>xFila(v)).join("")}<tr class="tot"><td colspan="2" class="fx1 ftot">Total (${l.length} ventas)</td><td class="n">${money(tc)}</td><td class="n">${money(tp)}</td><td colspan="3"></td><td class="n">${money(tg)}</td><td colspan="8"></td></tr></tbody>`;
+    $("aTbl").innerHTML=`<thead><tr>${XCOLS.map(([k,t,ty])=>aTh(k==="a"?"n":k,t,ty==="num"||k==="g")).join("")}<th class="xdc"><label class="xall" title="Marcar todas"><input type="checkbox" id="vAll"> Todas</label></th></tr></thead><tbody>${xFila(null)}${l.map(v=>xFila(v)).join("")}<tr class="tot"><td colspan="2" class="fx1 ftot">Total (${l.length} ventas)</td><td class="n">${money(tc)}</td><td class="n">${money(tp)}</td><td colspan="3"></td><td class="n">${money(tg)}</td><td colspan="8"></td></tr></tbody>`;
   }
-  $("aTbl").classList.toggle("xgrid",aVista==="ventas");$("aTbl").classList.toggle("xart",aVista==="arts");$("aBulk").hidden=aVista!=="arts"||!aSel.size;$("aSelN").textContent=aSel.size}
+  $("aTbl").classList.toggle("xgrid",aVista==="ventas");$("aTbl").classList.toggle("xart",aVista==="arts");aBulkUpd()}
+function aBulkUpd(){const n=aVista==="arts"?aSel.size:aVista==="ventas"?vSel.size:0;$("aBulk").hidden=!n;$("aSelN").textContent=n;$("aBCatW").hidden=aVista!=="arts"}
 const fechaC=f=>{const[y,m,d]=f.split("-");return`${d}/${m}/${y}`};
 function aAgregar(k,cat,nom,precio){if(!C.some(c=>c.cat===cat))C.push({cat,items:[]});const ci=C.findIndex(c=>c.cat===cat);
   C[ci].items.unshift({id:newId(),n:nom,d:"",p:Math.max(0,parseInt(precio)||0),t:["nuevo"],ic:"chip"});aSel.delete(k)}
@@ -1061,11 +1063,16 @@ $("art").addEventListener("click",e=>{const t=e.target.closest("button")||e.targ
   if(t.id==="aLimp"){["aQ","aD1","aD2"].forEach(k=>$(k).value="");$("aMes").value="";$("aProv").value="";aRender();return}
   if(t.dataset.ved){vEditar(t.dataset.ved);return}
   if(t.dataset.vdel){if(!t.dataset.armed){t.dataset.armed=1;t.classList.add("arm");t.textContent="¿Eliminar?";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.classList.remove("arm");t.innerHTML=XDEL}},3000);return}AV.L=AV.L.filter(v=>v.id!==t.dataset.vdel);try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){}aRender();toast("Venta borrada");return}
-  if(t.dataset.av){aVista=t.dataset.av;aOrd=aVista==="arts"?{k:"n",d:1}:{k:"f",d:-1};aRender();return}
+  if(t.dataset.av){aVista=t.dataset.av;aSel.clear();vSel.clear();aOrd=aVista==="arts"?{k:"n",d:1}:{k:"f",d:-1};aRender();return}
   const o=t.closest("[data-ord]");if(o){const k=o.dataset.ord;aOrd=aOrd.k===k?{k,d:-aOrd.d}:{k,d:["veces","gan","p","c","g","s","f","dd"].includes(k)?-1:1};aRender();return}
   if(t.dataset.aadd!==undefined){const k=t.dataset.aadd,q=s=>$("aTbl").querySelector(`[${s}="${CSS.escape(k)}"]`);const nom=(q("data-anom")||{}).value||aTitulo(k);
     aAgregar(k,(q("data-acat")||{}).value||"Otros",nom.trim(),(q("data-apr")||{}).value);save();renderList();aRender();toast("➕ Agregado al catálogo: "+nom+" · toque 🚀 Publicar cuando quiera que se vea")}
-  if(t.id==="aBGo"){let n=0;for(const k of[...aSel]){const q=s=>$("aTbl").querySelector(`[${s}="${CSS.escape(k)}"]`);const nom=(q("data-anom")||{}).value||aTitulo(k);aAgregar(k,$("aBCat").value||(q("data-acat")||{}).value||aCatDe(nom),nom.trim(),(q("data-apr")||{}).value);n++}
+  if(t.id==="aBNo"){aSel.clear();vSel.clear();aRender();return}
+  if(t.id==="aBDel"){const enArts=aVista==="arts",ids=new Set(enArts?aFiltrar().filter(v=>aSel.has(aNorm(v.a))).map(v=>v.id):[...vSel]);if(!ids.size)return toast("No hay nada marcado");
+    if(!t.dataset.armed){t.dataset.armed=1;t.textContent=`¿Eliminar ${ids.size} venta${ids.size===1?"":"s"}? Toque otra vez`;setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent="🗑 Eliminar marcados"}},4000);return}
+    delete t.dataset.armed;t.textContent="🗑 Eliminar marcados";const antes=AV.L.length;AV.L=AV.L.filter(v=>!ids.has(v.id));try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){}
+    aSel.clear();vSel.clear();aRender();toast(`🗑 ${antes-AV.L.length} venta${antes-AV.L.length===1?"":"s"} eliminada${antes-AV.L.length===1?"":"s"}`);return}
+  if(t.id==="aBGo"){let n=0;const enc0=aEnCat();for(const k of[...aSel]){if(enc0.has(k))continue;const q=s=>$("aTbl").querySelector(`[${s}="${CSS.escape(k)}"]`);const nom=(q("data-anom")||{}).value||aTitulo(k);aAgregar(k,$("aBCat").value||(q("data-acat")||{}).value||aCatDe(nom),nom.trim(),(q("data-apr")||{}).value);n++}
     save();renderList();aRender();toast(`➕ ${n} artículos agregados al catálogo (quedan como “Nuevo”). Póngales foto en Productos.`)}});
 $("art").addEventListener("change",e=>{const t=e.target;
   if(t.dataset.x){const k=t.dataset.k,val=t.type==="number"?(+t.value||0):t.value.trim();
@@ -1083,8 +1090,10 @@ $("art").addEventListener("change",e=>{const t=e.target;
     if(k==="pv"){const sp=t.closest("tr").querySelector(".xpl");if(sp)sp.innerHTML=pvLink(val)}return}
   if(t.dataset.pn!==undefined||t.dataset.pt!==undefined||t.dataset.pw!==undefined){const i=t.dataset.pn??t.dataset.pt??t.dataset.pw;if(i==="nuevo")return;const p=PV[+i];if(!p)return;
     if(t.dataset.pn!==undefined)p.n=t.value.trim();if(t.dataset.pt!==undefined)p.tel=t.value.trim();if(t.dataset.pw!==undefined)p.web=t.value.trim().replace(/^https?:\/\//,"");pvGuardar();toast("Proveedor guardado");return}
-  if(t.dataset.asel!==undefined){t.checked?aSel.add(t.dataset.asel):aSel.delete(t.dataset.asel);$("aBulk").hidden=!aSel.size;$("aSelN").textContent=aSel.size;return}
-  if(t.id==="aAll"){$("aTbl").querySelectorAll("[data-asel]").forEach(x=>{x.checked=t.checked;t.checked?aSel.add(x.dataset.asel):aSel.delete(x.dataset.asel)});$("aBulk").hidden=!aSel.size;$("aSelN").textContent=aSel.size;return}
+  if(t.dataset.asel!==undefined){t.checked?aSel.add(t.dataset.asel):aSel.delete(t.dataset.asel);aBulkUpd();return}
+  if(t.id==="aAll"){$("aTbl").querySelectorAll("[data-asel]").forEach(x=>{x.checked=t.checked;t.checked?aSel.add(x.dataset.asel):aSel.delete(x.dataset.asel)});aBulkUpd();return}
+  if(t.dataset.vsel!==undefined){t.checked?vSel.add(t.dataset.vsel):vSel.delete(t.dataset.vsel);t.closest("tr").classList.toggle("marc",t.checked);aBulkUpd();return}
+  if(t.id==="vAll"){$("aTbl").querySelectorAll("[data-vsel]").forEach(x=>{x.checked=t.checked;t.checked?vSel.add(x.dataset.vsel):vSel.delete(x.dataset.vsel);x.closest("tr").classList.toggle("marc",t.checked)});aBulkUpd();return}
   if(["aMes","aProv","aOcul","aNoCat","aD1","aD2"].includes(t.id))aRender()});
 $("aTbl").addEventListener("keydown",e=>{const t=e.target;if(e.key!=="Enter"||!t.matches(".xc"))return;e.preventDefault();t.blur();t.dispatchEvent(new Event("change",{bubbles:true}));
   const td=t.closest("td"),tr=td.parentNode,ci=[...tr.children].indexOf(td);let n=tr.nextElementSibling;while(n&&!n.children[ci]?.querySelector(".xc"))n=n.nextElementSibling;const f=n&&n.children[ci].querySelector(".xc");if(f){f.focus();f.select&&f.select()}});
