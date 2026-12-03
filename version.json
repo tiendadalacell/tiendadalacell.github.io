@@ -1,9 +1,9 @@
 {
- "v": "2026-12-03-54",
- "notas": "Tienda: celular con 2 productos por fila y encabezado más ordenado.",
+ "v": "2026-12-03-55",
+ "notas": "Cobros: cancelar o reactivar préstamos eligiendo cuáles, con Deshacer.",
  "paginas": {
   "acceder.html": "15",
-  "admin-clientes.html": "34",
+  "admin-clientes.html": "35",
   "admin.html": "35",
   "app.html": "24",
   "aprobar.html": "3",
