@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="index.html",V="8";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="index.html",V="10";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DALACELL</title>
@@ -211,6 +211,15 @@ footer a{color:var(--muted)}
 .cat.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.75));z-index:-1}
 .cat.foto:hover img{transform:scale(1.05)}
 .cat.foto b{margin-top:auto;color:#fff;font-size:1.15rem}.cat.foto span{color:rgba(255,255,255,.85)}
+
+/* carrusel de banners */
+.bnr{position:relative;margin-top:26px}
+.bnr-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:24px;scrollbar-width:none;box-shadow:0 20px 40px -24px rgba(6,20,46,.6)}.bnr-track::-webkit-scrollbar{display:none}
+.bnr-s{flex:0 0 100%;scroll-snap-align:start;display:block;line-height:0}.bnr-s img{width:100%;height:auto;display:block}
+.bnr-b{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#0B1730;font:800 1.6rem/1 system-ui;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.bnr-p{left:max(28px,env(safe-area-inset-left,0px))}.bnr-n{right:max(28px,env(safe-area-inset-right,0px))}
+.bnr-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}.bnr-dots button{width:10px;height:10px;border-radius:5px;border:0;background:#C9D2E3;cursor:pointer;padding:0;transition:width .2s}.bnr-dots button.on{width:28px;background:#FF5A36}
+@media (max-width:640px){.bnr-b{display:none}.bnr-track{border-radius:16px}}
 </style>
 <link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#0E6BDB"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
@@ -259,6 +268,24 @@ footer a{color:var(--muted)}
 </header>
 
 <div class="ribbon" aria-hidden="true"><div class="track" id="track"></div></div>
+<section class="bnr wrap" aria-label="Promociones">
+  <div class="bnr-track" id="bnrT">
+    <a class="bnr-s" href="catalogo.html"><img src="banner-abonos.svg" alt="Llévatelo hoy, págalo en abonos" width="1200" height="420"></a>
+    <a class="bnr-s" href="catalogo.html"><img src="banner-envio.svg" alt="Te lo llevamos a tu casa. Envío gratis" width="1200" height="420" loading="lazy"></a>
+    <a class="bnr-s" href="catalogo.html#Tenis"><img src="banner-tenis.svg" alt="Nuevos tenis ya llegaron" width="1200" height="420" loading="lazy"></a>
+  </div>
+  <button type="button" class="bnr-b bnr-p" aria-label="Anterior">‹</button><button type="button" class="bnr-b bnr-n" aria-label="Siguiente">›</button>
+  <div class="bnr-dots" id="bnrD"></div>
+</section>
+<script>(function(){var t=document.getElementById("bnrT"),d=document.getElementById("bnrD"),n=t.children.length,k=0,tm;
+  d.innerHTML=Array.from({length:n},function(_,i){return'<button type="button" aria-label="Banner '+(i+1)+'"></button>'}).join("");
+  function ir(i){k=(i+n)%n;t.scrollTo({left:t.clientWidth*k,behavior:"smooth"});pinta()}
+  function pinta(){[].forEach.call(d.children,function(b,i){b.className=i===k?"on":""})}
+  function auto(){clearInterval(tm);tm=setInterval(function(){if(!document.hidden)ir(k+1)},5500)}
+  t.addEventListener("scroll",function(){var i=Math.round(t.scrollLeft/t.clientWidth);if(i!==k){k=i;pinta()}},{passive:true});
+  d.onclick=function(e){var i=[].indexOf.call(d.children,e.target);if(i>=0){ir(i);auto()}};
+  document.querySelector(".bnr-p").onclick=function(){ir(k-1);auto()};document.querySelector(".bnr-n").onclick=function(){ir(k+1);auto()};
+  pinta();auto()})();</script>
 
 <div class="wrap">
   <div class="cats" id="catsGrid"></div>

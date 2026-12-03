@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="9";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="10";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL</title>
@@ -113,6 +113,17 @@ pre.ticket{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--lin
   .sticky{top:111px}
 }
 @media (max-width:999px){.cside{display:none}}
+
+/* carrito más claro */
+.bar.vacia{display:none}
+.bar button{background:linear-gradient(120deg,#0B3E86,#0E6BDB)!important;color:#fff!important;box-shadow:0 10px 26px -10px rgba(14,107,219,.7)}
+.bar .badge{background:#FF5A36!important;color:#fff!important}
+.line{display:grid!important;grid-template-columns:48px 1fr auto auto 30px;gap:10px;align-items:center}
+.line .lim{width:48px;height:48px;border-radius:10px;overflow:hidden;background:var(--tile,#E9EEF6);display:grid;place-items:center}.line .lim img{width:100%;height:100%;object-fit:cover}.line .lim svg{width:60%;height:60%}
+.line .n small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
+.lx{border:0;background:transparent;cursor:pointer;font-size:1rem;opacity:.7}.lx:hover{opacity:1}
+@media (max-width:480px){.line{grid-template-columns:44px 1fr 26px!important}.line .qty{grid-column:2}.line .p{grid-column:2}.line .lx{grid-row:1;grid-column:3}}
+.empty{text-align:center;padding:18px 0}.empty small{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -189,6 +200,7 @@ pre.ticket{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--lin
 const TIENDA = window.TIENDA, CATALOGO = window.CATALOGO;
 const ALL=CATALOGO.flatMap(c=>c.items.map(i=>({...i,cat:c.cat})));
 const byId=Object.fromEntries(ALL.map(i=>[i.id,i]));
+setTimeout(()=>{Object.keys(cart).forEach(id=>{if(!byId[id]||!(+byId[id].p>0)||!(cart[id]>0))delete cart[id]});save();try{render()}catch(_){}bar()},0);
 const money=v=>TIENDA.moneda+v.toLocaleString("en-US",{maximumFractionDigits:0});
 let cart={}, cat="Todo", onlySale=false, onlyShip=false, sort="", mode="Recoger en tienda";
 try{cart=JSON.parse(localStorage.getItem("dalacell-cart")||"{}")||{}}catch(e){}
@@ -204,7 +216,7 @@ const escC=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"
 function lado(){const el=$("cside");if(!el)return;const q=(el.querySelector("input")||{}).value||"";
   const tot=CATALOGO.reduce((a,c)=>a+c.items.length,0);
   const filas=[["Todo",tot],...CATALOGO.map(c=>[c.cat,c.items.length])].filter(([c])=>!q||c.toLowerCase().includes(q.toLowerCase()));
-  const lista=filas.map(([c,n])=>`<button type="button" data-lc="${escC(c)}" class="${c===cat?"on":""}"><b>${icoC(c)}</b><span>${c==="Todo"?"Todos los productos":escC(c)}</span><small>${n}</small></button>`).join("");
+  const lista=filas.map(([c,n])=>`<button type="button" data-lc="${escC(c)}" class="${c===cat?"on":""}"><b>${c!=="Todo"&&window.DLX_ICO?DLX_ICO(c):icoC(c)}</b><span>${c==="Todo"?"Todos los productos":escC(c)}</span><small>${n}</small></button>`).join("");
   if(!el.querySelector("input")){el.innerHTML=`<p class="ct">Categorías</p><input type="search" placeholder="Buscar categoría…" aria-label="Buscar categoría"><div class="cl"></div>`;el.querySelector("input").oninput=lado;
     el.addEventListener("click",e=>{const b=e.target.closest("[data-lc]");if(!b)return;const ch=document.querySelector(`#chips [data-c="${CSS.escape(b.dataset.lc)}"]`);if(ch)ch.click();window.scrollTo({top:0,behavior:"smooth"})})}
   el.querySelector(".cl").innerHTML=lista}
@@ -239,12 +251,12 @@ function totals(){
   const allFree=ids.length&&ids.every(id=>byId[id].t.includes("gratis"));
   const ship=mode==="Envío a domicilio"&&s>0&&!(s>=TIENDA.envioGratisDesde||allFree)?TIENDA.envio:0;
   return{s,ship,total:s+ship,n:ids.reduce((a,id)=>a+cart[id],0)}}
-function bar(){const T=totals();$("count").textContent=T.n;$("barTotal").textContent=money(T.s);$("openCart").disabled=!T.n}
+function bar(){const T=totals();$("count").textContent=T.n;$("barTotal").textContent=money(T.s);$("openCart").disabled=!T.n;document.querySelector(".bar").classList.toggle("vacia",!T.n);try{window.dispatchEvent(new Event("carrito"))}catch(_){}}
 function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();
   const el=$("c-"+id);if(el)el.innerHTML=ctl(id);bar();if(!$("drawer").hidden)lines()}
 function lines(){
   const ids=Object.keys(cart).filter(id=>byId[id]);
-  $("lines").innerHTML=ids.length?ids.map(id=>`<div class="line"><div class="n">${byId[id].n}</div>${ctl(id)}<div class="p">${money(byId[id].p*cart[id])}</div></div>`).join(""):`<p class="empty">Tu carrito está vacío.</p>`;
+  $("lines").innerHTML=ids.length?ids.map(id=>{const i=byId[id];return`<div class="line"><div class="lim">${i.img?`<img src="${i.img}" alt="">`:svg(i.ic)}</div><div class="n">${i.n}<small>${money(i.p)} c/u</small></div>${ctl(id)}<div class="p">${money(i.p*cart[id])}</div><button class="lx" data-del="${id}" aria-label="Quitar ${i.n}">🗑</button></div>`}).join(""):`<p class="empty">🛒 Tu carrito está vacío.<br><small>Toca “Agregar al carrito” en un producto.</small></p>`;
   const T=totals();$("sub").textContent=money(T.s);$("shipT").textContent=mode==="Recoger en tienda"?"Sin costo":(T.ship?money(T.ship):"Gratis");$("tot").textContent=money(T.total);
   const falta=TIENDA.envioGratisDesde-T.s;
   $("hint").textContent=mode==="Envío a domicilio"&&T.ship?`Te faltan ${money(falta)} para envío gratis.`:"";
@@ -265,7 +277,8 @@ function ticket(){
   return s}
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.inc) change(b.dataset.inc,1);
+  if(b.dataset.del){delete cart[b.dataset.del];save();const el=$("c-"+b.dataset.del);if(el)el.innerHTML=ctl(b.dataset.del);bar();lines();return}
+  if(b.dataset.inc){change(b.dataset.inc,1);if(b.classList.contains("add")){const i=byId[b.dataset.inc];toast("🛒 Agregado: "+(i?i.n:""))}}
   else if(b.dataset.dec) change(b.dataset.dec,-1);
   else if(b.dataset.c){cat=b.dataset.c;chips();render();window.scrollTo({top:0})}
   else if(b.dataset.m){mode=b.dataset.m;document.querySelectorAll("#mode button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("addrBox").hidden=mode!=="Envío a domicilio";lines()}
@@ -274,7 +287,10 @@ $("q").addEventListener("input",render);
 $("sort").onchange=e=>{sort=e.target.value;render()};
 $("fSale").onclick=()=>{onlySale=!onlySale;$("fSale").setAttribute("aria-pressed",onlySale);render()};
 $("fShip").onclick=()=>{onlyShip=!onlyShip;$("fShip").setAttribute("aria-pressed",onlyShip);render()};
-$("openCart").onclick=open;$("close").onclick=close;$("scrim").onclick=close;
+$("openCart").onclick=open;
+// El carrito de la barra de arriba abre este carrito
+addEventListener("abrir-carrito",()=>{if(totals().n)open();else toast("Tu carrito está vacío")});
+if(location.hash==="#carrito")setTimeout(()=>{if(totals().n)open()},300);$("close").onclick=close;$("scrim").onclick=close;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("drawer").hidden)close()});
 $("confirm").onclick=()=>{const s=ticket();$("ticket").textContent=s;$("wa").href=`https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent(s)}`;$("ticketBox").hidden=false;$("ticket").scrollIntoView({behavior:"smooth",block:"center"})};
 $("copy").onclick=()=>{const s=$("ticket").textContent;

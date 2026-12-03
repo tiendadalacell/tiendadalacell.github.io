@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="9";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="10";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -191,6 +191,14 @@ body:not(.locked) .gate{display:none}
 .iadd>div{display:flex;flex-direction:column;gap:4px;flex:1 1 140px}
 .idel{border:1px solid var(--line);background:transparent;border-radius:8px;padding:4px 8px;cursor:pointer;color:#C2361F}
 .top .pub{font-weight:800}.top .pub.pend{background:#FF5A36!important;color:#fff!important;border-color:#FF5A36!important;animation:pubp 1.6s ease-in-out infinite}@keyframes pubp{50%{box-shadow:0 0 0 6px rgba(255,90,54,.25)}}
+
+/* inventario editable */
+.itbl .ied{min-width:260px}.itbl .iin{width:100%;font-weight:700;border:1px solid transparent;background:transparent;border-radius:8px;padding:6px 8px;font-size:.95rem;color:var(--ink)}
+.itbl .iid{width:100%;border:1px solid transparent;background:transparent;border-radius:8px;padding:4px 8px;font:500 .84rem var(--body);color:var(--muted);resize:vertical;min-height:30px}
+.itbl .iin:hover,.itbl .iid:hover,.itbl .iin:focus,.itbl .iid:focus{border-color:var(--line);background:var(--surface);outline:0}
+.itbl .ifoto{font-size:.78rem;color:var(--accent);text-decoration:none;padding-left:8px}
+.itbl .ipr{width:110px;text-align:right;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-weight:700;background:var(--surface)}.itbl .ipr.miss{border-color:#E8A400;background:#FFF8E1}
+.itbl .icat{border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--surface);max-width:150px}
 </style>
 </head>
 <body class="locked">
@@ -603,7 +611,7 @@ function iRender(){
   const q=$("iQ").value.trim().toLowerCase();
   const l=all.filter(x=>(sel===""||String(x.ci)===sel)&&(!iEst||estStock(x.i)===iEst)&&(!q||[x.i.n,x.i.d,x.i.sku,x.cat].join(" ").toLowerCase().includes(q)));
   const T=l.reduce((o,x)=>{o.u+=x.i.s||0;o.v+=(x.i.s||0)*(x.i.p||0);return o},{u:0,v:0});
-  $("iTbl").innerHTML=`<thead><tr><th></th><th>Código</th><th>Producto</th><th>Categoría</th><th class="n">Precio</th><th class="n">Existencias</th><th class="n">Mínimo</th><th class="n">Valor</th><th>Estado</th><th></th></tr></thead><tbody>${l.length?l.map(x=>{const e=estStock(x.i);return`<tr><td><div class="th">${pic(x.i)}</div></td><td>${esc(x.i.sku||"—")}</td><td><a href="#productos" data-edit="${x.ci},${x.ii}" style="color:var(--ink);font-weight:600;text-decoration:none">${esc(x.i.n)||"<i>Sin nombre</i>"}</a></td><td>${esc(x.cat)}</td><td class="n">${money(x.i.p)}</td><td class="n"><input class="st" type="number" min="0" step="1" inputmode="numeric" value="${x.i.s??""}" placeholder="—" data-st="${x.ci},${x.ii}" aria-label="Existencias de ${esc(x.i.n)}"></td><td class="n">${x.i.min??2}</td><td class="n">${x.i.s?money(x.i.s*(x.i.p||0)):"—"}</td><td><span class="ist ${e}">${EI[e]}</span></td><td><button type="button" class="idel" data-idel="${x.ci},${x.ii}" title="Eliminar este producto">🗑</button></td></tr>`}).join("")+`<tr class="tot"><td></td><td colspan="4">Total (${l.length} productos)</td><td class="n">${T.u.toLocaleString("es-CR")}</td><td></td><td class="n">${money(T.v)}</td><td></td><td></td></tr>`:`<tr><td colspan="10" class="inote">Ningún producto coincide.</td></tr>`}</tbody>`;
+  $("iTbl").innerHTML=`<thead><tr><th></th><th>Código</th><th>Producto</th><th>Categoría</th><th class="n">Precio</th><th class="n">Existencias</th><th class="n">Mínimo</th><th class="n">Valor</th><th>Estado</th><th></th></tr></thead><tbody>${l.length?l.map(x=>{const e=estStock(x.i);return`<tr><td><div class="th">${pic(x.i)}</div></td><td>${esc(x.i.sku||"—")}</td><td class="ied"><input class="iin" data-in="${x.ci},${x.ii}" value="${esc(x.i.n)}" placeholder="Nombre del producto" aria-label="Nombre"><textarea class="iid" data-id="${x.ci},${x.ii}" rows="1" placeholder="Descripción: tallas, color, detalles…" aria-label="Descripción">${esc(x.i.d||"")}</textarea><a href="#productos" data-edit="${x.ci},${x.ii}" class="ifoto">📷 Foto y más</a></td><td><select class="icat" data-ic="${x.ci},${x.ii}" aria-label="Categoría">${C.map((cc,k)=>`<option value="${k}" ${k===x.ci?"selected":""}>${esc(cc.cat)}</option>`).join("")}</select></td><td class="n"><input class="ipr ${x.i.p?"":"miss"}" type="number" min="0" step="100" inputmode="numeric" data-ip="${x.ci},${x.ii}" value="${x.i.p||""}" placeholder="₡ Precio" aria-label="Precio"></td><td class="n"><input class="st" type="number" min="0" step="1" inputmode="numeric" value="${x.i.s??""}" placeholder="—" data-st="${x.ci},${x.ii}" aria-label="Existencias de ${esc(x.i.n)}"></td><td class="n">${x.i.min??2}</td><td class="n">${x.i.s?money(x.i.s*(x.i.p||0)):"—"}</td><td><span class="ist ${e}">${EI[e]}</span></td><td><button type="button" class="idel" data-idel="${x.ci},${x.ii}" title="Eliminar este producto">🗑</button></td></tr>`}).join("")+`<tr class="tot"><td></td><td colspan="4">Total (${l.length} productos)</td><td class="n">${T.u.toLocaleString("es-CR")}</td><td></td><td class="n">${money(T.v)}</td><td></td><td></td></tr>`:`<tr><td colspan="10" class="inote">Ningún producto coincide.</td></tr>`}</tbody>`;
   $("iCats").innerHTML=`<thead><tr><th>Categoría</th><th class="n">Productos</th><th class="n">Unidades</th><th class="n">Valor</th><th class="n">Bajo mínimo</th><th class="n">Agotados</th><th class="n">Sin contar</th></tr></thead><tbody>${C.map((cc,ci)=>{const it=cc.items;return`<tr><td><b>${esc(cc.cat)}</b></td><td class="n">${it.length}</td><td class="n">${it.reduce((a,i)=>a+(i.s||0),0)}</td><td class="n">${money(it.reduce((a,i)=>a+(i.s||0)*(i.p||0),0))}</td><td class="n">${it.filter(i=>estStock(i)==="bajo").length}</td><td class="n">${it.filter(i=>estStock(i)==="ago").length}</td><td class="n">${it.filter(i=>estStock(i)==="nc").length}</td></tr>`}).join("")}<tr class="tot"><td>Total</td><td class="n">${all.length}</td><td class="n">${unid}</td><td class="n">${money(valor)}</td><td class="n">${c("bajo")}</td><td class="n">${c("ago")}</td><td class="n">${c("nc")}</td></tr></tbody>`;
 }
 $("iQ").oninput=iRender;$("iCat").onchange=iRender;
@@ -616,7 +624,14 @@ $("iTbl").addEventListener("click",e=>{const d=e.target.closest("[data-idel]");i
   if(!d.dataset.armed){d.dataset.armed=1;d.textContent="¿Eliminar?";setTimeout(()=>{if(d.isConnected){delete d.dataset.armed;d.textContent="🗑"}},3000);return}
   const[ci,ii]=d.dataset.idel.split(",").map(Number);const it=C[ci].items[ii];C[ci].items.splice(ii,1);if(cur&&cur.c===ci)cur=null;save();renderList();renderEditor();iRender();toast("Eliminado: "+(it.n||"producto sin nombre"))});
 $("iEst").onclick=e=>{const b=e.target.closest("button");if(!b)return;iEst=b.dataset.e;document.querySelectorAll("#iEst button").forEach(x=>x.setAttribute("aria-pressed",x===b));iRender()};
-$("iTbl").addEventListener("change",e=>{const k=e.target.dataset.st;if(!k)return;const[ci,ii]=k.split(",").map(Number);const it=C[ci].items[ii];const v=e.target.value;if(v==="")delete it.s;else it.s=Math.max(0,parseInt(v)||0);save();renderList();iRender();toast("Existencias guardadas")});
+$("iTbl").addEventListener("change",e=>{const t=e.target,kk=t.dataset.in||t.dataset.id||t.dataset.ip||t.dataset.ic;
+  if(kk){const[ci,ii]=kk.split(",").map(Number);const it=C[ci]&&C[ci].items[ii];if(!it)return;
+    if(t.dataset.in!==undefined){it.n=t.value.trim();toast("Nombre guardado")}
+    else if(t.dataset.id!==undefined){it.d=t.value.trim();toast("Descripción guardada")}
+    else if(t.dataset.ip!==undefined){it.p=Math.max(0,parseInt(t.value)||0);toast(it.p?"Precio guardado":"Sin precio: sale como “Consultar precio”")}
+    else if(t.dataset.ic!==undefined){const to=+t.value;if(to!==ci){C[ci].items.splice(ii,1);C[to].items.unshift(it);toast("Movido a "+C[to].cat)}}
+    save();renderList();iRender();return}
+  const k=t.dataset.st;if(!k)return;const[ci,ii]=k.split(",").map(Number);const it=C[ci].items[ii];const v=e.target.value;if(v==="")delete it.s;else it.s=Math.max(0,parseInt(v)||0);save();renderList();iRender();toast("Existencias guardadas")});
 $("iTbl").addEventListener("click",e=>{const a=e.target.closest("[data-edit]");if(!a)return;e.preventDefault();const[ci,ii]=a.dataset.edit.split(",").map(Number);location.hash="productos";pickRow(ci,ii)});
 const XLSX_URL="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
 const cargarXLSX=()=>window.XLSX?Promise.resolve():new Promise((ok,no)=>{const t=document.createElement("script");t.src=XLSX_URL;t.onload=ok;t.onerror=()=>no(new Error("lib"));document.head.appendChild(t)});
