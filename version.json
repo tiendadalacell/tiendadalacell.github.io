@@ -3,16 +3,16 @@
  "notas": "Nuevo: botón 💬 de chat con avisos en todas las páginas del administrador.",
  "paginas": {
   "acceder.html": "15",
-  "admin-clientes.html": "40",
-  "admin.html": "35",
+  "admin-clientes.html": "41",
+  "admin.html": "36",
   "app.html": "24",
   "aprobar.html": "3",
   "catalogo.html": "18",
-  "colaborador.html": "10",
+  "colaborador.html": "11",
   "cuenta.html": "11",
   "entrar.html": "19",
   "index.html": "16",
-  "panel.html": "25",
+  "panel.html": "26",
   "pedido.html": "8",
   "equipo.html": "1"
  }

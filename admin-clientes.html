@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="40";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="41";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2230,7 +2230,14 @@ function pdSyncEnt(){let ch=0;for(const x of coItems){const it=x.it;if(!it||it.t
 let pdNlAntes=0;
 function pdChatTotal(){return(DB&&DB.pedidos||[]).reduce((a,p)=>a+pdNoLeidos(p.id),0)}
 function pdChatAvisar(){const n=pdChatTotal(),tab=$("tabPed");if(tab){let s=tab.querySelector(".tnl");if(n){if(!s){s=document.createElement("span");s.className="tnl";tab.appendChild(s)}s.textContent="💬"+n}else if(s)s.remove()}
-  if(n>pdNlAntes)toast(`💬 Tiene ${n} mensaje${n===1?"":"s"} sin leer de los mensajeros (en 🛒 Pedidos)`);pdNlAntes=n}
+  if(n>pdNlAntes)toast(`💬 Tiene ${n} mensaje${n===1?"":"s"} sin leer de los mensajeros (en 🛒 Pedidos)`);pdNlAntes=n;
+  try{sessionStorage.setItem("dalacell-chat-keys",JSON.stringify(coLista().map(c=>({id:c.id,n:c.n,k:c.k}))))}catch(_){}
+  try{window.__dlxChatPintar&&window.__dlxChatPintar()}catch(_){}
+  try{const ir=sessionStorage.getItem("dalacell-chat-ir");if(ir&&(DB.pedidos||[]).some(p=>p.id===ir)){sessionStorage.removeItem("dalacell-chat-ir");window.__dlxChatIr(ir)}}catch(_){}}
+window.__dlxChatDatos=()=>{const out=[];coItems.forEach(x=>{const it=x.it;if(!it||it.tipo!=="entrega"||!it.pid)return;const ms=pdChat.get(it.pid)||it.msgs||[];if(!ms.length)return;const u=ms[ms.length-1];
+  out.push({pid:it.pid,t:"🛵 "+x.c.n+" · Pedido "+it.ped,nl:pdNoLeidos(it.pid),ult:(u.de==="admin"?"Usted: ":x.c.n+": ")+u.t,u:u.f,ir:"#pedidos"})});return out};
+window.__dlxChatIr=pid=>{if(location.hash!=="#pedidos"){location.hash="#pedidos"}setTimeout(()=>{pdEst="";document.querySelectorAll("#pdEst button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.e===""));pdRender();
+  setTimeout(()=>{const f=document.querySelector(`[data-pchat="${CSS.escape(pid)}"]`);if(f){f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>f.querySelector("input").focus({preventScroll:true}),500)}},150)},150)};
 const pdChat=new Map();
 const pdVisto=id=>{try{return localStorage.getItem("dalacell-pdchat-visto-"+id)||""}catch(_){return""}};
 const pdNoLeidos=id=>(pdChat.get(id)||[]).filter(m=>m.de!=="admin"&&m.f>pdVisto(id)).length;
@@ -2238,7 +2245,7 @@ function pdChatHTML(p,n){const ms=pdChat.get(p.id)||[],nl=pdNoLeidos(p.id);
   return`<div class="pdchat"><div class="pdchh">💬 Chat con ${esc(n)}${nl?` <span class="pdnl">${nl} nuevo${nl===1?"":"s"}</span>`:""}</div>
     ${ms.length?`<div class="pdmsgs">${ms.slice(-8).map(m=>`<div class="${m.de==="admin"?"yo":""}"><small>${m.de==="admin"?"Usted":esc(n)} · ${coFH(m.f)}</small>${esc(m.t)}</div>`).join("")}</div>`:`<p class="muted" style="margin:4px 0;font-size:.85rem">Escríbale aquí. Solo lo ven usted y ${esc(n)}.</p>`}
     <form data-pchat="${p.id}" style="display:flex;gap:6px"><input placeholder="Escribir a ${esc(n)}…" autocomplete="off" style="flex:1;min-width:0"><button class="btn main small">Enviar</button></form></div>`}
-$("pdList").addEventListener("focusin",e=>{const f=e.target.closest("[data-pchat]");if(f){try{localStorage.setItem("dalacell-pdchat-visto-"+f.dataset.pchat,new Date().toISOString())}catch(_){}const b=f.parentElement.querySelector(".pdnl");if(b)b.remove();pdNlAntes=pdChatTotal();pdChatAvisar();const av=$("pdChatAv");if(av&&!pdChatTotal())av.hidden=true}});
+$("pdList").addEventListener("focusin",e=>{const f=e.target.closest("[data-pchat]");if(f){try{localStorage.setItem("dalacell-pdchat-visto-"+f.dataset.pchat,new Date().toISOString())}catch(_){}const b=f.parentElement.querySelector(".pdnl");if(b)b.remove();pdNlAntes=pdChatTotal();pdChatAvisar();try{window.__dlxChatPintar&&window.__dlxChatPintar()}catch(_){}const av=$("pdChatAv");if(av&&!pdChatTotal())av.hidden=true}});
 document.addEventListener("click",e=>{if(e.target.id!=="pdChatVer")return;pdEst="";document.querySelectorAll("#pdEst button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.e===""));pdRender();
   const p=(DB.pedidos||[]).find(x=>pdNoLeidos(x.id));if(p)setTimeout(()=>{const f=document.querySelector(`[data-pchat="${p.id}"]`);if(f){f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>f.querySelector("input").focus({preventScroll:true}),500)}},100)});
 $("pdList").addEventListener("submit",async e=>{const f=e.target.closest("[data-pchat]");if(!f)return;e.preventDefault();const inp=f.querySelector("input"),txt=inp.value.trim();if(!txt)return;
@@ -3003,7 +3010,7 @@ document.addEventListener("dragstart",function(e){e.preventDefault()});
 document.addEventListener("selectstart",function(e){if(!ok(e.target))e.preventDefault()});
 document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==="u"||k==="s"||k==="p"||(e.shiftKey&&(k==="i"||k==="j"||k==="c"))))e.preventDefault();if(k==="f12")e.preventDefault()});
 if(navigator.share){try{navigator.share=function(){return Promise.reject(new Error("Compartir requiere permiso del dueño"))}}catch(_){}}})()</script>
-<script src="atras.js" defer></script>
+<script src="atras.js" defer></script><script src="chat-flotante.js" defer></script>
 </body>
 </html>
 
