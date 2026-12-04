@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados. Prohibida su copia, reproducción, distribución o modificación sin autorización escrita del titular. -->
 <html lang="es"><head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="24";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="25";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DALACELL Tienda</title>
 <style>
@@ -49,17 +49,66 @@ p.s{margin:2px 0 4px;color:#FFD34D;font-weight:800;letter-spacing:.35em;font-siz
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style><link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#0E6BDB"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800;1,900&display=swap">
+<style id="appMorado">
+body{background:#07040F!important;font-family:Poppins,system-ui,sans-serif!important}
+.bg{background:radial-gradient(700px 420px at 50% 8%,rgba(124,58,237,.55),transparent 70%),radial-gradient(520px 520px at -10% 40%,rgba(168,85,247,.5),transparent 60%),radial-gradient(520px 420px at 110% 85%,rgba(139,44,245,.45),transparent 60%),#07040F!important}
+.bl.a{background:#9333EA!important}.bl.b{background:#C026D3!important;opacity:.3!important}.bl.c{background:#6D28D9!important}
+.top{position:relative;width:100%;max-width:1100px}
+.top .logo{display:none}
+.top .orb{position:absolute;right:4%;top:-14px;width:170px;height:150px;pointer-events:none}
+.top h1{margin:6px 0 0;font:900 italic clamp(2.8rem,8vw,4.6rem)/1 Poppins!important;letter-spacing:-.01em!important;text-shadow:0 6px 30px rgba(124,58,237,.45)!important}
+.top h1 i{font-style:inherit;background:linear-gradient(90deg,#C084FC,#8B5CF6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p.s{color:#fff!important;letter-spacing:0!important;font:500 clamp(1.05rem,2.6vw,1.45rem) Poppins!important;margin:8px 0 0!important;position:relative}
+.top p.s em{font-weight:700;font-style:italic;position:relative}.top p.s em::after{content:"";position:absolute;left:-4px;right:-30px;bottom:-6px;height:3px;border-radius:3px;background:linear-gradient(90deg,#A855F7,transparent)}
+.hola{color:#D8C8FF}
+.card{border-radius:22px!important;height:300px!important;flex-basis:240px!important;padding:20px!important;border:1px solid rgba(192,132,252,.35);box-shadow:0 18px 40px -14px rgba(0,0,0,.7)!important;isolation:isolate}
+.card::after{content:"";position:absolute;right:-60px;top:-40px;width:200px;height:200px;border-radius:50%;border:2px solid rgba(233,213,255,.25);box-shadow:0 0 30px rgba(192,132,252,.25);z-index:-1}
+.card.c1{background:linear-gradient(150deg,#C026D3,#7E22CE 60%,#4C1D95)!important}
+.card.c2{background:linear-gradient(150deg,#3B5BDB,#4338CA 50%,#1E1B4B)!important}
+.card.c3{background:linear-gradient(150deg,#8B5CF6,#6D28D9 55%,#3B0F8C)!important;border:2px solid #C084FC!important;box-shadow:0 0 0 1px rgba(192,132,252,.5),0 0 40px rgba(168,85,247,.75),0 18px 40px -14px rgba(0,0,0,.7)!important}
+.card.c4{background:linear-gradient(150deg,#4338CA,#312E81 55%,#1E1B4B)!important}
+.card.c5{background:linear-gradient(150deg,#4B4468,#2A2540 60%,#17132A)!important}
+.card.c6{background:linear-gradient(150deg,#5B21B6,#2E1065)!important}.card.c7{background:linear-gradient(150deg,#7E22CE,#3B0764)!important}
+.card .ic{font-size:0!important;animation:none!important;top:22px!important}.card .ic svg{width:70px;height:70px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35))}
+.card .num{font:700 .95rem Poppins!important;opacity:1!important}
+.card b{font:700 1.35rem Poppins!important}.card small{font:400 .86rem Poppins!important}
+.card .ir{background:rgba(124,58,237,.85)!important;border:1px solid rgba(255,255,255,.25);font:600 .88rem Poppins!important;padding:8px 18px!important}
+.card.lej{opacity:.8!important;filter:saturate(.9)!important}
+.fl{background:rgba(7,4,15,.6)!important;border:1.5px solid rgba(192,132,252,.6)!important}
+.pts i.on{background:#A855F7!important}.pts i{background:rgba(255,255,255,.4)!important}
+.rap a{background:rgba(124,58,237,.18)!important;border:1px solid rgba(192,132,252,.3)}.personal{border-color:rgba(192,132,252,.5)!important;background:rgba(124,58,237,.15)!important}
+@media (min-width:1000px){.car{overflow:visible!important;flex-wrap:wrap;justify-content:center;padding:24px 24px 30px!important;max-width:1320px;perspective:none}.card{transform:none!important;opacity:1!important;filter:none!important;flex:0 0 228px!important}.card:hover{transform:translateY(-6px)!important;box-shadow:0 0 0 1px #C084FC,0 0 34px rgba(168,85,247,.6)!important}.nav,.mano{display:none!important}}
+@media (max-width:600px){.top .orb{width:84px;height:74px;right:6px;top:-20px;opacity:.75}.top h1{font-size:2.7rem!important}}
+.card.im{padding:0!important;background:none!important;border:0!important;box-shadow:0 18px 40px -14px rgba(0,0,0,.75)!important;overflow:visible}
+.card.im>*:not(img){position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.card.im::before,.card.im::after{display:none}
+.card.im img{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block}
+.card.im.c3 img{border-radius:24px;box-shadow:0 0 36px rgba(168,85,247,.7)}
+.top .orb{display:none}.top .orbi{position:absolute;right:0;top:calc(-22px - env(safe-area-inset-top,0px));width:min(320px,34vw);height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(0deg,transparent,#000 45%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(0deg,transparent,#000 45%);mask-composite:intersect;pointer-events:none;z-index:-1}
+@media (min-width:1000px){.card.im{flex:0 0 220px!important;height:214px!important}.card.im.c3{flex-basis:240px!important;height:232px!important;align-self:center}.car{align-items:center;flex-wrap:nowrap!important}.nav{display:flex!important;margin-top:4px}.nav .fl{display:none}}
+@media (max-width:600px){.top .orbi{width:130px;opacity:.55}}
+@media (max-width:999px){.card.im{flex:0 0 250px!important;height:242px!important}}
+.hola{display:none}
+.top h1{font-size:clamp(3rem,9vw,5.6rem)!important;margin-top:0!important}
+.top .orbi{width:min(400px,36vw)!important}
+.bg::before{content:"";position:absolute;left:-12vw;top:30%;width:42vw;height:70vh;border-radius:50%;background:radial-gradient(closest-side,rgba(168,85,247,.0),rgba(168,85,247,0) 60%,rgba(168,85,247,.55) 75%,rgba(124,58,237,0) 100%);filter:blur(6px);transform:rotate(-20deg)}
+.bg::after{content:"";position:absolute;left:-6vw;top:-10vh;width:60vw;height:50vh;border-radius:50%;border-bottom:3px solid rgba(192,132,252,.35);box-shadow:0 30px 60px -30px rgba(168,85,247,.5);transform:rotate(-8deg)}
+@media (min-width:1000px){.nav{position:static}.dxarr{display:grid!important}}
+.dxarr{display:none;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(192,132,252,.8);background:rgba(7,4,15,.7);color:#fff;font:700 1.4rem/1 Poppins;place-items:center;cursor:pointer;z-index:5;box-shadow:0 0 18px rgba(168,85,247,.5)}
+.dxarr.l{left:14px}.dxarr.r{right:14px}.carw{position:relative;width:100%;display:flex;justify-content:center}
+</style>
 </head><body>
 <div class="bg"><i class="bl a"></i><i class="bl b"></i><i class="bl c"></i></div><canvas class="chis" id="chis"></canvas>
-<div class="top" id="top"><img class="logo" src="icono-512.png" alt="DALACELL Tienda"><h1>DALACELL</h1><p class="s">TIENDA</p><div class="hola" id="hola"></div></div>
+<div class="top" id="top"><img class="logo" src="icono-512.png" alt="DALACELL Tienda"><img class="orbi" src="img/app-orb.jpg" alt=""><svg class="orb" viewBox="0 0 170 150" aria-hidden="true"><defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#E9D5FF"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g transform="rotate(-18 85 75)"><rect x="62" y="10" width="46" height="96" rx="10" fill="#2A1A4F" stroke="#B9A6F0" stroke-width="2"/><rect x="66" y="14" width="38" height="88" rx="7" fill="#4C2A8A"/><circle cx="74" cy="24" r="4" fill="#0B0618"/><circle cx="74" cy="36" r="4" fill="#0B0618"/><circle cx="85" cy="30" r="4" fill="#0B0618"/></g><ellipse cx="85" cy="84" rx="78" ry="26" fill="none" stroke="url(#og)" stroke-width="4" filter="url(#gl)" transform="rotate(-12 85 84)"/></svg><h1>DALA<i>CELL</i></h1><p class="s">¡Conecta, <em>explora</em> y vive más!</p><div class="hola" id="hola"></div></div>
 <button class="inst" id="inst">📲 Instalar la app en este celular</button><div class="ios" id="ios">📲 <b>Para instalarla en iPhone:</b> toque <b>Compartir</b> (↑) y luego <b>"Agregar a pantalla de inicio"</b>.</div>
 <div class="sin" id="sin">📶 No hay internet. Conéctese para usar la tienda.</div>
-<div class="car" id="car">
+<div class="carw"><button type="button" class="dxarr l" aria-label="Anterior" onclick="document.getElementById('flI').click()">‹</button><button type="button" class="dxarr r" aria-label="Siguiente" onclick="document.getElementById('flD').click()">›</button><div class="car" id="car">
   <a class="card c1" href="index.html"><span class="num">01</span><span class="ic">🛍️</span><b>Ver la tienda</b><small>Ofertas, novedades y lo más vendido</small><span class="ir">Entrar →</span></a>
   <a class="card c2" href="catalogo.html"><span class="num">02</span><span class="ic">🗂️</span><b>Catálogo</b><small>Todos los productos por categoría</small><span class="ir">Ver todo →</span></a>
   <a class="card c3" href="acceder.html"><span class="num">03</span><span class="ic">👤</span><b>Mi cuenta</b><small>Entre o cree su cuenta y vea su saldo</small><span class="ir">Abrir →</span></a>
   <a class="card c4" href="pedido.html"><span class="num">04</span><span class="ic">🛒</span><b>Hacer un pedido</b><small>Rápido, por WhatsApp</small><span class="ir">Pedir →</span></a>
-</div>
+  <a class="card c5" href="entrar.html"><span class="num">05</span><span class="ic">🔒</span><b>Administración</b><small>Clientes, cobros, préstamos y pedidos</small><span class="ir">Entrar →</span></a>
+</div></div>
 <div class="nav"><button type="button" class="fl" id="flI" aria-label="Anterior">‹</button><div class="pts" id="pts"></div><button type="button" class="fl" id="flD" aria-label="Siguiente">›</button></div>
 <div class="mano" id="mano">👉 Deslice para ver más <span class="pc">· o use las flechas ← → del teclado</span></div>
 <div class="rap" id="rap">
@@ -81,7 +130,7 @@ p.s{margin:2px 0 4px;color:#FFD34D;font-weight:800;letter-spacing:.35em;font-siz
   function cards(){return[].slice.call(car.querySelectorAll(".card"))}
   function puntos(){$("pts").innerHTML=cards().map(function(){return"<i></i>"}).join("")}
   // Administración y colaboradores: con el botón "Acceso del personal" (siempre piden contraseña)
-  function priv(ir){if(!car.querySelector(".c5")){car.insertAdjacentHTML("beforeend",'<a class="card c5" href="entrar.html"><span class="num">🔒</span><span class="ic">🔒</span><b>Administración</b><small>Clientes, cobros, préstamos y pedidos</small><span class="ir">Entrar →</span></a><a class="card c6" href="colaborador.html"><span class="num">👥</span><span class="ic">👥</span><b>Colaboradores</b><small>Pedidos, consultas y abonos</small><span class="ir">Entrar →</span></a><a class="card c7" href="colaborador.html#entregas"><span class="num">🛵</span><span class="ic">🛵</span><b>Mensajeros</b><small>Entregas, cobros y fotos</small><span class="ir">Entrar →</span></a>');puntos();pinta()}
+  function priv(ir){if(!car.querySelector(".c6")){car.insertAdjacentHTML("beforeend",'<a class="card c6" href="colaborador.html"><span class="num">👥</span><span class="ic">👥</span><b>Colaboradores</b><small>Pedidos, consultas y abonos</small><span class="ir">Entrar →</span></a><a class="card c7" href="colaborador.html#entregas"><span class="num">🛵</span><span class="ic">🛵</span><b>Mensajeros</b><small>Entregas, cobros y fotos</small><span class="ir">Entrar →</span></a>');puntos();pinta()}
     $("personal").hidden=true;if(ir)setTimeout(function(){car.scrollTo({left:car.scrollWidth,behavior:"smooth"})},120)}
   try{if(localStorage.getItem("dalacell-recordar")||localStorage.getItem("dalacell-admin-visto")||localStorage.getItem("dalacell-colab-sesion")||sessionStorage.getItem("dalacell-colab-sesion")||sessionStorage.getItem("dalacell-admin-abierto")||localStorage.getItem("dalacell-sub-rec"))setTimeout(function(){priv(false)},0)}catch(_){}
   $("personal").onclick=function(){try{localStorage.setItem("dalacell-admin-visto","1")}catch(_){}priv(true)};
@@ -147,4 +196,13 @@ document.addEventListener("dragstart",function(e){e.preventDefault()});
 document.addEventListener("selectstart",function(e){if(!ok(e.target))e.preventDefault()});
 document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==="u"||k==="s"||k==="p"||(e.shiftKey&&(k==="i"||k==="j"||k==="c"))))e.preventDefault();if(k==="f12")e.preventDefault()});
 if(navigator.share){try{navigator.share=function(){return Promise.reject(new Error("Compartir requiere permiso del dueño"))}}catch(_){}}})()</script>
+<script>(function(){var I={c1:'<svg viewBox="0 0 64 64"><defs><linearGradient id="i1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E879F9"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><path d="M10 22h34l-3 30H13z" fill="url(#i1)"/><path d="M19 22v-4a8 8 0 0 1 16 0v4" fill="none" stroke="#1E1036" stroke-width="3"/><circle cx="46" cy="40" r="12" fill="#F5F3FF"/><text x="46" y="45" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="13" fill="#7C3AED">%</text></svg>',
+c2:'<svg viewBox="0 0 64 64"><path d="M6 16h18l5 5h27v31H6z" fill="#1E1B4B" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 26h50v26H6z" fill="#312E81" stroke="#fff" stroke-width="2.5"/><path d="M48 32l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#fff"/></svg>',
+c3:'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><circle cx="32" cy="22" r="11"/><path d="M12 56c0-11 9-19 20-19s20 8 20 19"/></svg>',
+c4:'<svg viewBox="0 0 64 64" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h8l6 28h30l6-20H15" stroke="#F0ABFC"/><path d="M20 26h32M22 33h28" stroke="#F0ABFC" stroke-width="2"/><circle cx="22" cy="48" r="3.5" stroke="#F0ABFC"/><circle cx="44" cy="48" r="3.5" stroke="#F0ABFC"/><circle cx="50" cy="16" r="9" fill="#7C3AED" stroke="#fff" stroke-width="2.5"/><path d="M46 16l3 3 5-6" stroke="#fff" stroke-width="2.5"/></svg>',
+c5:'<svg viewBox="0 0 64 64"><path d="M32 4l22 8v16c0 15-10 26-22 32C20 54 10 43 10 28V12z" fill="#2E1065" stroke="#fff" stroke-width="3"/><rect x="23" y="29" width="18" height="14" rx="3" fill="#fff"/><path d="M26 29v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3"/></svg>',
+c6:'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><circle cx="22" cy="22" r="8"/><circle cx="44" cy="22" r="8"/><path d="M6 52c0-9 7-15 16-15s16 6 16 15M30 40c3-2 9-3 14-3 9 0 14 6 14 15"/></svg>',
+c7:'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="46" r="8"/><circle cx="50" cy="46" r="8"/><path d="M14 46h10l10-16h10l6 16M30 18h10l4 12M22 30h14"/></svg>'};
+function pon(){document.querySelectorAll("#car .card").forEach(function(c){var k=(c.className.match(/\bc[1-7]\b/)||[])[0],ic=c.querySelector(".ic");if(k&&ic&&!ic.dataset.sv){ic.innerHTML=I[k];ic.dataset.sv=1}var n=c.querySelector(".num");if(n&&/[^\d]/.test(n.textContent)){var m={c5:"05",c6:"06",c7:"07"}[k];if(m)n.textContent=m}})}
+pon();var IM={c1:1,c2:2,c3:3,c4:4,c5:5};document.querySelectorAll("#car .card").forEach(function(c){var k=(c.className.match(/\bc[1-5]\b/)||[])[0];if(k&&!c.classList.contains("im")){c.classList.add("im");c.setAttribute("aria-label",(c.querySelector("b")||{}).textContent||"");c.insertAdjacentHTML("afterbegin",'<img src="img/app-c'+IM[k]+'.jpg" alt="">')}});new MutationObserver(pon).observe(document.getElementById("car"),{childList:true})})();</script>
 </body></html>
