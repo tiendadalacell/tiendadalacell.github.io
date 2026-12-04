@@ -1,0 +1,52 @@
+/* © 2026 Bryan Hernández Chaves · DALACELL — tema morado neón */
+:root,:root[data-theme="dark"],:root[data-theme="light"]{
+  --bg:#0A0616!important;--surface:#140E28!important;--ink:#F1ECFF!important;--muted:#A99CCB!important;--line:#2B2148!important;
+  --accent:#A855F7!important;--accent-ink:#fff!important;--chip:#1E1638!important;--tile:#1A1332!important;--sale:#FF5FB4!important;--ok:#4ADE9B!important;
+  --night:#07030F!important;--night-2:#1A0B3D!important;--night-ink:#F4EEFF!important;--night-muted:#B7A8DD!important;
+  --volt:#C084FC!important;--hot:#8B5CF6!important;--hot-ink:#fff!important;
+  --display:"Poppins","Sora","Segoe UI",system-ui,sans-serif!important;color-scheme:dark}
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(139,92,246,.18),transparent 60%),var(--bg)!important}
+/* barra de arriba */
+.dlx-top{background:#05020D!important;color:#CBB8F5!important;border-bottom:1px solid #1E1538}
+.dlx-main{background:rgba(12,7,28,.92)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #3B2A6B!important;box-shadow:0 10px 30px -14px rgba(139,92,246,.55)!important}
+.dlx-catbtn{background:linear-gradient(135deg,#A855F7,#6D28D9)!important;box-shadow:0 8px 22px -8px rgba(168,85,247,.9)!important}
+.dlx-q{background:#1A1233!important;border:1px solid #3B2A6B;box-shadow:none!important}.dlx-q input{color:#F1ECFF!important;background:transparent!important}.dlx-q input::placeholder{color:#8F82B8!important}
+.dlx-q button{background:linear-gradient(135deg,#A855F7,#6D28D9)!important}
+.dlx-cart{background:rgba(168,85,247,.14)!important;border-color:rgba(192,132,252,.45)!important}
+.dlx-mega{background:#0E0820!important}
+.dlx-logo b{display:none!important}.dlx-logo .dlx-mk{width:40px;height:40px;flex:none;filter:drop-shadow(0 0 10px rgba(168,85,247,.55))}
+.dlx-logo span{font:700 1.45rem Poppins,system-ui!important;letter-spacing:-.02em!important;text-transform:none}.dlx-logo span i{font-style:normal;background:linear-gradient(90deg,#C084FC,#8B5CF6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dlx-logo small{color:#C084FC!important;letter-spacing:.28em!important;font-weight:600!important}
+/* portada */
+.hero{background:radial-gradient(900px 520px at 78% 35%,#4C1D95 0,#1E0B45 45%,#07030F 80%)!important}
+.hero::before{background:none!important;border:2px solid rgba(192,132,252,.45);border-radius:50%;box-shadow:0 0 60px rgba(168,85,247,.55),inset 0 0 60px rgba(168,85,247,.25);inset:8% -8% auto auto!important;width:46vw!important;height:46vw!important;max-width:560px!important;max-height:560px!important}
+.hero::after{background:radial-gradient(circle,rgba(236,72,153,.22),transparent 60%)!important}
+.hero h1 .hl{background:linear-gradient(90deg,#C084FC,#8B5CF6 60%,#EC4899);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.hero h1 .glow{color:#E9D5FF!important;text-shadow:0 0 30px rgba(192,132,252,.8)!important}
+.btn.hot,.hsearch button{background:linear-gradient(135deg,#A855F7,#6D28D9)!important;box-shadow:0 10px 30px -6px rgba(168,85,247,.7)!important;color:#fff!important}
+.btn.line{border-color:rgba(192,132,252,.5)!important}
+.hsearch{background:#150D2E!important;border:1px solid #3B2A6B!important}.hsearch input{color:#F1ECFF!important}
+.card{box-shadow:0 20px 50px -15px rgba(139,92,246,.65)!important;border:1px solid rgba(192,132,252,.35)}
+.bubble{background:rgba(20,12,44,.85)!important;border:1px solid rgba(192,132,252,.35)!important}
+.ribbon{background:linear-gradient(90deg,#6D28D9,#A855F7,#EC4899,#A855F7,#6D28D9)!important}
+.bnr-s{filter:hue-rotate(38deg) saturate(1.15)}
+/* tarjetas */
+.cat,.prod,.panel,.ben{background:linear-gradient(180deg,#171030,#110B24)!important;border:1px solid #2B2148!important}
+.cat:hover,.prod:hover{border-color:#8B5CF6!important;box-shadow:0 0 0 1px #8B5CF6,0 14px 36px -12px rgba(139,92,246,.7)!important;transform:translateY(-3px)}
+.cat svg,.ben svg{color:#C084FC!important}.cat .nw,.flag,.card .new{background:linear-gradient(135deg,#A855F7,#EC4899)!important;color:#fff!important}
+.pic{background:#1B1336!important}.price{color:#F1ECFF!important}.credit{background:radial-gradient(600px 300px at 90% 0,#3B1580,#0B0618 70%)!important;border:1px solid #2B2148}
+.credit h2 em{color:#C084FC!important}.mini{background:#fff;color:#141A24}
+.head a,.go,.links a.pill{color:#C084FC!important}.eyebrow{color:#C084FC!important}
+.row.today{color:#C084FC!important}
+.faq details{border-color:#2B2148!important}
+footer{border-color:#2B2148!important}
+.wa-float{box-shadow:0 0 0 3px rgba(31,168,85,.25),0 10px 28px rgba(0,0,0,.5)!important}
+.hero h1{letter-spacing:-.035em!important}
+@media (min-width:900px){.hero h1{font-size:clamp(2.6rem,5.2vw,4.4rem)!important}}
+.dlx-cart i,.dlx-cart .ic{background:linear-gradient(135deg,#A855F7,#6D28D9)!important}.dlx-cart em{color:#7C3AED!important;border-color:#7C3AED!important}.dlx-cerrar{background:#7C3AED!important}
+/* catálogo */
+.cside{background:#110A24!important;color:#E6DCFF!important;border:1px solid #2B2148}.cside .ct{color:#C084FC!important}
+.cside button.on{background:#25154A!important;color:#E9D5FF!important;box-shadow:inset 3px 0 0 #A855F7!important}
+.cside input{background:#1A1233!important;border-color:#3B2A6B!important;color:#fff!important}
+.bar button{background:linear-gradient(135deg,#A855F7,#6D28D9)!important;box-shadow:0 10px 26px -10px rgba(168,85,247,.8)!important}.bar .badge{background:#EC4899!important}
+.ctaCuenta b{color:#C084FC!important}
