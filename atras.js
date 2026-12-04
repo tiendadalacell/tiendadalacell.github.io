@@ -6,3 +6,9 @@
   b.onclick=function(){var mismo=false;try{mismo=document.referrer&&new URL(document.referrer).origin===location.origin}catch(_){}
     if(mismo&&history.length>1){history.back();setTimeout(function(){if(document.visibilityState==="visible")location.href="app.html"},700)}else location.href=/admin|panel|clientes|entrar|aprobar|permiso/.test(location.pathname)?"panel.html":"app.html"};
   var sp=document.createElement("div");sp.style.height="70px";sp.setAttribute("aria-hidden","true");(document.body||document.documentElement).appendChild(sp);(document.body||document.documentElement).appendChild(b)})();
+// En la app de escritorio (ventana sin barra de dirección) las páginas propias se abren en la misma ventana, sin ventanas extras
+(function(){var app=false;try{app=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: minimal-ui)").matches||(window.locationbar&&window.locationbar.visible===false)}catch(_){}
+  if(!app||window.__dlxUnaVentana)return;window.__dlxUnaVentana=1;
+  document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey)return;var a=e.target.closest&&e.target.closest("a[target]");if(!a||!a.href)return;
+    var u;try{u=new URL(a.href,location.href)}catch(_){return}if(u.origin!==location.origin||a.hasAttribute("download"))return;
+    e.preventDefault();location.href=u.href},true)})();
