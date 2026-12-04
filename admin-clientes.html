@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="54";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="55";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1344,9 +1344,9 @@ $("pSoloPer").onchange=()=>pRender();
 const mesNom=k=>{const[y,m]=k.split("-");return new Date(+y,+m-1,1).toLocaleDateString("es-CR",{month:"long",year:"numeric"})};
 function pRender(){
   if($("pagos").hidden||!DB)return;
-  const all=DB.clientes;let vend=0,abo=0,nAb=0,deuda=0,nDeuda=0,nCanc=0;
-  all.forEach(c=>{const t=totals(c);vend+=t.t;abo+=t.p;nAb+=(c.abonos||[]).length;if(t.s>0){deuda+=t.s;nDeuda++}else nCanc++});
-  $("pK").innerHTML=`<div><span>Total vendido</span><b>${money(vend)}</b><small>${all.length} cuentas</small></div><div><span>Total abonado</span><b>${money(abo)}</b><small>${nAb.toLocaleString("es-CR")} abonos dados</small></div><div class="hi"><span>Saldo por cobrar</span><b>${money(deuda)}</b><small>${nDeuda} cuentas con saldo</small></div><div><span>Cuentas al día</span><b>${nCanc}</b><small>${all.length?Math.round(abo/vend*100):0}% del total ya pagado</small></div>`;
+  const all=DB.clientes;let vend=0,abo=0,nAb=0,deuda=0,nDeuda=0,nCanc=0,aFavor=0;
+  all.forEach(c=>{const t=totals(c);vend+=t.t;abo+=t.p;nAb+=(c.abonos||[]).length;if(t.s>0){deuda+=t.s;nDeuda++}else{nCanc++;if(t.s<0)aFavor-=t.s}});
+  $("pK").innerHTML=`<div><span>Total vendido</span><b>${money(vend)}</b><small>${all.length} cuentas</small></div><div><span>Total abonado</span><b>${money(abo)}</b><small>${nAb.toLocaleString("es-CR")} abonos dados</small></div><div class="hi"><span>Saldo por cobrar</span><b>${money(deuda)}</b><small>${nDeuda} cuentas con saldo${aFavor?` · ${money(aFavor)} a favor de clientes`:""}</small></div><div><span>Cuentas al día</span><b>${nCanc}</b><small>${vend?Math.round(abo/vend*100):0}% del total ya pagado</small></div>`;
   const q=$("pqN").value.trim().toLowerCase(),de=$("pDe").value,a=$("pA").value,ver=pVer;
   const enPer=f=>f&&(!de||f>=de)&&(!a||f<=a);
   const conPer=!!(de||a);
@@ -1356,16 +1356,17 @@ function pRender(){
   rows.sort((p,q2)=>q2.x.f.localeCompare(p.x.f)||p.c.n.localeCompare(q2.c.n,"es"));
   const sumPer=rows.reduce((s2,r)=>s2+(+r.x.m||0),0);
   // totales de la selección (vendido, abonado y saldo de esas cuentas)
-  let sv=0,sa=0,sna=0,ss=0,sns=0;sel.forEach(c=>{const t=totals(c);sv+=t.t;sa+=t.p;sna+=(c.abonos||[]).length;if(t.s>0){ss+=t.s;sns++}});
+
   const per=conPer?`del ${de?fLarga(de):"inicio"} al ${a?fLarga(a):"hoy"}`:"de todo el tiempo";
-  const quien=q?`“${esc($("pqN").value.trim())}”`:"todas las cuentas";
+  const quien=(q?`“${esc($("pqN").value.trim())}”`:"todas las cuentas")+($("pSoloPer").checked&&conPer?" que abonaron":"");
   const meses={};rows.forEach(r=>{const k=r.x.f.slice(0,7);(meses[k]=meses[k]||{n:0,m:0});meses[k].n++;meses[k].m+=+r.x.m||0});
   const soloPer=$("pSoloPer").checked&&conPer;
   const ctas=sel.filter(c=>!soloPer||perCta.has(c.id)).sort((x,y)=>(perCta.get(y.id)||0)-(perCta.get(x.id)||0)||totals(y).s-totals(x).s);
+  let sv=0,sa=0,sna=0,ss=0,sns=0;ctas.forEach(c=>{const t=totals(c);sv+=t.t;sa+=t.p;sna+=(c.abonos||[]).length;if(t.s>0){ss+=t.s;sns++}});
   const MAX=400;
   const kpis=`<p class="rtit">Resultados <small>· ${quien} · abonos ${per}</small></p>
   <div class="pk">
-    ${ver!=="abonos"?`<div><span>Vendido</span><b>${money(sv)}</b><small>${sel.length} cuenta${sel.length===1?"":"s"}</small></div>
+    ${ver!=="abonos"?`<div><span>Vendido</span><b>${money(sv)}</b><small>${ctas.length} cuenta${ctas.length===1?"":"s"}</small></div>
     <div><span>Abonado (total)</span><b>${money(sa)}</b><small>${sna.toLocaleString("es-CR")} abonos</small></div>
     <div class="hi"><span>Saldo</span><b>${money(ss)}</b><small>${sns} cuenta${sns===1?"":"s"} con saldo</small></div>`:""}
     <div class="hi"><span>Abonos ${conPer?"en el periodo":"(todos)"}</span><b>${money(sumPer)}</b><small>${rows.length} abono${rows.length===1?"":"s"} · ${perCta.size} cuenta${perCta.size===1?"":"s"}</small></div>
@@ -2178,6 +2179,9 @@ let gTimer=null,gCorriendo=false,gOtraVez=false,gLastDB=null;
 function programarGuardado(){if(!(window.GHPUB&&GHPUB.tok())||!autoOn()||!DB)return;clearTimeout(gTimer);gTimer=setTimeout(()=>guardarNube(false),4000);setStatus()}
 async function guardarNube(manual){
   if(!(window.GHPUB&&GHPUB.tok()))return;
+  {const vac=c=>!String(c.n||"").trim();const antes=DB.clientes.length;DB.clientes=DB.clientes.filter(c=>!(vac(c)&&!(c.compras||[]).length&&!(c.abonos||[]).length));
+    let ren=0;DB.clientes.forEach(c=>{if(vac(c)){c.n="SIN NOMBRE "+(c.creado||today());ren++}});if(cur&&!DB.clientes.includes(cur))cur=null;
+    if(antes!==DB.clientes.length||ren){await saveDraft0();try{renderList();renderEditor()}catch(_){}if(ren)toast(`Había ${ren} factura${ren===1?"":"s"} sin nombre: quedó como "SIN NOMBRE". Búsquela y póngale nombre.`)}}
   if(DB.clientes.some(c=>!c.n.trim())){setStatus("⚠ Hay un cliente sin nombre: no se guardó");if(manual)toast("Ponle nombre a todos los clientes antes de guardar");return}
   clearTimeout(gTimer);if(gCorriendo){gOtraVez=true;return}
   const snap=JSON.stringify(DB);if(!manual&&snap===gLastDB){dirty=false;setStatus();return}
