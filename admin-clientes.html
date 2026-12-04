@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="58";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="59";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -622,7 +622,7 @@ div:has(> input:not(.nlock)) .nbtn{display:none}
             <summary style="cursor:pointer;font:800 1.1rem var(--display)"><span id="clTit">➕ Nuevo cliente</span></summary>
             <form class="prform prinl" id="clF" autocomplete="off" style="margin-top:12px">
               <div style="grid-column:span 2"><label for="clN">Nombre<button type="button" class="nbtn" data-unlock="clN" title="Desbloquear con la clave del dueño" aria-label="Desbloquear nombre">🔒🔑</button></label><input id="clN" placeholder="Ej. ROSI" required></div>
-              <div><label for="clT">Teléfono (WhatsApp)</label><input id="clT" inputmode="tel" placeholder="8888 8888"></div>
+              <div><label for="clT">Teléfono (WhatsApp)<button type="button" class="nbtn" data-unlock="clT" title="Desbloquear con la clave del dueño" aria-label="Desbloquear">🔒🔑</button></label><input id="clT" inputmode="tel" placeholder="8888 8888"></div>
               <div><label for="clC">Cédula (opcional)</label><input id="clC" inputmode="numeric"></div>
               <div class="wide"><label for="clNo">Nota / dirección (opcional)</label><input id="clNo"></div>
               <p class="err wide" id="clErr" hidden></p>
@@ -638,7 +638,7 @@ div:has(> input:not(.nlock)) .nbtn{display:none}
           <div id="qaYa" class="qaya" hidden></div>
           <form class="prform prinl" id="prAdd" autocomplete="off" style="margin-top:12px">
             <div><label for="qaN">Cliente (busca o escribe)<button type="button" class="nbtn" data-unlock="qaN" title="Desbloquear con la clave del dueño" aria-label="Desbloquear nombre">🔒🔑</button></label><input id="qaN" list="qaNs" placeholder="🔍 Ej. ROSI" required><datalist id="qaNs"></datalist></div><div><label for="qaD">Cuenta / artículo (opcional)</label><input id="qaD" placeholder="Ej. ANDREA 3, celular"></div>
-            <div><label for="qaT">Teléfono (WhatsApp)</label><input id="qaT" inputmode="tel" placeholder="8888 8888"></div>
+            <div><label for="qaT">Teléfono (WhatsApp)<button type="button" class="nbtn" data-unlock="qaT" title="Desbloquear con la clave del dueño" aria-label="Desbloquear">🔒🔑</button></label><input id="qaT" inputmode="tel" placeholder="8888 8888"></div>
             <div class="qacli" hidden><label for="qaCed">Cédula (opcional)</label><input id="qaCed" placeholder="Ej. 1-2345-6789"></div>
             <div class="qacli wide" hidden><label for="qaNo">Nota / dirección del cliente (opcional)</label><input id="qaNo" placeholder="Ej. trabaja en…, vive en…"></div>
             <div><label for="qaP">Monto prestado (₡)</label><input id="qaP" type="number" min="0" step="1" inputmode="numeric" placeholder="Escriba el monto"></div>
@@ -891,10 +891,11 @@ function pedirClaveCambio(){if(ckAbierto)return ckAbierto;ckAbierto=new Promise(
   document.body.appendChild(d);const f=d.querySelector("form"),i=d.querySelector("input[type=password]");setTimeout(()=>i.focus(),50);
   const fin=v=>{d.remove();ckAbierto=null;res(v)};d.querySelector("button[type=button]").onclick=()=>fin(false);
   f.onsubmit=async e=>{e.preventDefault();if(await hashPw(i.value)===stored){if(d.querySelector(".rec").checked)try{sessionStorage.setItem("dalacell-clave-ok-hasta",String(Date.now()+10*60000))}catch(_){}fin(true)}else{i.value="";d.querySelector(".e").hidden=false}}});return ckAbierto}
+const nLock=(id,on)=>{const i=$(id);if(!i)return;i.readOnly=!!on;i.classList.toggle("nlock",!!on)};
 // ---- 🔑 Desbloquear un nombre bloqueado con la clave del dueño ----
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-unlock]");if(!b)return;e.preventDefault();const i=$(b.dataset.unlock);if(!i||!i.readOnly)return;
   if(!(await pedirClaveCambio()))return;try{if(!claveVig())sessionStorage.setItem("dalacell-clave-ok-hasta",String(Date.now()+3*60000))}catch(_){}
-  i.readOnly=false;i.classList.remove("nlock");i.removeAttribute("title");i.focus();try{i.select()}catch(_){}toast("🔓 Nombre desbloqueado. Ya lo puede cambiar.")});
+  i.readOnly=false;i.classList.remove("nlock");i.removeAttribute("title");i.focus();try{i.select()}catch(_){}toast("🔓 Desbloqueado. Ya lo puede cambiar.")});
 async function saveDraft(){let ahora="";try{ahora=JSON.stringify(DB)}catch(_){}
   if(gSnap===null||ahora===gSnap||claveVig()||Date.now()-ultAccion>15000){gSnap=ahora;return saveDraft0()}
   if(await pedirClaveCambio()){try{gSnap=JSON.stringify(DB)}catch(_){}return saveDraft0()}
@@ -987,7 +988,7 @@ function renderEditor(){
   <div class="grid2">
     <div><label for="eN">Nombre (solo tú lo ves)<button type="button" class="nbtn" data-unlock="eN" title="Desbloquear con la clave del dueño" aria-label="Desbloquear nombre">🔒🔑</button></label><input id="eN" value="${esc(c.n)}" placeholder="Ej. Ana López" ${String(c.n||"").trim()?'readonly class="nlock" title="El nombre está bloqueado y no se puede cambiar"':""}></div>
     <div><label for="eNC">Nombre visible (opcional)<button type="button" class="nbtn" data-unlock="eNC" title="Desbloquear con la clave del dueño" aria-label="Desbloquear nombre">🔒🔑</button></label><input id="eNC" value="${esc(c.nc)}" placeholder="Ej. Ana" ${String(c.nc||"").trim()?'readonly class="nlock" title="El nombre está bloqueado y no se puede cambiar"':""}></div>
-    <div><label for="eT">WhatsApp</label><input id="eT" value="${esc(c.tel)}" inputmode="tel" placeholder="Ej. 8888 8888"></div>
+    <div><label for="eT">WhatsApp<button type="button" class="nbtn" data-unlock="eT" title="Desbloquear con la clave del dueño" aria-label="Desbloquear">🔒🔑</button></label><input id="eT" value="${esc(c.tel)}" ${String(c.tel||"").trim()?'readonly class="nlock" title="Bloqueado: toque la llave para cambiarlo"':""} inputmode="tel" placeholder="Ej. 8888 8888"></div>
   </div>
   ${c.ref?`<p class="ref">📄 Del Excel: ${esc(c.ref)}</p>`:""}
   ${c.reg?`<p class="ref" style="border-style:solid">✅ <b>Registro aceptado</b> el ${fLarga(c.reg.f)} · Cédula: <b>${esc(c.reg.ced||"—")}</b> · Correo: <b>${esc(c.reg.mail||"—")}</b> ${c.reg.edad?` · Edad: <b>${esc(c.reg.edad)}</b>`:""} · Crédito: ${c.reg.cred?"sí":"no"}${c.reg.cred?` · Foto de cédula: ${c.reg.foto?"✅ recibida":"⚠ pendiente"}`:""}${c.reg.dir?`<br>📍 ${esc(c.reg.dir)}`:""}<br>Consentimiento: ${c.reg.cons?"✅ "+esc(c.reg.cons):"⚠ no aceptado"}</p>`:""}
@@ -1051,7 +1052,7 @@ function renderEditor(){
     const s=$("cPv");s.insertAdjacentHTML("beforeend",`<option>${esc(n)}</option>`);s.value=n;toast("Proveedor agregado")};
   $("eN").oninput=e=>{if(e.target.readOnly)return;c.n=e.target.value;E.querySelector(".ehead h2").textContent=c.n||"Cliente nuevo";renderList();saveDraft()};
   $("eNC").oninput=e=>{if(e.target.readOnly)return;c.nc=e.target.value;renderList();saveDraft()};
-  $("eT").oninput=e=>{c.tel=e.target.value;renderList();saveDraft()};
+  $("eT").oninput=e=>{if(e.target.readOnly)return;c.tel=e.target.value;renderList();saveDraft()};
   E.querySelectorAll("input.cd").forEach(inp=>inp.onchange=()=>{c.compras[+inp.dataset.ci].d=inp.value.trim()||"Compra";saveDraft();toast("Descripción guardada")});
   $("eNota").oninput=e=>{c.nota=e.target.value;saveDraft()};
   $("eCopy").onclick=()=>copy(c.code,"Código copiado");
@@ -1773,15 +1774,15 @@ function qaYa(){const box=$("qaYa"),n=UP($("qaN").value);const ps=n?(DB.prest&&D
   box.querySelectorAll("[data-qy]").forEach(b=>b.onclick=()=>qaCargar(ps[+b.dataset.qy].p));const nw=$("qyNew");if(nw)nw.onclick=()=>{const nn=$("qaN").value,tt=$("qaT").value;qaLimpiar();$("qaN").value=nn;$("qaT").value=tt;qaYa()}}
 $("qaN").addEventListener("input",()=>{if(!qaEdit)qaYa()});
 let qaCli=null;
-function qaEditarCliente(c){qaLimpiar();qaCli=c;document.querySelectorAll(".qacli").forEach(x=>x.hidden=false);$("qaN").value=c.n;$("qaN").readOnly=true;$("qaN").classList.add("nlock");$("qaT").value=c.tel||"";$("qaCed").value=c.ced||"";$("qaNo").value=c.nota||"";
+function qaEditarCliente(c){qaLimpiar();qaCli=c;document.querySelectorAll(".qacli").forEach(x=>x.hidden=false);$("qaN").value=c.n;$("qaN").readOnly=true;$("qaN").classList.add("nlock");nLock("qaT",String(c.tel||"").trim());$("qaT").value=c.tel||"";$("qaCed").value=c.ced||"";$("qaNo").value=c.nota||"";
   const ps=prestDe(c).map(prInfo).sort((a,b)=>b.saldo-a.saldo);
-  if(ps.length){qaCargar(ps[0].p);document.querySelectorAll(".qacli").forEach(x=>x.hidden=false);$("qaCed").value=c.ced||"";$("qaNo").value=c.nota||"";qaCli=c;$("qaN").readOnly=true;$("qaN").classList.add("nlock")}
+  if(ps.length){qaCargar(ps[0].p);document.querySelectorAll(".qacli").forEach(x=>x.hidden=false);$("qaCed").value=c.ced||"";$("qaNo").value=c.nota||"";qaCli=c;$("qaN").readOnly=true;$("qaN").classList.add("nlock");nLock("qaT",String($("qaT").value||"").trim())}
   else{qaYa();$("prAddBox").querySelector("summary").textContent="✏️ Editar cliente";$("prAddBox").classList.add("editando")}
   $("prAddBox").open=true;$("prAddBox").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{$("qaN").focus()},450)}
 function qaGuardarCliente(nuevoNombre,tel){const c=qaCli;if(!c)return;const n=$("qaN").readOnly?UP(c.n):UP(nuevoNombre),viejo=UP(c.n);
   if(n&&viejo!==n){(DB.prest&&DB.prest.lista||[]).forEach(p=>{if(cliBase(p.n)===viejo)p.n=n+String(p.n).slice(String(p.n).split("/")[0].length)});c.n=n}
   if(tel)c.tel=tel;c.ced=$("qaCed").value.trim();c.nota=$("qaNo").value.trim()}
-function qaLimpiar(){qaCli=null;try{$("qaN").readOnly=false;$("qaN").classList.remove("nlock")}catch(_){}try{document.querySelectorAll(".qacli").forEach(x=>x.hidden=true)}catch(_){}qaModo(null);$("prAdd").reset();$("qaF").value=isoD(new Date());$("qaErr").hidden=true;qaPrev();try{qaYa()}catch(_){}}
+function qaLimpiar(){qaCli=null;try{$("qaN").readOnly=false;$("qaN").classList.remove("nlock");nLock("qaT",false)}catch(_){}try{document.querySelectorAll(".qacli").forEach(x=>x.hidden=true)}catch(_){}qaModo(null);$("prAdd").reset();$("qaF").value=isoD(new Date());$("qaErr").hidden=true;qaPrev();try{qaYa()}catch(_){}}
 $("qaClr").onclick=qaLimpiar;
 $("prAdd").onsubmit=e=>{e.preventDefault();const d=qa(),er=m=>{$("qaErr").textContent=m;$("qaErr").hidden=!m};er("");
   if(qaCli&&!qaEdit){if(!UP($("qaN").value))return er("Escribe el nombre del cliente.");qaGuardarCliente($("qaN").value,d.tel);saveDraft();toast("Cliente actualizado");qaLimpiar();$("prAddBox").open=false;try{clRender();prRender()}catch(_){}return}
@@ -1979,7 +1980,7 @@ function clPsRender(c){const ps=prestDe(c).map(prInfo),box=$("clPs");if(!ps.leng
   box.querySelectorAll("[data-cpe]").forEach(b=>b.onclick=()=>qaCargar(ps[+b.dataset.cpe].p));
   box.querySelectorAll("[data-cpa]").forEach(b=>b.onclick=()=>clFicha(c,ps[+b.dataset.cpa].key));
   $("clPsNew").onclick=()=>{const k=document.querySelector(`#clList [data-cl="prest"][data-id="${CSS.escape(c.id)}"]`);if(k)k.click()}}
-function clEditar(c){clEdit=c;clPsRender(c);$("clBox").open=true;$("clTit").textContent="✏️ Editar cliente";$("clN").value=c.n;$("clN").readOnly=true;$("clN").classList.add("nlock");$("clT").value=c.tel||"";$("clC").value=c.ced||"";$("clNo").value=c.nota||"";$("clCancel").hidden=false;$("clSave").textContent="💾 Guardar cambios";setTimeout(()=>{$("clBox").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{$("clN").focus();$("clN").select()},450)},50)}
+function clEditar(c){clEdit=c;clPsRender(c);$("clBox").open=true;$("clTit").textContent="✏️ Editar cliente";$("clN").value=c.n;$("clN").readOnly=true;$("clN").classList.add("nlock");nLock("clT",String(c.tel||"").trim());$("clT").value=c.tel||"";$("clC").value=c.ced||"";$("clNo").value=c.nota||"";$("clCancel").hidden=false;$("clSave").textContent="💾 Guardar cambios";setTimeout(()=>{$("clBox").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{$("clN").focus();$("clN").select()},450)},50)}
 $("clList").addEventListener("click",e=>{const sb=e.target.closest("[data-sel]");if(sb){e.preventDefault();e.stopPropagation();const id=sb.dataset.cid,k=sb.dataset.sel;if(!k||clSelK.get(id)===k)clSelK.delete(id);else clSelK.set(id,k);clRender();return}
   const db=e.target.closest("[data-cdel]");if(db){e.preventDefault();e.stopPropagation();const c=prClientes().find(x=>x.id===db.dataset.cdel);if(!c)return;const sk=clSelK.get(c.id),x=sk?prestDe(c).map(prInfo).find(y=>y.key===sk):null;
     if(x){if(!confirm(`¿Eliminar el préstamo "${x.p.n}" de ${money(x.tot)} con sus ${(x.p.ab||[]).length} abono(s)?\n\nEl cliente y sus otros préstamos se quedan.`))return;
@@ -2020,7 +2021,7 @@ function deshacerToast(msg,fn){const o=document.getElementById("dshT");if(o)o.re
   document.body.appendChild(t);const h=setTimeout(()=>t.remove(),12000);t.querySelector("button").onclick=()=>{clearTimeout(h);t.remove();fn()}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fxcanc]");if(!b)return;const c=fxCli&&prClientes().find(x=>x.id===fxCli);if(c)cancElegir(c,b.dataset.fxcanc,fxKey)});
 $("clList").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("clc")){e.preventDefault();e.target.click()}});
-function clReset(){clEdit=null;try{$("clBox").hidden=true}catch(_){}$("clPs").hidden=true;$("clPs").innerHTML="";$("clF").reset();$("clN").readOnly=false;$("clN").classList.remove("nlock");$("clTit").textContent="➕ Nuevo cliente";$("clCancel").hidden=true;$("clSave").textContent="💾 Guardar cliente";$("clErr").hidden=true}
+function clReset(){clEdit=null;try{$("clBox").hidden=true}catch(_){}$("clPs").hidden=true;$("clPs").innerHTML="";$("clF").reset();$("clN").readOnly=false;$("clN").classList.remove("nlock");nLock("clT",false);$("clTit").textContent="➕ Nuevo cliente";$("clCancel").hidden=true;$("clSave").textContent="💾 Guardar cliente";$("clErr").hidden=true}
 $("clCancel").onclick=clReset;
 $("clF").onsubmit=e=>{e.preventDefault();const n=clEdit&&$("clN").readOnly?UP(clEdit.n):UP($("clN").value),er=m=>{$("clErr").textContent=m;$("clErr").hidden=!m};if(!n)return er("Escribe el nombre.");
   const otro=prClientes().find(x=>UP(x.n)===n&&x!==clEdit);if(otro)return er("Ya existe un cliente con ese nombre.");
