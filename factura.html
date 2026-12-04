@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
+<script>/* Siempre la versión más nueva */(function(){var P="factura.html",V="1";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&String(w)!==V&&sessionStorage.getItem("dlx-vr-"+P)!==String(w)){sessionStorage.setItem("dlx-vr-"+P,String(w));location.replace(location.pathname+"?v="+w+location.hash)}}).catch(function(){})}catch(_){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#07040F">
+<title>Factura · DALACELL</title>
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font:400 15px/1.5 Poppins,system-ui,sans-serif;color:#F1ECFF;min-height:100vh;background:radial-gradient(700px 420px at 75% 0,rgba(124,58,237,.45),transparent 70%),radial-gradient(520px 520px at -10% 80%,rgba(139,44,245,.3),transparent 60%),#07040F;background-attachment:fixed;padding:18px 14px 40px}
+.w{max-width:760px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 16px}.top svg{width:46px;height:46px}.top b{font:700 1.7rem Poppins;letter-spacing:-.02em}.top b i{font-style:normal;color:#A855F7}
+.top .t{margin-left:auto;text-align:right;font-size:.8rem;color:#CBB8F5}
+.hoja{background:#fff;color:#1A1530;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px rgba(192,132,252,.35),0 30px 60px -20px rgba(124,58,237,.6)}
+.cab{background:linear-gradient(120deg,#3B0F8C,#7C3AED 60%,#A855F7);color:#fff;padding:20px 22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.cab h1{margin:0;font:800 1.6rem Poppins;letter-spacing:.04em}.cab .num{font:600 1rem Poppins;opacity:.95}
+.est{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;font:700 .78rem Poppins;letter-spacing:.06em;background:#fff;color:#7C3AED}
+.est.pa{color:#15803D}.est.pe{color:#B45309}
+.cab .r{text-align:right;font-size:.88rem}
+.cli{padding:16px 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px;border-bottom:1px solid #EEE8FB}
+.cli span{display:block;font:600 .7rem Poppins;letter-spacing:.08em;color:#7A6E99;text-transform:uppercase}.cli b{font:600 1rem Poppins}
+.sec{padding:14px 22px}.sec h2{font:700 .95rem Poppins;margin:0 0 8px;color:#3B0F8C}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th{text-align:left;font:600 .7rem Poppins;letter-spacing:.06em;text-transform:uppercase;color:#7A6E99;padding:8px 6px;border-bottom:2px solid #EEE8FB}
+td{padding:9px 6px;border-bottom:1px solid #F2EEFB;vertical-align:top}.n{text-align:right;white-space:nowrap}
+.tot{margin:4px 22px 18px;border-radius:14px;background:#F6F2FF;padding:12px 16px}.tot div{display:flex;justify-content:space-between;padding:4px 0}.tot .s{border-top:2px solid #DCCFFB;margin-top:4px;padding-top:8px;font:800 1.15rem Poppins;color:#3B0F8C}
+.ab{color:#15803D}
+.nota{margin:0 22px 16px;padding:10px 14px;border-radius:12px;background:#FFF8E6;color:#6B4E00;font-size:.88rem}
+.pie{padding:12px 22px 18px;font-size:.8rem;color:#7A6E99;text-align:center}
+.acc{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font:600 .95rem Poppins;cursor:pointer;text-decoration:none;color:#fff;background:linear-gradient(135deg,#9333EA,#7C1DF0);box-shadow:0 10px 24px -8px rgba(147,51,234,.9)}
+.btn.g{background:#1FA855;box-shadow:none}.btn.o{background:transparent;border:1.5px solid rgba(192,132,252,.6)}
+.msg{background:rgba(20,12,44,.85);border:1px solid #3B2A6B;border-radius:16px;padding:22px;text-align:center}
+.spin{width:30px;height:30px;border-radius:50%;border:3px solid rgba(192,132,252,.3);border-top-color:#C084FC;animation:g 1s linear infinite;margin:0 auto 10px}@keyframes g{to{transform:rotate(360deg)}}
+.otra{margin-top:14px}
+.legal{text-align:center;font-size:.75rem;color:#8F82B8;margin-top:22px}.legal a{color:inherit}
+@media (max-width:560px){.cli{grid-template-columns:1fr}.cab .r{text-align:left}.hide-s{display:none}}
+@media print{body{background:#fff!important;padding:0}.top,.acc,.legal,.dlx-atras,#dlxAtras{display:none!important}.hoja{box-shadow:none;border-radius:0}.cab{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="w">
+ <div class="top"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="o" x1="0" x2="1"><stop offset="0" stop-color="#7C1DF0"/><stop offset="1" stop-color="#C084FC"/></linearGradient></defs><path d="M6 40C2 33 18 22 38 16" fill="none" stroke="url(#o)" stroke-width="4" stroke-linecap="round"/><rect x="20" y="5" width="24" height="52" rx="5" fill="none" stroke="#fff" stroke-width="3.6"/><rect x="28" y="9" width="8" height="2.5" rx="1.2" fill="#fff"/><circle cx="32" cy="51" r="1.8" fill="#fff"/><path d="M38 16c14-4 24-2 22 4-2 7-21 17-44 22" fill="none" stroke="url(#o)" stroke-width="4" stroke-linecap="round"/></svg><b>Dala<i>cell</i></b><div class="t">Su factura<br>en línea</div></div>
+ <div id="out"><div class="msg"><div class="spin"></div>Abriendo su factura…</div></div>
+ <div class="legal">© 2026 <b>Bryan Hernández Chaves</b> · DALACELL. Todos los derechos reservados. · <a href="aviso-legal.html">Aviso legal</a> · <a href="index.html">Ver la tienda</a></div>
+</div>
+<script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script>')</script>
+<script>
+(function(){
+const T=window.TIENDA||{},D=window.CLIENTES||null,MON=T.moneda||"₡",WA=String(T.whatsapp||"50670477013").replace(/\D/g,""),$=id=>document.getElementById(id);
+const money=n=>MON+Math.round(+n||0).toLocaleString("es-CR");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");if(!m)return"—";const M=["ene","feb","mar","abr","may","jun","jul","ago","set","oct","nov","dic"];return +m[3]+" "+M[+m[2]-1]+" "+m[1]};
+const norm=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const out=$("out"),msg=h=>out.innerHTML='<div class="msg">'+h+'</div>';
+async function abrir(code){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode("dalacell:"+norm(code)),"PBKDF2",false,["deriveBits"]);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(D.sal),iterations:D.iter||120000,hash:"SHA-256"},base,384));
+  const id=[...bits.slice(0,12)].map(x=>x.toString(16).padStart(2,"0")).join(""),blob=D.cuentas&&D.cuentas[id];if(!blob)return null;
+  const key=await crypto.subtle.importKey("raw",bits.slice(16,48),"AES-GCM",false,["decrypt"]);const[iv,ct]=blob.split(".");
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(iv)},key,unb64(ct))));
+}
+function hoja(c,a,num){
+  const L=a.compras||[],A=a.abonos||[],tot=L.reduce((s,x)=>s+(+x.c||1)*(+x.p||0),0),pag=A.reduce((s,x)=>s+(+x.m||0),0),sal=tot-pag;
+  const ult=[...L.map(x=>x.f),...A.map(x=>x.f)].filter(Boolean).sort().pop();
+  const est=sal<=0?'<span class="est pa">PAGADA</span>':'<span class="est pe">PENDIENTE</span>';
+  return `<div class="hoja">
+   <div class="cab"><div><h1>FACTURA</h1><div class="num">${esc(num||"")}</div>${est}</div><div class="r"><b>${esc(T.nombre||"DALACELL")}</b><br>${esc(T.telefono||"")}<br>Fecha: ${fd(ult)}</div></div>
+   <div class="cli"><div><span>Cliente</span><b>${esc(c.n||"Cliente")}</b></div><div><span>Teléfono</span><b>${esc(c.tel||"—")}</b></div></div>
+   <div class="sec"><h2>Artículos</h2><table><thead><tr><th class="hide-s">Fecha</th><th>Descripción</th><th class="n">Cant.</th><th class="n hide-s">Precio</th><th class="n">Total</th></tr></thead><tbody>
+    ${L.length?L.map(x=>{const q=+x.c||1;return`<tr><td class="hide-s">${fd(x.f)}</td><td>${esc(x.d||"Artículo")}</td><td class="n">${q}</td><td class="n hide-s">${money(x.p)}</td><td class="n"><b>${money(q*(+x.p||0))}</b></td></tr>`}).join(""):'<tr><td colspan="5">Sin artículos.</td></tr>'}
+   </tbody></table></div>
+   ${A.length?`<div class="sec"><h2>Abonos</h2><table><thead><tr><th>Fecha</th><th>Detalle</th><th class="n">Monto</th></tr></thead><tbody>${A.map(x=>`<tr><td>${fd(x.f)}</td><td>${esc(x.d||"Abono")}</td><td class="n ab"><b>− ${money(x.m)}</b></td></tr>`).join("")}</tbody></table></div>`:""}
+   <div class="tot"><div><span>Total</span><b>${money(tot)}</b></div><div><span>Abonado</span><b class="ab">− ${money(pag)}</b></div><div class="s"><span>${sal<0?"Saldo a favor":"Saldo pendiente"}</span><span>${sal<=0&&sal>-1?"Al día ✅":money(Math.abs(sal))}</span></div></div>
+   ${a.nota?`<div class="nota">💬 ${esc(a.nota)}</div>`:""}
+   <div class="pie">¡Gracias por su compra! Puede abonar por SINPE o en efectivo.</div>
+  </div>`;
+}
+async function ini(){
+  const h=decodeURIComponent(location.hash.slice(1)),[code,fn]=h.split("~");
+  if(!code||norm(code).length!==8)return msg('No encontramos la factura. Pida el enlace otra vez por WhatsApp.<div class="acc"><a class="btn g" href="https://wa.me/'+WA+'">💬 Escribir a la tienda</a></div>');
+  if(!(window.crypto&&crypto.subtle))return msg("Abra este enlace en Chrome o Safari actualizados.");
+  if(!D||!D.cuentas)return msg("La factura todavía no está lista. Intente en unos minutos.");
+  let c=null;try{c=await abrir(code)}catch(_){}
+  if(!c)return msg('Esta factura todavía no está disponible. Intente en unos minutos o escríbanos.<div class="acc"><a class="btn g" href="https://wa.me/'+WA+'">💬 Escribir a la tienda</a></div>');
+  const accs=Array.isArray(c.cuentas)&&c.cuentas.length?c.cuentas:[{fn:c.fn,nota:c.nota,compras:c.compras,abonos:c.abonos}];
+  let sel=accs.filter(a=>fn&&a.fn===fn);if(!sel.length)sel=accs;
+  out.innerHTML=sel.map(a=>hoja(c,a,a.fn)).join('<div style="height:18px"></div>')+
+   `<div class="acc"><button class="btn" type="button" id="pdf">🖨️ Descargar / Imprimir</button><a class="btn g" href="https://wa.me/${WA}?text=${encodeURIComponent("Hola DALACELL, tengo una consulta sobre mi factura "+(sel[0].fn||"")+" ("+(c.n||"")+")")}">💬 Consultar por WhatsApp</a></div>`;
+  $("pdf").onclick=()=>window.print();
+  document.title="Factura "+(sel[0].fn||"")+" · DALACELL";
+}
+ini();
+})();
+</script>
+<script src="atras.js"></script>
+</body>
+</html>

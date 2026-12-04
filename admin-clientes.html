@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="56";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="57";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -947,6 +947,7 @@ document.addEventListener("click",e=>{if(!$("layout")||$("layout").hidden||!$("e
   const x=e.target.closest("[data-fx]");if(x){const k=x.dataset.fx;if(k==="nueva")$("newC").click();else if(k==="imp")$("imp").click();else if(k==="mas")$("layout").classList.toggle("mas");else if(k==="masfilas"){fMax+=100;factLista()}return}
   const r=e.target.closest("[data-fid]");if(r){cur=DB.clientes.find(c=>c.id===r.dataset.fid);renderList();renderEditor();$("layout").classList.add("editing");window.scrollTo(0,0)}});
 document.addEventListener("click",e=>{const l=$("layout");if(l&&l.classList.contains("mas")&&!e.target.closest(".side")&&!e.target.closest('[data-fx="mas"]'))l.classList.remove("mas")});
+const NOMBRE_T=()=>(window.TIENDA&&TIENDA.nombre)||"DALACELL";
 function factTexto(c){const{t,p,s}=totals(c),hoy=fdate(today());const ls=c.compras.slice().sort((a,b)=>String(a.f).localeCompare(String(b.f)));
   let m=`🧾 *FACTURA ${fNum(c)}* · ${T.nombre||"DALACELL"}\nCliente: ${c.nc||c.n}\nFecha: ${hoy}\n\n*Artículos*\n`;
   ls.forEach(x=>{const q=+x.c||1,gi=garInfo(x);m+=`• ${fdate(x.f)} ${x.d}${q>1?" ×"+q:""} — ${money(q*(+x.p||0))}\n`});
@@ -1026,7 +1027,13 @@ function renderEditor(){
   $("ePvT").onclick=()=>{const o=document.body.classList.toggle("ocpv");try{localStorage.setItem("dalacell-ocpv",o?"1":"")}catch(_){}$("ePvT").textContent=o?"👁 Mostrar todo":"🙈 Ocultar al cliente"};
   $("eListo").onclick=()=>{toast("✅ Factura guardada");$("eBack").click()};
   $("eBack").onclick=()=>{cur=null;fQ="";fVer=false;$("layout").classList.remove("editing");renderList();renderEditor();window.scrollTo(0,0)};
-  $("fWa").onclick=()=>{let tel=String(c.tel||"").replace(/\D/g,"");if(tel.length===8)tel="506"+tel;window.open("https://wa.me/"+tel+"?text="+encodeURIComponent(factTexto(c)),"_blank","noopener")};
+  $("fWa").onclick=async()=>{let tel=String(c.tel||"").replace(/\D/g,"");if(tel.length===8)tel="506"+tel;
+    if(!c.code){c.code=newCode();await saveDraft()}
+    const w=window.open("about:blank","_blank");
+    if(window.GHPUB&&GHPUB.tok()){toast("Guardando la factura para el cliente…");try{await guardarNube(true)}catch(_){}}
+    const {s}=totals(c),num=fNum(c),url=location.origin+location.pathname.replace(/[^/]*$/,"")+"factura.html#"+encodeURIComponent(c.code)+"~"+num;
+    const txt=`Hola ${(c.n||"").split(" ")[0]}, le saluda ${NOMBRE_T()}.\nAquí puede ver su factura ${num}:\n${url}\n\n${s>0?"Saldo pendiente: "+money(s):"Su cuenta está al día. ¡Gracias!"}`;
+    const wu="https://wa.me/"+tel+"?text="+encodeURIComponent(txt);if(w)w.location.href=wu;else location.href=wu};
   $("fPdf").onclick=()=>factImprimir(c);
   E.querySelectorAll("[data-cnf]").forEach(s=>s.onchange=()=>{const x=c.compras[+s.dataset.cnf],v=s.value.trim();if(v)x.nf=v;else delete x.nf;saveDraft();toast("N° de factura guardado")});
   E.querySelectorAll("[data-cpv]").forEach(s=>s.onchange=()=>{const x=c.compras[+s.dataset.cpv];if(s.value)x.pv=s.value;else delete x.pv;saveDraft();renderEditor();toast("Proveedor guardado")});
@@ -1071,11 +1078,11 @@ async function armarClientes(prog){
     for(const lista of grupos.values()){
       i++;prog(`Protegiendo cuenta ${i} de ${grupos.size}…`);
       const k=await clientKey(lista[0].code,DB.sal);
-      const acc=lista.map(c=>({t:(c.compras[0]&&c.compras[0].d&&c.compras[0].d!=="Compra"&&c.compras.length===1)?c.compras[0].d:"",nota:c.nota||"",compras:c.compras.map(x=>({f:x.f,d:x.d,c:x.c,p:x.p})),abonos:c.abonos.map(x=>({f:x.f,m:x.m,d:x.d}))}));
+      const acc=lista.map(c=>({fn:fNum(c),t:(c.compras[0]&&c.compras[0].d&&c.compras[0].d!=="Compra"&&c.compras.length===1)?c.compras[0].d:"",nota:c.nota||"",compras:c.compras.map(x=>({f:x.f,d:x.d,c:x.c,p:x.p})),abonos:c.abonos.map(x=>({f:x.f,m:x.m,d:x.d}))}));
       const nombre=((lista.find(c=>String(c.nc||"").trim())||{}).nc)||"";
       const telsG=lista.map(c=>c.tel).filter(Boolean).join(" / ");
       const ped=(DB.pedidos||[]).filter(p=>(p.code&&norm(p.code)===norm(lista[0].code))||(p.tel&&telsG&&mismoTel(telsG,p.tel))).map(p=>({num:p.num,f:p.f,d:p.d,est:p.est,fe:p.fe||"",fc:p.fc||""}));
-      const pay=lista.length===1?{n:nombre,nota:acc[0].nota,compras:acc[0].compras,abonos:acc[0].abonos,act}:{n:nombre,cuentas:acc,act};if(ped.length)pay.ped=ped;
+      const pay=lista.length===1?{n:nombre,fn:acc[0].fn,nota:acc[0].nota,compras:acc[0].compras,abonos:acc[0].abonos,act}:{n:nombre,cuentas:acc,act};if(ped.length)pay.ped=ped;
       const t1=tels8(telsG)[0];if(t1)pay.tel=t1.slice(0,4)+"-"+t1.slice(4);
       cuentas[k.id]=await aesEnc(k.key,pay);
     }
