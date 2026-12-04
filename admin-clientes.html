@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="46";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="47";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -82,6 +82,16 @@ body:not(.locked) .gate{display:none}
 .empty{text-align:center;color:var(--muted);padding:40px 16px}
 .empty h2{color:var(--ink);font-size:1.3rem;margin-bottom:8px}
 .editor{display:flex;flex-direction:column;gap:16px}
+#layout.fact{display:block}#layout.fact .side{display:none}#layout.fact .editor{display:flex!important}
+#layout.fact.mas .side{display:flex;position:fixed;top:0;right:0;bottom:0;width:min(360px,92vw);max-height:none;z-index:9000;background:var(--surface);padding:16px;overflow:auto;box-shadow:-20px 0 50px rgba(0,0,0,.25)}
+.fh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fk{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.fk div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.fk small{color:var(--muted);font-weight:600}.fk b{display:block;font:800 1.35rem var(--display);margin-top:4px}.fk .r b{color:#C2361F}.fk .v b{color:#147A3E}
+.ftb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px}.ftb input{flex:1 1 260px;min-width:0}.fchips{display:flex;gap:6px;flex-wrap:wrap}.fchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:600 .88rem Inter,system-ui;cursor:pointer}.fchips button[aria-pressed="true"]{background:#141A24;color:#fff;border-color:#141A24}
+.fwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}.ftbl{width:100%;border-collapse:collapse;min-width:760px}.ftbl th{background:#F5F7FA;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)}.ftbl td{padding:10px 12px;border-bottom:1px solid #EEF1F5;vertical-align:middle}.ftbl .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.ftbl tbody tr[data-fid]{cursor:pointer}.ftbl tbody tr[data-fid]:hover td{background:#F3F7FD}
+.ftbl.fcmp{min-width:860px}.ftbl.fcmp input.cd{width:100%;min-width:140px}.fsel{padding:6px 8px;border:1.5px solid var(--line);border-radius:9px;font:inherit;font-size:.88rem;max-width:170px}.fsm{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
+.fe{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700}.fe.pe{background:#FFF4D6;color:#7A5A00}.fe.pa{background:#DCF5E3;color:#146C2E}.fe.at{background:#FDE7E4;color:#A3261A}.fe.vac{background:#EEF1F5;color:#5B6576}
+.mono{font-family:ui-monospace,Menlo,monospace;color:var(--muted);font-size:.82rem}.finvh{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid #0A47A8;padding-bottom:12px}.fttl{font:800 1.5rem var(--display);color:#0A47A8;letter-spacing:.03em}
+.facc{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.facc summary{cursor:pointer;font-weight:700}
+@media(max-width:860px){#layout.fact:not(.editing) .editor{display:flex!important}}
 .ehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .ehead h2{font-size:1.4rem;overflow-wrap:anywhere}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
@@ -491,7 +501,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
     </div>
    </div></div>
    <div class="wrap tabrow">
-    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="admin.html">📦 Productos</a><a href="admin.html#inventario">🗃️ Inventario</a><a href="#clientes" id="tabCli" aria-current="page">👥 Clientes</a><a href="#pagos" id="tabPag">💰 Pagos</a><a href="#cobros" id="tabCob">📒 Cobros</a><a href="#pedidos" id="tabPed">🛒 Pedidos</a><a href="#claves" id="tabClv" hidden>🔐 Claves</a></nav>
+    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="admin.html">📦 Productos</a><a href="admin.html#inventario">🗃️ Inventario</a><a href="#clientes" id="tabCli" aria-current="page">🧾 Facturación</a><a href="#pagos" id="tabPag">💰 Pagos</a><a href="#cobros" id="tabCob">📒 Cobros</a><a href="#pedidos" id="tabPed">🛒 Pedidos</a><a href="#claves" id="tabClv" hidden>🔐 Claves</a></nav>
    </div>
    <div class="wrap actrow">
     <button class="btn act" id="abn">💰 Abonos recibidos</button>
@@ -503,7 +513,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
    </div>
   </div>
 
-  <div class="wrap layout" id="layout">
+  <div class="wrap layout fact" id="layout">
     <aside class="panel side">
       <form class="pend" id="pend" hidden autocomplete="off">
         <b id="pendTit">📥 Tus cuentas del Excel están listas</b>
@@ -903,17 +913,64 @@ $("rows").onclick=e=>{const b=e.target.closest(".row");if(!b)return;cur=DB.clien
 $("q").oninput=$("fil").onchange=renderList;
 $("newC").onclick=()=>{const c={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n:"",nc:"",tel:"",code:newCode(),nota:"",compras:[],abonos:[],creado:today()};DB.clientes.push(c);cur=c;saveDraft();renderList();renderEditor();$("layout").classList.add("editing");window.scrollTo(0,0);setTimeout(()=>$("eN")&&$("eN").focus(),30)};
 
+// --- 🧾 Facturación: lista tipo factura, proveedor y garantía por artículo
+const PV_BASE=[["WALMART", "PAGINA www.walmart.co.cr"], ["INTELEC", "PAGINA www.intelec.co.cr"], ["GOLLO", "PAGINA www.gollo.com"], ["ADN", "PAGINA www.adntienda.com"], ["MONGE", "PAGINA www.tiendamonge.com"], ["JAVIER", "6121-5622"], ["JULY", "7229-0486"], ["NEOS", "8728-5353"], ["MUNDO CELULAR", "6035-8829"], ["TULIO", "7184-5500"], ["ABRAHAM", "6400-4484"], ["CARLOS MENDIETA", "7221-1335"], ["DORA", "7029-3266"], ["IMPOCOL CHATA", "6118-8769"], ["IMPOCOL ROPA DEPORTIVA", "6327-6500"], ["IMPOCOL RELOJES Y CADENAS", "6195-1791"], ["COMPU BEST COMPUTER", "PAGINA www.bestcomputersa.com"], ["UNIMAR", "PAGINA www.unimart.com"], ["PASIFICO", "PAGINA www.pacifiko.cr"], ["EXTREMETECHCR", "PAGINA www.extremetechcr.com"], ["INNOVACELL", "PAGINA innovacellcr.com"], ["TECHZILLA", "PAGINA www.techzilla.cr"], ["VERDUGO", "PAGINA www.verdugotienda.com"], ["PLANET", "PAGINA planetgroupcr.com"], ["KTL MARCE", "7025-6213"], ["VORTEX VENTAS DE CELULARES SMALL", "6072-4638"], ["CUÑADO DE JANK V", "7260-3921"], ["GAEL CORDERO", "6046-5396"], ["IRVIN CONTROLES Y CELULARES", "6066-1068"], ["CHINO DE GUADALUPE", ""], ["FUNKIS", "6310-1386"]];
+const fPVs=()=>{let l=[];try{l=JSON.parse(localStorage.getItem("dalacell-proveedores")||"[]")||[]}catch(_){}const m=new Map();l.forEach(p=>{if(p&&p.n)m.set(String(p.n).toUpperCase(),p)});PV_BASE.forEach(([n,t])=>{if(!m.has(n))m.set(n,{n,tel:/^\d/.test(String(t).replace(/^PAGINA\s*/i,""))?t:"",web:/www\./i.test(t)?t.replace(/^PAGINA\s*/i,""):""})});return[...m.values()].sort((a,b)=>a.n.localeCompare(b.n,"es"))};
+const fPvTel=n=>{const p=fPVs().find(x=>x.n.toUpperCase()===String(n||"").toUpperCase());return p?(p.tel||p.web||""):""};
+const GAR=[[0,"Sin garantía"],[8,"8 días"],[15,"15 días"],[30,"1 mes"],[90,"3 meses"],[180,"6 meses"],[365,"1 año"]];
+const garNom=g=>(GAR.find(x=>x[0]===+g)||[0,(+g?g+" días":"Sin garantía")])[1];
+function garInfo(x){const g=+x.g||0;if(!g||!x.f)return null;const ini=new Date(x.f+"T12:00:00"),fin=new Date(ini.getTime()+g*864e5),hoy=new Date(today()+"T12:00:00"),d=Math.round((fin-hoy)/864e5);
+  const dd=fin.toLocaleDateString("es-CR",{day:"2-digit",month:"2-digit",year:"numeric"});return{g,fin:dd,d,ok:d>=0}}
+function garHTML(x){const i=garInfo(x);if(!i)return'<span class="muted" style="font-size:.8rem">Sin garantía</span>';
+  return i.ok?`<span class="fe pa">✓ ${garNom(i.g)}</span><small class="fsm">${i.d===0?"vence hoy":"quedan "+i.d+" día"+(i.d===1?"":"s")} · hasta ${i.fin}</small>`:`<span class="fe at">✗ Vencida</span><small class="fsm">hace ${-i.d} día${i.d===-1?"":"s"} · ${i.fin}</small>`}
+const fNum=c=>"F-"+String(DB.clientes.indexOf(c)+1).padStart(4,"0");
+let fFil="saldo",fQ="",fMax=100;
+function fUlt(c){const a=[...c.compras,...c.abonos].map(x=>x.f).filter(Boolean).sort();return a.at(-1)||""}
+function fEstado(c){const{t,s}=totals(c);if(s<=0)return t>0?"pa":"vac";const u=[...c.abonos].map(x=>x.f).filter(Boolean).sort().at(-1)||[...c.compras].map(x=>x.f).filter(Boolean).sort().at(-1)||"";if(u){const dias=(new Date(today())-new Date(u))/864e5;if(dias>30)return"at"}return"pe"}
+const FEN={pa:"Pagada",pe:"Pendiente",at:"Atrasada",vac:"Sin compras"};
+function factLista(){const E=$("editor"),all=DB.clientes;let fac=0,cob=0,por=0,atr=0;all.forEach(c=>{const{t,p,s}=totals(c);fac+=t;cob+=p;por+=Math.max(0,s);if(fEstado(c)==="at")atr++});
+  const q=fQ.toLowerCase();const l=all.filter(c=>{const e=fEstado(c);if(fFil==="saldo"&&!(e==="pe"||e==="at"))return false;if(fFil==="at"&&e!=="at")return false;if(fFil==="pa"&&e!=="pa")return false;
+    return!q||[c.n,c.nc,c.tel,c.code,fNum(c)].join(" ").toLowerCase().includes(q)}).sort((a,b)=>totals(b).s-totals(a).s||String(a.n).localeCompare(String(b.n),"es"));
+  E.innerHTML=`<div class="fh"><h2 class="ptit" style="margin:0;flex:1">Facturación</h2><button class="btn ghost" type="button" data-fx="imp">📥 Importar</button><button class="btn ghost" type="button" data-fx="mas">⋯ Más</button><button class="btn main" type="button" data-fx="nueva">+ Nueva factura</button></div>
+   <div class="fk"><div><small>Facturado</small><b>${money(fac)}</b></div><div class="v"><small>Cobrado</small><b>${money(cob)}</b></div><div class="r"><small>Por cobrar</small><b>${money(por)}</b></div><div><small>Cuentas</small><b>${all.length} · ${atr} atrasada${atr===1?"":"s"}</b></div></div>
+   <div class="ftb"><input id="fQ" type="search" placeholder="Buscar por cliente, teléfono o número de factura" value="${esc(fQ)}" autocomplete="off"><div class="fchips">${[["saldo","Con saldo"],["at","Atrasadas"],["pa","Pagadas"],["todas","Todas"]].map(([k,v])=>`<button type="button" data-ff="${k}" aria-pressed="${fFil===k}">${v}</button>`).join("")}</div></div>
+   <div class="fwrap"><table class="ftbl"><thead><tr><th>N° factura</th><th>Cliente</th><th>Teléfono</th><th>Última fecha</th><th class="n">Total</th><th class="n">Abonado</th><th class="n">Saldo</th><th>Estado</th><th></th></tr></thead><tbody>
+   ${l.slice(0,fMax).map(c=>{const{t,p,s}=totals(c),e=fEstado(c),tl=tels8(c.tel)[0];return`<tr data-fid="${c.id}"><td class="mono">${fNum(c)}</td><td><b>${esc(c.n||"Sin nombre")}</b></td><td>${tl?tl.slice(0,4)+"-"+tl.slice(4):"—"}</td><td>${fUlt(c)?fdate(fUlt(c)):"—"}</td><td class="n">${money(t)}</td><td class="n">${money(p)}</td><td class="n"><b>${money(Math.max(0,s))}</b></td><td><span class="fe ${e}">${FEN[e]}</span></td><td><button type="button" class="btn ghost small">Ver</button></td></tr>`}).join("")||`<tr><td colspan="9" class="muted" style="text-align:center;padding:24px">No hay facturas en esta lista.</td></tr>`}
+   </tbody></table></div>${l.length>fMax?`<p style="text-align:center"><button type="button" class="btn ghost" data-fx="masfilas">Ver ${Math.min(100,l.length-fMax)} más (de ${l.length})</button></p>`:""}`;
+  const qi=$("fQ");if(qi){qi.oninput=()=>{fQ=qi.value;fMax=100;const p=qi.selectionStart;factLista();const n=$("fQ");n.focus();n.setSelectionRange(p,p)}}}
+document.addEventListener("click",e=>{if(!$("layout")||$("layout").hidden||!$("editor").contains(e.target))return;
+  const f=e.target.closest("[data-ff]");if(f){fFil=f.dataset.ff;fMax=100;factLista();return}
+  const x=e.target.closest("[data-fx]");if(x){const k=x.dataset.fx;if(k==="nueva")$("newC").click();else if(k==="imp")$("imp").click();else if(k==="mas")$("layout").classList.toggle("mas");else if(k==="masfilas"){fMax+=100;factLista()}return}
+  const r=e.target.closest("[data-fid]");if(r){cur=DB.clientes.find(c=>c.id===r.dataset.fid);renderList();renderEditor();$("layout").classList.add("editing");window.scrollTo(0,0)}});
+document.addEventListener("click",e=>{const l=$("layout");if(l&&l.classList.contains("mas")&&!e.target.closest(".side")&&!e.target.closest('[data-fx="mas"]'))l.classList.remove("mas")});
+function factTexto(c){const{t,p,s}=totals(c),hoy=fdate(today());const ls=c.compras.slice().sort((a,b)=>String(a.f).localeCompare(String(b.f)));
+  let m=`🧾 *FACTURA ${fNum(c)}* · ${T.nombre||"DALACELL"}\nCliente: ${c.nc||c.n}\nFecha: ${hoy}\n\n*Artículos*\n`;
+  ls.forEach(x=>{const q=+x.c||1,gi=garInfo(x);m+=`• ${fdate(x.f)} ${x.d}${q>1?" ×"+q:""} — ${money(q*(+x.p||0))}${gi?(gi.ok?` (garantía hasta ${gi.fin})`:" (garantía vencida)"):""}\n`});
+  if(c.abonos.length){m+=`\n*Abonos*\n`;c.abonos.slice().sort((a,b)=>String(a.f).localeCompare(String(b.f))).forEach(x=>{m+=`• ${fdate(x.f)} ${money(x.m)}${x.fp?" ("+x.fp+")":""}\n`})}
+  m+=`\nTotal: ${money(t)}\nAbonado: ${money(p)}\n*Saldo: ${money(Math.max(0,s))}*\n\nGracias por su compra.`;return m}
+function factImprimir(c){const{t,p,s}=totals(c);const w=window.open("","_blank");if(!w){toast("Permita ventanas emergentes para imprimir");return}
+  const ls=c.compras.slice().sort((a,b)=>String(a.f).localeCompare(String(b.f))),ab=c.abonos.slice().sort((a,b)=>String(a.f).localeCompare(String(b.f)));
+  const gtxt=x=>{const i=garInfo(x);return i?(i.ok?`${garNom(i.g)} · hasta ${i.fin}`:`Vencida (${i.fin})`):"—"};
+  w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Factura ${fNum(c)} · ${esc(c.nc||c.n)}</title><style>body{font:14px/1.45 Arial,sans-serif;color:#141A24;max-width:780px;margin:24px auto;padding:0 20px}h1{margin:0;color:#0A47A8;font-size:26px}.hd{display:flex;justify-content:space-between;border-bottom:2px solid #0A47A8;padding-bottom:12px}table{width:100%;border-collapse:collapse;margin-top:6px}th,td{border-bottom:1px solid #E3E8F0;padding:7px 8px;text-align:left}th{background:#F3F6FA;font-size:12px;text-transform:uppercase}.n{text-align:right;white-space:nowrap}h3{color:#0A47A8;font-size:13px;text-transform:uppercase;margin:18px 0 4px}.tot{margin-left:auto;width:280px;margin-top:12px}.tot div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #EEF1F5}.s{font-size:19px;font-weight:700;color:#C2361F}.pie{margin-top:24px;color:#5B6576;font-size:12px;text-align:center}</style></head><body>
+   <div class="hd"><div><b style="font-size:20px">${esc(T.nombre||"DALACELL")}</b><br><span style="color:#5B6576">tiendadalacell.github.io</span></div><div style="text-align:right"><h1>FACTURA</h1>N° ${fNum(c)}<br>Fecha: ${fdate(today())}</div></div>
+   <p><b>Cliente:</b> ${esc(c.nc||c.n)}${tels8(c.tel)[0]?" · WhatsApp "+tels8(c.tel)[0]:""}</p>
+   <h3>Artículos</h3><table><tr><th>Fecha</th><th>Descripción</th><th>Garantía</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Total</th></tr>${ls.map(x=>{const q=+x.c||1;return`<tr><td>${fdate(x.f)}</td><td>${esc(x.d)}</td><td>${gtxt(x)}</td><td class="n">${q}</td><td class="n">${money(x.p)}</td><td class="n">${money(q*(+x.p||0))}</td></tr>`}).join("")}</table>
+   ${ab.length?`<h3>Abonos</h3><table><tr><th>Fecha</th><th>Forma de pago</th><th class="n">Monto</th></tr>${ab.map(x=>`<tr><td>${fdate(x.f)}</td><td>${esc(x.fp||"—")}</td><td class="n">${money(x.m)}</td></tr>`).join("")}</table>`:""}
+   <div class="tot"><div><span>Total facturado</span><b>${money(t)}</b></div><div><span>Abonado</span><b>− ${money(p)}</b></div><div class="s"><span>Saldo</span><span>${money(Math.max(0,s))}</span></div></div>
+   <p class="pie">Gracias por su compra · © ${new Date().getFullYear()} Bryan Hernández Chaves · DALACELL</p><script>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.close()}
+
 // --- Editor
 const prodNames=()=>{const o=[];(window.CATALOGO||[]).forEach(g=>(g.items||[]).forEach(i=>o.push(i)));return o};
 function renderEditor(){
   const E=$("editor");
-  if(!cur){E.innerHTML=DB.clientes.length?`<div class="empty"><h2>Elige un cliente</h2><p>Toca un cliente de la lista para ver y anotar sus compras y abonos.</p></div>`:`<div class="empty"><h2>Agrega tu primer cliente</h2><p>Toca <b>+ Nuevo cliente</b>. Le anotas lo que compra y lo que abona, y le mandas su código por WhatsApp para que vea su saldo.</p></div>`;return}
+  if(!cur){factLista();return}
   const c=cur,{t,p,s}=totals(c);
   const byDate=(a,b)=>String(b.f).localeCompare(String(a.f));
   const compras=c.compras.map((x,i)=>({x,i})).sort((a,b)=>byDate(a.x,b.x)), abonos=c.abonos.map((x,i)=>({x,i})).sort((a,b)=>byDate(a.x,b.x));
   E.innerHTML=`
-  <div class="ehead"><button class="btn ghost small back" id="eBack">← Lista</button><h2>${esc(c.n||"Cliente nuevo")}</h2>
-    <a class="btn ghost small" href="${SITE}/acceder.html" target="_blank" rel="noopener" title="Página donde el cliente entra a su cuenta">👁 Página del cliente</a></div>
+  <div class="ehead"><button class="btn ghost small back" id="eBack" style="display:inline-flex">← Facturas</button><h2>${esc(c.n||"Cliente nuevo")}</h2>
+    <button class="btn ok small" type="button" id="fWa">📲 Enviar factura</button><button class="btn ghost small" type="button" id="fPdf">🖨️ PDF</button></div>
+  <div class="finvh"><div style="display:flex;gap:12px;align-items:center"><span class="logo" style="background:#0A47A8;color:#fff">D</span><div><b style="font:800 1.1rem var(--display)">${esc(T.nombre||"DALACELL")}</b><div class="muted" style="font-size:.85rem">Facturación</div></div></div><div style="text-align:right"><div class="fttl">FACTURA</div><div class="mono">N° ${fNum(c)}</div><span class="fe ${fEstado(c)}">${FEN[fEstado(c)]}${s>0?" · "+money(s):""}</span></div></div>
   <div class="grid2">
     <div><label for="eN">Nombre (solo tú lo ves)</label><input id="eN" value="${esc(c.n)}" placeholder="Ej. Ana López"></div>
     <div><label for="eNC">Nombre visible (opcional)</label><input id="eNC" value="${esc(c.nc)}" placeholder="Ej. Ana"></div>
@@ -921,13 +978,13 @@ function renderEditor(){
   </div>
   ${c.ref?`<p class="ref">📄 Del Excel: ${esc(c.ref)}</p>`:""}
   ${c.reg?`<p class="ref" style="border-style:solid">✅ <b>Registro aceptado</b> el ${fLarga(c.reg.f)} · Cédula: <b>${esc(c.reg.ced||"—")}</b> · Correo: <b>${esc(c.reg.mail||"—")}</b> ${c.reg.edad?` · Edad: <b>${esc(c.reg.edad)}</b>`:""} · Crédito: ${c.reg.cred?"sí":"no"}${c.reg.cred?` · Foto de cédula: ${c.reg.foto?"✅ recibida":"⚠ pendiente"}`:""}${c.reg.dir?`<br>📍 ${esc(c.reg.dir)}`:""}<br>Consentimiento: ${c.reg.cons?"✅ "+esc(c.reg.cons):"⚠ no aceptado"}</p>`:""}
-  <div><label>Código para que vea su cuenta</label>
+  <details class="facc"><summary>🔑 Acceso del cliente (código)</summary>  <div><label>Código para que vea su cuenta</label>
     <div class="codebox"><code>${c.code}</code>
       <button class="btn small" id="eCopy">📋 Copiar</button>
       <button class="btn ok small" id="eSend">Enviar por WhatsApp</button>
       <button class="btn ghost small" id="eNew">Cambiar código</button></div>
     ${compartidas(c)>1?`<p class="link" style="margin-top:8px">🔗 Este código está ligado a <b>${compartidas(c)} cuentas</b>. El cliente las ve todas juntas.</p>`:""}
-    <p class="muted" style="margin-top:6px">Solo quien tenga este código ve la cuenta. Si el cliente lo pierde o se lo pasa a otra persona, toca <b>Cambiar código</b> y publica.</p></div>
+    <p class="muted" style="margin-top:6px">Solo quien tenga este código ve la cuenta. Si el cliente lo pierde o se lo pasa a otra persona, toca <b>Cambiar código</b> y publica.</p></div></details>
   <div class="kpis">
     <div class="kpi"><span>Compras</span><b>${money(t)}</b></div>
     <div class="kpi"><span>Abonado</span><b>${money(p)}</b></div>
@@ -935,13 +992,15 @@ function renderEditor(){
   </div>
   <div>
     <h3>Productos comprados <small>${c.compras.length||""}</small></h3>
-    <div class="lines">${compras.length?compras.map(({x,i})=>{const q=+x.c||1;return`<div class="ln"><span class="d">${fdate(x.f)}</span><span><input class="cd" data-ci="${i}" value="${esc(x.d)}" aria-label="Descripción que ve el cliente">${q>1?`<span class="priv">${q} × ${money(x.p)}</span>`:""}${x.ni?`<span class="priv">🔒 ${esc(x.ni)}</span>`:""}</span><span class="p">${money(q*(+x.p||0))}</span><button class="x" data-del="compras" data-i="${i}" aria-label="Borrar compra">×</button></div>`}).join(""):`<div class="none">Sin compras todavía.</div>`}</div>
+    <div class="fwrap"><table class="ftbl fcmp"><thead><tr><th>Fecha</th><th>Descripción</th><th>Proveedor <small style="text-transform:none;font-weight:500">(no lo ve el cliente)</small></th><th>Garantía</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Total</th><th></th></tr></thead><tbody>${compras.length?compras.map(({x,i})=>{const q=+x.c||1;return`<tr><td>${fdate(x.f)}</td><td><input class="cd" data-ci="${i}" value="${esc(x.d)}" aria-label="Descripción que ve el cliente">${x.ni?`<span class="priv">🔒 ${esc(x.ni)}</span>`:""}</td><td><select class="fsel" data-cpv="${i}"><option value="">—</option>${fPVs().map(p=>`<option ${String(x.pv||"").toUpperCase()===p.n.toUpperCase()?"selected":""}>${esc(p.n)}</option>`).join("")}${x.pv&&!fPVs().some(p=>p.n.toUpperCase()===String(x.pv).toUpperCase())?`<option selected>${esc(x.pv)}</option>`:""}</select>${x.pv&&fPvTel(x.pv)?`<small class="fsm mono">${esc(fPvTel(x.pv))}</small>`:""}</td><td><select class="fsel" data-cg="${i}">${GAR.map(([v,n])=>`<option value="${v}" ${(+x.g||0)===v?"selected":""}>${n}</option>`).join("")}</select>${garInfo(x)?garHTML(x):""}</td><td class="n">${q}</td><td class="n">${money(x.p)}</td><td class="n"><b>${money(q*(+x.p||0))}</b></td><td><button class="x" data-del="compras" data-i="${i}" aria-label="Borrar compra">×</button></td></tr>`}).join(""):`<tr><td colspan="8" class="none">Sin compras todavía.</td></tr>`}</tbody></table></div>
     <form class="add" id="fC">
       <div><label for="cF">Fecha</label><input id="cF" type="date" value="${today()}" required></div>
       <div class="wide"><label for="cD">Producto</label><input id="cD" list="prods" placeholder="Escribe o elige del catálogo" required></div>
       <div><label for="cQ">Cant.</label><input id="cQ" type="number" min="1" step="1" value="1" required></div>
       <div><label for="cP">Precio c/u (${MON})</label><input id="cP" type="number" min="0" step="1" inputmode="numeric" required></div>
-      <button class="btn main">Agregar compra</button>
+      <div><label for="cPv">Proveedor</label><div style="display:flex;gap:4px"><select id="cPv" style="flex:1;min-width:0"><option value="">—</option>${fPVs().map(p=>`<option>${esc(p.n)}</option>`).join("")}</select><button type="button" class="btn ghost small" id="cPvN" title="Agregar proveedor">+ nuevo</button></div></div>
+      <div><label for="cG">Garantía</label><select id="cG">${GAR.map(([v,n])=>`<option value="${v}">${n}</option>`).join("")}</select></div>
+      <button class="btn main">Agregar artículo</button>
     </form>
   </div>
   <div>
@@ -959,7 +1018,14 @@ function renderEditor(){
   <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="eOtra">➕ Nueva cuenta para este cliente</button><button class="btn danger" id="eDel">Borrar este cliente</button></div>
   <datalist id="prods">${prodNames().map(i=>`<option value="${esc(i.n)}">`).join("")}</datalist>`;
 
-  $("eBack").onclick=()=>{$("layout").classList.remove("editing");window.scrollTo(0,0)};
+  $("eBack").onclick=()=>{cur=null;$("layout").classList.remove("editing");renderList();renderEditor();window.scrollTo(0,0)};
+  $("fWa").onclick=()=>{let tel=String(c.tel||"").replace(/\D/g,"");if(tel.length===8)tel="506"+tel;window.open("https://wa.me/"+tel+"?text="+encodeURIComponent(factTexto(c)),"_blank","noopener")};
+  $("fPdf").onclick=()=>factImprimir(c);
+  E.querySelectorAll("[data-cpv]").forEach(s=>s.onchange=()=>{const x=c.compras[+s.dataset.cpv];if(s.value)x.pv=s.value;else delete x.pv;saveDraft();renderEditor();toast("Proveedor guardado")});
+  E.querySelectorAll("[data-cg]").forEach(s=>s.onchange=()=>{const x=c.compras[+s.dataset.cg];if(+s.value)x.g=+s.value;else delete x.g;saveDraft();renderEditor();toast("Garantía guardada")});
+  $("cPvN").onclick=()=>{const n=(prompt("Nombre del proveedor nuevo:")||"").trim().toUpperCase();if(!n)return;const tel=(prompt("Teléfono o página del proveedor (opcional):")||"").trim();
+    let l=[];try{l=JSON.parse(localStorage.getItem("dalacell-proveedores")||"[]")||[]}catch(_){}if(!l.some(p=>String(p.n).toUpperCase()===n)){l.push({n,tel:/www|\./.test(tel)&&!/^\d/.test(tel)?"":tel,web:/www|\./.test(tel)&&!/^\d/.test(tel)?tel:""});try{localStorage.setItem("dalacell-proveedores",JSON.stringify(l))}catch(_){}}
+    const s=$("cPv");s.insertAdjacentHTML("beforeend",`<option>${esc(n)}</option>`);s.value=n;toast("Proveedor agregado")};
   $("eN").oninput=e=>{c.n=e.target.value;E.querySelector(".ehead h2").textContent=c.n||"Cliente nuevo";renderList();saveDraft()};
   $("eNC").oninput=e=>{c.nc=e.target.value;renderList();saveDraft()};
   $("eT").oninput=e=>{c.tel=e.target.value;renderList();saveDraft()};
@@ -978,7 +1044,7 @@ function renderEditor(){
   $("eDel").onclick=e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Seguro? Toca otra vez para borrar";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Borrar este cliente"}},3500);return}
     DB.clientes=DB.clientes.filter(x=>x!==c);cur=null;saveDraft();renderList();renderEditor();$("layout").classList.remove("editing");toast("Cliente borrado")};
   $("cD").oninput=e=>{const m=prodNames().find(i=>i.n===e.target.value);if(m&&!$("cP").value)$("cP").value=m.p};
-  $("fC").onsubmit=e=>{e.preventDefault();c.compras.push({f:$("cF").value,d:$("cD").value.trim(),c:Math.max(1,parseInt($("cQ").value)||1),p:Math.max(0,Math.round(+$("cP").value||0))});saveDraft();renderList();renderEditor();toast("Compra agregada")};
+  $("fC").onsubmit=e=>{e.preventDefault();const nv={f:$("cF").value,d:$("cD").value.trim(),c:Math.max(1,parseInt($("cQ").value)||1),p:Math.max(0,Math.round(+$("cP").value||0))};if($("cPv").value)nv.pv=$("cPv").value;if(+$("cG").value)nv.g=+$("cG").value;c.compras.push(nv);saveDraft();renderList();renderEditor();toast("Compra agregada")};
   $("fA").onsubmit=e=>{e.preventDefault();if($("aF").value>today()){toast("La fecha del abono no puede ser del futuro");return}c.abonos.push({f:$("aF").value,m:Math.round(+$("aM").value||0),d:$("aD").value.trim(),fp:fpSel});saveDraft();renderList();renderEditor();toast("Abono registrado")};
   E.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(!b.dataset.armed){b.dataset.armed=1;b.textContent="✓";b.style.background="var(--sale)";b.style.color="#fff";b.title="Toca otra vez para borrar";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="×";b.style.background=b.style.color=""}},2500);return}
     c[b.dataset.del].splice(+b.dataset.i,1);saveDraft();renderList();renderEditor()});
