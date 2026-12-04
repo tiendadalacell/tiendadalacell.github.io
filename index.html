@@ -2,7 +2,7 @@
 <!-- © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados. Prohibida su copia, reproducción, distribución o modificación sin autorización escrita del titular. -->
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="index.html",V="18";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="index.html",V="19";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DALACELL</title>
@@ -419,12 +419,12 @@ footer a{color:var(--muted)}
 })();
 </script>
 <script>
-const H=[["Domingo",11,16],["Lunes",8,16],["Martes",8,16],["Miércoles",8,16],["Jueves",8,16],["Viernes",8,16],["Sábado",8,16]];
+const H=[["Domingo",0,0],["Lunes",8,16],["Martes",8,16],["Miércoles",8,16],["Jueves",8,16],["Viernes",8,16],["Sábado",8,16]];
 const h12=n=>`${n%12||12}:00 ${n<12?"a. m.":"p. m."}`;
 // hora de Costa Rica, sin importar la hora del aparato
 const cr=(()=>{try{const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Costa_Rica",weekday:"short",hour:"numeric",hour12:false}).formatToParts(new Date());const w=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.find(x=>x.type==="weekday").value);return{dia:w,hora:+p.find(x=>x.type==="hour").value%24}}catch(_){const d=new Date(Date.now()-6*3600e3);return{dia:d.getUTCDay(),hora:d.getUTCHours()}}})();
 const d=new Date(), today=cr.dia;
-document.getElementById("hours").innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="row${i===today?" today":""}"><span>${H[i][0]}${i===today?" (hoy)":""}</span><span>${h12(H[i][1])} – ${h12(H[i][2])}</span></div>`).join("");
+document.getElementById("hours").innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="row${i===today?" today":""}"><span>${H[i][0]}${i===today?" (hoy)":""}</span><span>${H[i][2]?`${h12(H[i][1])} – ${h12(H[i][2])}`:"Cerrado"}</span></div>`).join("");
 const now=cr.hora, abierto=now>=H[today][1]&&now<H[today][2];
 document.getElementById("openNow").innerHTML=`<i></i>${abierto?"Abierto ahora":"Cerrado en este momento"} <small style="font-weight:500;opacity:.8">(hora de Costa Rica)</small>`;document.getElementById("openNow").classList.toggle("cerrado",!abierto);
 document.getElementById("liveTxt").textContent=abierto?"Abierto ahora":"Pide por WhatsApp";
