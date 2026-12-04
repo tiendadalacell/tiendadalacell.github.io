@@ -1,9 +1,9 @@
 {
- "v": "2026-12-04T15:00:14.655Z",
- "notas": "Nombres bloqueados con llave para desbloquear",
+ "v": "2026-12-04T15:04:07.557Z",
+ "notas": "Teléfonos bloqueados con llave",
  "paginas": {
   "acceder.html": "19",
-  "admin-clientes.html": "58",
+  "admin-clientes.html": "59",
   "admin.html": "40",
   "app.html": "26",
   "aprobar.html": "4",
