@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="acceder.html",V="15";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="acceder.html",V="16";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi cuenta · DALACELL</title>
 <link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#0B3E86"><link rel="manifest" href="manifest.webmanifest">
@@ -125,6 +125,7 @@ input:focus{border-color:#5FD0FF;box-shadow:0 0 0 3px rgba(95,208,255,.22)}
   var C=window.SUPA||{},T=window.TIENDA||{},wa=String(T.whatsapp||"50670477013").replace(/\D/g,"");
   $("oWa").href=$("yoWa").href="https://wa.me/"+wa+"?text="+encodeURIComponent("Hola, necesito ayuda con mi cuenta de la tienda.");
   function ver(id){["vEntrar","vOlv","vNueva","vYo"].forEach(function(k){$(k).hidden=k!==id});scrollTo(0,0)}
+  if(/olvido/.test(location.hash))setTimeout(function(){ver("vOlv");var e=/olvido=([^&]+)/.exec(location.hash);if(e)$("oE").value=decodeURIComponent(e[1])},0);
   document.addEventListener("click",function(e){var o=e.target.closest("[data-ojo]");if(o){var i=$(o.dataset.ojo);i.type=i.type==="password"?"text":"password"}var g=e.target.closest("[data-ir]");if(g)ver(g.dataset.ir)});
   var msg=function(id,t){var e=$(id);e.textContent=t||"";e.hidden=!t};
   if(!C.url||!C.key||!window.supabase){$("sinConf").hidden=false;return}
@@ -180,7 +181,7 @@ input:focus{border-color:#5FD0FF;box-shadow:0 0 0 3px rgba(95,208,255,.22)}
   $("salir").onclick=async function(){await sb.auth.signOut();ver("vEntrar")};
   var recuperando=false;
   sb.auth.onAuthStateChange(function(ev){if(ev==="PASSWORD_RECOVERY"){recuperando=true;ver("vNueva")}});
-  sb.auth.getSession().then(function(r){if(recuperando)return;var s=r.data.session;if(s&&/type=recovery/.test(location.hash))return ver("vNueva");if(s)mostrarYo(s.user);else ver("vEntrar")});
+  sb.auth.getSession().then(function(r){if(recuperando)return;var s=r.data.session;if(s&&/type=recovery/.test(location.hash))return ver("vNueva");if(s)mostrarYo(s.user);else if(/olvido/.test(location.hash)){ver("vOlv");var e=/olvido=([^&]+)/.exec(location.hash);if(e&&document.getElementById("oE"))document.getElementById("oE").value=decodeURIComponent(e[1])}else ver("vEntrar")});
 })();
 </script>
 <div class="dlx-legal" style="text-align:center;font:500 12px/1.5 system-ui,-apple-system,Roboto,sans-serif;color:#7B8594;padding:18px 14px calc(18px + env(safe-area-inset-bottom,0px));clear:both">© 2026 <b>Bryan Hernández Chaves</b> · DALACELL. Todos los derechos reservados. · <a href="aviso-legal.html" style="color:inherit">Aviso legal</a></div>
