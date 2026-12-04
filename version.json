@@ -2,7 +2,7 @@
  "v": "2026-12-04T01:36:30.006Z",
  "notas": "Mejoras en la app",
  "paginas": {
-  "acceder.html": "15",
+  "acceder.html": "16",
   "admin-clientes.html": "55",
   "admin.html": "39",
   "app.html": "24",
@@ -12,7 +12,7 @@
   "cuenta.html": "11",
   "entrar.html": "19",
   "index.html": "19",
-  "panel.html": "26",
+  "panel.html": "27",
   "pedido.html": "8",
   "equipo.html": "1"
  }
