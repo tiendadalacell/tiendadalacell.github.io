@@ -464,6 +464,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .c2 .ics .cdel{color:#B42318}.c2 .ics .cdel:hover{background:#FEF3F2;border-color:#FDA29B}
 .fpc[data-fpk]{cursor:pointer;transition:transform .15s,box-shadow .15s}.fpc[data-fpk]:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(16,24,40,.35)}
 .fpcl{margin:12px 0;background:var(--surface,#fff);border:1px solid var(--line,#E4E7EC);border-radius:14px;padding:10px 12px}.fpclt{font-weight:800;margin-bottom:8px}.fpclt small{font-weight:500;color:var(--muted)}.fpcr{cursor:pointer}.fpcr:hover td{background:#F5F8FF}
+input.nlock{background:#EEF0F4!important;color:#5B6576!important;cursor:not-allowed}
 </style>
 <link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#7C3AED"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
@@ -977,8 +978,8 @@ function renderEditor(){
     <button class="btn ok small" type="button" id="fWa">📲 Enviar factura</button><button class="btn ghost small" type="button" id="fPdf">🖨️ PDF</button></div>
   <div class="finvh"><div style="display:flex;gap:12px;align-items:center"><span class="logo" style="background:#0A47A8;color:#fff">D</span><div><b style="font:800 1.1rem var(--display)">${esc(T.nombre||"DALACELL")}</b><div class="muted" style="font-size:.85rem">Facturación</div></div></div><div style="text-align:right"><div class="fttl">FACTURA</div><div class="mono">N° ${fNum(c)}</div><span class="fe ${fEstado(c)}">${FEN[fEstado(c)]}${s>0?" · "+money(s):""}</span></div></div>
   <div class="grid2">
-    <div><label for="eN">Nombre (solo tú lo ves)</label><input id="eN" value="${esc(c.n)}" placeholder="Ej. Ana López"></div>
-    <div><label for="eNC">Nombre visible (opcional)</label><input id="eNC" value="${esc(c.nc)}" placeholder="Ej. Ana"></div>
+    <div><label for="eN">Nombre (solo tú lo ves)${String(c.n||"").trim()?" 🔒":""}</label><input id="eN" value="${esc(c.n)}" placeholder="Ej. Ana López" ${String(c.n||"").trim()?'readonly class="nlock" title="El nombre está bloqueado y no se puede cambiar"':""}></div>
+    <div><label for="eNC">Nombre visible (opcional)${String(c.nc||"").trim()?" 🔒":""}</label><input id="eNC" value="${esc(c.nc)}" placeholder="Ej. Ana" ${String(c.nc||"").trim()?'readonly class="nlock" title="El nombre está bloqueado y no se puede cambiar"':""}></div>
     <div><label for="eT">WhatsApp</label><input id="eT" value="${esc(c.tel)}" inputmode="tel" placeholder="Ej. 8888 8888"></div>
   </div>
   ${c.ref?`<p class="ref">📄 Del Excel: ${esc(c.ref)}</p>`:""}
@@ -1041,8 +1042,8 @@ function renderEditor(){
   $("cPvN").onclick=()=>{const n=(prompt("Nombre del proveedor nuevo:")||"").trim().toUpperCase();if(!n)return;const tel=(prompt("Teléfono o página del proveedor (opcional):")||"").trim();
     let l=[];try{l=JSON.parse(localStorage.getItem("dalacell-proveedores")||"[]")||[]}catch(_){}if(!l.some(p=>String(p.n).toUpperCase()===n)){l.push({n,tel:/www|\./.test(tel)&&!/^\d/.test(tel)?"":tel,web:/www|\./.test(tel)&&!/^\d/.test(tel)?tel:""});try{localStorage.setItem("dalacell-proveedores",JSON.stringify(l))}catch(_){}}
     const s=$("cPv");s.insertAdjacentHTML("beforeend",`<option>${esc(n)}</option>`);s.value=n;toast("Proveedor agregado")};
-  $("eN").oninput=e=>{c.n=e.target.value;E.querySelector(".ehead h2").textContent=c.n||"Cliente nuevo";renderList();saveDraft()};
-  $("eNC").oninput=e=>{c.nc=e.target.value;renderList();saveDraft()};
+  $("eN").oninput=e=>{if(e.target.readOnly)return;c.n=e.target.value;E.querySelector(".ehead h2").textContent=c.n||"Cliente nuevo";renderList();saveDraft()};
+  $("eNC").oninput=e=>{if(e.target.readOnly)return;c.nc=e.target.value;renderList();saveDraft()};
   $("eT").oninput=e=>{c.tel=e.target.value;renderList();saveDraft()};
   E.querySelectorAll("input.cd").forEach(inp=>inp.onchange=()=>{c.compras[+inp.dataset.ci].d=inp.value.trim()||"Compra";saveDraft();toast("Descripción guardada")});
   $("eNota").oninput=e=>{c.nota=e.target.value;saveDraft()};
@@ -1765,15 +1766,15 @@ function qaYa(){const box=$("qaYa"),n=UP($("qaN").value);const ps=n?(DB.prest&&D
   box.querySelectorAll("[data-qy]").forEach(b=>b.onclick=()=>qaCargar(ps[+b.dataset.qy].p));const nw=$("qyNew");if(nw)nw.onclick=()=>{const nn=$("qaN").value,tt=$("qaT").value;qaLimpiar();$("qaN").value=nn;$("qaT").value=tt;qaYa()}}
 $("qaN").addEventListener("input",()=>{if(!qaEdit)qaYa()});
 let qaCli=null;
-function qaEditarCliente(c){qaLimpiar();qaCli=c;document.querySelectorAll(".qacli").forEach(x=>x.hidden=false);$("qaN").value=c.n;$("qaT").value=c.tel||"";$("qaCed").value=c.ced||"";$("qaNo").value=c.nota||"";
+function qaEditarCliente(c){qaLimpiar();qaCli=c;document.querySelectorAll(".qacli").forEach(x=>x.hidden=false);$("qaN").value=c.n;$("qaN").readOnly=true;$("qaN").classList.add("nlock");$("qaT").value=c.tel||"";$("qaCed").value=c.ced||"";$("qaNo").value=c.nota||"";
   const ps=prestDe(c).map(prInfo).sort((a,b)=>b.saldo-a.saldo);
-  if(ps.length){qaCargar(ps[0].p);document.querySelectorAll(".qacli").forEach(x=>x.hidden=false);$("qaCed").value=c.ced||"";$("qaNo").value=c.nota||"";qaCli=c}
+  if(ps.length){qaCargar(ps[0].p);document.querySelectorAll(".qacli").forEach(x=>x.hidden=false);$("qaCed").value=c.ced||"";$("qaNo").value=c.nota||"";qaCli=c;$("qaN").readOnly=true;$("qaN").classList.add("nlock")}
   else{qaYa();$("prAddBox").querySelector("summary").textContent="✏️ Editar cliente";$("prAddBox").classList.add("editando")}
   $("prAddBox").open=true;$("prAddBox").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{$("qaN").focus()},450)}
-function qaGuardarCliente(nuevoNombre,tel){const c=qaCli;if(!c)return;const n=UP(nuevoNombre),viejo=UP(c.n);
+function qaGuardarCliente(nuevoNombre,tel){const c=qaCli;if(!c)return;const n=UP(c.n),viejo=UP(c.n);
   if(n&&viejo!==n){(DB.prest&&DB.prest.lista||[]).forEach(p=>{if(cliBase(p.n)===viejo)p.n=n+String(p.n).slice(String(p.n).split("/")[0].length)});c.n=n}
   if(tel)c.tel=tel;c.ced=$("qaCed").value.trim();c.nota=$("qaNo").value.trim()}
-function qaLimpiar(){qaCli=null;try{document.querySelectorAll(".qacli").forEach(x=>x.hidden=true)}catch(_){}qaModo(null);$("prAdd").reset();$("qaF").value=isoD(new Date());$("qaErr").hidden=true;qaPrev();try{qaYa()}catch(_){}}
+function qaLimpiar(){qaCli=null;try{$("qaN").readOnly=false;$("qaN").classList.remove("nlock")}catch(_){}try{document.querySelectorAll(".qacli").forEach(x=>x.hidden=true)}catch(_){}qaModo(null);$("prAdd").reset();$("qaF").value=isoD(new Date());$("qaErr").hidden=true;qaPrev();try{qaYa()}catch(_){}}
 $("qaClr").onclick=qaLimpiar;
 $("prAdd").onsubmit=e=>{e.preventDefault();const d=qa(),er=m=>{$("qaErr").textContent=m;$("qaErr").hidden=!m};er("");
   if(qaCli&&!qaEdit){if(!UP($("qaN").value))return er("Escribe el nombre del cliente.");qaGuardarCliente($("qaN").value,d.tel);saveDraft();toast("Cliente actualizado");qaLimpiar();$("prAddBox").open=false;try{clRender();prRender()}catch(_){}return}
@@ -1971,7 +1972,7 @@ function clPsRender(c){const ps=prestDe(c).map(prInfo),box=$("clPs");if(!ps.leng
   box.querySelectorAll("[data-cpe]").forEach(b=>b.onclick=()=>qaCargar(ps[+b.dataset.cpe].p));
   box.querySelectorAll("[data-cpa]").forEach(b=>b.onclick=()=>clFicha(c,ps[+b.dataset.cpa].key));
   $("clPsNew").onclick=()=>{const k=document.querySelector(`#clList [data-cl="prest"][data-id="${CSS.escape(c.id)}"]`);if(k)k.click()}}
-function clEditar(c){clEdit=c;clPsRender(c);$("clBox").open=true;$("clTit").textContent="✏️ Editar cliente";$("clN").value=c.n;$("clT").value=c.tel||"";$("clC").value=c.ced||"";$("clNo").value=c.nota||"";$("clCancel").hidden=false;$("clSave").textContent="💾 Guardar cambios";setTimeout(()=>{$("clBox").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{$("clN").focus();$("clN").select()},450)},50)}
+function clEditar(c){clEdit=c;clPsRender(c);$("clBox").open=true;$("clTit").textContent="✏️ Editar cliente";$("clN").value=c.n;$("clN").readOnly=true;$("clN").classList.add("nlock");$("clT").value=c.tel||"";$("clC").value=c.ced||"";$("clNo").value=c.nota||"";$("clCancel").hidden=false;$("clSave").textContent="💾 Guardar cambios";setTimeout(()=>{$("clBox").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{$("clN").focus();$("clN").select()},450)},50)}
 $("clList").addEventListener("click",e=>{const sb=e.target.closest("[data-sel]");if(sb){e.preventDefault();e.stopPropagation();const id=sb.dataset.cid,k=sb.dataset.sel;if(!k||clSelK.get(id)===k)clSelK.delete(id);else clSelK.set(id,k);clRender();return}
   const db=e.target.closest("[data-cdel]");if(db){e.preventDefault();e.stopPropagation();const c=prClientes().find(x=>x.id===db.dataset.cdel);if(!c)return;const sk=clSelK.get(c.id),x=sk?prestDe(c).map(prInfo).find(y=>y.key===sk):null;
     if(x){if(!confirm(`¿Eliminar el préstamo "${x.p.n}" de ${money(x.tot)} con sus ${(x.p.ab||[]).length} abono(s)?\n\nEl cliente y sus otros préstamos se quedan.`))return;
@@ -2012,9 +2013,9 @@ function deshacerToast(msg,fn){const o=document.getElementById("dshT");if(o)o.re
   document.body.appendChild(t);const h=setTimeout(()=>t.remove(),12000);t.querySelector("button").onclick=()=>{clearTimeout(h);t.remove();fn()}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fxcanc]");if(!b)return;const c=fxCli&&prClientes().find(x=>x.id===fxCli);if(c)cancElegir(c,b.dataset.fxcanc,fxKey)});
 $("clList").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("clc")){e.preventDefault();e.target.click()}});
-function clReset(){clEdit=null;try{$("clBox").hidden=true}catch(_){}$("clPs").hidden=true;$("clPs").innerHTML="";$("clF").reset();$("clTit").textContent="➕ Nuevo cliente";$("clCancel").hidden=true;$("clSave").textContent="💾 Guardar cliente";$("clErr").hidden=true}
+function clReset(){clEdit=null;try{$("clBox").hidden=true}catch(_){}$("clPs").hidden=true;$("clPs").innerHTML="";$("clF").reset();$("clN").readOnly=false;$("clN").classList.remove("nlock");$("clTit").textContent="➕ Nuevo cliente";$("clCancel").hidden=true;$("clSave").textContent="💾 Guardar cliente";$("clErr").hidden=true}
 $("clCancel").onclick=clReset;
-$("clF").onsubmit=e=>{e.preventDefault();const n=UP($("clN").value),er=m=>{$("clErr").textContent=m;$("clErr").hidden=!m};if(!n)return er("Escribe el nombre.");
+$("clF").onsubmit=e=>{e.preventDefault();const n=clEdit?UP(clEdit.n):UP($("clN").value),er=m=>{$("clErr").textContent=m;$("clErr").hidden=!m};if(!n)return er("Escribe el nombre.");
   const otro=prClientes().find(x=>UP(x.n)===n&&x!==clEdit);if(otro)return er("Ya existe un cliente con ese nombre.");
   const d={n,tel:$("clT").value.trim(),ced:$("clC").value.trim(),nota:$("clNo").value.trim()};
   if(clEdit){const viejo=UP(clEdit.n);if(viejo!==n)(DB.prest&&DB.prest.lista||[]).forEach(p=>{if(cliBase(p.n)===viejo)p.n=n+String(p.n).slice(String(p.n).split("/")[0].length)});
