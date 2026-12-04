@@ -6,9 +6,9 @@
 /* VOICE: claro y paso a paso, como el programa DALACELL
    IDEA: dos teléfonos lado a lado (usted y el mensajero) que avanzan juntos
    PICTURE: las dos pantallas vivas, tocables
-   COLOUR and TYPE: azul DALACELL #0E6BDB, naranja mensajero #C2620A, verde entregado; Sora + Inter
+   COLOUR and TYPE: azul DALACELL #7C3AED, naranja mensajero #C2620A, verde entregado; Sora + Inter
    LAYOUT: pasos arriba, dos teléfonos, instrucción grande abajo */
-:root{color-scheme:light dark;--bg:light-dark(#EEF3FA,#0B1424);--ink:light-dark(#141A24,#E8EEF7);--mut:light-dark(#5B6576,#9AA7BA);--card:light-dark(#fff,#142238);--line:light-dark(#DFE3EA,#24344F);--blue:#0E6BDB;--org:#C2620A;--ok:#1FAF5A}
+:root{color-scheme:light dark;--bg:light-dark(#EEF3FA,#0B1424);--ink:light-dark(#141A24,#E8EEF7);--mut:light-dark(#5B6576,#9AA7BA);--card:light-dark(#fff,#142238);--line:light-dark(#DFE3EA,#24344F);--blue:#7C3AED;--org:#C2620A;--ok:#1FAF5A}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.1}button{font:inherit;cursor:pointer}
@@ -40,7 +40,7 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.1}button{font:
 .f{background:#F3F5F8;border:1.5px solid #DFE3EA;border-radius:10px;padding:8px 10px;font-weight:600}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .b{border:0;border-radius:12px;padding:11px 12px;font-weight:700;background:#E8ECF2;color:#141A24;min-height:44px}.b.p{background:var(--blue);color:#fff}.b.o{background:var(--ok);color:#fff}.b.n{background:var(--org);color:#fff}
-.b.pulse{animation:pl 1.4s infinite}@keyframes pl{0%{box-shadow:0 0 0 0 rgba(14,107,219,.55)}70%{box-shadow:0 0 0 12px rgba(14,107,219,0)}100%{box-shadow:0 0 0 0 rgba(14,107,219,0)}}
+.b.pulse{animation:pl 1.4s infinite}@keyframes pl{0%{box-shadow:0 0 0 0 rgba(124,58,237,.55)}70%{box-shadow:0 0 0 12px rgba(124,58,237,0)}100%{box-shadow:0 0 0 0 rgba(124,58,237,0)}}
 .tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#FFF4D6;color:#7A5A00}.tag.ok{background:#DCF5E3;color:#146C2E}
 .prod{height:110px;border-radius:12px;background:#E9EEF6;display:grid;place-items:center}
 .men{background:#FFF7E0;border:1px solid #F1DC9C;border-radius:12px;padding:8px 10px}.men.ok{background:#E9F8EE;border-color:#B5E3C3}

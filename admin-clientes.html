@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="55";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="56";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,16 +14,16 @@
 <style>
 :root{
   --bg:#F3F5F8; --surface:#FFFFFF; --ink:#141A24; --muted:#5B6576; --line:#DFE3EA;
-  --accent:#0E6BDB; --accent-ink:#FFFFFF; --chip:#E8ECF2; --sale:#C2361F; --ok:#1E7F4E; --tile:#E9EEF6; --warn:#9A6400;
+  --accent:#7C3AED; --accent-ink:#FFFFFF; --chip:#E8ECF2; --sale:#C2361F; --ok:#1E7F4E; --tile:#E9EEF6; --warn:#9A6400;
   --display:"Sora","Segoe UI",system-ui,sans-serif;
   --body:"Inter",system-ui,-apple-system,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0F131A; --surface:#181E28; --ink:#E9EDF3; --muted:#A0AABA; --line:#2A3240;
-  --accent:#4C9BFF; --accent-ink:#06121F; --chip:#212937; --sale:#FF7A63; --ok:#5ED39A; --tile:#202838; --warn:#F2B84B; color-scheme:dark}}
+  --accent:#A78BFA; --accent-ink:#06121F; --chip:#212937; --sale:#FF7A63; --ok:#5ED39A; --tile:#202838; --warn:#F2B84B; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0F131A; --surface:#181E28; --ink:#E9EDF3; --muted:#A0AABA; --line:#2A3240;
-  --accent:#4C9BFF; --accent-ink:#06121F; --chip:#212937; --sale:#FF7A63; --ok:#5ED39A; --tile:#202838; --warn:#F2B84B; color-scheme:dark}
+  --accent:#A78BFA; --accent-ink:#06121F; --chip:#212937; --sale:#FF7A63; --ok:#5ED39A; --tile:#202838; --warn:#F2B84B; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -403,10 +403,10 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 /* ===== Encabezado nuevo ===== */
 .bar{background:var(--surface);box-shadow:0 6px 18px -10px rgba(14,40,80,.35);border-bottom:0}
 .bar>.wrap,.bar .hrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.hero{background:linear-gradient(120deg,#0B3E86 0%,#0E6BDB 55%,#2E9BFF 100%);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.hero{background:linear-gradient(120deg,#3B0F8C 0%,#7C3AED 55%,#A855F7 100%);color:#fff;padding-top:env(safe-area-inset-top,0px)}
 .hero .hrow{padding-block:14px}
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0}
-.brand .logo{width:42px;height:42px;border-radius:13px;background:#fff;color:#0E6BDB;display:grid;place-items:center;font:800 1.35rem var(--display);box-shadow:0 4px 12px rgba(0,0,0,.18);flex:none}
+.brand .logo{width:42px;height:42px;border-radius:13px;background:#fff;color:#7C3AED;display:grid;place-items:center;font:800 1.35rem var(--display);box-shadow:0 4px 12px rgba(0,0,0,.18);flex:none}
 .brand small{display:block;font:600 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;opacity:.8}
 .bar .brand h1{font-size:1.3rem;color:#fff;margin:0}
 .hero .status{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:999px;font-size:.82rem;backdrop-filter:blur(4px)}
@@ -421,7 +421,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .bar .atabs a[aria-current="page"]{color:var(--accent);box-shadow:0 2px 8px rgba(14,60,130,.15)}
 .bar .actrow{padding-block:10px 12px;gap:8px}
 .btn.act{background:var(--surface);border:1px solid var(--line);padding:9px 14px;font-size:.9rem;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .1s,box-shadow .15s,border-color .15s}
-.btn.act:hover{border-color:var(--accent);box-shadow:0 3px 10px rgba(14,107,219,.15);transform:translateY(-1px)}
+.btn.act:hover{border-color:var(--accent);box-shadow:0 3px 10px rgba(124,58,237,.15);transform:translateY(-1px)}
 .actrow .save{margin-left:auto;background:linear-gradient(135deg,#1FAF5A,#16924A);color:#fff;padding:10px 22px;font-size:.95rem;box-shadow:0 4px 14px rgba(31,175,90,.35)}
 .actrow .save:hover{filter:brightness(1.05);transform:translateY(-1px)}
 @media (max-width:640px){
@@ -448,7 +448,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .c2 .al{margin:10px 16px 0;padding:8px 10px;border-radius:12px;font-size:.84rem;font-weight:700}.c2 .al.r{background:#FEF3F2;color:#B42318}.c2 .al.g{background:#F6FEF9;color:#067647}.c2 .al.y{background:#FFFAEB;color:#B54708}.c2 .al.n{background:#F2F4F7;color:#475467}
 .c2 .c2s{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0;max-height:none!important;overflow:visible}.c2 .c2s.corta{max-height:64px!important;overflow:hidden}
 .c2 .c2s span{font-size:.74rem;font-weight:700;padding:4px 9px;border-radius:999px;background:#F2F4F7;color:#475467}.c2 .c2s span.d{background:#EFF8FF;color:#175CD3}.c2 .c2s span.hit{outline:2px solid #FDB022}
-.c2 .clmas{align-self:flex-start;border:0;background:none;padding:6px 16px 0;font:800 .78rem var(--body,system-ui);color:#0E6BDB;cursor:pointer}
+.c2 .clmas{align-self:flex-start;border:0;background:none;padding:6px 16px 0;font:800 .78rem var(--body,system-ui);color:#7C3AED;cursor:pointer}
 .c2 .btns{display:flex;gap:6px;padding:14px 16px 16px;margin-top:auto;align-items:center;flex-wrap:nowrap}.c2 .btns>*{flex:1 1 0;justify-content:center}
 .c2 .btns .btn{border-radius:12px;font-weight:800;white-space:nowrap;padding:9px 10px;font-size:.84rem;min-width:0}.c2 .btns .btn.main{flex:1 1 auto;justify-content:center}
 .c2 .btns [data-cl="prest"],.c2 .btns [data-cl="edit"]{width:38px;flex:0 0 38px;padding-left:0;padding-right:0;justify-content:center}
@@ -457,17 +457,17 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .clpr small{display:block;color:var(--muted);font-size:.82rem}.clpb{display:flex;gap:6px;flex-wrap:wrap}
 #prAdd input::placeholder,#prF input::placeholder{color:#B0B7C3;font-style:italic;font-size:.9em}
 .qaya{margin-top:12px;background:var(--bg,#F3F5F8);border-radius:14px;padding:12px}.qyt{font-size:.9rem;margin-bottom:8px}.qyl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-bottom:8px}
-.qyi{text-align:left;border:1px solid var(--line,#DDE3EA);background:#fff;border-radius:12px;padding:9px 11px;cursor:pointer;display:flex;flex-direction:column;gap:2px;border-left:4px solid #F79009;font:inherit}.qyi.ok{border-left-color:#17B26A}.qyi.on{outline:3px solid #0E6BDB}.qyi span{font-size:.8rem;color:var(--muted,#667085)}
-#prAddBox.editando{box-shadow:0 0 0 3px #0E6BDB inset}
-.c2 .c2s button{font:700 .74rem var(--body,system-ui);padding:4px 9px;border-radius:999px;background:#F2F4F7;color:#475467;border:2px solid transparent;cursor:pointer}.c2 .c2s button.d{background:#EFF8FF;color:#175CD3}.c2 .c2s button.on{border-color:#0E6BDB;background:#0E6BDB;color:#fff}.c2 .c2s button.hit{outline:2px solid #FDB022}
-.c2 .selx{margin:8px 16px 0;padding:9px 11px;border-radius:12px;background:#F8FAFC;border:1px solid #EAECF0;font-size:.84rem;color:#344054;display:flex;flex-direction:column;gap:3px}.c2 .selx .tcl{margin-top:3px;padding-top:5px;border-top:1px dashed #D0D5DD;color:#475467}.c2 .selx a{color:#0E6BDB;font-weight:800}
+.qyi{text-align:left;border:1px solid var(--line,#DDE3EA);background:#fff;border-radius:12px;padding:9px 11px;cursor:pointer;display:flex;flex-direction:column;gap:2px;border-left:4px solid #F79009;font:inherit}.qyi.ok{border-left-color:#17B26A}.qyi.on{outline:3px solid #7C3AED}.qyi span{font-size:.8rem;color:var(--muted,#667085)}
+#prAddBox.editando{box-shadow:0 0 0 3px #7C3AED inset}
+.c2 .c2s button{font:700 .74rem var(--body,system-ui);padding:4px 9px;border-radius:999px;background:#F2F4F7;color:#475467;border:2px solid transparent;cursor:pointer}.c2 .c2s button.d{background:#EFF8FF;color:#175CD3}.c2 .c2s button.on{border-color:#7C3AED;background:#7C3AED;color:#fff}.c2 .c2s button.hit{outline:2px solid #FDB022}
+.c2 .selx{margin:8px 16px 0;padding:9px 11px;border-radius:12px;background:#F8FAFC;border:1px solid #EAECF0;font-size:.84rem;color:#344054;display:flex;flex-direction:column;gap:3px}.c2 .selx .tcl{margin-top:3px;padding-top:5px;border-top:1px dashed #D0D5DD;color:#475467}.c2 .selx a{color:#7C3AED;font-weight:800}
 .c2 .ics .cdel{color:#B42318}.c2 .ics .cdel:hover{background:#FEF3F2;border-color:#FDA29B}
 .fpc[data-fpk]{cursor:pointer;transition:transform .15s,box-shadow .15s}.fpc[data-fpk]:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(16,24,40,.35)}
 .fpcl{margin:12px 0;background:var(--surface,#fff);border:1px solid var(--line,#E4E7EC);border-radius:14px;padding:10px 12px}.fpclt{font-weight:800;margin-bottom:8px}.fpclt small{font-weight:500;color:var(--muted)}.fpcr{cursor:pointer}.fpcr:hover td{background:#F5F8FF}
 </style>
-<link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#0E6BDB"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#7C3AED"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
-</head>
+<link rel="stylesheet" href="tema-interno.css?v=2"></head>
 <body class="locked">
 
 <div class="gate"><div class="gbox">
@@ -883,7 +883,7 @@ const totals=c=>{const t=(c.compras||[]).reduce((a,x)=>a+(+x.c||1)*(+x.p||0),0),
 let gSnap=null,ultAccion=0,ckAbierto=null;["pointerdown","keydown"].forEach(t=>addEventListener(t,e=>{if(e.isTrusted)ultAccion=Date.now()},true));
 const claveVig=()=>{try{return +sessionStorage.getItem("dalacell-clave-ok-hasta")>Date.now()}catch(_){return false}};
 function pedirClaveCambio(){if(ckAbierto)return ckAbierto;ckAbierto=new Promise(res=>{const d=document.createElement("div");d.style.cssText="position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:99998;display:grid;place-items:center;padding:16px";
-  d.innerHTML='<form style="background:#fff;color:#141A24;border-radius:18px;padding:20px;width:min(400px,100%);font:400 16px system-ui"><h3 style="margin:0 0 6px">🔑 Clave del dueño</h3><p style="margin:0 0 10px;color:#4B5563">Para guardar este cambio escriba su clave.</p><input type="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #DDE3EA;border-radius:12px;font-size:1rem"><label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.9rem;color:#4B5563"><input type="checkbox" class="rec"> No volver a pedirla por 10 minutos</label><p class="e" style="color:#C2361F;font-weight:700;margin:8px 0 0" hidden>Clave incorrecta.</p><div style="display:flex;gap:8px;margin-top:12px"><button type="button" style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:700;cursor:pointer">Cancelar cambio</button><button style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;background:#0E6BDB;color:#fff;cursor:pointer">Guardar</button></div></form>';
+  d.innerHTML='<form style="background:#fff;color:#141A24;border-radius:18px;padding:20px;width:min(400px,100%);font:400 16px system-ui"><h3 style="margin:0 0 6px">🔑 Clave del dueño</h3><p style="margin:0 0 10px;color:#4B5563">Para guardar este cambio escriba su clave.</p><input type="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #DDE3EA;border-radius:12px;font-size:1rem"><label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.9rem;color:#4B5563"><input type="checkbox" class="rec"> No volver a pedirla por 10 minutos</label><p class="e" style="color:#C2361F;font-weight:700;margin:8px 0 0" hidden>Clave incorrecta.</p><div style="display:flex;gap:8px;margin-top:12px"><button type="button" style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:700;cursor:pointer">Cancelar cambio</button><button style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;background:#7C3AED;color:#fff;cursor:pointer">Guardar</button></div></form>';
   document.body.appendChild(d);const f=d.querySelector("form"),i=d.querySelector("input[type=password]");setTimeout(()=>i.focus(),50);
   const fin=v=>{d.remove();ckAbierto=null;res(v)};d.querySelector("button[type=button]").onclick=()=>fin(false);
   f.onsubmit=async e=>{e.preventDefault();if(await hashPw(i.value)===stored){if(d.querySelector(".rec").checked)try{sessionStorage.setItem("dalacell-clave-ok-hasta",String(Date.now()+10*60000))}catch(_){}fin(true)}else{i.value="";d.querySelector(".e").hidden=false}}});return ckAbierto}
@@ -2214,7 +2214,7 @@ async function bkArmar(){
   const J=JSON.stringify({meta,files:out}).replace(/</g,"\\u003c");
   const GH=REPO;
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Respaldo DALACELL ${esc(fecha)}</title>
-<style>:root{--bg:#F3F5F8;--s:#fff;--i:#141A24;--m:#5B6576;--l:#DFE3EA;--a:#0E6BDB;--ok:#1E7F4E}@media (prefers-color-scheme:dark){:root{--bg:#0F131A;--s:#181E28;--i:#E9EDF3;--m:#A0AABA;--l:#2A3240;--a:#4C9BFF;--ok:#5ED39A}}
+<style>:root{--bg:#F3F5F8;--s:#fff;--i:#141A24;--m:#5B6576;--l:#DFE3EA;--a:#7C3AED;--ok:#1E7F4E}@media (prefers-color-scheme:dark){:root{--bg:#0F131A;--s:#181E28;--i:#E9EDF3;--m:#A0AABA;--l:#2A3240;--a:#A78BFA;--ok:#5ED39A}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--i);font:16px/1.5 system-ui,-apple-system,sans-serif}.w{max-width:720px;margin:0 auto;padding:20px 16px 48px}
 h1{margin:0 0 4px;font-size:1.6rem}.m{color:var(--m)}.f{background:var(--s);border:1px solid var(--l);border-radius:14px;padding:14px;margin-top:12px;display:flex;flex-direction:column;gap:8px}
 .f b{font-size:1.05rem}.bt{display:flex;gap:8px;flex-wrap:wrap}.b{border:0;border-radius:11px;padding:11px 14px;font:700 .95rem system-ui;cursor:pointer;text-decoration:none;display:inline-flex}
@@ -2930,7 +2930,7 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
 .ghm input{width:100%;padding:11px 12px;border:1.5px solid var(--line,#DFE3EA);border-radius:10px;background:var(--bg,#F3F5F8);color:inherit;font:500 .95rem ui-monospace,Menlo,monospace}
 .ghm .row{display:flex;gap:8px;flex-wrap:wrap}.ghm .msg{font-weight:700;font-size:.92rem}.ghm .msg.ok{color:var(--ok,#1E7F4E)}.ghm .msg.err{color:var(--sale,#C2361F)}
 .ghm .gb{border:0;border-radius:11px;padding:10px 15px;font-weight:700;cursor:pointer;background:var(--chip,#E8ECF2);color:var(--ink,#141A24);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.ghm .gb.main{background:var(--accent,#0E6BDB);color:#fff}.ghm .gb.ok{background:#1FAF5A;color:#fff}.ghm .gb.danger{background:transparent;border:1px solid var(--line,#DFE3EA);color:var(--sale,#C2361F)}
+.ghm .gb.main{background:var(--accent,#7C3AED);color:#fff}.ghm .gb.ok{background:#1FAF5A;color:#fff}.ghm .gb.danger{background:transparent;border:1px solid var(--line,#DFE3EA);color:var(--sale,#C2361F)}
 .ghm .big{font:800 1.1rem var(--display,inherit);color:var(--ok,#1E7F4E)}
 .ghspin{display:inline-block;width:18px;height:18px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ghs .7s linear infinite;vertical-align:-4px;margin-right:8px}@keyframes ghs{to{transform:rotate(1turn)}}
 </style>
@@ -3099,7 +3099,7 @@ window.COLAB=(()=>{
 <script>/* © Bryan Hernández Chaves. Clave del dueño para guardar clientes, cobros y préstamos, con aviso por WhatsApp y correo */
 (function(){var pasa=false;
   function pedir(){return new Promise(function(res){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:99999;display:grid;place-items:center;padding:16px";
-    d.innerHTML='<form style="background:#fff;border-radius:18px;padding:20px;width:min(400px,100%);font:400 16px system-ui"><h3 style="margin:0 0 8px">🔑 Clave del dueño</h3><p style="margin:0 0 10px;color:#4B5563">Para guardar clientes, cobros y préstamos escriba su clave.</p><input type="password" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #DDE3EA;border-radius:12px;font-size:1rem"><p class="e" style="color:#C2361F;font-weight:700" hidden>Clave incorrecta.</p><div style="display:flex;gap:8px;margin-top:12px"><button type="button" style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:700">Cancelar</button><button style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;background:#0E6BDB;color:#fff">Guardar</button></div></form>';
+    d.innerHTML='<form style="background:#fff;border-radius:18px;padding:20px;width:min(400px,100%);font:400 16px system-ui"><h3 style="margin:0 0 8px">🔑 Clave del dueño</h3><p style="margin:0 0 10px;color:#4B5563">Para guardar clientes, cobros y préstamos escriba su clave.</p><input type="password" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #DDE3EA;border-radius:12px;font-size:1rem"><p class="e" style="color:#C2361F;font-weight:700" hidden>Clave incorrecta.</p><div style="display:flex;gap:8px;margin-top:12px"><button type="button" style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:700">Cancelar</button><button style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;background:#7C3AED;color:#fff">Guardar</button></div></form>';
     document.body.appendChild(d);var f=d.querySelector("form"),i=d.querySelector("input");setTimeout(function(){i.focus()},50);
     d.querySelector("button[type=button]").onclick=function(){d.remove();res(false)};
     f.onsubmit=async function(e){e.preventDefault();var h=[].map.call(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dalacell·2026·"+i.value))),function(x){return x.toString(16).padStart(2,"0")}).join("");
@@ -3131,7 +3131,7 @@ window.COLAB=(()=>{
     var C=cls();var porTel={};C.forEach(function(c){var t=dig(c.tel);if(t)(porTel[t]=porTel[t]||[]).push(c)});
     var opts=function(sel){return'<option value="">— Elegir cliente —</option>'+C.slice().sort(function(a,b){return String(a.n).localeCompare(b.n,"es")}).map(function(c){return'<option value="'+esc(c.id)+'"'+(c.id===sel?" selected":"")+(c.code?"":" disabled")+'>'+esc(c.n)+(c.tel?" · "+esc(c.tel):"")+(c.code?"":" (sin código)")+'</option>'}).join("")};
     var filas=L.map(function(u){var lig=u.codigo?C.find(function(c){return c.code&&String(c.code).replace(/\W/g,"").toUpperCase()===String(u.codigo).replace(/\W/g,"").toUpperCase()}):null;var sug=!lig&&(porTel[dig(u.telefono)]||[]).filter(function(c){return c.code})[0];
-      return'<tr data-u="'+esc(u.id)+'"><td><b>'+esc(u.nombre||"(sin nombre)")+'</b><br><small>'+esc(u.email||"")+'</small><br><small>📱 '+esc(u.telefono||"—")+'</small></td><td>'+(lig?'<span style="color:#1E7F4E;font-weight:800">✅ Ligada a '+esc(lig.n)+'</span>':u.codigo?'<span style="color:#B76E00">Ligada (código '+esc(u.codigo)+')</span>':(sug?'<span style="color:#0E6BDB">💡 Coincide el teléfono con <b>'+esc(sug.n)+'</b></span>':'<span style="color:#667085">Sin ligar</span>'))+'<br><select class="sbSel" style="margin-top:6px;width:100%;padding:8px;border-radius:10px;border:1px solid #DDE3EA">'+opts((lig||sug||{}).id)+'</select></td><td style="white-space:nowrap"><button type="button" class="sbOk" style="border:0;border-radius:10px;padding:9px 12px;background:#0E6BDB;color:#fff;font-weight:800;cursor:pointer">🔗 Ligar</button> '+(u.codigo?'<button type="button" class="sbNo" style="border:0;border-radius:10px;padding:9px 12px;background:#FDECEA;color:#C2361F;font-weight:800;cursor:pointer">Quitar</button>':"")+'</td></tr>'}).join("");
+      return'<tr data-u="'+esc(u.id)+'"><td><b>'+esc(u.nombre||"(sin nombre)")+'</b><br><small>'+esc(u.email||"")+'</small><br><small>📱 '+esc(u.telefono||"—")+'</small></td><td>'+(lig?'<span style="color:#1E7F4E;font-weight:800">✅ Ligada a '+esc(lig.n)+'</span>':u.codigo?'<span style="color:#B76E00">Ligada (código '+esc(u.codigo)+')</span>':(sug?'<span style="color:#7C3AED">💡 Coincide el teléfono con <b>'+esc(sug.n)+'</b></span>':'<span style="color:#667085">Sin ligar</span>'))+'<br><select class="sbSel" style="margin-top:6px;width:100%;padding:8px;border-radius:10px;border:1px solid #DDE3EA">'+opts((lig||sug||{}).id)+'</select></td><td style="white-space:nowrap"><button type="button" class="sbOk" style="border:0;border-radius:10px;padding:9px 12px;background:#7C3AED;color:#fff;font-weight:800;cursor:pointer">🔗 Ligar</button> '+(u.codigo?'<button type="button" class="sbNo" style="border:0;border-radius:10px;padding:9px 12px;background:#FDECEA;color:#C2361F;font-weight:800;cursor:pointer">Quitar</button>':"")+'</td></tr>'}).join("");
     var nSug=L.filter(function(u){return!u.codigo&&(porTel[dig(u.telefono)]||[]).some(function(c){return c.code})}).length;
     d.querySelector("div").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">🔗 Ligar cuentas registradas ('+L.length+')</h3><button type="button" id="sbX" style="border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer">Cerrar</button></div>'
       +'<p style="color:#4B5563;margin:8px 0 12px">Al ligar, ese cliente ve su <b>estado de cuenta</b> al entrar con su correo y contraseña. Solo usted puede ligar.</p>'

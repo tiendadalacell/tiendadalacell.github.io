@@ -2,18 +2,18 @@
  "v": "2026-12-04T03:28:28.484Z",
  "notas": "Mejoras en la app",
  "paginas": {
-  "acceder.html": "18",
-  "admin-clientes.html": "55",
-  "admin.html": "39",
+  "acceder.html": "19",
+  "admin-clientes.html": "56",
+  "admin.html": "40",
   "app.html": "26",
-  "aprobar.html": "3",
+  "aprobar.html": "4",
   "catalogo.html": "18",
-  "colaborador.html": "13",
-  "cuenta.html": "11",
-  "entrar.html": "19",
+  "colaborador.html": "14",
+  "cuenta.html": "12",
+  "entrar.html": "20",
   "index.html": "20",
-  "panel.html": "27",
-  "pedido.html": "8",
-  "equipo.html": "1"
+  "panel.html": "28",
+  "pedido.html": "9",
+  "equipo.html": "2"
  }
 }

@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="pedido.html",V="8";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="pedido.html",V="9";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hacer un pedido DALACELL</title>
@@ -13,16 +13,16 @@
 /* Layout: navy header, one order card (who you are, what you need, photo), then a confirmation ticket with the order number */
 :root{
   --bg:#F3F5F8; --surface:#FFFFFF; --ink:#141A24; --muted:#5B6576; --line:#DFE3EA;
-  --accent:#0E6BDB; --accent-ink:#FFFFFF; --chip:#E8ECF2; --sale:#C2361F; --ok:#1E7F4E; --tile:#E9EEF6;
-  --hero:#0B1730; --hero-ink:#EEF3FB; --hero-muted:#A9B7CE; --volt:#5FD0FF; --hot:#FF5A36;
+  --accent:#7C3AED; --accent-ink:#FFFFFF; --chip:#E8ECF2; --sale:#C2361F; --ok:#1E7F4E; --tile:#E9EEF6;
+  --hero:#140A2E; --hero-ink:#EEF3FB; --hero-muted:#A9B7CE; --volt:#5FD0FF; --hot:#FF5A36;
   --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif; --mono:ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0F131A; --surface:#181E28; --ink:#E9EDF3; --muted:#A0AABA; --line:#2A3240;
-  --accent:#4C9BFF; --accent-ink:#06121F; --chip:#212937; --sale:#FF7A63; --ok:#5ED39A; --tile:#202838; --hero:#081022; color-scheme:dark}}
+  --accent:#A78BFA; --accent-ink:#06121F; --chip:#212937; --sale:#FF7A63; --ok:#5ED39A; --tile:#202838; --hero:#081022; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0F131A; --surface:#181E28; --ink:#E9EDF3; --muted:#A0AABA; --line:#2A3240;
-  --accent:#4C9BFF; --accent-ink:#06121F; --chip:#212937; --sale:#FF7A63; --ok:#5ED39A; --tile:#202838; --hero:#081022; color-scheme:dark}
+  --accent:#A78BFA; --accent-ink:#06121F; --chip:#212937; --sale:#FF7A63; --ok:#5ED39A; --tile:#202838; --hero:#081022; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -64,7 +64,7 @@ textarea.inp{min-height:110px;resize:vertical}
 .mi{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-size:.92rem}
 .mi:last-child{border:0}.mi b{font-family:var(--mono);white-space:nowrap}.mi span{color:var(--muted)}
 </style>
-</head>
+<link rel="stylesheet" href="tema-interno.css?v=2"></head>
 <body>
 <header class="top">
   <div class="wrap">
