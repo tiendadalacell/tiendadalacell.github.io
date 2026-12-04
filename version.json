@@ -1,9 +1,9 @@
 {
- "v": "2026-12-04T14:59:25.357Z",
- "notas": "Mejoras en la app",
+ "v": "2026-12-04T15:00:14.655Z",
+ "notas": "Nombres bloqueados con llave para desbloquear",
  "paginas": {
   "acceder.html": "19",
-  "admin-clientes.html": "57",
+  "admin-clientes.html": "58",
   "admin.html": "40",
   "app.html": "26",
   "aprobar.html": "4",
