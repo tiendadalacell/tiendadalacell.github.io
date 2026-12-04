@@ -465,6 +465,9 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .fpc[data-fpk]{cursor:pointer;transition:transform .15s,box-shadow .15s}.fpc[data-fpk]:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(16,24,40,.35)}
 .fpcl{margin:12px 0;background:var(--surface,#fff);border:1px solid var(--line,#E4E7EC);border-radius:14px;padding:10px 12px}.fpclt{font-weight:800;margin-bottom:8px}.fpclt small{font-weight:500;color:var(--muted)}.fpcr{cursor:pointer}.fpcr:hover td{background:#F5F8FF}
 input.nlock{background:#EEF0F4!important;color:#5B6576!important;cursor:not-allowed}
+.nbtn{margin-left:6px;border:1px solid #DDE3EA;background:#FFF7E0;border-radius:10px;padding:2px 8px;font-size:.85rem;cursor:pointer;line-height:1.4}
+.nbtn:hover{background:#FFE9A8}
+div:has(> input:not(.nlock)) .nbtn{display:none}
 </style>
 <link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#7C3AED"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
@@ -618,7 +621,7 @@ input.nlock{background:#EEF0F4!important;color:#5B6576!important;cursor:not-allo
           <details class="panel" id="clBox" hidden>
             <summary style="cursor:pointer;font:800 1.1rem var(--display)"><span id="clTit">➕ Nuevo cliente</span></summary>
             <form class="prform prinl" id="clF" autocomplete="off" style="margin-top:12px">
-              <div style="grid-column:span 2"><label for="clN">Nombre</label><input id="clN" placeholder="Ej. ROSI" required></div>
+              <div style="grid-column:span 2"><label for="clN">Nombre<button type="button" class="nbtn" data-unlock="clN" title="Desbloquear con la clave del dueño" aria-label="Desbloquear nombre">🔒🔑</button></label><input id="clN" placeholder="Ej. ROSI" required></div>
               <div><label for="clT">Teléfono (WhatsApp)</label><input id="clT" inputmode="tel" placeholder="8888 8888"></div>
               <div><label for="clC">Cédula (opcional)</label><input id="clC" inputmode="numeric"></div>
               <div class="wide"><label for="clNo">Nota / dirección (opcional)</label><input id="clNo"></div>
@@ -634,7 +637,7 @@ input.nlock{background:#EEF0F4!important;color:#5B6576!important;cursor:not-allo
         <details class="panel" id="prAddBox" open style="margin-bottom:14px"><summary style="cursor:pointer;font:800 1.1rem var(--display)">➕ Agregar préstamo</summary>
           <div id="qaYa" class="qaya" hidden></div>
           <form class="prform prinl" id="prAdd" autocomplete="off" style="margin-top:12px">
-            <div><label for="qaN">Cliente (busca o escribe)</label><input id="qaN" list="qaNs" placeholder="🔍 Ej. ROSI" required><datalist id="qaNs"></datalist></div><div><label for="qaD">Cuenta / artículo (opcional)</label><input id="qaD" placeholder="Ej. ANDREA 3, celular"></div>
+            <div><label for="qaN">Cliente (busca o escribe)<button type="button" class="nbtn" data-unlock="qaN" title="Desbloquear con la clave del dueño" aria-label="Desbloquear nombre">🔒🔑</button></label><input id="qaN" list="qaNs" placeholder="🔍 Ej. ROSI" required><datalist id="qaNs"></datalist></div><div><label for="qaD">Cuenta / artículo (opcional)</label><input id="qaD" placeholder="Ej. ANDREA 3, celular"></div>
             <div><label for="qaT">Teléfono (WhatsApp)</label><input id="qaT" inputmode="tel" placeholder="8888 8888"></div>
             <div class="qacli" hidden><label for="qaCed">Cédula (opcional)</label><input id="qaCed" placeholder="Ej. 1-2345-6789"></div>
             <div class="qacli wide" hidden><label for="qaNo">Nota / dirección del cliente (opcional)</label><input id="qaNo" placeholder="Ej. trabaja en…, vive en…"></div>
@@ -888,6 +891,10 @@ function pedirClaveCambio(){if(ckAbierto)return ckAbierto;ckAbierto=new Promise(
   document.body.appendChild(d);const f=d.querySelector("form"),i=d.querySelector("input[type=password]");setTimeout(()=>i.focus(),50);
   const fin=v=>{d.remove();ckAbierto=null;res(v)};d.querySelector("button[type=button]").onclick=()=>fin(false);
   f.onsubmit=async e=>{e.preventDefault();if(await hashPw(i.value)===stored){if(d.querySelector(".rec").checked)try{sessionStorage.setItem("dalacell-clave-ok-hasta",String(Date.now()+10*60000))}catch(_){}fin(true)}else{i.value="";d.querySelector(".e").hidden=false}}});return ckAbierto}
+// ---- 🔑 Desbloquear un nombre bloqueado con la clave del dueño ----
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-unlock]");if(!b)return;e.preventDefault();const i=$(b.dataset.unlock);if(!i||!i.readOnly)return;
+  if(!(await pedirClaveCambio()))return;try{if(!claveVig())sessionStorage.setItem("dalacell-clave-ok-hasta",String(Date.now()+3*60000))}catch(_){}
+  i.readOnly=false;i.classList.remove("nlock");i.removeAttribute("title");i.focus();try{i.select()}catch(_){}toast("🔓 Nombre desbloqueado. Ya lo puede cambiar.")});
 async function saveDraft(){let ahora="";try{ahora=JSON.stringify(DB)}catch(_){}
   if(gSnap===null||ahora===gSnap||claveVig()||Date.now()-ultAccion>15000){gSnap=ahora;return saveDraft0()}
   if(await pedirClaveCambio()){try{gSnap=JSON.stringify(DB)}catch(_){}return saveDraft0()}
@@ -978,8 +985,8 @@ function renderEditor(){
     <button class="btn ok small" type="button" id="fWa">📲 Enviar factura</button><button class="btn ghost small" type="button" id="fPdf">🖨️ PDF</button></div>
   <div class="finvh"><div style="display:flex;gap:12px;align-items:center"><span class="logo" style="background:#0A47A8;color:#fff">D</span><div><b style="font:800 1.1rem var(--display)">${esc(T.nombre||"DALACELL")}</b><div class="muted" style="font-size:.85rem">Facturación</div></div></div><div style="text-align:right"><div class="fttl">FACTURA</div><div class="mono">N° ${fNum(c)}</div><span class="fe ${fEstado(c)}">${FEN[fEstado(c)]}${s>0?" · "+money(s):""}</span></div></div>
   <div class="grid2">
-    <div><label for="eN">Nombre (solo tú lo ves)${String(c.n||"").trim()?" 🔒":""}</label><input id="eN" value="${esc(c.n)}" placeholder="Ej. Ana López" ${String(c.n||"").trim()?'readonly class="nlock" title="El nombre está bloqueado y no se puede cambiar"':""}></div>
-    <div><label for="eNC">Nombre visible (opcional)${String(c.nc||"").trim()?" 🔒":""}</label><input id="eNC" value="${esc(c.nc)}" placeholder="Ej. Ana" ${String(c.nc||"").trim()?'readonly class="nlock" title="El nombre está bloqueado y no se puede cambiar"':""}></div>
+    <div><label for="eN">Nombre (solo tú lo ves)<button type="button" class="nbtn" data-unlock="eN" title="Desbloquear con la clave del dueño" aria-label="Desbloquear nombre">🔒🔑</button></label><input id="eN" value="${esc(c.n)}" placeholder="Ej. Ana López" ${String(c.n||"").trim()?'readonly class="nlock" title="El nombre está bloqueado y no se puede cambiar"':""}></div>
+    <div><label for="eNC">Nombre visible (opcional)<button type="button" class="nbtn" data-unlock="eNC" title="Desbloquear con la clave del dueño" aria-label="Desbloquear nombre">🔒🔑</button></label><input id="eNC" value="${esc(c.nc)}" placeholder="Ej. Ana" ${String(c.nc||"").trim()?'readonly class="nlock" title="El nombre está bloqueado y no se puede cambiar"':""}></div>
     <div><label for="eT">WhatsApp</label><input id="eT" value="${esc(c.tel)}" inputmode="tel" placeholder="Ej. 8888 8888"></div>
   </div>
   ${c.ref?`<p class="ref">📄 Del Excel: ${esc(c.ref)}</p>`:""}
@@ -1771,7 +1778,7 @@ function qaEditarCliente(c){qaLimpiar();qaCli=c;document.querySelectorAll(".qacl
   if(ps.length){qaCargar(ps[0].p);document.querySelectorAll(".qacli").forEach(x=>x.hidden=false);$("qaCed").value=c.ced||"";$("qaNo").value=c.nota||"";qaCli=c;$("qaN").readOnly=true;$("qaN").classList.add("nlock")}
   else{qaYa();$("prAddBox").querySelector("summary").textContent="✏️ Editar cliente";$("prAddBox").classList.add("editando")}
   $("prAddBox").open=true;$("prAddBox").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{$("qaN").focus()},450)}
-function qaGuardarCliente(nuevoNombre,tel){const c=qaCli;if(!c)return;const n=UP(c.n),viejo=UP(c.n);
+function qaGuardarCliente(nuevoNombre,tel){const c=qaCli;if(!c)return;const n=$("qaN").readOnly?UP(c.n):UP(nuevoNombre),viejo=UP(c.n);
   if(n&&viejo!==n){(DB.prest&&DB.prest.lista||[]).forEach(p=>{if(cliBase(p.n)===viejo)p.n=n+String(p.n).slice(String(p.n).split("/")[0].length)});c.n=n}
   if(tel)c.tel=tel;c.ced=$("qaCed").value.trim();c.nota=$("qaNo").value.trim()}
 function qaLimpiar(){qaCli=null;try{$("qaN").readOnly=false;$("qaN").classList.remove("nlock")}catch(_){}try{document.querySelectorAll(".qacli").forEach(x=>x.hidden=true)}catch(_){}qaModo(null);$("prAdd").reset();$("qaF").value=isoD(new Date());$("qaErr").hidden=true;qaPrev();try{qaYa()}catch(_){}}
@@ -2015,7 +2022,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-fxcanc]");
 $("clList").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("clc")){e.preventDefault();e.target.click()}});
 function clReset(){clEdit=null;try{$("clBox").hidden=true}catch(_){}$("clPs").hidden=true;$("clPs").innerHTML="";$("clF").reset();$("clN").readOnly=false;$("clN").classList.remove("nlock");$("clTit").textContent="➕ Nuevo cliente";$("clCancel").hidden=true;$("clSave").textContent="💾 Guardar cliente";$("clErr").hidden=true}
 $("clCancel").onclick=clReset;
-$("clF").onsubmit=e=>{e.preventDefault();const n=clEdit?UP(clEdit.n):UP($("clN").value),er=m=>{$("clErr").textContent=m;$("clErr").hidden=!m};if(!n)return er("Escribe el nombre.");
+$("clF").onsubmit=e=>{e.preventDefault();const n=clEdit&&$("clN").readOnly?UP(clEdit.n):UP($("clN").value),er=m=>{$("clErr").textContent=m;$("clErr").hidden=!m};if(!n)return er("Escribe el nombre.");
   const otro=prClientes().find(x=>UP(x.n)===n&&x!==clEdit);if(otro)return er("Ya existe un cliente con ese nombre.");
   const d={n,tel:$("clT").value.trim(),ced:$("clC").value.trim(),nota:$("clNo").value.trim()};
   if(clEdit){const viejo=UP(clEdit.n);if(viejo!==n)(DB.prest&&DB.prest.lista||[]).forEach(p=>{if(cliBase(p.n)===viejo)p.n=n+String(p.n).slice(String(p.n).split("/")[0].length)});
