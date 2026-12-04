@@ -58,3 +58,13 @@ body{background:radial-gradient(700px 420px at 72% 120px,rgba(124,58,237,.35),tr
 .waq{background:linear-gradient(135deg,#9333EA,#7C1DF0)!important;box-shadow:0 8px 20px -8px rgba(147,51,234,.9)}
 .cside button small{color:#A99CCB!important}
 .prod,.cat,.panel{background:rgba(15,10,30,.85)!important}
+/* barra de arriba fija: se esconde al bajar y aparece al subir; el buscador queda fijo */
+@media (min-width:721px){
+ .dlx{position:sticky!important;top:0;transition:transform .28s ease}
+ body.dlx-oc .dlx{transform:translateY(-100%)}
+ .sticky{top:var(--dlxh,110px)!important;transition:top .28s ease}
+ body.dlx-oc .sticky{top:0!important}
+ .cside{top:calc(var(--dlxh,110px) + 12px)!important;transition:top .28s ease;max-height:calc(100vh - var(--dlxh,110px) - 24px)!important}
+ body.dlx-oc .cside{top:12px!important;max-height:calc(100vh - 24px)!important}
+}
+.sticky{background:rgba(7,4,15,.94)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #2B2148!important;box-shadow:0 10px 24px -14px rgba(0,0,0,.8)}
