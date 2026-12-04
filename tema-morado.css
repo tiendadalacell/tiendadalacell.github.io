@@ -50,3 +50,11 @@ footer{border-color:#2B2148!important}
 .cside input{background:#1A1233!important;border-color:#3B2A6B!important;color:#fff!important}
 .bar button{background:linear-gradient(135deg,#A855F7,#6D28D9)!important;box-shadow:0 10px 26px -10px rgba(168,85,247,.8)!important}.bar .badge{background:#EC4899!important}
 .ctaCuenta b{color:#C084FC!important}
+/* mismos colores que la página principal */
+html,body{background:#07040F!important}
+body{background:radial-gradient(700px 420px at 72% 120px,rgba(124,58,237,.35),transparent 70%),radial-gradient(520px 520px at -5% 70%,rgba(139,44,245,.28),transparent 60%),radial-gradient(520px 420px at 105% 95%,rgba(139,44,245,.25),transparent 60%),#07040F!important;background-attachment:fixed!important}
+.dlx-top{background:#07040F!important;border-bottom:1px solid rgba(255,255,255,.07)!important;color:#fff!important}
+.dlx-main{background:#07040F!important;border-bottom:1px solid rgba(255,255,255,.07)!important;box-shadow:none!important}
+.waq{background:linear-gradient(135deg,#9333EA,#7C1DF0)!important;box-shadow:0 8px 20px -8px rgba(147,51,234,.9)}
+.cside button small{color:#A99CCB!important}
+.prod,.cat,.panel{background:rgba(15,10,30,.85)!important}
