@@ -1,9 +1,9 @@
 {
- "v": "2026-12-03-67",
- "notas": "Nuevo: chats con varias personas (grupos), vaciar y agregar personas.",
+ "v": "2026-12-03-68",
+ "notas": "Nuevo: Facturación con proveedor y garantía.",
  "paginas": {
   "acceder.html": "15",
-  "admin-clientes.html": "46",
+  "admin-clientes.html": "47",
   "admin.html": "36",
   "app.html": "24",
   "aprobar.html": "3",
