@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="52";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="53";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1009,7 +1009,7 @@ function renderEditor(){
     </form>
   </div>
   <div>
-    <h3>Abonos <small>${c.abonos.length||""}</small></h3>
+    <h3>Abonos <small>${c.abonos.length||""}</small> <small style="font-weight:500;color:var(--muted)">(opcional: solo si el cliente abona)</small></h3>
     <div class="lines">${abonos.length?abonos.map(({x,i})=>`<div class="ln"><span class="d">${fdate(x.f)}</span><span>${x.d?esc(x.d):'<span class="muted" style="display:inline">Abono</span>'}${fpTag(x)}${x.ni?`<span class="priv">🔒 ${esc(x.ni)}</span>`:""}</span><span class="p pay">−${money(x.m)}</span><button class="x" data-del="abonos" data-i="${i}" aria-label="Borrar abono">×</button></div>`).join(""):`<div class="none">Sin abonos todavía.</div>`}</div>
     <form class="add ab" id="fA">
       <div><label for="aF">Fecha</label><input id="aF" type="date" value="${today()}" max="${today()}" required></div>
@@ -1020,10 +1020,11 @@ function renderEditor(){
     </form>
   </div>
   <div><label for="eNota">Mensaje que verá el cliente (opcional)</label><textarea id="eNota" placeholder="Ej. Pagos cada quincena. Gracias por tu preferencia.">${esc(c.nota)}</textarea></div>
-  <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="eOtra">➕ Nueva cuenta para este cliente</button><button class="btn danger" id="eDel">Borrar este cliente</button></div>
+  <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn main" id="eListo" type="button">✅ Listo, guardar factura</button><button class="btn ghost" id="eOtra">➕ Nueva cuenta para este cliente</button><button class="btn danger" id="eDel">Borrar este cliente</button></div>
   <datalist id="prods">${prodNames().map(i=>`<option value="${esc(i.n)}">`).join("")}</datalist>`;
 
   $("ePvT").onclick=()=>{const o=document.body.classList.toggle("ocpv");try{localStorage.setItem("dalacell-ocpv",o?"1":"")}catch(_){}$("ePvT").textContent=o?"👁 Mostrar proveedor":"🙈 Ocultar proveedor"};
+  $("eListo").onclick=()=>{toast("✅ Factura guardada");$("eBack").click()};
   $("eBack").onclick=()=>{cur=null;fQ="";fVer=false;$("layout").classList.remove("editing");renderList();renderEditor();window.scrollTo(0,0)};
   $("fWa").onclick=()=>{let tel=String(c.tel||"").replace(/\D/g,"");if(tel.length===8)tel="506"+tel;window.open("https://wa.me/"+tel+"?text="+encodeURIComponent(factTexto(c)),"_blank","noopener")};
   $("fPdf").onclick=()=>factImprimir(c);
