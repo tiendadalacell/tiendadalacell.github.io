@@ -2,7 +2,7 @@
 <!-- © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados. Prohibida su copia, reproducción, distribución o modificación sin autorización escrita del titular. -->
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="index.html",V="16";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="index.html",V="17";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DALACELL</title>
@@ -173,6 +173,7 @@ section{padding-block:56px}
 .row.today{font-weight:600;color:var(--accent)}
 .open{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;margin-top:12px;color:var(--ok)}
 .open i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.open.cerrado{color:#C2361F}
 .k{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600;display:block;margin-top:14px}
 .k:first-of-type{margin-top:0}
 .v{font-size:1.05rem;font-weight:600;user-select:all;overflow-wrap:anywhere}
@@ -418,11 +419,11 @@ footer a{color:var(--muted)}
 })();
 </script>
 <script>
-const H=[["Domingo","11:00 – 16:00"],["Lunes","10:00 – 20:00"],["Martes","10:00 – 20:00"],["Miércoles","10:00 – 20:00"],["Jueves","10:00 – 20:00"],["Viernes","10:00 – 20:00"],["Sábado","10:00 – 18:00"]];
+const H=[["Domingo","11:00 – 16:00"],["Lunes","8:00 – 16:00"],["Martes","8:00 – 16:00"],["Miércoles","8:00 – 16:00"],["Jueves","8:00 – 16:00"],["Viernes","8:00 – 16:00"],["Sábado","8:00 – 16:00"]];
 const d=new Date(), today=d.getDay();
 document.getElementById("hours").innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="row${i===today?" today":""}"><span>${H[i][0]}${i===today?" (hoy)":""}</span><span>${H[i][1]}</span></div>`).join("");
 const [a,b]=H[today][1].split(" – ").map(t=>parseInt(t)); const now=d.getHours(), abierto=now>=a&&now<b;
-document.getElementById("openNow").innerHTML=`<i></i>${abierto?"Abierto ahora":"Cerrado en este momento"}`;
+document.getElementById("openNow").innerHTML=`<i></i>${abierto?"Abierto ahora":"Cerrado en este momento"}`;document.getElementById("openNow").classList.toggle("cerrado",!abierto);
 document.getElementById("liveTxt").textContent=abierto?"Abierto ahora":"Pide por WhatsApp";
 document.getElementById("live").classList.toggle("closed",!abierto);
 document.getElementById("y").textContent=d.getFullYear();
