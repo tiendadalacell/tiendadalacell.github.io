@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="acceder.html",V="17";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="acceder.html",V="18";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi cuenta · DALACELL</title>
 <link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#0B3E86"><link rel="manifest" href="manifest.webmanifest">
@@ -123,7 +123,11 @@ input:focus{border-color:#5FD0FF;box-shadow:0 0 0 3px rgba(95,208,255,.22)}
 (function(){
   var $=function(id){return document.getElementById(id)};
   var C=window.SUPA||{},T=window.TIENDA||{},wa=String(T.whatsapp||"50670477013").replace(/\D/g,"");
-  $("oWa").href=$("yoWa").href="https://wa.me/"+wa+"?text="+encodeURIComponent("Hola, necesito ayuda con mi cuenta de la tienda.");
+  var YO=null;function waTxt(){var y=YO||{},v=function(id){var e=$(id);return e?String(e.value||"").trim():""};
+    var n=y.n||v("dN")||v("rN"),t=y.t||v("dT")||v("rT"),em=y.e||v("oE")||v("inE")||v("rE");
+    var m="Hola, necesito ayuda con mi cuenta de la tienda.";if(n)m+="\nNombre: "+n;if(t)m+="\nWhatsApp: "+t;if(em)m+="\nCorreo: "+em;
+    if(!n&&!t&&!em)m+="\nMi nombre es: ";return"https://wa.me/"+wa+"?text="+encodeURIComponent(m)}
+  ["oWa","yoWa"].forEach(function(id){var a=$(id);if(!a)return;a.href=waTxt();a.addEventListener("click",function(){a.href=waTxt()},true)});
   function ver(id){["vEntrar","vOlv","vNueva","vYo"].forEach(function(k){$(k).hidden=k!==id});scrollTo(0,0)}
   if(/olvido/.test(location.hash))setTimeout(function(){ver("vOlv");var e=/olvido=([^&]+)/.exec(location.hash);if(e)$("oE").value=decodeURIComponent(e[1])},0);
   document.addEventListener("click",function(e){var o=e.target.closest("[data-ojo]");if(o){var i=$(o.dataset.ojo);i.type=i.type==="password"?"text":"password"}var g=e.target.closest("[data-ir]");if(g)ver(g.dataset.ir)});
@@ -151,7 +155,7 @@ input:focus{border-color:#5FD0FF;box-shadow:0 0 0 3px rgba(95,208,255,.22)}
       +'<div class="est-s"><table><thead><tr><th>Fecha</th><th>Detalle</th><th class="n">Monto</th><th class="n">Saldo</th></tr></thead><tbody>'+ev.slice().reverse().map(function(e){return'<tr><td>'+fd(e.f)+'</td><td>'+esc(e.d)+'</td><td class="n '+(e.t==="a"?"ab":"")+'">'+(e.t==="a"?"−":"")+money(e.m)+'</td><td class="n">'+money(e.s)+'</td></tr>'}).join("")+'</tbody></table></div>'
       +(c.nota?'<p class="est-no">💬 '+esc(c.nota)+'</p>':"")}
   async function mostrarYo(u){var p=null;try{var r=await sb.from("clientes_tienda").select("*").eq("id",u.id).maybeSingle();p=r.data}catch(_){}
-    var n=(p&&p.nombre)||(u.user_metadata&&u.user_metadata.nombre)||u.email;$("yoN").textContent="Hola, "+String(n).split(" ")[0];$("yoE").textContent=u.email;$("yoIni").textContent=String(n).trim().charAt(0).toUpperCase();
+    var n=(p&&p.nombre)||(u.user_metadata&&u.user_metadata.nombre)||u.email;YO={n:(p&&p.nombre)||(u.user_metadata&&u.user_metadata.nombre)||"",t:(p&&p.telefono)||(u.user_metadata&&u.user_metadata.telefono)||"",e:u.email||""};$("yoN").textContent="Hola, "+String(n).split(" ")[0];$("yoE").textContent=u.email;$("yoIni").textContent=String(n).trim().charAt(0).toUpperCase();
     estadoCuenta(p);
     $("dN").value=(p&&p.nombre)||"";$("dT").value=(p&&p.telefono)||"";$("dC").value=(p&&p.cedula)||"";$("dD").value=(p&&p.direccion)||"";ver("vYo")}
   $("abrirReg").onclick=function(){$("fReg").hidden=false;$("abrirReg").hidden=true;$("regTxt").hidden=true;$("rN").focus()};
