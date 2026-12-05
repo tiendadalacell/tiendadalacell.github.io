@@ -127,14 +127,10 @@ language sql security definer set search_path = public stable as $$
   order by p.id desc limit 200;
 $$;
 create or replace function public.prov_responder(p_codigo text, p_id bigint, p_estado text, p_listo timestamptz, p_resp text) returns void
-language plpgsql security definer set search_path = public as $$
-begin
-  if p_estado not in ('lo_tengo','no_tengo','listo') then raise exception 'estado no válido'; end if;
-  update public.pedidos_prov p set estado = p_estado, listo_para = p_listo, respuesta = left(coalesce(p_resp,''), 500),
-    visto_dueno = false, actualizado = now()
-  from public.proveedores_app a
-  where p.id = p_id and p.prov = p_codigo and a.codigo = p.prov and a.activo and p.estado <> 'cancelado';
-  if not found then raise exception 'pedido no encontrado'; end if;
-end; $$;
+language sql security definer set search_path = public as $$
+  update public.pedidos_prov set estado = p_estado, listo_para = p_listo, respuesta = left(coalesce(p_resp, ''), 500), visto_dueno = false, actualizado = now()
+  where id = p_id and prov = p_codigo and estado <> 'cancelado' and p_estado in ('lo_tengo', 'no_tengo', 'listo')
+  and exists (select 1 from public.proveedores_app a where a.codigo = p_codigo and a.activo);
+$$;
 revoke all on function public.prov_entrar(text), public.prov_pedidos(text), public.prov_responder(text,bigint,text,timestamptz,text) from public;
 grant execute on function public.prov_entrar(text), public.prov_pedidos(text), public.prov_responder(text,bigint,text,timestamptz,text) to anon, authenticated;
