@@ -1,10 +1,11 @@
 // DALACELL: permite instalar la app y usarla sin internet.
 // Con internet siempre trae la versión más nueva y guarda una copia.
 // Sin internet abre la última copia guardada, para seguir trabajando.
-const VERSION = "2026-12-04-offline-1";
+const VERSION = "2026-12-04-offline-2";
 const CACHE = "dalacell-offline-v1";
 const AFUERA = /^https:\/\/(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
-self.addEventListener("install",()=>self.skipWaiting());
+const BASE=["admin-clientes.html","entrar.html","panel.html","app.html","index.html","colaborador.html","clientes.js","tienda-productos.js","seguridad.js","seg-comun.js","supabase-config.js","atras.js","chat-flotante.js","tema-interno.css","tema-morado.css","menu-tienda.js","iconos.js","manifest.webmanifest","icono-192.png","icono-512.png","favicon-48.png","version.json","https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"];
+self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.all(BASE.map(p=>{const u=new URL(p,self.location).href;return fetch(u,{cache:"no-store"}).then(r=>{if(r.ok){const k=u.startsWith(self.location.origin)?new Request(u.split("?")[0]):new Request(u);return c.put(k,r)}}).catch(()=>{})}))))});
 self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
 const SIN_RED='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:system-ui;background:#0E6BDB;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:20px"><div><div style="font-size:3rem">📶</div><h2>No hay internet</h2><p>Esta página todavía no se había abierto en este aparato.<br>Conéctese una vez y después funcionará sin internet.</p><button onclick="location.reload()" style="margin-top:10px;border:0;border-radius:12px;padding:12px 18px;font:700 1rem system-ui;background:#fff;color:#0E6BDB">Intentar otra vez</button></div>';
 self.addEventListener("fetch",e=>{
