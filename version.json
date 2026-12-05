@@ -1,20 +1,20 @@
 {
- "v": "2026-12-05T04:14:59.507Z",
- "notas": "Animación de entrada",
+ "v": "2026-12-05T04:16:30.878Z",
+ "notas": "Logo animado más largo y al cambiar de página",
  "paginas": {
-  "acceder.html": "20",
-  "admin-clientes.html": "72",
-  "admin.html": "41",
-  "app.html": "27",
-  "aprobar.html": "5",
-  "catalogo.html": "19",
-  "colaborador.html": "15",
-  "cuenta.html": "13",
-  "entrar.html": "21",
-  "index.html": "21",
-  "panel.html": "29",
-  "pedido.html": "10",
-  "equipo.html": "4",
-  "factura.html": "2"
+  "acceder.html": "21",
+  "admin-clientes.html": "73",
+  "admin.html": "42",
+  "app.html": "28",
+  "aprobar.html": "6",
+  "catalogo.html": "20",
+  "colaborador.html": "16",
+  "cuenta.html": "14",
+  "entrar.html": "22",
+  "index.html": "22",
+  "panel.html": "30",
+  "pedido.html": "11",
+  "equipo.html": "5",
+  "factura.html": "3"
  }
 }
