@@ -1,9 +1,9 @@
 {
- "v": "2026-12-05T03:39:04.580Z",
- "notas": "Ganancia por mes desde PEDIDOS_DIARIOS",
+ "v": "2026-12-05T03:47:46.152Z",
+ "notas": "Excel de ganancia arriba en Negocio",
  "paginas": {
   "acceder.html": "19",
-  "admin-clientes.html": "68",
+  "admin-clientes.html": "69",
   "admin.html": "40",
   "app.html": "26",
   "aprobar.html": "4",
