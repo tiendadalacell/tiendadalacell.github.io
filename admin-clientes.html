@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="104";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="105";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -115,7 +115,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .ln .p.pay{color:var(--ok)}
 .ln .x{width:32px;height:32px;border:0;border-radius:8px;background:var(--chip);cursor:pointer;font-size:1.05rem}
 .add{display:grid;grid-template-columns:140px 1fr 70px 120px auto;gap:8px;align-items:end;margin-top:10px;background:var(--bg);border-radius:12px;padding:10px}
-.add.ab{grid-template-columns:140px 130px 1fr auto}
+.add.ab{grid-template-columns:140px 130px 1fr auto}.cdsug{position:absolute;left:0;right:0;top:100%;z-index:40;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px -10px #0005;max-height:320px;overflow:auto;padding:4px}.cdsug button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:6px;border-radius:9px;cursor:pointer;font:inherit;color:var(--ink)}.cdsug button:hover,.cdsug button.on{background:#F1EBFF}.cdsug img,.cdsug i{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none;display:grid;place-items:center;font-style:normal;background:#f3f4f6}.cdsug b{display:block;font-size:.92rem}.cdsug small{color:var(--muted);font-size:.78rem}.cdsug .cdn{padding:10px;color:var(--muted);font-size:.88rem}
 .add>*{min-width:0}
 .none{color:var(--muted);font-size:.9rem;padding:10px 0}
 .ln input.cd{padding:6px 8px;border-radius:8px;background:transparent;border-color:transparent}
@@ -973,6 +973,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
 </form></div>
 
 <script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="tienda-borrador.js?v='+Date.now()+'" async><\/script>')</script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -1115,6 +1116,13 @@ function factImprimir(c){const{t,p,s}=totals(c);const w=window.open("","_blank")
 
 // --- Editor
 const prodNames=()=>{const o=[];(window.CATALOGO||[]).forEach(g=>(g.items||[]).forEach(i=>o.push(i)));return o};
+/* Productos para escoger en la factura: publicados y en borrador, sin tildes y por palabras */
+const prodTodos=()=>{const o=[],ya=new Set();(window.CATALOGO_TODO||window.CATALOGO||[]).forEach(g=>(g.items||[]).forEach(i=>{if(String(i.n||"").trim()&&!ya.has(i.id)){ya.add(i.id);o.push(Object.assign({cat:g.cat},i))}}));
+  ((window.BORRADOR&&BORRADOR.C)||[]).forEach(g=>(g.items||[]).forEach(i=>{if(String(i.n||"").trim()&&!ya.has(i.id)){ya.add(i.id);o.push(Object.assign({cat:g.cat,bor:1},i))}}));return o};
+const pNrm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9ñ]+/g," ").trim();
+function prodBuscar(t){const W=pNrm(t).split(" ").filter(w=>w).map(w=>w.length>3&&/s$/.test(w)?w.slice(0,-1):w);if(!W.length)return[];
+  return prodTodos().map(i=>{const h=" "+pNrm(i.n+" "+(i.cat||""))+" ";let sc=0,ok=true;W.forEach(w=>{if(h.includes(" "+w))sc+=2;else if(h.includes(w))sc+=1;else ok=false});return{i,sc:ok?sc+(i.bor?0:1):0}})
+    .filter(r=>r.sc>0).sort((a,b)=>b.sc-a.sc||a.i.n.length-b.i.n.length).slice(0,8).map(r=>r.i)}
 function renderEditor(){
   const E=$("editor");
   if(!cur){factLista();return}
@@ -1149,7 +1157,7 @@ function renderEditor(){
     <div class="fwrap"><table class="ftbl fcmp"><thead><tr><th>Fecha</th><th>Descripción</th><th class="pvc">Proveedor</th><th class="pvc">Fact. proveedor</th><th class="pvc">Garantía</th><th class="pvc n">Costo c/u 🔒</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Total</th><th></th></tr></thead><tbody>${compras.length?compras.map(({x,i})=>{const q=+x.c||1;return`<tr><td>${fdate(x.f)}</td><td><input class="cd" data-ci="${i}" value="${esc(x.d)}" aria-label="Descripción que ve el cliente">${x.ni?`<span class="priv">🔒 ${esc(x.ni)}</span>`:""}</td><td class="pvc"><select class="fsel" data-cpv="${i}"><option value="">—</option>${fPVs().map(p=>`<option ${String(x.pv||"").toUpperCase()===p.n.toUpperCase()?"selected":""}>${esc(p.n)}</option>`).join("")}${x.pv&&!fPVs().some(p=>p.n.toUpperCase()===String(x.pv).toUpperCase())?`<option selected>${esc(x.pv)}</option>`:""}</select>${x.pv&&fPvTel(x.pv)?`<small class="fsm mono">${esc(fPvTel(x.pv))}</small>`:""}</td><td class="pvc"><input class="fsel fnf" data-cnf="${i}" value="${esc(x.nf||"")}" placeholder="Ej. 000123" aria-label="Número de factura del proveedor"></td><td class="pvc"><select class="fsel" data-cg="${i}">${GAR.map(([v,n])=>`<option value="${v}" ${(+x.g||0)===v?"selected":""}>${n}</option>`).join("")}</select>${garInfo(x)?garHTML(x):""}</td><td class="pvc n"><input class="fsel fco" type="number" min="0" inputmode="numeric" data-cco="${i}" value="${x.co!=null&&x.co!==""?esc(x.co):""}" placeholder="—" aria-label="Costo por unidad (solo usted lo ve)">${x.co!=null&&x.co!==""&&+x.p?`<small class="fsm ${(+x.p-(+x.co))>=0?"g":"r"}">Gana ${money(q*((+x.p||0)-(+x.co||0)))}</small>`:""}</td><td class="n">${q}</td><td class="n">${money(x.p)}</td><td class="n"><b>${money(q*(+x.p||0))}</b></td><td><button class="x" data-del="compras" data-i="${i}" aria-label="Borrar compra">×</button></td></tr>`}).join(""):`<tr><td colspan="10" class="none">Sin compras todavía.</td></tr>`}</tbody></table></div>
     <form class="add" id="fC" novalidate>
       <div><label for="cF">Fecha</label><input id="cF" type="date" value="${today()}" required></div>
-      <div class="wide"><label for="cD">Producto</label><input id="cD" list="prods" placeholder="Escribe o elige del catálogo" required></div>
+      <div class="wide" style="position:relative"><label for="cD">Producto</label><input id="cD" placeholder="Escriba el nombre: si está en la lista, tóquelo" autocomplete="off" required><div id="cDsug" class="cdsug" hidden></div></div>
       <div><label for="cQ">Cant.</label><input id="cQ" type="number" min="1" step="1" value="1" required></div>
       <div><label for="cP">Precio c/u (${MON})</label><input id="cP" type="number" min="0" step="1" inputmode="numeric" required></div>
       <div class="pvc"><label for="cPv">Proveedor</label><div style="display:flex;gap:4px"><select id="cPv" style="flex:1;min-width:0"><option value="">—</option>${fPVs().map(p=>`<option>${esc(p.n)}</option>`).join("")}</select><button type="button" class="btn ghost small" id="cPvN" title="Agregar proveedor">+ nuevo</button></div></div>
@@ -1171,7 +1179,7 @@ function renderEditor(){
   </div>
   <div><label for="eNota">Mensaje que verá el cliente (opcional)</label><textarea id="eNota" placeholder="Ej. Pagos cada quincena. Gracias por tu preferencia.">${esc(c.nota)}</textarea></div>
   <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn main" id="eListo" type="button">✅ Listo, guardar factura</button><button class="btn ghost" id="eOtra">➕ Nueva cuenta para este cliente</button><button class="btn danger" id="eDel">Borrar este cliente</button></div>
-  <datalist id="prods">${prodNames().map(i=>`<option value="${esc(i.n)}">`).join("")}</datalist>`;
+`;
 
   $("ePvT").onclick=()=>{const o=document.body.classList.toggle("ocpv");try{localStorage.setItem("dalacell-ocpv",o?"1":"")}catch(_){}$("ePvT").textContent=o?"👁 Mostrar todo":"🙈 Ocultar al cliente"};
   $("eListo").onclick=()=>{toast("✅ Factura guardada");$("eBack").click()};
@@ -1208,7 +1216,14 @@ function renderEditor(){
   $("eOtra").onclick=()=>{const k=DB.clientes.filter(x=>norm(x.code)===norm(c.code)).length+1;const nc2={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n:(c.nc||c.n).toUpperCase()+" · CUENTA "+k,nc:c.nc||"",tel:c.tel||"",code:c.code,nota:"",compras:[],abonos:[],creado:today()};if(c.reg)nc2.reg=c.reg;DB.clientes.push(nc2);cur=nc2;saveDraft();renderList();renderEditor();window.scrollTo(0,0);toast("Cuenta nueva creada con el mismo código. Agrega la compra abajo.")};
   $("eDel").onclick=e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Seguro? Toca otra vez para borrar";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Borrar este cliente"}},3500);return}
     DB.clientes=DB.clientes.filter(x=>x!==c);cur=null;saveDraft();renderList();renderEditor();$("layout").classList.remove("editing");toast("Cliente borrado")};
-  $("cD").oninput=e=>{const m=prodNames().find(i=>i.n===e.target.value);if(m&&!$("cP").value)$("cP").value=m.p};
+  {const inp=$("cD"),box=$("cDsug");let L=[],ix=-1;
+    const elegir=i=>{inp.value=i.n;if(+i.p>0&&!$("cP").value)$("cP").value=i.p;box.hidden=true;$("cP").focus()};
+    const pinta=()=>{L=prodBuscar(inp.value);ix=-1;if(!inp.value.trim()||!L.length){box.hidden=!inp.value.trim();box.innerHTML=inp.value.trim()?'<div class="cdn">No está en la lista: se guarda como lo escribió ✍️</div>':"";return}
+      box.innerHTML=L.map((i,k)=>`<button type="button" data-k="${k}">${i.img?`<img src="${esc(i.img)}" alt="" loading="lazy">`:"<i>📦</i>"}<span><b>${esc(i.n)}</b><small>${esc(i.cat||"")}${+i.p>0?" · "+money(+i.p):""}${i.bor?" · borrador":""}</small></span></button>`).join("");box.hidden=false};
+    inp.oninput=pinta;inp.onfocus=()=>{if(inp.value.trim())pinta()};
+    box.onpointerdown=e=>e.preventDefault();box.onclick=e=>{const b=e.target.closest("[data-k]");if(b)elegir(L[+b.dataset.k])};
+    inp.onblur=()=>setTimeout(()=>{box.hidden=true},150);
+    inp.onkeydown=e=>{if(box.hidden||!L.length)return;const bs=box.querySelectorAll("[data-k]");if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();ix=(ix+(e.key==="ArrowDown"?1:-1)+bs.length)%bs.length;bs.forEach((b,k)=>b.classList.toggle("on",k===ix))}else if(e.key==="Enter"&&ix>=0){e.preventDefault();elegir(L[ix])}else if(e.key==="Escape")box.hidden=true}}
   $("fC").onsubmit=e=>{e.preventDefault();{const falta=(id,m)=>{const i=$(id);i.focus();i.style.outline="3px solid #C2361F";setTimeout(()=>{i.style.outline=""},2500);toast(m)};if(!$("cD").value.trim())$("cD").value="Artículo";if($("cP").value===""||!(+$("cP").value>=0))return falta("cP","✍️ Escriba el precio");if($("cF").value==="")return falta("cF","Escriba la fecha")}const nv={f:$("cF").value,d:$("cD").value.trim(),c:Math.max(1,parseInt($("cQ").value)||1),p:Math.max(0,Math.round(+$("cP").value||0))};if($("cPv").value)nv.pv=$("cPv").value;if(+$("cG").value)nv.g=+$("cG").value;{const nf=$("cNf").value.trim();if(nf)nv.nf=nf}c.compras.push(nv);saveDraft();renderList();renderEditor();toast("Compra agregada")};
   $("fA").onsubmit=e=>{e.preventDefault();if(!(+$("aM").value>0)){$("aM").focus();toast("✍️ Escriba el monto del abono");return}if(!$("aF").value){$("aF").focus();toast("Escriba la fecha");return}if($("aF").value>today()){toast("La fecha del abono no puede ser del futuro");return}c.abonos.push({f:$("aF").value,m:Math.round(+$("aM").value||0),d:$("aD").value.trim(),fp:fpSel});saveDraft();renderList();renderEditor();toast("Abono registrado")};
   E.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(!b.dataset.armed){b.dataset.armed=1;b.textContent="✓";b.style.background="var(--sale)";b.style.color="#fff";b.title="Toca otra vez para borrar";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="×";b.style.background=b.style.color=""}},2500);return}
