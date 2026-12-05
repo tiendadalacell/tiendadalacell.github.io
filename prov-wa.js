@@ -4,7 +4,7 @@
 window.DLX_PROV_WA = function(o){
   var num = String(o.tel || "").replace(/\D/g, ""); if (num.length === 8) num = "506" + num;
   var img = o.img ? new URL(o.img, location.href).href : "";
-  var conFoto = o.texto + (img ? "\n📷 Foto: " + img : "");
+  var conFoto = o.conLink ? o.texto : o.texto + (img ? "\n📷 Foto: " + img : "");
   if (!num) { if (o.web) window.open(/^https?:/i.test(o.web) ? o.web : "https://" + o.web, "_blank", "noopener"); return; }
   if (window.DalacellApp && DalacellApp.compartirWa) { DalacellApp.compartirWa(img, o.texto, num); return; }
   var wa = function(){ var u = "https://wa.me/" + num + "?text=" + encodeURIComponent(conFoto); var w = window.open(u, "_blank", "noopener"); if (!w) location.href = u; };

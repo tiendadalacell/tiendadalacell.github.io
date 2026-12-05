@@ -227,7 +227,10 @@
   function vLeer(){
     if (!vConv) return Promise.resolve();
     if (vEnCurso) return vEnCurso;
-    vEnCurso = rpc("chat_leer", { p_conv: vConv, p_desde: vUlt }).then(function(l){ vVacio = (l && l.length) ? 0 : Math.min(vVacio + 1, 6); return l; });
+    vEnCurso = rpc("chat_leer", { p_conv: vConv, p_desde: vUlt }).then(function(l){ vVacio = (l && l.length) ? 0 : Math.min(vVacio + 1, 6);
+      /* ¿La tienda borró o archivó esta conversación? Se revisa si el último mensaje todavía existe */
+      if ((!l || !l.length) && vUlt > 0 && vVacio % 2 === 1) return rpc("chat_leer", { p_conv: vConv, p_desde: vUlt - 1 }).then(function(u){ if (!u || !u.length) vCerrada(); return []; });
+      return l; });
     vEnCurso.then(function(){ vEnCurso = null; }, function(){ vEnCurso = null; vVacio = Math.min(vVacio + 1, 6); });
     return vEnCurso.then(function(l){
       (l || []).forEach(function(d){ vUlt = Math.max(vUlt, +d.id); vBurbuja(d); if (d.de === "tienda" && !(VIVO && chAbierto)) vNuevos++; });
@@ -236,6 +239,12 @@
     }).catch(function(){});
   }
   function marcarBadge(){ var b = m.querySelector(".bdg"); if (b) { b.hidden = !vNuevos; b.textContent = vNuevos; } }
+  function vCerrada(){
+    try { localStorage.removeItem("dlx-chat-conv"); } catch (_) {}
+    vConv = ""; vUlt = 0; vNuevos = 0; marcarBadge(); if (!vCont) return;
+    vCont.innerHTML = ""; var d = document.createElement("div"); d.className = "bo";
+    d.innerHTML = "✅ La tienda cerró esta conversación.<br>Si necesita algo más, escríbanos aquí y empezamos una nueva. 😊"; vCont.appendChild(d);
+  }
   function vPoll(){ clearTimeout(vTimer); var base = (VIVO && chAbierto) ? 4000 : 25000; vTimer = setTimeout(function(){ if (!document.hidden && vConv) vLeer(); vPoll(); }, base + vVacio * ((VIVO && chAbierto) ? 2000 : 10000)); }
   document.addEventListener("visibilitychange", function(){ if (!document.hidden && vConv) { vVacio = 0; vLeer(); } });
   function modoVivo(on){

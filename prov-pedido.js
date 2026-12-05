@@ -24,7 +24,7 @@
         (ini.cli ? '<p style="margin:0;color:#c4b5fd;font-size:13px">Pedido de: <b>' + esc(ini.cli) + "</b> (el proveedor no ve los datos del cliente)</p>" : "") +
         (sel ? '<div class="sel" style="margin-top:10px">' + (sel.img ? '<img src="' + esc(sel.img) + '" alt="">' : "") + '<div style="flex:1"><b>' + esc(sel.n) + '</b><br><small style="color:#a78bfa">' + esc(sel.cat) + '</small><br><a href="#" id="ppCam" style="color:#fde68a;font-size:13px">Cambiar producto</a></div></div>' :
           '<label>Producto<input id="ppQ" placeholder="Busque el producto…" autocomplete="off"></label><div class="lst" id="ppL"></div>') +
-        '<label>Proveedor<select id="ppP">' + opts(pvSel) + '</select></label><div style="display:grid;grid-template-columns:110px 1fr;gap:8px"><label>Cantidad<input id="ppC" type="number" min="1" value="' + (ini.c || 1) + '"></label><label>Nota para el proveedor<input id="ppN" maxlength="300" placeholder="Ej.: color celeste" value="' + esc(ini.nota || "") + '"></label></div>' +
+        '<label>Proveedor<select id="ppP">' + opts(pvSel) + '</select></label><div style="display:grid;grid-template-columns:110px 1fr;gap:8px"><label>Cantidad<input id="ppC" type="number" min="1" value="' + (ini.c || 1) + '"></label><label>Talla / color / nota<input id="ppN" maxlength="300" placeholder="Ej.: talla 38, color celeste" value="' + esc(ini.nota || "") + '"></label></div>' +
         '<div class="bb"><button type="button" class="wa" id="ppW">📲 WhatsApp con foto</button><button type="button" class="ap" id="ppA">📦 A su app de proveedor</button></div><p class="ms" id="ppM"></p></div>';
       document.getElementById("ppX").onclick = function(){ bg.remove(); };
       var q = document.getElementById("ppQ");
@@ -42,8 +42,8 @@
         return { c: c, n: n, p: pv(s.value), cod: (M[sel.id] && M[sel.id].cod) || "" }; };
       document.getElementById("ppW").onclick = function(){ var d = datos(); if (!d) return; if (!d.p) { alert("Ese proveedor no tiene número."); return; }
         var t = String(d.p.tel || "").replace(/\D/g, "").slice(-8);
-        var txt = "Hola " + d.p.n.split(" ")[0] + ", le escribe DALACELL (7047-7013). Necesito:\n• " + sel.n + (d.cod ? " (código " + d.cod + ")" : "") + "\n• Cantidad: " + d.c + (d.n ? "\n• Nota: " + d.n : "") + "\n¿Lo tiene disponible y qué día está listo?";
-        DLX_PROV_WA({ tel: t, web: d.p.web, texto: txt, img: sel.img }); document.getElementById("ppM").textContent = "✅ Abriendo WhatsApp del proveedor…"; };
+        var txt = "Hola " + d.p.n.split(" ")[0] + ", le escribe DALACELL (7047-7013). Necesito:\n• " + sel.n + (d.cod ? " (código " + d.cod + ")" : "") + "\n• Cantidad: " + d.c + (d.n ? "\n• " + (/^talla/i.test(d.n) ? d.n : "Nota: " + d.n) : "") + (sel.img ? "\n📷 Foto: " + new URL(sel.img, location.href).href : "") + "\n¿Lo tiene disponible y qué día y hora está listo?";
+        DLX_PROV_WA({ tel: t, web: d.p.web, texto: txt, img: sel.img, conLink: true }); document.getElementById("ppM").textContent = "✅ Abriendo WhatsApp del proveedor…"; };
       A.onclick = function(){ var d = datos(); if (!d) return; var a = app(); if (!a) return; A.disabled = true; A.textContent = "Enviando…";
         sb.from("pedidos_prov").insert({ prov: a.codigo, producto: sel.n, cantidad: d.c, nota: d.n || null, img: sel.img ? new URL(sel.img, location.href).href : null }).then(function(r){
           if (r.error) { A.disabled = false; A.textContent = "📦 A su app de proveedor"; alert("No se pudo enviar: " + (/relation|does not exist/i.test(r.error.message) ? "falta correr el código de proveedores en Supabase." : r.error.message)); return; }
