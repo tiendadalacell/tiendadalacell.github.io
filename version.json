@@ -1,20 +1,20 @@
 {
- "v": "2026-12-05T05:12:02.993Z",
- "notas": "Mascota más lenta y tierna",
+ "v": "2026-12-05T05:17:17.904Z",
+ "notas": "Mascota que camina y baila",
  "paginas": {
-  "acceder.html": "30",
-  "admin-clientes.html": "86",
-  "admin.html": "51",
-  "app.html": "37",
-  "aprobar.html": "15",
-  "catalogo.html": "29",
-  "colaborador.html": "26",
-  "cuenta.html": "23",
-  "entrar.html": "34",
-  "index.html": "31",
-  "panel.html": "39",
-  "pedido.html": "20",
-  "equipo.html": "14",
-  "factura.html": "12"
+  "acceder.html": "31",
+  "admin-clientes.html": "87",
+  "admin.html": "52",
+  "app.html": "38",
+  "aprobar.html": "16",
+  "catalogo.html": "30",
+  "colaborador.html": "27",
+  "cuenta.html": "24",
+  "entrar.html": "35",
+  "index.html": "32",
+  "panel.html": "40",
+  "pedido.html": "21",
+  "equipo.html": "15",
+  "factura.html": "13"
  }
 }
