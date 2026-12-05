@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/* Siempre la versión más nueva */(function(){var P="equipo.html",V="2";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var v=j&&j.paginas&&j.paginas[P];if(v&&v!==V){var k="dlx-v-"+P;if(sessionStorage.getItem(k)!==v){sessionStorage.setItem(k,v);location.replace(P+"?v="+v+location.hash)}}}).catch(function(){})}catch(_){}})()</script>
+<script>/* Siempre la versión más nueva */(function(){var P="equipo.html",V="3";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var v=j&&j.paginas&&j.paginas[P];if(v&&v!==V){var k="dlx-v-"+P;if(sessionStorage.getItem(k)!==v){sessionStorage.setItem(k,v);location.replace(P+"?v="+v+location.hash)}}}).catch(function(){})}catch(_){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>DALACELL Equipo</title><meta name="theme-color" content="#0A47A8">
-<link rel="icon" type="image/png" href="favicon-48.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest-equipo.webmanifest"><link rel="icon" type="image/png" href="favicon-48.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@500;600;700&display=swap">
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
@@ -37,5 +37,6 @@ h1{font:800 1.9rem Sora,system-ui;margin:14px 0 2px;letter-spacing:.02em}
 <script>(function(){var h=new Date().getHours(),s=h<12?"☀️ ¡Buenos días!":h<19?"🌤️ ¡Buenas tardes!":"🌙 ¡Buenas noches!";try{var x=JSON.parse(localStorage.getItem("dalacell-colab-sesion")||sessionStorage.getItem("dalacell-colab-sesion")||"null");if(x&&x.n)s+=" "+x.n}catch(_){}document.getElementById("hola").textContent=s})()</script>
 <style id="nocopia">body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}img,a{-webkit-user-drag:none}@media print{body{display:none!important}}</style>
 <script>document.addEventListener("contextmenu",function(e){e.preventDefault()});document.addEventListener("dragstart",function(e){e.preventDefault()})</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
