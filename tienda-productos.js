@@ -459,8 +459,7 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/fd8a1ecc4f65ce3c.jpg",
-    "vid": "videos/llave-maya-32gb.mp4"
+    "img": "fotos/fd8a1ecc4f65ce3c.jpg"
    },
    {
     "id": "pmxbbf91665f3cf",
@@ -1639,8 +1638,7 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/76bdef58f0b85aee.jpg",
-    "vid": "videos/taladro-18v.mp4"
+    "img": "fotos/76bdef58f0b85aee.jpg"
    },
    {
     "id": "pmxbbf85e67c294",
