@@ -53,7 +53,7 @@
     ".dlxM .gb .wa{background:#1FAF5A;color:#fff}.dlxM .gb .no{background:#ffffff1a;color:#e9d5ff}",
     ".dlxM .gb .x{position:absolute;top:2px;right:4px;min-height:0;width:26px;height:26px;padding:0;justify-content:center;background:none;color:#c4b5fd;font-size:16px}",
     ".dlxM .ch{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(" + (enCatalogo ? "220px" : "142px") + " + env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 20px));max-height:min(460px,calc(100vh - 260px));display:none;flex-direction:column;border-radius:18px;background:#120822;border:1px solid #a855f7aa;box-shadow:0 20px 50px -12px #000e,0 0 24px -8px #a855f7;pointer-events:auto;overflow:hidden;color:#f3e8ff}",
-    ".dlxM.chat .ch{display:flex;animation:dlxMc .3s ease}",
+    ".dlxM.chat .ch{display:flex;animation:dlxMc .3s ease}.dlxM.chat .gb{display:none!important}",
     "@keyframes dlxMc{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}",
     ".dlxM .chh{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(135deg,#7c3aed,#ff5a36);color:#fff;font:800 14px system-ui}",
     ".dlxM .chh small{display:block;font-weight:500;font-size:11px;opacity:.9}",
@@ -64,6 +64,7 @@
     ".dlxM .chm .yo{align-self:flex-end;background:#7c3aed;color:#fff;border-radius:14px 14px 4px 14px}",
     ".dlxM .chm .bo a{display:inline-flex;margin-top:6px;margin-right:6px;padding:6px 10px;border-radius:9px;background:#1FAF5A;color:#fff;font-weight:700;text-decoration:none}",
     ".dlxM .chm .bo a.ct{background:#ffffff1f;color:#f3e8ff}",
+    ".dlxM .chm .bo .dlxHablar{display:inline-flex;margin-top:8px;padding:8px 12px;border:0;border-radius:10px;background:#16a34a;color:#fff;font:800 13px system-ui;cursor:pointer}",
     ".dlxM .chm .it{display:flex;gap:9px;align-items:center;padding:7px 0;border-bottom:1px solid #ffffff14}",
     ".dlxM .chm .it>img,.dlxM .chm .it>span{flex:none;width:54px;height:54px;border-radius:10px;object-fit:cover;background:#ffffff14;display:grid;place-items:center;font-size:24px}",
     ".dlxM .chm .in{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}.dlxM .chm .in b{font-size:13px;line-height:1.25}.dlxM .chm .in>span{color:#fdba74;font-weight:800;font-size:13px}",
@@ -198,6 +199,7 @@
     if (!chm.children.length) {
       var e = estado();
       burbuja("bo", e.saludo + " Soy el asistente de <b>DALACELL</b> 🤖. Pregúnteme por precios, " + (APP_CLI ? "abonos, " : "") + "envíos u horario. " + e.abre);
+      var bt = burbuja("bo", "¿Quiere hablar con una persona? <button type=\"button\" class=\"ct dlxHablar\">💬 Escribirle a la tienda</button>"); var hb = bt && bt.querySelector ? bt.querySelector(".dlxHablar") : null; if (hb) hb.onclick = function(){ modoVivo(true); };
     }
     setTimeout(function(){ try { chInp.focus({ preventScroll: true }); } catch (_) {} }, 250);
   }

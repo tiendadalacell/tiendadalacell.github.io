@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="acceder.html",V="37";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="acceder.html",V="38";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi cuenta · DALACELL</title>
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><meta name="theme-color" content="#3B0F8C"><link rel="manifest" href="manifest.webmanifest">
@@ -233,6 +233,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
       <button class="btn rojo">Guardar mis datos</button>
     </form>
   </div>
+<div style="max-width:560px;margin:18px auto;text-align:center"><button type="button" id="escribirTienda" style="width:100%;min-height:52px;border:0;border-radius:16px;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;font:800 17px system-ui,sans-serif;cursor:pointer">💬 Escribirle a la tienda</button><small style="display:block;margin-top:6px;color:#a78bfa">Le responde una persona de DALACELL por aquí mismo</small></div>
 <div id="dlxAppDl"></div>
 </main>
 
@@ -320,5 +321,8 @@ document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();
 if(navigator.share){try{navigator.share=function(){return Promise.reject(new Error("Compartir requiere permiso del dueño"))}}catch(_){}}})()</script>
 <script src="atras.js" defer></script>
 <script src="icono-vivo.js" defer></script>
+<script src="canal.js?v=1"></script>
+<script src="mascota.js?v=7" defer></script>
+<script>document.getElementById("escribirTienda").onclick=function(){if(window.DLX_CHAT)DLX_CHAT.abrir();else location.href="index.html"}</script>
 </body>
 </html>
