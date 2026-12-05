@@ -1,6 +1,6 @@
 {
- "v": "2026-12-05T06:01:44.979Z",
- "notas": "App propia sin barra de dirección",
+ "v": "2026-12-05T06:12:12.014Z",
+ "notas": "App para clientes con publicar/dejar de publicar",
  "paginas": {
   "acceder.html": "33",
   "admin-clientes.html": "90",
@@ -11,8 +11,8 @@
   "colaborador.html": "29",
   "cuenta.html": "25",
   "entrar.html": "37",
-  "index.html": "37",
-  "panel.html": "43",
+  "index.html": "38",
+  "panel.html": "44",
   "pedido.html": "22",
   "equipo.html": "18",
   "factura.html": "14",

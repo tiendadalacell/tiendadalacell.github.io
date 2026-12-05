@@ -45,6 +45,7 @@ jobs:
           mkdir -p descargas
           cp android/app/build/outputs/apk/tienda/release/app-tienda-release.apk descargas/DALACELL.apk
           cp android/app/build/outputs/apk/equipo/release/app-equipo-release.apk descargas/DALACELL-Equipo.apk
+          cp android/app/build/outputs/apk/clientes/release/app-clientes-release.apk descargas/DALACELL-Clientes.apk
           FP=$(keytool -list -v -keystore ~/dlx-firma/dalacell.jks -alias dalacell -storepass "$(cat ~/dlx-firma/pass)" | grep -m1 'SHA256:' | awk '{print $2}')
           python3 - "$FP" <<'PY'
           import json,sys

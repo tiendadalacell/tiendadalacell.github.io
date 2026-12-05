@@ -144,6 +144,18 @@ public class Principal extends Activity {
         return ("https".equals(sc) || "http".equals(sc)) && SITIO.equalsIgnoreCase(u.getHost());
     }
 
+    /** En la app de clientes solo se abren las páginas de la tienda. */
+    private boolean permitida(Uri u) {
+        String lista = getString(R.string.permitidas);
+        if (lista.isEmpty()) return true;
+        String p = u.getPath();
+        if (p == null || p.equals("/") || p.isEmpty()) return true;
+        String pag = p.substring(p.lastIndexOf('/') + 1);
+        if (pag.isEmpty()) return true;
+        for (String x : lista.split(",")) if (x.trim().equalsIgnoreCase(pag)) return true;
+        return !pag.endsWith(".html");
+    }
+
     private boolean esWeb(Uri u) {
         String sc = u.getScheme();
         return "about".equals(sc) || "blob".equals(sc) || "data".equals(sc) || "javascript".equals(sc);
@@ -199,6 +211,7 @@ public class Principal extends Activity {
         }
 
         private boolean decidir(WebView v, Uri u) {
+            if (esNuestro(u) && !permitida(u)) { v.loadUrl(getString(R.string.launch_url)); return true; }
             if (esNuestro(u) || esWeb(u)) return false;
             abrirFuera(u.toString());
             // Si era una ventana nueva que solo iba para afuera (WhatsApp, correo…), se cierra sola.
