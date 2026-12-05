@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 4/12/2026, 10:23:19 p. m.
+// Archivo generado por admin.html — 05/12/2026
 window.TIENDA = {
  "nombre": "DALACELL",
  "whatsapp": "50670477013",
@@ -450,6 +450,72 @@ window.CATALOGO = [
  {
   "cat": "Electrónica",
   "items": [
+   {
+    "id": "pmx6ceec6953b91",
+    "n": "Audífono inalámbrico PRO090",
+    "d": "Diseño abierto que no tapa el oído, Bluetooth 6.0 y sonido HiFi. Estuche con pantalla. Incluye cargador y correa.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/10e7565963270520.jpg"
+   },
+   {
+    "id": "pmx6ced660895d3",
+    "n": "Proyector gamer 2 en 1 con 2 controles",
+    "d": "Proyector con control remoto y 2 controles inalámbricos para jugar.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a227436d3e9cb966.jpg"
+   },
+   {
+    "id": "pmx6ced57fe886c",
+    "n": "Tablet Jiaenova Pad S26 Ultra",
+    "d": "Android 15, 4 GB de RAM, 64 GB, pantalla de 10.1\", 5G, cámaras de 13 y 30 MP, batería de 8 000 mAh. Incluye teclado, mouse, lápiz, estuche, cargador y vidrio templado.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7f7f65e640fe7cfe.jpg"
+   },
+   {
+    "id": "pmx6ced21674b7b",
+    "n": "Consola GameStation 5 (200 juegos)",
+    "d": "200 juegos clásicos, 2 controles USB y conexión AV a la tele.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/109ef7d3d2fcbb13.jpg"
+   },
+   {
+    "id": "pmx6cecf555e700",
+    "n": "Tablet para niños Kidiby con kit de regalo",
+    "d": "Tablet Android con estuche protector y asa. Incluye cargador y kit: lápices, libreta, stickers, reloj y pulsera. Colores: celeste, amarillo y rosado.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7520e936a1614dcd.jpg"
+   },
+   {
+    "id": "pmx6cecc189335a",
+    "n": "Consola Super Mini S-620 (620 juegos)",
+    "d": "620 juegos clásicos de 8 bits, 2 controles y salida AV a la tele.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/68ea4e9d3bdfc98a.jpg"
+   },
    {
     "id": "pmx6ydjswaan",
     "n": "Pantalla Xaomi 65 Pulgadas",
@@ -943,24 +1009,24 @@ window.CATALOGO = [
    {
     "id": "pmx6qopzut8h",
     "n": "Audífonos inalámbricos M39",
-    "d": "",
+    "d": "Bluetooth 5.3, estuche de carga con pantalla digital y sonido estéreo.",
     "p": 0,
     "t": [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/c1e4a8f464370c04.jpg"
+    "img": "fotos/133ff56019ad2f4d.jpg"
    },
    {
     "id": "pmx6qoq3abh3",
-    "n": "Cámara digital Mini Flip",
-    "d": "",
+    "n": "Cámara digital Mini Flip LK-027",
+    "d": "Pantalla abatible hacia arriba, compacta y portátil. Ideal para fotos y videos. Colores: rosado, celeste, blanco y negro.",
     "p": 0,
     "t": [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/a7d2a932fb9aee37.jpg"
+    "img": "fotos/e9f4747817098e63.jpg"
    }
   ]
  },
@@ -1013,6 +1079,28 @@ window.CATALOGO = [
  {
   "cat": "Maquillaje",
   "items": [
+   {
+    "id": "pmx6cee069cc500",
+    "n": "Limpiador eléctrico de brochas (morado)",
+    "d": "Limpieza automática de varias brochas a la vez. Recargable por USB y portátil.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/af6de3c909eb4fcc.jpg"
+   },
+   {
+    "id": "pmx6cedcc228fc8",
+    "n": "Limpiador de brochas de maquillaje",
+    "d": "Limpieza profunda y rápida. Recipiente transparente para varias brochas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/487e0a6ef18205cd.jpg"
+   },
    {
     "id": "pmx6qoqau058",
     "n": "Maletín de maquillaje Unicornio",
@@ -1095,6 +1183,17 @@ window.CATALOGO = [
  {
   "cat": "Ropa",
   "items": [
+   {
+    "id": "pmx6cebfc39c7d0",
+    "n": "Bolso de mano con dije de cerezas",
+    "d": "Colores: negro, blanco, mostaza, rojo, café, rosado y celeste.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6bf58098a59b5181.jpg"
+   },
    {
     "id": "pmx6ydjsw06f",
     "n": "Medias",
@@ -1200,6 +1299,39 @@ window.CATALOGO = [
  {
   "cat": "Hogar",
   "items": [
+   {
+    "id": "pmx6cee7e15a2f0",
+    "n": "Repelente de moscas con aspas giratorias",
+    "d": "Sin químicos, silencioso y portátil. Para la casa, restaurante o campamento.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2c3477b49b5c811f.jpg"
+   },
+   {
+    "id": "pmx6cee3e382eb8",
+    "n": "Dispensador automático de jabón líquido",
+    "d": "Sensor sin contacto, 4 niveles de salida, recargable por USB, resistente al agua (IPX5). Capacidad de 400 ml.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4bfb0dd1fe9028d0.jpg"
+   },
+   {
+    "id": "pmx6ced9593086b",
+    "n": "Cinta de luces LED RGB",
+    "d": "Con control remoto, adhesivo, conexión a 110 V y receptor compatible con Alexa.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6bd3899158cb517b.jpg"
+   },
    {
     "id": "pmx6ydjswggz",
     "n": "Cocina/ Ester",
@@ -2241,6 +2373,39 @@ window.CATALOGO = [
   "cat": "Bebés y juguetes",
   "items": [
    {
+    "id": "pmx6ceefe494067",
+    "n": "Perro robot inteligente con control",
+    "d": "Control remoto, batería recargable, canasta y diferentes maniobras. Incluye cable de carga.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/aa9f0ff8fc740dfa.jpg"
+   },
+   {
+    "id": "pmx6cec944b5179",
+    "n": "Botella térmica Snoopy",
+    "d": "Con botón de apertura y seguro. 4 diseños: rosado, dorado, rosado con helado y verde.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4d351e7a2832d7a3.jpg"
+   },
+   {
+    "id": "pmx6cec4fe63d45",
+    "n": "Botella térmica Super Mario",
+    "d": "Con botón de apertura y seguro. Diseños: rojo, rosado y blanco.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/74a5cb2fda02827e.jpg"
+   },
+   {
     "id": "pmx6ydjsvrfi",
     "n": "Coche",
     "d": "",
@@ -2426,6 +2591,17 @@ window.CATALOGO = [
   "cat": "Belleza",
   "items": [
    {
+    "id": "pmx6cebda1292a4",
+    "n": "Masajeador cervical",
+    "d": "Almohada de masaje para cuello y hombros. Diseño ergonómico y fácil de usar. Incluye caja original.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3d8e5317195a187a.jpg"
+   },
+   {
     "id": "pmx6ydjsw42o",
     "n": "Perfume Hombre 2",
     "d": "",
@@ -2478,6 +2654,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-05T04:23:19.990Z";
+window.PRODUCTOS_ACT = "2026-12-05T13:37:53.918Z";
 // Los productos sin nombre se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()})})}).filter(function(c){return c.items.length});

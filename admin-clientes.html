@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="91";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="92";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1083,7 +1083,7 @@ try{if(localStorage.getItem("dalacell-ocpv"))document.body.classList.add("ocpv")
 function factLista(){const E=$("editor"),all=DB.clientes;let fac=0,cob=0,por=0,atr=0;all.forEach(c=>{const{t,p,s}=totals(c);fac+=t;cob+=p;por+=Math.max(0,s);if(fEstado(c)==="at")atr++});
   const q=fQ.toLowerCase();const fF=fVer?fFil:"todas";const l=all.filter(c=>{const e=fEstado(c);if(fF==="saldo"&&!(e==="pe"||e==="at"))return false;if(fF==="at"&&e!=="at")return false;if(fF==="pa"&&e!=="pa")return false;
     return!q||[c.n,c.nc,c.tel,c.code,fNum(c),fNfs(c)].join(" ").toLowerCase().includes(q)}).sort((a,b)=>totals(b).s-totals(a).s||String(a.n).localeCompare(String(b.n),"es"));
-  E.innerHTML=`<div class="fh"><h2 class="ptit" style="margin:0;flex:1">Facturación</h2><button class="btn ghost" type="button" data-fx="vapp">🛍️ Ventas por app</button><button class="btn ghost" type="button" data-fx="imp">📥 Importar</button><button class="btn ghost" type="button" data-fx="mas">⋯ Más</button><button class="btn main" type="button" data-fx="nueva">+ Nueva factura</button></div>
+  E.innerHTML=`<div class="fh"><h2 class="ptit" style="margin:0;flex:1">Facturación</h2><button class="btn ghost" type="button" data-fx="vapp">🛍️ Ventas por app</button><button class="btn ghost" type="button" data-fx="pprov">🏷️ Proveedores<span id="ppBd" style="margin-left:6px;background:#dc2626;color:#fff;border-radius:999px;padding:0 7px;font-size:.75rem" hidden></span></button><button class="btn ghost" type="button" data-fx="imp">📥 Importar</button><button class="btn ghost" type="button" data-fx="mas">⋯ Más</button><button class="btn main" type="button" data-fx="nueva">+ Nueva factura</button></div>
    <div class="fk"><div><small>Facturado</small><b>${money(fac)}</b></div><div class="v"><small>Cobrado</small><b>${money(cob)}</b></div><div class="r"><small>Por cobrar</small><b>${money(por)}</b></div><div><small>Cuentas</small><b>${all.length} · ${atr} atrasada${atr===1?"":"s"}</b></div></div>
    <div class="ftb"><input id="fQ" type="search" placeholder="Buscar por cliente, teléfono, N° de factura o factura del proveedor" value="${esc(fQ)}" autocomplete="off"><div class="fchips">${[["saldo","Con saldo"],["at","Atrasadas"],["pa","Pagadas"],["todas","Todas"]].map(([k,v])=>`<button type="button" data-ff="${k}" aria-pressed="${fVer&&fFil===k}">${v}</button>`).join("")}</div></div>
    <div class="fwrap"><table class="ftbl"><thead><tr><th>N° factura</th><th>Cliente</th><th>Teléfono</th><th class="pvc">Fact. proveedor</th><th>Última fecha</th><th class="n">Total</th><th class="n">Abonado</th><th class="n">Saldo</th><th>Estado</th><th></th></tr></thead><tbody>
@@ -1092,7 +1092,7 @@ function factLista(){const E=$("editor"),all=DB.clientes;let fac=0,cob=0,por=0,a
   const qi=$("fQ");if(qi){qi.oninput=()=>{fQ=qi.value;fMax=100;const p=qi.selectionStart;factLista();const n=$("fQ");n.focus();n.setSelectionRange(p,p)}}}
 document.addEventListener("click",e=>{if(!$("layout")||$("layout").hidden||!$("editor").contains(e.target))return;
   const f=e.target.closest("[data-ff]");if(f){if(fVer&&fFil===f.dataset.ff)fVer=false;else{fFil=f.dataset.ff;fVer=true}fMax=100;factLista();return}
-  const x=e.target.closest("[data-fx]");if(x){const k=x.dataset.fx;if(k==="vapp"){try{window.__vaHoja()}catch(_){}}else if(k==="nueva")$("newC").click();else if(k==="imp")$("imp").click();else if(k==="mas")$("layout").classList.toggle("mas");else if(k==="masfilas"){fMax+=100;factLista()}return}
+  const x=e.target.closest("[data-fx]");if(x){const k=x.dataset.fx;if(k==="vapp"){try{window.__vaHoja()}catch(_){}}else if(k==="pprov"){try{window.__ppHoja()}catch(_){}}else if(k==="nueva")$("newC").click();else if(k==="imp")$("imp").click();else if(k==="mas")$("layout").classList.toggle("mas");else if(k==="masfilas"){fMax+=100;factLista()}return}
   const r=e.target.closest("[data-fid]");if(r){cur=DB.clientes.find(c=>c.id===r.dataset.fid);renderList();renderEditor();$("layout").classList.add("editing");window.scrollTo(0,0)}});
 document.addEventListener("click",e=>{const l=$("layout");if(l&&l.classList.contains("mas")&&!e.target.closest(".side")&&!e.target.closest('[data-fx="mas"]'))l.classList.remove("mas")});
 const NOMBRE_T=()=>(window.TIENDA&&TIENDA.nombre)||"DALACELL";
@@ -3537,6 +3537,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
       <label>Artículo<input id="vaD" value="${esc(a.n||"")}"></label>
       <div class="vaR"><label>Cantidad<input id="vaQ" type="number" inputmode="numeric" min="1" value="1"></label><label>Monto (c/u)<input id="vaP" type="number" inputmode="numeric" min="0" value="${Math.round(+a.m||0)}"></label></div>
       <label>Fecha<input id="vaF" type="date" value="${today()}"></label>
+      ${window.__ppBloque?__ppBloque(a.pid,a.n):""}
       <div class="vaB"><button type="button" class="btn ghost" id="vaX">Cancelar</button><button type="button" class="btn main" id="vaOk">✅ Agregar a la cuenta</button></div><p id="vaE" class="vaW"></p>`);
     g("vaX").onclick=()=>{cerrar();if(a.conv)location.href="chat-clientes.html"};
     g("vaOk").onclick=async()=>{const b=g("vaOk"),D=__acDB(),cid=g("vaC").value,cl=D.clientes.find(x=>x.id===cid);
@@ -3544,15 +3545,17 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
       if(!cl)return g("vaE").textContent="Escoja el cliente.";if(!d)return g("vaE").textContent="Escriba el artículo.";if(!(p>0))return g("vaE").textContent="Escriba el monto.";
       b.disabled=true;b.textContent="Guardando…";const va="va"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
       cl.compras=cl.compras||[];cl.compras.push({f,d,c:q,p,va});
+      try{window.__ppAplicar&&__ppAplicar(a.pid)}catch(_){}
       D.ventasApp=D.ventasApp||[];D.ventasApp.push({id:va,f,cid:cl.id,n:cl.n,d,q,p,conv:a.conv||"",cli:a.cli||"",t:Date.now()});
       try{await saveDraft()}catch(_){}
       const D2=__acDB(),c2=D2.clientes.find(x=>x.id===cid);
       if(!c2||!(c2.compras||[]).some(z=>z.va===va)){b.disabled=false;b.textContent="✅ Agregar a la cuenta";g("vaE").textContent="No se guardó (se canceló).";return}
+      try{window.__ppTrasAgregar&&__ppTrasAgregar(a.pid,d,q)}catch(_){}
       try{renderList();renderEditor()}catch(_){}
       b.textContent="Subiendo a la nube…";try{await guardarNube(true)}catch(_){}
       for(let i=0;i<50&&dirty;i++)await new Promise(r=>setTimeout(r,500));
       if(a.conv){location.href="chat-clientes.html#hecho="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({conv:a.conv,mid:a.mid,cli:c2.n,n:d,m:q*p})))))}
-      else{cerrar();toast("✅ Agregado a la cuenta de "+c2.n)}}}
+      else{let pr=null;try{pr=JSON.parse(sessionStorage.getItem("dlx-prov")||"null");sessionStorage.removeItem("dlx-prov")}catch(_){}if(pr){modal(`<h2>✅ Agregado</h2><p>Se agregó a la cuenta de <b>${esc(c2.n)}</b>.</p><div class="vaB"><button type="button" class="btn ghost" id="vaX">Cerrar</button><a class="btn main" href="${esc(pr.url)}" target="_blank" rel="noopener" id="vaPr">📲 Pedírselo a ${esc(pr.n)}</a></div>`);g("vaX").onclick=cerrar;g("vaPr").onclick=()=>setTimeout(cerrar,300)}else{cerrar();toast("✅ Agregado a la cuenta de "+c2.n)}}}}
   let vaMes="";
   window.__vaHoja=function(){const D=__acDB();if(!D)return;const L=(D.ventasApp||[]).slice().sort((a,b)=>String(b.f).localeCompare(String(a.f))||b.t-a.t);
     if(!vaMes)vaMes=today().slice(0,7);const meses=[...new Set(L.map(x=>String(x.f).slice(0,7)).concat([today().slice(0,7)]))].sort().reverse();
@@ -3568,7 +3571,53 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
     g("vaCsv").onclick=()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv="﻿"+["Fecha;Cliente;Artículo;Cantidad;Monto;Total"].concat(V.map(x=>[fdate(x.f),(D.clientes.find(c=>c.id===x.cid)||{}).n||x.n,x.d,x.q,x.p,x.q*x.p].map(q).join(";"))).join("\r\n");
       const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="Ventas por app "+(vaMes==="todo"?"todas":vaMes)+".csv";document.body.appendChild(a);a.click();a.remove()};
     document.querySelectorAll("#vaBg [data-vacli]").forEach(tr=>tr.onclick=()=>{const c=__acDB().clientes.find(x=>x.id===tr.dataset.vacli);if(!c)return;cerrar();location.hash="#clientes";cur=c;renderList();renderEditor();try{$("layout").classList.add("editing")}catch(_){}scrollTo(0,0)})};
-  esperar(listo,agregar);
+  const ir=()=>esperar(listo,agregar);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ir);else ir();
+})();
+</script>
+<script>/* 🏷️ Proveedor de cada producto (privado: va cifrado con las cuentas, solo el dueño lo ve) */
+(function(){
+  const g=id=>document.getElementById(id);
+  const PRODS=()=>{const L=[];(window.CATALOGO_TODO||window.CATALOGO||[]).forEach(c=>(c.items||[]).forEach(i=>{if(String(i.n||"").trim())L.push({id:i.id,n:i.n,cat:c.cat,img:i.img||"",p:+i.p||0})}));return L};
+  const PP=()=>{const D=__acDB();if(!D)return{};D.prodProv=D.prodProv||{};return D.prodProv};
+  const pv=n=>fPVs().find(x=>x.n.toUpperCase()===String(n||"").toUpperCase())||null;
+  const tel8=t=>{const d=String(t||"").replace(/\D/g,"");return d.length>=8?d.slice(-8):""};
+  const opts=sel=>`<option value="">— Sin proveedor —</option>`+fPVs().map(p=>`<option value="${esc(p.n)}"${String(sel||"").toUpperCase()===p.n.toUpperCase()?" selected":""}>${esc(p.n)}${p.tel?" · "+esc(p.tel):p.web?" · 🌐":""}</option>`).join("")+`<option value="__nuevo">➕ Nuevo proveedor…</option>`;
+  function nuevoProv(){const n=(prompt("Nombre del proveedor:")||"").trim().toUpperCase();if(!n)return"";const t=(prompt("Número de WhatsApp o página web del proveedor:")||"").trim();
+    let l=[];try{l=JSON.parse(localStorage.getItem("dalacell-proveedores")||"[]")||[]}catch(_){}l=l.filter(p=>String(p.n).toUpperCase()!==n);l.push(/www\.|https?:/i.test(t)?{n,tel:"",web:t}:{n,tel:t,web:""});
+    try{localStorage.setItem("dalacell-proveedores",JSON.stringify(l))}catch(_){}return n}
+  function contacto(p){if(!p)return"";const t=tel8(p.tel);return t?`📱 ${t.slice(0,4)}-${t.slice(4)}`:p.web?`🌐 ${esc(p.web)}`:"Sin número ni página"}
+  function badge(){const b=g("ppBd");if(!b)return;const D=__acDB();if(!D)return;const m=D.prodProv||{};const n=PRODS().filter(x=>x.img&&!(m[x.id]&&m[x.id].pv)).length;b.hidden=!n;b.textContent=n}
+  setInterval(badge,3000);
+  /* Hoja para ligar cada producto a su proveedor */
+  let ppFil="foto",ppQ="";
+  window.__ppHoja=function(){const D=__acDB();if(!D)return;const m=PP();let L=PRODS();
+    const q=ppQ.toLowerCase();L=L.filter(x=>{const t=m[x.id];if(ppFil==="foto"&&!(x.img&&!(t&&t.pv)))return false;if(ppFil==="con"&&!(t&&t.pv))return false;return!q||[x.n,x.cat,t&&t.pv,t&&t.cod].join(" ").toLowerCase().includes(q)});
+    let d=g("vaBg");if(!d){d=document.createElement("div");d.id="vaBg";d.onclick=e=>{if(e.target===d)d.hidden=true};document.body.appendChild(d)}
+    d.innerHTML=`<div class="vaM ancho" role="dialog" aria-modal="true"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="flex:1">🏷️ Proveedor de cada producto</h2><button type="button" class="btn main" id="ppG">💾 Guardar</button><button type="button" class="btn ghost" id="ppX">✕</button></div>
+      <p class="muted" style="margin:4px 0 8px">🔒 Solo usted lo ve: se guarda cifrado con sus cuentas. Cuando un cliente pida el producto, en el chat le sale el proveedor y un botón para pedírselo por WhatsApp desde su número.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><input id="ppQ" type="search" placeholder="Buscar producto, categoría o proveedor" value="${esc(ppQ)}" style="flex:1;min-width:200px">${[["foto","📷 Fotos sin proveedor"],["con","✅ Con proveedor"],["todos","Todos"]].map(([k,t])=>`<button type="button" class="btn ${ppFil===k?"main":"ghost"}" data-ppf="${k}">${t}</button>`).join("")}</div>
+      <div style="overflow:auto"><table><thead><tr><th></th><th>Producto</th><th>Proveedor</th><th>Código del proveedor</th></tr></thead><tbody>
+      ${L.length?L.slice(0,300).map(x=>{const t=m[x.id]||{};return`<tr data-ppid="${esc(x.id)}"><td style="width:54px">${x.img?`<img src="${esc(x.img)}" alt="" style="width:46px;height:46px;object-fit:cover;border-radius:8px">`:"📦"}</td><td><b>${esc(x.n)}</b><br><small class="muted">${esc(x.cat)}</small></td><td><select data-pps>${opts(t.pv)}</select><br><small class="muted" data-ppc>${t.pv?contacto(pv(t.pv)):""}</small></td><td><input data-ppcod value="${esc(t.cod||"")}" placeholder="Ej. FEL2606080" style="width:150px"></td></tr>`}).join(""):'<tr><td colspan="4" class="muted" style="text-align:center;padding:24px">✅ No hay productos pendientes aquí.</td></tr>'}
+      </tbody></table></div></div>`;d.hidden=false;
+    g("ppX").onclick=()=>{d.hidden=true};
+    g("ppQ").oninput=e=>{ppQ=e.target.value;const p=e.target.selectionStart;__ppHoja();const n=g("ppQ");n.focus();n.setSelectionRange(p,p)};
+    d.querySelectorAll("[data-ppf]").forEach(b=>b.onclick=()=>{ppFil=b.dataset.ppf;__ppHoja()});
+    d.querySelectorAll("tr[data-ppid]").forEach(tr=>{const id=tr.dataset.ppid,s=tr.querySelector("[data-pps]"),c=tr.querySelector("[data-ppcod]");
+      s.onchange=()=>{let v=s.value;if(v==="__nuevo"){v=nuevoProv();s.innerHTML=opts(v)}const t=PP()[id]=Object.assign({},PP()[id],{pv:v});if(!v&&!t.cod)delete PP()[id];tr.querySelector("[data-ppc]").innerHTML=v?contacto(pv(v)):"";g("ppG").textContent="💾 Guardar *"};
+      c.onchange=()=>{const v=c.value.trim();const t=PP()[id]=Object.assign({},PP()[id],{cod:v});if(!v&&!t.pv)delete PP()[id];g("ppG").textContent="💾 Guardar *"}});
+    g("ppG").onclick=async()=>{const b=g("ppG");b.disabled=true;b.textContent="Guardando…";try{await saveDraft();await guardarNube(true)}catch(_){}b.disabled=false;b.textContent="✅ Guardado";badge()}};
+  /* Dentro de "Agregar a la cuenta": proveedor del producto pedido */
+  window.__ppBloque=function(pid,nombre){if(!pid)return"";const t=PP()[pid]||{},p=pv(t.pv);
+    return`<div style="margin-top:10px;padding:12px;border-radius:12px;background:#7c3aed14"><b>🏪 Proveedor</b> <small class="muted">(solo usted lo ve)</small>
+      <label>Proveedor<select id="ppS">${opts(t.pv)}</select></label><small id="ppSc" class="muted">${p?contacto(p):"Escoja el proveedor para ligarlo a este producto."}</small>
+      <label>Código del proveedor<input id="ppCod" value="${esc(t.cod||"")}" placeholder="Opcional"></label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="ppWa" ${p&&(tel8(p.tel)||p.web)?"checked":""} style="min-height:auto;width:20px;height:20px"> 📲 Pedírselo al proveedor por WhatsApp (desde su número 7047-7013)</label></div>`};
+  document.addEventListener("change",e=>{if(e.target.id!=="ppS")return;let v=e.target.value;if(v==="__nuevo"){v=nuevoProv();e.target.innerHTML=opts(v)}const p=pv(v);g("ppSc").innerHTML=p?contacto(p):"";g("ppWa").checked=!!(p&&(tel8(p.tel)||p.web))});
+  window.__ppAplicar=function(pid){if(!pid||!g("ppS"))return;const v=g("ppS").value==="__nuevo"?"":g("ppS").value,c=g("ppCod").value.trim();if(v||c)PP()[pid]={pv:v,cod:c}};
+  window.__ppTrasAgregar=function(pid,prod,q){if(!g("ppWa")||!g("ppWa").checked)return;const v=g("ppS").value,p=pv(v);if(!p)return;const c=g("ppCod").value.trim(),t=tel8(p.tel);
+    const txt=`Hola ${p.n.split(" ")[0]}, le escribe DALACELL (7047-7013). Necesito:\n• ${prod}${c?" (código "+c+")":""}\n• Cantidad: ${q}\n¿Lo tiene disponible y a qué precio? Gracias.`;
+    const url=t?`https://wa.me/506${t}?text=${encodeURIComponent(txt)}`:(/^https?:/i.test(p.web)?p.web:"https://"+p.web);
+    try{sessionStorage.setItem("dlx-prov",JSON.stringify({n:p.n,url,prod}))}catch(_){}};
 })();
 </script>
 </body>
