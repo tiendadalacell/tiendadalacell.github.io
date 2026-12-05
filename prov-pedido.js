@@ -3,9 +3,25 @@
    © 2026 DALACELL. Todos los derechos reservados. */
 (function(){
   var esc = function(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  function prods(){ var L = []; (window.CATALOGO_TODO || window.CATALOGO || []).forEach(function(c){ (c.items || []).forEach(function(i){ if (String(i.n || "").trim()) L.push({ id: i.id, n: i.n, img: i.img || "", cat: c.cat }); }); }); return L; }
+  function prods(){ var L = []; (window.CATALOGO_TODO || window.CATALOGO || []).forEach(function(c){ (c.items || []).forEach(function(i){ if (String(i.n || "").trim()) L.push({ id: i.id, n: i.n, img: i.img || "", cat: c.cat, d: i.d || "" }); }); }); return L; }
   function mapa(){ try { return JSON.parse(localStorage.getItem("dalacell-prodprov") || "{}") || {}; } catch (_) { return {}; } }
   function pv(n){ return (window.DLX_PVS ? DLX_PVS() : []).find(function(p){ return p.n.toUpperCase() === String(n || "").toUpperCase(); }) || null; }
+  /* Búsqueda sin tildes, por palabras, en nombre, categoría y descripción */
+  function nrm(t){ return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\[\[dlx:[\s\S]*?\]\]/g, " ").replace(/[^a-z0-9ñ]+/g, " ").trim(); }
+  var VACIAS = " hola buenas buenos dias tardes noches que precio tiene tienen cuanto cuesta vale valen el la los las un una unos unas de del y o en por para me le lo quiero quisiera ocurre interesa info informacion consulta consultar sobre este esta ese esa ustedes usted tienes hay disponible disponibles gracias favor pf porfa si no con mi su al es son talla tallas numero color colores size medida ";
+  function palabras(t, crudo){ var r = nrm(t).split(" ").filter(function(w){ return w.length > 1 && !/^\d+$/.test(w) && VACIAS.indexOf(" " + w + " ") < 0; }); return crudo ? r : r.map(raiz); }
+  function raiz(w){ return w.length > 4 && /es$/.test(w) && !/[aeiou]es$/.test(w) ? w.slice(0, -2) : (w.length > 3 && /s$/.test(w) ? w.slice(0, -1) : w); }
+  function buscar(P, t){ var W = palabras(t); if (!W.length) return P.slice(0, 30);
+    var R = P.map(function(x){ var h = " " + nrm(x.n + " " + x.cat + " " + x.d) + " ", hn = " " + nrm(x.n) + " ", sc = 0, todas = true;
+      W.forEach(function(w){ if (hn.indexOf(" " + w) >= 0) sc += 3; else if (h.indexOf(w) >= 0) sc += 1; else todas = false; }); return { x: x, sc: sc + (todas ? 100 : 0) }; })
+      .filter(function(r){ return r.sc > 0; }).sort(function(a, b){ return b.sc - a.sc || a.x.n.length - b.x.n.length; });
+    return R.slice(0, 40).map(function(r){ return r.x; }); }
+  /* Adivina el producto por lo que escribió el cliente (el más reciente primero) */
+  function adivinar(P, textos){ for (var k = 0; k < textos.length; k++){ var t = " " + nrm(textos[k]) + " "; if (t.length < 4) continue;
+      var Wt = palabras(textos[k]).join(" "); var exacto = P.filter(function(x){ var n = nrm(x.n), pw = palabras(x.n); return n.length > 3 && t.indexOf(" " + n + " ") >= 0 && (pw.length >= 2 || pw.join(" ") === Wt); }).sort(function(a, b){ return b.n.length - a.n.length; })[0];
+      if (exacto) return { sel: exacto, q: "" };
+      var W = palabras(textos[k], true); if (W.length) return { sel: null, q: W.join(" ") }; }
+    return { sel: null, q: "" }; }
   var CSS = "#ppBg{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:14px;background:#000a}#ppBg .m{width:min(520px,100%);max-height:92vh;overflow:auto;background:#140a24;border:1px solid #7c3aed77;border-radius:20px;padding:16px;color:#f3e8ff;font-family:system-ui,sans-serif}" +
     "#ppBg h2{margin:0 0 8px;font-size:19px}#ppBg label{display:grid;gap:4px;margin:10px 0;font-weight:700;font-size:13px}#ppBg input,#ppBg select,#ppBg textarea{min-height:44px;border-radius:12px;border:1px solid #ffffff33;background:#0b0612;color:#fff;padding:8px 12px;font:inherit;color-scheme:dark}" +
     "#ppBg .pr{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;background:#ffffff0d;cursor:pointer;margin:4px 0}#ppBg .pr img,#ppBg .pr i{width:46px;height:46px;border-radius:10px;object-fit:cover;background:#fff;flex:none;display:grid;place-items:center;font-style:normal}" +
@@ -16,6 +32,7 @@
     ini = ini || {}; if (!document.getElementById("ppCss")) { var st = document.createElement("style"); st.id = "ppCss"; st.textContent = CSS; document.head.appendChild(st); }
     var P = prods(), M = mapa(), sel = ini.id ? P.find(function(x){ return x.id === ini.id; }) : null, apps = [];
     if (!sel && ini.n) sel = P.find(function(x){ return x.n.toLowerCase() === String(ini.n).toLowerCase(); }) || null;
+    var qIni = ""; if (!sel && ini.textos && ini.textos.length) { var g = adivinar(P, ini.textos); sel = g.sel; qIni = g.q;  if (!ini.nota) { var tl = /talla\s*:?\s*(\d{1,2}(?:[.,]5)?)/i.exec(ini.textos.join(" ")); if (tl) ini.nota = "Talla " + tl[1]; } }
     var bg = document.createElement("div"); bg.id = "ppBg"; bg.onclick = function(e){ if (e.target === bg) bg.remove(); }; document.body.appendChild(bg);
     function opts(v){ return '<option value="">— Escoja el proveedor —</option>' + (window.DLX_PVS ? DLX_PVS() : []).map(function(p){ return '<option value="' + esc(p.n) + '"' + (String(v || "").toUpperCase() === p.n.toUpperCase() ? " selected" : "") + ">" + esc(p.n) + (p.tel ? " · " + esc(p.tel) : "") + (apps.some(function(a){ return a.nombre.toUpperCase() === p.n.toUpperCase() && a.activo; }) ? " · 📲 app" : "") + "</option>"; }).join(""); }
     function pintar(){
@@ -23,16 +40,16 @@
       bg.innerHTML = '<div class="m" role="dialog" aria-modal="true"><div style="display:flex;align-items:center;gap:8px"><h2 style="flex:1">📲 Pedirle al proveedor</h2><button type="button" id="ppX" style="min-height:40px;border:0;border-radius:10px;background:#ffffff1f;color:#fff;padding:0 12px;cursor:pointer">✕</button></div>' +
         (ini.cli ? '<p style="margin:0;color:#c4b5fd;font-size:13px">Pedido de: <b>' + esc(ini.cli) + "</b> (el proveedor no ve los datos del cliente)</p>" : "") +
         (sel ? '<div class="sel" style="margin-top:10px">' + (sel.img ? '<img src="' + esc(sel.img) + '" alt="">' : "") + '<div style="flex:1"><b>' + esc(sel.n) + '</b><br><small style="color:#a78bfa">' + esc(sel.cat) + '</small><br><a href="#" id="ppCam" style="color:#fde68a;font-size:13px">Cambiar producto</a></div></div>' :
-          '<label>Producto<input id="ppQ" placeholder="Busque el producto…" autocomplete="off"></label><div class="lst" id="ppL"></div>') +
+          '<label>Producto<input id="ppQ" placeholder="Busque el producto…" autocomplete="off" value="' + esc(qIni) + '"></label><div class="lst" id="ppL"></div>') +
         '<label>Proveedor<select id="ppP">' + opts(pvSel) + '</select></label><div style="display:grid;grid-template-columns:110px 1fr;gap:8px"><label>Cantidad<input id="ppC" type="number" min="1" value="' + (ini.c || 1) + '"></label><label>Talla / color / nota<input id="ppN" maxlength="300" placeholder="Ej.: talla 38, color celeste" value="' + esc(ini.nota || "") + '"></label></div>' +
         '<div class="bb"><button type="button" class="wa" id="ppW">📲 WhatsApp con foto</button><button type="button" class="ap" id="ppA">📦 A su app de proveedor</button></div><p class="ms" id="ppM"></p></div>';
       document.getElementById("ppX").onclick = function(){ bg.remove(); };
       var q = document.getElementById("ppQ");
-      if (q) { var lista = function(){ var t = q.value.trim().toLowerCase(), R = P.filter(function(x){ return !t || x.n.toLowerCase().indexOf(t) >= 0; }).slice(0, 30);
-          document.getElementById("ppL").innerHTML = R.map(function(x){ return '<div class="pr" data-id="' + esc(x.id) + '">' + (x.img ? '<img src="' + esc(x.img) + '" alt="">' : "<i>📦</i>") + "<div><b>" + esc(x.n) + '</b><br><small style="color:#a78bfa">' + esc(x.cat) + "</small></div></div>"; }).join("");
+      if (q) { var lista = function(){ var R = buscar(P, q.value);
+          document.getElementById("ppL").innerHTML = (R.length ? "" : '<p style="color:#fca5a5;margin:6px 0">No aparece. Escriba otra palabra (ej.: tenis, gorra, audífonos).</p>') + R.map(function(x){ return '<div class="pr" data-id="' + esc(x.id) + '">' + (x.img ? '<img src="' + esc(x.img) + '" alt="">' : "<i>📦</i>") + "<div><b>" + esc(x.n) + '</b><br><small style="color:#a78bfa">' + esc(x.cat) + "</small></div></div>"; }).join("");
           document.querySelectorAll("#ppL .pr").forEach(function(d){ d.onclick = function(){ sel = P.find(function(x){ return x.id === d.dataset.id; }); pintar(); }; }); };
-        q.oninput = lista; lista(); setTimeout(function(){ q.focus(); }, 50); }
-      var cam = document.getElementById("ppCam"); if (cam) cam.onclick = function(e){ e.preventDefault(); sel = null; pintar(); };
+        q.oninput = function(){ qIni = q.value; lista(); }; lista(); setTimeout(function(){ q.focus(); try { q.setSelectionRange(q.value.length, q.value.length); } catch (_) {} }, 50); }
+      var cam = document.getElementById("ppCam"); if (cam) cam.onclick = function(e){ e.preventDefault(); if (sel) qIni = qIni || sel.n; sel = null; pintar(); };
       var s = document.getElementById("ppP"), A = document.getElementById("ppA");
       var app = function(){ return apps.find(function(a){ return a.activo && a.nombre.toUpperCase() === String(s.value).toUpperCase(); }); };
       var revisa = function(){ A.disabled = !app(); A.title = app() ? "" : "Ese proveedor todavía no tiene la app (dele acceso en Proveedores)"; }; s.onchange = revisa; revisa();
