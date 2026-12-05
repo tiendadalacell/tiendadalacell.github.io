@@ -3,8 +3,8 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="90";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
-<script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="91";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1083,7 +1083,7 @@ try{if(localStorage.getItem("dalacell-ocpv"))document.body.classList.add("ocpv")
 function factLista(){const E=$("editor"),all=DB.clientes;let fac=0,cob=0,por=0,atr=0;all.forEach(c=>{const{t,p,s}=totals(c);fac+=t;cob+=p;por+=Math.max(0,s);if(fEstado(c)==="at")atr++});
   const q=fQ.toLowerCase();const fF=fVer?fFil:"todas";const l=all.filter(c=>{const e=fEstado(c);if(fF==="saldo"&&!(e==="pe"||e==="at"))return false;if(fF==="at"&&e!=="at")return false;if(fF==="pa"&&e!=="pa")return false;
     return!q||[c.n,c.nc,c.tel,c.code,fNum(c),fNfs(c)].join(" ").toLowerCase().includes(q)}).sort((a,b)=>totals(b).s-totals(a).s||String(a.n).localeCompare(String(b.n),"es"));
-  E.innerHTML=`<div class="fh"><h2 class="ptit" style="margin:0;flex:1">Facturación</h2><button class="btn ghost" type="button" data-fx="imp">📥 Importar</button><button class="btn ghost" type="button" data-fx="mas">⋯ Más</button><button class="btn main" type="button" data-fx="nueva">+ Nueva factura</button></div>
+  E.innerHTML=`<div class="fh"><h2 class="ptit" style="margin:0;flex:1">Facturación</h2><button class="btn ghost" type="button" data-fx="vapp">🛍️ Ventas por app</button><button class="btn ghost" type="button" data-fx="imp">📥 Importar</button><button class="btn ghost" type="button" data-fx="mas">⋯ Más</button><button class="btn main" type="button" data-fx="nueva">+ Nueva factura</button></div>
    <div class="fk"><div><small>Facturado</small><b>${money(fac)}</b></div><div class="v"><small>Cobrado</small><b>${money(cob)}</b></div><div class="r"><small>Por cobrar</small><b>${money(por)}</b></div><div><small>Cuentas</small><b>${all.length} · ${atr} atrasada${atr===1?"":"s"}</b></div></div>
    <div class="ftb"><input id="fQ" type="search" placeholder="Buscar por cliente, teléfono, N° de factura o factura del proveedor" value="${esc(fQ)}" autocomplete="off"><div class="fchips">${[["saldo","Con saldo"],["at","Atrasadas"],["pa","Pagadas"],["todas","Todas"]].map(([k,v])=>`<button type="button" data-ff="${k}" aria-pressed="${fVer&&fFil===k}">${v}</button>`).join("")}</div></div>
    <div class="fwrap"><table class="ftbl"><thead><tr><th>N° factura</th><th>Cliente</th><th>Teléfono</th><th class="pvc">Fact. proveedor</th><th>Última fecha</th><th class="n">Total</th><th class="n">Abonado</th><th class="n">Saldo</th><th>Estado</th><th></th></tr></thead><tbody>
@@ -1092,7 +1092,7 @@ function factLista(){const E=$("editor"),all=DB.clientes;let fac=0,cob=0,por=0,a
   const qi=$("fQ");if(qi){qi.oninput=()=>{fQ=qi.value;fMax=100;const p=qi.selectionStart;factLista();const n=$("fQ");n.focus();n.setSelectionRange(p,p)}}}
 document.addEventListener("click",e=>{if(!$("layout")||$("layout").hidden||!$("editor").contains(e.target))return;
   const f=e.target.closest("[data-ff]");if(f){if(fVer&&fFil===f.dataset.ff)fVer=false;else{fFil=f.dataset.ff;fVer=true}fMax=100;factLista();return}
-  const x=e.target.closest("[data-fx]");if(x){const k=x.dataset.fx;if(k==="nueva")$("newC").click();else if(k==="imp")$("imp").click();else if(k==="mas")$("layout").classList.toggle("mas");else if(k==="masfilas"){fMax+=100;factLista()}return}
+  const x=e.target.closest("[data-fx]");if(x){const k=x.dataset.fx;if(k==="vapp"){try{window.__vaHoja()}catch(_){}}else if(k==="nueva")$("newC").click();else if(k==="imp")$("imp").click();else if(k==="mas")$("layout").classList.toggle("mas");else if(k==="masfilas"){fMax+=100;factLista()}return}
   const r=e.target.closest("[data-fid]");if(r){cur=DB.clientes.find(c=>c.id===r.dataset.fid);renderList();renderEditor();$("layout").classList.add("editing");window.scrollTo(0,0)}});
 document.addEventListener("click",e=>{const l=$("layout");if(l&&l.classList.contains("mas")&&!e.target.closest(".side")&&!e.target.closest('[data-fx="mas"]'))l.classList.remove("mas")});
 const NOMBRE_T=()=>(window.TIENDA&&TIENDA.nombre)||"DALACELL";
@@ -3508,6 +3508,69 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
 @media(max-width:720px){.chw{grid-template-columns:1fr;height:calc(100vh - 28px)}.chm.conv .chl{display:none}.chm:not(.conv) .chc{display:none}.chback{display:inline-flex}}</style>
 <script src="atras.js" defer></script><script src="chat-flotante.js" defer></script>
 <script src="icono-vivo.js" defer></script>
+<style>
+#vaBg{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:16px;background:#0008}#vaBg[hidden]{display:none}
+#vaBg .vaM{width:min(460px,100%);max-height:92vh;overflow:auto;background:var(--card,#fff);color:inherit;border-radius:18px;padding:18px;box-shadow:0 20px 60px -20px #000c}
+#vaBg .vaM.ancho{width:min(980px,100%)}
+#vaBg h2{margin:0 0 6px}#vaBg label{display:grid;gap:4px;margin:10px 0;font-weight:700;font-size:.9rem}
+#vaBg input,#vaBg select{min-height:42px;border-radius:10px;border:1px solid #8884;padding:0 10px;font:inherit;background:transparent;color:inherit}
+#vaBg .vaR{display:grid;grid-template-columns:1fr 1fr;gap:10px}#vaBg .vaB{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+#vaBg .vaW{color:#c2410c;font-weight:700}#vaBg table{width:100%;border-collapse:collapse;font-size:.9rem}#vaBg th,#vaBg td{padding:8px;border-bottom:1px solid #8883;text-align:left}#vaBg td.n,#vaBg th.n{text-align:right}
+#vaBg tbody tr{cursor:pointer}#vaBg tbody tr:hover{background:#7c3aed14}#vaBg .vaK{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}#vaBg .vaK div{flex:1;min-width:120px;padding:10px;border-radius:12px;background:#7c3aed14}#vaBg .vaK b{display:block;font-size:1.2rem}
+</style>
+<script>/* Pedidos desde la app de clientes: agregar a la cuenta y hoja "Ventas por app" */
+(function(){
+  const N=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  const listo=()=>{try{return!!(window.__acDB&&__acDB()&&__acDB().clientes)}catch(_){return false}};
+  function esperar(f,go,n){n=n||0;if(f())return go();if(n>240)return;setTimeout(()=>esperar(f,go,n+1),250)}
+  function modal(html,ancho){let d=document.getElementById("vaBg");if(!d){d=document.createElement("div");d.id="vaBg";d.onclick=e=>{if(e.target===d)d.hidden=true};document.body.appendChild(d)}
+    d.innerHTML='<div class="vaM'+(ancho?" ancho":"")+'" role="dialog" aria-modal="true">'+html+'</div>';d.hidden=false;return d}
+  const cerrar=()=>{const d=document.getElementById("vaBg");if(d)d.hidden=true};
+  const g=id=>document.getElementById(id);
+  function agregar(){let t="";try{t=sessionStorage.getItem("dalacell-agr")||"";sessionStorage.removeItem("dalacell-agr")}catch(_){}if(!t)return;
+    let a=null;try{a=JSON.parse(decodeURIComponent(escape(atob(t))))}catch(_){}if(!a)return;
+    const D=__acDB();let c=a.code?D.clientes.find(x=>N(x.code)===N(a.code)):null;
+    const opts=D.clientes.slice().sort((x,y)=>String(x.n).localeCompare(String(y.n),"es")).map(x=>`<option value="${esc(x.id)}"${c&&c.id===x.id?" selected":""}>${esc(x.n)}${x.tel?" · "+esc(x.tel):""}</option>`).join("");
+    modal(`<h2>➕ Agregar a la cuenta</h2><p class="muted">🛍️ Pedido desde la app de clientes${a.cli?" · "+esc(a.cli):""}${a.tel?" · 📱 "+esc(a.tel):""}</p>
+      ${c?"":'<p class="vaW">⚠️ No encontré la cuenta con su código. Escoja el cliente:</p>'}
+      <label>Cliente<select id="vaC">${c?"":'<option value="">— Escoja el cliente —</option>'}${opts}</select></label>
+      <label>Artículo<input id="vaD" value="${esc(a.n||"")}"></label>
+      <div class="vaR"><label>Cantidad<input id="vaQ" type="number" inputmode="numeric" min="1" value="1"></label><label>Monto (c/u)<input id="vaP" type="number" inputmode="numeric" min="0" value="${Math.round(+a.m||0)}"></label></div>
+      <label>Fecha<input id="vaF" type="date" value="${today()}"></label>
+      <div class="vaB"><button type="button" class="btn ghost" id="vaX">Cancelar</button><button type="button" class="btn main" id="vaOk">✅ Agregar a la cuenta</button></div><p id="vaE" class="vaW"></p>`);
+    g("vaX").onclick=()=>{cerrar();if(a.conv)location.href="chat-clientes.html"};
+    g("vaOk").onclick=async()=>{const b=g("vaOk"),D=__acDB(),cid=g("vaC").value,cl=D.clientes.find(x=>x.id===cid);
+      const d=g("vaD").value.trim(),q=Math.max(1,Math.round(+g("vaQ").value||1)),p=Math.round(+g("vaP").value||0),f=g("vaF").value||today();
+      if(!cl)return g("vaE").textContent="Escoja el cliente.";if(!d)return g("vaE").textContent="Escriba el artículo.";if(!(p>0))return g("vaE").textContent="Escriba el monto.";
+      b.disabled=true;b.textContent="Guardando…";const va="va"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      cl.compras=cl.compras||[];cl.compras.push({f,d,c:q,p,va});
+      D.ventasApp=D.ventasApp||[];D.ventasApp.push({id:va,f,cid:cl.id,n:cl.n,d,q,p,conv:a.conv||"",cli:a.cli||"",t:Date.now()});
+      try{await saveDraft()}catch(_){}
+      const D2=__acDB(),c2=D2.clientes.find(x=>x.id===cid);
+      if(!c2||!(c2.compras||[]).some(z=>z.va===va)){b.disabled=false;b.textContent="✅ Agregar a la cuenta";g("vaE").textContent="No se guardó (se canceló).";return}
+      try{renderList();renderEditor()}catch(_){}
+      b.textContent="Subiendo a la nube…";try{await guardarNube(true)}catch(_){}
+      for(let i=0;i<50&&dirty;i++)await new Promise(r=>setTimeout(r,500));
+      if(a.conv){location.href="chat-clientes.html#hecho="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({conv:a.conv,mid:a.mid,cli:c2.n,n:d,m:q*p})))))}
+      else{cerrar();toast("✅ Agregado a la cuenta de "+c2.n)}}}
+  let vaMes="";
+  window.__vaHoja=function(){const D=__acDB();if(!D)return;const L=(D.ventasApp||[]).slice().sort((a,b)=>String(b.f).localeCompare(String(a.f))||b.t-a.t);
+    if(!vaMes)vaMes=today().slice(0,7);const meses=[...new Set(L.map(x=>String(x.f).slice(0,7)).concat([today().slice(0,7)]))].sort().reverse();
+    const fm=m=>{const[y,mm]=m.split("-");return["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"][+mm-1]+" "+y};
+    const V=vaMes==="todo"?L:L.filter(x=>String(x.f).startsWith(vaMes)),tot=V.reduce((s,x)=>s+x.q*x.p,0),cls=new Set(V.map(x=>x.cid)).size;
+    modal(`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="flex:1">🛍️ Ventas por app</h2><select id="vaMes" aria-label="Mes"><option value="todo"${vaMes==="todo"?" selected":""}>Todos los meses</option>${meses.map(m=>`<option value="${m}"${m===vaMes?" selected":""}>${fm(m)}</option>`).join("")}</select><button type="button" class="btn ghost" id="vaCsv">📥 Excel</button><button type="button" class="btn ghost" id="vaX">✕</button></div>
+      <p class="muted" style="margin:4px 0 0">Lo que los clientes pidieron en la app y usted agregó a su cuenta desde el chat.</p>
+      <div class="vaK"><div><small>Ventas</small><b>${V.length}</b></div><div><small>Clientes</small><b>${cls}</b></div><div><small>Total</small><b>${money(tot)}</b></div></div>
+      <div style="overflow:auto"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Artículo</th><th class="n">Cant.</th><th class="n">Monto</th><th class="n">Total</th></tr></thead><tbody>
+      ${V.length?V.map(x=>`<tr data-vacli="${esc(x.cid)}"><td>${esc(fdate(x.f))}</td><td>${esc((D.clientes.find(c=>c.id===x.cid)||{}).n||x.n)}</td><td>${esc(x.d)}</td><td class="n">${x.q}</td><td class="n">${money(x.p)}</td><td class="n"><b>${money(x.q*x.p)}</b></td></tr>`).join(""):'<tr><td colspan="6" class="muted" style="text-align:center;padding:24px">Todavía no hay ventas por la app en este mes.</td></tr>'}
+      </tbody></table></div>`,true);
+    g("vaX").onclick=cerrar;g("vaMes").onchange=e=>{vaMes=e.target.value;__vaHoja()};
+    g("vaCsv").onclick=()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv="﻿"+["Fecha;Cliente;Artículo;Cantidad;Monto;Total"].concat(V.map(x=>[fdate(x.f),(D.clientes.find(c=>c.id===x.cid)||{}).n||x.n,x.d,x.q,x.p,x.q*x.p].map(q).join(";"))).join("\r\n");
+      const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="Ventas por app "+(vaMes==="todo"?"todas":vaMes)+".csv";document.body.appendChild(a);a.click();a.remove()};
+    document.querySelectorAll("#vaBg [data-vacli]").forEach(tr=>tr.onclick=()=>{const c=__acDB().clientes.find(x=>x.id===tr.dataset.vacli);if(!c)return;cerrar();location.hash="#clientes";cur=c;renderList();renderEditor();try{$("layout").classList.add("editing")}catch(_){}scrollTo(0,0)})};
+  esperar(listo,agregar);
+})();
+</script>
 </body>
 </html>
 

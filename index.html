@@ -2,11 +2,11 @@
 <!-- © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados. Prohibida su copia, reproducción, distribución o modificación sin autorización escrita del titular. -->
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="index.html",V="40";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="index.html",V="41";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DALACELL</title>
-<meta name="description" content="DALACELL: celulares, pantallas, línea blanca, tenis y accesorios. Llévatelo hoy y págalo en abonos. Pide por WhatsApp con envío a domicilio.">
+<meta name="description" content="DALACELL: celulares, pantallas, línea blanca, tenis y accesorios. Pide por WhatsApp con envío a domicilio.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -226,6 +226,7 @@ footer a{color:var(--muted)}
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><meta name="theme-color" content="#0E6BDB"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script src="reparacion.js?v=2" defer></script>
+<script>window.DLX_APPCLI=/com\.dalacell\.clientes/.test(navigator.userAgent);if(window.DLX_APPCLI)document.documentElement.classList.add("app-cli")</script><style>html:not(.app-cli) .solo-app{display:none!important}html.app-cli .no-app{display:none!important}</style>
 </head>
 <body><div id="dlxSplash" class="e2" style="position:fixed;inset:0;z-index:99999;background:#07040d;overflow:hidden;transition:opacity .6s ease;perspective:900px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><style>
 #dlxSplash .bl{position:absolute;border-radius:50%;filter:blur(60px);mix-blend-mode:screen;opacity:.85}
@@ -439,7 +440,7 @@ body.dxhome .hero,body.dxhome .ribbon,body.dxhome .bnr,body.dxhome .dlx{display:
  b.onclick=function(e){e.stopPropagation();llenar();m.hidden=!m.hidden};document.addEventListener("click",function(e){if(!m.contains(e.target))m.hidden=true});
  document.getElementById("dxBg").onclick=function(){document.querySelector(".dx-nav").classList.toggle("abierto")};
  function cart(){var n=0;try{var c=JSON.parse(localStorage.getItem("dalacell-cart")||"{}")||{};for(var k in c)n+=+c[k]||0}catch(_){}document.getElementById("dxCart").textContent=n}cart();addEventListener("storage",cart);setInterval(cart,3000);
- var S=[["TECNOLOGÍA AL ALCANCE DE TODOS","Conecta, explora y vive más","Celulares, accesorios y mucho más,<br>con la mejor calidad y el mejor precio."],["LLÉVATELO HOY","Págalo en abonos","Prima pequeña y abonos por SINPE o efectivo,<br>cada semana o quincena."],["ENVÍOS A TODO EL PAÍS","Te lo llevamos a tu casa","Envío gratis en compras desde "+((T.moneda||"₡")+Math.round(+T.envioGratisDesde||40000).toLocaleString("es-CR"))+".<br>Pide fácil por WhatsApp."]],k=0,dots=document.getElementById("dxDots").children,tm;
+ var S=[["TECNOLOGÍA AL ALCANCE DE TODOS","Conecta, explora y vive más","Celulares, accesorios y mucho más,<br>con la mejor calidad y el mejor precio."],].concat(window.DLX_APPCLI?[["LLÉVATELO HOY","Págalo en abonos","Prima pequeña y abonos por SINPE o efectivo,<br>cada semana o quincena."]]:[]).concat([["ENVÍOS A TODO EL PAÍS","Te lo llevamos a tu casa","Envío gratis en compras desde "+((T.moneda||"₡")+Math.round(+T.envioGratisDesde||40000).toLocaleString("es-CR"))+".<br>Pide fácil por WhatsApp."]]),k=0,dots=document.getElementById("dxDots").children,tm;while(dots.length>S.length)dots[dots.length-1].remove();
  function ir(i){k=(i+S.length)%S.length;document.getElementById("dxEy").textContent=S[k][0];document.getElementById("dxH2").textContent=S[k][1];document.getElementById("dxP").innerHTML=S[k][2];[].forEach.call(dots,function(d,j){d.className=j===k?"on":""})}
  function auto(){clearInterval(tm);tm=setInterval(function(){if(!document.hidden)ir(k+1)},6000)}
  document.querySelector(".dx-arr.l").onclick=function(){ir(k-1);auto()};document.querySelector(".dx-arr.r").onclick=function(){ir(k+1);auto()};[].forEach.call(dots,function(d,j){d.style.cursor="pointer";d.onclick=function(){ir(j);auto()}});auto()});</script>
@@ -461,7 +462,7 @@ body.dxhome .hero,body.dxhome .ribbon,body.dxhome .bnr,body.dxhome .dlx{display:
     <div class="hero-body">
       <div>
         <span class="live" id="live"><i></i><span id="liveTxt">Tienda en Costa Rica</span></span>
-        <h1>Llévatelo <span class="glow">hoy</span>.<br>Págalo en <span class="hl">abonos</span>.</h1>
+        <h1 class="solo-app">Llévatelo <span class="glow">hoy</span>.<br>Págalo en <span class="hl">abonos</span>.</h1><h1 class="no-app">Llévatelo <span class="glow">hoy</span>.<br>Te lo <span class="hl">llevamos</span> a tu casa.</h1>
         <p class="lead"><b>Celulares, pantallas, línea blanca, tenis y accesorios.</b> Elige en el catálogo, pide por WhatsApp y te lo llevamos a tu casa.</p>
         <form class="hsearch" id="hs" action="catalogo.html" role="search" autocomplete="off">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
@@ -488,13 +489,14 @@ body.dxhome .hero,body.dxhome .ribbon,body.dxhome .bnr,body.dxhome .dlx{display:
 <div class="ribbon" aria-hidden="true"><div class="track" id="track"></div></div>
 <section class="bnr wrap" aria-label="Promociones">
   <div class="bnr-track" id="bnrT">
-    <a class="bnr-s" href="catalogo.html"><img src="banner-abonos.svg" alt="Llévatelo hoy, págalo en abonos" width="1200" height="420"></a>
+    <a class="bnr-s solo-app" href="catalogo.html"><img src="banner-abonos.svg" alt="Llévatelo hoy, págalo en abonos" width="1200" height="420"></a>
     <a class="bnr-s" href="catalogo.html"><img src="banner-envio.svg" alt="Te lo llevamos a tu casa. Envío gratis" width="1200" height="420" loading="lazy"></a>
     <a class="bnr-s" href="catalogo.html#Tenis"><img src="banner-tenis.svg" alt="Nuevos tenis ya llegaron" width="1200" height="420" loading="lazy"></a>
   </div>
   <button type="button" class="bnr-b bnr-p" aria-label="Anterior">‹</button><button type="button" class="bnr-b bnr-n" aria-label="Siguiente">›</button>
   <div class="bnr-dots" id="bnrD"></div>
 </section>
+<script>if(!window.DLX_APPCLI){[].forEach.call(document.querySelectorAll("#bnrT .solo-app"),function(x){x.remove()})}</script>
 <script>(function(){var t=document.getElementById("bnrT"),d=document.getElementById("bnrD"),n=t.children.length,k=0,tm;
   d.innerHTML=Array.from({length:n},function(_,i){return'<button type="button" aria-label="Banner '+(i+1)+'"></button>'}).join("");
   function ir(i){k=(i+n)%n;t.scrollTo({left:t.clientWidth*k,behavior:"smooth"});pinta()}
@@ -529,7 +531,7 @@ body.dxhome .hero,body.dxhome .ribbon,body.dxhome .bnr,body.dxhome .dlx{display:
     </div>
   </section>
 
-  <section id="credito" style="padding-top:0">
+  <section id="credito" class="solo-app" style="padding-top:0">
     <div class="wrap">
       <div class="credit">
         <div>
@@ -583,7 +585,7 @@ body.dxhome .hero,body.dxhome .ribbon,body.dxhome .bnr,body.dxhome .dlx{display:
     <div class="wrap faq" style="max-width:780px">
       <div class="head"><div><div class="eyebrow">Dudas</div><h2>Preguntas frecuentes</h2></div></div>
       <details><summary>¿Cómo hago un pedido?</summary><p>Entra al catálogo, agrega los productos al carrito y toca "Enviar por WhatsApp". Te confirmamos existencia, precio final y hora de entrega.</p></details>
-      <details><summary>¿Puedo pagar en abonos?</summary><p>Sí. Escríbenos por WhatsApp con el producto que quieres y te decimos la prima y los abonos. Al crear tu cuenta en "Mi cuenta" ves tu saldo cuando quieras.</p></details>
+      <details class="solo-app"><summary>¿Puedo pagar en abonos?</summary><p>Sí. Escríbenos por WhatsApp con el producto que quieres y te decimos la prima y los abonos. Al crear tu cuenta en "Mi cuenta" ves tu saldo cuando quieras.</p></details>
       <details><summary>¿Cómo veo mi saldo?</summary><p>Entra a <a href="acceder.html">Mi cuenta</a> con tu correo o teléfono. Ahí ves tus compras, tus abonos y lo que te falta.</p></details>
       <details><summary>¿Cómo hago un pedido especial?</summary><p>Entra a <a href="pedido.html">Hacer un pedido</a>, escribe tu nombre y lo que necesitas y, si quieres, agrega una foto. Te llega un número de pedido y lo envías por WhatsApp.</p></details>
       <details><summary>¿Cuánto cuesta el envío?</summary><p><span class="envioCosto">₡2,500</span> dentro del área metropolitana. Es gratis en compras desde <span class="envioGratis">₡40,000</span>.</p></details>
@@ -616,7 +618,7 @@ body.dxhome .hero,body.dxhome .ribbon,body.dxhome .bnr,body.dxhome .dlx{display:
   const cv=C.filter(c=>(c.items||[]).length);
   document.getElementById("catsGrid").innerHTML=cv.map((c,k)=>{const f=(c.items.find(i=>i.img)||{}).img;const nv=c.items.some(i=>(i.t||[]).includes("nuevo"));
     return`<a class="cat${f?" foto":""}${k===0&&!f?" star":""}" href="catalogo.html#${encodeURIComponent(c.cat)}">${nv?'<span class="nw">Nuevo</span>':""}${f?`<img src="${f}" alt="" loading="lazy">`:svg((c.items[0]||{}).ic||"chip")}<b>${esc(c.cat)}</b><span>${c.items.length} producto${c.items.length===1?"":"s"}</span></a>`}).join("");
-  const words=[...cv.map(c=>c.cat),"Envío a domicilio","Págalo en abonos"];
+  const words=[...cv.map(c=>c.cat),"Envío a domicilio"].concat(window.DLX_APPCLI?["Págalo en abonos"]:[]);
   const lb=document.querySelector(".lead b");if(lb&&cv.length)lb.textContent=cv.map(c=>c.cat.toLowerCase()).join(", ").replace(/, ([^,]*)$/," y $1").replace(/^./,x=>x.toUpperCase())+".";
   const once=words.map(w=>`<span>${w}</span>`).join("");
   document.getElementById("track").innerHTML=once+once+once+once;
@@ -706,7 +708,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
 d.style.cssText="position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:9999;background:#1FAF5A;color:#fff;border-radius:16px;padding:14px 18px;font:700 15px system-ui;box-shadow:0 14px 30px rgba(0,0,0,.25);width:min(440px,calc(100% - 24px));text-align:center";
 d.innerHTML="🎉 ¡Bienvenido a DALACELL! Ya está registrado.<br><small style='font-weight:500'>Su saldo lo ve en 👤 Mi cuenta.</small>";document.body.appendChild(d);setTimeout(function(){d.style.transition="opacity .5s";d.style.opacity=0;setTimeout(function(){d.remove()},600)},5000)})()</script>
 <script src="atras.js" defer></script>
-<script src="mascota.js?v=4" defer></script>
+<script src="mascota.js?v=5" defer></script>
 <script src="icono-vivo.js" defer></script>
 </body>
 </html>

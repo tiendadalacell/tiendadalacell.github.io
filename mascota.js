@@ -7,6 +7,8 @@
   var T = window.TIENDA || {};
   var WA = String(T.whatsapp || "50670477013").replace(/\D/g, "");
   var enCatalogo = !!document.getElementById("openCart");
+  var APP_CLI = /com\.dalacell\.clientes/.test(navigator.userAgent);
+  var limpiaTag = function(t){ return String(t || "").replace(/\s*\[\[DLX:[\s\S]*?\]\]\s*/g, "").trim(); };
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var css = document.createElement("style");
@@ -136,7 +138,7 @@
   var btnWA = function(t, txt){ return '<a href="' + wa(t) + '" target="_blank" rel="noopener">💬 ' + (txt || "Escribirnos") + "</a>"; };
   var RESP = [
     { k: ["horario","hora","abren","abre","cierran","cierra","abierto","cerrado","atienden"], r: function(){ var e = estado(); return "Atendemos de <b>lunes a sábado, de 8 a. m. a 4 p. m.</b> Los domingos cerramos. " + e.abre; } },
-    { k: ["abono","abonos","credito","cuota","cuotas","prima","plazo","financ","fiado","quincena"], r: function(){ return "¡Sí! Tenemos <b>plan de abonos</b>: 1) escoge su producto, 2) da una prima y se lo lleva, 3) paga en abonos cada quincena por SINPE o en efectivo.<br>" + btnWA("Hola DALACELL, quiero comprar en abonos.", "Quiero comprar en abonos"); } },
+    { k: ["abono","abonos","credito","cuota","cuotas","prima","plazo","financ","fiado","quincena"], r: function(){ return APP_CLI ? "¡Sí! Tenemos <b>plan de abonos</b>: 1) escoge su producto, 2) da una prima y se lo lleva, 3) paga en abonos cada quincena por SINPE o en efectivo.<br>En el catálogo toque <b>🛒 Lo quiero a mi cuenta</b> y le confirmamos por aquí." : "Para opciones de pago escríbanos y con gusto le ayudamos.<br>" + btnWA("Hola DALACELL, quiero consultar opciones de pago.", "Consultar por WhatsApp"); } },
     { k: ["envio","envios","entrega","entregan","domicilio","express","llevan","mandan","traen"], r: function(){ return "El envío cuesta <b>₡2 500</b> dentro del área metropolitana y es <b>gratis</b> en compras desde <b>" + mon(T.envioGratisDesde || 40000) + "</b>."; } },
     { k: ["pedido","pedir","comprar","compro","ordenar","carrito"], r: function(){ return "Es fácil: entre al catálogo, agregue lo que le guste al carrito y toque <b>Enviar por WhatsApp</b>. Le confirmamos existencia, precio final y hora de entrega." + (enCatalogo ? "" : '<br><a class="ct" href="catalogo.html">🛍️ Ver catálogo</a>'); } },
     { k: ["saldo","debo","deuda","cuenta","factura"], r: function(){ return 'Puede ver su saldo, compras y abonos en <b>Mi cuenta</b>, con su correo o teléfono.<br><a class="ct" href="cuenta.html">👤 Mi cuenta</a>'; } },
@@ -145,7 +147,7 @@
     { k: ["garantia","dano","malo","devolucion","cambio","sirve"], r: function(){ return "Cuéntenos qué pasó con su producto y le ayudamos de una vez.<br>" + btnWA("Hola DALACELL, consulta sobre garantía de un producto."); } },
     { k: ["especial","encargo","encargar","conseguir"], r: function(){ return 'Si no lo ve, se lo podemos conseguir. Haga un <b>pedido especial</b> con foto o escríbanos.<br><a class="ct" href="pedido.html">📦 Pedido especial</a>' + btnWA("Hola DALACELL, quiero encargar un producto."); } },
     { k: ["gracias","ok","listo","perfecto","excelente"], r: function(){ baila(1800); return "¡Con mucho gusto! 💜 Aquí estoy si ocupa algo más."; } },
-    { k: ["hola","buenas","buenos","saludos","hey","pura vida"], r: function(){ return estado().saludo + " ¿En qué le ayudo? Puede preguntarme por <b>precios, abonos, envíos u horario</b>."; } }
+    { k: ["hola","buenas","buenos","saludos","hey","pura vida"], r: function(){ return estado().saludo + " ¿En qué le ayudo? Puede preguntarme por <b>precios, " + (APP_CLI ? "abonos, " : "") + "envíos u horario</b>."; } }
   ];
   var VACIAS = ["tienen","hay","cuanto","cuesta","precio","precios","vale","quiero","busco","venden","los","las","una","uno","unos","para","con","del","que","tiene","algun","alguna"];
   function buscarProd(q){
@@ -195,7 +197,7 @@
     calla(); m.classList.add("chat"); chAbierto = true; saluda();
     if (!chm.children.length) {
       var e = estado();
-      burbuja("bo", e.saludo + " Soy el asistente de <b>DALACELL</b> 🤖. Pregúnteme por precios, abonos, envíos u horario. " + e.abre);
+      burbuja("bo", e.saludo + " Soy el asistente de <b>DALACELL</b> 🤖. Pregúnteme por precios, " + (APP_CLI ? "abonos, " : "") + "envíos u horario. " + e.abre);
     }
     setTimeout(function(){ try { chInp.focus({ preventScroll: true }); } catch (_) {} }, 250);
   }
@@ -214,7 +216,7 @@
   function nuevoConv(){ var a = new Uint8Array(18); crypto.getRandomValues(a); return Array.prototype.map.call(a, function(b){ return ("0" + b.toString(16)).slice(-2); }).join(""); }
   function vBurbuja(d){
     var el = document.createElement("div"); el.className = d.de === "tienda" ? "bo" : "yo";
-    el.textContent = d.texto;
+    el.textContent = limpiaTag(d.texto);
     var h = document.createElement("small"); h.className = "hr";
     try { h.textContent = (d.de === "tienda" ? "DALACELL · " : "") + new Date(d.creado).toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit" }); } catch (_) {}
     el.appendChild(h); vCont.appendChild(el); vCont.scrollTop = vCont.scrollHeight;
@@ -254,13 +256,21 @@
       .catch(function(){ var d = document.createElement("div"); d.className = "bo"; d.innerHTML = "No se pudo enviar 😕. Pruebe otra vez o escríbanos por WhatsApp.<br>" + btnWA("Hola DALACELL, " + txt); vCont.appendChild(d); })
       .then(function(){ b.disabled = false; });
   }
+  window.DLX_CHAT = {
+    enviar: function(txt, nombre){
+      if (!vNombre && nombre) { vNombre = String(nombre).slice(0, 60); try { localStorage.setItem("dlx-chat-nombre", vNombre); } catch (_) {} }
+      if (!vConv) { vConv = nuevoConv(); try { localStorage.setItem("dlx-chat-conv", vConv); } catch (_) {} }
+      return cargarSupa().then(function(){ return rpc("chat_enviar", { p_conv: vConv, p_nombre: vNombre || "Cliente", p_texto: String(txt).slice(0, 1000) }); });
+    },
+    abrir: function(){ abrirChat(); if (!VIVO) modoVivo(true); else { vLeer(); } }
+  };
   var CONSEJOS = enCatalogo ? [
     "Toque <b>Agregar</b> en lo que le guste y al final me manda el pedido por WhatsApp. 🛒",
     "Use el buscador de arriba para encontrar algo rápido. 🔎",
     "¿Tiene dudas de un producto? Escríbanos y con gusto le ayudamos. 💬"
   ] : [
     "Vea todo en el <b>catálogo</b> y arme su pedido. 🛍️",
-    "Pregunte por <b>crédito con abonos</b>. 💜",
+    APP_CLI ? "Pregunte por <b>crédito con abonos</b>. 💜" : "Le llevamos su pedido a la casa. 🛵",
     "¿Busca algo que no ve? Escríbanos, a lo mejor se lo conseguimos. 📦"
   ];
   var nc = 0;
