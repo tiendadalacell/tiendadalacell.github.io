@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><script src="prueba.js?v=1"></script><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="48";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="49";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL</title>
@@ -322,6 +322,9 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
 <script src="iconos.js"></script>
 <!-- productos.js siempre se carga nuevo (sin copia vieja) -->
 <script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script>')</script>
+<script>/* Vista previa del borrador (solo el dueño, con ?borrador=1): muestra lo NO publicado */
+if(/[?&]borrador=1/.test(location.search)){document.write('<script src="tienda-borrador.js?v='+Date.now()+'"><\/script>');document.write('<script>(function(){var B=window.BORRADOR;if(!B||!B.C)return;window.CATALOGO_TODO=B.C;window.CATALOGO=B.C.map(function(c){return Object.assign({},c,{items:(c.items||[]).filter(function(i){return String(i.n||"").trim()})})}).filter(function(c){return c.items.length});window.DLX_VISTA_BORRADOR=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.style.cssText="position:sticky;top:0;z-index:9999;background:#f59e0b;color:#111;font:700 14px system-ui;padding:8px 12px;text-align:center";d.innerHTML="👁️ VISTA PREVIA DEL BORRADOR — los clientes NO ven esto hasta que toqués Publicar en Productos";document.body.prepend(d)})})()<\/script>')}
+</script>
 <script>document.write('<script src="menu-tienda.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 // Los productos y datos de la tienda están en productos.js (edítalos con admin.html)
@@ -507,14 +510,19 @@ function prod(id){var r=null;(window.CATALOGO_TODO||window.CATALOGO||[]).forEach
 function cerrar(){M.hidden=true;document.documentElement.style.overflow=""}
 M.addEventListener("click",function(e){if(e.target===M||e.target.closest(".dx"))cerrar()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!M.hidden)cerrar()});
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("article.prod[data-pid]");if(!a||e.target.closest("button,a,input,[data-vid]"))return;
-  var r=prod(a.dataset.pid);if(!r)return;var i=r.i,wa=String((window.TIENDA&&TIENDA.whatsapp)||"50670477013").replace(/\D/g,"");
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("article.prod[data-pid]");if(!a||e.target.closest("button,a,input,[data-vid]"))return;ver(a.dataset.pid)});
+function ver(id){
+  var r=prod(id);if(!r)return false;var i=r.i,wa=String((window.TIENDA&&TIENDA.whatsapp)||"50670477013").replace(/\D/g,"");
   B.innerHTML='<button type="button" class="dx" aria-label="Cerrar">✕</button>'+(i.img?'<img class="dimg" src="'+esc(i.img)+'" alt="'+esc(i.n)+'">':"")+'<div class="db"><small style="color:#a78bfa">'+esc(r.c)+'</small><h3>'+esc(i.n)+'</h3>'+(i.d?'<p>'+esc(i.d)+'</p>':"")+
     '<div class="dp">'+(i.p?din(i.p)+(i.a?'<s>'+din(i.a)+'</s>':""):"Consultar precio")+'</div><div class="da">'+
     (i.p?'<button type="button" class="add" data-inc="'+esc(i.id)+'">🛒 Agregar al carrito</button>':'<a data-consulta="'+esc(i.id)+'" href="https://wa.me/'+wa+'?text='+encodeURIComponent("Hola, ¿qué precio tiene "+i.n+"?")+'" target="_blank" rel="noopener">💬 Consultar precio</a>')+
     (i.p&&window.DLX_APPCLI?'<button type="button" class="quiero" data-quiero="'+esc(i.id)+'" style="background:linear-gradient(135deg,#7c3aed,#ff5a36)">🛒 Lo quiero a mi cuenta</button>':"")+
     (i.vid?'<button type="button" data-vid="'+esc(i.vid)+'" style="background:#ffffff1f">▶ Ver video</button>':"")+'</div></div>';
-  M.hidden=false;document.documentElement.style.overflow="hidden"});
+  M.hidden=false;document.documentElement.style.overflow="hidden";return true}
+window.DLX_VER=ver;
+/* Abrir un producto desde el menú de arriba (catalogo.html#ver=ID) */
+function porHash(){var m=/^#ver=(.+)$/.exec(location.hash);if(!m)return;var id=decodeURIComponent(m[1]);if(ver(id)){try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}}}
+window.addEventListener("hashchange",porHash);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(porHash,60)});else setTimeout(porHash,60);
 document.addEventListener("click",function(e){if(M.hidden)return;var b=e.target.closest&&e.target.closest("#detM [data-consulta],#detM [data-quiero]");if(b)setTimeout(cerrar,50)});
 })();</script>
 </body>
