@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados. Prohibida su copia, reproducción, distribución o modificación sin autorización escrita del titular. -->
 <html lang="es"><head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="41";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="42";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DALACELL Tienda</title>
 <style>
@@ -98,6 +98,7 @@ body{background:#07040F!important;font-family:Poppins,system-ui,sans-serif!impor
 .dxarr.l{left:14px}.dxarr.r{right:14px}.carw{position:relative;width:100%;display:flex;justify-content:center}
 @media (min-width:1000px){.car>.card:first-child{margin-left:auto}.car>.card:last-child{margin-right:auto}.car{padding:28px 70px 34px!important}}
 </style>
+<script>try{if(/^android-app:\/\/(com\.dalacell\.[a-z]+)/.test(document.referrer))sessionStorage.setItem("dlx-twa",RegExp.$1)}catch(_){}</script>
 </head><body><div id="dlxSplash" class="e2" style="position:fixed;inset:0;z-index:99999;background:#07040d;overflow:hidden;transition:opacity .6s ease;perspective:900px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><style>
 #dlxSplash .bl{position:absolute;border-radius:50%;filter:blur(60px);mix-blend-mode:screen;opacity:.85}
 #dlxSplash .b1{width:46vmax;height:46vmax;background:#7c3aed;left:5%;top:5%;animation:dlxM1 4s ease-in-out infinite alternate}
@@ -334,6 +335,8 @@ pon();var IM={c1:1,c2:2,c3:3,c4:4,c5:5};document.querySelectorAll("#car .card").
 b.onclick=function(){
   try{["dalacell-clientes-llave","dalacell-admin-abierto","dalacell-colab-sesion","dalacell-sub","dalacell-clave-ok-hasta"].forEach(function(k){sessionStorage.removeItem(k)});
     ["dalacell-recordar","dalacell-colab-sesion","dalacell-sub-rec","dalacell-admin-visto"].forEach(function(k){localStorage.removeItem(k)})}catch(_){}
+  var pk=null;try{pk=sessionStorage.getItem("dlx-twa")}catch(_){}
+  if(pk){location.href="intent://salir#Intent;scheme=dalacellsalir;package="+pk+";end";setTimeout(function(){a.hidden=false},1500);return}
   try{window.close()}catch(_){}
   setTimeout(function(){a.hidden=false},350)};
 document.getElementById("dlxVolver").onclick=function(){a.hidden=true;location.reload()};})();</script>
