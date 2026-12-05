@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="61";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="62";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -171,6 +171,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .fpch button[data-fp="Efectivo"][aria-pressed="true"]{background:#1a7f37;border-color:#1a7f37;color:#fff}
 .fpt{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
 .fpt.s{background:#e0edff;color:#0b4fb3}.fpt.e{background:#dcf5e3;color:#146c2e}
+.ngdos{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}.ngdos .pk{grid-template-columns:repeat(2,1fr)}.ngalerta{background:#fde8e8;color:#9b1c1c;border-radius:12px;padding:10px 12px;margin:8px 0}.ngok{background:#e7f6ec;color:#166534;border-radius:12px;padding:10px 12px;margin:8px 0}.ngb{font-weight:700;white-space:nowrap}.ngb.r{color:#c81e1e}.ngb.y{color:#a16207}.ngb.g{color:#15803d}.ngin{width:80px;text-align:right}.fco{width:96px;text-align:right}.fsm.g{color:#15803d}.fsm.r{color:#c81e1e}.ngcalc{margin-top:14px;border:1px dashed var(--line);border-radius:14px;padding:12px}.ngcf{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.ngcf label{display:flex;flex-direction:column;gap:4px;font-size:.85rem}.ngcf input,.ngcf select{width:140px}
 .fpres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 12px}
 .fpc{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .fpc span{font-size:.85rem;font-weight:700}.fpc b{font:800 1.35rem var(--display)}.fpc small{color:var(--muted,#777)}
@@ -507,7 +508,7 @@ div:has(> input:not(.nlock)) .nbtn{display:none}
     </div>
    </div></div>
    <div class="wrap tabrow">
-    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="admin.html">📦 Productos</a><a href="admin.html#inventario">🗃️ Inventario</a><a href="#clientes" id="tabCli" aria-current="page">🧾 Facturación</a><a href="#pagos" id="tabPag">💰 Pagos</a><a href="#cobros" id="tabCob">📒 Cobros</a><a href="#pedidos" id="tabPed">🛒 Pedidos</a><a href="#claves" id="tabClv" hidden>🔐 Claves</a></nav>
+    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="admin.html">📦 Productos</a><a href="admin.html#inventario">🗃️ Inventario</a><a href="#clientes" id="tabCli" aria-current="page">🧾 Facturación</a><a href="#pagos" id="tabPag">💰 Pagos</a><a href="#negocio" id="tabNeg">📈 Negocio</a><a href="#cobros" id="tabCob">📒 Cobros</a><a href="#pedidos" id="tabPed">🛒 Pedidos</a><a href="#claves" id="tabClv" hidden>🔐 Claves</a></nav>
    </div>
    <div class="wrap actrow">
     <button class="btn act" id="abn">💰 Abonos recibidos</button>
@@ -555,6 +556,12 @@ div:has(> input:not(.nlock)) .nbtn{display:none}
     <div class="pver"><span>Ver:</span><div class="pchips" id="pVer" style="margin:0"><button data-v="todo" aria-pressed="true">Todo</button><button data-v="saldos">Saldos</button><button data-v="abonos">Solo abonos</button></div>
       <label class="pchk"><input type="checkbox" id="pSoloPer" checked> Solo cuentas que abonaron en el periodo</label></div>
     <div id="pRes"></div>
+  </div>
+
+  <div class="wrap pagos" id="negocio" hidden>
+    <h2 class="ptit">Negocio</h2>
+    <div class="panel pf" style="grid-template-columns:1fr"><div><label>Periodo</label><div class="pchips" id="ngChips"><button data-r="1">Hoy</button><button data-r="7">7 días</button><button data-r="mes" aria-pressed="true">Este mes</button><button data-r="mesant">Mes pasado</button><button data-r="anio">Este año</button><button data-r="todo">Todo</button></div></div></div>
+    <div id="ngRes"></div>
   </div>
 
   <div class="wrap pagos" id="pedidos" hidden>
@@ -1007,7 +1014,7 @@ function renderEditor(){
   </div>
   <div>
     <h3>Productos comprados <small>${c.compras.length||""}</small></h3>
-    <div class="fwrap"><table class="ftbl fcmp"><thead><tr><th>Fecha</th><th>Descripción</th><th class="pvc">Proveedor</th><th class="pvc">Fact. proveedor</th><th class="pvc">Garantía</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Total</th><th></th></tr></thead><tbody>${compras.length?compras.map(({x,i})=>{const q=+x.c||1;return`<tr><td>${fdate(x.f)}</td><td><input class="cd" data-ci="${i}" value="${esc(x.d)}" aria-label="Descripción que ve el cliente">${x.ni?`<span class="priv">🔒 ${esc(x.ni)}</span>`:""}</td><td class="pvc"><select class="fsel" data-cpv="${i}"><option value="">—</option>${fPVs().map(p=>`<option ${String(x.pv||"").toUpperCase()===p.n.toUpperCase()?"selected":""}>${esc(p.n)}</option>`).join("")}${x.pv&&!fPVs().some(p=>p.n.toUpperCase()===String(x.pv).toUpperCase())?`<option selected>${esc(x.pv)}</option>`:""}</select>${x.pv&&fPvTel(x.pv)?`<small class="fsm mono">${esc(fPvTel(x.pv))}</small>`:""}</td><td class="pvc"><input class="fsel fnf" data-cnf="${i}" value="${esc(x.nf||"")}" placeholder="Ej. 000123" aria-label="Número de factura del proveedor"></td><td class="pvc"><select class="fsel" data-cg="${i}">${GAR.map(([v,n])=>`<option value="${v}" ${(+x.g||0)===v?"selected":""}>${n}</option>`).join("")}</select>${garInfo(x)?garHTML(x):""}</td><td class="n">${q}</td><td class="n">${money(x.p)}</td><td class="n"><b>${money(q*(+x.p||0))}</b></td><td><button class="x" data-del="compras" data-i="${i}" aria-label="Borrar compra">×</button></td></tr>`}).join(""):`<tr><td colspan="9" class="none">Sin compras todavía.</td></tr>`}</tbody></table></div>
+    <div class="fwrap"><table class="ftbl fcmp"><thead><tr><th>Fecha</th><th>Descripción</th><th class="pvc">Proveedor</th><th class="pvc">Fact. proveedor</th><th class="pvc">Garantía</th><th class="pvc n">Costo c/u 🔒</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Total</th><th></th></tr></thead><tbody>${compras.length?compras.map(({x,i})=>{const q=+x.c||1;return`<tr><td>${fdate(x.f)}</td><td><input class="cd" data-ci="${i}" value="${esc(x.d)}" aria-label="Descripción que ve el cliente">${x.ni?`<span class="priv">🔒 ${esc(x.ni)}</span>`:""}</td><td class="pvc"><select class="fsel" data-cpv="${i}"><option value="">—</option>${fPVs().map(p=>`<option ${String(x.pv||"").toUpperCase()===p.n.toUpperCase()?"selected":""}>${esc(p.n)}</option>`).join("")}${x.pv&&!fPVs().some(p=>p.n.toUpperCase()===String(x.pv).toUpperCase())?`<option selected>${esc(x.pv)}</option>`:""}</select>${x.pv&&fPvTel(x.pv)?`<small class="fsm mono">${esc(fPvTel(x.pv))}</small>`:""}</td><td class="pvc"><input class="fsel fnf" data-cnf="${i}" value="${esc(x.nf||"")}" placeholder="Ej. 000123" aria-label="Número de factura del proveedor"></td><td class="pvc"><select class="fsel" data-cg="${i}">${GAR.map(([v,n])=>`<option value="${v}" ${(+x.g||0)===v?"selected":""}>${n}</option>`).join("")}</select>${garInfo(x)?garHTML(x):""}</td><td class="pvc n"><input class="fsel fco" type="number" min="0" inputmode="numeric" data-cco="${i}" value="${x.co!=null&&x.co!==""?esc(x.co):""}" placeholder="—" aria-label="Costo por unidad (solo usted lo ve)">${x.co!=null&&x.co!==""&&+x.p?`<small class="fsm ${(+x.p-(+x.co))>=0?"g":"r"}">Gana ${money(q*((+x.p||0)-(+x.co||0)))}</small>`:""}</td><td class="n">${q}</td><td class="n">${money(x.p)}</td><td class="n"><b>${money(q*(+x.p||0))}</b></td><td><button class="x" data-del="compras" data-i="${i}" aria-label="Borrar compra">×</button></td></tr>`}).join(""):`<tr><td colspan="10" class="none">Sin compras todavía.</td></tr>`}</tbody></table></div>
     <form class="add" id="fC">
       <div><label for="cF">Fecha</label><input id="cF" type="date" value="${today()}" required></div>
       <div class="wide"><label for="cD">Producto</label><input id="cD" list="prods" placeholder="Escribe o elige del catálogo" required></div>
@@ -1047,6 +1054,7 @@ function renderEditor(){
   $("fPdf").onclick=()=>factImprimir(c);
   E.querySelectorAll("[data-cnf]").forEach(s=>s.onchange=()=>{const x=c.compras[+s.dataset.cnf],v=s.value.trim();if(v)x.nf=v;else delete x.nf;saveDraft();toast("N° de factura guardado")});
   E.querySelectorAll("[data-cpv]").forEach(s=>s.onchange=()=>{const x=c.compras[+s.dataset.cpv];if(s.value)x.pv=s.value;else delete x.pv;saveDraft();renderEditor();toast("Proveedor guardado")});
+  E.querySelectorAll("[data-cco]").forEach(s=>s.onchange=()=>{const x=c.compras[+s.dataset.cco],v=s.value.trim();if(v!==""&&+v>=0)x.co=Math.round(+v);else delete x.co;saveDraft();renderEditor();toast("Costo guardado (solo usted lo ve)")});
   E.querySelectorAll("[data-cg]").forEach(s=>s.onchange=()=>{const x=c.compras[+s.dataset.cg];if(+s.value)x.g=+s.value;else delete x.g;saveDraft();renderEditor();toast("Garantía guardada")});
   $("cPvN").onclick=()=>{const n=(prompt("Nombre del proveedor nuevo:")||"").trim().toUpperCase();if(!n)return;const tel=(prompt("Teléfono o página del proveedor (opcional):")||"").trim();
     let l=[];try{l=JSON.parse(localStorage.getItem("dalacell-proveedores")||"[]")||[]}catch(_){}if(!l.some(p=>String(p.n).toUpperCase()===n)){l.push({n,tel:/www|\./.test(tel)&&!/^\d/.test(tel)?"":tel,web:/www|\./.test(tel)&&!/^\d/.test(tel)?tel:""});try{localStorage.setItem("dalacell-proveedores",JSON.stringify(l))}catch(_){}}
@@ -1400,6 +1408,67 @@ function pRender(){
   const tMes=ver!=="saldos"&&Object.keys(meses).length>1?`<div class="panel"><h3>Abonos por mes</h3><div class="pscroll" style="max-height:40vh"><table class="ptbl"><thead><tr><th>Mes</th><th class="n">Abonos</th><th class="n">Monto</th></tr></thead><tbody>${Object.keys(meses).sort().reverse().map(k=>`<tr><td>${mesNom(k)}</td><td class="n">${meses[k].n}</td><td class="n g">${money(meses[k].m)}</td></tr>`).join("")}</tbody></table></div></div>`:"";
   const cols=[tCtas,tAb].filter(Boolean);
   $("pRes").innerHTML=kpis+`<div style="display:flex;flex-direction:column;gap:16px;margin-top:16px">${cols.join("")}</div>${tMes?`<div style="margin-top:16px">${tMes}</div>`:""}`;
+}
+// --- Negocio: ganancia por producto, tienda vs préstamos, comisiones e intereses
+let ngR="mes";
+const TOPE_MICRO=51.51,TOPE_GEN=36.48;
+const ngEn=(f,de,a)=>!!f&&(!de||f>=de)&&(!a||f<=a);
+const ngPct=n=>(Math.round(n*100)/100).toLocaleString("es-CR")+"%";
+function prIntTot(p){return(+p.in||0)+(p.ints||[]).reduce((s,a)=>s+(+a.m||0),0)}
+function prTasaAnual(p){const pr=+p.pr||0,it=prIntTot(p),dias=(+p.cu||0)*(DIAS_MOD[p.mod]||0);if(pr<=0||it<=0||!dias)return null;return it/pr*365/dias*100}
+function ngComis(cid){DB.comis=DB.comis||{};return DB.comis[cid]=DB.comis[cid]||{pv:0,pc:0,fe:0}}
+$("ngChips").onclick=e=>{const b=e.target.closest("button");if(!b)return;ngR=b.dataset.r;document.querySelectorAll("#ngChips button").forEach(x=>x.setAttribute("aria-pressed",x===b));ngRender()};
+$("ngRes").addEventListener("change",e=>{const i=e.target.closest("[data-ngc]");if(i){const[cid,k]=i.dataset.ngc.split("|");ngComis(cid)[k]=Math.max(0,+i.value||0);saveDraft();ngRender();toast("Comisión guardada")}});
+$("ngRes").addEventListener("input",e=>{if(e.target.closest("#ngCalc"))ngCalc()});
+function ngCalc(){const m=+$("ngcM").value||0,cu=+$("ngcC").value||0,mod=$("ngcMod").value,dias=cu*(DIAS_MOD[mod]||0),o=$("ngcOut");if(!m||!dias){o.innerHTML="Escriba el monto y las cuotas.";return}
+  const mx=Math.floor(m*TOPE_MICRO/100*dias/365),mg=Math.floor(m*TOPE_GEN/100*dias/365);
+  o.innerHTML=`Plazo: <b>${dias} días</b>. Interés máximo aproximado: <b>${money(mx)}</b> si es microcrédito (tope ${ngPct(TOPE_MICRO)} al año) o <b>${money(mg)}</b> si es un crédito normal (tope ${ngPct(TOPE_GEN)} al año). Total a cobrar: <b>${money(m+mx)}</b> como máximo.`}
+function ngRender(){
+  if($("negocio").hidden||!DB)return;
+  const[de,a]=pRangoPreset(ngR),per=ngR==="todo"?"de todo el tiempo":`del ${de?fLarga(de):"inicio"} al ${a?fLarga(a):"hoy"}`;
+  // Tienda
+  let tv=0,tco=0,tvc=0,sinCo=0,tcob=0,tpor=0,nCtas=0;const art={},mes={};
+  DB.clientes.forEach(c=>{(c.compras||[]).forEach(x=>{const q=+x.c||1,v=q*(+x.p||0),co=x.co!=null&&x.co!==""?q*(+x.co||0):null,k=(x.f||"").slice(0,7);
+      if(k){const M=(mes[k]=mes[k]||{v:0,co:0,vc:0});M.v+=v;if(co!=null){M.co+=co;M.vc+=v}}
+      if(ngR!=="todo"&&!ngEn(x.f,de,a))return;tv+=v;if(co!=null){tco+=co;tvc+=v}else sinCo++;
+      const d=String(x.d||"Compra").trim().toUpperCase(),A=(art[d]=art[d]||{n:0,v:0,co:0,vc:0});A.n+=q;A.v+=v;if(co!=null){A.co+=co;A.vc+=v}});
+    (c.abonos||[]).forEach(x=>{if(ngR==="todo"||ngEn(x.f,de,a))tcob+=+x.m||0});const t=totals(c);if(t.s>0){tpor+=t.s;nCtas++}});
+  const tg=tvc-tco;
+  // Préstamos
+  let pPrest=0,pInt=0,pCob=0,pGan=0,pSal=0,nAct=0;const filas=[];
+  (DB.prest&&DB.prest.lista||[]).forEach(p=>{const i=prInfo(p),it=prIntTot(p),tot=i.tot;
+    if(!p.canc&&i.saldo>0){pSal+=i.saldo;nAct++;pPrest+=+p.pr||0;pInt+=it}
+    (p.ab||[]).forEach(x=>{if(ngR==="todo"||ngEn(x.f,de,a)){pCob+=+x.m||0;if(tot>0)pGan+=(+x.m||0)*it/tot}});
+    if((+p.pr||0)>0&&!p.canc&&i.saldo>0)filas.push({p,i,it,ta:prTasaAnual(p)})});
+  filas.sort((x,y)=>(y.ta||0)-(x.ta||0));
+  const pasan=filas.filter(f=>f.ta!=null&&f.ta>TOPE_MICRO).length,rev=filas.filter(f=>f.ta!=null&&f.ta>TOPE_GEN&&f.ta<=TOPE_MICRO).length;
+  const card=(t,v,s,cl)=>`<div class="${cl||""}"><span>${t}</span><b>${v}</b><small>${s||""}</small></div>`;
+  let h=`<p class="rtit">Resultados <small>· ${per}</small></p>`;
+  h+=`<div class="ngdos"><div class="panel"><h3>🏪 Tienda (ventas a plazos)</h3><div class="pk">${card("Vendido",money(tv),"en el periodo")}${card("Ganancia",money(tg),tvc?`${ngPct(tg/tvc*100)} de margen · de ${money(tvc)} con costo`:"anote el costo de los artículos","hi")}${card("Cobrado",money(tcob),"abonos del periodo")}${card("Por cobrar",money(tpor),nCtas+" cuentas con saldo")}</div>${sinCo?`<p class="pnote">⚠️ ${sinCo} venta${sinCo===1?"":"s"} del periodo no tiene${sinCo===1?"":"n"} costo anotado, así que no se cuenta${sinCo===1?"":"n"} en la ganancia. Anótelo en la columna <b>Costo c/u 🔒</b> de cada factura.</p>`:""}</div>
+  <div class="panel"><h3>💵 Préstamos</h3><div class="pk">${card("Prestado (activos)",money(pPrest),nAct+" préstamo"+(nAct===1?"":"s")+" con saldo")}${card("Intereses ganados",money(Math.round(pGan)),"parte de lo cobrado en el periodo (aprox.)","hi")}${card("Cobrado",money(pCob),"abonos del periodo")}${card("Por cobrar",money(pSal),"saldo de préstamos activos")}</div></div></div>`;
+  // Intereses
+  h+=`<div class="panel" style="margin-top:16px"><h3>⚖️ Intereses de los préstamos <small>${filas.length}</small></h3>
+  <p class="pnote" style="margin-top:0">El Banco Central fija el interés máximo por año (julio a diciembre 2026): <b>${ngPct(TOPE_MICRO)}</b> para microcréditos y <b>${ngPct(TOPE_GEN)}</b> para los demás créditos en colones. Aquí se calcula a cuánto equivale al año el interés de cada préstamo. Es una guía; confírmelo con un abogado o contador.</p>
+  ${pasan?`<p class="ngalerta">🔴 <b>${pasan}</b> préstamo${pasan===1?"":"s"} pasa${pasan===1?"":"n"} el tope de ${ngPct(TOPE_MICRO)} al año.</p>`:filas.length?`<p class="ngok">🟢 Ningún préstamo activo pasa el tope de ${ngPct(TOPE_MICRO)}.</p>`:""}
+  ${filas.length?`<div class="pscroll" style="max-height:50vh"><table class="ptbl"><thead><tr><th>Préstamo</th><th class="n">Prestado</th><th class="n">Interés</th><th>Plazo</th><th class="n">Equivale al año</th><th>Estado</th><th class="n">Interés máximo*</th></tr></thead><tbody>${filas.map(f=>{const p=f.p,dias=(+p.cu||0)*(DIAS_MOD[p.mod]||0),mx=dias?Math.floor((+p.pr||0)*TOPE_MICRO/100*dias/365):null;
+    const est=f.ta==null?'<span class="muted">Faltan cuotas o modalidad</span>':f.ta>TOPE_MICRO?'<span class="ngb r">🔴 Pasa el tope</span>':f.ta>TOPE_GEN?'<span class="ngb y">🟡 Solo si es microcrédito</span>':'<span class="ngb g">🟢 Dentro del tope</span>';
+    return`<tr><td><b>${esc(p.n||"")}</b></td><td class="n">${money(p.pr)}</td><td class="n">${money(f.it)}</td><td>${p.cu?esc(p.cu+" × "+(p.mod||"?")):"—"}</td><td class="n"><b>${f.ta==null?"—":ngPct(f.ta)}</b></td><td>${est}</td><td class="n">${mx==null?"—":money(mx)}</td></tr>`}).join("")}</tbody></table></div><p class="pnote">* Interés máximo con el tope de microcrédito para ese monto y plazo.</p>`:`<p class="muted">No hay préstamos activos.</p>`}
+  <div id="ngCalc" class="ngcalc"><b>🧮 ¿Cuánto interés puedo cobrar?</b><div class="ngcf"><label>Monto<input id="ngcM" type="number" min="0" inputmode="numeric" placeholder="100000"></label><label>Cuotas<input id="ngcC" type="number" min="1" value="1"></label><label>Modalidad<select id="ngcMod">${Object.keys(DIAS_MOD).map(k=>`<option ${k==="Mensual"?"selected":""}>${k}</option>`).join("")}</select></label></div><p id="ngcOut" class="pnote">Escriba el monto y las cuotas.</p></div></div>`;
+  // Comisiones
+  const gente=coLista();
+  if(gente.length){const rows=gente.map(c=>{const k=ngComis(c.id);let ent=0,ven=0,cob=0;
+      (DB.pedidos||[]).forEach(p=>{if(p.men!==c.id)return;const hecho=(p.ment&&p.ment.est==="entregado")||p.est==="entregado"||p.est==="completado";if(!hecho)return;const f=(p.ment&&p.ment.fe?isoD(new Date(p.ment.fe)):p.f||"").slice(0,10);if(ngR!=="todo"&&!ngEn(f,de,a))return;ent++;ven+=+p.monto||0;cob+=(p.ment&&+p.ment.cob)||0});
+      DB.clientes.forEach(cl=>(cl.abonos||[]).forEach(x=>{if(String(x.ni||"").startsWith("Recibido por "+c.n)&&(ngR==="todo"||ngEn(x.f,de,a)))cob+=+x.m||0}));
+      const tot=Math.round(ven*k.pv/100+cob*k.pc/100+ent*k.fe);
+      const inp=(f,v,t)=>`<input class="ngin" type="number" min="0" step="any" data-ngc="${c.id}|${f}" value="${v||""}" placeholder="0" aria-label="${t} de ${esc(c.n)}">`;
+      return`<tr><td><b>${esc(c.n)}</b><br><small class="muted">${c.men?"🛵 Mensajero":"👥 Colaborador"}</small></td><td class="n">${inp("pv",k.pv,"% sobre ventas")}</td><td class="n">${inp("pc",k.pc,"% sobre cobros")}</td><td class="n">${inp("fe",k.fe,"₡ por entrega")}</td><td class="n">${ent}</td><td class="n">${money(ven)}</td><td class="n">${money(cob)}</td><td class="n g"><b>${money(tot)}</b></td></tr>`});
+    h+=`<div class="panel" style="margin-top:16px"><h3>💼 Comisiones <small>${per}</small></h3><p class="pnote" style="margin-top:0">Escriba cuánto le paga a cada uno y el programa calcula solo. <b>Ventas</b> = pedidos entregados por esa persona. <b>Cobros</b> = abonos que recibió o cobró al entregar.</p><div class="pscroll"><table class="ptbl"><thead><tr><th>Persona</th><th class="n">% ventas</th><th class="n">% cobros</th><th class="n">₡ por entrega</th><th class="n">Entregas</th><th class="n">Ventas</th><th class="n">Cobros</th><th class="n">A pagar</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></div>`}
+  // Ganancia por mes y artículos
+  const ks=Object.keys(mes).sort().reverse().slice(0,12);
+  if(ks.length)h+=`<div class="panel" style="margin-top:16px"><h3>📈 Ganancia de la tienda por mes</h3><div class="pscroll" style="max-height:45vh"><table class="ptbl"><thead><tr><th>Mes</th><th class="n">Vendido</th><th class="n">Con costo</th><th class="n">Costo</th><th class="n">Ganancia</th><th class="n">Margen</th></tr></thead><tbody>${ks.map(k=>{const M=mes[k],g=M.vc-M.co;return`<tr><td>${mesNom(k)}</td><td class="n">${money(M.v)}</td><td class="n">${money(M.vc)}</td><td class="n">${money(M.co)}</td><td class="n g"><b>${money(g)}</b></td><td class="n">${M.vc?ngPct(g/M.vc*100):"—"}</td></tr>`}).join("")}</tbody></table></div></div>`;
+  const al=Object.entries(art).sort((x,y)=>y[1].v-x[1].v).slice(0,25);
+  if(al.length)h+=`<div class="panel" style="margin-top:16px"><h3>🏷️ Lo más vendido <small>${per}</small></h3><div class="pscroll" style="max-height:45vh"><table class="ptbl"><thead><tr><th>Artículo</th><th class="n">Cant.</th><th class="n">Vendido</th><th class="n">Ganancia</th><th class="n">Margen</th></tr></thead><tbody>${al.map(([d,A])=>`<tr><td>${esc(d)}</td><td class="n">${A.n}</td><td class="n">${money(A.v)}</td><td class="n g">${A.vc?money(A.vc-A.co):'<small class="muted">sin costo</small>'}</td><td class="n">${A.vc?ngPct((A.vc-A.co)/A.vc*100):"—"}</td></tr>`).join("")}</tbody></table></div></div>`;
+  $("ngRes").innerHTML=h;
 }
 // --- Cobros: hoja contable con el saldo y los datos de cada cuenta
 let cEst="";
@@ -2560,11 +2629,11 @@ document.addEventListener("submit",async e=>{const f=e.target.closest("[data-chs
 window.__dlxChatAbrir=id=>chAbrir(id);
 function vista(){
   let h=location.hash;if(h==="#mensajeros"){pdEst="men";h="#pedidos"}if(h==="#chats"){h="#pedidos";setTimeout(()=>{try{chAbrir()}catch(_){}},300)}
-  const pag=h==="#pagos",cob=h==="#cobros"||h==="#prestamos",ped=h==="#pedidos",clv=h==="#claves";if(h==="#prestamos")cModo="prest";
-  $("pagos").hidden=!pag;$("cobros").hidden=!cob;$("pedidos").hidden=!ped;$("claves").hidden=!clv;$("layout").hidden=pag||cob||ped||clv;$("tabClv").setAttribute("aria-current",clv?"page":"false");$("tabClv").hidden=!clv;if(clv)clvRender();
+  const pag=h==="#pagos",neg=h==="#negocio",cob=h==="#cobros"||h==="#prestamos",ped=h==="#pedidos",clv=h==="#claves";if(h==="#prestamos")cModo="prest";
+  $("pagos").hidden=!pag;$("cobros").hidden=!cob;$("pedidos").hidden=!ped;$("claves").hidden=!clv;$("negocio").hidden=!neg;$("tabNeg").setAttribute("aria-current",neg?"page":"false");$("layout").hidden=pag||neg||cob||ped||clv;$("tabClv").setAttribute("aria-current",clv?"page":"false");$("tabClv").hidden=!clv;if(clv)clvRender();
   document.querySelectorAll("#pdEst button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.e===pdEst));
   $("tabPed").setAttribute("aria-current",ped?"page":"false");
-  $("tabPag").setAttribute("aria-current",pag?"page":"false");$("tabCob").setAttribute("aria-current",cob?"page":"false");$("tabCli").setAttribute("aria-current",pag||cob||ped||clv?"false":"page");
+  $("tabPag").setAttribute("aria-current",pag?"page":"false");$("tabCob").setAttribute("aria-current",cob?"page":"false");$("tabCli").setAttribute("aria-current",pag||neg||cob||ped||clv?"false":"page");if(neg)ngRender();
   if(ped)pdRender();
   if(pag){if(!$("pDe").value&&!$("pA").value&&pR)pSetPreset(pR);else pRender()}
   if(cob)prSetModo(cModo);
