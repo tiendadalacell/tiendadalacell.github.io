@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="69";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="70";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -173,6 +173,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .fpt.s{background:#e0edff;color:#0b4fb3}.fpt.e{background:#dcf5e3;color:#146c2e}
 .atrbg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow:auto}.atrbg[hidden]{display:none}.atrbox{width:min(760px,100%);max-height:none}.atrtop{display:flex;justify-content:space-between;align-items:center;gap:10px}.atrl{display:flex;flex-direction:column;gap:8px;margin-top:10px}.atri{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px}.atri .t{flex:1;min-width:0}.atri small{display:block;opacity:.8}.atri.env{opacity:.6}
 .mgops{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}.mgops>div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.mgops>div.hi{border:2px solid #7c3aed}.mgops b{font-size:1.35rem}.mgops small{opacity:.8}.mgres{margin:10px 0 0;padding:10px 12px;border-radius:12px}.mgres.r{background:#fde8e8;color:#9b1c1c}.mgres.y{background:#fef6db;color:#854d0e}.mgres.g{background:#e7f6ec;color:#166534}
+.offbar{position:sticky;top:0;z-index:90;background:#b45309;color:#fff;padding:10px 14px;text-align:center;font-weight:600}.offbar[hidden]{display:none}
 .ngdos{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}.ngdos .pk{grid-template-columns:repeat(2,1fr)}.ngalerta{background:#fde8e8;color:#9b1c1c;border-radius:12px;padding:10px 12px;margin:8px 0}.ngok{background:#e7f6ec;color:#166534;border-radius:12px;padding:10px 12px;margin:8px 0}.ngb{font-weight:700;white-space:nowrap}.ngb.r{color:#c81e1e}.ngb.y{color:#a16207}.ngb.g{color:#15803d}.ngin{width:80px;text-align:right}.fco{width:96px;text-align:right}.fsm.g{color:#15803d}.fsm.r{color:#c81e1e}.ngcalc{margin-top:14px;border:1px dashed var(--line);border-radius:14px;padding:12px}.ngcf{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.ngcf label{display:flex;flex-direction:column;gap:4px;font-size:.85rem}.ngcf input,.ngcf select{width:140px}
 .fpres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 12px}
 .fpc{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
@@ -1466,6 +1467,19 @@ async function geLeer(file){await cargarXLSX();const X=window.XLSX,wb=X.read(awa
   return{act:new Date().toISOString(),meses,sinp,prest}}
 $("ngRes").addEventListener("change",async e=>{if(e.target.id!=="geFile")return;const f=e.target.files[0];if(!f)return;
   try{DB.ganExcel=await geLeer(f);await saveDraft();ngRender();toast("✓ Ganancia por mes actualizada")}catch(err){toast("No se pudo leer el Excel: "+(err.message||err))}});
+
+// --- Sin internet: se sigue trabajando aquí; al volver el internet se sube y se hace copia
+(function(){let caido=!navigator.onLine;
+  const aviso=()=>{let b=$("offBar");if(!b){b=document.createElement("div");b.id="offBar";b.className="offbar";document.body.prepend(b)}
+    b.hidden=navigator.onLine;b.innerHTML="📴 <b>Sin internet.</b> Siga trabajando: todo se guarda en este aparato y se sube solo cuando vuelva el internet."};
+  addEventListener("offline",()=>{caido=true;aviso();setStatus("📴 Sin internet · guardado en este aparato")});
+  addEventListener("online",async()=>{aviso();if(!caido)return;caido=false;if(!DB||!MK)return;
+    toast("📶 Volvió el internet. Subiendo cambios y haciendo copia…");
+    try{await histGuardar("al volver el internet",true)}catch(_){}
+    try{if(dirty&&window.GHPUB&&GHPUB.tok())await guardarNube(false)}catch(_){}
+    try{await autoCompu()}catch(_){}
+    setStatus()});
+  if(caido)setTimeout(aviso,500)})();
 // --- Negocio: ganancia por producto, tienda vs préstamos, comisiones e intereses
 let ngR="mes";
 const TOPE_MICRO=51.51,TOPE_GEN=36.48;
