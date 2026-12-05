@@ -1,20 +1,20 @@
 {
- "v": "2026-12-05T04:57:20.003Z",
- "notas": "Logo de espera: bolso con celulares y audífonos",
+ "v": "2026-12-05T04:58:51.044Z",
+ "notas": "Pantalla de carga moderna",
  "paginas": {
-  "acceder.html": "22",
-  "admin-clientes.html": "78",
-  "admin.html": "43",
-  "app.html": "29",
-  "aprobar.html": "7",
-  "catalogo.html": "21",
-  "colaborador.html": "18",
-  "cuenta.html": "15",
-  "entrar.html": "26",
-  "index.html": "23",
-  "panel.html": "31",
-  "pedido.html": "12",
-  "equipo.html": "6",
-  "factura.html": "4"
+  "acceder.html": "23",
+  "admin-clientes.html": "79",
+  "admin.html": "44",
+  "app.html": "30",
+  "aprobar.html": "8",
+  "catalogo.html": "22",
+  "colaborador.html": "19",
+  "cuenta.html": "16",
+  "entrar.html": "27",
+  "index.html": "24",
+  "panel.html": "32",
+  "pedido.html": "13",
+  "equipo.html": "7",
+  "factura.html": "5"
  }
 }
