@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
 <title>Chat de clientes · DALACELL</title><meta name="theme-color" content="#120822">
-<link rel="icon" type="image/png" href="favicon-48.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon-v2-48.png"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png"><link rel="manifest" href="manifest.webmanifest">
 <style>
 *{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}
 body{background:#0b0614;color:#f3e8ff;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -93,7 +93,7 @@ async function traer(){
   nuevos.forEach(m=>{ult=Math.max(ult,m.id);MS.push(m)});
   const delCliente=nuevos.filter(m=>m.de==="cliente");
   if(!primera&&delCliente.length){try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(_){}
-    try{if(window.Notification&&Notification.permission==="granted")new Notification("💬 "+(delCliente[0].nombre||"Cliente")+" · DALACELL",{body:delCliente[0].texto.slice(0,120),icon:"icono-192.png",tag:"dlx-chat"})}catch(_){}}
+    try{if(window.Notification&&Notification.permission==="granted")new Notification("💬 "+(delCliente[0].nombre||"Cliente")+" · DALACELL",{body:delCliente[0].texto.slice(0,120),icon:"icono-v2-192.png",tag:"dlx-chat"})}catch(_){}}
   primera=false;pintar();
 }
 function ciclo(){clearTimeout(timer);timer=setTimeout(async()=>{if(!document.hidden)await traer().catch(()=>{});ciclo()},document.hidden?20000:5000)}

@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="89";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="90";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -474,7 +474,7 @@ input.nlock{background:#EEF0F4!important;color:#5B6576!important;cursor:not-allo
 .nbtn:hover{background:#FFE9A8}
 div:has(> input:not(.nlock)) .nbtn{display:none}
 </style>
-<link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#7C3AED"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" href="favicon-v2-48.png"><meta name="theme-color" content="#7C3AED"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <link rel="stylesheet" href="tema-interno.css?v=2"><script src="supabase-config.js"></script>
 </head>
@@ -1641,7 +1641,7 @@ $("ctaRes").onclick=e=>{const v=e.target.closest("[data-ctav]");if(v){$("ctaBg")
     try{const t=await (await fetch("clientes.js?_="+Date.now(),{cache:"no-store"})).text();const m=/"actualizado":"([^"]+)"/.exec(t);if(!m)return;const a=m[1];
       if(window.__datAct&&a>window.__datAct&&a!==avisado){avisado=a;const b=banda();b.hidden=false;
         try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(_){}
-        try{if(window.Notification&&Notification.permission==="granted")new Notification("DALACELL",{body:"Hay cambios nuevos guardados desde otro aparato.",icon:"icono-192.png",tag:"dalacell-cambios"})}catch(_){}}}catch(_){}}
+        try{if(window.Notification&&Notification.permission==="granted")new Notification("DALACELL",{body:"Hay cambios nuevos guardados desde otro aparato.",icon:"icono-v2-192.png",tag:"dalacell-cambios"})}catch(_){}}}catch(_){}}
   setInterval(revisar,45000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)revisar()});
   // pedir permiso de avisos una vez, con el primer toque
   if(window.Notification&&Notification.permission==="default")document.addEventListener("click",function p(){document.removeEventListener("click",p,true);try{Notification.requestPermission()}catch(_){}},true);

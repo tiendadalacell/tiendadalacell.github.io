@@ -29,5 +29,5 @@
       try { link.href = cv.toDataURL("image/png"); } catch (_) {}
     }, 125);
   };
-  img.src = "icono-192.png";
+  img.src = "icono-v2-192.png";
 })();
