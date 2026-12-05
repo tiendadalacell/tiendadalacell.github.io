@@ -451,6 +451,193 @@ window.CATALOGO = [
   "cat": "Electrónica",
   "items": [
    {
+    "id": "pmxba44c4c161d3",
+    "n": "Barra de sonido Samsung HW-B750F Serie B",
+    "d": "5.1 canales, modelo 2025, mejora de voz y Q-Symphony. Con subwoofer y control.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1ffff73abf7662a2.jpg"
+   },
+   {
+    "id": "pmxba44992d4668",
+    "n": "Monitor curvo Acer Nitro EI491CUR J0 49\"",
+    "d": "DQHD 5120 × 1440, 120 Hz, HDR10, AMD FreeSync.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d3b50248d594d28d.jpg"
+   },
+   {
+    "id": "pmxba446c390a48",
+    "n": "Teclado Apple Magic Keyboard",
+    "d": "Inalámbrico, Bluetooth y recargable.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/361c94cdaf753956.jpg"
+   },
+   {
+    "id": "pmxba443f325124",
+    "n": "Monitor Samsung Odyssey G5 G51F 32\"",
+    "d": "QHD, 180 Hz, HDR10.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/59b9e31607b1e0b6.jpg"
+   },
+   {
+    "id": "pmxba43c8d24db0",
+    "n": "Reloj inteligente HK11 Pro Max AMOLED Serie 10 gris-negro",
+    "d": "Pantalla AMOLED, malla de tela.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/13f3707978ecb0d6.jpg"
+   },
+   {
+    "id": "pmxba439e75a58b",
+    "n": "Reloj inteligente K800 Ultra doble banda naranja",
+    "d": "Reloj inteligente con malla naranja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8cc8f5c2743807f2.jpg"
+   },
+   {
+    "id": "pmxba43785a1d2b",
+    "n": "Parlante Bluetooth Mix diseño (patito)",
+    "d": "Con luz de colores y reloj digital.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c609214a2872712c.jpg"
+   },
+   {
+    "id": "pmxba435085f470",
+    "n": "Parlante Bluetooth DW13 celeste",
+    "d": "Estilo retro con asa.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/78515c42976eb5dd.jpg"
+   },
+   {
+    "id": "pmxba43273bb2d1",
+    "n": "Parlante Bluetooth vintage HM-11 negro",
+    "d": "Estilo radio antiguo con asa.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8313484722b9f635.jpg"
+   },
+   {
+    "id": "pmxba42f59c4fd4",
+    "n": "Parlante Bluetooth C10 negro",
+    "d": "Estilo retro con asa.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/27490f0afb4d1c23.jpg"
+   },
+   {
+    "id": "pmxba42cb2717d3",
+    "n": "Parlante Bluetooth V12 con proyector de luces",
+    "d": "Con 2 micrófonos inalámbricos y luces de fiesta. Negro.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6029193425f016b0.jpg"
+   },
+   {
+    "id": "pmxba42a1e3e08b",
+    "n": "Parlante Bluetooth nave con oso negro",
+    "d": "Diseño de nave espacial con osito.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/27520c744e1ab9a1.jpg"
+   },
+   {
+    "id": "pmxba4276c68b77",
+    "n": "Reloj inteligente Hello Watch 3+ negro",
+    "d": "Reloj inteligente con malla de silicón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c64f4959396e2656.jpg"
+   },
+   {
+    "id": "pmxba42506fa836",
+    "n": "Holder de mesa para tablet y celular YL-901 blanco",
+    "d": "Soporte ajustable para escritorio o mesa.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9c3373d1314c4cef.jpg"
+   },
+   {
+    "id": "pmxba42271910fe",
+    "n": "Parlante Bluetooth F0 negro",
+    "d": "Inalámbrico, con correa para llevar.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1b9435f8cc8d946d.jpg"
+   },
+   {
+    "id": "pmxba41d7104dae",
+    "n": "Adaptador HDMI a RJ45 a HDMI D026",
+    "d": "Extiende la señal HDMI por cable de red (RJ45). Par de adaptadores.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/36f5cde9eecc2d35.jpg"
+   },
+   {
+    "id": "pmxba416d054729",
+    "n": "Cámara de vigilancia C20",
+    "d": "Cámara con pantalla y llamada de un toque, luces para la noche.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cc69d4619af95aae.jpg"
+   },
+   {
     "id": "pmx6ceec6953b91",
     "n": "Audífono inalámbrico PRO090",
     "d": "Diseño abierto que no tapa el oído, Bluetooth 6.0 y sonido HiFi. Estuche con pantalla. Incluye cargador y correa.",
@@ -1299,6 +1486,39 @@ window.CATALOGO = [
  {
   "cat": "Hogar",
   "items": [
+   {
+    "id": "pmxba4416fb5ff0",
+    "n": "Humidificador M351 casita con conejito",
+    "d": "Humidificador en forma de casita rosada.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7f23bf2b067f0bf1.jpg"
+   },
+   {
+    "id": "pmxba43f1201d3f",
+    "n": "Humidificador WD-302 MDHL",
+    "d": "Humidificador compacto con botón táctil.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ae8c632474f98b91.jpg"
+   },
+   {
+    "id": "pmxba42012da34f",
+    "n": "Lámpara LED para escritorio pequeña blanca",
+    "d": "Recargable por USB, incluye base y cable.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8e8492aa1e699410.jpg"
+   },
    {
     "id": "pmx6cee7e15a2f0",
     "n": "Repelente de moscas con aspas giratorias",
@@ -2654,6 +2874,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-05T13:37:53.918Z";
+window.PRODUCTOS_ACT = "2026-12-05T15:02:22.189Z";
 // Los productos sin nombre se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()})})}).filter(function(c){return c.items.length});
