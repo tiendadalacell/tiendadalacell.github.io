@@ -2,13 +2,15 @@
 (function(){
   var DEF="Estamos haciendo mejoras para atenderle mejor. Le pedimos disculpas por las molestias. Por favor vuelva a intentarlo en un rato. ¡Gracias por su paciencia!";
   function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  /* Solo en la app de clientes: sale cuando en el Panel se toca "Dejar de publicar". */
+  if(!/com\.dalacell\.clientes/.test(navigator.userAgent))return;
   function dueno(){try{return !!(localStorage.getItem("dalacell-gh-token")||sessionStorage.getItem("dalacell-admin-abierto"))}catch(_){return false}}
   function mostrar(d){
     if(document.getElementById("dlxRep"))return;
     if(dueno()){
       var b=document.createElement("div");
       b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:2147483000;padding:8px 14px;border-radius:999px;background:#f59e0b;color:#1c1300;font:800 13px system-ui,sans-serif;box-shadow:0 8px 20px -8px #000a";
-      b.textContent="🛠️ Tienda en reparación · solo usted la ve";b.id="dlxRep";document.body.appendChild(b);return}
+      b.textContent="🛠️ App sin publicar · los clientes ven Página en reparación";b.id="dlxRep";document.body.appendChild(b);return}
     var s=document.getElementById("dlxSplash");if(s)s.remove();
     var o=document.createElement("div");o.id="dlxRep";o.setAttribute("role","alertdialog");o.setAttribute("aria-label","Página en reparación");
     o.style.cssText="position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;overflow:auto;background:radial-gradient(70% 55% at 50% 35%,#2a0f4a,#07040d 75%);color:#f3e8ff;font-family:system-ui,sans-serif;text-align:center";
@@ -24,8 +26,8 @@
       '<style>@keyframes dlxRb{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}</style>';
     document.body.appendChild(o);document.documentElement.style.overflow="hidden";
   }
-  function revisar(){fetch("estado-tienda.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
-    if(d&&d.reparacion){if(document.body)mostrar(d);else addEventListener("DOMContentLoaded",function(){mostrar(d)})}
+  function revisar(){fetch("apk-clientes.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.publicada===false){if(document.body)mostrar(d);else addEventListener("DOMContentLoaded",function(){mostrar(d)})}
     else{var x=document.getElementById("dlxRep");if(x){x.remove();document.documentElement.style.overflow=""}}}).catch(function(){})}
   revisar();setInterval(revisar,60000);
 })();
