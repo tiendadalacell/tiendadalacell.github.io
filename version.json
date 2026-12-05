@@ -1,20 +1,20 @@
 {
- "v": "2026-12-05T05:08:09.336Z",
- "notas": "Pantalla del celular animada",
+ "v": "2026-12-05T05:09:03.304Z",
+ "notas": "Celular 3D más real",
  "paginas": {
-  "acceder.html": "27",
-  "admin-clientes.html": "83",
-  "admin.html": "48",
-  "app.html": "34",
-  "aprobar.html": "12",
-  "catalogo.html": "26",
-  "colaborador.html": "23",
-  "cuenta.html": "20",
-  "entrar.html": "31",
-  "index.html": "28",
-  "panel.html": "36",
-  "pedido.html": "17",
-  "equipo.html": "11",
-  "factura.html": "9"
+  "acceder.html": "28",
+  "admin-clientes.html": "84",
+  "admin.html": "49",
+  "app.html": "35",
+  "aprobar.html": "13",
+  "catalogo.html": "27",
+  "colaborador.html": "24",
+  "cuenta.html": "21",
+  "entrar.html": "32",
+  "index.html": "29",
+  "panel.html": "37",
+  "pedido.html": "18",
+  "equipo.html": "12",
+  "factura.html": "10"
  }
 }
