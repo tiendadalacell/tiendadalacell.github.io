@@ -1,8 +1,8 @@
-OK 2026-12-05T06:21:34Z run 5
+OK 2026-12-05T14:21:33Z run 6
 huella 69:9D:EA:79:98:BB:B1:2C:CE:59:BB:13:89:96:AC:E8:E3:6F:AD:8D:1E:8E:19:B1:66:62:51:F4:4E:E5:F1:C4
 total 1520
-drwxr-xr-x  2 runner runner   4096 Dec  5 06:21 .
-drwxr-xr-x 10 runner runner   4096 Dec  5 06:21 ..
--rw-r--r--  1 runner runner 512338 Dec  5 06:21 DALACELL-Clientes.apk
--rw-r--r--  1 runner runner 512261 Dec  5 06:21 DALACELL-Equipo.apk
--rw-r--r--  1 runner runner 512251 Dec  5 06:21 DALACELL.apk
+drwxr-xr-x  2 runner runner   4096 Dec  5 14:21 .
+drwxr-xr-x 10 runner runner   4096 Dec  5 14:21 ..
+-rw-r--r--  1 runner runner 513919 Dec  5 14:21 DALACELL-Clientes.apk
+-rw-r--r--  1 runner runner 513838 Dec  5 14:21 DALACELL-Equipo.apk
+-rw-r--r--  1 runner runner 513823 Dec  5 14:21 DALACELL.apk
