@@ -1,20 +1,20 @@
 {
- "v": "2026-12-05T05:07:00.634Z",
- "notas": "Celular más moderno en la carga",
+ "v": "2026-12-05T05:08:09.336Z",
+ "notas": "Pantalla del celular animada",
  "paginas": {
-  "acceder.html": "26",
-  "admin-clientes.html": "82",
-  "admin.html": "47",
-  "app.html": "33",
-  "aprobar.html": "11",
-  "catalogo.html": "25",
-  "colaborador.html": "22",
-  "cuenta.html": "19",
-  "entrar.html": "30",
-  "index.html": "27",
-  "panel.html": "35",
-  "pedido.html": "16",
-  "equipo.html": "10",
-  "factura.html": "8"
+  "acceder.html": "27",
+  "admin-clientes.html": "83",
+  "admin.html": "48",
+  "app.html": "34",
+  "aprobar.html": "12",
+  "catalogo.html": "26",
+  "colaborador.html": "23",
+  "cuenta.html": "20",
+  "entrar.html": "31",
+  "index.html": "28",
+  "panel.html": "36",
+  "pedido.html": "17",
+  "equipo.html": "11",
+  "factura.html": "9"
  }
 }
