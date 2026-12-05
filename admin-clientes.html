@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="105";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="106";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1239,9 +1239,10 @@ async function copy(text,ok){
 async function armarClientes(prog){
     const act=new Date().toISOString(), cuentas={};
     const grupos=new Map();DB.clientes.forEach(c=>{const k=norm(c.code);if(!grupos.has(k))grupos.set(k,[]);grupos.get(k).push(c)});
+    {const G=[...grupos.values()];let hechas=0;for(let j=0;j<G.length;j+=12){await Promise.all(G.slice(j,j+12).map(l=>clientKey(l[0].code,DB.sal)));hechas=Math.min(G.length,j+12);prog(`Protegiendo cuentas ${hechas} de ${G.length}…`)}}
     let i=0;
     for(const lista of grupos.values()){
-      i++;prog(`Protegiendo cuenta ${i} de ${grupos.size}…`);
+      i++;
       const k=await clientKey(lista[0].code,DB.sal);
       const acc=lista.map(c=>({fn:fNum(c),t:(c.compras[0]&&c.compras[0].d&&c.compras[0].d!=="Compra"&&c.compras.length===1)?c.compras[0].d:"",nota:c.nota||"",compras:c.compras.map(x=>({f:x.f,d:x.d,c:x.c,p:x.p})),abonos:c.abonos.map(x=>({f:x.f,m:x.m,d:x.d}))}));
       const nombre=((lista.find(c=>String(c.nc||"").trim())||{}).nc)||"";
@@ -2535,7 +2536,7 @@ async function guardarNube(manual){
   const snap=JSON.stringify(DB);if(!manual&&snap===gLastDB){dirty=false;setStatus();return}
   gCorriendo=true;
   const b=$("publish");b.disabled=true;b.innerHTML='<span class="ghspin"></span>Guardando…';setStatus("Guardando en la tienda…");
-  try{const r=await armarClientes(()=>{});await GHPUB.put("clientes.js",r.text,`Guardado desde el administrador (${DB.clientes.length} cuentas, ${(DB.prest&&DB.prest.lista||[]).length} préstamos)`);
+  try{const r=await armarClientes(m=>setStatus("Guardando en la tienda · "+m));await GHPUB.put("clientes.js",r.text,`Guardado desde el administrador (${DB.clientes.length} cuentas, ${(DB.prest&&DB.prest.lista||[]).length} préstamos)`);
     sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d:r.maestro.d,t:Date.parse(r.act),pub:r.act,clave:stored}));
     gLastDB=snap;window.__datAct=r.act;dirty=false;setStatus("✓ Guardado en la tienda "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"}));histGuardar("guardado",true);
     if(manual){toast("💾 Guardado. En 1 o 2 minutos se ve en la tienda.");autoCompu()}}
@@ -3065,6 +3066,8 @@ async function start(raw){
   setStatus();if(pending){setStatus("Falta pegar el archivo en GitHub");$("status").classList.add("dirty")}
   try{gSnap=JSON.stringify(DB)}catch(_){}
   document.body.classList.remove("locked");renderList();renderEditor();showPend();vista();prAlertas();try{ghLbl();setStatus()}catch(_){}
+  // Prepara las llaves de las cuentas en segundo plano para que 💾 Guardar sea rápido
+  setTimeout(async()=>{try{const vistos=new Set();for(const c of DB.clientes){const k=norm(c.code);if(vistos.has(k))continue;vistos.add(k);await clientKey(c.code,DB.sal);if(vistos.size%10===0)await new Promise(r=>setTimeout(r,30))}}catch(_){}},2500);
 }
 $("gShow").onchange=e=>{$("gPass").type=e.target.checked?"text":"password"};
 $("gForm").onsubmit=async e=>{
@@ -3302,10 +3305,11 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
   const b64=t=>{const u=new TextEncoder().encode(t);let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
   const H=t=>({Authorization:"Bearer "+t,"X-GitHub-Api-Version":"2022-11-28"});
   const url=p=>`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${p.split("/").map(encodeURIComponent).join("/")}`;
-  async function sha(p,t){const r=await fetch(url(p)+"?ref="+GH.branch+"&_="+Date.now(),{headers:{...H(t),Accept:"application/vnd.github.object"},cache:"no-store"});if(r.status===404)return null;if(!r.ok)throw err(r.status);return(await r.json()).sha}
+  async function sha(p,t){const r=await fetch(url(p)+"?ref="+GH.branch+"&_="+Date.now(),{headers:{...H(t),Accept:"application/vnd.github.object"},cache:"no-store",signal:TO(60000)});if(r.status===404)return null;if(!r.ok)throw err(r.status);return(await r.json()).sha}
+  function TO(ms){try{return AbortSignal.timeout(ms)}catch(_){return undefined}}
   function err(st){const e=new Error("gh");e.st=st;e.txt=st===401?"El token no sirve o se venció. Pega uno nuevo en ⚙️ GitHub.":st===403||st===404?"El token no tiene permiso para escribir en la tienda. Revisa que tenga Contents: Read and write en tiendadalacell.github.io.":st===409||st===422?"GitHub cambió mientras publicabas. Toca otra vez.":"GitHub no respondió ("+st+"). Revisa tu internet e inténtalo otra vez.";return e}
   async function put(p,text,msg){const t=tok();if(!t){const e=new Error("sin-token");e.txt="Primero conecta GitHub.";throw e}
-    for(let i=0;i<2;i++){const s=await sha(p,t);const r=await fetch(url(p),{method:"PUT",headers:{...H(t),Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:msg,content:b64(text),branch:GH.branch,...(s?{sha:s}:{})})});
+    for(let i=0;i<2;i++){const s=await sha(p,t);const r=await fetch(url(p),{method:"PUT",headers:{...H(t),Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:msg,content:b64(text),branch:GH.branch,...(s?{sha:s}:{})}),signal:TO(120000)}).catch(e=>{const x=new Error("red");x.txt="No hubo respuesta de internet. Toque 💾 Guardar otra vez.";throw x});
       if(r.ok)return r.json();if((r.status===409||r.status===422)&&i===0)continue;throw err(r.status)}}
   function abrir(t,html){$("ghT").textContent=t;$("ghB").innerHTML=html;$("ghM").hidden=$("ghBg").hidden=false}
   function cerrar(){$("ghM").hidden=$("ghBg").hidden=true}
@@ -3651,7 +3655,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
     try{sessionStorage.setItem("dlx-prov",JSON.stringify({n:p.n,tel:t,web:p.web||"",texto:txt,img,prod}))}catch(_){}};
 })();
 </script>
-<script src="cli-avisos.js?v=2" defer></script>
+<script src="cli-avisos.js?v=3" defer></script>
 </body>
 </html>
 
