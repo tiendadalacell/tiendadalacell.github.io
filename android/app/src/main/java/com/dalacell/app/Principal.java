@@ -172,6 +172,18 @@ public class Principal extends Activity {
         }
     }
 
+    /** Cierra la app de verdad: la saca de la pantalla, la quita de recientes y apaga el proceso. */
+    private void cerrarTodo() {
+        try { CookieManager.getInstance().flush(); } catch (Exception ignored) { }
+        try { web.stopLoading(); web.loadUrl("about:blank"); } catch (Exception ignored) { }
+        moveTaskToBack(true);
+        if (Build.VERSION.SDK_INT >= 21) finishAndRemoveTask(); else finishAffinity();
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+            android.os.Process.killProcess(android.os.Process.myPid());
+            System.exit(0);
+        }, 400);
+    }
+
     private void aviso(String t) { Toast.makeText(this, t, Toast.LENGTH_LONG).show(); }
 
     private class Cliente extends WebViewClient {
@@ -278,8 +290,7 @@ public class Principal extends Activity {
         @JavascriptInterface
         public void salir() {
             runOnUiThread(() -> {
-                CookieManager.getInstance().flush();
-                if (Build.VERSION.SDK_INT >= 21) finishAndRemoveTask(); else finish();
+                cerrarTodo();
             });
         }
 
