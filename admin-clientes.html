@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="67";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="68";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1449,6 +1449,23 @@ function mgCalc(){const o=$("mgOut");if(!o)return;const c=+$("mgC").value||0,p=+
   o.innerHTML=h}
 $("ngRes").addEventListener("input",e=>{if(e.target.closest("#mgCalc"))mgCalc()});
 $("ngRes").addEventListener("change",e=>{if(e.target.closest("#mgCalc"))mgCalc()});
+
+// Lee PEDIDOS_DIARIOS (hoja Buscados) y saca la ganancia por mes sin préstamos
+async function geLeer(file){await cargarXLSX();const X=window.XLSX,wb=X.read(await file.arrayBuffer(),{type:"array",cellDates:true});
+  const ws=wb.Sheets["Buscados"];if(!ws)throw new Error("No encontré la hoja Buscados");
+  const R=X.utils.sheet_to_json(ws,{header:1,raw:true,defval:null});
+  let h=-1;R.forEach((r,i)=>{if(r&&String(r[0]||"").trim()==="Cliente"&&String(r[4]||"").trim().toUpperCase()==="COMPRA"&&String(r[2]||"").trim().toUpperCase()==="ARTICULO")h=i});if(h<0)throw new Error("No encontré la tabla de ventas");
+  const num=v=>typeof v==="number"?v:0,fecha=v=>{if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,7);const m=/^(\d{1,2})\/+(\d{1,2})\/(\d{4})/.exec(String(v||""));return m?`${m[3]}-${String(m[2]).padStart(2,"0")}`:""};
+  const filas=[];for(let i=h+1;i<R.length;i++){const r=R[i]||[];if(String(r[0]||"").trim()==="TOTAL GENERAL")break;if(r[0]||r[1])filas.push(r)}
+  let nxt="";const mes=new Array(filas.length);for(let i=filas.length-1;i>=0;i--){const f=fecha(filas[i][8]);if(f)nxt=f;mes[i]=f||nxt||isoD(new Date()).slice(0,7)}
+  const meses={},sinp=[];let prest=0;
+  filas.forEach((r,i)=>{const c=num(r[4]),p=num(r[5]),t=String(r[1]||"")+" "+String(r[0]||"");if(!c&&!p)return;
+    if(/PREST|PRSTAMO|PRESTMO/i.test(t)||(p>0&&p<c&&typeof r[6]==="number"&&Math.abs(r[6]-p)<1)){prest++;return}
+    if(!p){const a=String(r[1]||"").trim();if(!a||/^(PRE(\/.*)?|P|ANDREA)$/i.test(a))prest++;else sinp.push(`${a} (${String(r[0]||"").trim()}) ${money(c)}`);return}
+    const M=(meses[mes[i]]=meses[mes[i]]||[0,0,0]);M[0]++;M[1]+=c;M[2]+=p});
+  return{act:new Date().toISOString(),meses,sinp,prest}}
+$("ngRes").addEventListener("change",async e=>{if(e.target.id!=="geFile")return;const f=e.target.files[0];if(!f)return;
+  try{DB.ganExcel=await geLeer(f);await saveDraft();ngRender();toast("✓ Ganancia por mes actualizada")}catch(err){toast("No se pudo leer el Excel: "+(err.message||err))}});
 // --- Negocio: ganancia por producto, tienda vs préstamos, comisiones e intereses
 let ngR="mes";
 const TOPE_MICRO=51.51,TOPE_GEN=36.48;
@@ -1485,6 +1502,11 @@ function ngRender(){
   const card=(t,v,s,cl)=>`<div class="${cl||""}"><span>${t}</span><b>${v}</b><small>${s||""}</small></div>`;
   let h=`<p class="rtit">Resultados <small>· ${per}</small></p>`;
   h+=`<div class="panel"><h3>🏪 Tienda (sin préstamos)</h3><div class="pk">${card("Vendido",money(tv),"en el periodo")}${card("Ganancia",money(tg),tvc?`${ngPct(tg/tvc*100)} de margen · de ${money(tvc)} con costo`:"anote el costo de los artículos","hi")}${card("Cobrado",money(tcob),"abonos del periodo")}${card("Por cobrar",money(tpor),nCtas+" cuentas con saldo")}</div>${sinCo?`<p class="pnote">⚠️ ${sinCo} venta${sinCo===1?"":"s"} del periodo no tiene${sinCo===1?"":"n"} costo anotado, así que no se cuenta${sinCo===1?"":"n"} en la ganancia. Anótelo en la columna <b>Costo c/u 🔒</b> de cada factura.</p>`:""}</div>`;
+  // Ganancia por mes desde el Excel PEDIDOS_DIARIOS (se lee en este aparato y se guarda cifrado)
+  const GE=DB.ganExcel;
+  h+=`<div class="panel" style="margin-top:16px"><div class="atrtop"><h3 style="margin:0">📊 Ganancia por mes · Excel PEDIDOS_DIARIOS</h3><label class="btn act" style="margin:0">📥 ${GE?"Actualizar":"Cargar"} Excel<input type="file" id="geFile" accept=".xlsx,.xlsm,.xls" hidden></label></div>
+  ${GE?(()=>{const ks=Object.keys(GE.meses).sort();let T=[0,0,0];const fil=ks.map(k=>{const[n,c,p]=GE.meses[k];T=[T[0]+n,T[1]+c,T[2]+p];return`<tr><td>${tCase(mesNom(k))}</td><td class="n">${n}</td><td class="n">${money(c)}</td><td class="n">${money(p)}</td><td class="n g"><b>${money(p-c)}</b></td><td class="n">${p?ngPct((p-c)/p*100):"—"}</td></tr>`}).join("");
+    return`<p class="pnote" style="margin-top:6px">Sin préstamos · actualizado ${fLarga(GE.act.slice(0,10))}</p><div class="pscroll"><table class="ptbl"><thead><tr><th>Mes</th><th class="n">Ventas</th><th class="n">Compra</th><th class="n">Vendido</th><th class="n">Ganancia</th><th class="n">Margen</th></tr></thead><tbody>${fil}<tr class="tot"><td>Total</td><td class="n">${T[0]}</td><td class="n">${money(T[1])}</td><td class="n">${money(T[2])}</td><td class="n">${money(T[2]-T[1])}</td><td class="n">${T[2]?ngPct((T[2]-T[1])/T[2]*100):"—"}</td></tr></tbody></table></div>${GE.sinp.length?`<p class="pnote">⚠️ Sin precio dado (no se cuentan): ${GE.sinp.map(x=>esc(x)).join(" · ")}</p>`:""}`})():`<p class="muted">Cargue su Excel <b>PEDIDOS_DIARIOS</b> para ver la ganancia y el margen de cada mes. Se lee aquí en su aparato y se guarda cifrado con su contraseña.</p>`}</div>`;
   // Calculadora de precios y márgenes
   h+=`<div class="panel" style="margin-top:16px"><div id="mgCalc" class="ngcalc"><b>🏷️ Calculadora de precio y margen</b>
     <div class="ngcf"><label>Artículo / tipo<select id="mgCat">${MG_CAT.map(([n,m],i)=>`<option value="${i}">${n} · usted gana ${m}%</option>`).join("")}</select></label><label>Costo (compra)<input id="mgC" type="number" min="0" inputmode="numeric" placeholder="15000"></label><label>Precio que piensa dar <small class="muted">(opcional)</small><input id="mgP" type="number" min="0" inputmode="numeric" placeholder="—"></label></div>
