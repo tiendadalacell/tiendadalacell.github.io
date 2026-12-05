@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="106";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="107";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2524,7 +2524,33 @@ function clSel(c){if(fxDirty&&fxCli!==c.id&&!confirm("Tienes cambios sin guardar
 
 // --- 💾 Guardar: sube clientes.js a la tienda sin copiar ni pegar, y se guarda solo después de cada cambio
 const autoOn=()=>{try{return localStorage.getItem("dalacell-autoguardar")!=="0"}catch(_){return true}}; // cada cambio aprobado con la clave se sube solo a la tienda
-let gTimer=null,gCorriendo=false,gOtraVez=false,gLastDB=null;
+let gTimer=null,gCorriendo=false,gOtraVez=false,gLastDB=null;let gBase=null; // lo último que se sabe que está guardado en la tienda (para juntar cambios de otros aparatos)
+/* Juntar cambios: lo que otro aparato guardó en la tienda + lo de este aparato, sin perder compras, abonos ni pagos */
+function juntarDB(B,L,R){B=B||{clientes:[]};
+  const kC=x=>JSON.stringify([x.f,x.d,+x.c||1,+x.p||0]),kA=x=>JSON.stringify([x.f,+x.m||0,x.d||""]);
+  const lista=(b,l,r,k)=>{const Bk=new Set((b||[]).map(k)),Lk=new Set((l||[]).map(k)),Rk=new Set((r||[]).map(k));
+    const out=(l||[]).filter(x=>Rk.has(k(x))||!Bk.has(k(x)));(r||[]).forEach(x=>{if(!Lk.has(k(x))&&!Bk.has(k(x)))out.push(x)});return out};
+  const campos=(b,l,r,salta)=>{const o=Object.assign({},l);Object.keys(r).forEach(f=>{if(salta.includes(f))return;if(JSON.stringify(l[f])===JSON.stringify(b?b[f]:undefined)&&JSON.stringify(r[f])!==JSON.stringify(l[f]))o[f]=r[f]});return o};
+  const porId=(b,l,r,id,fn)=>{const Bm=new Map((b||[]).map(x=>[id(x),x])),Lm=new Map((l||[]).map(x=>[id(x),x])),Rm=new Map((r||[]).map(x=>[id(x),x]));const out=[];
+    (l||[]).forEach(x=>{const k=id(x);if(Rm.has(k))out.push(fn(Bm.get(k),x,Rm.get(k)));else if(!Bm.has(k))out.push(x)});
+    (r||[]).forEach(x=>{const k=id(x);if(!Lm.has(k)&&!Bm.has(k))out.push(x)});return out};
+  const M=campos(B,L,R,["clientes","prest","pedidos","prestCli"]);
+  M.clientes=porId(B.clientes,L.clientes,R.clientes,c=>c.id,(b,l,r)=>{const o=campos(b,l,r,["compras","abonos"]);o.compras=lista(b&&b.compras,l.compras,r.compras,kC);o.abonos=lista(b&&b.abonos,l.abonos,r.abonos,kA);return o});
+  M.pedidos=porId(B.pedidos,L.pedidos,R.pedidos,x=>x.id,(b,l,r)=>campos(b,l,r,[]));
+  M.prestCli=porId(B.prestCli,L.prestCli,R.prestCli,x=>x.id,(b,l,r)=>campos(b,l,r,[]));
+  if(L.prest||R.prest){const bp=(B.prest&&B.prest.lista)||[],lp=(L.prest&&L.prest.lista)||[],rp=(R.prest&&R.prest.lista)||[];
+    const pid=x=>x.id||("x"+(x.fi==null?"":x.fi)+"·"+String(x.n||"").toUpperCase());
+    M.prest=Object.assign({},R.prest||{},L.prest||{});M.prest.lista=porId(bp,lp,rp,pid,(b,l,r)=>{const o=campos(b,l,r,["ab","ints"]);o.ab=lista(b&&b.ab,l.ab,r.ab,kA);const li=lista(b&&b.ints,l.ints,r.ints,kA);if(li.length)o.ints=li;else delete o.ints;return o})}
+  return M}
+async function traerCambiosDeOtros(){
+  const t=await GHPUB.leerTxt("clientes.js");if(!t)return false;const m=/"actualizado":"([^"]+)"/.exec(t);if(!m)return false;
+  if(window.__datAct&&m[1]<=window.__datAct)return false;
+  const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));if(!j.maestro)return false;
+  if(j.maestro.sal!==MSAL){const e=new Error("clave");e.txt="Desde otro aparato se cambió la contraseña. Cierre y vuelva a entrar para no perder nada.";throw e}
+  const R=await aesDec(MK,j.maestro.d);let B=null;try{B=gBase?JSON.parse(gBase):null}catch(_){}
+  DB=juntarDB(B,DB,R);if(cur)cur=DB.clientes.find(x=>x.id===cur.id)||null;gBase=JSON.stringify(R);window.__datAct=m[1];
+  try{gSnap=JSON.stringify(DB)}catch(_){}try{renderList();renderEditor()}catch(_){}try{pRender();cRender();pdRender();prRender()}catch(_){}try{clRender()}catch(_){}
+  toast("🔄 Se juntaron los cambios guardados desde otro aparato");return true}
 function programarGuardado(){if(!(window.GHPUB&&GHPUB.tok())||!autoOn()||!DB)return;clearTimeout(gTimer);gTimer=setTimeout(()=>guardarNube(false),4000);setStatus()}
 async function guardarNube(manual){
   if(!(window.GHPUB&&GHPUB.tok()))return;
@@ -2536,9 +2562,10 @@ async function guardarNube(manual){
   const snap=JSON.stringify(DB);if(!manual&&snap===gLastDB){dirty=false;setStatus();return}
   gCorriendo=true;
   const b=$("publish");b.disabled=true;b.innerHTML='<span class="ghspin"></span>Guardando…';setStatus("Guardando en la tienda…");
-  try{const r=await armarClientes(m=>setStatus("Guardando en la tienda · "+m));await GHPUB.put("clientes.js",r.text,`Guardado desde el administrador (${DB.clientes.length} cuentas, ${(DB.prest&&DB.prest.lista||[]).length} préstamos)`);
+  try{setStatus("Guardando en la tienda · revisando cambios de otros aparatos…");await traerCambiosDeOtros();const snap2=JSON.stringify(DB);
+    const r=await armarClientes(m=>setStatus("Guardando en la tienda · "+m));await GHPUB.put("clientes.js",r.text,`Guardado desde el administrador (${DB.clientes.length} cuentas, ${(DB.prest&&DB.prest.lista||[]).length} préstamos)`);
     sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d:r.maestro.d,t:Date.parse(r.act),pub:r.act,clave:stored}));
-    gLastDB=snap;window.__datAct=r.act;dirty=false;setStatus("✓ Guardado en la tienda "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"}));histGuardar("guardado",true);
+    gLastDB=snap2;gBase=snap2;window.__datAct=r.act;dirty=JSON.stringify(DB)!==snap2;setStatus("✓ Guardado en la tienda "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"}));histGuardar("guardado",true);
     if(manual){toast("💾 Guardado. En 1 o 2 minutos se ve en la tienda.");autoCompu()}}
   catch(e){dirty=true;setStatus("⚠ No se guardó · toca 💾 Guardar");toast(e.txt||"No se pudo guardar. Revisa tu internet.")}
   finally{gCorriendo=false;b.disabled=false;ghLbl();if(gOtraVez){gOtraVez=false;programarGuardado()}}}
@@ -3063,6 +3090,7 @@ async function start(raw){
   if(draft&&(!PUB||draft.t>pubT)){DB=await aesDec(MK,draft.d);dirty=!draft.pub;pending=!!draft.pub}
   else if(PUB&&PUB.maestro){DB=await aesDec(MK,PUB.maestro.d);dirty=false;try{gLastDB=JSON.stringify(DB)}catch(_){}}
   else DB={sal:b64(rnd(16)),clientes:[]};
+  try{if(PUB&&PUB.maestro&&PUB.maestro.sal===MSAL)gBase=JSON.stringify(await aesDec(MK,PUB.maestro.d))}catch(_){}
   setStatus();if(pending){setStatus("Falta pegar el archivo en GitHub");$("status").classList.add("dirty")}
   try{gSnap=JSON.stringify(DB)}catch(_){}
   document.body.classList.remove("locked");renderList();renderEditor();showPend();vista();prAlertas();try{ghLbl();setStatus()}catch(_){}
@@ -3346,7 +3374,8 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
       abrir("✅ Publicado",`<p class="big">¡Listo! Ya está en GitHub.</p><p>${detalle||""} En 1 o 2 minutos se ve en la tienda.</p><div class="row"><button class="gb main" id="ghOk">Listo</button></div>`);$("ghOk").onclick=cerrar;return true}
     catch(e){abrir("⚠ No se pudo publicar",`<p class="msg err">${e.txt||"Algo falló."}</p><div class="row"><button class="gb main" id="ghRe">Intentar otra vez</button><button class="gb" id="ghCfg">⚙️ GitHub</button><button class="gb" id="ghX2">Cerrar</button></div>`);
       $("ghRe").onclick=()=>publicar(p,text,msg,detalle);$("ghCfg").onclick=()=>config();$("ghX2").onclick=cerrar;return false}}
-  window.GHPUB={tok,config,publicar,put,cerrar};
+  async function leerTxt(p){const t=tok();if(!t)return null;const r=await fetch(url(p)+"?ref="+GH.branch+"&_="+Date.now(),{headers:{...H(t),Accept:"application/vnd.github.raw"},cache:"no-store",signal:TO(60000)});if(r.status===404)return null;if(!r.ok)throw err(r.status);return r.text()}
+  window.GHPUB={tok,config,publicar,put,cerrar,leerTxt};
 })();
 </script>
 
