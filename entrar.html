@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="entrar.html",V="22";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="entrar.html",V="23";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Entrar · DALACELL</title>
 <link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#3B0F8C"><link rel="manifest" href="manifest.webmanifest">
@@ -29,12 +29,40 @@ input:focus{border-color:#7C3AED;box-shadow:0 0 0 3px rgba(124,58,237,.15)}
 .ok b{display:block;font:800 1.4rem ui-monospace,Menlo,monospace;margin-top:6px;letter-spacing:.04em;color:#141A24}
 .pie{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #EEF1F5;padding-top:12px;font-size:.9rem}.pie a{color:#5B6576;text-decoration:none;font-weight:600}
 [hidden]{display:none!important}
+
+/* --- Animaciones de la entrada --- */
+body{background-size:200% 200%;animation:dlxFondo 14s ease-in-out infinite;overflow-x:hidden}
+@keyframes dlxFondo{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
+.orbe{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;z-index:0}
+.orbe.a{width:320px;height:320px;background:#a855f7;top:-80px;left:-60px;animation:dlxOrbe 11s ease-in-out infinite}
+.orbe.b{width:260px;height:260px;background:#ff5a36;bottom:-70px;right:-50px;animation:dlxOrbe 13s ease-in-out infinite reverse}
+.orbe.c{width:200px;height:200px;background:#5fd0ff;top:40%;right:12%;opacity:.35;animation:dlxOrbe 9s ease-in-out infinite}
+@keyframes dlxOrbe{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.15)}}
+.box{position:relative;z-index:1;animation:dlxEntra .7s cubic-bezier(.2,.9,.25,1.2) both}
+@keyframes dlxEntra{from{opacity:0;transform:translateY(40px) scale(.94)}to{opacity:1;transform:none}}
+.box>*{animation:dlxSube .55s ease both}
+.box>*:nth-child(1){animation-delay:.15s}.box>*:nth-child(2){animation-delay:.22s}.box>*:nth-child(3){animation-delay:.29s}.box>*:nth-child(4){animation-delay:.36s}.box>*:nth-child(5){animation-delay:.43s}.box>*:nth-child(6){animation-delay:.5s}.box>*:nth-child(7){animation-delay:.57s}.box>*:nth-child(8){animation-delay:.64s}.box>*:nth-child(n+9){animation-delay:.7s}
+@keyframes dlxSube{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.logo b{position:relative;overflow:hidden;animation:dlxLogo 3s ease-in-out infinite}
+.logo b::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:dlxBrillo 3.2s ease-in-out infinite}
+@keyframes dlxLogo{0%,100%{transform:translateY(0) rotate(0);box-shadow:0 10px 24px -8px rgba(124,58,237,.7)}50%{transform:translateY(-5px) rotate(-4deg);box-shadow:0 18px 34px -8px rgba(168,85,247,.9)}}
+@keyframes dlxBrillo{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn{position:relative;overflow:hidden;transition:transform .15s,box-shadow .2s}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:dlxBtn 2.8s ease-in-out infinite}
+@keyframes dlxBtn{0%,55%{left:-60%}100%{left:130%}}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 28px -10px rgba(255,90,54,.9)}.btn:active{transform:scale(.97)}
+input[type=password],input[type=text]{transition:border-color .2s,box-shadow .25s,transform .2s}input:focus{transform:scale(1.01);box-shadow:0 0 0 4px rgba(124,58,237,.2),0 8px 20px -10px rgba(124,58,237,.6)}
+.pie a,.link{transition:color .2s,transform .2s;display:inline-block}.pie a:hover{color:#7C3AED;transform:translateY(-2px)}
+.box.tiembla{animation:dlxTiembla .45s ease}
+@keyframes dlxTiembla{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.err:not([hidden]){animation:dlxSube .3s ease both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="tema-interno.css?v=2"></head>
 <body><div id="dlxSplash" style="position:fixed;inset:0;z-index:99999;background:radial-gradient(120% 80% at 50% 30%,#2a0f4a 0%,#0b0710 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .45s ease"><style>@keyframes dlxP{0%,100%{transform:scale(1);filter:drop-shadow(0 0 10px #a855f7)}50%{transform:scale(1.08);filter:drop-shadow(0 0 26px #c084fc)}}@keyframes dlxB{0%{left:-40%}100%{left:100%}}</style><img src="icono-192.png" alt="" width="96" height="96" style="border-radius:24px;animation:dlxP 1.4s ease-in-out infinite"><div style="font:800 1.6rem system-ui,sans-serif;letter-spacing:.12em;color:#f3e8ff">DALACELL</div><div style="position:relative;width:140px;height:4px;border-radius:4px;background:#ffffff22;overflow:hidden"><i style="position:absolute;top:0;width:40%;height:100%;border-radius:4px;background:linear-gradient(90deg,#7c3aed,#c084fc);animation:dlxB 1s ease-in-out infinite"></i></div></div><script>(function(){var s=document.getElementById("dlxSplash"),h=s.outerHTML.replace(/<script[\s\S]*$/,""),t0=Date.now();function q(){if(!s)return;var w=Math.max(0,1600-(Date.now()-t0));setTimeout(function(){if(!s)return;s.style.opacity="0";var x=s;s=null;setTimeout(function(){x.remove()},460)},w)}if(document.readyState==="complete")q();else addEventListener("load",q);setTimeout(q,7000);
 function ver(){if(document.getElementById("dlxSplash"))return;var d=document.createElement("div");d.innerHTML=h;var n=d.firstChild;n.style.opacity="0";document.body.appendChild(n);requestAnimationFrame(function(){n.style.opacity="1"});setTimeout(function(){n.remove()},8000)}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||a.target==="_blank"||a.hasAttribute("download"))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;if(!/\.html?$|\/$/.test(u.pathname))return;ver()});
-addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElementById("dlxSplash");if(n)n.remove()}})})()</script>
+addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElementById("dlxSplash");if(n)n.remove()}})})()</script><div class="orbe a"></div><div class="orbe b"></div><div class="orbe c"></div>
 <script>document.write('<script src="clientes.js?v='+Date.now()+'"><\/script><script src="tienda-productos.js?v='+Date.now()+'"><\/script><script src="seguridad.js?v='+Date.now()+'"><\/script><script src="seg-comun.js?v='+Date.now()+'"><\/script>')</script>
 
 <form class="box" id="fE" autocomplete="on">
@@ -126,6 +154,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
 })();
 </script>
 <div class="dlx-legal" style="text-align:center;font:500 12px/1.5 system-ui,-apple-system,Roboto,sans-serif;color:#7B8594;padding:18px 14px calc(18px + env(safe-area-inset-bottom,0px));clear:both">© 2026 <b>Bryan Hernández Chaves</b> · DALACELL. Todos los derechos reservados. · <a href="aviso-legal.html" style="color:inherit">Aviso legal</a></div>
+<script>(function(){document.querySelectorAll(".err").forEach(function(e){new MutationObserver(function(){if(!e.hidden){var b=e.closest(".box");if(b){b.classList.remove("tiembla");void b.offsetWidth;b.classList.add("tiembla")}}}).observe(e,{attributes:true,attributeFilter:["hidden"],childList:true})})})()</script>
 <style id="nocopia">body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,a{-webkit-user-drag:none}@media print{body{display:none!important}}</style>
 <script>/* © Bryan Hernández Chaves. No copiar ni compartir sin la clave del dueño (permiso.html) */(function(){var P=null;try{P=JSON.parse(localStorage.getItem("dalacell-copia-ok")||"null")}catch(_){}
 if(P&&(P.hasta===0||P.hasta>Date.now())){var st=document.getElementById("nocopia");if(st)st.disabled=true;return}
