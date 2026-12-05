@@ -1,9 +1,9 @@
 {
- "v": "2026-12-05T03:47:46.152Z",
- "notas": "Excel de ganancia arriba en Negocio",
+ "v": "2026-12-05T03:56:18.220Z",
+ "notas": "Funciona sin internet",
  "paginas": {
   "acceder.html": "19",
-  "admin-clientes.html": "69",
+  "admin-clientes.html": "70",
   "admin.html": "40",
   "app.html": "26",
   "aprobar.html": "4",
