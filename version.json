@@ -1,13 +1,13 @@
 {
- "v": "2026-12-05T15:08:23.201Z",
- "notas": "Búsqueda sin tildes en todo el catálogo; videos opcionales",
+ "v": "2026-12-05T15:26:16.160Z",
+ "notas": "Ver producto en grande",
  "paginas": {
   "acceder.html": "43",
   "admin-clientes.html": "98",
   "admin.html": "57",
   "app.html": "46",
   "aprobar.html": "18",
-  "catalogo.html": "47",
+  "catalogo.html": "48",
   "colaborador.html": "30",
   "cuenta.html": "27",
   "entrar.html": "37",
