@@ -1,20 +1,20 @@
 {
- "v": "2026-12-05T05:06:00.168Z",
- "notas": "Carga: celular 3D con fondo líquido",
+ "v": "2026-12-05T05:07:00.634Z",
+ "notas": "Celular más moderno en la carga",
  "paginas": {
-  "acceder.html": "25",
-  "admin-clientes.html": "81",
-  "admin.html": "46",
-  "app.html": "32",
-  "aprobar.html": "10",
-  "catalogo.html": "24",
-  "colaborador.html": "21",
-  "cuenta.html": "18",
-  "entrar.html": "29",
-  "index.html": "26",
-  "panel.html": "34",
-  "pedido.html": "15",
-  "equipo.html": "9",
-  "factura.html": "7"
+  "acceder.html": "26",
+  "admin-clientes.html": "82",
+  "admin.html": "47",
+  "app.html": "33",
+  "aprobar.html": "11",
+  "catalogo.html": "25",
+  "colaborador.html": "22",
+  "cuenta.html": "19",
+  "entrar.html": "30",
+  "index.html": "27",
+  "panel.html": "35",
+  "pedido.html": "16",
+  "equipo.html": "10",
+  "factura.html": "8"
  }
 }
