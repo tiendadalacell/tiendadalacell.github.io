@@ -262,7 +262,7 @@
       if (!vConv) { vConv = nuevoConv(); try { localStorage.setItem("dlx-chat-conv", vConv); } catch (_) {} }
       return cargarSupa().then(function(){ return rpc("chat_enviar", { p_conv: vConv, p_nombre: vNombre || "Cliente", p_texto: String(txt).slice(0, 1000) }); });
     },
-    abrir: function(){ abrirChat(); if (!VIVO) modoVivo(true); else { vLeer(); } }
+    abrir: function(){ try { vConv = vConv || localStorage.getItem("dlx-chat-conv") || ""; vNombre = vNombre || localStorage.getItem("dlx-chat-nombre") || ""; } catch (_) {} abrirChat(); if (!VIVO) modoVivo(true); else { vLeer(); } }
   };
   var CONSEJOS = enCatalogo ? [
     "Toque <b>Agregar</b> en lo que le guste y al final me manda el pedido por WhatsApp. 🛒",
