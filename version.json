@@ -1,20 +1,20 @@
 {
- "v": "2026-12-05T04:53:18.097Z",
- "notas": "Supabase se ve conectada en Claves",
+ "v": "2026-12-05T04:57:20.003Z",
+ "notas": "Logo de espera: bolso con celulares y audífonos",
  "paginas": {
-  "acceder.html": "21",
-  "admin-clientes.html": "77",
-  "admin.html": "42",
-  "app.html": "28",
-  "aprobar.html": "6",
-  "catalogo.html": "20",
-  "colaborador.html": "17",
-  "cuenta.html": "14",
-  "entrar.html": "25",
-  "index.html": "22",
-  "panel.html": "30",
-  "pedido.html": "11",
-  "equipo.html": "5",
-  "factura.html": "3"
+  "acceder.html": "22",
+  "admin-clientes.html": "78",
+  "admin.html": "43",
+  "app.html": "29",
+  "aprobar.html": "7",
+  "catalogo.html": "21",
+  "colaborador.html": "18",
+  "cuenta.html": "15",
+  "entrar.html": "26",
+  "index.html": "23",
+  "panel.html": "31",
+  "pedido.html": "12",
+  "equipo.html": "6",
+  "factura.html": "4"
  }
 }
