@@ -1,20 +1,20 @@
 {
- "v": "2026-12-05T05:09:03.304Z",
- "notas": "Celular 3D más real",
+ "v": "2026-12-05T05:11:05.366Z",
+ "notas": "Celular con cara y audífonos que gira",
  "paginas": {
-  "acceder.html": "28",
-  "admin-clientes.html": "84",
-  "admin.html": "49",
-  "app.html": "35",
-  "aprobar.html": "13",
-  "catalogo.html": "27",
-  "colaborador.html": "24",
-  "cuenta.html": "21",
-  "entrar.html": "32",
-  "index.html": "29",
-  "panel.html": "37",
-  "pedido.html": "18",
-  "equipo.html": "12",
-  "factura.html": "10"
+  "acceder.html": "29",
+  "admin-clientes.html": "85",
+  "admin.html": "50",
+  "app.html": "36",
+  "aprobar.html": "14",
+  "catalogo.html": "28",
+  "colaborador.html": "25",
+  "cuenta.html": "22",
+  "entrar.html": "33",
+  "index.html": "30",
+  "panel.html": "38",
+  "pedido.html": "19",
+  "equipo.html": "13",
+  "factura.html": "11"
  }
 }
