@@ -1,11 +1,11 @@
 {
- "v": "2026-12-05T05:44:21.018Z",
- "notas": "Icono nuevo de la app (celular) y fondo oscuro al abrir",
+ "v": "2026-12-05T05:49:25.092Z",
+ "notas": "Salir cierra la APK nueva",
  "paginas": {
   "acceder.html": "33",
   "admin-clientes.html": "90",
   "admin.html": "53",
-  "app.html": "41",
+  "app.html": "42",
   "aprobar.html": "18",
   "catalogo.html": "34",
   "colaborador.html": "29",
@@ -14,7 +14,7 @@
   "index.html": "37",
   "panel.html": "43",
   "pedido.html": "22",
-  "equipo.html": "17",
+  "equipo.html": "18",
   "factura.html": "14",
   "chat-clientes.html": "1"
  }
