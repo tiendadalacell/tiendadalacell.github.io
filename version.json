@@ -1,9 +1,9 @@
 {
- "v": "2026-12-05T04:51:21.733Z",
- "notas": "Código de rescate por correo y de un solo uso",
+ "v": "2026-12-05T04:53:18.097Z",
+ "notas": "Supabase se ve conectada en Claves",
  "paginas": {
   "acceder.html": "21",
-  "admin-clientes.html": "76",
+  "admin-clientes.html": "77",
   "admin.html": "42",
   "app.html": "28",
   "aprobar.html": "6",
