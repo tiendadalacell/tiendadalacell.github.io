@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="pedido.html",V="24";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="pedido.html",V="25";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hacer un pedido DALACELL</title>
@@ -265,12 +265,18 @@ $("form").onsubmit=e=>{
   ped={num:numero(),n,tel,d:d||"(ver foto)",foto:!!foto,code:reg&&reg.code||"",f:new Date().toISOString().slice(0,10)};
   const mis=get("dalacell-mis-pedidos")||[];mis.unshift({num:ped.num,f:ped.f,d:ped.d});set("dalacell-mis-pedidos",mis.slice(0,30));
   $("tk").innerHTML=`<div class="num">${ped.num}</div><div class="row"><span>Nombre</span><b>${esc(n)}</b></div><div class="row"><span>WhatsApp</span><b>${esc(tel)}</b></div><div class="row"><span>Pedido</span><div>${esc(ped.d)}</div></div>${foto?`<img src="${$("fImg").src}" alt="Foto del pedido">`:""}`;
-  $("send").href="https://wa.me/"+WA+"?text="+encodeURIComponent(mensaje(ped));$("send").textContent=`📲 Enviar pedido al ${"+506 "+WA.slice(-8,-4)+"-"+WA.slice(-4)}`;$("sendFoto").hidden=true;
+  {const W=(window.DLX_CANAL&&DLX_CANAL.whatsapp)||WA,chat=window.DLX_CANAL&&DLX_CANAL.destino==="chat";
+  if(chat){$("send").removeAttribute("href");$("send").removeAttribute("target");$("send").dataset.chat="1";$("send").textContent="💬 Enviar pedido al chat de la tienda"}
+  else{delete $("send").dataset.chat;$("send").target="_blank";$("send").href="https://wa.me/"+W+"?text="+encodeURIComponent(mensaje(ped));$("send").textContent=`📲 Enviar pedido al ${"+506 "+W.slice(-8,-4)+"-"+W.slice(-4)}`}}$("sendFoto").hidden=true;
   $("form").hidden=true;$("ok").hidden=false;$("sendHelp").hidden=true;window.scrollTo(0,0);verMis();
 };
-const telVis="+506 "+WA.slice(-8,-4)+"-"+WA.slice(-4);
-$("send").onclick=()=>{
+const telVis=(()=>{const W=(window.DLX_CANAL&&DLX_CANAL.whatsapp)||WA;return"+506 "+W.slice(-8,-4)+"-"+W.slice(-4)})();
+$("send").onclick=e=>{
   if(!ped)return;
+  if($("send").dataset.chat){e.preventDefault();const b=$("send");if(b.dataset.ya)return;b.style.pointerEvents="none";b.textContent="Enviando…";
+    DLX_CANAL.enviarChat(mensaje(ped)+(foto?"\n📷 Tengo una foto del pedido: se la paso cuando me respondan.":""),ped.n)
+      .then(()=>{b.dataset.ya="1";b.textContent="✅ Pedido enviado al chat";$("sendHelp").hidden=false;$("sendHelp").innerHTML="¡Listo! Su pedido llegó al <b>chat de la tienda</b>. Le respondemos ahí mismo: toque el asistente 🤖 de abajo para ver la respuesta.";try{window.DLX_CHAT&&DLX_CHAT.abrir()}catch(_){}})
+      .catch(()=>{b.style.pointerEvents="";b.textContent="💬 Enviar pedido al chat de la tienda";$("sendHelp").hidden=false;$("sendHelp").textContent="No se pudo enviar. Revise el internet e intente otra vez."});return}
   $("sendHelp").hidden=false;
   $("sendHelp").innerHTML=foto?`Envía el mensaje en el chat de <b>${esc(NAME)} (${telVis})</b>. Después toca <b>📷 Enviar también la foto</b>.`:`¡Listo! Envía el mensaje en el chat de <b>${esc(NAME)} (${telVis})</b>. Gracias.`;
   $("sendFoto").hidden=!foto;
@@ -301,6 +307,8 @@ document.addEventListener("dragstart",function(e){e.preventDefault()});
 document.addEventListener("selectstart",function(e){if(!ok(e.target))e.preventDefault()});
 document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==="u"||k==="s"||k==="p"||(e.shiftKey&&(k==="i"||k==="j"||k==="c"))))e.preventDefault();if(k==="f12")e.preventDefault()});
 if(navigator.share){try{navigator.share=function(){return Promise.reject(new Error("Compartir requiere permiso del dueño"))}}catch(_){}}})()</script>
+<script src="canal.js?v=1"></script>
+<script src="mascota.js?v=6" defer></script>
 <script src="atras.js" defer></script>
 <script src="icono-vivo.js" defer></script>
 </body>
