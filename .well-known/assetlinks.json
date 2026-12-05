@@ -1,8 +1,38 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
   "target": {
-    "namespace": "android_app",
-    "package_name": "io.github.tiendadalacell.twa",
-    "sha256_cert_fingerprints": ["6A:B2:17:02:FC:79:49:BD:84:90:9F:06:47:AE:C4:7D:90:53:A8:EA:5B:8D:09:60:68:01:DB:2B:E8:E0:79:21"]
+   "namespace": "android_app",
+   "package_name": "io.github.tiendadalacell.twa",
+   "sha256_cert_fingerprints": [
+    "6A:B2:17:02:FC:79:49:BD:84:90:9F:06:47:AE:C4:7D:90:53:A8:EA:5B:8D:09:60:68:01:DB:2B:E8:E0:79:21"
+   ]
   }
-}]
+ },
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "com.dalacell.tienda",
+   "sha256_cert_fingerprints": [
+    "69:9D:EA:79:98:BB:B1:2C:CE:59:BB:13:89:96:AC:E8:E3:6F:AD:8D:1E:8E:19:B1:66:62:51:F4:4E:E5:F1:C4"
+   ]
+  }
+ },
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "com.dalacell.equipo",
+   "sha256_cert_fingerprints": [
+    "69:9D:EA:79:98:BB:B1:2C:CE:59:BB:13:89:96:AC:E8:E3:6F:AD:8D:1E:8E:19:B1:66:62:51:F4:4E:E5:F1:C4"
+   ]
+  }
+ }
+]
