@@ -1,9 +1,9 @@
 {
- "v": "2026-12-05T03:14:54.041Z",
- "notas": "Negocio sin préstamos + calculadora de precio",
+ "v": "2026-12-05T03:39:04.580Z",
+ "notas": "Ganancia por mes desde PEDIDOS_DIARIOS",
  "paginas": {
   "acceder.html": "19",
-  "admin-clientes.html": "67",
+  "admin-clientes.html": "68",
   "admin.html": "40",
   "app.html": "26",
   "aprobar.html": "4",
