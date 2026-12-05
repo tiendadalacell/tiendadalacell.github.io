@@ -20,7 +20,7 @@
       '<p style="margin:0 0 6px;font-size:17px;font-weight:700;color:#fde68a">¡Disculpe las molestias!</p>'+
       '<p style="margin:0 0 18px;font-size:15px;line-height:1.5;color:#ddd6fe">'+esc(d.mensaje||DEF)+'</p>'+
       '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+
-      '<a href="https://wa.me/50670477013?text='+encodeURIComponent("Hola DALACELL, vi que la página está en reparación.")+'" target="_blank" rel="noopener" style="min-height:46px;display:inline-flex;align-items:center;padding:0 18px;border-radius:14px;background:#22c55e;color:#04210f;font-weight:800;text-decoration:none">💬 Escríbanos por WhatsApp</a>'+
+      '<a data-wa-directo="1" href="https://wa.me/50670477013?text='+encodeURIComponent("Hola DALACELL, vi que la página está en reparación.")+'" target="_blank" rel="noopener" style="min-height:46px;display:inline-flex;align-items:center;padding:0 18px;border-radius:14px;background:#22c55e;color:#04210f;font-weight:800;text-decoration:none">💬 Escríbanos por WhatsApp</a>'+
       '<button type="button" onclick="location.reload()" style="min-height:46px;padding:0 18px;border:1px solid #ffffff55;border-radius:14px;background:transparent;color:#fff;font:800 15px system-ui;cursor:pointer">🔄 Reintentar</button></div>'+
       '<p style="margin-top:22px;font-size:12px;opacity:.6">© DALACELL</p></div>'+
       '<style>@keyframes dlxRb{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}</style>';

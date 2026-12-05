@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="94";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="95";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -477,6 +477,7 @@ div:has(> input:not(.nlock)) .nbtn{display:none}
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><meta name="theme-color" content="#7C3AED"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <link rel="stylesheet" href="tema-interno.css?v=2"><script src="supabase-config.js"></script>
+<script src="prov-wa.js?v=1"></script>
 </head>
 <body class="locked"><div id="dlxSplash" class="e2" style="position:fixed;inset:0;z-index:99999;background:#07040d;overflow:hidden;transition:opacity .6s ease;perspective:900px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><style>
 #dlxSplash .bl{position:absolute;border-radius:50%;filter:blur(60px);mix-blend-mode:screen;opacity:.85}
@@ -3555,7 +3556,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
       b.textContent="Subiendo a la nube…";try{await guardarNube(true)}catch(_){}
       for(let i=0;i<50&&dirty;i++)await new Promise(r=>setTimeout(r,500));
       if(a.conv){location.href="chat-clientes.html#hecho="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({conv:a.conv,mid:a.mid,cli:c2.n,n:d,m:q*p})))))}
-      else{let pr=null;try{pr=JSON.parse(sessionStorage.getItem("dlx-prov")||"null");sessionStorage.removeItem("dlx-prov")}catch(_){}if(pr){modal(`<h2>✅ Agregado</h2><p>Se agregó a la cuenta de <b>${esc(c2.n)}</b>.</p><div class="vaB"><button type="button" class="btn ghost" id="vaX">Cerrar</button><a class="btn main" href="${esc(pr.url)}" target="_blank" rel="noopener" id="vaPr">📲 Pedírselo a ${esc(pr.n)}</a></div>`);g("vaX").onclick=cerrar;g("vaPr").onclick=()=>setTimeout(cerrar,300)}else{cerrar();toast("✅ Agregado a la cuenta de "+c2.n)}}}}
+      else{let pr=null;try{pr=JSON.parse(sessionStorage.getItem("dlx-prov")||"null");sessionStorage.removeItem("dlx-prov")}catch(_){}if(pr){modal(`<h2>✅ Agregado</h2><p>Se agregó a la cuenta de <b>${esc(c2.n)}</b>.</p><div class="vaB"><button type="button" class="btn ghost" id="vaX">Cerrar</button><button type="button" class="btn main" id="vaPr">📲 Pedírselo a ${esc(pr.n)} con la foto</button></div>`);g("vaX").onclick=cerrar;g("vaPr").onclick=()=>{DLX_PROV_WA(pr);setTimeout(cerrar,300)}}else{cerrar();toast("✅ Agregado a la cuenta de "+c2.n)}}}}
   let vaMes="";
   window.__vaHoja=function(){const D=__acDB();if(!D)return;const L=(D.ventasApp||[]).slice().sort((a,b)=>String(b.f).localeCompare(String(a.f))||b.t-a.t);
     if(!vaMes)vaMes=today().slice(0,7);const meses=[...new Set(L.map(x=>String(x.f).slice(0,7)).concat([today().slice(0,7)]))].sort().reverse();
@@ -3628,8 +3629,8 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
   window.__ppAplicar=function(pid){if(!pid||!g("ppS"))return;const v=g("ppS").value==="__nuevo"?"":g("ppS").value,c=g("ppCod").value.trim();if(v||c)PP()[pid]={pv:v,cod:c}};
   window.__ppTrasAgregar=function(pid,prod,q){if(!g("ppWa")||!g("ppWa").checked)return;const v=g("ppS").value,p=pv(v);if(!p)return;const c=g("ppCod").value.trim(),t=tel8(p.tel);
     const txt=`Hola ${p.n.split(" ")[0]}, le escribe DALACELL (7047-7013). Necesito:\n• ${prod}${c?" (código "+c+")":""}\n• Cantidad: ${q}\n¿Lo tiene disponible y a qué precio? Gracias.`;
-    const url=t?`https://wa.me/506${t}?text=${encodeURIComponent(txt)}`:(/^https?:/i.test(p.web)?p.web:"https://"+p.web);
-    try{sessionStorage.setItem("dlx-prov",JSON.stringify({n:p.n,url,prod}))}catch(_){}};
+    let img="";(window.CATALOGO_TODO||window.CATALOGO||[]).forEach(cc=>(cc.items||[]).forEach(i=>{if(pid&&i.id===pid&&i.img)img=i.img}));
+    try{sessionStorage.setItem("dlx-prov",JSON.stringify({n:p.n,tel:t,web:p.web||"",texto:txt,img,prod}))}catch(_){}};
 })();
 </script>
 </body>
