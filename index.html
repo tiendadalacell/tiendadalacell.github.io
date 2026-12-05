@@ -2,7 +2,7 @@
 <!-- © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados. Prohibida su copia, reproducción, distribución o modificación sin autorización escrita del titular. -->
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="index.html",V="42";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="index.html",V="43";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DALACELL</title>
@@ -345,7 +345,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElementById("dlxSplash");if(n)n.remove()}})})()</script>
 <div id="apkCli" hidden style="position:relative;z-index:5;margin:12px auto;max-width:560px;width:calc(100% - 24px);display:none;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#7c3aed,#ff5a36);color:#fff;box-shadow:0 12px 30px -14px #7c3aedaa;font-family:system-ui,sans-serif">
 <img src="icono-v2-192.png" alt="" width="48" height="48" style="border-radius:12px;flex:none"><div style="flex:1;line-height:1.25"><b>Descargue la app DALACELL</b><br><small>Tienda, pedidos y su cuenta en el celular</small></div>
-<a href="descargas/DALACELL-Clientes.apk" download style="flex:none;padding:10px 14px;border-radius:12px;background:#fff;color:#5b21b6;font-weight:800;text-decoration:none">📲 Instalar</a>
+<a href="descargar.html" style="flex:none;padding:10px 14px;border-radius:12px;background:#fff;color:#5b21b6;font-weight:800;text-decoration:none">📲 Instalar</a>
 <button type="button" aria-label="Cerrar" onclick="this.parentNode.style.display='none';try{sessionStorage.setItem('dlx-apk-x','1')}catch(_){}" style="flex:none;background:none;border:0;color:#fff;font-size:20px;cursor:pointer">✕</button></div>
 <script>(function(){try{if(/DalacellApp/.test(navigator.userAgent)||!/Android/i.test(navigator.userAgent)||sessionStorage.getItem("dlx-apk-x"))return}catch(_){}
 fetch("apk-clientes.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(d&&d.publicada){var b=document.getElementById("apkCli");b.hidden=false;b.style.display="flex"}}).catch(function(){})})();</script>

@@ -1,6 +1,6 @@
 {
- "v": "2026-12-05T13:11:03.861Z",
- "notas": "Pedidos al chat de la tienda",
+ "v": "2026-12-05T13:27:37.024Z",
+ "notas": "Página para descargar la app",
  "paginas": {
   "acceder.html": "36",
   "admin-clientes.html": "91",
@@ -11,8 +11,8 @@
   "colaborador.html": "29",
   "cuenta.html": "27",
   "entrar.html": "37",
-  "index.html": "42",
-  "panel.html": "47",
+  "index.html": "43",
+  "panel.html": "48",
   "pedido.html": "25",
   "equipo.html": "18",
   "factura.html": "16",
