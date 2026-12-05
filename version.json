@@ -1,9 +1,9 @@
 {
- "v": "2026-12-05T04:06:19.588Z",
- "notas": "Mejoras en la app",
+ "v": "2026-12-05T04:08:54.072Z",
+ "notas": "Cambiar cuenta y ver colaboradores",
  "paginas": {
   "acceder.html": "19",
-  "admin-clientes.html": "70",
+  "admin-clientes.html": "71",
   "admin.html": "40",
   "app.html": "26",
   "aprobar.html": "4",
