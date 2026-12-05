@@ -80,7 +80,7 @@ public class Principal extends Activity {
         s.setSupportMultipleWindows(true);
         s.setJavaScriptCanOpenWindowsAutomatically(true);
         s.setAllowFileAccess(false);
-        s.setUserAgentString(s.getUserAgentString() + " DalacellApp/1");
+        s.setUserAgentString(s.getUserAgentString() + " DalacellApp/1 (" + getPackageName() + ")");
         CookieManager.getInstance().setAcceptCookie(true);
         if (Build.VERSION.SDK_INT >= 21) CookieManager.getInstance().setAcceptThirdPartyCookies(w, true);
         w.addJavascriptInterface(new Puente(w), "DalacellApp");

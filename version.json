@@ -1,21 +1,21 @@
 {
- "v": "2026-12-05T06:18:04.658Z",
- "notas": "Aviso Página en reparación",
+ "v": "2026-12-05T06:20:39.872Z",
+ "notas": "Reparación solo en la app de clientes",
  "paginas": {
-  "acceder.html": "34",
+  "acceder.html": "35",
   "admin-clientes.html": "90",
   "admin.html": "53",
   "app.html": "44",
   "aprobar.html": "18",
-  "catalogo.html": "35",
+  "catalogo.html": "36",
   "colaborador.html": "29",
-  "cuenta.html": "26",
+  "cuenta.html": "27",
   "entrar.html": "37",
-  "index.html": "39",
-  "panel.html": "45",
-  "pedido.html": "23",
+  "index.html": "40",
+  "panel.html": "46",
+  "pedido.html": "24",
   "equipo.html": "18",
-  "factura.html": "15",
+  "factura.html": "16",
   "chat-clientes.html": "1"
  }
 }
