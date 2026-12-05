@@ -1,6 +1,6 @@
 {
- "v": "2026-12-05T04:16:30.878Z",
- "notas": "Logo animado más largo y al cambiar de página",
+ "v": "2026-12-05T04:22:21.811Z",
+ "notas": "Entrada animada",
  "paginas": {
   "acceder.html": "21",
   "admin-clientes.html": "73",
@@ -10,7 +10,7 @@
   "catalogo.html": "20",
   "colaborador.html": "16",
   "cuenta.html": "14",
-  "entrar.html": "22",
+  "entrar.html": "23",
   "index.html": "22",
   "panel.html": "30",
   "pedido.html": "11",
