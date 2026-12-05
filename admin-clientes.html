@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="107";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="109";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -635,7 +635,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
    <div class="wrap actrow">
     <button class="btn act" id="atrBtn">📲 Atrasados</button>
     <button class="btn act" id="abn">💰 Abonos recibidos</button>
-    <button class="btn act" id="bkBtn">🗂️ Respaldo</button>
+    <button class="btn act" id="bkBtn">🗂️ Respaldo</button><button class="btn act" id="rcBtn" title="Buscar compras, abonos y pagos que se perdieron">🛟 Recuperar</button>
     <button class="btn act" id="ghCfgBtn" hidden>⚙️</button>
     <button type="button" class="tkchip" id="tkChip" hidden title="Se hace una sola vez en esta computadora o teléfono">🔑 Conectar la tienda para que todo se guarde solo</button>
     <button class="btn ghost small" id="pubManual" hidden>⬆</button>
@@ -2542,6 +2542,34 @@ function juntarDB(B,L,R){B=B||{clientes:[]};
     const pid=x=>x.id||("x"+(x.fi==null?"":x.fi)+"·"+String(x.n||"").toUpperCase());
     M.prest=Object.assign({},R.prest||{},L.prest||{});M.prest.lista=porId(bp,lp,rp,pid,(b,l,r)=>{const o=campos(b,l,r,["ab","ints"]);o.ab=lista(b&&b.ab,l.ab,r.ab,kA);const li=lista(b&&b.ints,l.ints,r.ints,kA);if(li.length)o.ints=li;else delete o.ints;return o})}
   return M}
+/* 🛟 Recuperar: busca en las versiones guardadas hoy y en los últimos días compras, abonos y pagos que ya no están, y deja escoger cuáles volver a poner */
+(function(){const G=id=>document.getElementById(id);const b=G("rcBtn");if(!b)return;
+  b.onclick=async()=>{if(!(window.GHPUB&&GHPUB.tok())){toast("Primero conecte la tienda (💾 Guardar)");return}
+    G("prBody").innerHTML='<p class="muted">Buscando en las versiones guardadas… (puede tardar un minuto)</p>';prModal("🛟 Recuperar lo que se perdió");
+    try{const vs=(await GHPUB.versiones("clientes.js",40)).filter(v=>/Guardado desde el administrador|Cuentas y préstamos/.test(v.m));
+      const kC=x=>JSON.stringify([x.f,x.d,+x.c||1,+x.p||0]),kA=x=>JSON.stringify([x.f,+x.m||0,x.d||""]);
+      const D=__acDB(),encontrados=new Map();let leidas=0;
+      for(const v of vs){let R;try{const t=await GHPUB.leerEn("clientes.js",v.sha);const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));if(!j.maestro||j.maestro.sal!==MSAL)continue;R=await aesDec(MK,j.maestro.d)}catch(_){continue}leidas++;
+        G("prBody").innerHTML=`<p class="muted">Revisando versión ${leidas} de ${vs.length}…</p>`;
+        (R.clientes||[]).forEach(rc=>{const c=D.clientes.find(x=>x.id===rc.id);const nom=(c||rc).n;
+          const ya=c?new Set(c.compras.map(kC)):new Set(),yaA=c?new Set(c.abonos.map(kA)):new Set();
+          (rc.compras||[]).forEach(x=>{const k="c|"+rc.id+"|"+kC(x);if(!ya.has(kC(x))&&!encontrados.has(k))encontrados.set(k,{t:"c",id:rc.id,n:nom,x,v:v.f,falta:!c,rc})});
+          (rc.abonos||[]).forEach(x=>{const k="a|"+rc.id+"|"+kA(x);if(!yaA.has(kA(x))&&!encontrados.has(k))encontrados.set(k,{t:"a",id:rc.id,n:nom,x,v:v.f,falta:!c,rc})})});
+        const lp=(D.prest&&D.prest.lista)||[];((R.prest&&R.prest.lista)||[]).forEach(rp=>{const pid=x=>x.id||("x"+(x.fi==null?"":x.fi)+"·"+String(x.n||"").toUpperCase());const lpp=lp.find(x=>pid(x)===pid(rp));if(!lpp)return;const ya=new Set((lpp.ab||[]).map(kA));
+          (rp.ab||[]).forEach(x=>{const k="p|"+pid(rp)+"|"+kA(x);if(!ya.has(kA(x))&&!encontrados.has(k))encontrados.set(k,{t:"p",p:lpp,n:rp.n,x,v:v.f})})})}
+      const L=[...encontrados.values()];
+      if(!L.length){G("prBody").innerHTML=`<p>✅ Revisé ${leidas} versiones guardadas y no falta nada: todo lo que estaba guardado sigue en el programa.</p>`;return}
+      const hora=f=>new Date(f).toLocaleString("es-CR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+      G("prBody").innerHTML=`<p>Encontré <b>${L.length}</b> cosa${L.length===1?"":"s"} que estaba${L.length===1?"":"n"} guardada${L.length===1?"":"s"} y ya no está${L.length===1?"":"n"}. Marque lo que quiere volver a poner (si usted lo borró a propósito, déjelo sin marcar):</p>
+        <div style="max-height:50vh;overflow:auto;display:flex;flex-direction:column;gap:6px">${L.map((o,i)=>`<label style="display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;text-transform:none;letter-spacing:0;font-weight:500;margin:0"><input type="checkbox" data-rc="${i}" checked><span><b>${esc(o.n)}</b>${o.falta?' <small style="color:var(--sale)">(cliente borrado)</small>':""}<br>${o.t==="c"?`🛒 Compra: ${esc(o.x.d)} · ${o.x.c||1} × ${money(+o.x.p||0)}`:o.t==="a"?`💵 Abono: ${money(+o.x.m||0)}`:`💵 Pago de préstamo: ${money(+o.x.m||0)}`} · ${fdate?fdate(o.x.f):o.x.f}<br><small class="muted">Estaba en la versión de ${hora(o.v)}</small></span></label>`).join("")}</div>
+        <div class="btns" style="margin-top:10px"><button class="btn main" id="rcOk">↩ Volver a poner lo marcado</button></div>`;
+      G("rcOk").onclick=async()=>{let n=0;document.querySelectorAll("[data-rc]:checked").forEach(ch=>{const o=L[+ch.dataset.rc];const D2=__acDB();
+          if(o.t==="p"){o.p.ab=[...(o.p.ab||[]),o.x].sort((a,b2)=>String(a.f).localeCompare(String(b2.f)));n++;return}
+          let c=D2.clientes.find(x=>x.id===o.id);if(!c){c=Object.assign({},o.rc,{compras:[],abonos:[]});D2.clientes.push(c)}
+          if(o.t==="c")c.compras.push(o.x);else c.abonos.push(o.x);n++});
+        prCerrar();await saveDraft();try{renderList();renderEditor()}catch(_){}try{clRender();prRender()}catch(_){}toast(`↩ ${n} recuperado${n===1?"":"s"}. Se guarda en la tienda en unos segundos.`)};
+    }catch(e){G("prBody").innerHTML=`<p class="err">No se pudo revisar: ${esc(e.txt||e.message||"error")}</p>`}};
+})();
 async function traerCambiosDeOtros(){
   const t=await GHPUB.leerTxt("clientes.js");if(!t)return false;const m=/"actualizado":"([^"]+)"/.exec(t);if(!m)return false;
   if(window.__datAct&&m[1]<=window.__datAct)return false;
@@ -3375,7 +3403,9 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
     catch(e){abrir("⚠ No se pudo publicar",`<p class="msg err">${e.txt||"Algo falló."}</p><div class="row"><button class="gb main" id="ghRe">Intentar otra vez</button><button class="gb" id="ghCfg">⚙️ GitHub</button><button class="gb" id="ghX2">Cerrar</button></div>`);
       $("ghRe").onclick=()=>publicar(p,text,msg,detalle);$("ghCfg").onclick=()=>config();$("ghX2").onclick=cerrar;return false}}
   async function leerTxt(p){const t=tok();if(!t)return null;const r=await fetch(url(p)+"?ref="+GH.branch+"&_="+Date.now(),{headers:{...H(t),Accept:"application/vnd.github.raw"},cache:"no-store",signal:TO(60000)});if(r.status===404)return null;if(!r.ok)throw err(r.status);return r.text()}
-  window.GHPUB={tok,config,publicar,put,cerrar,leerTxt};
+  async function versiones(p,n){const t=tok();if(!t)return[];const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/commits?path=${encodeURIComponent(p)}&sha=${GH.branch}&per_page=${n||40}`,{headers:{...H(t),Accept:"application/vnd.github+json"},cache:"no-store",signal:TO(60000)});if(!r.ok)throw err(r.status);return(await r.json()).map(c=>({sha:c.sha,f:c.commit.author.date,m:c.commit.message}))}
+  async function leerEn(p,ref){const t=tok();const r=await fetch(url(p)+"?ref="+ref,{headers:{...H(t),Accept:"application/vnd.github.raw"},cache:"no-store",signal:TO(60000)});if(!r.ok)throw err(r.status);return r.text()}
+  window.GHPUB={tok,config,publicar,put,cerrar,leerTxt,versiones,leerEn};
 })();
 </script>
 
