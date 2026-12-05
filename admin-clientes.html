@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="96";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="97";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3589,6 +3589,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
   function contacto(p){if(!p)return"";const t=tel8(p.tel);return t?`📱 ${t.slice(0,4)}-${t.slice(4)}`:p.web?`🌐 ${esc(p.web)}`:"Sin número ni página"}
   function badge(){const b=g("ppBd");if(!b)return;const D=__acDB();if(!D)return;const m=D.prodProv||{};const n=PRODS().filter(x=>x.img&&!(m[x.id]&&m[x.id].pv)).length;b.hidden=!n;b.textContent=n}
   setInterval(badge,3000);
+  setInterval(()=>{try{const D=__acDB();if(D&&D.prodProv){const j=JSON.stringify(D.prodProv);if(j!==localStorage.getItem("dalacell-prodprov"))localStorage.setItem("dalacell-prodprov",j)}}catch(_){}},4000);
   /* Lotes de fotos subidas: pregunta de qué proveedor son (el nombre no se publica, solo su huella) */
   let LOTES=[];fetch("lotes-fotos.json?_="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(d=>{LOTES=(d&&d.lotes)||[]}).catch(()=>{});
   async function huella(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
@@ -3633,7 +3634,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
     try{sessionStorage.setItem("dlx-prov",JSON.stringify({n:p.n,tel:t,web:p.web||"",texto:txt,img,prod}))}catch(_){}};
 })();
 </script>
-<script src="cli-avisos.js?v=1" defer></script>
+<script src="cli-avisos.js?v=2" defer></script>
 </body>
 </html>
 

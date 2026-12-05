@@ -7,6 +7,9 @@
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png"><link rel="manifest" href="manifest.webmanifest">
 <script>try{if(location.hash.indexOf("#hecho=")===0){sessionStorage.setItem("dlx-hecho",decodeURIComponent(location.hash.slice(7)));history.replaceState(null,"",location.pathname)}}catch(_){}</script>
 <script src="prov-wa.js?v=1"></script>
+<script src="proveedores-base.js?v=1"></script>
+<script src="prov-pedido.js?v=1"></script>
+<script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script>')</script>
 <style>#arBg{position:fixed;inset:0;z-index:70;background:#0009;display:grid;place-items:center;padding:16px}.arM{width:min(720px,100%);max-height:90vh;overflow:auto;background:#140a24;border:1px solid #7c3aed66;border-radius:18px;padding:16px;color:#f3e8ff}.arM select{background:#ffffff14;color:#fff;border:1px solid #ffffff33;border-radius:8px;padding:4px}.arI{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff14}.arI small{display:block;color:#a78bfa;font-size:12px}.arI span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#ddd6fe;font-size:13px}.lh{position:sticky;top:0;z-index:2;padding:10px;background:#0b0612;border-bottom:1px solid #ffffff14;display:grid;gap:8px}.lh input{min-height:40px;border-radius:11px;border:1px solid #ffffff26;background:#ffffff0d;color:#fff;padding:0 12px;font:inherit}.fch{display:flex;gap:6px}.fch button{flex:1;min-height:36px;border:1px solid #ffffff26;border-radius:10px;background:transparent;color:#ddd6fe;font:700 13px system-ui;cursor:pointer}.fch .on2{background:#7c3aed;border-color:#7c3aed;color:#fff}.esp{display:block;font-style:normal;font-size:11px;font-weight:700;color:#fbbf24;margin-top:2px}.tx span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m .sol{margin-top:8px;padding:10px;border-radius:12px;background:#0000002e;display:grid;gap:8px}.m .sol label{display:grid;gap:4px;font-size:12px;font-weight:700}.m .sol input{min-height:40px;border-radius:10px;border:1px solid #ffffff44;padding:0 10px;font:700 16px system-ui;background:#fff;color:#111}.m .sol small{opacity:.8}
 
 *{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}
@@ -61,6 +64,7 @@ const b64u=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 function burb(m,c){const tg=tagDe(m.texto);let x=`<div class="m ${m.de==="tienda"?"t":"c"}">${esc(sinTag(m.texto))}`;
   if(tg&&tg.t==="sol"&&m.de==="cliente"){const hecho=c.l.some(z=>{const k=z.de==="tienda"&&tagDe(z.texto);return k&&k.t==="ok"&&+k.mid===+m.id});
     x+=`<div class="sol">${hecho?`<b>✅ Ya se agregó a su cuenta</b>`:tg.code?`<label>Monto a agregar<input type="number" inputmode="numeric" min="0" step="1" data-mon="${m.id}" value="${esc(MONTOS[m.id]!=null?MONTOS[m.id]:tg.p)}"></label><button type="button" class="btn p" data-agr="${m.id}">➕ Agregar a su cuenta</button>`:`<b>⚠️ Este cliente no tiene la cuenta ligada.</b><small>Lígela en Facturación → 🔗 Ligar cuentas registradas y pídale que lo vuelva a pedir.</small>`}</div>`}
+  if(tg&&tg.id&&m.de==="cliente")x+=`<button type="button" class="btn" data-pp="${m.id}" style="margin-top:8px;min-height:36px;background:#16a34a">📲 Pedirle al proveedor</button>`;
   return x+`<small>${esc(hora(m.creado))}</small></div>`}
 const CF=window.SUPA||{};const app=$("app");
 let sb=null,MS=[],ult=0,abierto=null,timer=0,primera=true;
@@ -126,12 +130,13 @@ function hilo(){
   if(!c){h.innerHTML=`<p class="vac">Escoja una conversación.</p>`;return}
   const ya=h.dataset.c===c.conv&&$("ms");
   if(!ya&&$("tx")&&h.dataset.c)BORR[h.dataset.c]=$("tx").value;
-  if(!ya){h.dataset.c=c.conv;h.innerHTML=`<div class="hh"><button class="btn atras" id="at">⬅</button><b>👤 Cliente · ${esc(c.nombre||"Sin nombre")}</b><button class="btn" id="bw" title="Registro en Word de esta conversación">📄 Word</button><button class="btn r" id="bo" title="Borrar conversación">🗑</button></div><div class="ms" id="ms"></div><div class="rq" id="rq">${RAP.map(t=>`<button type="button">${esc(t)}</button>`).join("")}</div><form class="rs" id="rs"><textarea id="tx" placeholder="Escriba su respuesta…" rows="1"></textarea><button class="btn p" aria-label="Enviar">➤</button></form>`;
+  if(!ya){h.dataset.c=c.conv;h.innerHTML=`<div class="hh"><button class="btn atras" id="at">⬅</button><b>👤 Cliente · ${esc(c.nombre||"Sin nombre")}</b><button class="btn" id="bpv" title="Pedirle el producto al proveedor">📲 Proveedor</button><button class="btn" id="bw" title="Registro en Word de esta conversación">📄 Word</button><button class="btn r" id="bo" title="Borrar conversación">🗑</button></div><div class="ms" id="ms"></div><div class="rq" id="rq">${RAP.map(t=>`<button type="button">${esc(t)}</button>`).join("")}</div><form class="rs" id="rs"><textarea id="tx" placeholder="Escriba su respuesta…" rows="1"></textarea><button class="btn p" aria-label="Enviar">➤</button></form>`;
     $("tx").value=BORR[c.conv]||"";$("tx").oninput=()=>{BORR[c.conv]=$("tx").value};
     $("at").onclick=()=>{abierto=null;pintar()};
     $("rq").onclick=e=>{const b=e.target.closest("button");if(b){$("tx").value=b.textContent;$("tx").focus()}};
     $("tx").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("rs").requestSubmit()}};
     $("rs").onsubmit=async e=>{e.preventDefault();const t=$("tx").value.trim();if(!t)return;$("tx").value="";BORR[c.conv]="";const r=await sb.from("chat_tienda").insert({conv:c.conv,nombre:"DALACELL",de:"tienda",texto:t.slice(0,1000)});if(r.error){alert("No se pudo enviar. Revise el internet.");$("tx").value=t;return}vacio=0;await traer()};
+    $("bpv").onclick=()=>{const cc=convs().find(x=>x.conv===c.conv);let ini={cli:cc&&cc.nombre};if(cc)for(let k=cc.l.length-1;k>=0;k--){const tg=tagDe(cc.l[k].texto);if(tg&&tg.id){ini.id=tg.id;ini.n=tg.n;break}}DLX_PEDIR_PROV(sb,ini)};
     $("bw").onclick=()=>{const cc=convs().find(x=>x.conv===c.conv);if(cc)ARCH.word([cc],"Chat "+(cc.nombre||"cliente"))};
     $("bo").onclick=async()=>{const cc=convs().find(x=>x.conv===c.conv);if(!cc)return;if(!confirm("¿Borrar esta conversación de la página?\nQueda guardada en 📦 Archivo (y la puede bajar en Word)."))return;await ARCH.archivar(cc,"borrada");abierto=null;pintar()};
   }
@@ -163,6 +168,7 @@ async function iniciar(){
 app.addEventListener("click",e=>{const it=e.target.closest(".it");if(it){abierto=it.dataset.c;pintar()}});
 document.getElementById("bArch").onclick=()=>ARCH.ver().catch(()=>alert("No se pudo abrir el archivo en este navegador."));
 document.getElementById("bWordT").onclick=()=>ARCH.word(convs(),"Chats DALACELL");
+app.addEventListener("click",e=>{const b=e.target.closest("[data-pp]");if(!b)return;const m=MS.find(z=>+z.id===+b.dataset.pp);const tg=m&&tagDe(m.texto);if(tg)DLX_PEDIR_PROV(sb,{id:tg.id,n:tg.n,cli:tg.cli||m.nombre})});
 app.addEventListener("input",e=>{const i=e.target.closest("[data-mon]");if(i)MONTOS[i.dataset.mon]=i.value});
 app.addEventListener("click",e=>{const b=e.target.closest("[data-agr]");if(!b)return;const m=MS.find(z=>+z.id===+b.dataset.agr);const tg=m&&tagDe(m.texto);if(!tg)return;
   const inp=document.querySelector(`[data-mon="${m.id}"]`),monto=Math.round(+(inp?inp.value:tg.p)||0);
@@ -184,5 +190,6 @@ if(!CF.url||!CF.key||!window.supabase){app.innerHTML=`<p class="vac">Falta conec
 else{sb=supabase.createClient(CF.url,CF.key,{auth:{persistSession:true}});iniciar()}
 }
 </script>
+<script src="cli-avisos.js?v=2" defer></script>
 </body>
 </html>

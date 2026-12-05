@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Proveedores · DALACELL</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a0b2e">
+<link rel="icon" type="image/png" href="favicon-v2-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
+<script src="supabase-config.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#0b0612;color:#f3e8ff;font-family:system-ui,-apple-system,Roboto,sans-serif}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px max(14px,env(safe-area-inset-right,0px)) 12px max(14px,env(safe-area-inset-left,0px));background:linear-gradient(90deg,#5b21b6,#2a1150);box-shadow:0 6px 20px -10px #000}
+.top img{width:40px;height:40px;border-radius:11px}
+.top h1{margin:0;font-size:18px;flex:1;line-height:1.15}.top small{display:block;font-size:12px;font-weight:600;color:#ddd6fe}
+.btn{min-height:42px;padding:8px 14px;border:0;border-radius:12px;background:#ffffff1f;color:#fff;font:800 14px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn.p{background:linear-gradient(135deg,#7c3aed,#ff5a36)}.btn.v{background:#16a34a}.btn.r{background:#dc262633;color:#fecaca}.btn.a{background:#f59e0b;color:#1c1300}
+main{max-width:760px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom,0px))}
+.log{max-width:380px;margin:40px auto;padding:22px;border-radius:20px;background:#160a28;border:1px solid #a855f777;display:grid;gap:12px;text-align:center}
+.log img{width:84px;height:84px;margin:0 auto;border-radius:22px}
+.log input{min-height:50px;border-radius:14px;border:1px solid #ffffff33;background:#ffffff0d;color:#fff;padding:0 14px;font:800 20px system-ui;text-align:center;letter-spacing:2px;text-transform:uppercase}
+.err{color:#fca5a5;margin:0;font-weight:700}.nota{color:#c4b5fd;font-size:14px;margin:0}
+.fch{display:flex;gap:8px;margin:4px 0 14px}.fch button{flex:1;min-height:42px;border:1px solid #ffffff26;border-radius:12px;background:transparent;color:#ddd6fe;font:800 14px system-ui;cursor:pointer}.fch .on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.card{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:12px;margin:0 0 12px;border-radius:18px;background:#160a28;border:1px solid #ffffff1a}
+.card.nuevo{border-color:#f59e0b;box-shadow:0 0 0 1px #f59e0b55}
+.card img,.card .sin{width:104px;height:104px;border-radius:14px;object-fit:cover;background:#fff;display:grid;place-items:center;font-size:40px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0 0 4px;font-size:14px;color:#ddd6fe}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font:800 12px system-ui;margin:2px 0 6px}
+.e-nuevo{background:#f59e0b;color:#1c1300}.e-lo_tengo{background:#16a34a;color:#fff}.e-no_tengo{background:#dc2626;color:#fff}.e-listo{background:#2563eb;color:#fff}
+.acc{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.acc .btn{flex:1;min-width:130px}
+.res{grid-column:1/-1;display:grid;gap:8px;padding:12px;border-radius:14px;background:#ffffff0d}
+.res label{display:grid;gap:4px;font-weight:700;font-size:13px}.res input,.res textarea{min-height:44px;border-radius:12px;border:1px solid #ffffff33;background:#0b0612;color:#fff;padding:8px 12px;font:inherit;color-scheme:dark}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vac{text-align:center;color:#a78bfa;padding:40px 10px}
+.pie{text-align:center;font-size:12px;color:#7B8594;padding:18px}
+@media(max-width:420px){.card{grid-template-columns:84px 1fr}.card img,.card .sin{width:84px;height:84px}}
+</style>
+</head>
+<body>
+<div class="top"><img src="icono-v2-192.png" alt=""><h1 id="tt">DALACELL Proveedores<small id="st">Pedidos de la tienda</small></h1><a class="btn" href="catalogo.html">🛍️ Tienda</a><button type="button" class="btn" id="out" hidden>Salir</button></div>
+<main id="app"></main>
+<p class="pie">© 2026 DALACELL. Todos los derechos reservados. · <a href="aviso-legal.html" style="color:#a78bfa">Aviso legal</a></p>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},app=$("app"),S=window.SUPA||{},K="dlx-prov-codigo",COD="",NOM="",L=[],FIL="pend",timer=0,antes=-1,abierto=null;
+var esc=function(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var EST={nuevo:"🆕 Nuevo pedido",lo_tengo:"✅ Lo tengo",no_tengo:"❌ No lo tengo",listo:"📦 Listo para recoger"};
+function rpc(fn,b){return fetch(S.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:S.key,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error(t||r.status)});return r.status===204?null:r.json()})}
+function fh(s){try{return new Date(s).toLocaleString("es-CR",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}catch(_){return s}}
+function sonar(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var c=new A(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=740;g.gain.setValueAtTime(.18,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.5);o.start();o.stop(c.currentTime+.5)}catch(_){}}
+function login(msg){$("out").hidden=true;$("st").textContent="Pedidos de la tienda";
+  app.innerHTML='<form class="log" id="lf"><img src="icono-v2-192.png" alt=""><b style="font-size:19px">Entrar como proveedor</b><p class="nota">Escriba el código que le dio DALACELL.</p><input id="lc" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO" aria-label="Código de proveedor"><p class="err" id="le" '+(msg?"":"hidden")+'>'+esc(msg||"")+'</p><button class="btn p" style="min-height:50px;font-size:17px">Entrar</button><p class="nota">¿No tiene código? Pídaselo a DALACELL.</p></form>';
+  $("lf").onsubmit=function(e){e.preventDefault();entrar($("lc").value)}}
+function entrar(c){c=String(c||"").trim().toUpperCase().replace(/[^A-Z0-9-]/g,"");if(c.length<8)return login("El código está incompleto.");
+  app.innerHTML='<p class="vac">Entrando…</p>';
+  rpc("prov_entrar",{p_codigo:c}).then(function(n){if(!n){try{localStorage.removeItem(K)}catch(_){}return login("Ese código no sirve o está desactivado.")}
+    COD=c;NOM=n;try{localStorage.setItem(K,c)}catch(_){}$("tt").firstChild.nodeValue="Hola, "+n+" ";$("out").hidden=false;traer(true)})
+   .catch(function(){login("No se pudo conectar. Revise el internet.")})}
+function traer(prim){return rpc("prov_pedidos",{p_codigo:COD}).then(function(l){L=l||[];var nv=L.filter(function(x){return x.estado==="nuevo"}).length;
+    if(!prim&&antes>=0&&nv>antes){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(_){}sonar();try{if(window.Notification&&Notification.permission==="granted")new Notification("🆕 Pedido nuevo de DALACELL",{body:(L[0]||{}).producto||"",icon:"icono-v2-192.png",tag:"dlx-prov"})}catch(_){}}
+    antes=nv;document.title=(nv?"("+nv+") ":"")+"Proveedores · DALACELL";pintar()}).catch(function(){$("st").textContent="Sin conexión · reintentando…"}).then(ciclo)}
+function ciclo(){clearTimeout(timer);timer=setTimeout(function(){if(!document.hidden&&COD)traer()},document.hidden?120000:30000)}
+function pintar(){var pend=L.filter(function(x){return x.estado==="nuevo"||x.estado==="lo_tengo"});var V=FIL==="pend"?pend:L;
+  $("st").textContent=pend.length?pend.length+" pedido"+(pend.length===1?"":"s")+" por atender":"Al día ✅";
+  app.innerHTML='<div class="fch"><button type="button" data-f="pend" class="'+(FIL==="pend"?"on":"")+'">⏳ Por atender ('+pend.length+')</button><button type="button" data-f="todos" class="'+(FIL==="todos"?"on":"")+'">Todos ('+L.length+')</button></div>'+
+   (V.length?V.map(function(x){var img=x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy">':'<div class="sin">📦</div>';
+     var acc=x.estado==="nuevo"?'<div class="acc"><button type="button" class="btn v" data-si="'+x.id+'">✅ Lo tengo</button><button type="button" class="btn r" data-no="'+x.id+'">❌ No lo tengo</button></div>':
+       x.estado==="lo_tengo"?'<div class="acc"><button type="button" class="btn a" data-listo="'+x.id+'">📦 Ya está listo</button><button type="button" class="btn" data-si="'+x.id+'">🗓️ Cambiar día</button></div>':"";
+     return'<div class="card '+(x.estado==="nuevo"?"nuevo":"")+'" id="p'+x.id+'">'+img+'<div><span class="chip e-'+esc(x.estado)+'">'+(EST[x.estado]||esc(x.estado))+'</span><h3>'+esc(x.producto)+'</h3><p>Cantidad: <b>'+esc(x.cantidad)+'</b></p>'+(x.nota?'<p>📝 '+esc(x.nota)+'</p>':"")+
+       (x.listo_para?'<p>🗓️ Listo: <b>'+esc(fh(x.listo_para))+'</b></p>':"")+(x.respuesta?'<p>💬 '+esc(x.respuesta)+'</p>':"")+'<p style="color:#a78bfa;font-size:12px">Pedido: '+esc(fh(x.creado))+'</p></div>'+acc+(abierto===x.id?form(x):"")+'</div>'}).join(""):'<p class="vac">'+(FIL==="pend"?"✅ No tiene pedidos por atender.":"Todavía no hay pedidos.")+'</p>');
+  app.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){FIL=b.dataset.f;pintar()}});
+  app.querySelectorAll("[data-si]").forEach(function(b){b.onclick=function(){abierto=+b.dataset.si;pintar();var f=$("f"+abierto);if(f)f.scrollIntoView({behavior:"smooth",block:"center"})}});
+  app.querySelectorAll("[data-no]").forEach(function(b){b.onclick=function(){var r=prompt("¿Quiere dejarle un comentario? (opcional)","");if(r===null)return;responder(+b.dataset.no,"no_tengo",null,r)}});
+  app.querySelectorAll("[data-listo]").forEach(function(b){b.onclick=function(){var x=L.find(function(y){return y.id===+b.dataset.listo});responder(x.id,"listo",x.listo_para||new Date().toISOString(),x.respuesta||"")}});
+  var f=abierto&&$("f"+abierto);if(f){f.onsubmit=function(e){e.preventDefault();var d=$("fd").value,h=$("fh").value||"09:00";if(!d){alert("Escoja el día en que está listo.");return}
+    responder(abierto,"lo_tengo",new Date(d+"T"+h+":00").toISOString(),$("fr").value.trim())};$("fx").onclick=function(){abierto=null;pintar()}}}
+function form(x){var hoy=new Date(),d=x.listo_para?new Date(x.listo_para):hoy,dd=function(n){return String(n).padStart(2,"0")};
+  return'<form class="res" id="f'+x.id+'"><b>✅ ¿Qué día y a qué hora está listo?</b><div class="row2"><label>Día<input id="fd" type="date" value="'+d.getFullYear()+"-"+dd(d.getMonth()+1)+"-"+dd(d.getDate())+'" min="'+hoy.getFullYear()+"-"+dd(hoy.getMonth()+1)+"-"+dd(hoy.getDate())+'"></label><label>Hora<input id="fh" type="time" value="'+(x.listo_para?dd(d.getHours())+":"+dd(d.getMinutes()):"14:00")+'"></label></div><label>Comentario (opcional)<textarea id="fr" rows="2" maxlength="500" placeholder="Ej.: lo tengo en celeste y negro">'+esc(x.respuesta||"")+'</textarea></label><div class="acc"><button type="button" class="btn" id="fx">Cancelar</button><button class="btn v">📤 Enviar a DALACELL</button></div></form>'}
+function responder(id,est,listo,resp){rpc("prov_responder",{p_codigo:COD,p_id:id,p_estado:est,p_listo:listo,p_resp:resp||""}).then(function(){abierto=null;try{navigator.vibrate&&navigator.vibrate(60)}catch(_){}return traer()}).catch(function(){alert("No se pudo enviar. Revise el internet e intente otra vez.")})}
+$("out").onclick=function(){try{localStorage.removeItem(K)}catch(_){}COD="";clearTimeout(timer);login()};
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&COD)traer()});
+if(window.Notification&&Notification.permission==="default")document.addEventListener("click",function p(){document.removeEventListener("click",p,true);try{Notification.requestPermission()}catch(_){}},true);
+var h=decodeURIComponent(location.hash.slice(1));if(h){history.replaceState(null,"",location.pathname)}var g="";try{g=localStorage.getItem(K)||""}catch(_){}
+if(!S.url)app.innerHTML='<p class="vac">Falta la conexión con la tienda.</p>';else if(h||g)entrar(h||g);else login();
+})();
+</script>
+</body>
+</html>
