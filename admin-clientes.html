@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="101";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="102";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2006,7 +2006,7 @@ function prForm(p){
     const cuo=Math.round(tot/d.cu),f=[];for(let i=1;i<=d.cu;i++)f.push(prFecha(d.ini,d.mod,i));
     $("pfPrev").innerHTML=`Total a pagar <b>${money(tot)}</b> · ${d.cu} cuota${d.cu===1?"":"s"} ${d.mod==="Diario"?"diarias":d.mod.toLowerCase()+"es"} de <b>${money(cuo)}</b><br>Primer pago <b>${fLarga(f[0])}</b> · último pago <b>${fLarga(f[f.length-1])}</b>
     <div class="pscroll" style="max-height:22vh;margin-top:6px"><table class="ptbl"><tbody>${f.map((x,i)=>`<tr><td>${i+1}</td><td>${fLarga(x)}</td><td class="n">${money(i===d.cu-1?tot-cuo*(d.cu-1):cuo)}</td></tr>`).join("")}</tbody></table></div>`};
-  $("prF").oninput=e=>{if(e.target.id==="pfPct"){const pc=+$("pfPct").value||0;$("pfIn").value=pc?Math.round(prNum($("pfP").value)*pc/100):""}if(e.target.id==="pfP"&&$("pfPct").value){$("pfIn").value=Math.round(prNum($("pfP").value)*(+$("pfPct").value||0)/100)}prev()};
+  $("prF").oninput=e=>{if(e.target.id==="pfIn"){$("pfPct").value=""}if(e.target.id==="pfPct"){const pc=+$("pfPct").value||0;$("pfIn").value=pc?Math.round(prNum($("pfP").value)*pc/100):""}if(e.target.id==="pfP"&&$("pfPct").value){$("pfIn").value=Math.round(prNum($("pfP").value)*(+$("pfPct").value||0)/100)}prev()};
   $("pfM").onchange=prev;prev();
   $("prF").onsubmit=e=>{e.preventDefault();const d=v(),er=m=>{$("pfErr").textContent=m;$("pfErr").hidden=!m};
     if(!d.n)return er("Escribe el nombre del cliente.");if(!(d.pr+d.in))return er("Escribe el monto prestado.");if(!d.ini)return er("Elige la fecha del préstamo.");
@@ -2070,7 +2070,7 @@ function qaPrev(){const d=qa(),tot=d.pr+d.in;if(!tot||!d.ini){$("qaPrev").innerH
   const cuo=Math.round(tot/d.cu),f=[];for(let i=1;i<=d.cu;i++)f.push(prFecha(d.ini,d.mod,i));
   const pag=d.sal!=null?Math.max(0,tot-d.sal):0;
   $("qaPrev").innerHTML=`Prestado <b>${money(d.pr)}</b> + interés <b>${money(d.in)}</b>${d.pr&&d.in?` (${Math.round(d.in/d.pr*1000)/10}%)`:""} = Total <b>${money(tot)}</b><br>${d.cu} cuota${d.cu===1?"":"s"} ${d.mod==="Diario"?"diarias":d.mod.toLowerCase()+"es"} de <b>${money(cuo)}</b> · del <b>${fLarga(f[0])}</b> al <b>${fLarga(f[f.length-1])}</b>${d.sal!=null?`<br>Ya pagó <b>${money(pag)}</b> · debe <b>${money(Math.min(d.sal,tot))}</b>`:""}`}
-$("prAdd").oninput=e=>{if(e.target.id==="qaPc"||(e.target.id==="qaP"&&$("qaPc").value)){const pc=+$("qaPc").value||0;$("qaI").value=pc?Math.round(prNum($("qaP").value)*pc/100):""}qaPrev()};
+$("prAdd").oninput=e=>{if(e.target.id==="qaI"){$("qaPc").value=""}if(e.target.id==="qaPc"||(e.target.id==="qaP"&&$("qaPc").value)){const pc=+$("qaPc").value||0;$("qaI").value=pc?Math.round(prNum($("qaP").value)*pc/100):""}qaPrev()};
 $("qaM").onchange=qaPrev;
 $("qaN").onchange=()=>{const c=cliDe($("qaN").value);if(c&&c.tel&&!$("qaT").value)$("qaT").value=c.tel;try{qaYa()}catch(_){}};
 // ---- Editar un préstamo en este mismo formulario (se ve todo: monto, interés, total, cuotas) ----
