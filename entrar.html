@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="entrar.html",V="24";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="entrar.html",V="25";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Entrar · DALACELL</title>
 <link rel="icon" type="image/png" href="favicon-48.png"><meta name="theme-color" content="#3B0F8C"><link rel="manifest" href="manifest.webmanifest">
@@ -113,12 +113,12 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
 <form class="box" id="fR" hidden autocomplete="off">
   <div class="logo"><b>D</b><span>DALACELL<small>ADMINISTRACIÓN</small></span></div>
   <h1>🆘 Olvidé mi contraseña</h1>
-  <p class="sub">Escriba el <b>código de rescate</b> que se mandó a su WhatsApp (XXXX-XXXX-XXXX).</p>
+  <p class="sub">Escriba el <b>código de rescate</b> que le llegó a su WhatsApp y a sus correos (XXXX-XXXX-XXXX).</p>
   <input type="text" id="c" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.06em">
   <p class="err" id="re" hidden></p>
   <div class="ok" id="ro" hidden></div>
   <button class="btn" id="rb">Recuperar</button>
-  <p class="sub" id="sinR" hidden>Todavía no hay código de rescate. Créelo en Clientes → 🔑 Contraseña → 🆘 Crear mi código de rescate.</p>
+  <p class="sub" id="sinR" hidden>Todavía no hay código de rescate. Créelo en 🔐 Claves → 🆘 Código de rescate.</p>
   <button type="button" class="link" id="vol">← Volver</button>
 </form>
 
@@ -156,8 +156,8 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     var R=PUB&&PUB.resc;if(!R){$("sinR").hidden=false;return}
     var code=$("c").value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length!==12){$("re").textContent="El código tiene 12 letras y números.";$("re").hidden=false;return}
     $("rb").disabled=true;$("rb").textContent="Revisando…";
-    try{var r=await dec(await pb("dalacell-rescate:"+code,R.s),R.w1);var p=(await dec(unb64(r.r),R.w2)).p;recuperada=p;
-      $("ro").innerHTML="✅ Su contraseña es:<b>"+p.replace(/[&<>]/g,"")+"</b><small>Anótela. Si quiere otra, cámbiela en Clientes → 🔑 Contraseña.</small>";$("ro").hidden=false;$("rb").textContent="Entrar ahora"}
+    try{var r=await dec(await pb("dalacell-rescate:"+code,R.s),R.w1);var p=(await dec(unb64(r.r),R.w2)).p;recuperada=p;try{sessionStorage.setItem("dalacell-resc-usado","1");localStorage.setItem("dalacell-resc-usado","1")}catch(_){}
+      $("ro").innerHTML="✅ Su contraseña es:<b>"+p.replace(/[&<>]/g,"")+"</b><small>Anótela. Este código de rescate ya no sirve otra vez: al entrar se crea uno nuevo y le llega a su WhatsApp y correos.</small>";$("ro").hidden=false;$("rb").textContent="Entrar ahora"}
     catch(_){$("re").textContent="El código de rescate no es correcto.";$("re").hidden=false;$("rb").textContent="Recuperar"}
     $("rb").disabled=false};
   setTimeout(function(){$("p").focus()},60);
