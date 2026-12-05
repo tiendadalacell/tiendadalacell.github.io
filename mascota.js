@@ -53,7 +53,7 @@
     ".dlxM .gb .wa{background:#1FAF5A;color:#fff}.dlxM .gb .no{background:#ffffff1a;color:#e9d5ff}",
     ".dlxM .gb .x{position:absolute;top:2px;right:4px;min-height:0;width:26px;height:26px;padding:0;justify-content:center;background:none;color:#c4b5fd;font-size:16px}",
     ".dlxM .ch{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(" + (enCatalogo ? "220px" : "142px") + " + env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 20px));max-height:min(460px,calc(100vh - 260px));display:none;flex-direction:column;border-radius:18px;background:#120822;border:1px solid #a855f7aa;box-shadow:0 20px 50px -12px #000e,0 0 24px -8px #a855f7;pointer-events:auto;overflow:hidden;color:#f3e8ff}",
-    ".dlxM.chat .ch{display:flex;animation:dlxMc .3s ease}.dlxM.chat .gb{display:none!important}",
+    ".dlxM.chat .ch{display:flex;animation:dlxMc .3s ease}.dlxM.chat .gb{display:none!important}.dlxM.chat>:not(.ch),.dlxM.chat>:not(.ch) *{animation-play-state:paused!important}",
     "@keyframes dlxMc{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}",
     ".dlxM .chh{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(135deg,#7c3aed,#ff5a36);color:#fff;font:800 14px system-ui}",
     ".dlxM .chh small{display:block;font-weight:500;font-size:11px;opacity:.9}",
@@ -223,16 +223,21 @@
     try { h.textContent = (d.de === "tienda" ? "DALACELL · " : "") + new Date(d.creado).toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit" }); } catch (_) {}
     el.appendChild(h); vCont.appendChild(el); vCont.scrollTop = vCont.scrollHeight;
   }
+  var vEnCurso = null, vVacio = 0;
   function vLeer(){
     if (!vConv) return Promise.resolve();
-    return rpc("chat_leer", { p_conv: vConv, p_desde: vUlt }).then(function(l){
+    if (vEnCurso) return vEnCurso;
+    vEnCurso = rpc("chat_leer", { p_conv: vConv, p_desde: vUlt }).then(function(l){ vVacio = (l && l.length) ? 0 : Math.min(vVacio + 1, 6); return l; });
+    vEnCurso.then(function(){ vEnCurso = null; }, function(){ vEnCurso = null; vVacio = Math.min(vVacio + 1, 6); });
+    return vEnCurso.then(function(l){
       (l || []).forEach(function(d){ vUlt = Math.max(vUlt, +d.id); vBurbuja(d); if (d.de === "tienda" && !(VIVO && chAbierto)) vNuevos++; });
       if ((l || []).some(function(d){ return d.de === "tienda"; })) { m.classList.add("habla"); setTimeout(function(){ m.classList.remove("habla"); }, 1500); if (!(VIVO && chAbierto)) { saluda(); dice("💬 <b>La tienda le respondió.</b> Tóqueme para verlo.", '<button type="button" class="wa" data-vivo>Ver respuesta</button>', 12000); } }
       marcarBadge();
     }).catch(function(){});
   }
   function marcarBadge(){ var b = m.querySelector(".bdg"); if (b) { b.hidden = !vNuevos; b.textContent = vNuevos; } }
-  function vPoll(){ clearTimeout(vTimer); vTimer = setTimeout(function(){ if (!document.hidden) vLeer(); vPoll(); }, (VIVO && chAbierto) ? 4000 : 20000); }
+  function vPoll(){ clearTimeout(vTimer); var base = (VIVO && chAbierto) ? 4000 : 25000; vTimer = setTimeout(function(){ if (!document.hidden && vConv) vLeer(); vPoll(); }, base + vVacio * ((VIVO && chAbierto) ? 2000 : 10000)); }
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden && vConv) { vVacio = 0; vLeer(); } });
   function modoVivo(on){
     VIVO = on; m.classList.toggle("vivo", on);
     m.querySelector(".chh .su").textContent = on ? "Le responde una persona de la tienda" : "Respondo al instante";
@@ -243,18 +248,22 @@
       vNuevos = 0; marcarBadge();
       cargarSupa().then(function(){
         if (!supa()) { vCont.innerHTML = '<div class="bo">Ahora mismo no puedo conectar con la tienda. Escríbanos por WhatsApp.<br>' + btnWA("Hola DALACELL, tengo una consulta.") + "</div>"; return; }
-        if (!vCont.children.length) { var d = document.createElement("div"); d.className = "bo"; d.innerHTML = "👋 Aquí habla directo con <b>DALACELL</b>. " + (estado().abierto ? "Le respondemos en unos minutos." : "Ahora estamos cerrados; le respondemos apenas abramos.") + (vNombre ? "" : "<br>¿Cuál es su nombre?"); vCont.appendChild(d); vUlt = 0; vLeer(); }
+        if (!vCont.children.length) { var d = document.createElement("div"); d.className = "bo"; d.innerHTML = "👋 Aquí habla directo con <b>DALACELL</b>. " + (estado().abierto ? "Le respondemos en unos minutos." : "Ahora estamos cerrados; le respondemos apenas abramos.") + (vNombre ? "<br><small>¿No es " + vNombre.split(" ")[0] + "? <a href=\"#\" class=\"ct dlxNueva\">Empezar otra conversación</a></small>" : "<br>¿Cuál es su nombre?"); vCont.appendChild(d); var nv = d.querySelector(".dlxNueva"); if (nv) nv.onclick = function(e){ e.preventDefault(); try { localStorage.removeItem("dlx-chat-conv"); localStorage.removeItem("dlx-chat-nombre"); } catch (_) {} vConv = ""; vNombre = ""; vUlt = 0; vCont.innerHTML = ""; modoVivo(true); }; vUlt = 0; vLeer(); }
       });
       vPoll();
     }
   }
+  function cliCuenta(){ try { var c = JSON.parse(localStorage.getItem("dlx-cliente") || "null"); if (c && c.n) return c.n + (c.t ? " · " + String(c.t).replace(/\D/g, "").slice(-8).replace(/^(\d{4})/, "$1-") : ""); } catch (_) {} return ""; }
+  if (!vNombre && cliCuenta()) vNombre = cliCuenta();
   function vEnviar(txt){
     txt = String(txt || "").trim(); if (!txt) return;
+    if (!vNombre && cliCuenta()) vNombre = cliCuenta();
+    if (!vNombre && (/^(hola|holi|buenas?|buenos|buen d[ií]a|hey|hi|ok|okey|s[ií]|no|gracias|pura vida|saludos)[\s!.,¡¿?]*$/i.test(txt) || txt.length < 2 || /\d{5,}/.test(txt))) { chInp.value = ""; var q = document.createElement("div"); q.className = "bo"; q.textContent = "¡Hola! 😊 Antes de pasarle con la tienda, ¿me dice su nombre?"; vCont.appendChild(q); vCont.scrollTop = vCont.scrollHeight; return; }
     if (!vNombre) { vNombre = txt.slice(0, 60); try { localStorage.setItem("dlx-chat-nombre", vNombre); } catch (_) {} chInp.value = ""; chInp.placeholder = "Escriba su mensaje a la tienda…"; var d = document.createElement("div"); d.className = "bo"; d.textContent = "¡Mucho gusto, " + vNombre + "! Escriba su consulta y se la paso a la tienda."; vCont.appendChild(d); return; }
     if (!vConv) { vConv = nuevoConv(); try { localStorage.setItem("dlx-chat-conv", vConv); } catch (_) {} }
     chInp.value = ""; var b = chInp.nextElementSibling; b.disabled = true;
     rpc("chat_enviar", { p_conv: vConv, p_nombre: vNombre, p_texto: txt.slice(0, 1000) })
-      .then(function(){ return vLeer(); })
+      .then(function(){ vVacio = 0; vPoll(); return vLeer(); })
       .catch(function(){ var d = document.createElement("div"); d.className = "bo"; d.innerHTML = "No se pudo enviar 😕. Pruebe otra vez o escríbanos por WhatsApp.<br>" + btnWA("Hola DALACELL, " + txt); vCont.appendChild(d); })
       .then(function(){ b.disabled = false; });
   }
