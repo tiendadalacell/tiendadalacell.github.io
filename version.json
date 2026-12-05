@@ -1,20 +1,20 @@
 {
- "v": "2026-12-05T04:08:54.072Z",
- "notas": "Cambiar cuenta y ver colaboradores",
+ "v": "2026-12-05T04:14:59.507Z",
+ "notas": "Animación de entrada",
  "paginas": {
-  "acceder.html": "19",
-  "admin-clientes.html": "71",
-  "admin.html": "40",
-  "app.html": "26",
-  "aprobar.html": "4",
-  "catalogo.html": "18",
-  "colaborador.html": "14",
-  "cuenta.html": "12",
-  "entrar.html": "20",
-  "index.html": "20",
-  "panel.html": "28",
-  "pedido.html": "9",
-  "equipo.html": "3",
-  "factura.html": "1"
+  "acceder.html": "20",
+  "admin-clientes.html": "72",
+  "admin.html": "41",
+  "app.html": "27",
+  "aprobar.html": "5",
+  "catalogo.html": "19",
+  "colaborador.html": "15",
+  "cuenta.html": "13",
+  "entrar.html": "21",
+  "index.html": "21",
+  "panel.html": "29",
+  "pedido.html": "10",
+  "equipo.html": "4",
+  "factura.html": "2"
  }
 }
