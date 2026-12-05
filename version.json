@@ -1,11 +1,11 @@
 {
- "v": "2026-12-05T05:57:48.511Z",
- "notas": "Salir abajo del menú, sin tapar el logo",
+ "v": "2026-12-05T06:01:44.979Z",
+ "notas": "App propia sin barra de dirección",
  "paginas": {
   "acceder.html": "33",
   "admin-clientes.html": "90",
   "admin.html": "53",
-  "app.html": "43",
+  "app.html": "44",
   "aprobar.html": "18",
   "catalogo.html": "34",
   "colaborador.html": "29",

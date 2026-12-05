@@ -1,0 +1,325 @@
+package com.dalacell.app;
+
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.app.DownloadManager;
+import android.content.ActivityNotFoundException;
+import android.content.ContentValues;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Environment;
+import android.os.Message;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
+import android.provider.MediaStore;
+import android.util.Base64;
+import android.view.View;
+import android.view.ViewGroup;
+import android.webkit.CookieManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.URLUtil;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.widget.Toast;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * DALACELL — muestra el programa web a pantalla completa, sin barra de dirección.
+ * © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados.
+ */
+public class Principal extends Activity {
+    private static final String SITIO = "tiendadalacell.github.io";
+    private static final int ELEGIR_ARCHIVO = 41;
+
+    private FrameLayout raiz;
+    private WebView web;
+    private final List<WebView> ventanas = new ArrayList<>();
+    private ValueCallback<Uri[]> esperaArchivo;
+
+    /** Código que se mete en cada página: descargas de archivos e impresión. */
+    private static final String JS =
+        "(function(){if(window.__dlx)return;window.__dlx=1;" +
+        "var rv=URL.revokeObjectURL;URL.revokeObjectURL=function(u){setTimeout(function(){rv.call(URL,u)},120000)};" +
+        "function env(h,n){fetch(h).then(function(r){return r.blob()}).then(function(b){var fr=new FileReader();" +
+        "fr.onload=function(){DalacellApp.guardar(fr.result,n||'archivo',b.type||'')};fr.readAsDataURL(b)})" +
+        ".catch(function(){DalacellApp.aviso('No se pudo descargar el archivo')})}" +
+        "function es(a){return a&&a.hasAttribute&&a.hasAttribute('download')&&/^(blob:|data:)/.test(a.href)}" +
+        "document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a'):null;" +
+        "if(es(a)){e.preventDefault();e.stopPropagation();env(a.href,a.getAttribute('download'))}},true);" +
+        "var oc=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){" +
+        "if(es(this)){env(this.href,this.getAttribute('download'));return}return oc.apply(this,arguments)};" +
+        "window.print=function(){DalacellApp.imprimir()};" +
+        "var wo=window.open;window.open=function(){var w=wo.apply(window,arguments);" +
+        "if(w){var f=function(){try{w.print=function(){DalacellApp.imprimir()}}catch(_){}};f();[0,60,150,250,600,1200].forEach(function(t){setTimeout(f,t)})}return w};})();";
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private WebView nuevaWeb() {
+        WebView w = new WebView(this);
+        w.setBackgroundColor(Color.parseColor("#07040D"));
+        WebSettings s = w.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setSupportMultipleWindows(true);
+        s.setJavaScriptCanOpenWindowsAutomatically(true);
+        s.setAllowFileAccess(false);
+        s.setUserAgentString(s.getUserAgentString() + " DalacellApp/1");
+        CookieManager.getInstance().setAcceptCookie(true);
+        if (Build.VERSION.SDK_INT >= 21) CookieManager.getInstance().setAcceptThirdPartyCookies(w, true);
+        w.addJavascriptInterface(new Puente(w), "DalacellApp");
+        w.setWebViewClient(new Cliente());
+        w.setWebChromeClient(new Cromo());
+        w.setDownloadListener((url, ua, disp, mime, largo) -> {
+            if (url.startsWith("blob:") || url.startsWith("data:")) {
+                String n = URLUtil.guessFileName(url, disp, mime);
+                w.evaluateJavascript("fetch('" + url.replace("'", "\\'") + "').then(function(r){return r.blob()}).then(function(b){var fr=new FileReader();fr.onload=function(){DalacellApp.guardar(fr.result,'" + n.replace("'", "") + "',b.type||'')};fr.readAsDataURL(b)})", null);
+            } else {
+                try {
+                    DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url));
+                    String n = URLUtil.guessFileName(url, disp, mime);
+                    r.setMimeType(mime);
+                    r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                    r.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, n);
+                    ((DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE)).enqueue(r);
+                    aviso("Descargando " + n);
+                } catch (Exception e) { abrirFuera(url); }
+            }
+        });
+        return w;
+    }
+
+    @Override
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        raiz = new FrameLayout(this);
+        raiz.setBackgroundColor(Color.parseColor("#07040D"));
+        web = nuevaWeb();
+        raiz.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        setContentView(raiz);
+        if (b != null) web.restoreState(b);
+        else web.loadUrl(getString(R.string.launch_url));
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle b) {
+        super.onSaveInstanceState(b);
+        web.saveState(b);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (!ventanas.isEmpty()) { cerrarVentana(ventanas.get(ventanas.size() - 1)); return; }
+        if (web.canGoBack()) { web.goBack(); return; }
+        super.onBackPressed();
+    }
+
+    @Override
+    protected void onPause() { super.onPause(); CookieManager.getInstance().flush(); }
+
+    private void cerrarVentana(WebView w) {
+        ventanas.remove(w);
+        raiz.removeView(w);
+        w.destroy();
+    }
+
+    private boolean esNuestro(Uri u) {
+        String sc = u.getScheme();
+        return ("https".equals(sc) || "http".equals(sc)) && SITIO.equalsIgnoreCase(u.getHost());
+    }
+
+    private boolean esWeb(Uri u) {
+        String sc = u.getScheme();
+        return "about".equals(sc) || "blob".equals(sc) || "data".equals(sc) || "javascript".equals(sc);
+    }
+
+    private void abrirFuera(String url) {
+        try {
+            Intent i;
+            if (url.startsWith("intent:")) {
+                i = Intent.parseUri(url, Intent.URI_INTENT_SCHEME);
+                i.addCategory(Intent.CATEGORY_BROWSABLE);
+                i.setComponent(null);
+                try { startActivity(i); return; }
+                catch (ActivityNotFoundException e) {
+                    String f = i.getStringExtra("browser_fallback_url");
+                    if (f != null) { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(f))); return; }
+                    String p = i.getPackage();
+                    if (p != null) startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + p)));
+                    return;
+                }
+            }
+            i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            startActivity(i);
+        } catch (Exception e) {
+            aviso("No hay una aplicación para abrir esto");
+        }
+    }
+
+    private void aviso(String t) { Toast.makeText(this, t, Toast.LENGTH_LONG).show(); }
+
+    private class Cliente extends WebViewClient {
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+            return decidir(v, r.getUrl());
+        }
+
+        @SuppressWarnings("deprecation")
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView v, String url) {
+            return decidir(v, Uri.parse(url));
+        }
+
+        private boolean decidir(WebView v, Uri u) {
+            if (esNuestro(u) || esWeb(u)) return false;
+            abrirFuera(u.toString());
+            // Si era una ventana nueva que solo iba para afuera (WhatsApp, correo…), se cierra sola.
+            if (v != web && ventanas.contains(v)) {
+                String actual = v.getUrl();
+                if (actual == null || actual.startsWith("about:")) cerrarVentana(v);
+            }
+            return true;
+        }
+
+        @Override
+        public void onPageFinished(WebView v, String url) {
+            v.evaluateJavascript(JS, null);
+        }
+    }
+
+    private class Cromo extends WebChromeClient {
+        @Override
+        public void onProgressChanged(WebView v, int p) {
+            if (p > 30) v.evaluateJavascript(JS, null);
+        }
+
+        @Override
+        public boolean onCreateWindow(WebView v, boolean dialogo, boolean gesto, Message msg) {
+            WebView w = nuevaWeb();
+            ventanas.add(w);
+            raiz.addView(w, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            WebView.WebViewTransport t = (WebView.WebViewTransport) msg.obj;
+            t.setWebView(w);
+            msg.sendToTarget();
+            return true;
+        }
+
+        @Override
+        public void onCloseWindow(WebView w) {
+            if (w == web) return;
+            if (ventanas.contains(w)) cerrarVentana(w);
+        }
+
+        @Override
+        public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+            if (esperaArchivo != null) esperaArchivo.onReceiveValue(null);
+            esperaArchivo = cb;
+            boolean soloFotos = true;
+            for (String a : p.getAcceptTypes()) {
+                if (a == null || a.isEmpty()) continue;
+                if (!a.startsWith("image/")) soloFotos = false;
+            }
+            boolean vacio = true;
+            for (String a : p.getAcceptTypes()) if (a != null && !a.isEmpty()) vacio = false;
+            Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+            i.addCategory(Intent.CATEGORY_OPENABLE);
+            i.setType(soloFotos && !vacio ? "image/*" : "*/*");
+            if (p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE) i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+            try {
+                startActivityForResult(Intent.createChooser(i, "Elegir archivo"), ELEGIR_ARCHIVO);
+            } catch (Exception e) {
+                esperaArchivo = null;
+                cb.onReceiveValue(null);
+                return false;
+            }
+            return true;
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != ELEGIR_ARCHIVO || esperaArchivo == null) return;
+        Uri[] r = null;
+        if (res == RESULT_OK && data != null) {
+            if (data.getClipData() != null) {
+                int n = data.getClipData().getItemCount();
+                r = new Uri[n];
+                for (int k = 0; k < n; k++) r[k] = data.getClipData().getItemAt(k).getUri();
+            } else if (data.getData() != null) {
+                r = new Uri[]{data.getData()};
+            }
+        }
+        esperaArchivo.onReceiveValue(r);
+        esperaArchivo = null;
+    }
+
+    /** Lo que la página puede pedirle a la app. */
+    private class Puente {
+        private final WebView w;
+        Puente(WebView w) { this.w = w; }
+
+        @JavascriptInterface
+        public void salir() {
+            runOnUiThread(() -> {
+                CookieManager.getInstance().flush();
+                if (Build.VERSION.SDK_INT >= 21) finishAndRemoveTask(); else finish();
+            });
+        }
+
+        @JavascriptInterface
+        public void aviso(String t) { runOnUiThread(() -> Principal.this.aviso(t)); }
+
+        @JavascriptInterface
+        public void imprimir() {
+            runOnUiThread(() -> {
+                try {
+                    PrintManager pm = (PrintManager) getSystemService(Context.PRINT_SERVICE);
+                    WebView v = ventanas.isEmpty() ? web : ventanas.get(ventanas.size() - 1);
+                    pm.print("DALACELL", v.createPrintDocumentAdapter("DALACELL"), new PrintAttributes.Builder().build());
+                } catch (Exception e) { Principal.this.aviso("No se pudo imprimir"); }
+            });
+        }
+
+        @JavascriptInterface
+        public void guardar(String dataUrl, String nombre, String mime) {
+            try {
+                int c = dataUrl.indexOf(',');
+                byte[] bytes = Base64.decode(dataUrl.substring(c + 1), Base64.DEFAULT);
+                if (mime == null || mime.isEmpty()) mime = "application/octet-stream";
+                nombre = nombre.replaceAll("[\\\\/:*?\"<>|]", "_");
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentValues cv = new ContentValues();
+                    cv.put(MediaStore.Downloads.DISPLAY_NAME, nombre);
+                    cv.put(MediaStore.Downloads.MIME_TYPE, mime);
+                    Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                    try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(bytes); }
+                } else {
+                    File d = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                    if (d != null && !d.exists()) d.mkdirs();
+                    try (FileOutputStream o = new FileOutputStream(new File(d, nombre))) { o.write(bytes); }
+                }
+                final String n = nombre;
+                runOnUiThread(() -> Principal.this.aviso("✅ Guardado en Descargas: " + n));
+            } catch (Exception e) {
+                runOnUiThread(() -> Principal.this.aviso("No se pudo guardar el archivo"));
+            }
+        }
+    }
+}
