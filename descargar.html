@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Descargar la app DALACELL</title>
+<meta name="description" content="Descargue la app DALACELL para Android: tienda, pedidos y su cuenta en el celular.">
+<meta name="author" content="Bryan Hernández Chaves">
+<meta name="theme-color" content="#1a0b2e">
+<link rel="icon" type="image/png" href="favicon-v2-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
+<meta property="og:title" content="App DALACELL para Android">
+<meta property="og:description" content="Tienda, pedidos y su cuenta en el celular.">
+<meta property="og:image" content="https://tiendadalacell.github.io/icono-v2-512.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Roboto,sans-serif;color:#f3e8ff;background:radial-gradient(80% 50% at 50% 0%,#3b1270,#0b0612 70%);padding:24px 16px calc(32px + env(safe-area-inset-bottom,0px))}
+main{max-width:520px;margin:0 auto;text-align:center}
+.ic{width:120px;height:120px;border-radius:28px;box-shadow:0 22px 50px -18px #7c3aed;animation:b 2.6s ease-in-out infinite}
+@keyframes b{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+h1{margin:16px 0 4px;font-size:28px}
+.sub{margin:0 0 20px;color:#c4b5fd}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:18px;background:linear-gradient(135deg,#7c3aed,#ff5a36);color:#fff;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 16px 34px -16px #ff5a36}
+.go:active{transform:scale(.98)}
+.meta{margin:8px 0 22px;font-size:13px;color:#a78bfa}
+.card{text-align:left;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:16px 16px 6px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:17px}
+ol{margin:0;padding-left:22px}li{margin:0 0 12px;line-height:1.45}
+b{color:#fff}.k{display:inline-block;padding:1px 8px;border-radius:8px;background:#ffffff1a;font-weight:700;color:#fff}
+.warn{background:#f59e0b1f;border-color:#f59e0b55}
+.no{padding:18px;border-radius:16px;background:#ffffff12}
+.ios{font-size:14px;color:#c4b5fd}
+footer{margin-top:22px;font-size:12px;opacity:.6}
+a{color:#c4b5fd}
+</style>
+</head>
+<body>
+<main>
+  <img class="ic" src="icono-v2-512.png" alt="Icono de la app DALACELL" width="120" height="120">
+  <h1>App DALACELL</h1>
+  <p class="sub">Tienda, pedidos y su cuenta en el celular</p>
+
+  <div id="si">
+    <a class="go" id="bajar" href="descargas/DALACELL-Clientes.apk" download="DALACELL-Tienda.apk">📲 Descargar la app</a>
+    <p class="meta">Para Android · 0,5 MB · Gratis</p>
+
+    <div class="card">
+      <h2>✅ Cómo instalarla (1 minuto)</h2>
+      <ol>
+        <li>Toque <b>📲 Descargar la app</b>. Si Chrome pregunta, toque <span class="k">Descargar de todas formas</span>.</li>
+        <li>Cuando termine, toque <span class="k">Abrir</span> (o búsquela en <b>Descargas</b> / <b>Archivos</b>).</li>
+        <li>Si dice <b>"Por seguridad, tu teléfono no puede instalar apps de esta fuente"</b>: toque <span class="k">Configuración</span> → active <span class="k">Permitir de esta fuente</span> → vuelva atrás.</li>
+        <li>Toque <span class="k">Instalar</span>.</li>
+        <li>Si sale <b>Play Protect</b> ("App no reconocida" o "App bloqueada"): toque <span class="k">Más detalles</span> → <span class="k">Instalar de todas formas</span>. Sale porque la app no está en Play Store; es segura.</li>
+      </ol>
+    </div>
+
+    <div class="card warn">
+      <h2>⚠️ Si dice "App no instalada"</h2>
+      <ol>
+        <li>Si ya tenía una app <b>DALACELL</b> vieja, <b>desinstálela</b> primero y vuelva a instalar.</li>
+        <li>Vuelva a descargarla <b>desde este enlace</b> (no reenviada por WhatsApp: a veces llega dañada o como <b>.bin</b>).</li>
+        <li>Revise que el celular tenga espacio libre.</li>
+      </ol>
+    </div>
+    <p class="ios">📱 ¿Tiene iPhone? Abra <a href="index.html">la tienda</a> en Safari → <b>Compartir</b> → <b>Agregar a inicio</b>.</p>
+  </div>
+
+  <div id="noPub" hidden class="no">🛠️ La app se está actualizando. Vuelva a intentarlo en un rato, o compre desde <a href="index.html">la tienda</a>.</div>
+
+  <footer>© 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados.</footer>
+</main>
+<script>
+fetch("apk-clientes.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(d&&d.publicada===false){document.getElementById("si").hidden=true;document.getElementById("noPub").hidden=false}}).catch(function(){});
+</script>
+</body>
+</html>
