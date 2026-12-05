@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><script src="prueba.js?v=1"></script><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="acceder.html",V="45";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="acceder.html",V="46";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi cuenta · DALACELL</title>
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><meta name="theme-color" content="#3B0F8C"><link rel="manifest" href="manifest.webmanifest">
@@ -212,6 +212,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     <label for="nP2">Repítala</label><input id="nP2" type="password" autocomplete="new-password">
     <p class="err" id="nErr" hidden></p>
     <button class="btn rojo" id="nB">Guardar contraseña</button>
+    <button type="button" class="link" id="nVolver" hidden style="margin-top:10px">← Volver a mi cuenta</button>
   </form>
 
   <!-- Ya adentro -->
@@ -221,7 +222,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
       <a href="catalogo.html">🛍️ Seguir comprando</a>
       <a href="#estado" id="yoEst">📒 Mi estado de cuenta</a>
       <a href="#" id="yoWa" target="_blank" rel="noopener">💬 Escribir a la tienda</a>
-      <button type="button" id="yoEdit">✏️ Mis datos</button>
+      <button type="button" id="yoEdit">✏️ Mis datos</button><button type="button" id="yoClave">🔑 Cambiar mi contraseña</button>
       <button type="button" id="salir">⏻ Cerrar sesión</button>
     </div>
     <div id="estado" class="estado"></div>
@@ -296,13 +297,15 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     $("oB").disabled=true;var r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});$("oB").disabled=false;
     if(r.error)return msg("oErr",trad(r.error.message));msg("oMsg","✅ Si ese correo tiene cuenta, le llegó un enlace. Ábralo en este mismo teléfono o compu.")};
   $("vNueva").onsubmit=async function(e){e.preventDefault();msg("nErr");var p=$("nP").value;if(p.length<6)return msg("nErr","Mínimo 6 letras o números.");if(p!==$("nP2").value)return msg("nErr","Las dos no son iguales.");
-    var r=await sb.auth.updateUser({password:p});if(r.error)return msg("nErr",trad(r.error.message));history.replaceState(null,"",location.pathname);mostrarYo(r.data.user)};
+    var r=await sb.auth.updateUser({password:p});if(r.error)return msg("nErr",trad(r.error.message));history.replaceState(null,"",location.pathname);$("nVolver").hidden=true;try{alert("✅ Listo, su contraseña quedó cambiada.")}catch(_){}mostrarYo(r.data.user)};
   $("yoEdit").onclick=function(){$("fDat").hidden=!$("fDat").hidden};
   $("fDat").onsubmit=async function(e){e.preventDefault();var u=(await sb.auth.getUser()).data.user;if(!u)return;
     var r=await sb.from("clientes_tienda").update({nombre:$("dN").value.trim(),telefono:$("dT").value.replace(/\D/g,""),cedula:$("dC").value.trim(),direccion:$("dD").value.trim()}).eq("id",u.id);
     msg("dMsg",r.error?"No se pudo guardar.":"✅ Datos guardados.");if(!r.error)mostrarYo(u)};
   $("salir").onclick=async function(){try{localStorage.removeItem("dlx-cliente")}catch(_){}await sb.auth.signOut();ver("vEntrar")};
   var recuperando=false;
+  $("yoClave").onclick=function(){$("nP").value=$("nP2").value="";$("nVolver").hidden=false;ver("vNueva");setTimeout(function(){$("nP").focus()},100)};
+  $("nVolver").onclick=function(){$("nVolver").hidden=true;ver("vYo")};
   sb.auth.onAuthStateChange(function(ev){if(ev==="PASSWORD_RECOVERY"){recuperando=true;ver("vNueva")}});
   sb.auth.getSession().then(function(r){if(recuperando)return;var s=r.data.session;if(s&&/type=recovery/.test(location.hash))return ver("vNueva");if(s)mostrarYo(s.user);else if(/olvido/.test(location.hash)){ver("vOlv");var e=/olvido=([^&]+)/.exec(location.hash);if(e&&document.getElementById("oE"))document.getElementById("oE").value=decodeURIComponent(e[1])}else ver("vEntrar")});
 })();

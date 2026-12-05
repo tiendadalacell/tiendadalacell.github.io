@@ -27,6 +27,14 @@ end; $$;
 drop trigger if exists al_registrarse on auth.users;
 create trigger al_registrarse after insert on auth.users for each row execute procedure public.nuevo_cliente();
 
+-- 1b) Aceptar clientes: la tienda liga cada cuenta con su código (solo el dueño); el cliente solo cambia sus propios datos
+alter table public.clientes_tienda add column if not exists codigo text;
+create or replace function public.ligar_cuenta(p_id uuid, p_codigo text) returns void language sql security definer set search_path = public as 'update public.clientes_tienda set codigo = nullif(p_codigo, '''') where id = p_id and coalesce(auth.jwt() ->> ''email'', '''') = ''brianyzaack@gmail.com''';
+revoke all on function public.ligar_cuenta(uuid, text) from public;
+grant execute on function public.ligar_cuenta(uuid, text) to authenticated;
+revoke update on public.clientes_tienda from authenticated;
+grant update (nombre, telefono, cedula, direccion) on public.clientes_tienda to authenticated;
+
 -- 2) Registros rápidos (nombre + WhatsApp en "Mi cuenta"): cualquiera puede registrarse, SOLO el dueño los ve
 create table if not exists public.registros (
   id bigint generated always as identity primary key,
