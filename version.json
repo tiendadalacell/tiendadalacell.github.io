@@ -1,20 +1,20 @@
 {
- "v": "2026-12-05T05:11:05.366Z",
- "notas": "Celular con cara y audífonos que gira",
+ "v": "2026-12-05T05:12:02.993Z",
+ "notas": "Mascota más lenta y tierna",
  "paginas": {
-  "acceder.html": "29",
-  "admin-clientes.html": "85",
-  "admin.html": "50",
-  "app.html": "36",
-  "aprobar.html": "14",
-  "catalogo.html": "28",
-  "colaborador.html": "25",
-  "cuenta.html": "22",
-  "entrar.html": "33",
-  "index.html": "30",
-  "panel.html": "38",
-  "pedido.html": "19",
-  "equipo.html": "13",
-  "factura.html": "11"
+  "acceder.html": "30",
+  "admin-clientes.html": "86",
+  "admin.html": "51",
+  "app.html": "37",
+  "aprobar.html": "15",
+  "catalogo.html": "29",
+  "colaborador.html": "26",
+  "cuenta.html": "23",
+  "entrar.html": "34",
+  "index.html": "31",
+  "panel.html": "39",
+  "pedido.html": "20",
+  "equipo.html": "14",
+  "factura.html": "12"
  }
 }
