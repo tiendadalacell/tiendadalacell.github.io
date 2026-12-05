@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="65";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="67";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -172,6 +172,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .fpt{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
 .fpt.s{background:#e0edff;color:#0b4fb3}.fpt.e{background:#dcf5e3;color:#146c2e}
 .atrbg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow:auto}.atrbg[hidden]{display:none}.atrbox{width:min(760px,100%);max-height:none}.atrtop{display:flex;justify-content:space-between;align-items:center;gap:10px}.atrl{display:flex;flex-direction:column;gap:8px;margin-top:10px}.atri{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px}.atri .t{flex:1;min-width:0}.atri small{display:block;opacity:.8}.atri.env{opacity:.6}
+.mgops{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}.mgops>div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.mgops>div.hi{border:2px solid #7c3aed}.mgops b{font-size:1.35rem}.mgops small{opacity:.8}.mgres{margin:10px 0 0;padding:10px 12px;border-radius:12px}.mgres.r{background:#fde8e8;color:#9b1c1c}.mgres.y{background:#fef6db;color:#854d0e}.mgres.g{background:#e7f6ec;color:#166534}
 .ngdos{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}.ngdos .pk{grid-template-columns:repeat(2,1fr)}.ngalerta{background:#fde8e8;color:#9b1c1c;border-radius:12px;padding:10px 12px;margin:8px 0}.ngok{background:#e7f6ec;color:#166534;border-radius:12px;padding:10px 12px;margin:8px 0}.ngb{font-weight:700;white-space:nowrap}.ngb.r{color:#c81e1e}.ngb.y{color:#a16207}.ngb.g{color:#15803d}.ngin{width:80px;text-align:right}.fco{width:96px;text-align:right}.fsm.g{color:#15803d}.fsm.r{color:#c81e1e}.ngcalc{margin-top:14px;border:1px dashed var(--line);border-radius:14px;padding:12px}.ngcf{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.ngcf label{display:flex;flex-direction:column;gap:4px;font-size:.85rem}.ngcf input,.ngcf select{width:140px}
 .fpres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 12px}
 .fpc{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
@@ -1437,6 +1438,17 @@ $("atrRes").onclick=async e=>{const b=e.target.closest("[data-atr]");if(!b)retur
   const txt=`Hola ${tCase((c.nc||c.n||"").split(" ")[0])}, le saluda ${NOMBRE_T()}.\nLe recordamos que tiene un saldo pendiente de ${money(s)}${ua?` (su último abono fue el ${fLarga(ua)})`:""}.\nPuede ver su factura aquí:\n${url}\n\nCualquier consulta con gusto le atendemos. ¡Gracias!`;
   window.open("https://wa.me/"+tel+"?text="+encodeURIComponent(txt),"_blank");
   (DB.atrEnv=DB.atrEnv||{})[c.id]=isoD(new Date());saveDraft();atrRender()};
+
+const MG_CAT=[["Tenis y zapatos",45],["Celulares",55],["Audífonos, parlantes y accesorios",66],["Electrodomésticos",53],["Pantallas, compus y tablets",53],["Muebles",50],["Otros",53]],MG_MIN=35;
+const mgRed=v=>Math.ceil(v/500)*500;
+function mgCalc(){const o=$("mgOut");if(!o)return;const c=+$("mgC").value||0,p=+$("mgP").value||0,[cn,m]=MG_CAT[+$("mgCat").value||0];if(!c){o.innerHTML="";return}
+  const op=[["Mínimo",MG_MIN,"no baje de aquí"],["Sugerido",m,`su promedio en ${cn.toLowerCase()}`],["Ideal",Math.min(m+10,75),"si el cliente paga a plazos largos"]];
+  let h=`<div class="mgops">${op.map(([t,mm,d],i)=>{const pv=mgRed(c/(1-mm/100));return`<div class="${i===1?"hi":""}"><span>${t} · ${mm}%</span><b>${money(pv)}</b><small>Gana ${money(pv-c)} · ${d}</small></div>`}).join("")}</div>`;
+  if(p){const g=p-c,mg=p?g/p*100:0,cl=mg<MG_MIN?"r":mg<m?"y":"g",tx=g<0?"🔴 Pierde plata con ese precio":mg<MG_MIN?"🔴 Margen muy bajo":mg<m?"🟡 Por debajo de su promedio":"🟢 Buen precio";
+    h+=`<p class="mgres ${cl}">Con ${money(p)}: gana <b>${money(g)}</b> · margen <b>${ngPct(mg)}</b> · ${tx}</p>`}
+  o.innerHTML=h}
+$("ngRes").addEventListener("input",e=>{if(e.target.closest("#mgCalc"))mgCalc()});
+$("ngRes").addEventListener("change",e=>{if(e.target.closest("#mgCalc"))mgCalc()});
 // --- Negocio: ganancia por producto, tienda vs préstamos, comisiones e intereses
 let ngR="mes";
 const TOPE_MICRO=51.51,TOPE_GEN=36.48;
@@ -1472,10 +1484,11 @@ function ngRender(){
   const pasan=filas.filter(f=>f.ta!=null&&f.ta>TOPE_MICRO).length,rev=filas.filter(f=>f.ta!=null&&f.ta>TOPE_GEN&&f.ta<=TOPE_MICRO).length;
   const card=(t,v,s,cl)=>`<div class="${cl||""}"><span>${t}</span><b>${v}</b><small>${s||""}</small></div>`;
   let h=`<p class="rtit">Resultados <small>· ${per}</small></p>`;
-  h+=`<div class="ngdos"><div class="panel"><h3>🏪 Tienda (ventas a plazos)</h3><div class="pk">${card("Vendido",money(tv),"en el periodo")}${card("Ganancia",money(tg),tvc?`${ngPct(tg/tvc*100)} de margen · de ${money(tvc)} con costo`:"anote el costo de los artículos","hi")}${card("Cobrado",money(tcob),"abonos del periodo")}${card("Por cobrar",money(tpor),nCtas+" cuentas con saldo")}</div>${sinCo?`<p class="pnote">⚠️ ${sinCo} venta${sinCo===1?"":"s"} del periodo no tiene${sinCo===1?"":"n"} costo anotado, así que no se cuenta${sinCo===1?"":"n"} en la ganancia. Anótelo en la columna <b>Costo c/u 🔒</b> de cada factura.</p>`:""}</div>
-  <div class="panel"><h3>💵 Préstamos</h3><div class="pk">${card("Prestado (activos)",money(pPrest),nAct+" préstamo"+(nAct===1?"":"s")+" con saldo")}${card("Intereses ganados",money(Math.round(pGan)),"parte de lo cobrado en el periodo (aprox.)","hi")}${card("Cobrado",money(pCob),"abonos del periodo")}${card("Por cobrar",money(pSal),"saldo de préstamos activos")}</div></div></div>`;
-  // Calculadora de interés máximo
-  h+=`<div class="panel" style="margin-top:16px"><div id="ngCalc" class="ngcalc"><b>🧮 ¿Cuánto interés puedo cobrar? <small class="muted">(tope ${ngPct(TOPE_MICRO)} al año)</small></b><div class="ngcf"><label>Monto<input id="ngcM" type="number" min="0" inputmode="numeric" placeholder="100000"></label><label>Cuotas<input id="ngcC" type="number" min="1" value="1"></label><label>Modalidad<select id="ngcMod">${Object.keys(DIAS_MOD).map(k=>`<option ${k==="Mensual"?"selected":""}>${k}</option>`).join("")}</select></label></div><p id="ngcOut" class="pnote"></p></div></div>`;
+  h+=`<div class="panel"><h3>🏪 Tienda (sin préstamos)</h3><div class="pk">${card("Vendido",money(tv),"en el periodo")}${card("Ganancia",money(tg),tvc?`${ngPct(tg/tvc*100)} de margen · de ${money(tvc)} con costo`:"anote el costo de los artículos","hi")}${card("Cobrado",money(tcob),"abonos del periodo")}${card("Por cobrar",money(tpor),nCtas+" cuentas con saldo")}</div>${sinCo?`<p class="pnote">⚠️ ${sinCo} venta${sinCo===1?"":"s"} del periodo no tiene${sinCo===1?"":"n"} costo anotado, así que no se cuenta${sinCo===1?"":"n"} en la ganancia. Anótelo en la columna <b>Costo c/u 🔒</b> de cada factura.</p>`:""}</div>`;
+  // Calculadora de precios y márgenes
+  h+=`<div class="panel" style="margin-top:16px"><div id="mgCalc" class="ngcalc"><b>🏷️ Calculadora de precio y margen</b>
+    <div class="ngcf"><label>Artículo / tipo<select id="mgCat">${MG_CAT.map(([n,m],i)=>`<option value="${i}">${n} · usted gana ${m}%</option>`).join("")}</select></label><label>Costo (compra)<input id="mgC" type="number" min="0" inputmode="numeric" placeholder="15000"></label><label>Precio que piensa dar <small class="muted">(opcional)</small><input id="mgP" type="number" min="0" inputmode="numeric" placeholder="—"></label></div>
+    <div id="mgOut" class="mgout"></div></div></div>`;
   // Comisiones
   const gente=coLista();
   if(gente.length){const rows=gente.map(c=>{const k=ngComis(c.id);let ent=0,ven=0,cob=0;

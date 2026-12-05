@@ -1,9 +1,9 @@
 {
- "v": "2026-12-05T02:58:10.332Z",
- "notas": "Mejoras en la app",
+ "v": "2026-12-05T03:14:54.041Z",
+ "notas": "Negocio sin préstamos + calculadora de precio",
  "paginas": {
   "acceder.html": "19",
-  "admin-clientes.html": "65",
+  "admin-clientes.html": "67",
   "admin.html": "40",
   "app.html": "26",
   "aprobar.html": "4",
