@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados. Prohibida su copia, reproducción, distribución o modificación sin autorización escrita del titular. -->
 <html lang="es"><head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="39";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="40";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DALACELL Tienda</title>
 <style>
@@ -321,4 +321,20 @@ c7:'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-l
 function pon(){document.querySelectorAll("#car .card").forEach(function(c){var k=(c.className.match(/\bc[1-7]\b/)||[])[0],ic=c.querySelector(".ic");if(k&&ic&&!ic.dataset.sv){ic.innerHTML=I[k];ic.dataset.sv=1}var n=c.querySelector(".num");if(n&&/[^\d]/.test(n.textContent)){var m={c5:"05",c6:"06",c7:"07"}[k];if(m)n.textContent=m}})}
 pon();var IM={c1:1,c2:2,c3:3,c4:4,c5:5};document.querySelectorAll("#car .card").forEach(function(c){var k=(c.className.match(/\bc[1-5]\b/)||[])[0];if(k&&!c.classList.contains("im")){c.classList.add("im");c.setAttribute("aria-label",(c.querySelector("b")||{}).textContent||"");c.insertAdjacentHTML("afterbegin",'<img src="img/app-c'+IM[k]+'.jpg" alt="">')}});new MutationObserver(pon).observe(document.getElementById("car"),{childList:true})})();</script>
 <script src="icono-vivo.js" defer></script>
+<button type="button" id="dlxSalir" aria-label="Salir de la aplicación">⏻ Salir</button>
+<div id="dlxAdios" hidden><div><div style="font-size:3rem">👋</div><h2>¡Hasta luego!</h2><p>Se cerró la sesión en este aparato.</p><p class="pq">Para cerrar la aplicación por completo, deslícela hacia arriba en las apps recientes o toque el botón de inicio del celular.</p><button type="button" id="dlxVolver">Volver a entrar</button></div></div>
+<style>
+#dlxSalir{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:50;min-height:44px;padding:9px 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(20,10,36,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:800 15px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 20px -8px #000a}
+#dlxSalir:active{transform:scale(.96)}
+#dlxAdios{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:24px;text-align:center;color:#f3e8ff;background:radial-gradient(70% 55% at 50% 40%,#2a0f4a,#07040d 75%);font-family:system-ui,sans-serif}
+#dlxAdios[hidden]{display:none}#dlxAdios h2{margin:6px 0;font-size:28px}#dlxAdios p{margin:6px auto;max-width:340px}#dlxAdios .pq{color:#c4b5fd;font-size:14px}
+#dlxAdios button{margin-top:16px;min-height:46px;padding:10px 20px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#ff5a36);color:#fff;font:800 16px system-ui;cursor:pointer}
+</style>
+<script>(function(){var b=document.getElementById("dlxSalir"),a=document.getElementById("dlxAdios");
+b.onclick=function(){
+  try{["dalacell-clientes-llave","dalacell-admin-abierto","dalacell-colab-sesion","dalacell-sub","dalacell-clave-ok-hasta"].forEach(function(k){sessionStorage.removeItem(k)});
+    ["dalacell-recordar","dalacell-colab-sesion","dalacell-sub-rec","dalacell-admin-visto"].forEach(function(k){localStorage.removeItem(k)})}catch(_){}
+  try{window.close()}catch(_){}
+  setTimeout(function(){a.hidden=false},350)};
+document.getElementById("dlxVolver").onclick=function(){a.hidden=true;location.reload()};})();</script>
 </body></html>

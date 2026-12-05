@@ -1,11 +1,11 @@
 {
- "v": "2026-12-05T05:30:31.030Z",
- "notas": "Chat en vivo con clientes",
+ "v": "2026-12-05T05:41:11.732Z",
+ "notas": "Botón Salir en la pantalla principal",
  "paginas": {
   "acceder.html": "32",
   "admin-clientes.html": "89",
   "admin.html": "53",
-  "app.html": "39",
+  "app.html": "40",
   "aprobar.html": "17",
   "catalogo.html": "34",
   "colaborador.html": "28",
