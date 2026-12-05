@@ -3,7 +3,7 @@
   var DEF="Estamos haciendo mejoras para atenderle mejor. Le pedimos disculpas por las molestias. Por favor vuelva a intentarlo en un rato. ¡Gracias por su paciencia!";
   function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   /* Solo en la app de clientes: sale cuando en el Panel se toca "Dejar de publicar". */
-  if(!/com\.dalacell\.clientes/.test(navigator.userAgent))return;
+  if(!(window.DLX_APPCLI||/com\.dalacell\.clientes/.test(navigator.userAgent)))return;
   function dueno(){try{return !!(localStorage.getItem("dalacell-gh-token")||sessionStorage.getItem("dalacell-admin-abierto"))}catch(_){return false}}
   function mostrar(d){
     if(document.getElementById("dlxRep"))return;

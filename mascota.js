@@ -7,7 +7,7 @@
   var T = window.TIENDA || {};
   var WA = String(T.whatsapp || "50670477013").replace(/\D/g, "");
   var enCatalogo = !!document.getElementById("openCart");
-  var APP_CLI = /com\.dalacell\.clientes/.test(navigator.userAgent);
+  var APP_CLI = !!window.DLX_APPCLI || /com\.dalacell\.clientes/.test(navigator.userAgent);
   var limpiaTag = function(t){ return String(t || "").replace(/\s*\[\[DLX:[\s\S]*?\]\]\s*/g, "").trim(); };
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -53,7 +53,7 @@
     ".dlxM .gb .wa{background:#1FAF5A;color:#fff}.dlxM .gb .no{background:#ffffff1a;color:#e9d5ff}",
     ".dlxM .gb .x{position:absolute;top:2px;right:4px;min-height:0;width:26px;height:26px;padding:0;justify-content:center;background:none;color:#c4b5fd;font-size:16px}",
     ".dlxM .ch{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(" + (enCatalogo ? "220px" : "142px") + " + env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 20px));max-height:min(460px,calc(100vh - 260px));display:none;flex-direction:column;border-radius:18px;background:#120822;border:1px solid #a855f7aa;box-shadow:0 20px 50px -12px #000e,0 0 24px -8px #a855f7;pointer-events:auto;overflow:hidden;color:#f3e8ff}",
-    ".dlxM.chat .ch{display:flex;animation:dlxMc .3s ease}.dlxM.chat .gb{display:none!important}.dlxM.chat>:not(.ch),.dlxM.chat>:not(.ch) *{animation-play-state:paused!important}",
+    ".dlxM.chat .ch{display:flex;animation:dlxMc .3s ease}.dlxM.chat .gb{display:none!important}.dlxM.chat{transform:none!important;animation:none!important;left:max(14px,env(safe-area-inset-left,0px))!important}.dlxM.chat>:not(.ch),.dlxM.chat>:not(.ch) *{animation-play-state:paused!important}",
     "@keyframes dlxMc{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}",
     ".dlxM .chh{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(135deg,#7c3aed,#ff5a36);color:#fff;font:800 14px system-ui}",
     ".dlxM .chh small{display:block;font-weight:500;font-size:11px;opacity:.9}",
@@ -248,7 +248,7 @@
       vNuevos = 0; marcarBadge();
       cargarSupa().then(function(){
         if (!supa()) { vCont.innerHTML = '<div class="bo">Ahora mismo no puedo conectar con la tienda. Escríbanos por WhatsApp.<br>' + btnWA("Hola DALACELL, tengo una consulta.") + "</div>"; return; }
-        if (!vCont.children.length) { var d = document.createElement("div"); d.className = "bo"; d.innerHTML = "👋 Aquí habla directo con <b>DALACELL</b>. " + (estado().abierto ? "Le respondemos en unos minutos." : "Ahora estamos cerrados; le respondemos apenas abramos.") + (vNombre ? "<br><small>¿No es " + vNombre.split(" ")[0] + "? <a href=\"#\" class=\"ct dlxNueva\">Empezar otra conversación</a></small>" : "<br>¿Cuál es su nombre?"); vCont.appendChild(d); var nv = d.querySelector(".dlxNueva"); if (nv) nv.onclick = function(e){ e.preventDefault(); try { localStorage.removeItem("dlx-chat-conv"); localStorage.removeItem("dlx-chat-nombre"); } catch (_) {} vConv = ""; vNombre = ""; vUlt = 0; vCont.innerHTML = ""; modoVivo(true); }; vUlt = 0; vLeer(); }
+        if (!vCont.children.length) { var d = document.createElement("div"); d.className = "bo"; d.innerHTML = "👋 Aquí habla directo con <b>DALACELL</b>. " + (estado().abierto ? "Le respondemos en unos minutos." : "Ahora estamos cerrados; le respondemos apenas abramos.") + (vNombre ? "<br><small>¿No es " + vNombre.replace(/^🧪\s*/, "").split(" ")[0] + "? <a href=\"#\" class=\"ct dlxNueva\">Empezar otra conversación</a></small>" : "<br>¿Cuál es su nombre?"); vCont.appendChild(d); var nv = d.querySelector(".dlxNueva"); if (nv) nv.onclick = function(e){ e.preventDefault(); try { localStorage.removeItem("dlx-chat-conv"); localStorage.removeItem("dlx-chat-nombre"); } catch (_) {} vConv = ""; vNombre = ""; vUlt = 0; vCont.innerHTML = ""; modoVivo(true); }; vUlt = 0; vLeer(); }
       });
       vPoll();
     }
