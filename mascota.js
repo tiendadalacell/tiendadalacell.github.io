@@ -62,7 +62,11 @@
     ".dlxM .chm .yo{align-self:flex-end;background:#7c3aed;color:#fff;border-radius:14px 14px 4px 14px}",
     ".dlxM .chm .bo a{display:inline-flex;margin-top:6px;margin-right:6px;padding:6px 10px;border-radius:9px;background:#1FAF5A;color:#fff;font-weight:700;text-decoration:none}",
     ".dlxM .chm .bo a.ct{background:#ffffff1f;color:#f3e8ff}",
-    ".dlxM .chm .pr{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #ffffff14}",
+    ".dlxM .chm .it{display:flex;gap:9px;align-items:center;padding:7px 0;border-bottom:1px solid #ffffff14}",
+    ".dlxM .chm .it>img,.dlxM .chm .it>span{flex:none;width:54px;height:54px;border-radius:10px;object-fit:cover;background:#ffffff14;display:grid;place-items:center;font-size:24px}",
+    ".dlxM .chm .in{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}.dlxM .chm .in b{font-size:13px;line-height:1.25}.dlxM .chm .in>span{color:#fdba74;font-weight:800;font-size:13px}",
+    ".dlxM .chm .ib{display:flex;gap:5px;flex-wrap:wrap}.dlxM .chm .ib button,.dlxM .chm .ib a,.dlxM .chm .vc{margin-top:4px;min-height:30px;padding:4px 9px;border-radius:8px;border:0;background:#1FAF5A;color:#fff;font:700 12px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}",
+    ".dlxM .chm .ib .ct,.dlxM .chm .vc{background:#ffffff1f;color:#f3e8ff}.dlxM .chm .vc{margin-top:8px}",
     ".dlxM .chm .es{align-self:flex-start;display:flex;gap:4px;padding:10px 12px;border-radius:14px;background:#ffffff12}.dlxM .chm .es i{width:6px;height:6px;border-radius:50%;background:#c4b5fd;animation:dlxMe 1s infinite}.dlxM .chm .es i:nth-child(2){animation-delay:.15s}.dlxM .chm .es i:nth-child(3){animation-delay:.3s}",
     "@keyframes dlxMe{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-3px)}}",
     ".dlxM .chq{display:flex;gap:6px;overflow-x:auto;padding:0 10px 8px;scrollbar-width:none}.dlxM .chq button{flex:none;min-height:34px;padding:6px 11px;border-radius:999px;border:1px solid #a855f777;background:transparent;color:#e9d5ff;font:600 13px system-ui;cursor:pointer}",
@@ -81,7 +85,7 @@
     '<div class="hb"></div><div class="hc a"></div><div class="hc b"></div>' +
     '<div class="br a"></div><div class="br b"></div><div class="pi a"></div><div class="pi b"></div>' +
     '<div class="cp"><div class="is"></div><div class="ey a"></div><div class="ey b"></div><div class="ck a"></div><div class="ck b"></div><div class="mo"></div><div class="lb">DALACELL</div></div>' +
-    '</div><div class="ch" role="dialog" aria-label="Asistente DALACELL"><div class="chh"><span>🤖</span><div>Asistente DALACELL<small>Respondo al instante</small></div><button type="button" class="chx" aria-label="Cerrar chat">✕</button></div><div class="chm"></div><div class="chq"></div><form class="chf" autocomplete="off"><input type="text" placeholder="Escriba su pregunta…" aria-label="Su pregunta"><button aria-label="Enviar">➤</button></form></div><div class="gb" role="status"><button type="button" class="x" aria-label="Cerrar">✕</button><div class="tx"></div><div class="ac"></div></div>';
+    '</div><div class="ch" role="dialog" aria-label="Asistente DALACELL"><div class="chh"><span>🤖</span><div>Asistente DALACELL<small>Respondo al instante</small></div><button type="button" class="chx" aria-label="Cerrar chat">✕</button></div><div class="chm"></div><div class="chq"></div><form class="chf" autocomplete="off"><input type="text" placeholder="Busque un producto o categoría…" aria-label="Busque un producto o categoría"><button aria-label="Enviar">➤</button></form></div><div class="gb" role="status"><button type="button" class="x" aria-label="Cerrar">✕</button><div class="tx"></div><div class="ac"></div></div>';
 
   var gb, tx, ac, cuerpo, tDice = 0, tBaila = 0;
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -118,7 +122,7 @@
 
   // ---- Contestador automático ----
   var C = window.CATALOGO_TODO || window.CATALOGO || [];
-  var TODOS = []; try { C.forEach(function(c){ (c.items || []).forEach(function(i){ TODOS.push({ n: i.n, p: +i.p || 0, cat: c.cat }); }); }); } catch (_) {}
+  var TODOS = [], CATS = []; try { C.forEach(function(c){ var n = 0; (c.items || []).forEach(function(i){ TODOS.push({ id: i.id, n: i.n, d: i.d || "", p: +i.p || 0, img: i.img || "", cat: c.cat }); n++; }); if (n) CATS.push({ n: c.cat, c: n }); }); } catch (_) {}
   var mon = function(v){ return (T.moneda || "₡") + Number(v).toLocaleString("es-CR", { maximumFractionDigits: 0 }); };
   var norm = function(x){ return String(x || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ ]/g, " "); };
   var btnWA = function(t, txt){ return '<a href="' + wa(t) + '" target="_blank" rel="noopener">💬 ' + (txt || "Escribirnos") + "</a>"; };
@@ -139,16 +143,33 @@
   function buscarProd(q){
     var pal = norm(q).split(" ").filter(function(w){ return w.length > 2 && VACIAS.indexOf(w) < 0; });
     if (!pal.length) return [];
-    return TODOS.filter(function(i){ var n = norm(i.n + " " + i.cat); return pal.some(function(w){ return n.indexOf(w) >= 0 || (w.length > 4 && n.indexOf(w.slice(0, -1)) >= 0); }); }).slice(0, 5);
+    return TODOS.map(function(i){ var n = norm(i.n), t = norm(i.n + " " + i.d + " " + i.cat), sc = 0;
+        pal.forEach(function(w){ var w2 = w.length > 4 ? w.slice(0, -1) : w; if (n.indexOf(w2) >= 0) sc += 3; else if (t.indexOf(w2) >= 0) sc += 1; });
+        return { i: i, sc: sc + (i.p ? .5 : 0) + (i.img ? .3 : 0) }; })
+      .filter(function(x){ return x.sc >= 1; }).sort(function(a, b){ return b.sc - a.sc; }).slice(0, 6).map(function(x){ return x.i; });
+  }
+  function buscarCat(q){
+    var nq = norm(q); return CATS.filter(function(c){ var n = norm(c.n); return nq.indexOf(n) >= 0 || (n.length > 4 && nq.indexOf(n.slice(0, -1)) >= 0); })[0] || null;
+  }
+  function fila(i){
+    var pic = i.img ? '<img src="' + esc(i.img) + '" alt="" loading="lazy">' : "<span>🛍️</span>";
+    var bts = enCatalogo
+      ? ((i.p && typeof window.change === "function") ? '<button type="button" data-add="' + esc(i.id) + '">➕ Agregar</button>' : "") + '<button type="button" class="ct" data-ver="' + esc(i.id) + '">👁 Ver</button>'
+      : '<a class="ct" href="catalogo.html#buscar=' + encodeURIComponent(i.n) + '">👁 Ver</a>';
+    if (!i.p) bts += '<a href="' + wa("Hola DALACELL, ¿qué precio tiene " + i.n + "?") + '" target="_blank" rel="noopener">💬 Precio</a>';
+    return '<div class="it">' + pic + '<div class="in"><b>' + esc(i.n) + "</b><span>" + (i.p ? mon(i.p) : "Consultar precio") + "</span><div class=\"ib\">" + bts + "</div></div></div>";
   }
   function responder(q){
     var nq = " " + norm(q) + " ";
-    for (var i = 0; i < RESP.length - 2; i++) if (RESP[i].k.some(function(k){ return nq.indexOf(" " + k) >= 0; })) return RESP[i].r();
-    var prods = buscarProd(q);
-    if (prods.length) {
-      return "Esto encontré 👇" + prods.map(function(i){ return '<div class="pr"><span>' + esc(i.n) + "</span><b>" + (i.p ? mon(i.p) : "Consultar") + "</b></div>"; }).join("") +
-        (enCatalogo ? "" : '<a class="ct" href="catalogo.html">🛍️ Ver en el catálogo</a>') + btnWA("Hola DALACELL, me interesa: " + prods.map(function(i){ return i.n; }).join(", "), "Lo quiero");
+    var cat = buscarCat(q);
+    if (cat) {
+      var top = TODOS.filter(function(i){ return i.cat === cat.n; }).sort(function(a, b){ return (b.img ? 1 : 0) - (a.img ? 1 : 0) || (b.p ? 1 : 0) - (a.p ? 1 : 0); }).slice(0, 4);
+      return "📂 <b>" + esc(cat.n) + "</b> · " + cat.c + " producto" + (cat.c === 1 ? "" : "s") + top.map(fila).join("") +
+        (enCatalogo ? '<button type="button" class="vc" data-cat="' + esc(cat.n) + '">Ver toda la categoría</button>' : '<a class="ct" href="catalogo.html#cat=' + encodeURIComponent(cat.n) + '">Ver toda la categoría</a>');
     }
+    var prods = buscarProd(q);
+    if (prods.length) return "Esto encontré 👇" + prods.map(fila).join("");
+    for (var i = 0; i < RESP.length - 2; i++) if (RESP[i].k.some(function(k){ return nq.indexOf(" " + k) >= 0; })) return RESP[i].r();
     for (var j = RESP.length - 2; j < RESP.length; j++) if (RESP[j].k.some(function(k){ return nq.indexOf(" " + k) >= 0; })) return RESP[j].r();
     if (/precio|cuanto|cuesta|tienen|hay |venden/.test(nq)) return "No lo encontré en el catálogo 😕, pero a lo mejor se lo conseguimos.<br>" + btnWA("Hola DALACELL, ¿tienen " + q + "?", "Preguntar a la tienda");
     return "Esa no me la sé todavía 😅. Le paso su pregunta a la tienda y le responden por WhatsApp.<br>" + btnWA("Hola DALACELL, " + q, "Enviar mi pregunta");
@@ -182,12 +203,31 @@
   ];
   var nc = 0;
 
+  function irCat(n){
+    var todos = [].slice.call(document.querySelectorAll("#chips [data-c], #cside [data-c], #chips button, #cside button"));
+    var b = todos.filter(function(x){ return x.dataset && x.dataset.c === n; })[0] || todos.filter(function(x){ return norm(x.textContent).trim() === norm(n).trim(); })[0];
+    if (b) { b.click(); var l = document.getElementById("list"); if (l) l.scrollIntoView({ behavior: "smooth" }); }
+  }
+  function hashCatalogo(){
+    if (!enCatalogo) return; var h = decodeURIComponent(location.hash || "");
+    if (h.indexOf("#buscar=") === 0) { var q = document.getElementById("q"); if (q) { q.value = h.slice(8); q.dispatchEvent(new Event("input", { bubbles: true })); } }
+    else if (h.indexOf("#cat=") === 0) irCat(h.slice(5));
+  }
   function iniciar(){
+    setTimeout(hashCatalogo, 400);
     document.body.appendChild(m);
     gb = m.querySelector(".gb"); tx = m.querySelector(".tx"); ac = m.querySelector(".ac"); cuerpo = m.querySelector(".cu");
     m.querySelector(".x").onclick = function(e){ e.stopPropagation(); calla(); };
     chm = m.querySelector(".chm"); chInp = m.querySelector(".chf input");
-    m.querySelector(".chq").innerHTML = ["🕗 Horario","💳 Abonos","🚚 Envío","🛒 Cómo pedir","💰 Formas de pago","👤 Mi saldo"].map(function(t){ return '<button type="button">' + t + "</button>"; }).join("");
+    m.querySelector(".chq").innerHTML = CATS.slice(0, 8).map(function(c){ return '<button type="button">🏷️ ' + esc(c.n) + "</button>"; }).join("") + ["💳 Abonos","🚚 Envío","🕗 Horario"].map(function(t){ return '<button type="button">' + t + "</button>"; }).join("");
+    chm.addEventListener("click", function(e){
+      var a = e.target.closest("[data-add]"), v = e.target.closest("[data-ver]"), c = e.target.closest("[data-cat]");
+      if (a && typeof window.change === "function") { window.change(a.dataset.add, 1); a.textContent = "✓ Agregado"; a.disabled = true; return; }
+      if (v) { var el = document.getElementById("c-" + v.dataset.ver); var art = el ? el.closest("article") : null;
+        if (!art) { var q2 = document.getElementById("q"); var it = TODOS.filter(function(x){ return x.id === v.dataset.ver; })[0]; if (q2 && it) { q2.value = it.n; q2.dispatchEvent(new Event("input", { bubbles: true })); } setTimeout(function(){ var e2 = document.getElementById("c-" + v.dataset.ver); var a2 = e2 && e2.closest("article"); if (a2) { cerrarChat(); a2.scrollIntoView({ behavior: "smooth", block: "center" }); a2.animate([{ boxShadow: "0 0 0 4px #a855f7" }, { boxShadow: "0 0 0 0 transparent" }], { duration: 1600 }); } }, 300); return; }
+        cerrarChat(); art.scrollIntoView({ behavior: "smooth", block: "center" }); art.animate([{ boxShadow: "0 0 0 4px #a855f7" }, { boxShadow: "0 0 0 0 transparent" }], { duration: 1600 }); return; }
+      if (c) { irCat(c.dataset.cat); cerrarChat(); }
+    });
     m.querySelector(".chq").onclick = function(e){ var b = e.target.closest("button"); if (b) preguntar(b.textContent.replace(/^\S+\s/, "")); };
     m.querySelector(".chf").onsubmit = function(e){ e.preventDefault(); preguntar(chInp.value); };
     m.querySelector(".chx").onclick = function(e){ e.stopPropagation(); cerrarChat(); };
