@@ -1,9 +1,9 @@
 {
- "v": "2026-12-05T04:28:03.204Z",
- "notas": "Claves visibles y recuperación",
+ "v": "2026-12-05T04:44:48.198Z",
+ "notas": "Aviso de cambios desde otro aparato",
  "paginas": {
   "acceder.html": "21",
-  "admin-clientes.html": "74",
+  "admin-clientes.html": "75",
   "admin.html": "42",
   "app.html": "28",
   "aprobar.html": "6",
