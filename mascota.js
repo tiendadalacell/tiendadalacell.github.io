@@ -132,7 +132,7 @@
 
 
   // ---- Contestador automático ----
-  var C = window.CATALOGO_TODO || window.CATALOGO || [];
+  var C = window.CATALOGO || window.CATALOGO_TODO || []; /* solo lo que ve el cliente: con nombre y foto */
   var TODOS = [], CATS = []; try { C.forEach(function(c){ var n = 0; (c.items || []).forEach(function(i){ TODOS.push({ id: i.id, n: i.n, d: i.d || "", p: +i.p || 0, img: i.img || "", cat: c.cat }); n++; }); if (n) CATS.push({ n: c.cat, c: n }); }); } catch (_) {}
   var mon = function(v){ return (T.moneda || "₡") + Number(v).toLocaleString("es-CR", { maximumFractionDigits: 0 }); };
   var norm = function(x){ return String(x || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ ]/g, " "); };
