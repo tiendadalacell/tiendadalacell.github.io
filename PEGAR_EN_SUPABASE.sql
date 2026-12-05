@@ -14,6 +14,7 @@ drop policy if exists "admin ve todo" on public.clientes_tienda;
 create policy "ver mis datos" on public.clientes_tienda for select using (auth.uid() = id);
 create policy "cambiar mis datos" on public.clientes_tienda for update using (auth.uid() = id);
 create policy "admin ve todo" on public.clientes_tienda for select using ((auth.jwt() ->> 'email') = 'brianyzaack@gmail.com');
+grant select, update on public.clientes_tienda to authenticated;
 
 create or replace function public.nuevo_cliente() returns trigger
 language plpgsql security definer set search_path = public as $$
