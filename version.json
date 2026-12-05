@@ -1,8 +1,8 @@
 {
- "v": "2026-12-05T13:27:37.024Z",
- "notas": "Página para descargar la app",
+ "v": "2026-12-05T13:31:25.149Z",
+ "notas": "Enlace de descarga en Mi cuenta y la tienda",
  "paginas": {
-  "acceder.html": "36",
+  "acceder.html": "37",
   "admin-clientes.html": "91",
   "admin.html": "53",
   "app.html": "44",
@@ -11,7 +11,7 @@
   "colaborador.html": "29",
   "cuenta.html": "27",
   "entrar.html": "37",
-  "index.html": "43",
+  "index.html": "44",
   "panel.html": "48",
   "pedido.html": "25",
   "equipo.html": "18",
