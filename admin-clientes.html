@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="75";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="76";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3113,7 +3113,17 @@ $("rescB").onclick=async()=>{const a=prompt("Para crear su código de rescate, e
   const tel=(prompt("¿A qué WhatsApp le mando el código? (su número)",String(WA||"").replace(/^506/,""))||"").replace(/\D/g,"");
   const msg=`🔐 Código de rescate de administrador DALACELL:\n\n${code}\n\nSi olvida su contraseña, entre a ${SITE}/entrar.html y toque “¿Olvidó su contraseña?”. No se lo dé a nadie.`;
   if(tel)window.open(`https://wa.me/${tel.length===8?"506"+tel:tel}?text=${encodeURIComponent(msg)}`,"_blank");
-  alert("Su código de rescate es:\n\n"+code+"\n\nSe abrió WhatsApp para mandárselo. Guárdelo bien.");$("chpBg").hidden=true};
+  const mails=(prompt("¿A qué correos le mando el código? (separados por coma)",DB.rescMails||"brianyzaack@gmail.com, isaackmoracastro@gmail.com")||"").split(/[,;\s]+/).filter(x=>/@/.test(x));
+  if(mails.length){DB.rescMails=mails.join(", ");await saveDraft();
+    const cuerpo=`Código de rescate de administrador DALACELL:\n\n${code}\n\nEste código sirve una sola vez. Si olvida la contraseña de administrador, entre a ${SITE}/entrar.html, toque “¿Olvidó su contraseña?” y escríbalo. Después de usarlo se crea uno nuevo.\n\nNo comparta este correo con nadie.\n\nDALACELL · Rescate de cuenta`;
+    window.open("https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(mails.join(","))+"&su="+encodeURIComponent("DALACELL · Código de rescate de administrador")+"&body="+encodeURIComponent(cuerpo),"_blank")}
+  alert("Su código de rescate es:\n\n"+code+"\n\nSe abrió WhatsApp"+(mails.length?" y el correo":"")+" para mandárselo. Toque Enviar en cada uno. Guárdelo bien.");$("chpBg").hidden=true};
+// Si entró con el código de rescate: ese código ya no sirve; se pide crear uno nuevo
+setTimeout(function rescUsado(){let u="";try{u=sessionStorage.getItem("dalacell-resc-usado")||localStorage.getItem("dalacell-resc-usado")||""}catch(_){}if(!u)return;
+  if(!DB||!MK){return setTimeout(rescUsado,1500)}
+  try{sessionStorage.removeItem("dalacell-resc-usado");localStorage.removeItem("dalacell-resc-usado")}catch(_){}
+  delete DB.resc;delete DB.rescR;saveDraft();try{guardarNube(true)}catch(_){}
+  alert("Entró con su código de rescate. Por seguridad ese código ya no sirve.\n\nAhora cree uno nuevo: le llegará a su WhatsApp y a sus correos.");try{$("rescB").click()}catch(_){}},2500);
 $("chpF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("chpE").textContent=m;$("chpE").hidden=!m};er("");
   const a=$("chpA").value,n=$("chpN").value;
   if(await hashPw(a)!==stored)return er("La contraseña actual no es correcta.");
