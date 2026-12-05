@@ -1,20 +1,20 @@
 {
- "v": "2026-12-05T05:24:12.632Z",
- "notas": "Contestador automático de la mascota",
+ "v": "2026-12-05T05:27:13.807Z",
+ "notas": "Ícono nuevo de la mascota y búsqueda con fotos",
  "paginas": {
-  "acceder.html": "31",
-  "admin-clientes.html": "87",
-  "admin.html": "52",
-  "app.html": "38",
-  "aprobar.html": "16",
-  "catalogo.html": "32",
-  "colaborador.html": "27",
-  "cuenta.html": "24",
-  "entrar.html": "35",
-  "index.html": "34",
-  "panel.html": "40",
-  "pedido.html": "21",
-  "equipo.html": "15",
-  "factura.html": "13"
+  "acceder.html": "32",
+  "admin-clientes.html": "88",
+  "admin.html": "53",
+  "app.html": "39",
+  "aprobar.html": "17",
+  "catalogo.html": "33",
+  "colaborador.html": "28",
+  "cuenta.html": "25",
+  "entrar.html": "36",
+  "index.html": "35",
+  "panel.html": "41",
+  "pedido.html": "22",
+  "equipo.html": "16",
+  "factura.html": "14"
  }
 }

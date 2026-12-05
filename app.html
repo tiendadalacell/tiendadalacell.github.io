@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados. Prohibida su copia, reproducción, distribución o modificación sin autorización escrita del titular. -->
 <html lang="es"><head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="38";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="39";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DALACELL Tienda</title>
 <style>
@@ -320,4 +320,5 @@ c6:'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><circle 
 c7:'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="46" r="8"/><circle cx="50" cy="46" r="8"/><path d="M14 46h10l10-16h10l6 16M30 18h10l4 12M22 30h14"/></svg>'};
 function pon(){document.querySelectorAll("#car .card").forEach(function(c){var k=(c.className.match(/\bc[1-7]\b/)||[])[0],ic=c.querySelector(".ic");if(k&&ic&&!ic.dataset.sv){ic.innerHTML=I[k];ic.dataset.sv=1}var n=c.querySelector(".num");if(n&&/[^\d]/.test(n.textContent)){var m={c5:"05",c6:"06",c7:"07"}[k];if(m)n.textContent=m}})}
 pon();var IM={c1:1,c2:2,c3:3,c4:4,c5:5};document.querySelectorAll("#car .card").forEach(function(c){var k=(c.className.match(/\bc[1-5]\b/)||[])[0];if(k&&!c.classList.contains("im")){c.classList.add("im");c.setAttribute("aria-label",(c.querySelector("b")||{}).textContent||"");c.insertAdjacentHTML("afterbegin",'<img src="img/app-c'+IM[k]+'.jpg" alt="">')}});new MutationObserver(pon).observe(document.getElementById("car"),{childList:true})})();</script>
+<script src="icono-vivo.js" defer></script>
 </body></html>
