@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="102";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="103";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1929,7 +1929,7 @@ $("prFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f
     const prev=(DB.prest&&DB.prest.lista)||[],web=prev.filter(p=>p.src==="web"),xl=prev.filter(p=>p.src!=="web"),usados=new Set();let nuevos=0,act=0;
     const nm=x=>String(x||"").toUpperCase().replace(/\s+/g," ").trim();
     const busca=p=>{let o=xl.find(q=>q.fi===p.fi&&nm(q.n)===nm(p.n)&&!usados.has(q));if(!o)o=xl.find(q=>nm(q.n)===nm(p.n)&&!usados.has(q));if(o)usados.add(o);return o};
-    const hoyX=isoD(new Date());const lista=r.lista.map(p=>{const o=busca(p);if(r.sinDetalle){p.ab=[];const ya=o?(o.ab||[]).reduce((a,b)=>a+(+b.m||0),0):0;if(p.abT>ya)p.ab=[{f:hoyX,m:p.abT-ya,d:ya?"Diferencia según Excel":"Abonado según Excel"}]}delete p.abT;const wab=o?(o.ab||[]).filter(a=>(r.sinDetalle||a.w)&&!p.ab.some(b=>b.f===a.f&&+b.m===+a.m)):[];if(o)act++;else nuevos++;const extra={};if(o&&o.ints&&o.ints.length)extra.ints=o.ints;if(o&&o.canc)extra.canc=o.canc;return Object.assign({},p,{ab:[...p.ab,...wab].sort((q,s2)=>String(q.f).localeCompare(String(s2.f))),nota:o&&o.nota||""},extra)});
+    const hoyX=isoD(new Date());const lista=r.lista.map(p=>{const o=busca(p);if(r.sinDetalle){p.ab=[];const ya=o?(o.ab||[]).reduce((a,b)=>a+(+b.m||0),0):0;if(p.abT>ya)p.ab=[{f:hoyX,m:p.abT-ya,d:ya?"Diferencia según Excel":"Abonado según Excel"}]}delete p.abT;const wab=o?(o.ab||[]).filter(a=>(r.sinDetalle||a.w)&&!p.ab.some(b=>b.f===a.f&&+b.m===+a.m)):[];if(o)act++;else nuevos++;const extra={};if(o&&o.ini)extra.ini=o.ini;if(o&&o.ints&&o.ints.length)extra.ints=o.ints;if(o&&o.canc)extra.canc=o.canc;return Object.assign({},p,{ab:[...p.ab,...wab].sort((q,s2)=>String(q.f).localeCompare(String(s2.f))),nota:o&&o.nota||""},extra)});
     const sobran=xl.filter(q=>!usados.has(q)&&(q.pr||q.in||(q.ab||[]).length)).map(q=>Object.assign({},q,{fi:null,src:"web"}));
     DB.prest={act:new Date().toISOString(),fuente:f.name,lista:[...lista,...web,...sobran]};await saveDraft();prRender();
     toast(`Excel leído: ${act} actualizados, ${nuevos} nuevos${web.length+sobran.length?`, ${web.length+sobran.length} que no están en el Excel se mantienen`:""}. Toca 💾 Guardar.`)}
@@ -1990,7 +1990,7 @@ function prForm(p){
   $("prBody").innerHTML=`<form class="prform" id="prF" autocomplete="off">
     <div class="wide"><label for="pfN">Cliente / cuenta</label><input id="pfN" list="pfNs" value="${esc(p.n)}" placeholder="Ej. ROSI/ANDREA 3" required><datalist id="pfNs">${nombres.map(x=>`<option value="${esc(x)}">`).join("")}</datalist></div>
     <div><label for="pfT">Teléfono (WhatsApp)</label><input id="pfT" inputmode="tel" value="${esc(p.tel)}" placeholder="8888 8888"></div>
-    <div><label for="pfI0">Fecha del préstamo</label><input id="pfI0" type="date" value="${esc(p.ini||isoD(new Date()))}" required></div>
+    <div><label for="pfI0">Fecha del préstamo</label><input id="pfI0" type="date" value="${esc(p.ini||(n?isoD(new Date()):(prInfo(p).ini||"")))}" required></div>
     <div><label for="pfP">Monto prestado (₡)</label><input id="pfP" type="number" min="0" step="1" inputmode="numeric" value="${p.pr||""}" placeholder="Escriba el monto"></div>
     <div><label for="pfIn">Interés (₡)</label><input id="pfIn" type="number" min="0" step="1" inputmode="numeric" value="${p.in||""}" placeholder="₡ del interés (0 si no cobra)"></div>
     <div><label for="pfPct">o interés en %</label><input id="pfPct" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ej. 20"></div>
@@ -2080,7 +2080,7 @@ function qaModo(p){qaEdit=p||null;const sm=$("prAddBox").querySelector("summary"
   else{sm.textContent="➕ Agregar préstamo";bt.textContent="💾 Guardar préstamo";$("qaS").closest("div").hidden=false;$("prAddBox").classList.remove("editando")}}
 function qaCargar(p){const cc=qaCli,ced=$("qaCed").value,no=$("qaNo").value;qaLimpiar();if(cc){qaCli=cc;document.querySelectorAll(".qacli").forEach(x=>x.hidden=false);$("qaCed").value=ced;$("qaNo").value=no}const base=cliBase(p.n),cta=String(p.n).includes("/")?String(p.n).split("/").slice(1).join("/").trim():"";
   $("qaN").value=base;$("qaD").value=cta;$("qaT").value=p.tel||"";$("qaP").value=+p.pr||"";$("qaI").value=+p.in||0;$("qaPc").value=(+p.pr&&+p.in)?Math.round(+p.in/+p.pr*1000)/10:"";
-  $("qaF").value=p.ini||isoD(new Date());$("qaM").value=p.mod||"Semanal";$("qaC").value=+p.cu||1;qaModo(p);qaPrev();qaYa();
+  $("qaF").value=p.ini||(prInfo(p).ini||"");$("qaM").value=p.mod||"Semanal";$("qaC").value=+p.cu||1;qaModo(p);qaPrev();qaYa();
   $("prAddBox").open=true;$("prAddBox").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("qaP").focus(),400)}
 function qaYa(){const box=$("qaYa"),n=UP($("qaN").value);const ps=n?(DB.prest&&DB.prest.lista||[]).filter(p=>cliBase(p.n)===n).map(prInfo):[];
   if(!ps.length){box.hidden=true;box.innerHTML="";return}box.hidden=false;
