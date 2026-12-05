@@ -1,7 +1,7 @@
 // DALACELL: permite instalar la app y usarla sin internet.
 // Con internet siempre trae la versión más nueva y guarda una copia.
 // Sin internet abre la última copia guardada, para seguir trabajando.
-const VERSION = "2026-12-04-offline-5";
+const VERSION = "2026-12-04-offline-6";
 const CACHE = "dalacell-offline-v1";
 const AFUERA = /^https:\/\/(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 const BASE=["acceder.html", "admin-clientes.html", "admin.html", "app.html", "aprobar.html", "atras.js", "aviso-legal.html", "catalogo.html", "chat-flotante.js", "clientes.js", "colaborador.html", "cuenta.html", "entrar.html", "equipo.html", "factura.html", "iconos.js", "index.html", "menu-tienda.js","mascota.js", "panel.html", "pedido.html", "permiso.html", "seg-comun.js", "seguridad.js", "supabase-config.js", "tema-interno.css", "tema-morado.css", "tienda-borrador.js", "tienda-productos.js", "manifest.webmanifest", "manifest-equipo.webmanifest", "version.json", "icono-192.png", "icono-512.png", "favicon-48.png", "apple-touch-icon.png", "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"];
