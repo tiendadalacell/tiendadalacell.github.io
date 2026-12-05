@@ -451,6 +451,139 @@ window.CATALOGO = [
   "cat": "Electrónica",
   "items": [
    {
+    "id": "pmxbbf9377aabbe",
+    "n": "Llave maya (pen drive) PVOT 32 GB",
+    "d": "Memoria USB metálica de 32 GB.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fd8a1ecc4f65ce3c.jpg",
+    "vid": "videos/llave-maya-32gb.mp4"
+   },
+   {
+    "id": "pmxbbf91665f3cf",
+    "n": "Monitor curvo Samsung Odyssey G5 G55H 34\"",
+    "d": "Ultra WQHD, 180 Hz, curvatura 1000R.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b97c5ca5f3841fb8.jpg"
+   },
+   {
+    "id": "pmxbbf8f653a3fd",
+    "n": "Monitor curvo LG UltraGear 27GS60QC-B 27\"",
+    "d": "QHD, 180 Hz, 1 ms, HDR10, curvatura 1000R.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f5e4e9f8beb31f57.jpg"
+   },
+   {
+    "id": "pmxbbf8d5e69f82",
+    "n": "Monitor curvo LG 34WR55QC-B 34\" UltraWide",
+    "d": "WQHD, HDR10, 100 Hz y USB tipo C.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a17ffa730683b3b8.jpg"
+   },
+   {
+    "id": "pmxbbf8abf58b31",
+    "n": "Barra de sonido LG S40T",
+    "d": "Dolby Audio, con subwoofer inalámbrico.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e52cdfff75089790.jpg"
+   },
+   {
+    "id": "pmxbbf832b6d296",
+    "n": "Barra de sonido Ultimea 5.1.2 Dolby Atmos",
+    "d": "Con subwoofer y 2 parlantes traseros.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4ac04971ca3d72bc.jpg"
+   },
+   {
+    "id": "pmxbbf8086656e0",
+    "n": "Mini cámara de vigilancia WiFi",
+    "d": "Cámara inalámbrica para casa, se ve desde el celular.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c90a3a49845257f3.jpg"
+   },
+   {
+    "id": "pmxbbf7e1abcdb5",
+    "n": "Circuito de 4 cámaras de vigilancia negro",
+    "d": "Kit de 4 cámaras con visión nocturna y grabador (DVR).",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9855dc8e2dd0a8d0.jpg"
+   },
+   {
+    "id": "pmxbbf7b701c24a",
+    "n": "Consola de videojuegos retro M18",
+    "d": "Consola portátil con pantalla y controles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1b837becfacdcc02.jpg"
+   },
+   {
+    "id": "pmxbbf6e431a4dc",
+    "n": "Batería de emergencia Power Bank ET-PD38 Earldom",
+    "d": "40 000 mAh, carga rápida PD 22.5 W, con luz y asa.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/68e3c800cdd77f9b.jpg"
+   },
+   {
+    "id": "pmxbbf6b9b94ab2",
+    "n": "Pantalla inteligente V6 10\" RJ09 para carro",
+    "d": "CarPlay y Android Auto, con cámara frontal y cámara de retroceso.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6acbb29089db1f0d.jpg"
+   },
+   {
+    "id": "pmxbbf68de1fe65",
+    "n": "Holder de mesa ET-EH201 Earldom",
+    "d": "Soporte metálico ajustable para tablet o laptop.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d9565c864c4278b5.jpg"
+   },
+   {
     "id": "pmxba44c4c161d3",
     "n": "Barra de sonido Samsung HW-B750F Serie B",
     "d": "5.1 canales, modelo 2025, mejora de voz y Q-Symphony. Con subwoofer y control.",
@@ -1371,6 +1504,17 @@ window.CATALOGO = [
   "cat": "Ropa",
   "items": [
    {
+    "id": "pmxbbf7384cb07b",
+    "n": "Bolso ET-BG04 Earldom",
+    "d": "Bolso de mano negro con zíper, ideal para tablet o documentos.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f0a044ab5cf3457d.jpg"
+   },
+   {
     "id": "pmx6cebfc39c7d0",
     "n": "Bolso de mano con dije de cerezas",
     "d": "Colores: negro, blanco, mostaza, rojo, café, rosado y celeste.",
@@ -1486,6 +1630,29 @@ window.CATALOGO = [
  {
   "cat": "Hogar",
   "items": [
+   {
+    "id": "pmxbbf880f41e06",
+    "n": "Taladro inalámbrico 18 V con kit de accesorios",
+    "d": "Con 2 baterías, brocas, puntas y maletín.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/76bdef58f0b85aee.jpg",
+    "vid": "videos/taladro-18v.mp4"
+   },
+   {
+    "id": "pmxbbf85e67c294",
+    "n": "Proyector de luces navideñas",
+    "d": "Proyecta figuras de colores en la pared: árboles, regalos y copos de nieve.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/54c9410adf8f6f5f.jpg"
+   },
    {
     "id": "pmxba4416fb5ff0",
     "n": "Humidificador M351 casita con conejito",
@@ -2593,6 +2760,39 @@ window.CATALOGO = [
   "cat": "Bebés y juguetes",
   "items": [
    {
+    "id": "pmxbbf78c271b76",
+    "n": "Juego dominó tren DT01 azul",
+    "d": "Tren que va colocando las fichas de dominó solo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/53bc8715b6cd4b66.jpg"
+   },
+   {
+    "id": "pmxbbf763abdc13",
+    "n": "Juego de pistolas con torre P4 1530",
+    "d": "2 pistolas y torre giratoria para jugar en casa.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a8e769a2d9d0d462.jpg"
+   },
+   {
+    "id": "pmxbbf611ddd613",
+    "n": "Juegos didácticos de ciencia (kits de madera)",
+    "d": "Kits para armar: volcán, carro a control remoto, robot insecto, elevador hidráulico y péndulo de Newton.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b0abd5192a4989c7.jpg"
+   },
+   {
     "id": "pmx6ceefe494067",
     "n": "Perro robot inteligente con control",
     "d": "Control remoto, batería recargable, canasta y diferentes maniobras. Incluye cable de carga.",
@@ -2640,6 +2840,17 @@ window.CATALOGO = [
  {
   "cat": "Motos y bicis",
   "items": [
+   {
+    "id": "pmxbbf70fef67f0",
+    "n": "Inflador ET-V4 Earldom negro",
+    "d": "Inflador portátil recargable para llantas de carro, moto, bici y bolas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2f59e6498498444d.jpg"
+   },
    {
     "id": "pmx6ydjsw4qu",
     "n": "Moto Sobrina",
@@ -2874,6 +3085,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-05T15:02:22.189Z";
+window.PRODUCTOS_ACT = "2026-12-05T15:04:13.911Z";
 // Los productos sin nombre se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()})})}).filter(function(c){return c.items.length});
