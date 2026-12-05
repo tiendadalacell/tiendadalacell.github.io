@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><script src="prueba.js?v=1"></script><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="41";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="42";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL</title>
@@ -351,7 +351,7 @@ function card(i){
     ${i.t.includes("gratis")?`<span class="ship">Envío gratis</span>`:""}
     <div class="pr"><span class="price${i.p?"":" np"}">${i.p?money(i.p):"Consultar precio"}</span>${i.a?`<span class="old">${money(i.a)}</span>`:""}</div>
     ${i.p&&window.DLX_APPCLI?`<button type="button" class="quiero" data-quiero="${i.id}">🛒 Lo quiero a mi cuenta</button>`:""}
-    ${i.p?`<div id="c-${i.id}">${ctl(i.id)}</div>`:`<a class="waq" target="_blank" rel="noopener" href="https://wa.me/${String(TIENDA.whatsapp||"50670477013").replace(/\D/g,"")}?text=${encodeURIComponent("Hola, ¿qué precio tiene "+i.n+"?")}">💬 Consultar precio</a>`}</article>`}
+    ${i.p?`<div id="c-${i.id}">${ctl(i.id)}</div>`:`<a class="waq" data-consulta="${i.id}" target="_blank" rel="noopener" href="https://wa.me/${String(TIENDA.whatsapp||"50670477013").replace(/\D/g,"")}?text=${encodeURIComponent("Hola, ¿qué precio tiene "+i.n+"?")}">💬 Consultar precio</a>`}</article>`}
 function render(){
   const q=$("q").value.trim().toLowerCase(); let html="";
   for(const c of CATALOGO){
@@ -446,7 +446,7 @@ document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();
 if(navigator.share){try{navigator.share=function(){return Promise.reject(new Error("Compartir requiere permiso del dueño"))}}catch(_){}}})()</script>
 <script src="atras.js" defer></script>
 <script src="canal.js?v=1"></script>
-<script src="mascota.js?v=9" defer></script>
+<script src="mascota.js?v=10" defer></script>
 <script src="icono-vivo.js" defer></script>
 <div id="qModal" hidden role="dialog" aria-modal="true" aria-labelledby="qT"><div class="qb" id="qB"></div></div>
 <script>
@@ -472,6 +472,13 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
     DLX_CHAT.enviar(txt,c.n).then(function(){cerrar();try{navigator.vibrate&&navigator.vibrate(60)}catch(_){}DLX_CHAT.abrir()})
       .catch(function(){document.getElementById("qE").textContent="No se pudo enviar. Revise el internet e intente de nuevo.";s.disabled=false;s.textContent="✅ Sí, lo quiero"})}});
 })();
+</script>
+<script>
+/* "Consultar precio" llega al chat de la tienda (si en el Panel escogió Chat) */
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-consulta]");if(!a)return;
+  if(!(window.DLX_CANAL&&DLX_CANAL.destino==="chat"&&window.DLX_CHAT&&DLX_CHAT.preguntar))return;
+  var id=a.dataset.consulta,it=null;(window.CATALOGO_TODO||window.CATALOGO||[]).forEach(function(c){(c.items||[]).forEach(function(i){if(String(i.id)===String(id))it=i})});if(!it)return;
+  e.preventDefault();DLX_CHAT.preguntar("💬 Hola, ¿qué precio tiene "+it.n+"?\n[[DLX:"+JSON.stringify({t:"precio",id:it.id,n:it.n})+"]]")},true);
 </script>
 </body>
 </html>
