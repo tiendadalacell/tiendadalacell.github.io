@@ -8,7 +8,6 @@ android {
         targetSdk 34
         versionCode((System.getenv("DLX_VC") ?: "1") as int)
         versionName "1." + (System.getenv("DLX_VC") ?: "1")
-        resValue "string", "asset_statements", '[{ \\"relation\\": [\\"delegate_permission/common.handle_all_urls\\"], \\"target\\": {\\"namespace\\": \\"web\\", \\"site\\": \\"https://tiendadalacell.github.io\\"}}]'
     }
     flavorDimensions "app"
     productFlavors {
@@ -17,16 +16,12 @@ android {
             applicationId "com.dalacell.tienda"
             resValue "string", "app_name", "DALACELL"
             resValue "string", "launch_url", "https://tiendadalacell.github.io/app.html"
-            resValue "string", "provider_authority", "com.dalacell.tienda.fileprovider"
-            manifestPlaceholders = [proveedor: "com.dalacell.tienda.fileprovider"]
         }
         equipo {
             dimension "app"
             applicationId "com.dalacell.equipo"
             resValue "string", "app_name", "DALACELL Equipo"
             resValue "string", "launch_url", "https://tiendadalacell.github.io/equipo.html"
-            resValue "string", "provider_authority", "com.dalacell.equipo.fileprovider"
-            manifestPlaceholders = [proveedor: "com.dalacell.equipo.fileprovider"]
         }
     }
     signingConfigs {
@@ -40,4 +35,4 @@ android {
     buildTypes { release { minifyEnabled false; signingConfig signingConfigs.firma } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
-dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }
+dependencies { }
