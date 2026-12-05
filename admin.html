@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="56";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="57";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -486,6 +486,10 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
           <input type="text" id="fName" placeholder="Ej. Cargador rápido USB-C 25 W" maxlength="80">
           <label for="fDesc">Descripción corta</label>
           <textarea id="fDesc" rows="2" placeholder="Ej. Compatible con Samsung y iPhone. Incluye cable." maxlength="160"></textarea>
+          <label for="fVid">🎬 Video (opcional)</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><input type="url" id="fVid" placeholder="Enlace de YouTube, TikTok, Facebook o Drive" style="flex:1;min-width:200px"><button type="button" class="btn ghost small" id="subVid">📤 Subir video</button><button type="button" class="btn danger small" id="quitVid">Quitar</button></div>
+          <small id="vidEst" style="display:block;color:#6b7280;margin:4px 0 8px">Si lo deja vacío, el producto sale solo con la foto. Con video, en el catálogo sale el botón ▶ Video.</small>
+          <input type="file" id="fVidF" accept="video/*" hidden>
           <label for="fCat">Categoría</label>
           <select id="fCat"></select>
           <div class="two">
@@ -775,7 +779,7 @@ function renderEditor(){
   const i=item();
   $("form").hidden=!i; $("edEmpty").hidden=!!i;
   if(!i) return;
-  $("fName").value=i.n||""; $("fDesc").value=i.d||"";
+  $("fName").value=i.n||""; $("fDesc").value=i.d||""; $("fVid").value=i.vid||"";
   $("fCat").innerHTML=C.map((c,ci)=>`<option value="${ci}" ${ci===cur.c?"selected":""}>${esc(c.cat)}</option>`).join("");
   $("fPrice").value=i.p||""; $("fOld").value=i.a||"";
   $("fStock").value=i.s??""; $("fMin").value=i.min??""; $("fSku").value=i.sku||"";
@@ -817,6 +821,16 @@ $("removePhoto").onclick=()=>{delete item().img;photoUI();changed()};
 // --- Campos del producto
 $("fName").oninput=e=>{item().n=e.target.value;changed()};
 $("fDesc").oninput=e=>{item().d=e.target.value;changed()};
+$("fVid").oninput=e=>{const v=e.target.value.trim();if(v)item().vid=v;else delete item().vid;changed()};
+$("quitVid").onclick=()=>{delete item().vid;$("fVid").value="";changed();toast("Video quitado: sale solo la foto")};
+$("subVid").onclick=()=>{if(!(window.GHPUB&&GHPUB.tok())){toast("Primero conecte GitHub para poder subir videos");return}$("fVidF").click()};
+$("fVidF").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  if(f.size>40*1024*1024){alert("El video pesa más de 40 MB. Mejor súbalo a YouTube y pegue el enlace.");return}
+  const it=item(),est=$("vidEst");est.textContent="📤 Subiendo video… no cierre esta página";
+  try{const b=new Uint8Array(await f.arrayBuffer());let s="";for(let k=0;k<b.length;k+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(k,k+0x8000));
+    const h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",b))].slice(0,8).map(x=>x.toString(16).padStart(2,"0")).join(""),ext=(/\.(\w+)$/.exec(f.name)||[,"mp4"])[1].toLowerCase(),p=`videos/${h}.${ext}`;
+    await GHPUB.putB64(p,btoa(s),"Video de producto");it.vid=p;$("fVid").value=p;changed();est.textContent="✅ Video subido. Toque Publicar para que salga en la tienda."}
+  catch(err){est.textContent="❌ No se pudo subir el video. Revise el internet o use un enlace de YouTube."}};
 $("fPrice").oninput=e=>{item().p=Number(e.target.value)||0;changed()};
 $("fStock").oninput=e=>{const v=e.target.value;if(v==="")delete item().s;else item().s=Math.max(0,parseInt(v)||0);changed()};
 $("fMin").oninput=e=>{const v=e.target.value;if(v==="")delete item().min;else item().min=Math.max(0,parseInt(v)||0);changed()};

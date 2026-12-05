@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><script src="prueba.js?v=1"></script><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="46";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="47";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL</title>
@@ -354,10 +354,11 @@ function card(i){
     ${i.p&&window.DLX_APPCLI?`<button type="button" class="quiero" data-quiero="${i.id}">🛒 Lo quiero a mi cuenta</button>`:""}
     ${i.p?`<div id="c-${i.id}">${ctl(i.id)}</div>`:`<a class="waq" data-consulta="${i.id}" target="_blank" rel="noopener" href="https://wa.me/${String(TIENDA.whatsapp||"50670477013").replace(/\D/g,"")}?text=${encodeURIComponent("Hola, ¿qué precio tiene "+i.n+"?")}">💬 Consultar precio</a>`}</article>`}
 function render(){
-  const q=$("q").value.trim().toLowerCase(); let html="";
+  const nq=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const q=nq($("q").value.trim()),qs=q.split(/\s+/).filter(Boolean).map(w=>w.length>4?w.replace(/(es|s)$/,""):w); let html="";
   for(const c of CATALOGO){
-    if(cat!=="Todo"&&c.cat!==cat) continue;
-    let items=c.items.filter(i=>(!onlySale||i.t.includes("oferta"))&&(!onlyShip||i.t.includes("gratis"))&&(!q||(i.n+" "+i.d+" "+c.cat).toLowerCase().includes(q)));
+    if(cat!=="Todo"&&c.cat!==cat&&!q) continue;
+    let items=c.items.filter(i=>(!onlySale||i.t.includes("oferta"))&&(!onlyShip||i.t.includes("gratis"))&&(!q||(t=>qs.every(w=>t.includes(w)))(nq(i.n+" "+i.d+" "+c.cat))));
     if(sort) items=[...items].sort((a,b)=>sort==="asc"?a.p-b.p:b.p-a.p);
     if(!items.length) continue;
     html+=`<section class="cat"><h2>${c.cat}<small>${items.length} productos</small></h2><div class="grid">${items.map(card).join("")}</div></section>`;
@@ -485,7 +486,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div id="vidM" hidden><button type="button" aria-label="Cerrar">✕</button><video controls playsinline preload="metadata"></video></div>
 <script>(function(){var M=document.getElementById("vidM"),V=M.querySelector("video");function cerrar(){V.pause();V.removeAttribute("src");V.load();M.hidden=true}
 M.querySelector("button").onclick=cerrar;M.onclick=function(e){if(e.target===M)cerrar()};
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-vid]");if(!b)return;e.preventDefault();e.stopPropagation();V.src=b.dataset.vid;M.hidden=false;V.play().catch(function(){})},true)})();</script>
+var F=null;function cerrar2(){if(F){F.remove();F=null}V.hidden=false}
+M.querySelector("button").addEventListener("click",cerrar2);M.addEventListener("click",function(e){if(e.target===M)cerrar2()});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-vid]");if(!b)return;e.preventDefault();e.stopPropagation();var u=b.dataset.vid,y=/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/.exec(u);
+  if(y){V.hidden=true;F=document.createElement("iframe");F.src="https://www.youtube.com/embed/"+y[1]+"?autoplay=1&rel=0";F.allow="autoplay; encrypted-media; picture-in-picture";F.allowFullscreen=true;F.style.cssText="width:min(480px,100%);aspect-ratio:9/16;max-height:86vh;border:0;border-radius:16px;background:#000";M.appendChild(F);M.hidden=false;return}
+  if(/^videos\/|\.(mp4|webm|mov|m4v)(\?|$)/i.test(u)){V.hidden=false;V.src=u;M.hidden=false;V.play().catch(function(){});return}
+  window.open(u,"_blank","noopener")},true)})();</script>
 </body>
 </html>
 
