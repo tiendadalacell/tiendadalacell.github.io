@@ -1,0 +1,55 @@
+/* DALACELL · Pedir un producto al proveedor desde el Chat de clientes o la página de Proveedores:
+   por WhatsApp con la foto y/o a la app del proveedor. Solo para el dueño (usa su sesión).
+   © 2026 DALACELL. Todos los derechos reservados. */
+(function(){
+  var esc = function(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  function prods(){ var L = []; (window.CATALOGO_TODO || window.CATALOGO || []).forEach(function(c){ (c.items || []).forEach(function(i){ if (String(i.n || "").trim()) L.push({ id: i.id, n: i.n, img: i.img || "", cat: c.cat }); }); }); return L; }
+  function mapa(){ try { return JSON.parse(localStorage.getItem("dalacell-prodprov") || "{}") || {}; } catch (_) { return {}; } }
+  function pv(n){ return (window.DLX_PVS ? DLX_PVS() : []).find(function(p){ return p.n.toUpperCase() === String(n || "").toUpperCase(); }) || null; }
+  var CSS = "#ppBg{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:14px;background:#000a}#ppBg .m{width:min(520px,100%);max-height:92vh;overflow:auto;background:#140a24;border:1px solid #7c3aed77;border-radius:20px;padding:16px;color:#f3e8ff;font-family:system-ui,sans-serif}" +
+    "#ppBg h2{margin:0 0 8px;font-size:19px}#ppBg label{display:grid;gap:4px;margin:10px 0;font-weight:700;font-size:13px}#ppBg input,#ppBg select,#ppBg textarea{min-height:44px;border-radius:12px;border:1px solid #ffffff33;background:#0b0612;color:#fff;padding:8px 12px;font:inherit;color-scheme:dark}" +
+    "#ppBg .pr{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;background:#ffffff0d;cursor:pointer;margin:4px 0}#ppBg .pr img,#ppBg .pr i{width:46px;height:46px;border-radius:10px;object-fit:cover;background:#fff;flex:none;display:grid;place-items:center;font-style:normal}" +
+    "#ppBg .sel{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:#7c3aed22;border:1px solid #7c3aed66}#ppBg .sel img{width:90px;height:90px;border-radius:12px;object-fit:cover;background:#fff}" +
+    "#ppBg .bb{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}#ppBg .bb button{flex:1;min-width:150px;min-height:48px;border:0;border-radius:13px;font:800 15px system-ui;cursor:pointer;color:#fff;background:#ffffff1f}#ppBg .bb .wa{background:#16a34a}#ppBg .bb .ap{background:linear-gradient(135deg,#7c3aed,#ff5a36)}#ppBg .bb button:disabled{opacity:.45}" +
+    "#ppBg .ms{min-height:20px;font-weight:700;color:#86efac;margin:8px 0 0}#ppBg .lst{max-height:220px;overflow:auto}";
+  window.DLX_PEDIR_PROV = function(sb, ini){
+    ini = ini || {}; if (!document.getElementById("ppCss")) { var st = document.createElement("style"); st.id = "ppCss"; st.textContent = CSS; document.head.appendChild(st); }
+    var P = prods(), M = mapa(), sel = ini.id ? P.find(function(x){ return x.id === ini.id; }) : null, apps = [];
+    if (!sel && ini.n) sel = P.find(function(x){ return x.n.toLowerCase() === String(ini.n).toLowerCase(); }) || null;
+    var bg = document.createElement("div"); bg.id = "ppBg"; bg.onclick = function(e){ if (e.target === bg) bg.remove(); }; document.body.appendChild(bg);
+    function opts(v){ return '<option value="">— Escoja el proveedor —</option>' + (window.DLX_PVS ? DLX_PVS() : []).map(function(p){ return '<option value="' + esc(p.n) + '"' + (String(v || "").toUpperCase() === p.n.toUpperCase() ? " selected" : "") + ">" + esc(p.n) + (p.tel ? " · " + esc(p.tel) : "") + (apps.some(function(a){ return a.nombre.toUpperCase() === p.n.toUpperCase() && a.activo; }) ? " · 📲 app" : "") + "</option>"; }).join(""); }
+    function pintar(){
+      var pvSel = sel && M[sel.id] && M[sel.id].pv ? M[sel.id].pv : (ini.pv || "");
+      bg.innerHTML = '<div class="m" role="dialog" aria-modal="true"><div style="display:flex;align-items:center;gap:8px"><h2 style="flex:1">📲 Pedirle al proveedor</h2><button type="button" id="ppX" style="min-height:40px;border:0;border-radius:10px;background:#ffffff1f;color:#fff;padding:0 12px;cursor:pointer">✕</button></div>' +
+        (ini.cli ? '<p style="margin:0;color:#c4b5fd;font-size:13px">Pedido de: <b>' + esc(ini.cli) + "</b> (el proveedor no ve los datos del cliente)</p>" : "") +
+        (sel ? '<div class="sel" style="margin-top:10px">' + (sel.img ? '<img src="' + esc(sel.img) + '" alt="">' : "") + '<div style="flex:1"><b>' + esc(sel.n) + '</b><br><small style="color:#a78bfa">' + esc(sel.cat) + '</small><br><a href="#" id="ppCam" style="color:#fde68a;font-size:13px">Cambiar producto</a></div></div>' :
+          '<label>Producto<input id="ppQ" placeholder="Busque el producto…" autocomplete="off"></label><div class="lst" id="ppL"></div>') +
+        '<label>Proveedor<select id="ppP">' + opts(pvSel) + '</select></label><div style="display:grid;grid-template-columns:110px 1fr;gap:8px"><label>Cantidad<input id="ppC" type="number" min="1" value="' + (ini.c || 1) + '"></label><label>Nota para el proveedor<input id="ppN" maxlength="300" placeholder="Ej.: color celeste" value="' + esc(ini.nota || "") + '"></label></div>' +
+        '<div class="bb"><button type="button" class="wa" id="ppW">📲 WhatsApp con foto</button><button type="button" class="ap" id="ppA">📦 A su app de proveedor</button></div><p class="ms" id="ppM"></p></div>';
+      document.getElementById("ppX").onclick = function(){ bg.remove(); };
+      var q = document.getElementById("ppQ");
+      if (q) { var lista = function(){ var t = q.value.trim().toLowerCase(), R = P.filter(function(x){ return !t || x.n.toLowerCase().indexOf(t) >= 0; }).slice(0, 30);
+          document.getElementById("ppL").innerHTML = R.map(function(x){ return '<div class="pr" data-id="' + esc(x.id) + '">' + (x.img ? '<img src="' + esc(x.img) + '" alt="">' : "<i>📦</i>") + "<div><b>" + esc(x.n) + '</b><br><small style="color:#a78bfa">' + esc(x.cat) + "</small></div></div>"; }).join("");
+          document.querySelectorAll("#ppL .pr").forEach(function(d){ d.onclick = function(){ sel = P.find(function(x){ return x.id === d.dataset.id; }); pintar(); }; }); };
+        q.oninput = lista; lista(); setTimeout(function(){ q.focus(); }, 50); }
+      var cam = document.getElementById("ppCam"); if (cam) cam.onclick = function(e){ e.preventDefault(); sel = null; pintar(); };
+      var s = document.getElementById("ppP"), A = document.getElementById("ppA");
+      var app = function(){ return apps.find(function(a){ return a.activo && a.nombre.toUpperCase() === String(s.value).toUpperCase(); }); };
+      var revisa = function(){ A.disabled = !app(); A.title = app() ? "" : "Ese proveedor todavía no tiene la app (dele acceso en Proveedores)"; }; s.onchange = revisa; revisa();
+      var datos = function(){ if (!sel) { alert("Escoja el producto."); return null; } if (!s.value) { alert("Escoja el proveedor."); return null; }
+        var c = Math.max(1, Math.round(+document.getElementById("ppC").value || 1)), n = document.getElementById("ppN").value.trim();
+        M[sel.id] = Object.assign({}, M[sel.id], { pv: s.value }); try { localStorage.setItem("dalacell-prodprov", JSON.stringify(M)); } catch (_) {}
+        return { c: c, n: n, p: pv(s.value), cod: (M[sel.id] && M[sel.id].cod) || "" }; };
+      document.getElementById("ppW").onclick = function(){ var d = datos(); if (!d) return; if (!d.p) { alert("Ese proveedor no tiene número."); return; }
+        var t = String(d.p.tel || "").replace(/\D/g, "").slice(-8);
+        var txt = "Hola " + d.p.n.split(" ")[0] + ", le escribe DALACELL (7047-7013). Necesito:\n• " + sel.n + (d.cod ? " (código " + d.cod + ")" : "") + "\n• Cantidad: " + d.c + (d.n ? "\n• Nota: " + d.n : "") + "\n¿Lo tiene disponible y qué día está listo?";
+        DLX_PROV_WA({ tel: t, web: d.p.web, texto: txt, img: sel.img }); document.getElementById("ppM").textContent = "✅ Abriendo WhatsApp del proveedor…"; };
+      A.onclick = function(){ var d = datos(); if (!d) return; var a = app(); if (!a) return; A.disabled = true; A.textContent = "Enviando…";
+        sb.from("pedidos_prov").insert({ prov: a.codigo, producto: sel.n, cantidad: d.c, nota: d.n || null, img: sel.img ? new URL(sel.img, location.href).href : null }).then(function(r){
+          if (r.error) { A.disabled = false; A.textContent = "📦 A su app de proveedor"; alert("No se pudo enviar: " + (/relation|does not exist/i.test(r.error.message) ? "falta correr el código de proveedores en Supabase." : r.error.message)); return; }
+          A.textContent = "✅ Enviado a su app"; document.getElementById("ppM").textContent = "✅ " + a.nombre + " ya lo ve en su app. Le avisamos cuando responda."; }); };
+    }
+    pintar();
+    if (sb) sb.from("proveedores_app").select("codigo,nombre,activo").then(function(r){ apps = (r && r.data) || []; if (document.getElementById("ppP")) { var v = document.getElementById("ppP").value; document.getElementById("ppP").innerHTML = opts(v); document.getElementById("ppP").onchange(); } });
+  };
+})();

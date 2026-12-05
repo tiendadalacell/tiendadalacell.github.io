@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Proveedores con app · DALACELL</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a0b2e">
+<link rel="icon" type="image/png" href="favicon-v2-48.png">
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="proveedores-base.js?v=1"></script>
+<script src="prov-wa.js?v=1"></script>
+<script src="prov-pedido.js?v=1"></script>
+<script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script>')</script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0b0612;color:#f3e8ff;font-family:system-ui,-apple-system,Roboto,sans-serif}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;background:linear-gradient(90deg,#5b21b6,#2a1150)}
+.top h1{margin:0;font-size:19px;flex:1}.top small{display:block;font-size:12px;color:#ddd6fe;font-weight:600}
+.btn{min-height:42px;padding:8px 13px;border:0;border-radius:12px;background:#ffffff1f;color:#fff;font:800 14px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:linear-gradient(135deg,#7c3aed,#ff5a36)}.btn.v{background:#16a34a}.btn.r{background:#dc262633;color:#fecaca}
+main{max-width:900px;margin:0 auto;padding:14px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;min-height:46px;border:1px solid #ffffff26;border-radius:12px;background:transparent;color:#ddd6fe;font:800 15px system-ui;cursor:pointer}.tabs .on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.card{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;padding:12px;margin:0 0 10px;border-radius:16px;background:#160a28;border:1px solid #ffffff1a}
+.card.nv{border-color:#22c55e;box-shadow:0 0 0 1px #22c55e66}.card img,.card .sin{width:84px;height:84px;border-radius:12px;object-fit:cover;background:#fff;display:grid;place-items:center;font-size:32px}
+.card h3{margin:0 0 3px;font-size:15px}.card p{margin:2px 0;font-size:13px;color:#ddd6fe}.card .ac{display:flex;flex-direction:column;gap:6px}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font:800 12px system-ui}.e-nuevo{background:#f59e0b;color:#1c1300}.e-lo_tengo{background:#16a34a}.e-no_tengo{background:#dc2626}.e-listo{background:#2563eb}.e-cancelado{background:#475569}
+.fila{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px;margin:0 0 10px;border-radius:16px;background:#160a28;border:1px solid #ffffff1a}
+.fila code{font:800 15px ui-monospace,monospace;color:#fde68a;letter-spacing:1px}.fila .ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.add{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;padding:12px;border-radius:16px;background:#7c3aed1a;border:1px dashed #a855f7;margin-bottom:14px}
+.add select,.add input{min-height:44px;border-radius:12px;border:1px solid #ffffff33;background:#0b0612;color:#fff;padding:0 12px;font:inherit}
+.log{max-width:380px;margin:40px auto;padding:22px;border-radius:18px;background:#160a28;border:1px solid #a855f777;display:grid;gap:10px}.log input{min-height:46px;border-radius:12px;border:1px solid #ffffff33;background:#0b0612;color:#fff;padding:0 12px;font:inherit}
+.vac{text-align:center;color:#a78bfa;padding:30px}.nota{color:#c4b5fd;font-size:13px;margin:0 0 12px}
+@media(max-width:640px){.card{grid-template-columns:70px 1fr}.card .ac{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.card img,.card .sin{width:70px;height:70px}.add{grid-template-columns:1fr}.fila{grid-template-columns:1fr}.fila .ac{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="top"><h1>🤝 Proveedores con app<small id="st">Conectando…</small></h1><button type="button" class="btn p" id="nuevoP">➕ Nuevo pedido</button><a class="btn" href="chat-clientes.html">💬 Clientes</a><a class="btn" href="panel.html">⬅ Panel</a></div>
+<main id="app"></main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},app=$("app"),CF=window.SUPA||{},sb=null,TAB="ped",FIL="pend",PED=[],PRV=[],timer=0;
+var esc=function(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var EST={nuevo:"🆕 Esperando",lo_tengo:"✅ Lo tiene",no_tengo:"❌ No lo tiene",listo:"📦 Listo",cancelado:"🚫 Cancelado"};
+function fh(s){try{return new Date(s).toLocaleString("es-CR",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}catch(_){return s}}
+function nombreDe(c){var p=PRV.find(function(x){return x.codigo===c});return p?p.nombre:"?"}
+function login(m){app.innerHTML='<form class="log" id="lf"><b>Entre con su cuenta de administrador</b><p class="nota">La misma del Chat de clientes.</p><input id="le" type="email" autocomplete="username" placeholder="Correo" value="'+esc(CF.admin||"")+'"><input id="lp" type="password" autocomplete="current-password" placeholder="Contraseña"><p style="color:#fca5a5;margin:0" '+(m?"":"hidden")+'>'+esc(m||"")+'</p><button class="btn p">Entrar</button></form>';$("st").textContent="Sin conectar";
+  $("lf").onsubmit=async function(e){e.preventDefault();var r=await sb.auth.signInWithPassword({email:$("le").value.trim(),password:$("lp").value});if(r.error)return login("Correo o contraseña incorrectos.");iniciar()}}
+async function traer(){var a=await sb.from("proveedores_app").select("*").order("nombre");if(a.error){app.innerHTML='<p class="vac">'+(/relation|does not exist|schema/i.test(a.error.message)?"⚠️ Falta correr en Supabase el código de <b>proveedores</b> (PROVEEDORES_PEGAR_EN_SUPABASE.sql).":"No se pudo leer: "+esc(a.error.message))+'</p>';return false}
+  PRV=a.data||[];var b=await sb.from("pedidos_prov").select("*").order("id",{ascending:false}).limit(300);PED=(b&&b.data)||[];return true}
+function pintar(){var nv=PED.filter(function(x){return!x.visto_dueno}).length,pend=PED.filter(function(x){return x.estado==="nuevo"}).length;
+  $("st").textContent=PRV.length+" proveedor"+(PRV.length===1?"":"es")+" con app"+(nv?" · "+nv+" respuesta"+(nv===1?"":"s")+" nueva"+(nv===1?"":"s"):"");document.title=(nv?"("+nv+") ":"")+"Proveedores con app · DALACELL";
+  var h='<div class="tabs"><button type="button" data-t="ped" class="'+(TAB==="ped"?"on":"")+'">📦 Pedidos'+(nv?" ("+nv+")":"")+'</button><button type="button" data-t="prv" class="'+(TAB==="prv"?"on":"")+'">🤝 Proveedores ('+PRV.length+')</button></div>';
+  if(TAB==="ped"){var V=PED.filter(function(x){return FIL==="todos"||(FIL==="pend"?x.estado==="nuevo":x.estado!=="nuevo"&&x.estado!=="cancelado")});
+    h+='<div class="tabs" style="margin-top:-4px">'+[["pend","⏳ Esperando ("+pend+")"],["resp","💬 Respondidos"],["todos","Todos"]].map(function(f){return'<button type="button" data-f="'+f[0]+'" class="'+(FIL===f[0]?"on":"")+'" style="min-height:38px;font-size:13px">'+f[1]+'</button>'}).join("")+'</div>';
+    h+=V.length?V.map(function(x){return'<div class="card '+(x.visto_dueno?"":"nv")+'">'+(x.img?'<img src="'+esc(x.img)+'" alt="">':'<div class="sin">📦</div>')+'<div><span class="chip e-'+esc(x.estado)+'">'+(EST[x.estado]||esc(x.estado))+'</span>'+(x.visto_dueno?"":' <b style="color:#86efac;font-size:12px">● NUEVO</b>')+'<h3>'+esc(x.producto)+' · '+esc(x.cantidad)+'</h3><p>🏪 <b>'+esc(nombreDe(x.prov))+'</b> · pedido '+esc(fh(x.creado))+'</p>'+(x.listo_para?'<p>🗓️ Listo: <b>'+esc(fh(x.listo_para))+'</b></p>':"")+(x.respuesta?'<p>💬 '+esc(x.respuesta)+'</p>':"")+(x.nota?'<p style="color:#a78bfa">📝 '+esc(x.nota)+'</p>':"")+'</div><div class="ac">'+(x.estado!=="cancelado"?'<button type="button" class="btn r" data-can="'+x.id+'">🚫 Cancelar</button>':'<button type="button" class="btn r" data-del="'+x.id+'">🗑</button>')+'</div></div>'}).join(""):'<p class="vac">No hay pedidos aquí. Mande uno desde el <b>💬 Chat de clientes</b> (botón 📲 Proveedor) o con <b>➕ Nuevo pedido</b>.</p>';
+  }else{h+='<p class="nota">Dele acceso a un proveedor: se le crea un <b>código</b> y se lo manda por WhatsApp con el enlace de la app. Con eso ve la tienda y los pedidos que usted le mande, y le responde si lo tiene y qué día y hora está listo.</p>';
+    h+='<div class="add"><select id="aN"><option value="">— Proveedor de su lista —</option>'+DLX_PVS().map(function(p){return'<option value="'+esc(p.n)+'" data-t="'+esc(p.tel||"")+'">'+esc(p.n)+(p.tel?" · "+esc(p.tel):"")+'</option>'}).join("")+'<option value="__n">➕ Otro…</option></select><input id="aT" type="tel" placeholder="WhatsApp del proveedor"><button type="button" class="btn p" id="aB">🔑 Dar acceso</button></div>';
+    h+=PRV.length?PRV.map(function(p){return'<div class="fila"><div><b>'+esc(p.nombre)+'</b> '+(p.activo?'<span class="chip e-lo_tengo">Activo</span>':'<span class="chip e-cancelado">Desactivado</span>')+'<br><small style="color:#a78bfa">Código:</small> <code>'+esc(p.codigo)+'</code>'+(p.telefono?'<br><small style="color:#a78bfa">📱 '+esc(p.telefono)+'</small>':"")+'</div><div class="ac"><button type="button" class="btn v" data-env="'+esc(p.codigo)+'">📲 Mandarle el acceso</button><button type="button" class="btn" data-act="'+esc(p.codigo)+'">'+(p.activo?"⏸️ Desactivar":"▶️ Activar")+'</button><button type="button" class="btn r" data-bor="'+esc(p.codigo)+'">🗑</button></div></div>'}).join(""):'<p class="vac">Todavía ningún proveedor tiene la app.</p>'}
+  app.innerHTML=h;
+  app.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){TAB=b.dataset.t;pintar()}});
+  app.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){FIL=b.dataset.f;pintar()}});
+  app.querySelectorAll("[data-can]").forEach(function(b){b.onclick=async function(){if(!confirm("¿Cancelar este pedido? El proveedor ya no lo verá."))return;await sb.from("pedidos_prov").update({estado:"cancelado",actualizado:new Date().toISOString()}).eq("id",+b.dataset.can);ciclo(true)}});
+  app.querySelectorAll("[data-del]").forEach(function(b){b.onclick=async function(){await sb.from("pedidos_prov").delete().eq("id",+b.dataset.del);ciclo(true)}});
+  if(TAB==="ped"){var ids=PED.filter(function(x){return!x.visto_dueno}).map(function(x){return x.id});if(ids.length)setTimeout(function(){sb.from("pedidos_prov").update({visto_dueno:true}).in("id",ids).then(function(){})},2500)}
+  if(TAB==="prv"){var aN=$("aN");aN.onchange=function(){var o=aN.selectedOptions[0];if(aN.value==="__n"){var n=(prompt("Nombre del proveedor:")||"").trim().toUpperCase();if(!n){aN.value="";return}var op=document.createElement("option");op.value=n;op.textContent=n;aN.insertBefore(op,aN.lastChild);aN.value=n;$("aT").value=""}else $("aT").value=o&&o.dataset.t||""};
+    $("aB").onclick=async function(){var n=aN.value,t=$("aT").value.replace(/\D/g,"").slice(-8);if(!n||n==="__n")return alert("Escoja el proveedor.");if(t.length!==8)return alert("Escriba el WhatsApp del proveedor (8 números).");
+      if(PRV.some(function(p){return p.nombre.toUpperCase()===n.toUpperCase()}))return alert("Ese proveedor ya tiene acceso.");
+      var A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint8Array(8)),cod=n.replace(/[^A-Z0-9]/gi,"").toUpperCase().slice(0,4)+"-"+[].map.call(r,function(b){return A[b%31]}).join("");
+      var x=await sb.from("proveedores_app").insert({codigo:cod,nombre:n,telefono:t});if(x.error)return alert("No se pudo: "+x.error.message);await ciclo(true);enviar(cod)}}
+  app.querySelectorAll("[data-env]").forEach(function(b){b.onclick=function(){enviar(b.dataset.env)}});
+  app.querySelectorAll("[data-act]").forEach(function(b){b.onclick=async function(){var p=PRV.find(function(x){return x.codigo===b.dataset.act});await sb.from("proveedores_app").update({activo:!p.activo}).eq("codigo",p.codigo);ciclo(true)}});
+  app.querySelectorAll("[data-bor]").forEach(function(b){b.onclick=async function(){if(!confirm("¿Quitarle la app a este proveedor? Se borran también sus pedidos."))return;await sb.from("proveedores_app").delete().eq("codigo",b.dataset.bor);ciclo(true)}});
+}
+function enviar(cod){var p=PRV.find(function(x){return x.codigo===cod});if(!p)return;var t=String(p.telefono||"").replace(/\D/g,"").slice(-8);
+  var txt="Hola "+p.nombre.split(" ")[0]+", le escribe DALACELL (7047-7013) 👋\nLe di acceso a nuestra app de proveedores: ahí ve la tienda y los pedidos que le mandamos, y nos dice si lo tiene y qué día y hora está listo.\n\n📲 App (Android): https://tiendadalacell.github.io/descargas/DALACELL-Proveedores.apk\n🌐 O en el navegador: https://tiendadalacell.github.io/proveedor.html#"+cod+"\n🔑 Su código: "+cod+"\n\nGracias 🙌";
+  if(!t){navigator.clipboard&&navigator.clipboard.writeText(txt);alert("Mensaje copiado.");return}
+  var u="https://wa.me/506"+t+"?text="+encodeURIComponent(txt);var w=window.open(u,"_blank","noopener");if(!w)location.href=u}
+async function ciclo(ya){clearTimeout(timer);if(await traer())pintar();timer=setTimeout(ciclo,document.hidden?60000:20000)}
+async function iniciar(){var u=(await sb.auth.getUser()).data.user;if(!u)return login();if(CF.admin&&u.email!==CF.admin){await sb.auth.signOut();return login("Esa cuenta no es la del administrador.")}ciclo(true)}
+$("nuevoP").onclick=function(){if(!sb)return;DLX_PEDIR_PROV(sb,{});var t=setInterval(function(){if(!document.getElementById("ppBg")){clearInterval(t);ciclo(true)}},1000)};
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&sb)ciclo(true)});
+if(!CF.url||!window.supabase){app.innerHTML='<p class="vac">Falta conectar la base de datos.</p>'}else{sb=supabase.createClient(CF.url,CF.key,{auth:{persistSession:true}});iniciar()}
+})();
+</script>
+<script src="cli-avisos.js?v=2" defer></script>
+</body>
+</html>

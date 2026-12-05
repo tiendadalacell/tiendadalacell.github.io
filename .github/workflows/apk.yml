@@ -46,12 +46,13 @@ jobs:
           cp android/app/build/outputs/apk/tienda/release/app-tienda-release.apk descargas/DALACELL.apk
           cp android/app/build/outputs/apk/equipo/release/app-equipo-release.apk descargas/DALACELL-Equipo.apk
           cp android/app/build/outputs/apk/clientes/release/app-clientes-release.apk descargas/DALACELL-Clientes.apk
+          cp android/app/build/outputs/apk/proveedores/release/app-proveedores-release.apk descargas/DALACELL-Proveedores.apk
           FP=$(keytool -list -v -keystore ~/dlx-firma/dalacell.jks -alias dalacell -storepass "$(cat ~/dlx-firma/pass)" | grep -m1 'SHA256:' | awk '{print $2}')
           python3 - "$FP" <<'PY'
           import json,sys
           fp=sys.argv[1];f='.well-known/assetlinks.json'
           d=[x for x in json.load(open(f)) if not x['target']['package_name'].startswith('com.dalacell.')]
-          for p in ('com.dalacell.tienda','com.dalacell.equipo'):
+          for p in ('com.dalacell.tienda','com.dalacell.equipo','com.dalacell.clientes','com.dalacell.proveedores'):
               d.append({"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":p,"sha256_cert_fingerprints":[fp]}})
           json.dump(d,open(f,'w'),indent=1)
           PY

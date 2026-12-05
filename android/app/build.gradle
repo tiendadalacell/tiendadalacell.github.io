@@ -25,6 +25,13 @@ android {
             resValue "string", "launch_url", "https://tiendadalacell.github.io/index.html"
             resValue "string", "permitidas", "index.html,catalogo.html,pedido.html,acceder.html,cuenta.html,factura.html,aviso-legal.html"
         }
+        proveedores {
+            dimension "app"
+            applicationId "com.dalacell.proveedores"
+            resValue "string", "app_name", "DALACELL Proveedores"
+            resValue "string", "launch_url", "https://tiendadalacell.github.io/proveedor.html"
+            resValue "string", "permitidas", "proveedor.html,index.html,catalogo.html,aviso-legal.html"
+        }
         equipo {
             dimension "app"
             applicationId "com.dalacell.equipo"

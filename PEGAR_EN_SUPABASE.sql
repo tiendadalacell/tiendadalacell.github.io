@@ -83,3 +83,58 @@ revoke all on function public.chat_enviar(text, text, text) from public;
 revoke all on function public.chat_leer(text, bigint) from public;
 grant execute on function public.chat_enviar(text, text, text) to anon, authenticated;
 grant execute on function public.chat_leer(text, bigint) to anon, authenticated;
+
+-- 4) App de PROVEEDORES: cada proveedor entra con su código, ve SOLO sus pedidos y responde si lo tiene y cuándo está listo
+create table if not exists public.proveedores_app (
+  codigo text primary key check (char_length(codigo) between 8 and 40),
+  nombre text not null,
+  telefono text,
+  activo boolean default true,
+  creado timestamptz default now()
+);
+create table if not exists public.pedidos_prov (
+  id bigint generated always as identity primary key,
+  prov text not null references public.proveedores_app(codigo) on delete cascade,
+  producto text not null check (char_length(producto) between 1 and 300),
+  cantidad int default 1 check (cantidad between 1 and 999),
+  nota text check (char_length(coalesce(nota,'')) <= 500),
+  img text,
+  estado text default 'nuevo' check (estado in ('nuevo','lo_tengo','no_tengo','listo','cancelado')),
+  listo_para timestamptz,
+  respuesta text check (char_length(coalesce(respuesta,'')) <= 500),
+  visto_dueno boolean default true,
+  creado timestamptz default now(),
+  actualizado timestamptz default now()
+);
+create index if not exists pedidos_prov_prov on public.pedidos_prov (prov, id desc);
+alter table public.proveedores_app enable row level security;
+alter table public.pedidos_prov enable row level security;
+drop policy if exists "dueño proveedores" on public.proveedores_app;
+drop policy if exists "dueño pedidos prov" on public.pedidos_prov;
+create policy "dueño proveedores" on public.proveedores_app for all using ((auth.jwt() ->> 'email') = 'brianyzaack@gmail.com') with check ((auth.jwt() ->> 'email') = 'brianyzaack@gmail.com');
+create policy "dueño pedidos prov" on public.pedidos_prov for all using ((auth.jwt() ->> 'email') = 'brianyzaack@gmail.com') with check ((auth.jwt() ->> 'email') = 'brianyzaack@gmail.com');
+grant select, insert, update, delete on public.proveedores_app, public.pedidos_prov to authenticated;
+
+-- El proveedor (sin cuenta) solo puede usar estas 3 funciones, siempre con SU código secreto
+create or replace function public.prov_entrar(p_codigo text) returns text
+language sql security definer set search_path = public stable as $$
+  select nombre from public.proveedores_app where codigo = p_codigo and activo;
+$$;
+create or replace function public.prov_pedidos(p_codigo text) returns setof public.pedidos_prov
+language sql security definer set search_path = public stable as $$
+  select p.* from public.pedidos_prov p join public.proveedores_app a on a.codigo = p.prov
+  where p.prov = p_codigo and a.activo and p.estado <> 'cancelado' and p.creado > now() - interval '60 days'
+  order by p.id desc limit 200;
+$$;
+create or replace function public.prov_responder(p_codigo text, p_id bigint, p_estado text, p_listo timestamptz, p_resp text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if p_estado not in ('lo_tengo','no_tengo','listo') then raise exception 'estado no válido'; end if;
+  update public.pedidos_prov p set estado = p_estado, listo_para = p_listo, respuesta = left(coalesce(p_resp,''), 500),
+    visto_dueno = false, actualizado = now()
+  from public.proveedores_app a
+  where p.id = p_id and p.prov = p_codigo and a.codigo = p.prov and a.activo and p.estado <> 'cancelado';
+  if not found then raise exception 'pedido no encontrado'; end if;
+end; $$;
+revoke all on function public.prov_entrar(text), public.prov_pedidos(text), public.prov_responder(text,bigint,text,timestamptz,text) from public;
+grant execute on function public.prov_entrar(text), public.prov_pedidos(text), public.prov_responder(text,bigint,text,timestamptz,text) to anon, authenticated;
