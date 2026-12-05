@@ -5,7 +5,9 @@
 <meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
 <title>Chat de clientes · DALACELL</title><meta name="theme-color" content="#120822">
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png"><link rel="manifest" href="manifest.webmanifest">
-<style>
+<script>try{if(location.hash.indexOf("#hecho=")===0){sessionStorage.setItem("dlx-hecho",decodeURIComponent(location.hash.slice(7)));history.replaceState(null,"",location.pathname)}}catch(_){}</script>
+<style>.m .sol{margin-top:8px;padding:10px;border-radius:12px;background:#0000002e;display:grid;gap:8px}.m .sol label{display:grid;gap:4px;font-size:12px;font-weight:700}.m .sol input{min-height:40px;border-radius:10px;border:1px solid #ffffff44;padding:0 10px;font:700 16px system-ui;background:#fff;color:#111}.m .sol small{opacity:.8}
+
 *{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}
 body{background:#0b0614;color:#f3e8ff;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 a{color:#c4b5fd}
@@ -49,6 +51,16 @@ form.rs textarea:focus{border-color:#c084fc}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TAGR=/\s*\[\[DLX:([\s\S]*?)\]\]\s*/;
+const sinTag=t=>String(t||"").replace(/\s*\[\[DLX:[\s\S]*?\]\]\s*/g,"").trim();
+const tagDe=t=>{const m=TAGR.exec(String(t||""));if(!m)return null;try{return JSON.parse(m[1])}catch(_){return null}};
+const din=n=>"₡"+Math.round(+n||0).toLocaleString("es-CR");
+const MONTOS={};
+const b64u=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+function burb(m,c){const tg=tagDe(m.texto);let x=`<div class="m ${m.de==="tienda"?"t":"c"}">${esc(sinTag(m.texto))}`;
+  if(tg&&tg.t==="sol"&&m.de==="cliente"){const hecho=c.l.some(z=>{const k=z.de==="tienda"&&tagDe(z.texto);return k&&k.t==="ok"&&+k.mid===+m.id});
+    x+=`<div class="sol">${hecho?`<b>✅ Ya se agregó a su cuenta</b>`:tg.code?`<label>Monto a agregar<input type="number" inputmode="numeric" min="0" step="1" data-mon="${m.id}" value="${esc(MONTOS[m.id]!=null?MONTOS[m.id]:tg.p)}"></label><button type="button" class="btn p" data-agr="${m.id}">➕ Agregar a su cuenta</button>`:`<b>⚠️ Este cliente no tiene la cuenta ligada.</b><small>Lígela en Facturación → 🔗 Ligar cuentas registradas y pídale que lo vuelva a pedir.</small>`}</div>`}
+  return x+`<small>${esc(hora(m.creado))}</small></div>`}
 const CF=window.SUPA||{};const app=$("app");
 let sb=null,MS=[],ult=0,abierto=null,timer=0,primera=true;
 const hora=d=>{try{const x=new Date(d),h=new Date();return x.toDateString()===h.toDateString()?x.toLocaleTimeString("es-CR",{hour:"numeric",minute:"2-digit"}):x.toLocaleDateString("es-CR",{day:"numeric",month:"short"})+" "+x.toLocaleTimeString("es-CR",{hour:"numeric",minute:"2-digit"})}catch(_){return""}};
@@ -65,7 +77,7 @@ function pintar(){
   document.title=(nv?"("+nv+") ":"")+"Chat de clientes · DALACELL";
   $("est").textContent=L.length?`${L.length} conversaci${L.length===1?"ón":"ones"}${nv?" · "+nv+" sin leer":""}`:"Todavía no hay mensajes";
   if(!$("lst")){app.innerHTML=`<div class="wrap" id="wr"><div class="lst" id="lst"></div><div class="hilo" id="hilo"></div></div>`}
-  $("lst").innerHTML=L.length?L.map(c=>{const u=c.l[c.l.length-1];return`<div class="it ${c.conv===abierto?"on":""}" data-c="${esc(c.conv)}"><div class="av">${esc((c.nombre||"C").trim().charAt(0).toUpperCase())}</div><div class="tx"><b>👤 Cliente · ${esc(c.nombre||"Sin nombre")}</b><span>${u.de==="tienda"?"Usted: ":""}${esc(u.texto)}</span></div><div class="md">${esc(hora(u.creado))}${c.nv?`<span class="bd">${c.nv}</span>`:""}</div></div>`}).join(""):`<p class="vac">Cuando un cliente le escriba desde la tienda, aparece aquí.</p>`;
+  $("lst").innerHTML=L.length?L.map(c=>{const u=c.l[c.l.length-1];return`<div class="it ${c.conv===abierto?"on":""}" data-c="${esc(c.conv)}"><div class="av">${esc((c.nombre||"C").trim().charAt(0).toUpperCase())}</div><div class="tx"><b>👤 Cliente · ${esc(c.nombre||"Sin nombre")}</b><span>${u.de==="tienda"?"Usted: ":""}${esc(sinTag(u.texto))}</span></div><div class="md">${esc(hora(u.creado))}${c.nv?`<span class="bd">${c.nv}</span>`:""}</div></div>`}).join(""):`<p class="vac">Cuando un cliente le escriba desde la tienda, aparece aquí.</p>`;
   hilo();
 }
 function hilo(){
@@ -81,7 +93,7 @@ function hilo(){
     $("bo").onclick=async()=>{if(!confirm("¿Borrar toda esta conversación? No se puede deshacer."))return;await sb.from("chat_tienda").delete().eq("conv",c.conv);MS=MS.filter(m=>m.conv!==c.conv);abierto=null;pintar()};
   }
   const ms=$("ms");const abajo=ms.scrollHeight-ms.scrollTop-ms.clientHeight<80;
-  ms.innerHTML=c.l.map(m=>`<div class="m ${m.de==="tienda"?"t":"c"}">${esc(m.texto)}<small>${esc(hora(m.creado))}</small></div>`).join("");
+  ms.innerHTML=c.l.map(m=>burb(m,c)).join("");
   if(abajo||!ya)ms.scrollTop=ms.scrollHeight;
   const sin=c.l.filter(m=>m.de==="cliente"&&!m.visto).map(m=>m.id);
   if(sin.length){c.l.forEach(m=>{if(sin.includes(m.id))m.visto=true});sb.from("chat_tienda").update({visto:true}).in("id",sin).then(()=>{});setTimeout(()=>{const it=document.querySelector(`.it[data-c="${CSS.escape(c.conv)}"] .bd`);if(it)it.remove()},0)}
@@ -100,10 +112,22 @@ function ciclo(){clearTimeout(timer);timer=setTimeout(async()=>{if(!document.hid
 async function iniciar(){
   const u=(await sb.auth.getUser()).data.user;
   if(!u)return login();if(CF.admin&&u.email!==CF.admin){await sb.auth.signOut();return login("Esa cuenta no es la del administrador.")}
-  app.innerHTML="";MS=[];ult=0;primera=true;await traer();ciclo();
+  app.innerHTML="";MS=[];ult=0;primera=true;await traer();await hechoPendiente().catch(()=>{});ciclo();
   if(window.Notification&&Notification.permission==="default")document.addEventListener("click",function p(){document.removeEventListener("click",p,true);Notification.requestPermission().catch(()=>{})},true);
 }
 app.addEventListener("click",e=>{const it=e.target.closest(".it");if(it){abierto=it.dataset.c;pintar()}});
+app.addEventListener("input",e=>{const i=e.target.closest("[data-mon]");if(i)MONTOS[i.dataset.mon]=i.value});
+app.addEventListener("click",e=>{const b=e.target.closest("[data-agr]");if(!b)return;const m=MS.find(z=>+z.id===+b.dataset.agr);const tg=m&&tagDe(m.texto);if(!tg)return;
+  const inp=document.querySelector(`[data-mon="${m.id}"]`),monto=Math.round(+(inp?inp.value:tg.p)||0);
+  if(!(monto>0)){alert("Escriba el monto a agregar.");return}
+  if(!confirm(`¿Agregar "${tg.n}" por ${din(monto)} a la cuenta de ${tg.cli||"este cliente"}?`))return;
+  location.href="admin-clientes.html#agregar="+encodeURIComponent(b64u({code:tg.code,n:tg.n,m:monto,cli:tg.cli,tel:tg.tel,conv:m.conv,mid:m.id}))});
+async function hechoPendiente(){let h="";try{h=sessionStorage.getItem("dlx-hecho")||"";sessionStorage.removeItem("dlx-hecho")}catch(_){}if(!h)return;
+  let d=null;try{d=JSON.parse(decodeURIComponent(escape(atob(h))))}catch(_){}if(!d||!d.conv)return;
+  const t=`✅ ¡Listo${d.cli?", "+String(d.cli).split(" ")[0]:""}! Se agregó a su cuenta:\n• ${d.n}\n• Monto: ${din(d.m)}\nLo puede ver en Mi cuenta. ¡Gracias por su compra! 💜\n[[DLX:${JSON.stringify({t:"ok",mid:d.mid})}]]`;
+  const r=await sb.from("chat_tienda").insert({conv:d.conv,nombre:"DALACELL",de:"tienda",texto:t.slice(0,1000)});
+  if(r.error)alert("Se agregó a la cuenta, pero no se pudo avisar al cliente por el chat. Revise el internet.");
+  abierto=d.conv;await traer()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&sb)traer().catch(()=>{})});
 if(!CF.url||!CF.key||!window.supabase){app.innerHTML=`<p class="vac">Falta conectar la base de datos (Supabase).</p>`;$("est").textContent="Sin base de datos"}
 else{sb=supabase.createClient(CF.url,CF.key,{auth:{persistSession:true}});iniciar()}

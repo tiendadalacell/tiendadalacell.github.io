@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="36";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="37";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL</title>
@@ -130,6 +130,7 @@ pre.ticket{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--lin
 @media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.prod{padding:9px!important;gap:6px!important}.prod .pic{aspect-ratio:1/1}.prod .name{font-size:.9rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.prod .desc{display:none}.prod .price{font-size:1rem}.prod .price.np{display:none}.prod .waq{font-size:.82rem!important;padding:9px 6px!important;text-align:center}}
 </style>
 <script src="reparacion.js?v=2" defer></script>
+<script>window.DLX_APPCLI=/com\.dalacell\.clientes/.test(navigator.userAgent)</script><style>.quiero{display:block;width:100%;margin:0 0 8px;min-height:42px;border:0;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#ff5a36);color:#fff;font:800 14px system-ui,sans-serif;cursor:pointer}.quiero:active{transform:scale(.97)}#qModal{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;padding:20px;background:#0009}#qModal[hidden]{display:none}#qModal .qb{width:min(380px,100%);background:#1a0f2e;color:#f3e8ff;border:1px solid #7c3aed66;border-radius:20px;padding:20px;font-family:system-ui,sans-serif;text-align:center}#qModal img{width:110px;height:110px;object-fit:contain;border-radius:14px;background:#fff}#qModal h3{margin:10px 0 4px}#qModal p{margin:6px 0;color:#ddd6fe}#qModal .qr{display:flex;gap:10px;margin-top:14px}#qModal .qr button,#qModal .qr a{flex:1;min-height:46px;border-radius:12px;border:1px solid #ffffff44;background:transparent;color:#fff;font:800 15px system-ui;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}#qModal .qr .si{background:#16a34a;border-color:#16a34a}</style>
 </head>
 <body><div id="dlxSplash" class="e2" style="position:fixed;inset:0;z-index:99999;background:#07040d;overflow:hidden;transition:opacity .6s ease;perspective:900px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><style>
 #dlxSplash .bl{position:absolute;border-radius:50%;filter:blur(60px);mix-blend-mode:screen;opacity:.85}
@@ -349,6 +350,7 @@ function card(i){
     <div class="name">${i.n}</div><p class="desc">${i.d}</p>
     ${i.t.includes("gratis")?`<span class="ship">Envío gratis</span>`:""}
     <div class="pr"><span class="price${i.p?"":" np"}">${i.p?money(i.p):"Consultar precio"}</span>${i.a?`<span class="old">${money(i.a)}</span>`:""}</div>
+    ${i.p&&window.DLX_APPCLI?`<button type="button" class="quiero" data-quiero="${i.id}">🛒 Lo quiero a mi cuenta</button>`:""}
     ${i.p?`<div id="c-${i.id}">${ctl(i.id)}</div>`:`<a class="waq" target="_blank" rel="noopener" href="https://wa.me/${String(TIENDA.whatsapp||"50670477013").replace(/\D/g,"")}?text=${encodeURIComponent("Hola, ¿qué precio tiene "+i.n+"?")}">💬 Consultar precio</a>`}</article>`}
 function render(){
   const q=$("q").value.trim().toLowerCase(); let html="";
@@ -434,8 +436,33 @@ document.addEventListener("selectstart",function(e){if(!ok(e.target))e.preventDe
 document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==="u"||k==="s"||k==="p"||(e.shiftKey&&(k==="i"||k==="j"||k==="c"))))e.preventDefault();if(k==="f12")e.preventDefault()});
 if(navigator.share){try{navigator.share=function(){return Promise.reject(new Error("Compartir requiere permiso del dueño"))}}catch(_){}}})()</script>
 <script src="atras.js" defer></script>
-<script src="mascota.js?v=4" defer></script>
+<script src="mascota.js?v=5" defer></script>
 <script src="icono-vivo.js" defer></script>
+<div id="qModal" hidden role="dialog" aria-modal="true" aria-labelledby="qT"><div class="qb" id="qB"></div></div>
+<script>
+/* App de clientes: pedir un producto para agregarlo a su cuenta (la tienda confirma el monto en el chat) */
+(function(){if(!window.DLX_APPCLI)return;
+var M=document.getElementById("qModal"),B=document.getElementById("qB");
+var esc=function(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var din=function(n){return"₡"+Math.round(+n||0).toLocaleString("es-CR")};
+function prod(id){var r=null;(window.CATALOGO||[]).forEach(function(c){(c.items||[]).forEach(function(i){if(String(i.id)===String(id))r=i})});return r}
+function cli(){try{return JSON.parse(localStorage.getItem("dlx-cliente")||"null")}catch(_){return null}}
+function cerrar(){M.hidden=true}
+M.onclick=function(e){if(e.target===M)cerrar()};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-quiero]");if(!b)return;e.preventDefault();
+  var i=prod(b.dataset.quiero);if(!i)return;var c=cli();
+  if(!c||!c.code){B.innerHTML='<div style="font-size:42px">🔐</div><h3 id="qT">Primero entre a su cuenta</h3><p>Para pedir <b>'+esc(i.n)+'</b> a su cuenta, entre a <b>Mi cuenta</b> con su correo y contraseña. Si es nuevo, regístrese y la tienda le da acceso.</p><div class="qr"><button type="button" id="qNo">Ahora no</button><a class="si" href="acceder.html">👤 Mi cuenta</a></div>';
+    M.hidden=false;document.getElementById("qNo").onclick=cerrar;return}
+  B.innerHTML=(i.img?'<img src="'+esc(i.img)+'" alt="">':'<div style="font-size:42px">🛍️</div>')+'<h3 id="qT">'+esc(i.n)+'</h3><p style="font-size:20px;font-weight:800;color:#fff">'+din(i.p)+'</p><p>Se lo enviamos a la tienda. Por el chat le confirmamos el <b>monto</b>, la <b>prima</b> y cuándo se lo llevamos, y se agrega a <b>su cuenta</b>.</p><div class="qr"><button type="button" id="qNo">Cancelar</button><button type="button" class="si" id="qSi">✅ Sí, lo quiero</button></div><p id="qE" style="color:#fca5a5"></p>';
+  M.hidden=false;document.getElementById("qNo").onclick=cerrar;
+  document.getElementById("qSi").onclick=function(){var s=this;s.disabled=true;s.textContent="Enviando…";
+    var tag={t:"sol",id:i.id,n:i.n,p:+i.p||0,code:c.code,cli:c.n||"",tel:c.t||"",em:c.e||""};
+    var txt="🛒 Quiero este producto para mi cuenta\n• "+i.n+"\n• Precio: "+din(i.p)+"\nCliente: "+(c.n||"")+(c.t?" · Tel "+c.t:"")+"\n[[DLX:"+JSON.stringify(tag)+"]]";
+    if(!window.DLX_CHAT){document.getElementById("qE").textContent="No se pudo conectar. Intente de nuevo.";s.disabled=false;s.textContent="✅ Sí, lo quiero";return}
+    DLX_CHAT.enviar(txt,c.n).then(function(){cerrar();try{navigator.vibrate&&navigator.vibrate(60)}catch(_){}DLX_CHAT.abrir()})
+      .catch(function(){document.getElementById("qE").textContent="No se pudo enviar. Revise el internet e intente de nuevo.";s.disabled=false;s.textContent="✅ Sí, lo quiero"})}});
+})();
+</script>
 </body>
 </html>
 
