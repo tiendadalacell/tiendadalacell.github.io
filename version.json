@@ -1,20 +1,20 @@
 {
- "v": "2026-12-05T05:00:44.263Z",
- "notas": "Pantalla de carga premium",
+ "v": "2026-12-05T05:06:00.168Z",
+ "notas": "Carga: celular 3D con fondo líquido",
  "paginas": {
-  "acceder.html": "24",
-  "admin-clientes.html": "80",
-  "admin.html": "45",
-  "app.html": "31",
-  "aprobar.html": "9",
-  "catalogo.html": "23",
-  "colaborador.html": "20",
-  "cuenta.html": "17",
-  "entrar.html": "28",
-  "index.html": "25",
-  "panel.html": "33",
-  "pedido.html": "14",
-  "equipo.html": "8",
-  "factura.html": "6"
+  "acceder.html": "25",
+  "admin-clientes.html": "81",
+  "admin.html": "46",
+  "app.html": "32",
+  "aprobar.html": "10",
+  "catalogo.html": "24",
+  "colaborador.html": "21",
+  "cuenta.html": "18",
+  "entrar.html": "29",
+  "index.html": "26",
+  "panel.html": "34",
+  "pedido.html": "15",
+  "equipo.html": "9",
+  "factura.html": "7"
  }
 }
