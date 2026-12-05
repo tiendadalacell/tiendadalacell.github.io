@@ -50,6 +50,26 @@
     ".dlxM .gb a,.dlxM .gb button{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:7px 11px;border-radius:10px;border:0;font:700 13px system-ui;text-decoration:none;cursor:pointer}",
     ".dlxM .gb .wa{background:#1FAF5A;color:#fff}.dlxM .gb .no{background:#ffffff1a;color:#e9d5ff}",
     ".dlxM .gb .x{position:absolute;top:2px;right:4px;min-height:0;width:26px;height:26px;padding:0;justify-content:center;background:none;color:#c4b5fd;font-size:16px}",
+    ".dlxM .ch{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(" + (enCatalogo ? "220px" : "142px") + " + env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 20px));max-height:min(460px,calc(100vh - 260px));display:none;flex-direction:column;border-radius:18px;background:#120822;border:1px solid #a855f7aa;box-shadow:0 20px 50px -12px #000e,0 0 24px -8px #a855f7;pointer-events:auto;overflow:hidden;color:#f3e8ff}",
+    ".dlxM.chat .ch{display:flex;animation:dlxMc .3s ease}",
+    "@keyframes dlxMc{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}",
+    ".dlxM .chh{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(135deg,#7c3aed,#ff5a36);color:#fff;font:800 14px system-ui}",
+    ".dlxM .chh small{display:block;font-weight:500;font-size:11px;opacity:.9}",
+    ".dlxM .chh button{margin-left:auto;width:34px;height:34px;border:0;border-radius:10px;background:#ffffff26;color:#fff;font-size:16px;cursor:pointer}",
+    ".dlxM .chm{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.4}",
+    ".dlxM .chm .bo,.dlxM .chm .yo{max-width:86%;padding:8px 11px;border-radius:14px}",
+    ".dlxM .chm .bo{align-self:flex-start;background:#ffffff12;border-radius:14px 14px 14px 4px}",
+    ".dlxM .chm .yo{align-self:flex-end;background:#7c3aed;color:#fff;border-radius:14px 14px 4px 14px}",
+    ".dlxM .chm .bo a{display:inline-flex;margin-top:6px;margin-right:6px;padding:6px 10px;border-radius:9px;background:#1FAF5A;color:#fff;font-weight:700;text-decoration:none}",
+    ".dlxM .chm .bo a.ct{background:#ffffff1f;color:#f3e8ff}",
+    ".dlxM .chm .pr{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #ffffff14}",
+    ".dlxM .chm .es{align-self:flex-start;display:flex;gap:4px;padding:10px 12px;border-radius:14px;background:#ffffff12}.dlxM .chm .es i{width:6px;height:6px;border-radius:50%;background:#c4b5fd;animation:dlxMe 1s infinite}.dlxM .chm .es i:nth-child(2){animation-delay:.15s}.dlxM .chm .es i:nth-child(3){animation-delay:.3s}",
+    "@keyframes dlxMe{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-3px)}}",
+    ".dlxM .chq{display:flex;gap:6px;overflow-x:auto;padding:0 10px 8px;scrollbar-width:none}.dlxM .chq button{flex:none;min-height:34px;padding:6px 11px;border-radius:999px;border:1px solid #a855f777;background:transparent;color:#e9d5ff;font:600 13px system-ui;cursor:pointer}",
+    ".dlxM .chf{display:flex;gap:6px;padding:8px 10px 10px;border-top:1px solid #ffffff14}",
+    ".dlxM .chf input{flex:1;min-width:0;min-height:42px;border-radius:12px;border:1px solid #a855f766;background:#ffffff10;color:#fff;padding:8px 11px;font-size:16px;outline:0}",
+    ".dlxM .chf input:focus{border-color:#c084fc}",
+    ".dlxM .chf button{min-width:46px;min-height:42px;border:0;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#ff5a36);color:#fff;font-size:18px;cursor:pointer}",
     "@media (prefers-reduced-motion:reduce){.dlxM *,.dlxM{animation:none!important;transition:none!important}}"
   ].join("\n");
   document.head.appendChild(css);
@@ -61,7 +81,7 @@
     '<div class="hb"></div><div class="hc a"></div><div class="hc b"></div>' +
     '<div class="br a"></div><div class="br b"></div><div class="pi a"></div><div class="pi b"></div>' +
     '<div class="cp"><div class="is"></div><div class="ey a"></div><div class="ey b"></div><div class="ck a"></div><div class="ck b"></div><div class="mo"></div><div class="lb">DALACELL</div></div>' +
-    '</div><div class="gb" role="status"><button type="button" class="x" aria-label="Cerrar">✕</button><div class="tx"></div><div class="ac"></div></div>';
+    '</div><div class="ch" role="dialog" aria-label="Asistente DALACELL"><div class="chh"><span>🤖</span><div>Asistente DALACELL<small>Respondo al instante</small></div><button type="button" class="chx" aria-label="Cerrar chat">✕</button></div><div class="chm"></div><div class="chq"></div><form class="chf" autocomplete="off"><input type="text" placeholder="Escriba su pregunta…" aria-label="Su pregunta"><button aria-label="Enviar">➤</button></form></div><div class="gb" role="status"><button type="button" class="x" aria-label="Cerrar">✕</button><div class="tx"></div><div class="ac"></div></div>';
 
   var gb, tx, ac, cuerpo, tDice = 0, tBaila = 0;
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -95,6 +115,62 @@
     return { abierto: abierto, saludo: saludo, abre: abre };
   }
 
+
+  // ---- Contestador automático ----
+  var C = window.CATALOGO_TODO || window.CATALOGO || [];
+  var TODOS = []; try { C.forEach(function(c){ (c.items || []).forEach(function(i){ TODOS.push({ n: i.n, p: +i.p || 0, cat: c.cat }); }); }); } catch (_) {}
+  var mon = function(v){ return (T.moneda || "₡") + Number(v).toLocaleString("es-CR", { maximumFractionDigits: 0 }); };
+  var norm = function(x){ return String(x || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ ]/g, " "); };
+  var btnWA = function(t, txt){ return '<a href="' + wa(t) + '" target="_blank" rel="noopener">💬 ' + (txt || "Escribirnos") + "</a>"; };
+  var RESP = [
+    { k: ["horario","hora","abren","abre","cierran","cierra","abierto","cerrado","atienden"], r: function(){ var e = estado(); return "Atendemos de <b>lunes a sábado, de 8 a. m. a 4 p. m.</b> Los domingos cerramos. " + e.abre; } },
+    { k: ["abono","abonos","credito","cuota","cuotas","prima","plazo","financ","fiado","quincena"], r: function(){ return "¡Sí! Tenemos <b>plan de abonos</b>: 1) escoge su producto, 2) da una prima y se lo lleva, 3) paga en abonos cada quincena por SINPE o en efectivo.<br>" + btnWA("Hola DALACELL, quiero comprar en abonos.", "Quiero comprar en abonos"); } },
+    { k: ["envio","envios","entrega","entregan","domicilio","express","llevan","mandan","traen"], r: function(){ return "El envío cuesta <b>₡2 500</b> dentro del área metropolitana y es <b>gratis</b> en compras desde <b>" + mon(T.envioGratisDesde || 40000) + "</b>."; } },
+    { k: ["pedido","pedir","comprar","compro","ordenar","carrito"], r: function(){ return "Es fácil: entre al catálogo, agregue lo que le guste al carrito y toque <b>Enviar por WhatsApp</b>. Le confirmamos existencia, precio final y hora de entrega." + (enCatalogo ? "" : '<br><a class="ct" href="catalogo.html">🛍️ Ver catálogo</a>'); } },
+    { k: ["saldo","debo","deuda","cuenta","factura"], r: function(){ return 'Puede ver su saldo, compras y abonos en <b>Mi cuenta</b>, con su correo o teléfono.<br><a class="ct" href="cuenta.html">👤 Mi cuenta</a>'; } },
+    { k: ["pago","pagos","pagar","sinpe","efectivo","tarjeta","transferencia","metodo"], r: function(){ return "Puede pagar por <b>SINPE</b> o en <b>efectivo</b>. Si necesita otra forma de pago, consúltenos.<br>" + btnWA("Hola DALACELL, consulta sobre formas de pago."); } },
+    { k: ["ubicacion","donde","direccion","local","ubicados","quedan"], r: function(){ return "Escríbanos por WhatsApp y con gusto le decimos cómo llegar o coordinamos la entrega.<br>" + btnWA("Hola DALACELL, ¿dónde están ubicados?"); } },
+    { k: ["garantia","dano","malo","devolucion","cambio","sirve"], r: function(){ return "Cuéntenos qué pasó con su producto y le ayudamos de una vez.<br>" + btnWA("Hola DALACELL, consulta sobre garantía de un producto."); } },
+    { k: ["especial","encargo","encargar","conseguir"], r: function(){ return 'Si no lo ve, se lo podemos conseguir. Haga un <b>pedido especial</b> con foto o escríbanos.<br><a class="ct" href="pedido.html">📦 Pedido especial</a>' + btnWA("Hola DALACELL, quiero encargar un producto."); } },
+    { k: ["gracias","ok","listo","perfecto","excelente"], r: function(){ baila(1800); return "¡Con mucho gusto! 💜 Aquí estoy si ocupa algo más."; } },
+    { k: ["hola","buenas","buenos","saludos","hey","pura vida"], r: function(){ return estado().saludo + " ¿En qué le ayudo? Puede preguntarme por <b>precios, abonos, envíos u horario</b>."; } }
+  ];
+  var VACIAS = ["tienen","hay","cuanto","cuesta","precio","precios","vale","quiero","busco","venden","los","las","una","uno","unos","para","con","del","que","tiene","algun","alguna"];
+  function buscarProd(q){
+    var pal = norm(q).split(" ").filter(function(w){ return w.length > 2 && VACIAS.indexOf(w) < 0; });
+    if (!pal.length) return [];
+    return TODOS.filter(function(i){ var n = norm(i.n + " " + i.cat); return pal.some(function(w){ return n.indexOf(w) >= 0 || (w.length > 4 && n.indexOf(w.slice(0, -1)) >= 0); }); }).slice(0, 5);
+  }
+  function responder(q){
+    var nq = " " + norm(q) + " ";
+    for (var i = 0; i < RESP.length - 2; i++) if (RESP[i].k.some(function(k){ return nq.indexOf(" " + k) >= 0; })) return RESP[i].r();
+    var prods = buscarProd(q);
+    if (prods.length) {
+      return "Esto encontré 👇" + prods.map(function(i){ return '<div class="pr"><span>' + esc(i.n) + "</span><b>" + (i.p ? mon(i.p) : "Consultar") + "</b></div>"; }).join("") +
+        (enCatalogo ? "" : '<a class="ct" href="catalogo.html">🛍️ Ver en el catálogo</a>') + btnWA("Hola DALACELL, me interesa: " + prods.map(function(i){ return i.n; }).join(", "), "Lo quiero");
+    }
+    for (var j = RESP.length - 2; j < RESP.length; j++) if (RESP[j].k.some(function(k){ return nq.indexOf(" " + k) >= 0; })) return RESP[j].r();
+    if (/precio|cuanto|cuesta|tienen|hay |venden/.test(nq)) return "No lo encontré en el catálogo 😕, pero a lo mejor se lo conseguimos.<br>" + btnWA("Hola DALACELL, ¿tienen " + q + "?", "Preguntar a la tienda");
+    return "Esa no me la sé todavía 😅. Le paso su pregunta a la tienda y le responden por WhatsApp.<br>" + btnWA("Hola DALACELL, " + q, "Enviar mi pregunta");
+  }
+  var chm, chInp, chAbierto = false;
+  function burbuja(cls, html){ var d = document.createElement("div"); d.className = cls; if (cls === "yo") d.textContent = html; else d.innerHTML = html; chm.appendChild(d); chm.scrollTop = chm.scrollHeight; return d; }
+  function preguntar(q){
+    q = String(q || "").trim(); if (!q) return;
+    burbuja("yo", q); chInp.value = "";
+    var es = burbuja("es", "<i></i><i></i><i></i>");
+    m.classList.add("habla");
+    setTimeout(function(){ es.remove(); burbuja("bo", responder(q)); setTimeout(function(){ m.classList.remove("habla"); }, 1200); }, 650);
+  }
+  function abrirChat(){
+    calla(); m.classList.add("chat"); chAbierto = true; saluda();
+    if (!chm.children.length) {
+      var e = estado();
+      burbuja("bo", e.saludo + " Soy el asistente de <b>DALACELL</b> 🤖. Pregúnteme por precios, abonos, envíos u horario. " + e.abre);
+    }
+    setTimeout(function(){ try { chInp.focus({ preventScroll: true }); } catch (_) {} }, 250);
+  }
+  function cerrarChat(){ m.classList.remove("chat"); chAbierto = false; }
   var CONSEJOS = enCatalogo ? [
     "Toque <b>Agregar</b> en lo que le guste y al final me manda el pedido por WhatsApp. 🛒",
     "Use el buscador de arriba para encontrar algo rápido. 🔎",
@@ -110,10 +186,16 @@
     document.body.appendChild(m);
     gb = m.querySelector(".gb"); tx = m.querySelector(".tx"); ac = m.querySelector(".ac"); cuerpo = m.querySelector(".cu");
     m.querySelector(".x").onclick = function(e){ e.stopPropagation(); calla(); };
-    function tocar(){ baila(2000); dice(CONSEJOS[nc++ % CONSEJOS.length], '<a class="wa" href="' + wa("Hola DALACELL, tengo una consulta.") + '" target="_blank" rel="noopener">💬 WhatsApp</a><button type="button" class="no" data-oc>Ocultar</button>', 9000); }
+    chm = m.querySelector(".chm"); chInp = m.querySelector(".chf input");
+    m.querySelector(".chq").innerHTML = ["🕗 Horario","💳 Abonos","🚚 Envío","🛒 Cómo pedir","💰 Formas de pago","👤 Mi saldo"].map(function(t){ return '<button type="button">' + t + "</button>"; }).join("");
+    m.querySelector(".chq").onclick = function(e){ var b = e.target.closest("button"); if (b) preguntar(b.textContent.replace(/^\S+\s/, "")); };
+    m.querySelector(".chf").onsubmit = function(e){ e.preventDefault(); preguntar(chInp.value); };
+    m.querySelector(".chx").onclick = function(e){ e.stopPropagation(); cerrarChat(); };
+    function tocar(){ if (chAbierto) { cerrarChat(); return; } baila(1200); abrirChat(); }
     cuerpo.onclick = tocar;
     cuerpo.onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tocar(); } };
     ac.addEventListener("click", function(e){
+      if (e.target.closest("[data-ch]")) { abrirChat(); return; }
       if (e.target.closest("[data-oc]")) { calla(); m.classList.remove("ver"); try { sessionStorage.setItem("dlx-masc-off", "1"); } catch (_) {} setTimeout(function(){ m.remove(); }, 700); }
     });
     setTimeout(function(){
@@ -121,7 +203,7 @@
       setTimeout(function(){
         var e = estado(); saluda();
         var txt = e.saludo + " Soy el asistente de <b>DALACELL</b>. " + e.abre;
-        var boton = '<a class="wa" href="' + wa(e.abierto ? "Hola DALACELL, quiero hacer una consulta." : "Hola DALACELL, les dejo mi consulta para cuando abran.") + '" target="_blank" rel="noopener">💬 ' + (e.abierto ? "Escribirnos" : "Dejar mensaje") + "</a>";
+        var boton = '<button type="button" class="wa" data-ch>🤖 Pregúnteme</button><a class="no" href="' + wa(e.abierto ? "Hola DALACELL, quiero hacer una consulta." : "Hola DALACELL, les dejo mi consulta para cuando abran.") + '" target="_blank" rel="noopener">💬 ' + (e.abierto ? "WhatsApp" : "Dejar mensaje") + "</a><button type=\"button\" class=\"no\" data-oc>Ocultar</button>";
         dice(txt, boton, 9000);
       }, 700);
     }, document.getElementById("dlxSplash") ? 3600 : 800);
@@ -149,7 +231,7 @@
       if (envio) envio.addEventListener("click", function(){ baila(3000); dice("¡Gracias por su pedido! 🎉 Ya se lo respondemos por WhatsApp.", "", 6000); });
     }
     // De vez en cuando saluda
-    setInterval(function(){ if (!document.hidden && !m.classList.contains("dice") && m.isConnected) saluda(); }, 25000);
+    setInterval(function(){ if (!document.hidden && !m.classList.contains("dice") && !chAbierto && m.isConnected) saluda(); }, 25000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
 })();
