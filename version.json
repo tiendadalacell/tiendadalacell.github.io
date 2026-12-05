@@ -1,9 +1,9 @@
 {
- "v": "2026-12-05T02:19:50.594Z",
- "notas": "App DALACELL Equipo instalable",
+ "v": "2026-12-05T02:44:37.423Z",
+ "notas": "Negocio: ganancia, comisiones, préstamos e intereses",
  "paginas": {
   "acceder.html": "19",
-  "admin-clientes.html": "61",
+  "admin-clientes.html": "62",
   "admin.html": "40",
   "app.html": "26",
   "aprobar.html": "4",
