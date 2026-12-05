@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="88";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="89";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -629,7 +629,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     </div>
    </div></div>
    <div class="wrap tabrow">
-    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="admin.html">📦 Productos</a><a href="admin.html#inventario">🗃️ Inventario</a><a href="#clientes" id="tabCli" aria-current="page">🧾 Facturación</a><a href="#pagos" id="tabPag">💰 Pagos</a><a href="#negocio" id="tabNeg">📈 Negocio</a><a href="#cobros" id="tabCob">📒 Cobros</a><a href="#pedidos" id="tabPed">🛒 Pedidos</a><a href="#claves" id="tabClv">🔐 Claves</a></nav>
+    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="admin.html">📦 Productos</a><a href="admin.html#inventario">🗃️ Inventario</a><a href="#clientes" id="tabCli" aria-current="page">🧾 Facturación</a><a href="#pagos" id="tabPag">💰 Pagos</a><a href="#negocio" id="tabNeg">📈 Negocio</a><a href="#cobros" id="tabCob">📒 Cobros</a><a href="#pedidos" id="tabPed">🛒 Pedidos</a><a href="chat-clientes.html">💬 Clientes</a><a href="#claves" id="tabClv">🔐 Claves</a></nav>
    </div>
    <div class="wrap actrow">
     <button class="btn act" id="atrBtn">📲 Atrasados</button>

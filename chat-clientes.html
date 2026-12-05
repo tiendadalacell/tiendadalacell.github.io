@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
+<title>Chat de clientes · DALACELL</title><meta name="theme-color" content="#120822">
+<link rel="icon" type="image/png" href="favicon-48.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}
+body{background:#0b0614;color:#f3e8ff;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:#c4b5fd}
+.top{display:flex;align-items:center;gap:10px;padding:12px max(14px,env(safe-area-inset-right,0px)) 12px max(14px,env(safe-area-inset-left,0px));background:linear-gradient(135deg,#5b21b6,#2a0f4a);border-bottom:1px solid #ffffff1a}
+.top h1{margin:0;font-size:18px;flex:1}.top small{display:block;font-weight:500;opacity:.8;font-size:12px}
+.btn{min-height:40px;padding:8px 13px;border:0;border-radius:11px;background:#ffffff1f;color:#fff;font:700 14px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:linear-gradient(135deg,#7c3aed,#ff5a36)}.btn.r{background:#e5321c33;color:#fecaca}
+.wrap{display:grid;grid-template-columns:320px minmax(0,1fr);height:calc(100% - 66px)}
+.lst{border-right:1px solid #ffffff14;overflow-y:auto}
+.it{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #ffffff0f;cursor:pointer;align-items:center}
+.it:hover,.it.on{background:#ffffff0d}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#7c3aed,#ff5a36)}
+.it .tx{flex:1;min-width:0}.it b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it span{display:block;color:#c4b5fd;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .md{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:11px;color:#a78bfa}
+.bd{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#E5321C;color:#fff;font:800 12px/22px system-ui;text-align:center}
+.hilo{display:flex;flex-direction:column;min-height:0}
+.hh{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #ffffff14}.hh b{flex:1}
+.ms{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:78%;padding:9px 12px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.c{align-self:flex-start;background:#ffffff12;border-radius:15px 15px 15px 4px}.m.t{align-self:flex-end;background:#7c3aed;border-radius:15px 15px 4px 15px}
+.m small{display:block;font-size:11px;opacity:.7;margin-top:3px}
+.rq{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 0;scrollbar-width:none}.rq button{flex:none;min-height:34px;padding:5px 11px;border-radius:999px;border:1px solid #a855f777;background:transparent;color:#e9d5ff;font:600 13px system-ui;cursor:pointer}
+form.rs{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+form.rs textarea{flex:1;min-height:46px;max-height:140px;resize:vertical;border-radius:12px;border:1px solid #a855f766;background:#ffffff10;color:#fff;padding:10px 12px;font:16px system-ui;outline:0}
+form.rs textarea:focus{border-color:#c084fc}
+.vac{margin:auto;text-align:center;color:#a78bfa;padding:30px}
+.log{max-width:380px;margin:40px auto;padding:22px;border-radius:18px;background:#160a28;border:1px solid #a855f777;display:flex;flex-direction:column;gap:10px}
+.log input{min-height:46px;border-radius:12px;border:1px solid #a855f766;background:#ffffff10;color:#fff;padding:10px 12px;font-size:16px}
+.err{color:#fca5a5;margin:0}.nota{color:#c4b5fd;font-size:13px;margin:0}
+.atras{display:none}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}.wrap.ver .lst{display:none}.wrap:not(.ver) .hilo{display:none}.atras{display:inline-flex}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><h1>💬 Chat de clientes<small id="est">Conectando…</small></h1><a class="btn" href="panel.html">⬅ Panel</a></div>
+<div id="app"></div>
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CF=window.SUPA||{};const app=$("app");
+let sb=null,MS=[],ult=0,abierto=null,timer=0,primera=true;
+const hora=d=>{try{const x=new Date(d),h=new Date();return x.toDateString()===h.toDateString()?x.toLocaleTimeString("es-CR",{hour:"numeric",minute:"2-digit"}):x.toLocaleDateString("es-CR",{day:"numeric",month:"short"})+" "+x.toLocaleTimeString("es-CR",{hour:"numeric",minute:"2-digit"})}catch(_){return""}};
+const RAP=["¡Hola! 👋 ¿En qué le ayudo?","Sí lo tenemos ✅","Déjeme revisar y ya le confirmo 🙌","Ese producto lo tenemos en abonos 💜","¿Me pasa su WhatsApp para coordinar?","¡Gracias por escribirnos! 💜"];
+function login(msg){
+  app.innerHTML=`<form class="log" id="lf"><b>Entre con su cuenta de administrador de la base de datos</b><p class="nota">Es la misma de “Clientes registrados” en el Panel.</p><input id="le" type="email" autocomplete="username" placeholder="Correo" value="${esc(CF.admin||"")}"><input id="lp" type="password" autocomplete="current-password" placeholder="Contraseña"><p class="err" id="lr" ${msg?"":"hidden"}>${esc(msg||"")}</p><button class="btn p">Entrar</button></form>`;
+  $("est").textContent="Sin conectar";
+  $("lf").onsubmit=async e=>{e.preventDefault();const r=await sb.auth.signInWithPassword({email:$("le").value.trim(),password:$("lp").value});if(r.error){$("lr").hidden=false;$("lr").textContent="Correo o contraseña incorrectos.";return}iniciar()};
+}
+function convs(){const g={};MS.forEach(m=>{(g[m.conv]=g[m.conv]||{conv:m.conv,nombre:"",l:[],nv:0}).l.push(m);if(m.nombre&&m.de==="cliente")g[m.conv].nombre=m.nombre;if(m.de==="cliente"&&!m.visto)g[m.conv].nv++});
+  return Object.values(g).sort((a,b)=>b.l[b.l.length-1].id-a.l[a.l.length-1].id)}
+function pintar(){
+  const L=convs(),nv=L.reduce((a,c)=>a+c.nv,0);
+  document.title=(nv?"("+nv+") ":"")+"Chat de clientes · DALACELL";
+  $("est").textContent=L.length?`${L.length} conversaci${L.length===1?"ón":"ones"}${nv?" · "+nv+" sin leer":""}`:"Todavía no hay mensajes";
+  if(!$("lst")){app.innerHTML=`<div class="wrap" id="wr"><div class="lst" id="lst"></div><div class="hilo" id="hilo"></div></div>`}
+  $("lst").innerHTML=L.length?L.map(c=>{const u=c.l[c.l.length-1];return`<div class="it ${c.conv===abierto?"on":""}" data-c="${esc(c.conv)}"><div class="av">${esc((c.nombre||"C").trim().charAt(0).toUpperCase())}</div><div class="tx"><b>👤 Cliente · ${esc(c.nombre||"Sin nombre")}</b><span>${u.de==="tienda"?"Usted: ":""}${esc(u.texto)}</span></div><div class="md">${esc(hora(u.creado))}${c.nv?`<span class="bd">${c.nv}</span>`:""}</div></div>`}).join(""):`<p class="vac">Cuando un cliente le escriba desde la tienda, aparece aquí.</p>`;
+  hilo();
+}
+function hilo(){
+  const h=$("hilo");const c=convs().find(x=>x.conv===abierto);
+  $("wr").classList.toggle("ver",!!c);
+  if(!c){h.innerHTML=`<p class="vac">Escoja una conversación.</p>`;return}
+  const ya=h.dataset.c===c.conv&&$("ms");
+  if(!ya){h.dataset.c=c.conv;h.innerHTML=`<div class="hh"><button class="btn atras" id="at">⬅</button><b>👤 Cliente · ${esc(c.nombre||"Sin nombre")}</b><button class="btn r" id="bo" title="Borrar conversación">🗑</button></div><div class="ms" id="ms"></div><div class="rq" id="rq">${RAP.map(t=>`<button type="button">${esc(t)}</button>`).join("")}</div><form class="rs" id="rs"><textarea id="tx" placeholder="Escriba su respuesta…" rows="1"></textarea><button class="btn p" aria-label="Enviar">➤</button></form>`;
+    $("at").onclick=()=>{abierto=null;pintar()};
+    $("rq").onclick=e=>{const b=e.target.closest("button");if(b){$("tx").value=b.textContent;$("tx").focus()}};
+    $("tx").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("rs").requestSubmit()}};
+    $("rs").onsubmit=async e=>{e.preventDefault();const t=$("tx").value.trim();if(!t)return;$("tx").value="";const r=await sb.from("chat_tienda").insert({conv:c.conv,nombre:"DALACELL",de:"tienda",texto:t.slice(0,1000)});if(r.error){alert("No se pudo enviar. Revise el internet.");$("tx").value=t;return}await traer()};
+    $("bo").onclick=async()=>{if(!confirm("¿Borrar toda esta conversación? No se puede deshacer."))return;await sb.from("chat_tienda").delete().eq("conv",c.conv);MS=MS.filter(m=>m.conv!==c.conv);abierto=null;pintar()};
+  }
+  const ms=$("ms");const abajo=ms.scrollHeight-ms.scrollTop-ms.clientHeight<80;
+  ms.innerHTML=c.l.map(m=>`<div class="m ${m.de==="tienda"?"t":"c"}">${esc(m.texto)}<small>${esc(hora(m.creado))}</small></div>`).join("");
+  if(abajo||!ya)ms.scrollTop=ms.scrollHeight;
+  const sin=c.l.filter(m=>m.de==="cliente"&&!m.visto).map(m=>m.id);
+  if(sin.length){c.l.forEach(m=>{if(sin.includes(m.id))m.visto=true});sb.from("chat_tienda").update({visto:true}).in("id",sin).then(()=>{});setTimeout(()=>{const it=document.querySelector(`.it[data-c="${CSS.escape(c.conv)}"] .bd`);if(it)it.remove()},0)}
+}
+async function traer(){
+  const r=await sb.from("chat_tienda").select("*").gt("id",ult).order("id",{ascending:true}).limit(1000);
+  if(r.error){$("est").textContent=/relation|does not exist|schema/i.test(r.error.message)?"Falta correr el código del chat en Supabase":"No se pudo leer";return}
+  const nuevos=r.data||[];if(!nuevos.length&&!primera)return;
+  nuevos.forEach(m=>{ult=Math.max(ult,m.id);MS.push(m)});
+  const delCliente=nuevos.filter(m=>m.de==="cliente");
+  if(!primera&&delCliente.length){try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(_){}
+    try{if(window.Notification&&Notification.permission==="granted")new Notification("💬 "+(delCliente[0].nombre||"Cliente")+" · DALACELL",{body:delCliente[0].texto.slice(0,120),icon:"icono-192.png",tag:"dlx-chat"})}catch(_){}}
+  primera=false;pintar();
+}
+function ciclo(){clearTimeout(timer);timer=setTimeout(async()=>{if(!document.hidden)await traer().catch(()=>{});ciclo()},document.hidden?20000:5000)}
+async function iniciar(){
+  const u=(await sb.auth.getUser()).data.user;
+  if(!u)return login();if(CF.admin&&u.email!==CF.admin){await sb.auth.signOut();return login("Esa cuenta no es la del administrador.")}
+  app.innerHTML="";MS=[];ult=0;primera=true;await traer();ciclo();
+  if(window.Notification&&Notification.permission==="default")document.addEventListener("click",function p(){document.removeEventListener("click",p,true);Notification.requestPermission().catch(()=>{})},true);
+}
+app.addEventListener("click",e=>{const it=e.target.closest(".it");if(it){abierto=it.dataset.c;pintar()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&sb)traer().catch(()=>{})});
+if(!CF.url||!CF.key||!window.supabase){app.innerHTML=`<p class="vac">Falta conectar la base de datos (Supabase).</p>`;$("est").textContent="Sin base de datos"}
+else{sb=supabase.createClient(CF.url,CF.key,{auth:{persistSession:true}});iniciar()}
+}
+</script>
+</body>
+</html>

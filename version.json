@@ -1,20 +1,21 @@
 {
- "v": "2026-12-05T05:27:13.807Z",
- "notas": "Ícono nuevo de la mascota y búsqueda con fotos",
+ "v": "2026-12-05T05:30:31.030Z",
+ "notas": "Chat en vivo con clientes",
  "paginas": {
   "acceder.html": "32",
-  "admin-clientes.html": "88",
+  "admin-clientes.html": "89",
   "admin.html": "53",
   "app.html": "39",
   "aprobar.html": "17",
-  "catalogo.html": "33",
+  "catalogo.html": "34",
   "colaborador.html": "28",
   "cuenta.html": "25",
   "entrar.html": "36",
-  "index.html": "35",
-  "panel.html": "41",
+  "index.html": "36",
+  "panel.html": "42",
   "pedido.html": "22",
   "equipo.html": "16",
-  "factura.html": "14"
+  "factura.html": "14",
+  "chat-clientes.html": "1"
  }
 }

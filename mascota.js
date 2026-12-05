@@ -3,7 +3,7 @@
 // ayuda cuando una búsqueda no encuentra nada y lleva a WhatsApp.
 (function(){
   if (window.__dlxMascota) return; window.__dlxMascota = true;
-  try { if (sessionStorage.getItem("dlx-masc-off") === "1") return; } catch (_) {}
+  var OFF = false; try { OFF = sessionStorage.getItem("dlx-masc-off") === "1"; } catch (_) {}
   var T = window.TIENDA || {};
   var WA = String(T.whatsapp || "50670477013").replace(/\D/g, "");
   var enCatalogo = !!document.getElementById("openCart");
@@ -74,6 +74,14 @@
     ".dlxM .chf input{flex:1;min-width:0;min-height:42px;border-radius:12px;border:1px solid #a855f766;background:#ffffff10;color:#fff;padding:8px 11px;font-size:16px;outline:0}",
     ".dlxM .chf input:focus{border-color:#c084fc}",
     ".dlxM .chf button{min-width:46px;min-height:42px;border:0;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#ff5a36);color:#fff;font-size:18px;cursor:pointer}",
+    ".dlxM .chv{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.4}.dlxM .chv[hidden],.dlxM .chm[hidden],.dlxM .chq[hidden]{display:none}",
+    ".dlxM .chv .bo,.dlxM .chv .yo{max-width:86%;padding:8px 11px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}.dlxM .chv .bo{align-self:flex-start;background:#ffffff12;border-radius:14px 14px 14px 4px}.dlxM .chv .yo{align-self:flex-end;background:#7c3aed;color:#fff;border-radius:14px 14px 4px 14px}",
+    ".dlxM .chv .bo a{display:inline-flex;margin-top:6px;padding:6px 10px;border-radius:9px;background:#1FAF5A;color:#fff;font-weight:700;text-decoration:none}",
+    ".dlxM .hr{display:block;margin-top:3px;font-size:10px;opacity:.7}",
+    ".dlxM .chvb{margin-left:auto!important;width:auto!important;padding:0 10px;font:700 12px system-ui!important}.dlxM .chh .chx{margin-left:6px}",
+    ".dlxM .bdg{position:absolute;top:-2px;right:-6px;z-index:5;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#E5321C;color:#fff;font:800 12px/22px system-ui;text-align:center;border:2px solid #fff}.dlxM .bdg[hidden]{display:none}",
+    ".dlxM .chm .bo .vv{margin-top:6px;min-height:30px;padding:5px 10px;border-radius:9px;border:0;background:#7c3aed;color:#fff;font:700 12px system-ui;cursor:pointer}",
+    ".dlxR{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(" + (enCatalogo ? "96px" : "18px") + " + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:8px 14px;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#ff5a36);color:#fff;font:800 14px system-ui;box-shadow:0 10px 24px -8px #000a;cursor:pointer}.dlxR[hidden]{display:none}",
     "@media (prefers-reduced-motion:reduce){.dlxM *,.dlxM{animation:none!important;transition:none!important}}"
   ].join("\n");
   document.head.appendChild(css);
@@ -81,11 +89,11 @@
   var m = document.createElement("div");
   m.className = "dlxM";
   m.setAttribute("aria-live", "polite");
-  m.innerHTML = '<div class="cu" role="button" tabindex="0" aria-label="Mascota de DALACELL: toque para hablar">' +
+  m.innerHTML = '<div class="cu" role="button" tabindex="0" aria-label="Mascota de DALACELL: toque para hablar"><b class="bdg" hidden></b>' +
     '<div class="hb"></div><div class="hc a"></div><div class="hc b"></div>' +
     '<div class="br a"></div><div class="br b"></div><div class="pi a"></div><div class="pi b"></div>' +
     '<div class="cp"><div class="is"></div><div class="ey a"></div><div class="ey b"></div><div class="ck a"></div><div class="ck b"></div><div class="mo"></div><div class="lb">DALACELL</div></div>' +
-    '</div><div class="ch" role="dialog" aria-label="Asistente DALACELL"><div class="chh"><span>🤖</span><div>Asistente DALACELL<small>Respondo al instante</small></div><button type="button" class="chx" aria-label="Cerrar chat">✕</button></div><div class="chm"></div><div class="chq"></div><form class="chf" autocomplete="off"><input type="text" placeholder="Busque un producto o categoría…" aria-label="Busque un producto o categoría"><button aria-label="Enviar">➤</button></form></div><div class="gb" role="status"><button type="button" class="x" aria-label="Cerrar">✕</button><div class="tx"></div><div class="ac"></div></div>';
+    '</div><div class="ch" role="dialog" aria-label="Asistente DALACELL"><div class="chh"><span>🤖</span><div>Asistente DALACELL<small class="su">Respondo al instante</small></div><button type="button" class="chvb">👩‍💼 Tienda</button><button type="button" class="chx" aria-label="Cerrar chat">✕</button></div><div class="chm"></div><div class="chv" hidden></div><div class="chq"></div><form class="chf" autocomplete="off"><input type="text" placeholder="Busque un producto o categoría…" aria-label="Busque un producto o categoría"><button aria-label="Enviar">➤</button></form></div><div class="gb" role="status"><button type="button" class="x" aria-label="Cerrar">✕</button><div class="tx"></div><div class="ac"></div></div>';
 
   var gb, tx, ac, cuerpo, tDice = 0, tBaila = 0;
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -172,7 +180,7 @@
     for (var i = 0; i < RESP.length - 2; i++) if (RESP[i].k.some(function(k){ return nq.indexOf(" " + k) >= 0; })) return RESP[i].r();
     for (var j = RESP.length - 2; j < RESP.length; j++) if (RESP[j].k.some(function(k){ return nq.indexOf(" " + k) >= 0; })) return RESP[j].r();
     if (/precio|cuanto|cuesta|tienen|hay |venden/.test(nq)) return "No lo encontré en el catálogo 😕, pero a lo mejor se lo conseguimos.<br>" + btnWA("Hola DALACELL, ¿tienen " + q + "?", "Preguntar a la tienda");
-    return "Esa no me la sé todavía 😅. Le paso su pregunta a la tienda y le responden por WhatsApp.<br>" + btnWA("Hola DALACELL, " + q, "Enviar mi pregunta");
+    return "Esa no me la sé todavía 😅. Pregúntele a la tienda:<br><button type=\"button\" class=\"vv\" data-vivo>👩‍💼 Preguntar aquí</button> " + btnWA("Hola DALACELL, " + q, "Por WhatsApp");
   }
   var chm, chInp, chAbierto = false;
   function burbuja(cls, html){ var d = document.createElement("div"); d.className = cls; if (cls === "yo") d.textContent = html; else d.innerHTML = html; chm.appendChild(d); chm.scrollTop = chm.scrollHeight; return d; }
@@ -192,6 +200,60 @@
     setTimeout(function(){ try { chInp.focus({ preventScroll: true }); } catch (_) {} }, 250);
   }
   function cerrarChat(){ m.classList.remove("chat"); chAbierto = false; }
+
+  // ---- Chat en vivo con la tienda (Supabase) ----
+  var VIVO = false, vConv = "", vNombre = "", vUlt = 0, vTimer = 0, vNuevos = 0, vCont;
+  try { vConv = localStorage.getItem("dlx-chat-conv") || ""; vNombre = localStorage.getItem("dlx-chat-nombre") || ""; } catch (_) {}
+  function supa(){ return window.SUPA && SUPA.url && SUPA.key ? SUPA : null; }
+  function cargarSupa(){ return new Promise(function(ok){ if (supa()) return ok(); var s = document.createElement("script"); s.src = "supabase-config.js"; s.onload = function(){ ok(); }; s.onerror = function(){ ok(); }; document.head.appendChild(s); }); }
+  function rpc(fn, body){
+    var S = supa(); if (!S) return Promise.reject(new Error("sin base"));
+    return fetch(S.url + "/rest/v1/rpc/" + fn, { method: "POST", headers: { "apikey": S.key, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function(r){ if (!r.ok) throw new Error("rpc " + r.status); return r.status === 204 ? null : r.json(); });
+  }
+  function nuevoConv(){ var a = new Uint8Array(18); crypto.getRandomValues(a); return Array.prototype.map.call(a, function(b){ return ("0" + b.toString(16)).slice(-2); }).join(""); }
+  function vBurbuja(d){
+    var el = document.createElement("div"); el.className = d.de === "tienda" ? "bo" : "yo";
+    el.textContent = d.texto;
+    var h = document.createElement("small"); h.className = "hr";
+    try { h.textContent = (d.de === "tienda" ? "DALACELL · " : "") + new Date(d.creado).toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit" }); } catch (_) {}
+    el.appendChild(h); vCont.appendChild(el); vCont.scrollTop = vCont.scrollHeight;
+  }
+  function vLeer(){
+    if (!vConv) return Promise.resolve();
+    return rpc("chat_leer", { p_conv: vConv, p_desde: vUlt }).then(function(l){
+      (l || []).forEach(function(d){ vUlt = Math.max(vUlt, +d.id); vBurbuja(d); if (d.de === "tienda" && !(VIVO && chAbierto)) vNuevos++; });
+      if ((l || []).some(function(d){ return d.de === "tienda"; })) { m.classList.add("habla"); setTimeout(function(){ m.classList.remove("habla"); }, 1500); if (!(VIVO && chAbierto)) { saluda(); dice("💬 <b>La tienda le respondió.</b> Tóqueme para verlo.", '<button type="button" class="wa" data-vivo>Ver respuesta</button>', 12000); } }
+      marcarBadge();
+    }).catch(function(){});
+  }
+  function marcarBadge(){ var b = m.querySelector(".bdg"); if (b) { b.hidden = !vNuevos; b.textContent = vNuevos; } }
+  function vPoll(){ clearTimeout(vTimer); vTimer = setTimeout(function(){ if (!document.hidden) vLeer(); vPoll(); }, (VIVO && chAbierto) ? 4000 : 20000); }
+  function modoVivo(on){
+    VIVO = on; m.classList.toggle("vivo", on);
+    m.querySelector(".chh .su").textContent = on ? "Le responde una persona de la tienda" : "Respondo al instante";
+    m.querySelector(".chv").hidden = !on; chm.hidden = on; m.querySelector(".chq").hidden = on;
+    m.querySelector(".chvb").textContent = on ? "🤖 Asistente" : "👩‍💼 Tienda";
+    chInp.placeholder = on ? (vNombre ? "Escriba su mensaje a la tienda…" : "Primero, ¿cuál es su nombre?") : "Busque un producto o categoría…";
+    if (on) {
+      vNuevos = 0; marcarBadge();
+      cargarSupa().then(function(){
+        if (!supa()) { vCont.innerHTML = '<div class="bo">Ahora mismo no puedo conectar con la tienda. Escríbanos por WhatsApp.<br>' + btnWA("Hola DALACELL, tengo una consulta.") + "</div>"; return; }
+        if (!vCont.children.length) { var d = document.createElement("div"); d.className = "bo"; d.innerHTML = "👋 Aquí habla directo con <b>DALACELL</b>. " + (estado().abierto ? "Le respondemos en unos minutos." : "Ahora estamos cerrados; le respondemos apenas abramos.") + (vNombre ? "" : "<br>¿Cuál es su nombre?"); vCont.appendChild(d); vUlt = 0; vLeer(); }
+      });
+      vPoll();
+    }
+  }
+  function vEnviar(txt){
+    txt = String(txt || "").trim(); if (!txt) return;
+    if (!vNombre) { vNombre = txt.slice(0, 60); try { localStorage.setItem("dlx-chat-nombre", vNombre); } catch (_) {} chInp.value = ""; chInp.placeholder = "Escriba su mensaje a la tienda…"; var d = document.createElement("div"); d.className = "bo"; d.textContent = "¡Mucho gusto, " + vNombre + "! Escriba su consulta y se la paso a la tienda."; vCont.appendChild(d); return; }
+    if (!vConv) { vConv = nuevoConv(); try { localStorage.setItem("dlx-chat-conv", vConv); } catch (_) {} }
+    chInp.value = ""; var b = chInp.nextElementSibling; b.disabled = true;
+    rpc("chat_enviar", { p_conv: vConv, p_nombre: vNombre, p_texto: txt.slice(0, 1000) })
+      .then(function(){ return vLeer(); })
+      .catch(function(){ var d = document.createElement("div"); d.className = "bo"; d.innerHTML = "No se pudo enviar 😕. Pruebe otra vez o escríbanos por WhatsApp.<br>" + btnWA("Hola DALACELL, " + txt); vCont.appendChild(d); })
+      .then(function(){ b.disabled = false; });
+  }
   var CONSEJOS = enCatalogo ? [
     "Toque <b>Agregar</b> en lo que le guste y al final me manda el pedido por WhatsApp. 🛒",
     "Use el buscador de arriba para encontrar algo rápido. 🔎",
@@ -213,7 +275,11 @@
     if (h.indexOf("#buscar=") === 0) { var q = document.getElementById("q"); if (q) { q.value = h.slice(8); q.dispatchEvent(new Event("input", { bubbles: true })); } }
     else if (h.indexOf("#cat=") === 0) irCat(h.slice(5));
   }
+  var pill;
+  function ocultar(){ calla(); cerrarChat(); m.classList.remove("ver"); try { sessionStorage.setItem("dlx-masc-off", "1"); } catch (_) {} setTimeout(function(){ m.style.display = "none"; pill.hidden = false; }, 600); }
+  function volver(){ try { sessionStorage.removeItem("dlx-masc-off"); } catch (_) {} pill.hidden = true; m.style.display = ""; requestAnimationFrame(function(){ m.classList.add("ver"); setTimeout(function(){ saluda(); abrirChat(); }, 600); }); }
   function iniciar(){
+    pill = document.createElement("button"); pill.type = "button"; pill.className = "dlxR"; pill.hidden = true; pill.textContent = "🤖 Asistente"; pill.setAttribute("aria-label", "Mostrar el asistente de DALACELL"); pill.onclick = volver; document.body.appendChild(pill);
     setTimeout(hashCatalogo, 400);
     document.body.appendChild(m);
     gb = m.querySelector(".gb"); tx = m.querySelector(".tx"); ac = m.querySelector(".ac"); cuerpo = m.querySelector(".cu");
@@ -227,18 +293,24 @@
         if (!art) { var q2 = document.getElementById("q"); var it = TODOS.filter(function(x){ return x.id === v.dataset.ver; })[0]; if (q2 && it) { q2.value = it.n; q2.dispatchEvent(new Event("input", { bubbles: true })); } setTimeout(function(){ var e2 = document.getElementById("c-" + v.dataset.ver); var a2 = e2 && e2.closest("article"); if (a2) { cerrarChat(); a2.scrollIntoView({ behavior: "smooth", block: "center" }); a2.animate([{ boxShadow: "0 0 0 4px #a855f7" }, { boxShadow: "0 0 0 0 transparent" }], { duration: 1600 }); } }, 300); return; }
         cerrarChat(); art.scrollIntoView({ behavior: "smooth", block: "center" }); art.animate([{ boxShadow: "0 0 0 4px #a855f7" }, { boxShadow: "0 0 0 0 transparent" }], { duration: 1600 }); return; }
       if (c) { irCat(c.dataset.cat); cerrarChat(); }
+      if (e.target.closest("[data-vivo]")) modoVivo(true);
     });
     m.querySelector(".chq").onclick = function(e){ var b = e.target.closest("button"); if (b) preguntar(b.textContent.replace(/^\S+\s/, "")); };
-    m.querySelector(".chf").onsubmit = function(e){ e.preventDefault(); preguntar(chInp.value); };
+    vCont = m.querySelector(".chv");
+    m.querySelector(".chf").onsubmit = function(e){ e.preventDefault(); if (VIVO) vEnviar(chInp.value); else preguntar(chInp.value); };
+    m.querySelector(".chvb").onclick = function(e){ e.stopPropagation(); modoVivo(!VIVO); };
+    if (vConv) { cargarSupa().then(function(){ vLeer(); vPoll(); }); }
     m.querySelector(".chx").onclick = function(e){ e.stopPropagation(); cerrarChat(); };
     function tocar(){ if (chAbierto) { cerrarChat(); return; } baila(1200); abrirChat(); }
     cuerpo.onclick = tocar;
     cuerpo.onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tocar(); } };
     ac.addEventListener("click", function(e){
       if (e.target.closest("[data-ch]")) { abrirChat(); return; }
-      if (e.target.closest("[data-oc]")) { calla(); m.classList.remove("ver"); try { sessionStorage.setItem("dlx-masc-off", "1"); } catch (_) {} setTimeout(function(){ m.remove(); }, 700); }
+      if (e.target.closest("[data-vivo]")) { abrirChat(); modoVivo(true); return; }
+      if (e.target.closest("[data-oc]")) ocultar();
     });
-    setTimeout(function(){
+    if (OFF) { m.style.display = "none"; pill.hidden = false; }
+    else setTimeout(function(){
       m.classList.add("ver");
       setTimeout(function(){
         var e = estado(); saluda();
