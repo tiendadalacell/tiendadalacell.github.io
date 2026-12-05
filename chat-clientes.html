@@ -121,13 +121,17 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-agr]");if(!b)re
   const inp=document.querySelector(`[data-mon="${m.id}"]`),monto=Math.round(+(inp?inp.value:tg.p)||0);
   if(!(monto>0)){alert("Escriba el monto a agregar.");return}
   if(!confirm(`¿Agregar "${tg.n}" por ${din(monto)} a la cuenta de ${tg.cli||"este cliente"}?`))return;
-  location.href="admin-clientes.html#agregar="+encodeURIComponent(b64u({code:tg.code,n:tg.n,m:monto,cli:tg.cli,tel:tg.tel,conv:m.conv,mid:m.id}))});
+  location.href="admin-clientes.html#agregar="+encodeURIComponent(b64u({code:tg.code,n:tg.n,m:monto,cli:tg.cli,tel:tg.tel,conv:m.conv,mid:m.id,pid:tg.id||""}))});
 async function hechoPendiente(){let h="";try{h=sessionStorage.getItem("dlx-hecho")||"";sessionStorage.removeItem("dlx-hecho")}catch(_){}if(!h)return;
   let d=null;try{d=JSON.parse(decodeURIComponent(escape(atob(h))))}catch(_){}if(!d||!d.conv)return;
   const t=`✅ ¡Listo${d.cli?", "+String(d.cli).split(" ")[0]:""}! Se agregó a su cuenta:\n• ${d.n}\n• Monto: ${din(d.m)}\nLo puede ver en Mi cuenta. ¡Gracias por su compra! 💜\n[[DLX:${JSON.stringify({t:"ok",mid:d.mid})}]]`;
   const r=await sb.from("chat_tienda").insert({conv:d.conv,nombre:"DALACELL",de:"tienda",texto:t.slice(0,1000)});
   if(r.error)alert("Se agregó a la cuenta, pero no se pudo avisar al cliente por el chat. Revise el internet.");
-  abierto=d.conv;await traer()}
+  abierto=d.conv;await traer();
+  let pr=null;try{pr=JSON.parse(sessionStorage.getItem("dlx-prov")||"null");sessionStorage.removeItem("dlx-prov")}catch(_){}
+  if(pr&&pr.url){const b=document.createElement("div");b.id="provBar";b.style.cssText="position:fixed;left:12px;right:12px;bottom:14px;z-index:50;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:#14532d;color:#fff;box-shadow:0 12px 30px -10px #000a;font:600 14px system-ui";
+    b.innerHTML=`<span style="flex:1">🏪 Pídale <b>${esc(pr.prod||"el producto")}</b> a <b>${esc(pr.n)}</b></span><a href="${esc(pr.url)}" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:12px;background:#22c55e;color:#04210f;font-weight:800;text-decoration:none">📲 WhatsApp</a><button type="button" aria-label="Cerrar" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer">✕</button>`;
+    b.querySelector("button").onclick=()=>b.remove();b.querySelector("a").addEventListener("click",()=>setTimeout(()=>b.remove(),400));document.body.appendChild(b)}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&sb)traer().catch(()=>{})});
 if(!CF.url||!CF.key||!window.supabase){app.innerHTML=`<p class="vac">Falta conectar la base de datos (Supabase).</p>`;$("est").textContent="Sin base de datos"}
 else{sb=supabase.createClient(CF.url,CF.key,{auth:{persistSession:true}});iniciar()}
