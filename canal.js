@@ -11,6 +11,16 @@
   C.listo = fetch("canal.json?_=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.json(); })
     .then(function(d){ if (d) { C.destino = d.destino === "whatsapp" ? "whatsapp" : "chat"; aplicarNumero(d.whatsapp); } return C; })
     .catch(function(){ return C; });
+  /* Con "Chat" escogido, TODOS los botones de WhatsApp de la tienda abren el chat de la tienda */
+  function esTienda(a){ var m = /wa\.me\/(\d+)/.exec(a.getAttribute("href") || ""); if (!m) return false; var n = m[1].slice(-8); return n === String(C.whatsapp || "50670477013").slice(-8) || n === "70477013"; }
+  function rotular(){ if (C.destino !== "chat") return; [].forEach.call(document.querySelectorAll('a[href*="wa.me/"]'), function(a){ if (a.dataset.waDirecto || !esTienda(a) || a.dataset.rot) return; a.dataset.rot = "1";
+      var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), t; while ((t = w.nextNode())) t.nodeValue = t.nodeValue.replace(/WhatsApp/g, "el chat"); }); }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/"]'); if (!a || a.dataset.waDirecto || C.destino !== "chat" || !esTienda(a)) return;
+    var q = /[?&]text=([^&]*)/.exec(a.getAttribute("href") || ""), txt = q ? decodeURIComponent(q[1].replace(/\+/g, " ")) : "Hola DALACELL 👋";
+    if (window.DLX_CHAT && DLX_CHAT.preguntar) { e.preventDefault(); e.stopPropagation(); DLX_CHAT.preguntar(txt); }
+  }, true);
+  C.listo.then(function(){ rotular(); new MutationObserver(function(){ clearTimeout(C._r); C._r = setTimeout(rotular, 200); }).observe(document.documentElement, { childList: true, subtree: true }); });
   /* Envía un texto al chat de la tienda (la misma conversación del asistente) */
   C.enviarChat = function(texto, nombre){
     function supa(){ return window.SUPA && SUPA.url && SUPA.key ? SUPA : null; }

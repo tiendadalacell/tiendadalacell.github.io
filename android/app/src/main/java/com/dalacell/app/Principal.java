@@ -307,6 +307,51 @@ public class Principal extends Activity {
             });
         }
 
+        /** Manda la foto del producto y el texto directo al chat de WhatsApp del proveedor. */
+        @JavascriptInterface
+        public void compartirWa(String imgUrl, String texto, String tel) {
+            final String num = tel == null ? "" : tel.replaceAll("\\D", "");
+            new Thread(() -> {
+                Uri uri = null;
+                try {
+                    if (imgUrl != null && !imgUrl.isEmpty() && Build.VERSION.SDK_INT >= 29) {
+                        java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(imgUrl).openConnection();
+                        c.setConnectTimeout(15000); c.setReadTimeout(20000);
+                        try (java.io.InputStream in = c.getInputStream()) {
+                            ContentValues cv = new ContentValues();
+                            cv.put(MediaStore.Images.Media.DISPLAY_NAME, "dalacell-" + System.currentTimeMillis() + ".jpg");
+                            cv.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+                            cv.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/DALACELL");
+                            uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv);
+                            try (OutputStream o = getContentResolver().openOutputStream(uri)) {
+                                byte[] b = new byte[8192]; int n;
+                                while ((n = in.read(b)) > 0) o.write(b, 0, n);
+                            }
+                        }
+                    }
+                } catch (Exception e) { uri = null; }
+                final Uri u = uri;
+                runOnUiThread(() -> {
+                    String t = texto == null ? "" : texto;
+                    if (u == null) {
+                        abrirFuera("https://wa.me/" + num + "?text=" + Uri.encode(t + (imgUrl != null && !imgUrl.isEmpty() ? "\n📷 Foto: " + imgUrl : "")));
+                        return;
+                    }
+                    Intent i = new Intent(Intent.ACTION_SEND);
+                    i.setType("image/jpeg");
+                    i.putExtra(Intent.EXTRA_STREAM, u);
+                    i.putExtra(Intent.EXTRA_TEXT, t);
+                    if (!num.isEmpty()) i.putExtra("jid", num + "@s.whatsapp.net");
+                    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    for (String pk : new String[]{"com.whatsapp", "com.whatsapp.w4b"}) {
+                        try { i.setPackage(pk); startActivity(i); return; } catch (ActivityNotFoundException ex) { }
+                    }
+                    i.setPackage(null); i.removeExtra("jid");
+                    try { startActivity(Intent.createChooser(i, "Enviar al proveedor")); } catch (Exception ex) { Principal.this.aviso("No encontré WhatsApp"); }
+                });
+            }).start();
+        }
+
         @JavascriptInterface
         public void aviso(String t) { runOnUiThread(() -> Principal.this.aviso(t)); }
 
