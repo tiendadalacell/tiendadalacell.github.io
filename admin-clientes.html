@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="109";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="111";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -656,7 +656,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
       <input id="q" type="search" placeholder="Buscar cliente…" aria-label="Buscar cliente">
       <div class="tools"><select id="fil" aria-label="Mostrar"><option value="">Todos</option><option value="debe">Con saldo pendiente</option><option value="ok">Al día</option></select><button class="btn ghost small" id="imp">📥 Importar</button></div>
       <button class="btn ok" id="lnk">✅ Aceptar registro de un cliente</button>
-      <button class="btn ghost" id="sbLig" type="button">🔗 Ligar cuentas registradas</button>
+      <button class="btn ghost" id="sbLig" type="button">✅ Aceptar clientes registrados</button>
       <label class="btn ghost" style="margin:0;text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--ink)">📤 Pasar abonos al Excel<input type="file" id="rFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label>
       <label class="btn xl" style="margin:0;text-transform:none;letter-spacing:0;font-size:.95rem;color:#fff">📊 Actualizar desde Excel<input type="file" id="xFile" accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label>
       <div class="rows" id="rows"></div>
@@ -1020,7 +1020,7 @@ async function clientKey(code,sal){
 
 // --- Estado
 let MK=null, MSAL=null, DB=null, cur=null, dirty=false;
-window.__acDB=()=>DB;window.__acVista=()=>vista();
+window.__acDB=()=>DB;window.__acVista=()=>vista();window.__acNuevoCli=(n,tel)=>{const c={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n:UP(n||"CLIENTE"),nc:String(n||"").trim(),tel:String(tel||"").replace(/\D/g,"").slice(-8),code:newCode(),nota:"",compras:[],abonos:[],creado:today()};DB.clientes.push(c);saveDraft();try{renderList()}catch(_){}return c};
 // DB = {sal, clientes:[{id,n (solo dueño),nc (lo ve el cliente),ref (solo dueño),tel,code,nota,compras:[{f,d,c,p,ni}],abonos:[{f,m,d,ni}],creado}]}  ni = nota solo para el dueño
 const compartidas=c=>DB.clientes.filter(x=>norm(x.code)===norm(c.code)).length;
 const totals=c=>{const t=(c.compras||[]).reduce((a,x)=>a+(+x.c||1)*(+x.p||0),0),p=(c.abonos||[]).reduce((a,x)=>a+(+x.m||0),0);return{t,p,s:t-p}};
@@ -3533,6 +3533,7 @@ window.COLAB=(()=>{
   function ruta(){var h=location.hash;
     if(h==="#contrasena"||h==="#rescate"){esperar(listo,function(){history.replaceState(null,"","#clientes");try{__acVista()}catch(_){}var b=document.getElementById("chPass");if(b)b.click();if(h==="#rescate")setTimeout(function(){var r=document.getElementById("rescB");if(r)r.scrollIntoView({behavior:"smooth",block:"center"})},400)})}
     else if(h==="#colaboradores"){esperar(listo,function(){location.hash="#claves"})}
+    else if(h==="#aceptar"){esperar(listo,function(){history.replaceState(null,"","#clientes");try{__acVista()}catch(_){}var b=document.getElementById("sbLig");if(b)b.click()})}
     else if(h==="#respaldo"){esperar(listo,function(){history.replaceState(null,"","#clientes");try{__acVista()}catch(_){}var b=document.getElementById("bkBtn");if(b)b.click()})}}
   ruta();addEventListener("hashchange",ruta)})();</script>
 
@@ -3545,23 +3546,29 @@ window.COLAB=(()=>{
   function modal(html){var d=document.getElementById("sbM");if(!d){d=document.createElement("div");d.id="sbM";d.style.cssText="position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:95;display:grid;place-items:center;padding:16px";document.body.appendChild(d);d.addEventListener("click",function(e){if(e.target===d)d.remove()})}
     d.innerHTML='<div style="background:#fff;color:#141A24;border-radius:18px;padding:20px;width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;font:400 15px system-ui">'+html+'</div>';return d}
   async function api(s,path,opt){opt=opt||{};var r=await fetch(s.S.url+path,Object.assign({},opt,{headers:Object.assign({apikey:s.S.key,Authorization:"Bearer "+s.t,"Content-Type":"application/json"},opt.headers||{})}));if(!r.ok)throw new Error((await r.text())||r.status);return r.status===204?null:r.json()}
-  async function abrir(){var s=ses();
+  async function abrir(){var s=ses();if(!s&&window.DLX_SB_TOKEN){try{await DLX_SB_TOKEN()}catch(_){}s=ses()}
     if(!s){modal('<h3 style="margin:0 0 8px">🔗 Ligar cuentas registradas</h3><p>Primero entre a su cuenta de dueño en <b>Mi cuenta</b> con <b>brianyzaack@gmail.com</b>, en este mismo aparato.</p><p><a href="acceder.html" target="_blank" rel="noopener" style="font-weight:800">Abrir Mi cuenta →</a> y vuelva a tocar este botón.</p><button type="button" onclick="this.closest(\'#sbM\').remove()" style="border:0;border-radius:12px;padding:10px 16px;font-weight:700">Cerrar</button>');return}
     var d=modal('<p>Cargando cuentas registradas…</p>'),L=[];
     try{L=await api(s,"/rest/v1/clientes_tienda?select=*&order=creado.desc")}catch(e){d.querySelector("div").innerHTML='<p style="color:#C2361F">No se pudo leer: '+esc(e.message).slice(0,200)+'</p><p>¿Ya corrió el código <b>LIGAR_CUENTAS.sql</b> en Supabase?</p>';return}
     var C=cls();var porTel={};C.forEach(function(c){var t=dig(c.tel);if(t)(porTel[t]=porTel[t]||[]).push(c)});
-    var opts=function(sel){return'<option value="">— Elegir cliente —</option>'+C.slice().sort(function(a,b){return String(a.n).localeCompare(b.n,"es")}).map(function(c){return'<option value="'+esc(c.id)+'"'+(c.id===sel?" selected":"")+(c.code?"":" disabled")+'>'+esc(c.n)+(c.tel?" · "+esc(c.tel):"")+(c.code?"":" (sin código)")+'</option>'}).join("")};
+    var opts=function(sel){return'<option value="">— Elegir cliente —</option><option value="__nuevo">➕ Crear cuenta nueva con sus datos</option>'+C.slice().sort(function(a,b){return String(a.n).localeCompare(b.n,"es")}).map(function(c){return'<option value="'+esc(c.id)+'"'+(c.id===sel?" selected":"")+(c.code?"":" disabled")+'>'+esc(c.n)+(c.tel?" · "+esc(c.tel):"")+(c.code?"":" (sin código)")+'</option>'}).join("")};
     var filas=L.map(function(u){var lig=u.codigo?C.find(function(c){return c.code&&String(c.code).replace(/\W/g,"").toUpperCase()===String(u.codigo).replace(/\W/g,"").toUpperCase()}):null;var sug=!lig&&(porTel[dig(u.telefono)]||[]).filter(function(c){return c.code})[0];
-      return'<tr data-u="'+esc(u.id)+'"><td><b>'+esc(u.nombre||"(sin nombre)")+'</b><br><small>'+esc(u.email||"")+'</small><br><small>📱 '+esc(u.telefono||"—")+'</small></td><td>'+(lig?'<span style="color:#1E7F4E;font-weight:800">✅ Ligada a '+esc(lig.n)+'</span>':u.codigo?'<span style="color:#B76E00">Ligada (código '+esc(u.codigo)+')</span>':(sug?'<span style="color:#7C3AED">💡 Coincide el teléfono con <b>'+esc(sug.n)+'</b></span>':'<span style="color:#667085">Sin ligar</span>'))+'<br><select class="sbSel" style="margin-top:6px;width:100%;padding:8px;border-radius:10px;border:1px solid #DDE3EA">'+opts((lig||sug||{}).id)+'</select></td><td style="white-space:nowrap"><button type="button" class="sbOk" style="border:0;border-radius:10px;padding:9px 12px;background:#7C3AED;color:#fff;font-weight:800;cursor:pointer">🔗 Ligar</button> '+(u.codigo?'<button type="button" class="sbNo" style="border:0;border-radius:10px;padding:9px 12px;background:#FDECEA;color:#C2361F;font-weight:800;cursor:pointer">Quitar</button>':"")+'</td></tr>'}).join("");
+      return'<tr data-u="'+esc(u.id)+'"><td><b>'+esc(u.nombre||"(sin nombre)")+'</b><br><small>'+esc(u.email||"")+'</small><br><small>📱 '+esc(u.telefono||"—")+'</small></td><td>'+(lig?'<span style="color:#1E7F4E;font-weight:800">✅ Ligada a '+esc(lig.n)+'</span>':u.codigo?'<span style="color:#B76E00">Ligada (código '+esc(u.codigo)+')</span>':(sug?'<span style="color:#7C3AED">💡 Coincide el teléfono con <b>'+esc(sug.n)+'</b></span>':'<span style="color:#667085">Sin ligar</span>'))+'<br><select class="sbSel" style="margin-top:6px;width:100%;padding:8px;border-radius:10px;border:1px solid #DDE3EA">'+opts((lig||sug||{}).id)+'</select></td><td style="white-space:nowrap"><button type="button" class="sbOk" style="border:0;border-radius:10px;padding:9px 12px;background:#7C3AED;color:#fff;font-weight:800;cursor:pointer">✅ Aceptar</button> '+(lig?'<button type="button" class="sbWa" style="border:0;border-radius:10px;padding:9px 12px;background:#1FAF5A;color:#fff;font-weight:800;cursor:pointer">📲 Enviar acceso</button> ':"")+(u.codigo?'<button type="button" class="sbNo" style="border:0;border-radius:10px;padding:9px 12px;background:#FDECEA;color:#C2361F;font-weight:800;cursor:pointer">Quitar</button>':"")+'</td></tr>'}).join("");
     var nSug=L.filter(function(u){return!u.codigo&&(porTel[dig(u.telefono)]||[]).some(function(c){return c.code})}).length;
-    d.querySelector("div").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">🔗 Ligar cuentas registradas ('+L.length+')</h3><button type="button" id="sbX" style="border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer">Cerrar</button></div>'
-      +'<p style="color:#4B5563;margin:8px 0 12px">Al ligar, ese cliente ve su <b>estado de cuenta</b> al entrar con su correo y contraseña. Solo usted puede ligar.</p>'
-      +(nSug?'<button type="button" id="sbAuto" style="border:0;border-radius:12px;padding:11px 14px;background:#1FAF5A;color:#fff;font-weight:800;cursor:pointer;margin-bottom:10px">⚡ Ligar automáticamente los '+nSug+' que coinciden por teléfono</button>':"")
+    d.querySelector("div").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">✅ Aceptar clientes registrados ('+L.length+')</h3><button type="button" id="sbX" style="border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer">Cerrar</button></div>'
+      +'<p style="color:#4B5563;margin:8px 0 12px">Escoja su cuenta en Facturación (o <b>➕ Crear cuenta nueva</b>) y toque <b>✅ Aceptar</b>. Se abre WhatsApp con su acceso para enviárselo. El cliente entra con su correo y su contraseña, y la puede cambiar cuando quiera.</p>'
+      +(nSug?'<button type="button" id="sbAuto" style="border:0;border-radius:12px;padding:11px 14px;background:#1FAF5A;color:#fff;font-weight:800;cursor:pointer;margin-bottom:10px">⚡ Aceptar de una vez los '+nSug+' que coinciden por teléfono</button>':"")
       +(L.length?'<table style="width:100%;border-collapse:collapse"><tbody>'+filas+'</tbody></table>':'<p>Todavía nadie se ha registrado.</p>')+'<p style="color:#667085;font-size:.85rem">Los clientes “sin código” no se pueden ligar todavía: ábralos y toque <b>Cambiar código</b>, luego <b>💾 Guardar</b> para publicar.</p>';
     d.querySelector("#sbX").onclick=function(){d.remove()};
+    function enviarAcceso(u,c){if(!u||!c)return;var t=dig(u.telefono||c.tel);var link=location.origin+location.pathname.replace(/[^/]*$/,"")+"acceder.html";
+      var txt="Hola "+String(u.nombre||c.nc||"").trim()+" 👋, le saluda DALACELL.\n✅ Su cuenta ya está aceptada.\n\nPara ver su estado de cuenta, compras y abonos entre aquí:\n"+link+"\n\n📧 Correo: "+(u.email||"")+"\n🔑 Contraseña: la que usted creó al registrarse.\n🆔 Su código de cliente: "+c.code+"\n\nPuede cambiar su contraseña cuando quiera en Mi cuenta → 🔑 Cambiar mi contraseña (o “¿Olvidó su contraseña?”). ¡Gracias por su preferencia!";
+      var a=document.createElement("a");a.href=(t?"https://wa.me/506"+t:"https://wa.me/")+"?text="+encodeURIComponent(txt);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
     async function ligar(uid,cid,tr){var c=C.find(function(x){return x.id===cid});try{await api(s,"/rest/v1/rpc/ligar_cuenta",{method:"POST",body:JSON.stringify({p_id:uid,p_codigo:c?c.code:""})});return true}catch(e){alert("No se pudo: "+String(e.message).slice(0,160));return false}}
     d.querySelectorAll("tr[data-u]").forEach(function(tr){var uid=tr.dataset.u;
-      tr.querySelector(".sbOk").onclick=async function(){var cid=tr.querySelector(".sbSel").value;if(!cid)return alert("Elija el cliente");if(await ligar(uid,cid,tr)){try{window.SEGU&&SEGU.avisar("🔗 Se ligó una cuenta registrada con un cliente.","🔗 DALACELL: cuenta ligada")}catch(_){}abrir()}};
+      tr.querySelector(".sbOk").onclick=async function(){var cid=tr.querySelector(".sbSel").value;if(!cid)return alert("Elija el cliente o “Crear cuenta nueva”");var u0=L.find(function(x){return x.id===uid});
+        if(cid==="__nuevo"){if(!window.__acNuevoCli)return;var nc=__acNuevoCli(u0.nombre,u0.telefono);if(!nc)return;C=cls();cid=nc.id}
+        if(await ligar(uid,cid,tr)){var cc=C.find(function(x){return x.id===cid});enviarAcceso(u0,cc);try{window.SEGU&&SEGU.avisar("🔗 Se ligó una cuenta registrada con un cliente.","🔗 DALACELL: cuenta ligada")}catch(_){}abrir()}};
+      var wa=tr.querySelector(".sbWa");if(wa)wa.onclick=function(){var u0=L.find(function(x){return x.id===uid});var cc=u0&&C.find(function(c){return c.code&&String(c.code).replace(/\W/g,"").toUpperCase()===String(u0.codigo||"").replace(/\W/g,"").toUpperCase()});enviarAcceso(u0,cc)};
       var q=tr.querySelector(".sbNo");if(q)q.onclick=async function(){if(!confirm("¿Quitar el estado de cuenta a esta persona?"))return;if(await ligar(uid,"",tr))abrir()}});
     var au=d.querySelector("#sbAuto");if(au)au.onclick=async function(){au.disabled=true;au.textContent="Ligando…";var n=0;for(var i=0;i<L.length;i++){var u=L[i];if(u.codigo)continue;var c=(porTel[dig(u.telefono)]||[]).filter(function(x){return x.code})[0];if(c&&await ligar(u.id,c.id))n++}try{window.SEGU&&SEGU.avisar("🔗 Se ligaron "+n+" cuentas registradas por teléfono.","🔗 DALACELL: cuentas ligadas")}catch(_){}abrir()}}
   b.onclick=abrir})();</script>
@@ -3714,7 +3721,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
     try{sessionStorage.setItem("dlx-prov",JSON.stringify({n:p.n,tel:t,web:p.web||"",texto:txt,img,prod}))}catch(_){}};
 })();
 </script>
-<script src="cli-avisos.js?v=3" defer></script>
+<script src="cli-avisos.js?v=4" defer></script>
 </body>
 </html>
 
