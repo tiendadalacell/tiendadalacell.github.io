@@ -1,20 +1,20 @@
 {
- "v": "2026-12-05T04:58:51.044Z",
- "notas": "Pantalla de carga moderna",
+ "v": "2026-12-05T05:00:44.263Z",
+ "notas": "Pantalla de carga premium",
  "paginas": {
-  "acceder.html": "23",
-  "admin-clientes.html": "79",
-  "admin.html": "44",
-  "app.html": "30",
-  "aprobar.html": "8",
-  "catalogo.html": "22",
-  "colaborador.html": "19",
-  "cuenta.html": "16",
-  "entrar.html": "27",
-  "index.html": "24",
-  "panel.html": "32",
-  "pedido.html": "13",
-  "equipo.html": "7",
-  "factura.html": "5"
+  "acceder.html": "24",
+  "admin-clientes.html": "80",
+  "admin.html": "45",
+  "app.html": "31",
+  "aprobar.html": "9",
+  "catalogo.html": "23",
+  "colaborador.html": "20",
+  "cuenta.html": "17",
+  "entrar.html": "28",
+  "index.html": "25",
+  "panel.html": "33",
+  "pedido.html": "14",
+  "equipo.html": "8",
+  "factura.html": "6"
  }
 }
