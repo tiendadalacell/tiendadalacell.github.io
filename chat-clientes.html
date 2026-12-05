@@ -6,7 +6,7 @@
 <title>Chat de clientes · DALACELL</title><meta name="theme-color" content="#120822">
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png"><link rel="manifest" href="manifest.webmanifest">
 <script>try{if(location.hash.indexOf("#hecho=")===0){sessionStorage.setItem("dlx-hecho",decodeURIComponent(location.hash.slice(7)));history.replaceState(null,"",location.pathname)}}catch(_){}</script>
-<style>.m .sol{margin-top:8px;padding:10px;border-radius:12px;background:#0000002e;display:grid;gap:8px}.m .sol label{display:grid;gap:4px;font-size:12px;font-weight:700}.m .sol input{min-height:40px;border-radius:10px;border:1px solid #ffffff44;padding:0 10px;font:700 16px system-ui;background:#fff;color:#111}.m .sol small{opacity:.8}
+<style>.lh{position:sticky;top:0;z-index:2;padding:10px;background:#0b0612;border-bottom:1px solid #ffffff14;display:grid;gap:8px}.lh input{min-height:40px;border-radius:11px;border:1px solid #ffffff26;background:#ffffff0d;color:#fff;padding:0 12px;font:inherit}.fch{display:flex;gap:6px}.fch button{flex:1;min-height:36px;border:1px solid #ffffff26;border-radius:10px;background:transparent;color:#ddd6fe;font:700 13px system-ui;cursor:pointer}.fch .on2{background:#7c3aed;border-color:#7c3aed;color:#fff}.esp{display:block;font-style:normal;font-size:11px;font-weight:700;color:#fbbf24;margin-top:2px}.tx span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m .sol{margin-top:8px;padding:10px;border-radius:12px;background:#0000002e;display:grid;gap:8px}.m .sol label{display:grid;gap:4px;font-size:12px;font-weight:700}.m .sol input{min-height:40px;border-radius:10px;border:1px solid #ffffff44;padding:0 10px;font:700 16px system-ui;background:#fff;color:#111}.m .sol small{opacity:.8}
 
 *{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}
 body{background:#0b0614;color:#f3e8ff;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -70,14 +70,20 @@ function login(msg){
   $("est").textContent="Sin conectar";
   $("lf").onsubmit=async e=>{e.preventDefault();const r=await sb.auth.signInWithPassword({email:$("le").value.trim(),password:$("lp").value});if(r.error){$("lr").hidden=false;$("lr").textContent="Correo o contraseña incorrectos.";return}iniciar()};
 }
+let FIL="todas",BUS="";const BORR={};
 function convs(){const g={};MS.forEach(m=>{(g[m.conv]=g[m.conv]||{conv:m.conv,nombre:"",l:[],nv:0}).l.push(m);if(m.nombre&&m.de==="cliente")g[m.conv].nombre=m.nombre;if(m.de==="cliente"&&!m.visto)g[m.conv].nv++});
-  return Object.values(g).sort((a,b)=>b.l[b.l.length-1].id-a.l[a.l.length-1].id)}
+  const L=Object.values(g);L.forEach(c=>{c.pend=c.l[c.l.length-1].de==="cliente"});
+  return L.sort((a,b)=>(b.pend-a.pend)||(b.l[b.l.length-1].id-a.l[a.l.length-1].id))}
 function pintar(){
   const L=convs(),nv=L.reduce((a,c)=>a+c.nv,0);
   document.title=(nv?"("+nv+") ":"")+"Chat de clientes · DALACELL";
   $("est").textContent=L.length?`${L.length} conversaci${L.length===1?"ón":"ones"}${nv?" · "+nv+" sin leer":""}`:"Todavía no hay mensajes";
-  if(!$("lst")){app.innerHTML=`<div class="wrap" id="wr"><div class="lst" id="lst"></div><div class="hilo" id="hilo"></div></div>`}
-  $("lst").innerHTML=L.length?L.map(c=>{const u=c.l[c.l.length-1];return`<div class="it ${c.conv===abierto?"on":""}" data-c="${esc(c.conv)}"><div class="av">${esc((c.nombre||"C").trim().charAt(0).toUpperCase())}</div><div class="tx"><b>👤 Cliente · ${esc(c.nombre||"Sin nombre")}</b><span>${u.de==="tienda"?"Usted: ":""}${esc(sinTag(u.texto))}</span></div><div class="md">${esc(hora(u.creado))}${c.nv?`<span class="bd">${c.nv}</span>`:""}</div></div>`}).join(""):`<p class="vac">Cuando un cliente le escriba desde la tienda, aparece aquí.</p>`;
+  if(!$("lst")){app.innerHTML=`<div class="wrap" id="wr"><div class="lst" id="lst"><div class="lh"><input id="bus" type="search" placeholder="🔎 Buscar cliente o mensaje" autocomplete="off"><div class="fch"><button type="button" data-fil="todas" class="on2">Todas</button><button type="button" data-fil="pend">⏳ Sin responder</button></div></div><div id="lstI"></div></div><div class="hilo" id="hilo"></div></div>`;
+    $("bus").oninput=e=>{BUS=e.target.value.trim().toLowerCase();pintar()};
+    $("lst").querySelector(".fch").onclick=e=>{const b=e.target.closest("[data-fil]");if(!b)return;FIL=b.dataset.fil;$("lst").querySelectorAll("[data-fil]").forEach(x=>x.classList.toggle("on2",x===b));pintar()}}
+  const pend=L.filter(c=>c.pend).length;const fb=$("lst").querySelector('[data-fil="pend"]');if(fb)fb.textContent="⏳ Sin responder"+(pend?" ("+pend+")":"");
+  const V=L.filter(c=>(FIL!=="pend"||c.pend)&&(!BUS||(c.nombre+" "+c.l.map(m=>sinTag(m.texto)).join(" ")).toLowerCase().includes(BUS)));
+  $("lstI").innerHTML=V.length?V.map(c=>{const u=c.l[c.l.length-1];return`<div class="it ${c.conv===abierto?"on":""}" data-c="${esc(c.conv)}"><div class="av">${esc((c.nombre||"C").trim().charAt(0).toUpperCase())}</div><div class="tx"><b>👤 ${esc(c.nombre||"Sin nombre")}</b><span>${u.de==="tienda"?"Usted: ":""}${esc(sinTag(u.texto))}</span>${c.pend?'<em class="esp">⏳ Esperando su respuesta</em>':""}</div><div class="md">${esc(hora(u.creado))}${c.nv?`<span class="bd">${c.nv}</span>`:""}</div></div>`}).join(""):`<p class="vac">${L.length?"No hay conversaciones con ese filtro.":"Cuando un cliente le escriba desde la tienda, aparece aquí."}</p>`;
   hilo();
 }
 function hilo(){
@@ -85,11 +91,13 @@ function hilo(){
   $("wr").classList.toggle("ver",!!c);
   if(!c){h.innerHTML=`<p class="vac">Escoja una conversación.</p>`;return}
   const ya=h.dataset.c===c.conv&&$("ms");
+  if(!ya&&$("tx")&&h.dataset.c)BORR[h.dataset.c]=$("tx").value;
   if(!ya){h.dataset.c=c.conv;h.innerHTML=`<div class="hh"><button class="btn atras" id="at">⬅</button><b>👤 Cliente · ${esc(c.nombre||"Sin nombre")}</b><button class="btn r" id="bo" title="Borrar conversación">🗑</button></div><div class="ms" id="ms"></div><div class="rq" id="rq">${RAP.map(t=>`<button type="button">${esc(t)}</button>`).join("")}</div><form class="rs" id="rs"><textarea id="tx" placeholder="Escriba su respuesta…" rows="1"></textarea><button class="btn p" aria-label="Enviar">➤</button></form>`;
+    $("tx").value=BORR[c.conv]||"";$("tx").oninput=()=>{BORR[c.conv]=$("tx").value};
     $("at").onclick=()=>{abierto=null;pintar()};
     $("rq").onclick=e=>{const b=e.target.closest("button");if(b){$("tx").value=b.textContent;$("tx").focus()}};
     $("tx").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("rs").requestSubmit()}};
-    $("rs").onsubmit=async e=>{e.preventDefault();const t=$("tx").value.trim();if(!t)return;$("tx").value="";const r=await sb.from("chat_tienda").insert({conv:c.conv,nombre:"DALACELL",de:"tienda",texto:t.slice(0,1000)});if(r.error){alert("No se pudo enviar. Revise el internet.");$("tx").value=t;return}await traer()};
+    $("rs").onsubmit=async e=>{e.preventDefault();const t=$("tx").value.trim();if(!t)return;$("tx").value="";BORR[c.conv]="";const r=await sb.from("chat_tienda").insert({conv:c.conv,nombre:"DALACELL",de:"tienda",texto:t.slice(0,1000)});if(r.error){alert("No se pudo enviar. Revise el internet.");$("tx").value=t;return}vacio=0;await traer()};
     $("bo").onclick=async()=>{if(!confirm("¿Borrar toda esta conversación? No se puede deshacer."))return;await sb.from("chat_tienda").delete().eq("conv",c.conv);MS=MS.filter(m=>m.conv!==c.conv);abierto=null;pintar()};
   }
   const ms=$("ms");const abajo=ms.scrollHeight-ms.scrollTop-ms.clientHeight<80;
@@ -98,17 +106,19 @@ function hilo(){
   const sin=c.l.filter(m=>m.de==="cliente"&&!m.visto).map(m=>m.id);
   if(sin.length){c.l.forEach(m=>{if(sin.includes(m.id))m.visto=true});sb.from("chat_tienda").update({visto:true}).in("id",sin).then(()=>{});setTimeout(()=>{const it=document.querySelector(`.it[data-c="${CSS.escape(c.conv)}"] .bd`);if(it)it.remove()},0)}
 }
-async function traer(){
+let trEn=null,vacio=0;
+function traer(){if(trEn)return trEn;trEn=traer0().finally(()=>{trEn=null});return trEn}
+async function traer0(){
   const r=await sb.from("chat_tienda").select("*").gt("id",ult).order("id",{ascending:true}).limit(1000);
   if(r.error){$("est").textContent=/relation|does not exist|schema/i.test(r.error.message)?"Falta correr el código del chat en Supabase":"No se pudo leer";return}
-  const nuevos=r.data||[];if(!nuevos.length&&!primera)return;
+  const nuevos=r.data||[];vacio=nuevos.length?0:Math.min(vacio+1,8);if(!nuevos.length&&!primera)return;
   nuevos.forEach(m=>{ult=Math.max(ult,m.id);MS.push(m)});
   const delCliente=nuevos.filter(m=>m.de==="cliente");
   if(!primera&&delCliente.length){try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(_){}
     try{if(window.Notification&&Notification.permission==="granted")new Notification("💬 "+(delCliente[0].nombre||"Cliente")+" · DALACELL",{body:delCliente[0].texto.slice(0,120),icon:"icono-v2-192.png",tag:"dlx-chat"})}catch(_){}}
   primera=false;pintar();
 }
-function ciclo(){clearTimeout(timer);timer=setTimeout(async()=>{if(!document.hidden)await traer().catch(()=>{});ciclo()},document.hidden?20000:5000)}
+function ciclo(){clearTimeout(timer);timer=setTimeout(async()=>{if(!document.hidden)await traer().catch(()=>{});ciclo()},document.hidden?30000:4000+vacio*1500)}
 async function iniciar(){
   const u=(await sb.auth.getUser()).data.user;
   if(!u)return login();if(CF.admin&&u.email!==CF.admin){await sb.auth.signOut();return login("Esa cuenta no es la del administrador.")}
@@ -132,7 +142,7 @@ async function hechoPendiente(){let h="";try{h=sessionStorage.getItem("dlx-hecho
   if(pr&&pr.url){const b=document.createElement("div");b.id="provBar";b.style.cssText="position:fixed;left:12px;right:12px;bottom:14px;z-index:50;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:#14532d;color:#fff;box-shadow:0 12px 30px -10px #000a;font:600 14px system-ui";
     b.innerHTML=`<span style="flex:1">🏪 Pídale <b>${esc(pr.prod||"el producto")}</b> a <b>${esc(pr.n)}</b></span><a href="${esc(pr.url)}" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:12px;background:#22c55e;color:#04210f;font-weight:800;text-decoration:none">📲 WhatsApp</a><button type="button" aria-label="Cerrar" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer">✕</button>`;
     b.querySelector("button").onclick=()=>b.remove();b.querySelector("a").addEventListener("click",()=>setTimeout(()=>b.remove(),400));document.body.appendChild(b)}}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&sb)traer().catch(()=>{})});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&sb){vacio=0;traer().catch(()=>{})}});
 if(!CF.url||!CF.key||!window.supabase){app.innerHTML=`<p class="vac">Falta conectar la base de datos (Supabase).</p>`;$("est").textContent="Sin base de datos"}
 else{sb=supabase.createClient(CF.url,CF.key,{auth:{persistSession:true}});iniciar()}
 }
