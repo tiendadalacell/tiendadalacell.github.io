@@ -1,14 +1,14 @@
 {
- "v": "2026-12-05T04:24:29.817Z",
- "notas": "Entrada estilo moderno",
+ "v": "2026-12-05T04:28:03.204Z",
+ "notas": "Claves visibles y recuperación",
  "paginas": {
   "acceder.html": "21",
-  "admin-clientes.html": "73",
+  "admin-clientes.html": "74",
   "admin.html": "42",
   "app.html": "28",
   "aprobar.html": "6",
   "catalogo.html": "20",
-  "colaborador.html": "16",
+  "colaborador.html": "17",
   "cuenta.html": "14",
   "entrar.html": "24",
   "index.html": "22",

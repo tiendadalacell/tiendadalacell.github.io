@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="73";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="74";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -516,7 +516,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     </div>
    </div></div>
    <div class="wrap tabrow">
-    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="admin.html">📦 Productos</a><a href="admin.html#inventario">🗃️ Inventario</a><a href="#clientes" id="tabCli" aria-current="page">🧾 Facturación</a><a href="#pagos" id="tabPag">💰 Pagos</a><a href="#negocio" id="tabNeg">📈 Negocio</a><a href="#cobros" id="tabCob">📒 Cobros</a><a href="#pedidos" id="tabPed">🛒 Pedidos</a><a href="#claves" id="tabClv" hidden>🔐 Claves</a></nav>
+    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="admin.html">📦 Productos</a><a href="admin.html#inventario">🗃️ Inventario</a><a href="#clientes" id="tabCli" aria-current="page">🧾 Facturación</a><a href="#pagos" id="tabPag">💰 Pagos</a><a href="#negocio" id="tabNeg">📈 Negocio</a><a href="#cobros" id="tabCob">📒 Cobros</a><a href="#pedidos" id="tabPed">🛒 Pedidos</a><a href="#claves" id="tabClv">🔐 Claves</a></nav>
    </div>
    <div class="wrap actrow">
     <button class="btn act" id="atrBtn">📲 Atrasados</button>
@@ -603,7 +603,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   <div class="wrap pagos" id="claves" hidden>
     <div class="ctop"><h2 class="ptit">🔐 Contraseñas y accesos</h2></div>
     <p class="muted" style="margin:-6px 0 14px">Todas las claves del programa, separadas por lugar. Desde aquí las cambia, agrega o quita.</p>
-    <div id="clvBox" class="clvg"></div>
+    <div id="clvBox" class="clvg"></div><div class="panel clv" style="margin-top:16px"><h3>🆘 Si alguien olvida su clave</h3><p><b>Usted (dueño):</b> con su <b>código de rescate</b>, en la pantalla de entrar → “¿Olvidó su contraseña?”. Créelo arriba en <b>🆘 Código de rescate → Ver o crear</b>.</p><p><b>Colaboradores y mensajeros:</b> en su pantalla tocan “🔑 ¿Olvidó su clave?” y le escriben por WhatsApp. Usted les pone una nueva arriba con <b>🔑 Cambiar clave</b>.</p><p><b>Clientes con cuenta:</b> en <b>Mi cuenta</b> tocan “¿Olvidó su contraseña?” y les llega un correo para crear otra.</p></div>
   </div>
 
   <div class="wrap pagos" id="cobros" hidden>
@@ -2735,7 +2735,7 @@ window.__dlxChatAbrir=id=>chAbrir(id);
 function vista(){
   let h=location.hash;if(h==="#mensajeros"){pdEst="men";h="#pedidos"}if(h==="#chats"){h="#pedidos";setTimeout(()=>{try{chAbrir()}catch(_){}},300)}
   const pag=h==="#pagos",neg=h==="#negocio",cob=h==="#cobros"||h==="#prestamos",ped=h==="#pedidos",clv=h==="#claves";if(h==="#prestamos")cModo="prest";
-  $("pagos").hidden=!pag;$("cobros").hidden=!cob;$("pedidos").hidden=!ped;$("claves").hidden=!clv;$("negocio").hidden=!neg;$("tabNeg").setAttribute("aria-current",neg?"page":"false");$("layout").hidden=pag||neg||cob||ped||clv;$("tabClv").setAttribute("aria-current",clv?"page":"false");$("tabClv").hidden=!clv;if(clv)clvRender();
+  $("pagos").hidden=!pag;$("cobros").hidden=!cob;$("pedidos").hidden=!ped;$("claves").hidden=!clv;$("negocio").hidden=!neg;$("tabNeg").setAttribute("aria-current",neg?"page":"false");$("layout").hidden=pag||neg||cob||ped||clv;$("tabClv").setAttribute("aria-current",clv?"page":"false");$("tabClv").hidden=false;if(clv)clvRender();
   document.querySelectorAll("#pdEst button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.e===pdEst));
   $("tabPed").setAttribute("aria-current",ped?"page":"false");
   $("tabPag").setAttribute("aria-current",pag?"page":"false");$("tabCob").setAttribute("aria-current",cob?"page":"false");$("tabCli").setAttribute("aria-current",pag||neg||cob||ped||clv?"false":"page");if(neg)ngRender();
