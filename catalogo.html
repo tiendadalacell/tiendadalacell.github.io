@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><script src="prueba.js?v=1"></script><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="43";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="45";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL</title>
@@ -422,7 +422,7 @@ $("wa").addEventListener("click",e=>{const w=$("wa");if(!w.dataset.chat)return;e
   let nom=$("who").value.trim();if(!nom){try{nom=(JSON.parse(localStorage.getItem("dlx-cliente")||"null")||{}).n||""}catch(_){}}
   if(!nom){toast("Escriba su nombre arriba para enviar el pedido");$("who").focus();return}
   w.style.pointerEvents="none";w.textContent="Enviando…";
-  DLX_CANAL.enviarChat($("ticket").textContent,nom).then(()=>{w.dataset.ya="1";w.textContent="✅ Enviado al chat";toast("✅ Pedido enviado a la tienda");close();try{window.DLX_CHAT&&DLX_CHAT.abrir()}catch(_){}})
+  DLX_CANAL.enviarChat($("ticket").textContent+"\n[[DLX:"+JSON.stringify({t:"carrito",items:Object.entries(cart).filter(([id])=>byId[id]).map(([id,q])=>({id,n:byId[id].n,q}))})+"]]",nom).then(()=>{w.dataset.ya="1";w.textContent="✅ Enviado al chat";toast("✅ Pedido enviado a la tienda");close();try{window.DLX_CHAT&&DLX_CHAT.abrir()}catch(_){}})
     .catch(()=>{w.textContent="💬 Enviar al chat de la tienda";toast("No se pudo enviar. Revise el internet")}).finally(()=>{w.style.pointerEvents=""})});
 $("copy").onclick=()=>{const s=$("ticket").textContent;
   (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast("Pedido copiado"))
@@ -446,7 +446,7 @@ document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();
 if(navigator.share){try{navigator.share=function(){return Promise.reject(new Error("Compartir requiere permiso del dueño"))}}catch(_){}}})()</script>
 <script src="atras.js" defer></script>
 <script src="canal.js?v=2"></script>
-<script src="mascota.js?v=11" defer></script>
+<script src="mascota.js?v=12" defer></script>
 <script src="icono-vivo.js" defer></script>
 <div id="qModal" hidden role="dialog" aria-modal="true" aria-labelledby="qT"><div class="qb" id="qB"></div></div>
 <script>
@@ -463,11 +463,12 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   var i=prod(b.dataset.quiero);if(!i)return;var c=cli();
   if(!c||!c.code){B.innerHTML='<div style="font-size:42px">🔐</div><h3 id="qT">Primero entre a su cuenta</h3><p>Para pedir <b>'+esc(i.n)+'</b> a su cuenta, entre a <b>Mi cuenta</b> con su correo y contraseña. Si es nuevo, regístrese y la tienda le da acceso.</p><div class="qr"><button type="button" id="qNo">Ahora no</button><a class="si" href="acceder.html">👤 Mi cuenta</a></div>';
     M.hidden=false;document.getElementById("qNo").onclick=cerrar;return}
-  B.innerHTML=(i.img?'<img src="'+esc(i.img)+'" alt="">':'<div style="font-size:42px">🛍️</div>')+'<h3 id="qT">'+esc(i.n)+'</h3><p style="font-size:20px;font-weight:800;color:#fff">'+din(i.p)+'</p><p>Se lo enviamos a la tienda. Por el chat le confirmamos el <b>monto</b>, la <b>prima</b> y cuándo se lo llevamos, y se agrega a <b>su cuenta</b>.</p><div class="qr"><button type="button" id="qNo">Cancelar</button><button type="button" class="si" id="qSi">✅ Sí, lo quiero</button></div><p id="qE" style="color:#fca5a5"></p>';
+  B.innerHTML=(i.img?'<img src="'+esc(i.img)+'" alt="">':'<div style="font-size:42px">🛍️</div>')+'<h3 id="qT">'+esc(i.n)+'</h3><p style="font-size:20px;font-weight:800;color:#fff">'+din(i.p)+'</p><p>Se lo enviamos a la tienda. Por el chat le confirmamos el <b>monto</b>, la <b>prima</b> y cuándo se lo llevamos, y se agrega a <b>su cuenta</b>.</p><label style="display:grid;gap:4px;text-align:left;font-weight:700;font-size:14px;margin-top:10px">Talla / color <small style="font-weight:400;color:#c4b5fd">(si aplica)</small><input id="qTa" maxlength="80" placeholder="Ej.: talla 38, color negro" style="min-height:44px;border-radius:12px;border:1px solid #ffffff44;background:#0b0612;color:#fff;padding:0 12px;font:inherit"></label><div class="qr"><button type="button" id="qNo">Cancelar</button><button type="button" class="si" id="qSi">✅ Sí, lo quiero</button></div><p id="qE" style="color:#fca5a5"></p>';
   M.hidden=false;document.getElementById("qNo").onclick=cerrar;
   document.getElementById("qSi").onclick=function(){var s=this;s.disabled=true;s.textContent="Enviando…";
-    var tag={t:"sol",id:i.id,n:i.n,p:+i.p||0,code:c.code,cli:c.n||"",tel:c.t||"",em:c.e||""};
-    var txt="🛒 Quiero este producto para mi cuenta\n• "+i.n+"\n• Precio: "+din(i.p)+"\nCliente: "+(c.n||"")+(c.t?" · Tel "+c.t:"")+"\n[[DLX:"+JSON.stringify(tag)+"]]";
+    var ta=(document.getElementById("qTa").value||"").trim();
+    var tag={t:"sol",id:i.id,n:i.n,p:+i.p||0,code:c.code,cli:c.n||"",tel:c.t||"",em:c.e||"",talla:ta};
+    var txt="🛒 Quiero este producto para mi cuenta\n• "+i.n+"\n• Precio: "+din(i.p)+(ta?"\n• Talla / color: "+ta:"")+"\nCliente: "+(c.n||"")+(c.t?" · Tel "+c.t:"")+"\n[[DLX:"+JSON.stringify(tag)+"]]";
     if(!window.DLX_CHAT){document.getElementById("qE").textContent="No se pudo conectar. Intente de nuevo.";s.disabled=false;s.textContent="✅ Sí, lo quiero";return}
     DLX_CHAT.enviar(txt,c.n).then(function(){cerrar();try{navigator.vibrate&&navigator.vibrate(60)}catch(_){}DLX_CHAT.abrir()})
       .catch(function(){document.getElementById("qE").textContent="No se pudo enviar. Revise el internet e intente de nuevo.";s.disabled=false;s.textContent="✅ Sí, lo quiero"})}});
