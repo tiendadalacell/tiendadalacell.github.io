@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="70";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="71";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -507,6 +507,8 @@ div:has(> input:not(.nlock)) .nbtn{display:none}
     <span class="status" id="status">Todo publicado</span>
     <div class="hact">
      <button class="btn hbtn" id="chPass" hidden title="Cambiar la contraseña de administrador">🔑<span> Contraseña</span></button>
+     <button class="btn hbtn" id="ctaCol" title="Revisar las cuentas de los colaboradores">👥<span> Colaboradores</span></button>
+     <button class="btn hbtn" id="ctaCambiar" title="Salir y entrar con otra cuenta">🔄<span> Cambiar cuenta</span></button>
      <button class="btn hbtn" id="logout" title="Cerrar sesión">⏻<span> Salir</span></button>
     </div>
    </div></div>
@@ -566,6 +568,10 @@ div:has(> input:not(.nlock)) .nbtn{display:none}
     <div class="atrtop"><h3 style="margin:0">📲 Clientes atrasados</h3><button class="btn ghost small" id="atrX" aria-label="Cerrar">✕</button></div>
     <div class="pchips" id="atrD" style="margin:10px 0"><span class="muted" style="align-self:center">Sin abonar hace más de:</span><button data-d="8">8 días</button><button data-d="15" aria-pressed="true">15 días</button><button data-d="30">30 días</button><button data-d="60">60 días</button></div>
     <div id="atrRes"></div></div></div>
+
+  <div class="atrbg" id="ctaBg" hidden><div class="atrbox panel" role="dialog" aria-label="Cuentas de colaboradores">
+    <div class="atrtop"><h3 style="margin:0">👥 Cuentas de colaboradores y mensajeros</h3><div style="display:flex;gap:6px"><button class="btn ghost small" id="ctaAct">🔄 Actualizar</button><button class="btn ghost small" id="ctaX" aria-label="Cerrar">✕</button></div></div>
+    <div id="ctaRes" style="margin-top:10px"></div></div></div>
 
   <div class="wrap pagos" id="negocio" hidden>
     <h2 class="ptit">Negocio</h2>
@@ -1480,6 +1486,31 @@ $("ngRes").addEventListener("change",async e=>{if(e.target.id!=="geFile")return;
     try{await autoCompu()}catch(_){}
     setStatus()});
   if(caido)setTimeout(aviso,500)})();
+
+// --- Cuentas: cambiar de cuenta, salir y revisar las cuentas de los colaboradores
+$("ctaCambiar").onclick=()=>{if(dirty&&!confirm("Hay cambios que todavía no se han subido. Quedan guardados en este aparato. ¿Cambiar de cuenta?"))return;
+  try{sessionStorage.removeItem(SKEY);sessionStorage.removeItem("dalacell-admin-abierto");localStorage.removeItem("dalacell-recordar");sessionStorage.removeItem("dalacell-colab-sesion");localStorage.removeItem("dalacell-colab-sesion")}catch(e){}
+  location.href="entrar.html?cambiar=1"};
+function ctaRender(){const l=coLista(),el=$("ctaRes");if(!l.length){el.innerHTML='<p class="muted">Todavía no hay colaboradores ni mensajeros. Se agregan en 🔐 Claves.</p>';return}
+  const hoy=isoD(new Date());
+  el.innerHTML=`<div class="atrl">${l.map(c=>{const its=coItems.filter(x=>x.c&&x.c.id===c.id&&x.it),err=coItems.find(x=>x.c&&x.c.id===c.id&&x.err);
+    const n=k=>its.filter(x=>x.it.tipo!=="entrega"&&x.it.tipo!=="chatk"&&(x.it.est||"nuevo")===k).length,ab=its.filter(x=>x.it.tipo==="abono"&&!["listo","rechazado"].includes(x.it.est)),ent=its.filter(x=>x.it.tipo==="entrega"),entP=ent.filter(x=>x.it.est!=="entregado");
+    const ult=its.map(x=>String(x.it.u||x.it.f||"")).sort().pop()||"";
+    const ped=(DB.pedidos||[]).filter(p=>p.men===c.id),pedP=ped.filter(p=>!((p.ment&&p.ment.est==="entregado")||p.est==="entregado"||p.est==="completado"));
+    return`<div class="atri"><div class="t"><b>${c.men?"🛵":"👥"} ${esc(c.n)}</b><small>${err?"⚠️ No se pudo leer su cuenta":`${c.men?`🛵 ${entP.length||pedP.length} entrega${(entP.length||pedP.length)===1?"":"s"} pendiente${(entP.length||pedP.length)===1?"":"s"} · ${ent.filter(x=>x.it.est==="entregado").length} entregada${ent.filter(x=>x.it.est==="entregado").length===1?"":"s"}`:`🆕 ${n("nuevo")} nuevo${n("nuevo")===1?"":"s"} · 💬 ${n("respondido")} respondido${n("respondido")===1?"":"s"} · ✅ ${n("listo")} resuelto${n("listo")===1?"":"s"}`} · 💵 ${ab.length} abono${ab.length===1?"":"s"} por revisar${ab.length?" ("+money(ab.reduce((a,x)=>a+(+x.it.m||0),0))+")":""}`}${ult?` · última actividad ${ult.slice(0,10)===hoy?"hoy":fLarga(ult.slice(0,10))}`:""}</small></div>
+      <button class="btn ghost small" data-ctav="${c.id}">📋 Ver pedidos</button><button class="btn ok small" data-ctao="${c.id}">👁 Abrir su cuenta</button></div>`}).join("")}</div>
+    <p class="pnote">👁 <b>Abrir su cuenta</b> abre en otra pestaña la página del colaborador, tal como él la ve. Ciérrela con <b>Salir</b> cuando termine.</p>`}
+$("ctaCol").onclick=async()=>{if(!DB)return;$("ctaBg").hidden=false;$("ctaRes").innerHTML='<p class="muted">Cargando cuentas…</p>';try{await coCargar(true)}catch(_){}ctaRender()};
+$("ctaAct").onclick=async()=>{$("ctaRes").innerHTML='<p class="muted">Cargando cuentas…</p>';try{await coCargar(true)}catch(_){}ctaRender()};
+$("ctaX").onclick=()=>{$("ctaBg").hidden=true};$("ctaBg").onclick=e=>{if(e.target===$("ctaBg"))$("ctaBg").hidden=true};
+$("ctaRes").onclick=e=>{const v=e.target.closest("[data-ctav]");if(v){$("ctaBg").hidden=true;location.hash="#pedidos";setTimeout(()=>{try{const q=$("pdQ");pdEst="";document.querySelectorAll("#pdEst button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.e===""));pdRender();$("coBox").scrollIntoView({behavior:"smooth"})}catch(_){}},300);return}
+  const o=e.target.closest("[data-ctao]");if(!o)return;const c=coLista().find(x=>x.id===o.dataset.ctao);if(!c)return;
+  if(!coTok()){toast("Primero conecte la llave de GitHub en 🔐 Claves");return}
+  const ses=JSON.stringify({id:c.id,n:c.n,k:c.k,t:coTok(),u:c.u||0,adm:1});
+  try{sessionStorage.setItem("dalacell-colab-sesion",ses)}catch(_){}
+  const w=window.open("colaborador.html"+(c.men?"#entregas":""),"_blank");
+  setTimeout(()=>{try{sessionStorage.removeItem("dalacell-colab-sesion")}catch(_){}},4000);
+  if(!w)toast("Permita las ventanas emergentes para abrir la cuenta")};
 // --- Negocio: ganancia por producto, tienda vs préstamos, comisiones e intereses
 let ngR="mes";
 const TOPE_MICRO=51.51,TOPE_GEN=36.48;
