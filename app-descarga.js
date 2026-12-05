@@ -2,7 +2,7 @@
    No sale dentro de la app ni en iPhone, ni si la app está sin publicar. © 2026 Bryan Hernández Chaves. */
 (function(){
   var ua = navigator.userAgent;
-  if (/DalacellApp/.test(ua) || /iPhone|iPad|iPod/i.test(ua)) return;
+  if (window.DLX_APPCLI || /DalacellApp/.test(ua) || /iPhone|iPad|iPod/i.test(ua)) return;
   function poner(){
     var ancla = document.getElementById("dlxAppDl"); if (!ancla || ancla.dataset.ok) return; ancla.dataset.ok = "1";
     ancla.innerHTML =
