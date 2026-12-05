@@ -1,9 +1,9 @@
 {
- "v": "2026-12-04T15:04:07.557Z",
- "notas": "Teléfonos bloqueados con llave",
+ "v": "2026-12-05T00:56:28.746Z",
+ "notas": "Quitado Días entre cuotas",
  "paginas": {
   "acceder.html": "19",
-  "admin-clientes.html": "59",
+  "admin-clientes.html": "60",
   "admin.html": "40",
   "app.html": "26",
   "aprobar.html": "4",
