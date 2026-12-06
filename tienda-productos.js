@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 5/12/2026, 8:30:21 p. m.
+// Archivo generado por admin.html — 5/12/2026, 8:35:11 p. m.
 window.TIENDA = {
  "nombre": "DALACELL",
  "whatsapp": "50670477013",
@@ -8324,6 +8324,853 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/a7d2a932fb9aee37.jpg"
+   },
+   {
+    "id": "picogcbpsrzu",
+    "n": "Pantalla radio para carro QLED 9\" J1100 2/32",
+    "d": "Android 13, CarPlay y Android Auto, Play Store.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ba55faf1a8feff06.jpg"
+   },
+   {
+    "id": "pick8r0u28jg",
+    "n": "Pantalla radio para carro QLED 9\" J1133 4/64 + altavoces TS-A6996S",
+    "d": "Combo pantalla y parlantes para carro.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b5d37d3adb34f562.jpg"
+   },
+   {
+    "id": "picy3dl490hn",
+    "n": "Pantalla inteligente para carro V6 10\" RJ09",
+    "d": "CarPlay, Android Auto y cámara.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5452af1d7d867fd5.jpg"
+   },
+   {
+    "id": "picqhd2j45x4",
+    "n": "Holder de mesa Earldom ET-EH201",
+    "d": "Para celular o tablet.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0e862040c14f3861.jpg"
+   },
+   {
+    "id": "pic9qwmmazws",
+    "n": "Inflador Earldom ET-V4 negro",
+    "d": "Inflador portátil.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d6d61d77eb031df1.jpg"
+   },
+   {
+    "id": "picfatawsay2",
+    "n": "Bolso Earldom ET-BG04",
+    "d": "Bolso para accesorios.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/076e6bb0d39e6366.jpg"
+   },
+   {
+    "id": "picf3569dsd7",
+    "n": "Batería de emergencia Power Bank Earldom ET-PD38",
+    "d": "Con luz.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6bbe027f0ef2da4e.jpg"
+   },
+   {
+    "id": "picxt13udft3",
+    "n": "Cámara de vigilancia C20",
+    "d": "Con pantalla.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/18a575b4b2c9d076.jpg"
+   },
+   {
+    "id": "picgpcfhc3rk",
+    "n": "Circuito de 4 cámaras de vigilancia negro",
+    "d": "Con grabador.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d81dd7b5575ae4b7.jpg"
+   },
+   {
+    "id": "pica1ltddtks",
+    "n": "Mini cámara de vigilancia WiFi",
+    "d": "Inalámbrica.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f5ed457d5eb2d8c0.jpg"
+   },
+   {
+    "id": "picscsipwfsy",
+    "n": "Adaptador HDMI a RJ45 a HDMI D026",
+    "d": "Extensor HDMI por cable de red.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/be18bac3f561aabb.jpg"
+   },
+   {
+    "id": "pic6fhkc0ki1",
+    "n": "Parlante Bluetooth F0 negro",
+    "d": "Portátil.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f05ad3f78b8af478.jpg"
+   },
+   {
+    "id": "pichv21077cw",
+    "n": "Holder de mesa para tablet y celular YL-901 blanco",
+    "d": "Ajustable.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/374a5f1b69980d0d.jpg"
+   },
+   {
+    "id": "picmqx800ams",
+    "n": "Parlante Bluetooth nave con oso negro",
+    "d": "Con luces.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5a8d0f4b9238a7dc.jpg"
+   },
+   {
+    "id": "picfbr1vucbe",
+    "n": "Parlante Bluetooth C10",
+    "d": "Varios colores.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/61ed0366931d4bff.jpg"
+   },
+   {
+    "id": "pic2t992vesl",
+    "n": "Parlante Bluetooth mix diseño (patito)",
+    "d": "Con luz y reloj.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e27bc67c4a4771ef.jpg"
+   },
+   {
+    "id": "piczaqjzm3hq",
+    "n": "Parlante Bluetooth DW13 celeste",
+    "d": "Estilo retro.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c116681fdd1a6af2.jpg"
+   },
+   {
+    "id": "picbwny9npae",
+    "n": "Parlante Bluetooth vintage HM-11 negro",
+    "d": "Estilo radio antiguo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8ce1c31f6a631a1d.jpg"
+   },
+   {
+    "id": "picw8ymet8lf",
+    "n": "Reloj inteligente K800 Ultra doble banda naranja",
+    "d": "Smartwatch.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8567159b1c10d858.jpg"
+   },
+   {
+    "id": "picf6840jup3",
+    "n": "Reloj inteligente HK11 Pro Max AMOLED serie 10 gris-negro",
+    "d": "Smartwatch.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d79b7890885ad866.jpg"
+   },
+   {
+    "id": "picbhxjnn3x5",
+    "n": "Reloj inteligente GT500 café",
+    "d": "Smartwatch con pulso de cuero.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/92af915badb4c30e.jpg"
+   },
+   {
+    "id": "picoego75vyn",
+    "n": "Barra de sonido LG S40T",
+    "d": "Dolby Audio, subwoofer inalámbrico.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8227dbd539d8d58b.jpg"
+   },
+   {
+    "id": "pic6lljcc508",
+    "n": "Monitor curvo LG 34WR55QC-B 34\"",
+    "d": "UltraWide WQHD, HDR10, 100 Hz, USB tipo C.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ddad42e6e00fd785.jpg"
+   },
+   {
+    "id": "pic5eanp0rnh",
+    "n": "Monitor curvo LG UltraGear 27GS60QC-B 27\"",
+    "d": "QHD, 180 Hz, 1 ms, HDR10.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2fd581eb2f9e1d80.jpg"
+   },
+   {
+    "id": "picosue212jv",
+    "n": "Monitor curvo Samsung Odyssey G5 34\"",
+    "d": "Ultra WQHD, 180 Hz.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/87c7eb8cf501b22c.jpg"
+   },
+   {
+    "id": "pic2ovb127cu",
+    "n": "Monitor LG UltraFine 32U700B-B 32\"",
+    "d": "4K UHD, 60 Hz, HDR10.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6c0a0557874388cb.jpg"
+   },
+   {
+    "id": "pic1elwlxqk7",
+    "n": "Cargador inalámbrico para carro Earldom ET-WC38 negro",
+    "d": "Con holder.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9266a052e47a2c7f.jpg"
+   },
+   {
+    "id": "pict7860vuqe",
+    "n": "Bolso Earldom ET-BG09",
+    "d": "Bolso para accesorios.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f0edfc1faa230308.jpg"
+   },
+   {
+    "id": "picyny7hvegz",
+    "n": "Bolso ET-BG08",
+    "d": "Bolso para accesorios.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a238ce39e3e2591b.jpg"
+   },
+   {
+    "id": "picserqmg0oz",
+    "n": "Cámara de vigilancia carro robótico",
+    "d": "Cámara WiFi.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/59ce9f1057cc33b4.jpg"
+   },
+   {
+    "id": "pic13dc3oqxk",
+    "n": "Parlante Bluetooth Earldom ET-A14",
+    "d": "Portátil.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/04929509ec4bf481.jpg"
+   },
+   {
+    "id": "pictfqfkfvop",
+    "n": "Holder para carro espejo Earldom ET-EH184",
+    "d": "Para celular.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/dcbe6bd777f520a4.jpg"
+   },
+   {
+    "id": "picday2mdkzq",
+    "n": "Holder para carro espejo Earldom ET-EH178",
+    "d": "Para celular.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/981c772108274dd9.jpg"
+   },
+   {
+    "id": "piccwck0hxen",
+    "n": "Adaptador universal para laptop 90 W",
+    "d": "Puntas intercambiables.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2aeac73ee115f818.jpg"
+   },
+   {
+    "id": "picsxxk3rvvs",
+    "n": "Holder flexible con ventosa Earldom ET-EH271",
+    "d": "Para celular y tablet.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ee1735daa6b615be.jpg"
+   },
+   {
+    "id": "pics2ff00v6u",
+    "n": "Holder para carro HM-C14",
+    "d": "Magnético.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/97290b9bc8052989.jpg"
+   },
+   {
+    "id": "picnk2smjkau",
+    "n": "Holder para carro Earldom ET-EH108",
+    "d": "Magnético.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2b967bcf00f59e1a.jpg"
+   },
+   {
+    "id": "picudu8tb9jy",
+    "n": "Holder para carro tipo mesa Earldom ET-EH168",
+    "d": "Para celular.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f60b24f96762e158.jpg"
+   },
+   {
+    "id": "picspmm9fog8",
+    "n": "Power bank 10000",
+    "d": "Con cables incluidos.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8967a9ff099fa33e.jpg"
+   },
+   {
+    "id": "picenaluuvc0",
+    "n": "Base para carga de controles PS4 negra",
+    "d": "Carga dos controles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7828bb5a1b6d8ab6.jpg"
+   },
+   {
+    "id": "pic25c3v1t7t",
+    "n": "Control Dual Shock Mikuso GP-USB006 negro",
+    "d": "Con cable USB.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0edf196affd1a8ca.jpg"
+   },
+   {
+    "id": "pic26rxoduec",
+    "n": "Parlante DY100",
+    "d": "Mix color.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/315479fd77b9a8f8.jpg"
+   },
+   {
+    "id": "picysyro7cvq",
+    "n": "Altavoces tweeter S30",
+    "d": "Para carro.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/52ddc67527f2f4bd.jpg"
+   },
+   {
+    "id": "picb5dpocxnu",
+    "n": "Adaptador tipo C a HDMI 4K Earldom ET-W11",
+    "d": "Para celular.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3d3d32797b145cf5.jpg"
+   },
+   {
+    "id": "picuyqv9ere0",
+    "n": "Gimbal con holder para celular",
+    "d": "Sigue el movimiento.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/747d9c0495c8a31a.jpg"
+   },
+   {
+    "id": "picv9euqsgsb",
+    "n": "Audífonos KL-02",
+    "d": "Bluetooth de cuello.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e4971a2e2bb390b2.jpg"
+   },
+   {
+    "id": "picn2gnbrtqs",
+    "n": "Audífonos Bluetooth M60 mini negro",
+    "d": "Con estuche de carga.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/724a946a9186b166.jpg"
+   },
+   {
+    "id": "pic6oiv4efph",
+    "n": "Drone SY15 negro",
+    "d": "Con cámara.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6736bd5fb84614c1.jpg"
+   },
+   {
+    "id": "picfzgo03csr",
+    "n": "Drone V2 Max",
+    "d": "Con control con pantalla.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2da5d26b743128eb.jpg"
+   },
+   {
+    "id": "pictvdzxlvm3",
+    "n": "Drones (varios modelos)",
+    "d": "3388-20 Max, V168 Max, SY15, V2 Max, 3388-9 y P2S.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/78d0d91a9846973d.jpg"
+   },
+   {
+    "id": "picnfhge3raq",
+    "n": "Radio Bluetooth NS-8069BT",
+    "d": "Estilo antiguo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b3f88e0aaa94cf9c.jpg"
+   },
+   {
+    "id": "picrqp7e7igj",
+    "n": "Impresora para smartphone Instax mini Link 3",
+    "d": "Edición Super Mario.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/238ce07f451d54cb.jpg"
+   },
+   {
+    "id": "pic4fthxsdsx",
+    "n": "Cámara GoPro HERO",
+    "d": "Con accesorios.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f167f98f635698e2.jpg"
+   },
+   {
+    "id": "picu8lf4po5c",
+    "n": "Cámara GoPro MAX 2",
+    "d": "8K, 360°.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3177f5c1e5a3f556.jpg"
+   },
+   {
+    "id": "pic35fav7n5x",
+    "n": "Radio Bluetooth con casetera 3600BT negro",
+    "d": "Portátil.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/65436be2ee10b910.jpg"
+   },
+   {
+    "id": "picgv91zhn0s",
+    "n": "Auricular Bluetooth manos libres Earldom ET-BH111",
+    "d": "Un solo oído.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/45f8a7725b2e256e.jpg"
+   },
+   {
+    "id": "pice8r2z6k57",
+    "n": "Radio Bluetooth solar 3600BTS blanco",
+    "d": "Con panel solar.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/df60fd1bc9413096.jpg"
+   },
+   {
+    "id": "pichu1d5me5d",
+    "n": "Tablet TCL TAB A1 11\" 6 GB / 128 GB azul espacial",
+    "d": "Android 16, batería 8000 mAh.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/576704467358be89.jpg"
+   },
+   {
+    "id": "piccr0iow5fw",
+    "n": "Repuesto Instax mini film",
+    "d": "Película instantánea, 10 hojas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/54947d0f17f300b8.jpg"
+   },
+   {
+    "id": "pic0o6d9mueo",
+    "n": "Kit D99 Plus",
+    "d": "Reloj inteligente, audífonos y parlante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/deac2a105384f93a.jpg"
+   },
+   {
+    "id": "picean759dv5",
+    "n": "Parlante Bluetooth DW-600",
+    "d": "Con luces.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/67da0adc0c88f15c.jpg"
+   },
+   {
+    "id": "picy803mi4mw",
+    "n": "Arrancador + power bank MDHL DDQ-1012",
+    "d": "Incluye prensas y estuche.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/69b73f1202eb1c4c.jpg"
+   },
+   {
+    "id": "picodsgug8i6",
+    "n": "Audio inalámbrico para casco Earldom HB01",
+    "d": "Hasta 40 h, luz LED.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1ff8409b77e36df3.jpg"
+   },
+   {
+    "id": "picftbmgdoif",
+    "n": "Adaptador CarPlay conexión USB tipo C",
+    "d": "Inalámbrico.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f3e60448305edfe9.jpg"
+   },
+   {
+    "id": "picjve4s14a7",
+    "n": "Cámara de reversa para carro, modelo cuadrado",
+    "d": "Con cables.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6ab75872e7a2fc52.jpg"
+   },
+   {
+    "id": "picgah9ak2tq",
+    "n": "Cámara de reversa para carro, modelo redondo",
+    "d": "Con cables.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/87af09d8631a79f7.jpg"
+   },
+   {
+    "id": "pic2ylbnjnim",
+    "n": "Audífonos HD80 tipo C",
+    "d": "Con cable.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b723b06fab1c306b.jpg"
+   },
+   {
+    "id": "picehzzkvsmk",
+    "n": "Audífonos HD80 para iPhone",
+    "d": "Conexión Lightning.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c8990e14acbae337.jpg"
+   },
+   {
+    "id": "picn1i0w1puw",
+    "n": "Audífonos G89 tipo C negro",
+    "d": "Digital tipo C.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8afc491356d10d31.jpg"
+   },
+   {
+    "id": "picqtmnmqmdb",
+    "n": "Audífonos G89 tipo C blanco",
+    "d": "Digital tipo C.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8c35f1d94b0eeb45.jpg"
+   },
+   {
+    "id": "pic4128mulz1",
+    "n": "Audífonos G88 tipo C",
+    "d": "Negro o blanco.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/dc43ad5ce8adc1d8.jpg"
+   },
+   {
+    "id": "picfigbnpm7a",
+    "n": "Adaptador universal para laptop tipo C",
+    "d": "Conexión tipo C.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d4215b03dee16766.jpg"
+   },
+   {
+    "id": "picpgnx16hhx",
+    "n": "Audífonos K802 manos libres",
+    "d": "Negro o blanco, con cable.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c15c126b772b859d.jpg"
+   },
+   {
+    "id": "picuq7tzi3h4",
+    "n": "Audífonos SY-005 manos libres",
+    "d": "Negro o blanco, con cable.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2cce21ff452e34b7.jpg"
+   },
+   {
+    "id": "picgvq18nf5y",
+    "n": "Cargador inalámbrico con base U3",
+    "d": "Con luz.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6d693bed32f4c263.jpg"
+   },
+   {
+    "id": "pic7s65t2z3b",
+    "n": "Audífonos Bluetooth Inpods Pro 70",
+    "d": "Con estuche de carga.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/31da9595b0c96fb8.jpg"
+   },
+   {
+    "id": "piccqwzjv6wu",
+    "n": "Cargador inalámbrico Earldom ET-WC37 negro",
+    "d": "Base de carga.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/bb2714da88f528e1.jpg"
    }
   ]
  },
@@ -8792,6 +9639,303 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip"
+   },
+   {
+    "id": "picj0m1s08t8",
+    "n": "Lámpara LED para escritorio pequeña blanca",
+    "d": "Recargable.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fd118c8c777204cd.jpg"
+   },
+   {
+    "id": "pic0fbi66xrp",
+    "n": "Humidificador E346",
+    "d": "Con luz.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/098abb78591c2a54.jpg"
+   },
+   {
+    "id": "pic7z0m9z979",
+    "n": "Humidificador M351",
+    "d": "Casita rosada.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4f117292de7b9b08.jpg"
+   },
+   {
+    "id": "picchqqdh9ip",
+    "n": "Humidificador WD-302",
+    "d": "Portátil.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/442a8db8f22727c6.jpg"
+   },
+   {
+    "id": "picdxw01kkrl",
+    "n": "Humidificador gravedad T55",
+    "d": "Efecto de gotas al revés.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d0d18545db226e1d.jpg"
+   },
+   {
+    "id": "picfsf92tfo6",
+    "n": "Toma inteligente con WiFi",
+    "d": "Tuya Smart App.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/faab17252e727962.jpg"
+   },
+   {
+    "id": "picq5nw6jr1o",
+    "n": "Cafetera Winning Star ST-2162",
+    "d": "Coffee maker.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6e5a533920bc897d.jpg"
+   },
+   {
+    "id": "picmp6djtgps",
+    "n": "Pizarra magnética",
+    "d": "Con marcadores.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b67b7c5f6cd1e1b2.jpg"
+   },
+   {
+    "id": "piclqrnoyhba",
+    "n": "Abanico ventilador tipo pistola K535 negro",
+    "d": "Portátil.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/87802389634a93e9.jpg"
+   },
+   {
+    "id": "picwrtoqe82b",
+    "n": "Humidificador A330",
+    "d": "Disponible en rosado, verde y beige.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7e3d59c5f7b85282.jpg"
+   },
+   {
+    "id": "picbpxqmmqqo",
+    "n": "Mini refrigeradora KU600 blanca",
+    "d": "Portátil.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4663d9d3dcb08d89.jpg"
+   },
+   {
+    "id": "picn23lq4szk",
+    "n": "Bidé universal para inodoro BD001",
+    "d": "Fácil de instalar.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/30eafcd74cd087c9.jpg"
+   },
+   {
+    "id": "picqebi24kdp",
+    "n": "Maceta inteligente",
+    "d": "Con carita animada.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e96d73ed211c96df.jpg"
+   },
+   {
+    "id": "picpcuq5ifzw",
+    "n": "Regleta C8",
+    "d": "Varios tomas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/dc5785f5235c3c95.jpg"
+   },
+   {
+    "id": "pics4bpo85or",
+    "n": "Regleta 884 torre",
+    "d": "Varios tomas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d7cc660f8b85fe48.jpg"
+   },
+   {
+    "id": "picc066wzec8",
+    "n": "Soporte para TV JR-003",
+    "d": "Para pared.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8fa179a6f12ea994.jpg"
+   },
+   {
+    "id": "picknsl9ezjb",
+    "n": "Soporte para TV JR-44P",
+    "d": "23\" a 60\", movible.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a2c19a8f1e9752b5.jpg"
+   },
+   {
+    "id": "piccgp7v7fhp",
+    "n": "Aspiradora pequeña de mano",
+    "d": "Portátil.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6cbdd7b61d858f5a.jpg"
+   },
+   {
+    "id": "picjcy0744zu",
+    "n": "Lámpara multifuncional",
+    "d": "Con parlante y cargador.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/dc8bc10bf42a1980.jpg"
+   },
+   {
+    "id": "pic9ox7bmcdu",
+    "n": "Lámpara solar EP-027B",
+    "d": "Protección IP65.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a784ac1d4378226b.jpg"
+   },
+   {
+    "id": "pic56efc77ck",
+    "n": "Llavín inteligente WiFi 0502",
+    "d": "Cerradura de pomo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d75186c90c69039a.jpg"
+   },
+   {
+    "id": "picr9eygrydm",
+    "n": "Soporte para TV JR-64T",
+    "d": "Para pared.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/32994648111838b4.jpg"
+   },
+   {
+    "id": "picdkijqji7n",
+    "n": "Adorno de arena",
+    "d": "Cuadro de arena en movimiento.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4b9588b6f5f74295.jpg"
+   },
+   {
+    "id": "pic49k6nv0hu",
+    "n": "Regleta D04",
+    "d": "Con puertos USB.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a5183e90b9005f84.jpg"
+   },
+   {
+    "id": "pic4iff8vmye",
+    "n": "Abanico ventilador Earldom ET-F11 Estrella",
+    "d": "Portátil.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c5aab0fd553e70d2.jpg"
+   },
+   {
+    "id": "picoxld29uql",
+    "n": "Tira LED neón RGB Tuya Light 5 metros",
+    "d": "Control por app.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ea40df047d4ab891.jpg"
+   },
+   {
+    "id": "picqe7vlauzw",
+    "n": "Proyector de luces navideñas",
+    "d": "Proyecta figuras de colores en la pared.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8217fedba0e09635.jpg"
    }
   ]
  },
@@ -9587,6 +10731,50 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip"
+   },
+   {
+    "id": "picyjla07924",
+    "n": "Medidor láser",
+    "d": "Con estuche.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/03c8d2076f1c6e6c.jpg"
+   },
+   {
+    "id": "pic89janxlbw",
+    "n": "Taladro inalámbrico con maletín",
+    "d": "Incluye accesorios.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/26124e42a37a97f4.jpg"
+   },
+   {
+    "id": "picyp9fujtin",
+    "n": "Kit inalámbrico DeWalt 20V Max DCK240C2",
+    "d": "Taladro y destornillador de impacto, 2 baterías, cargador y bolso.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c43cddf7d51e116d.jpg"
+   },
+   {
+    "id": "picoaud6j918",
+    "n": "Taladro inalámbrico MDHL 18 V",
+    "d": "Incluye set de accesorios.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9b2a59de05962567.jpg"
    }
   ]
  },
@@ -9602,6 +10790,72 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip"
+   },
+   {
+    "id": "picizqbjsj6v",
+    "n": "Juegos didácticos de madera",
+    "d": "Varios modelos.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ef7b804710d5f99c.jpg"
+   },
+   {
+    "id": "pic7m2xmfcbb",
+    "n": "Consola de videojuegos retro M18",
+    "d": "Mix diseño.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/711c5c286ddc8c10.jpg"
+   },
+   {
+    "id": "pic9vv1frm30",
+    "n": "Consola retro P4 1530",
+    "d": "Con pistolas de juego.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/dc1a0bcc3f89a931.jpg"
+   },
+   {
+    "id": "pici7l6nlki7",
+    "n": "Juego dominó tren DT01 azul",
+    "d": "Tren que pone las fichas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a8342f0cfae8677f.jpg"
+   },
+   {
+    "id": "picdi19dddi4",
+    "n": "Proyector astronauta MD091",
+    "d": "Proyector de estrellas con control.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d8c4178acde26156.jpg"
+   },
+   {
+    "id": "picpbo2bcitx",
+    "n": "Consola retro D-6A",
+    "d": "Mix diseño.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b765a9c7c9a66f95.jpg"
    }
   ]
  },
@@ -9827,6 +11081,61 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip"
+   },
+   {
+    "id": "pic80fapzm8l",
+    "n": "Cepillo dental eléctrico",
+    "d": "Recargable.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/860f0e178ecaa8c1.jpg"
+   },
+   {
+    "id": "picii17jjjcu",
+    "n": "Plancha de cabello BaByliss PRO Prima3000",
+    "d": "Nano Titanium, placas de 32 mm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/27b032b520a44706.jpg"
+   },
+   {
+    "id": "pici1bhb8aaf",
+    "n": "Plancha de cabello BaByliss PRO Ultra-Sleek 1½\"",
+    "d": "Plancha de cabello.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/97fbeb923c8d0f3c.jpg"
+   },
+   {
+    "id": "picy16iexdhz",
+    "n": "Máquina cortapelo MDHL MD-722",
+    "d": "Inalámbrica, carga tipo C, incluye accesorios.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e07c1e8cfa434c1a.jpg"
+   },
+   {
+    "id": "picx0hg2qa5w",
+    "n": "Masajeador de cuerpo MG-203",
+    "d": "Con cabezales.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/25e408e05302cef8.jpg"
    }
   ]
  },
@@ -12953,6 +14262,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-06T02:30:21.111Z";
+window.PRODUCTOS_ACT = "2026-12-06T02:35:11.350Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});

@@ -1,11 +1,11 @@
 {
- "v": "2026-12-05T17:50:30.161Z",
- "notas": "Mejoras en la app",
+ "v": "2026-12-06T02:34:59.498Z",
+ "notas": "Pantalla de inicio más simple",
  "paginas": {
   "acceder.html": "46",
   "admin-clientes.html": "111",
   "admin.html": "61",
-  "app.html": "49",
+  "app.html": "50",
   "aprobar.html": "19",
   "catalogo.html": "51",
   "colaborador.html": "31",
