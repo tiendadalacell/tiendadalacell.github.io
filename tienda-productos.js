@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 5/12/2026, 6:41:08 p. m.
+// Archivo generado por admin.html — 5/12/2026, 6:42:43 p. m.
 window.TIENDA = {
  "nombre": "DALACELL",
  "whatsapp": "50670477013",
@@ -96,16 +96,6 @@ window.CATALOGO = [
     "n": "Tenis 37 Iatfor",
     "d": "",
     "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
-   {
-    "id": "pmx6ydjswcgq",
-    "n": "Mueble Zapatera",
-    "d": "",
-    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -444,6 +434,16 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/0c76a0c129fa726b.jpg"
+   },
+   {
+    "id": "pmx6ydjswcgq",
+    "n": "Mueble Zapatera",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
    }
   ]
  },
@@ -3434,6 +3434,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-06T00:41:08.109Z";
+window.PRODUCTOS_ACT = "2026-12-06T00:42:43.871Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
