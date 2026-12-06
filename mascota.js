@@ -96,7 +96,7 @@
     '<div class="hb"></div><div class="hc a"></div><div class="hc b"></div>' +
     '<div class="br a"></div><div class="br b"></div><div class="pi a"></div><div class="pi b"></div>' +
     '<div class="cp"><div class="is"></div><div class="ey a"></div><div class="ey b"></div><div class="ck a"></div><div class="ck b"></div><div class="mo"></div><div class="lb">DALACELL</div></div>' +
-    '</div><div class="ch" role="dialog" aria-label="Asistente DALACELL"><div class="chh"><span>🤖</span><div>Asistente DALACELL<small class="su">Respondo al instante</small></div><button type="button" class="chvb">👩‍💼 Tienda</button><button type="button" class="chx" aria-label="Cerrar chat">✕</button></div><div class="chm"></div><div class="chv" hidden></div><div class="chq"></div><form class="chf" autocomplete="off"><input type="text" placeholder="Busque un producto o categoría…" aria-label="Busque un producto o categoría"><button aria-label="Enviar">➤</button></form></div><div class="gb" role="status"><button type="button" class="x" aria-label="Cerrar">✕</button><div class="tx"></div><div class="ac"></div></div>';
+    '</div><div class="ch" role="dialog" aria-label="Asistente DALACELL"><div class="chh"><span>🤖</span><div>Asistente DALACELL<small class="su">Respondo al instante</small></div><button type="button" class="chvb">👩‍💼 Tienda</button><button type="button" class="chx" aria-label="Cerrar chat">✕</button></div><div class="chm"></div><div class="chv" hidden></div><div class="chq"></div><form class="chf" autocomplete="off"><input type="text" placeholder="¿En qué le ayudo? Escríbalo aquí…" aria-label="Busque un producto o categoría"><button aria-label="Enviar">➤</button></form></div><div class="gb" role="status"><button type="button" class="x" aria-label="Cerrar">✕</button><div class="tx"></div><div class="ac"></div></div>';
 
   var gb, tx, ac, cuerpo, tDice = 0, tBaila = 0;
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -151,7 +151,43 @@
     { k: ["hola","buenas","buenos","saludos","hey","pura vida"], r: function(){ return estado().saludo + " ¿En qué le ayudo? Puede preguntarme por <b>precios, " + (APP_CLI ? "abonos, " : "") + "envíos u horario</b>."; } }
   ];
   var VACIAS = ["tienen","hay","cuanto","cuesta","precio","precios","vale","quiero","busco","venden","los","las","una","uno","unos","para","con","del","que","tiene","algun","alguna"];
+  /* Palabras que la gente usa para lo mismo */
+  var SIN = { cel:"celular", celu:"celular", telefono:"celular", movil:"celular", iphone:"celular", samsung:"celular",
+    audifono:"audifonos", auriculares:"audifonos", auricular:"audifonos", earbuds:"audifonos", airpods:"audifonos", cascos:"audifonos", inpods:"audifonos",
+    bocina:"parlante", bocinas:"parlante", parlantes:"parlante", speaker:"parlante", altavoz:"parlante", radio:"radio",
+    smartwatch:"reloj inteligente", relojes:"reloj", reloj:"reloj",
+    zapatos:"tenis", zapatillas:"tenis", tennis:"tenis", tenis:"tenis", calzado:"tenis", sneakers:"tenis",
+    perfume:"colonia", perfumes:"colonia", fragancia:"colonia", loción:"colonia", locion:"colonia",
+    camisa:"camiseta", camisas:"camiseta", camisetas:"camiseta", suéter:"camiseta", playera:"camiseta", polo:"polo",
+    short:"pantaloneta", shorts:"pantaloneta", bermuda:"pantaloneta", jeans:"pantaloneta",
+    cinturon:"faja", cinturones:"faja", correa:"faja", fajas:"faja",
+    calzoncillo:"boxer", calzoncillos:"boxer", boxers:"boxer", interior:"boxer",
+    gorro:"gorra", gorros:"gorra", gorras:"gorra", cachucha:"gorra",
+    cargador:"cargador", carga:"cargador", powerbank:"power bank", bateria:"power bank",
+    tele:"tv", televisor:"tv", television:"tv", monitor:"monitor", pantalla:"pantalla",
+    juego:"consola", videojuego:"consola", juegos:"consola", play:"consola", control:"control",
+    camara:"camara", vigilancia:"camara", gopro:"camara",
+    secadora:"plancha", plancha:"plancha", cabello:"cabello", pelo:"cabello", barberia:"cortapelo", maquina:"cortapelo",
+    taladro:"taladro", herramienta:"taladro", herramientas:"taladro",
+    carro:"carro", auto:"carro", carros:"carro", moto:"moto",
+    niño:"juguete", niños:"juguete", nino:"juguete", ninos:"juguete", juguetes:"juguete", bebe:"bebe",
+    abanico:"abanico", ventilador:"abanico", humidificador:"humidificador", lampara:"lampara", luz:"lampara" };
+  var VOCAB = {}; TODOS.forEach(function(i){ norm(i.n + " " + i.cat).split(" ").forEach(function(w){ if (w.length > 3) VOCAB[w] = 1; }); });
+  VOCAB = Object.keys(VOCAB);
+  function lev1(a, b){ if (Math.abs(a.length - b.length) > 1) return false; var i = 0, j = 0, e = 0;
+    while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false;
+      if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+    return e + (a.length - i) + (b.length - j) <= 1; }
+  var NOFUZ = ["domingo","domingos","sabado","sabados","lunes","martes","miercoles","jueves","viernes","manana","tarde","noche","abren","cierran","horario","entregan","envian","pagar","precio","precios","cuanto","cuesta","tienen","quiero","busco","necesito","gracias","buenas","buenos"];
+  function expandir(q){
+    var out = [];
+    norm(q).split(" ").forEach(function(w){ if (!w) return; out.push(w);
+      if (SIN[w]) out = out.concat(norm(SIN[w]).split(" "));
+      else if (w.length > 4 && VOCAB.indexOf(w) < 0 && NOFUZ.indexOf(w) < 0) { var f = VOCAB.filter(function(v){ return lev1(w, v); })[0]; if (f) out.push(f); } });
+    return out.join(" ");
+  }
   function buscarProd(q){
+    q = expandir(q);
     var pal = norm(q).split(" ").filter(function(w){ return w.length > 2 && VACIAS.indexOf(w) < 0; });
     if (!pal.length) return [];
     return TODOS.map(function(i){ var n = norm(i.n), t = norm(i.n + " " + i.d + " " + i.cat), sc = 0;
@@ -160,7 +196,7 @@
       .filter(function(x){ return x.sc >= 1; }).sort(function(a, b){ return b.sc - a.sc; }).slice(0, 6).map(function(x){ return x.i; });
   }
   function buscarCat(q){
-    var nq = norm(q); return CATS.filter(function(c){ var n = norm(c.n); return nq.indexOf(n) >= 0 || (n.length > 4 && nq.indexOf(n.slice(0, -1)) >= 0); })[0] || null;
+    var nq = expandir(q); return CATS.filter(function(c){ var n = norm(c.n); return nq.indexOf(n) >= 0 || (n.length > 4 && nq.indexOf(n.slice(0, -1)) >= 0); })[0] || null;
   }
   function fila(i){
     var pic = i.img ? '<img src="' + esc(i.img) + '" alt="" loading="lazy">' : "<span>🛍️</span>";
@@ -172,18 +208,24 @@
   }
   function responder(q){
     var nq = " " + norm(q) + " ";
+    /* Reparaciones y servicios: eso lo contesta una persona de la tienda */
+    if (/ (repar|arregl|servicio tec|tecnico|desbloque|liberar|formatear|flashe|cambio de pantalla|cambiar la pantalla|cambiar pantalla)/.test(nq)) return null;
     var cat = buscarCat(q);
+    if (cat) { /* si además pide algo específico (marca, modelo, color), se muestran esos productos */
+      var resto = expandir(q).split(" ").filter(function(w){ return w.length > 2 && VACIAS.indexOf(w) < 0 && NOFUZ.indexOf(w) < 0 && norm(cat.n).indexOf(w.length > 4 ? w.slice(0, -1) : w) < 0 && !SIN[w]; });
+      var esp = resto.length ? buscarProd(q).filter(function(i){ return resto.some(function(w){ return norm(i.n).indexOf(w.length > 4 ? w.slice(0, -1) : w) >= 0; }); }) : [];
+      if (esp.length) cat = null; }
     if (cat) {
       var top = TODOS.filter(function(i){ return i.cat === cat.n; }).sort(function(a, b){ return (b.img ? 1 : 0) - (a.img ? 1 : 0) || (b.p ? 1 : 0) - (a.p ? 1 : 0); }).slice(0, 4);
       return "📂 <b>" + esc(cat.n) + "</b> · " + cat.c + " producto" + (cat.c === 1 ? "" : "s") + top.map(fila).join("") +
         (enCatalogo ? '<button type="button" class="vc" data-cat="' + esc(cat.n) + '">Ver toda la categoría</button>' : '<a class="ct" href="catalogo.html#cat=' + encodeURIComponent(cat.n) + '">Ver toda la categoría</a>');
     }
-    var prods = buscarProd(q);
-    if (prods.length) return "Esto encontré 👇" + prods.map(fila).join("");
-    for (var i = 0; i < RESP.length - 2; i++) if (RESP[i].k.some(function(k){ return nq.indexOf(" " + k) >= 0; })) return RESP[i].r();
+    var prods = buscarProd(q), temas = [];
+    for (var i = 0; i < RESP.length - 2; i++) if (RESP[i].k.some(function(k){ return nq.indexOf(" " + k) >= 0; })) temas.push(RESP[i].r());
+    if (prods.length) return temas.join("<br><br>") + (temas.length ? "<br><br>" : "") + "Esto encontré 👇" + prods.map(fila).join("");
+    if (temas.length) return temas.join("<br><br>");
     for (var j = RESP.length - 2; j < RESP.length; j++) if (RESP[j].k.some(function(k){ return nq.indexOf(" " + k) >= 0; })) return RESP[j].r();
-    if (/precio|cuanto|cuesta|tienen|hay |venden/.test(nq)) return "No lo encontré en el catálogo 😕, pero a lo mejor se lo conseguimos.<br>" + btnWA("Hola DALACELL, ¿tienen " + q + "?", "Preguntar a la tienda");
-    return "Esa no me la sé todavía 😅. Pregúntele a la tienda:<br><button type=\"button\" class=\"vv\" data-vivo>👩‍💼 Preguntar aquí</button> " + btnWA("Hola DALACELL, " + q, "Por WhatsApp");
+    return null; /* no entendió: se pasa a la tienda */
   }
   var chm, chInp, chAbierto = false;
   function burbuja(cls, html){ var d = document.createElement("div"); d.className = cls; if (cls === "yo") d.textContent = html; else d.innerHTML = html; chm.appendChild(d); chm.scrollTop = chm.scrollHeight; return d; }
@@ -192,7 +234,10 @@
     burbuja("yo", q); chInp.value = "";
     var es = burbuja("es", "<i></i><i></i><i></i>");
     m.classList.add("habla");
-    setTimeout(function(){ es.remove(); burbuja("bo", responder(q)); setTimeout(function(){ m.classList.remove("habla"); }, 1200); }, 650);
+    setTimeout(function(){ es.remove(); var rsp = responder(q);
+      if (rsp) burbuja("bo", rsp);
+      else { burbuja("bo", "Mmm, no estoy seguro de eso 🤔. <b>Le paso su pregunta a la tienda</b> para que una persona le responda."); setTimeout(function(){ if (window.DLX_CHAT) window.DLX_CHAT.preguntar(q); }, 1300); }
+      setTimeout(function(){ m.classList.remove("habla"); }, 1200); }, 650);
   }
   function abrirChat(){
     calla(); m.classList.add("chat"); chAbierto = true; saluda();
@@ -200,7 +245,7 @@
     if (vNuevos && !VIVO) { vNuevos = 0; vMarcarVisto(); marcarBadge(); setTimeout(function(){ modoVivo(true); }, 0); } else { vNuevos = 0; vMarcarVisto(); marcarBadge(); }
     if (!chm.children.length) {
       var e = estado();
-      burbuja("bo", e.saludo + " Soy el asistente de <b>DALACELL</b> 🤖. Pregúnteme por precios, " + (APP_CLI ? "abonos, " : "") + "envíos u horario. " + e.abre);
+      burbuja("bo", e.saludo + " Soy el asistente de <b>DALACELL</b> 🤖. <b>¿En qué le ayudo?</b> Escríbame abajo lo que busca o su pregunta. Si no sé la respuesta, se la paso a la tienda. " + e.abre);
       var bt = burbuja("bo", "¿Quiere hablar con una persona? <button type=\"button\" class=\"ct dlxHablar\">💬 Escribirle a la tienda</button>"); var hb = bt && bt.querySelector ? bt.querySelector(".dlxHablar") : null; if (hb) hb.onclick = function(){ modoVivo(true); };
     }
     setTimeout(function(){ try { chInp.focus({ preventScroll: true }); } catch (_) {} }, 250);
@@ -257,7 +302,7 @@
     m.querySelector(".chh .su").textContent = on ? "Le responde una persona de la tienda" : "Respondo al instante";
     m.querySelector(".chv").hidden = !on; chm.hidden = on; m.querySelector(".chq").hidden = on;
     m.querySelector(".chvb").textContent = on ? "🤖 Asistente" : "👩‍💼 Tienda";
-    chInp.placeholder = on ? (vNombre ? "Escriba su mensaje a la tienda…" : "Primero, ¿cuál es su nombre?") : "Busque un producto o categoría…";
+    chInp.placeholder = on ? (vNombre ? "Escriba su mensaje a la tienda…" : "Primero, ¿cuál es su nombre?") : "¿En qué le ayudo? Escríbalo aquí…";
     if (on) {
       vNuevos = 0; vMarcarVisto(); marcarBadge();
       cargarSupa().then(function(){
