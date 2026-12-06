@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados. Prohibida su copia, reproducción, distribución o modificación sin autorización escrita del titular. -->
 <html lang="es"><head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="49";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="50";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DALACELL Tienda</title>
 <style>
@@ -220,16 +220,10 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
 <div class="sin" id="sin">📶 No hay internet. Conéctese para usar la tienda.</div>
 <div class="carw"><button type="button" class="dxarr l" aria-label="Anterior" onclick="document.getElementById('flI').click()">‹</button><button type="button" class="dxarr r" aria-label="Siguiente" onclick="document.getElementById('flD').click()">›</button><div class="car" id="car">
   <a class="card c1" href="index.html"><span class="num">01</span><span class="ic">🛍️</span><b>Ver la tienda</b><small>Ofertas, novedades y lo más vendido</small><span class="ir">Entrar →</span></a>
-  <a class="card c2" href="catalogo.html"><span class="num">02</span><span class="ic">🗂️</span><b>Catálogo</b><small>Todos los productos por categoría</small><span class="ir">Ver todo →</span></a>
-  <a class="card c3" href="acceder.html"><span class="num">03</span><span class="ic">👤</span><b>Mi cuenta</b><small>Entre o cree su cuenta y vea su saldo</small><span class="ir">Abrir →</span></a>
-  <a class="card c4" href="pedido.html"><span class="num">04</span><span class="ic">🛒</span><b>Hacer un pedido</b><small>Rápido, por WhatsApp</small><span class="ir">Pedir →</span></a>
-  <a class="card c5" href="entrar.html"><span class="num">05</span><span class="ic">🔒</span><b>Administración</b><small>Clientes, cobros, préstamos y pedidos</small><span class="ir">Entrar →</span></a>
+  <a class="card c5" href="entrar.html"><span class="num">02</span><span class="ic">🔒</span><b>Administración</b><small>Clientes, cobros, préstamos y pedidos</small><span class="ir">Entrar →</span></a>
 </div></div>
 <div class="nav"><button type="button" class="fl" id="flI" aria-label="Anterior">‹</button><div class="pts" id="pts"></div><button type="button" class="fl" id="flD" aria-label="Siguiente">›</button></div>
 <div class="mano" id="mano">👉 Deslice para ver más <span class="pc">· o use las flechas ← → del teclado</span></div>
-<div class="rap" id="rap">
-  <a href="catalogo.html#carrito"><span>🧺</span>Carrito</a><a href="catalogo.html?q=tenis"><span>👟</span>Tenis</a><a href="catalogo.html?q=celular"><span>📱</span>Celulares</a><a id="waT" href="https://wa.me/50670477013" target="_blank" rel="noopener"><span>💬</span>WhatsApp</a>
-</div>
 <button type="button" class="personal" id="personal">🔒 Acceso del personal</button>
 <button type="button" id="dlxSalir" aria-label="Salir de la aplicación"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg><span>Salir</span></button>
 <div class="pie">Para volver a esta pantalla use el botón Atrás.</div>
