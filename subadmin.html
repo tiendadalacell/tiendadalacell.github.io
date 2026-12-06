@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados. -->
+<html lang="es">
+<head>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="subadmin.html",V="1";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Subadministrador · DALACELL STORE</title>
+<link rel="icon" type="image/png" href="favicon-v2-48.png"><meta name="theme-color" content="#3B0F8C">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:#0b0710;color:#EEE9F8;min-height:100vh}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(90deg,#1a0a2e,#3B0F8C);position:sticky;top:0;z-index:5}
+.top h1{flex:1;margin:0;font-size:1.05rem}.top small{display:block;font-weight:400;opacity:.8;font-size:.78rem}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.card{background:#160f22;border:1px solid #2e2245;border-radius:14px;padding:14px;margin-bottom:14px}
+label{display:grid;gap:4px;font-weight:700;font-size:.86rem;margin:8px 0}
+input,select,textarea{width:100%;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid #3a2d55;background:#0f0a18;color:#fff;font:inherit}
+textarea{min-height:60px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font:800 .95rem system-ui;cursor:pointer;background:#7c3aed;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn.g{background:#2a2040}.btn.v{background:#16a34a}.btn:disabled{opacity:.6}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid #3a2d55;background:#160f22;color:#fff;border-radius:999px;padding:8px 14px;font:700 .88rem system-ui;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:#7c3aed;border-color:#7c3aed}
+table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{padding:8px 6px;border-bottom:1px solid #2e2245;text-align:left}th{font-size:.72rem;text-transform:uppercase;color:#a99cc4}
+td.n{text-align:right;white-space:nowrap}
+.muted{color:#a99cc4;font-size:.84rem}.err{color:#ffb4a6;font-weight:700}.ok{color:#86efac;font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.g2{grid-template-columns:1fr}.hide-m{display:none}}
+.tot{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.tot div{background:#0f0a18;border:1px solid #2e2245;border-radius:10px;padding:8px 12px}.tot b{display:block;font-size:1.05rem}
+.est{font-size:.8rem;border-radius:999px;padding:2px 8px;background:#2a2040}
+</style>
+</head>
+<body>
+<div class="top"><h1>🧑‍💼 Subadministrador<small id="quien">DALACELL STORE</small></h1><button class="btn g" id="salir" hidden>Salir</button></div>
+<div class="wrap" id="app"><p class="muted">Cargando…</p></div>
+<script src="seguridad.js"></script><script src="seg-comun.js"></script>
+<script>document.write('<script src="supabase-config.js?v='+Date.now()+'"><\/script>')</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)},app=$("app");
+var esc=function(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var din=function(n){return"₡"+Math.round(+n||0).toLocaleString("es-CR")};
+var hoyCR=function(){return new Date().toLocaleDateString("en-CA",{timeZone:"America/Costa_Rica"})};
+var EST={atr:"🔴 Atrasada",med:"🟡 Más o menos",bien:"🟢 Al día",sin:"⚪ Sin abonos",can:"✓ Cancelada"};
+var C=window.SUPA||{};if(!C.url||!C.key||!window.supabase){app.innerHTML='<p class="err">Falta conectar la base de datos. Avísele al dueño.</p>';return}
+var sb=supabase.createClient(C.url,C.key,{auth:{persistSession:true}}),YO=null,ME=null,NOMS=[],VISTA="";
+
+function login(m){$("salir").hidden=true;$("quien").textContent="DALACELL STORE";
+  app.innerHTML='<form class="card" id="lf" style="max-width:420px;margin:30px auto"><h2 style="margin:0 0 6px">Entrar</h2><p class="muted" style="margin:0">Con el correo y la contraseña de su cuenta en <b>Mi cuenta</b> de la tienda.</p>'+
+    '<label>Correo<input id="le" type="email" autocomplete="username" required></label><label>Contraseña<input id="lp" type="password" autocomplete="current-password" required></label>'+
+    (m?'<p class="err">'+esc(m)+'</p>':'')+'<button class="btn" style="width:100%;margin-top:8px">Entrar</button>'+
+    '<p class="muted" style="margin:12px 0 0">¿No tiene cuenta o olvidó la contraseña? <a href="acceder.html" style="color:#c4b5fd">Abrir Mi cuenta</a></p></form>';
+  $("lf").onsubmit=async function(e){e.preventDefault();var b=e.target.querySelector("button");b.disabled=true;var r=await sb.auth.signInWithPassword({email:$("le").value.trim(),password:$("lp").value});b.disabled=false;if(r.error){login("Correo o contraseña incorrectos.");return}iniciar()}}
+
+async function iniciar(){var u=(await sb.auth.getUser()).data.user;if(!u)return login();YO=u;
+  var r=await sb.from("subadmins").select("*").ilike("email",u.email).maybeSingle();
+  if(r.error){app.innerHTML='<p class="err">'+(/does not exist|relation|schema/i.test(r.error.message)?"El dueño todavía no ha activado esta parte (falta SUBADMINS.sql).":"No se pudo leer. Revise el internet.")+'</p>';return}
+  ME=r.data;if(!ME||!ME.activo||!(ME.ver_clientes||ME.cobros||ME.chat)){await sb.auth.signOut();login("Esa cuenta no tiene permisos de subadministrador. Pídaselos al dueño.");return}
+  $("quien").textContent=(ME.nombre||u.email)+" · DALACELL STORE";$("salir").hidden=false;
+  var t=[];if(ME.ver_clientes)t.push(["cli","👥 Clientes y saldos"]);if(ME.cobros)t.push(["abo","💵 Anotar abono"]);if(ME.chat)t.push(["chat","💬 Chat de clientes"]);
+  app.innerHTML='<div class="tabs" id="tabs">'+t.map(function(x){return'<button type="button" data-t="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div id="vista"></div>';
+  $("tabs").onclick=function(e){var b=e.target.closest("[data-t]");if(b)ver(b.dataset.t)};
+  ver((location.hash||"").slice(1)&&t.some(function(x){return x[0]===location.hash.slice(1)})?location.hash.slice(1):t[0][0])}
+
+function ver(k){if(k==="chat"){location.href="chat-clientes.html";return}VISTA=k;history.replaceState(null,"","#"+k);
+  document.querySelectorAll("#tabs [data-t]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===k)});
+  if(k==="cli")clientes();else if(k==="abo")abonos()}
+
+async function clientes(){var v=$("vista");v.innerHTML='<p class="muted">Cargando clientes…</p>';
+  var r=await sb.from("resumen_clientes").select("*").order("nombre");if(r.error){v.innerHTML='<p class="err">No se pudo leer. Revise el internet.</p>';return}
+  var L=r.data||[];if(!L.length){v.innerHTML='<p class="muted">Todavía no hay datos. El dueño los sube cuando guarda en Clientes.</p>';return}
+  var act=L.reduce(function(a,x){return x.act>a?x.act:a},"");
+  v.innerHTML='<div class="card"><input id="q" type="search" placeholder="🔎 Buscar por nombre o teléfono"><div class="tot" id="tot"></div><div style="overflow-x:auto"><table><thead><tr><th>Cliente</th><th class="hide-m">Teléfono</th><th>Vendido</th><th>Abonado</th><th>Saldo</th><th class="hide-m">Último abono</th><th class="hide-m">Estado</th></tr></thead><tbody id="tb"></tbody></table></div><p class="muted">Actualizado: '+esc(act?new Date(act).toLocaleString("es-CR",{timeZone:"America/Costa_Rica"}):"")+'. Solo para ver; no se puede cambiar nada aquí.</p></div>';
+  function pinta(){var q=$("q").value.trim().toLowerCase(),V=L.filter(function(x){return!q||(String(x.nombre)+" "+String(x.tel)).toLowerCase().indexOf(q)>=0});
+    var t=V.reduce(function(a,x){a.v+=+x.total;a.a+=+x.abonado;a.s+=Math.max(0,+x.saldo);return a},{v:0,a:0,s:0});
+    $("tot").innerHTML='<div>Clientes<b>'+V.length+'</b></div><div>Vendido<b>'+din(t.v)+'</b></div><div>Abonado<b>'+din(t.a)+'</b></div><div>Saldo<b>'+din(t.s)+'</b></div>';
+    $("tb").innerHTML=V.map(function(x){return'<tr><td><b>'+esc(x.nombre)+'</b></td><td class="hide-m">'+esc(x.tel)+'</td><td class="n">'+din(x.total)+'</td><td class="n">'+din(x.abonado)+'</td><td class="n"><b>'+din(x.saldo)+'</b></td><td class="hide-m">'+esc(x.ultimo||"—")+'</td><td class="hide-m"><span class="est">'+esc(EST[x.estado]||"")+'</span></td></tr>'}).join("")}
+  $("q").oninput=pinta;pinta()}
+
+async function abonos(){var v=$("vista");v.innerHTML='<p class="muted">Cargando…</p>';
+  var r=await sb.rpc("clientes_nombres");if(r.error){v.innerHTML='<p class="err">No se pudo leer. Revise el internet.</p>';return}NOMS=r.data||[];
+  var etq=function(x){return x.nombre+(x.tel?" · "+String(x.tel).slice(-8).replace(/(\d{4})(\d{4})/,"$1-$2"):"")};
+  v.innerHTML='<form class="card" id="af" autocomplete="off"><h3 style="margin:0 0 4px">💵 Anotar abono recibido</h3><p class="muted" style="margin:0">Le llega al dueño para que lo aplique a la cuenta.</p>'+
+    '<label>Cliente<input id="aC" list="aL" placeholder="Escriba y escoja el nombre" required></label><datalist id="aL">'+NOMS.map(function(x){return'<option value="'+esc(etq(x))+'">'}).join("")+'</datalist>'+
+    '<div class="g2"><label>Monto (₡)<input id="aM" type="number" inputmode="numeric" min="1" step="1" required></label><label>Forma de pago<select id="aF"><option>SINPE</option><option>Efectivo</option><option>Transferencia</option></select></label></div>'+
+    '<div class="g2"><label>Fecha<input id="aD" type="date" required></label><label>Nota (opcional)<input id="aN" maxlength="300" placeholder="Ej. comprobante 12345"></label></div>'+
+    '<p id="aE" class="err" hidden></p><button class="btn v" style="width:100%;margin-top:6px">✅ Anotar abono</button></form><div class="card"><h3 style="margin:0 0 6px">Mis abonos anotados</h3><div id="mis"><p class="muted">Cargando…</p></div></div>';
+  $("aD").value=hoyCR();$("aD").max=hoyCR();
+  $("af").onsubmit=async function(e){e.preventDefault();var E=$("aE");E.hidden=true;var lab=$("aC").value.trim(),c=NOMS.find(function(x){return etq(x)===lab});
+    if(!c){E.textContent="Escoja el cliente de la lista (escriba y toque el nombre).";E.hidden=false;return}
+    var m=Math.round(+$("aM").value||0);if(!(m>0)){E.textContent="Escriba el monto.";E.hidden=false;return}
+    if($("aD").value>hoyCR()){E.textContent="La fecha no puede ser del futuro.";E.hidden=false;return}
+    if(!confirm("¿Anotar abono de "+din(m)+" ("+$("aF").value+") para "+c.nombre+"?"))return;
+    var b=e.target.querySelector("button");b.disabled=true;b.textContent="Anotando…";
+    var r=await sb.from("abonos_sub").insert({cliente_id:c.id,cliente:c.nombre,monto:m,forma:$("aF").value,fecha:$("aD").value,nota:$("aN").value.trim()||null,por:String(YO.email).toLowerCase(),por_nombre:ME.nombre||YO.email});
+    b.disabled=false;b.textContent="✅ Anotar abono";
+    if(r.error){E.textContent="No se pudo anotar. Revise el internet.";E.hidden=false;return}
+    try{SEGU.avisar("💵 "+(ME.nombre||YO.email)+" anotó un abono de "+din(m)+" ("+$("aF").value+") para "+c.nombre+". Revíselo en Clientes → Cobros.","💵 DALACELL STORE: abono anotado")}catch(_){}
+    $("aC").value="";$("aM").value="";$("aN").value="";alert("✅ Abono anotado. El dueño lo revisa y lo aplica.");mis()};
+  mis()}
+
+async function mis(){var el=$("mis");if(!el)return;var r=await sb.from("abonos_sub").select("*").order("id",{ascending:false}).limit(30);
+  if(r.error){el.innerHTML='<p class="err">No se pudo leer.</p>';return}var L=r.data||[];
+  el.innerHTML=L.length?'<table><tbody>'+L.map(function(a){return'<tr><td><b>'+esc(a.cliente)+'</b><br><span class="muted">'+esc(a.fecha)+' · '+esc(a.forma)+'</span></td><td class="n">'+din(a.monto)+'</td><td>'+(a.estado==="aplicado"?'<span class="ok">✅ Aplicado</span>':a.estado==="rechazado"?'<span class="err">✖ Rechazado</span>':'⏳ Pendiente')+'</td></tr>'}).join("")+'</tbody></table>':'<p class="muted">Todavía no ha anotado abonos.</p>'}
+
+$("salir").onclick=async function(){await sb.auth.signOut();login()};
+iniciar();
+})();
+</script>
+</body>
+</html>

@@ -44,5 +44,6 @@
     var key=await llave(s.priv,o.k,"decrypt");var r=JSON.parse(DEC.decode(new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64u(o.iv)},key,unb64u(o.ct)))));
     if(r.exp<Date.now())throw new Error("La autorización venció (dura 30 minutos). Pídala otra vez.");return r}
   window.SEGU={subHash:subHash,subDe:subDe,subSesion:subSesion,avisar:avisar,waLink:waLink,nuevaSolicitud:nuevaSolicitud,aprobar:aprobar,abrirAprobacion:abrirAprobacion,jEnc:jEnc,jDec:jDec,
-    PERM:{prod:"🛍️ Productos, fotos, inventario y tienda",ventas:"📋 Ventas y proveedores",gastos:"💸 Gastos y tarjetas",pedidos:"🛒 Pedidos y abonos (colaboradores)"}};
+    PERM:{prod:"🛍️ Productos, fotos, inventario y tienda",ventas:"📋 Ventas y proveedores",gastos:"💸 Gastos y tarjetas",pedidos:"🛒 Pedidos y abonos (colaboradores)",ver:"👥 Ver clientes y saldos",cobros:"💵 Anotar cobros y abonos",chat:"💬 Contestar chat de clientes"},
+    NUBE:["ver","cobros","chat"]};
 })();

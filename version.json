@@ -1,21 +1,22 @@
 {
- "v": "2026-12-06T15:35:00.000Z",
- "notas": "Seguridad más compacta y explicación de permisos",
+ "v": "2026-12-06T16:30:00.000Z",
+ "notas": "Subadministradores: ver clientes, anotar abonos y chat",
  "paginas": {
   "acceder.html": "47",
-  "admin-clientes.html": "130",
-  "admin.html": "65",
+  "admin-clientes.html": "131",
+  "admin.html": "66",
   "app.html": "51",
   "aprobar.html": "19",
   "catalogo.html": "55",
   "colaborador.html": "39",
   "cuenta.html": "28",
-  "entrar.html": "38",
+  "entrar.html": "39",
   "index.html": "55",
-  "panel.html": "64",
+  "panel.html": "65",
   "pedido.html": "34",
   "equipo.html": "20",
   "factura.html": "17",
-  "chat-clientes.html": "2"
+  "chat-clientes.html": "2",
+  "subadmin.html": "1"
  }
 }

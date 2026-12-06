@@ -45,6 +45,7 @@ form.rs textarea:focus{border-color:#c084fc}
 @media(max-width:760px){.wrap{grid-template-columns:1fr}.wrap.ver .lst{display:none}.wrap:not(.ver) .hilo{display:none}.atras{display:inline-flex}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>.modo-sub .top a[href^="admin-clientes"],.modo-sub #bArch,.modo-sub #bWordT,.modo-sub [data-pp],.modo-sub [data-men],.modo-sub .sol,.modo-sub #bpv,.modo-sub #bo,.modo-sub #bw{display:none!important}</style>
 </head>
 <body>
 <div class="top"><h1>💬 Chat de clientes<small id="est">Conectando…</small></h1><a class="btn" href="admin-clientes.html#informe" title="Pedidos de los mensajeros (pide la clave del dueño)">🛵 Informe</a><button type="button" class="btn" id="bArch">📦 Archivo</button><button type="button" class="btn" id="bWordT" title="Registro en Word de todas las conversaciones">📄 Word</button><a class="btn" href="panel.html">⬅ Panel</a></div>
@@ -147,7 +148,7 @@ function hilo(){
   ms.innerHTML=c.l.map(m=>burb(m,c)).join("");
   if(abajo||!ya)ms.scrollTop=ms.scrollHeight;
   const sin=c.l.filter(m=>m.de==="cliente"&&!m.visto).map(m=>m.id);
-  if(sin.length){c.l.forEach(m=>{if(sin.includes(m.id))m.visto=true});sb.from("chat_tienda").update({visto:true}).in("id",sin).then(()=>{});setTimeout(()=>{const it=document.querySelector(`.it[data-c="${CSS.escape(c.conv)}"] .bd`);if(it)it.remove()},0)}
+  if(sin.length){c.l.forEach(m=>{if(sin.includes(m.id))m.visto=true});(window.MODO_SUB?sb.rpc("chat_visto",{p_ids:sin}):sb.from("chat_tienda").update({visto:true}).in("id",sin)).then(()=>{});setTimeout(()=>{const it=document.querySelector(`.it[data-c="${CSS.escape(c.conv)}"] .bd`);if(it)it.remove()},0)}
 }
 let trEn=null,vacio=0;
 function traer(){if(trEn)return trEn;trEn=traer0().finally(()=>{trEn=null});return trEn}
@@ -164,8 +165,12 @@ async function traer0(){
 function ciclo(){clearTimeout(timer);timer=setTimeout(async()=>{if(!document.hidden)await traer().catch(()=>{});ciclo()},document.hidden?30000:4000+vacio*1500)}
 async function iniciar(){
   const u=(await sb.auth.getUser()).data.user;
-  if(!u)return login();if(CF.admin&&u.email!==CF.admin){await sb.auth.signOut();return login("Esa cuenta no es la del administrador.")}
-  app.innerHTML="";MS=[];ult=0;primera=true;await traer();await hechoPendiente().catch(()=>{});ARCH.auto().catch(()=>{});setInterval(()=>ARCH.auto().catch(()=>{}),36e5);ciclo();
+  if(!u)return login();if(CF.admin&&String(u.email).toLowerCase()!==String(CF.admin).toLowerCase()){
+    /* subadministrador con permiso de chat */
+    const r=await sb.rpc("es_sub",{p:"chat"});
+    if(r.error||r.data!==true){await sb.auth.signOut();return login(r.error&&/function|does not exist/i.test(r.error.message)?"Falta correr SUBADMINS.sql en Supabase.":"Esa cuenta no tiene permiso para contestar el chat.")}
+    window.MODO_SUB=true;document.body.classList.add("modo-sub");document.querySelectorAll('.top a[href="panel.html"]').forEach(a=>{a.href="subadmin.html";a.textContent="⬅ Volver"})}
+  app.innerHTML="";MS=[];ult=0;primera=true;await traer();if(!window.MODO_SUB){await hechoPendiente().catch(()=>{});ARCH.auto().catch(()=>{});setInterval(()=>ARCH.auto().catch(()=>{}),36e5)}ciclo();
   if(window.Notification&&Notification.permission==="default")document.addEventListener("click",function p(){document.removeEventListener("click",p,true);Notification.requestPermission().catch(()=>{})},true);
 }
 app.addEventListener("click",e=>{const it=e.target.closest(".it");if(it){abierto=it.dataset.c;pintar()}});

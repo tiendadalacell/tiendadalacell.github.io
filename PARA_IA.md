@@ -135,3 +135,11 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - El borrador viejo del administrador de productos puede traer categorías viejas. Se arregla con **Descartar cambios** dos veces.
 - Algunos teléfonos del Excel de préstamos parecen inventados en serie (por ejemplo ROSI 7157…7176-6560). Revisa antes de mandar mensajes.
 - Pendiente o posible: dirección y horario reales en `index.html`, precios reales de los tenis, una lista de artículos que el dueño iba a mandar en Excel, y que un abogado revise el consentimiento.
+
+## Subadministradores en la nube (dic 2026)
+- Permisos viejos (`prod`, `ventas`, `gastos`, `pedidos`) viven en `seguridad.js` y se usan en `admin.html`/`colaborador.html`.
+- Permisos nuevos (`ver`, `cobros`, `chat`) usan Supabase (`SUBADMINS.sql`): tablas `subadmins`, `resumen_clientes`, `abonos_sub`, funciones `es_sub`, `resumen_reemplazar`, `clientes_nombres`, `chat_visto`.
+- El sub crea su cuenta en `acceder.html`; el dueño pone ese correo (`co`) en Panel → Seguridad y al **Guardar seguridad** se sincroniza la tabla `subadmins` (el dueño debe tener sesión de Supabase en ese aparato).
+- `admin-clientes.html` sube el resumen de saldos (nombre visible `nc`, o `n` si no hay) al guardar, y muestra en Cobros los abonos pendientes para **Aplicar/Rechazar**.
+- El sub entra en `subadmin.html`; el chat en `chat-clientes.html` en modo sub (sin borrar, archivar ni agregar montos).
+- **Versiones:** si sube el número de una página en `version.json`, cambie también `V="…"` en la primera línea de esa página; si no coinciden, la página se recarga.

@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="panel.html",V="64";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="panel.html",V="65";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Panel · DALACELL STORE</title>
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><meta name="theme-color" content="#3B0F8C"><link rel="manifest" href="manifest.webmanifest">
@@ -313,7 +313,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     .sgc .sb.del{color:#C2361F}
     .sgc small,.sgc .nota{color:var(--m);font-weight:400}
     .sgc .tw{overflow-x:auto}
-    .sgc table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:720px}
+    .sgc table{width:100%;border-collapse:collapse;font-size:.84rem;min-width:1000px}
     .sgc th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--m);padding:8px;border-bottom:1.5px solid var(--l)}
     .sgc td{padding:7px 8px;border-bottom:1px solid var(--l)}
     .sgc .top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
@@ -337,13 +337,18 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
         <h3>➕ Nuevo subadministrador</h3>
         <div class="g2"><label>Nombre<input id="sN" required placeholder="Ej. Karla"></label><label>WhatsApp<input id="sT" inputmode="tel" placeholder="8888 8888"></label></div>
         <div class="g2"><label>Usuario<input id="sU" required placeholder="karla" autocapitalize="none"></label><label>Contraseña<input id="sP" type="password" required minlength="6" placeholder="mínimo 6" autocomplete="new-password"></label></div>
+        <label>Correo de su cuenta en la tienda <small>(solo para 👥 clientes, 💵 cobros y 💬 chat)</small><input id="sCo" type="email" placeholder="karla@gmail.com" autocapitalize="none"></label>
         <b style="font-size:.82rem">Permisos <small>(toque los que le quiere dar)</small></b><div class="sperm" id="sPerm"></div>
         <details class="nota" open><summary><b>¿Qué puede hacer con cada permiso?</b></summary><ul class="pinfo">
           <li><b>🛍️ Productos, fotos, inventario y tienda:</b> subir y cambiar productos, fotos, precios e inventario, y publicar la tienda.</li>
           <li><b>📋 Ventas y proveedores:</b> anotar ventas (como en el Excel) y ver los artículos con su proveedor.</li>
           <li><b>💸 Gastos y tarjetas:</b> anotar gastos y pagos de tarjetas.</li>
           <li><b>🛒 Pedidos y abonos:</b> entrar como colaborador: mandar pedidos y registrar abonos (SINPE o efectivo).</li>
-          <li style="list-style:none;margin-left:-18px">🔒 <b>Nunca</b> pueden ver ni cambiar: clientes y sus cuentas, cobros, préstamos, claves ni esta seguridad. Y todo lo que guarden, publiquen o borren le llega a usted para que lo autorice.</li></ul></details>
+          <li><b>👥 Ver clientes y saldos:</b> ver la lista de clientes con lo vendido, lo abonado y el saldo (solo ver, no cambiar).</li>
+          <li><b>💵 Anotar cobros y abonos:</b> anotar el abono que recibió (cliente, monto, SINPE/efectivo/transferencia). Le llega aviso y usted lo aplica en Clientes → Cobros.</li>
+          <li><b>💬 Contestar chat de clientes:</b> leer y responder el chat de la tienda (no puede borrar ni agregar montos a cuentas).</li>
+          <li style="list-style:none;margin-left:-18px">☁️ Para 👥, 💵 y 💬 la persona crea su cuenta en <a href="acceder.html" target="_blank" rel="noopener"><b>Mi cuenta</b></a> con su correo, y usted pone ese correo aquí. Entra en <b>subadmin.html</b>.</li>
+          <li style="list-style:none;margin-left:-18px">🔒 <b>Nunca</b> pueden cambiar cuentas de clientes, préstamos, claves ni esta seguridad. Y todo lo que guarden, publiquen o borren le llega a usted para que lo autorice.</li></ul></details>
         <button class="sb pri" style="margin-top:6px">➕ Agregar</button>
       </form>
     </div>
@@ -358,7 +363,8 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
         <li>Entre a <a href="https://supabase.com/dashboard" target="_blank" rel="noopener"><b>supabase.com</b></a> con Google (<b>brianyzaack@gmail.com</b>) → <b>New project</b> → nombre <b>dalacell</b>, invente una contraseña, región <b>East US</b> → <b>Create</b>. Espere 2 minutos.</li>
         <li>Menú izquierdo → <b>SQL Editor</b> → pegue todo el archivo <a href="PEGAR_EN_SUPABASE.sql" target="_blank" rel="noopener"><b>PEGAR_EN_SUPABASE.sql</b></a> → <b>Run</b>.</li>
         <li>Menú izquierdo → <b>Project Settings → API Keys / Data API</b>: copie el <b>Project URL</b> y la clave <b>anon public</b> (o <b>publishable</b>) y péguelos aquí → <b>Guardar conexión</b>.</li>
-        <li>Abra <a href="acceder.html" target="_blank" rel="noopener"><b>Mi cuenta</b></a> y regístrese con <b>brianyzaack@gmail.com</b>: con esa cuenta ve la lista en el Panel.</li></ol>
+        <li>Abra <a href="acceder.html" target="_blank" rel="noopener"><b>Mi cuenta</b></a> y regístrese con <b>brianyzaack@gmail.com</b>: con esa cuenta ve la lista en el Panel.</li>
+        <li>Para los subadministradores de 👥 clientes, 💵 cobros y 💬 chat: <b>SQL Editor</b> → pegue todo <a href="SUBADMINS.sql" target="_blank" rel="noopener"><b>SUBADMINS.sql</b></a> → <b>Run</b> (una sola vez).</li></ol>
       <div class="g2"><label>Project URL<input id="spU" placeholder="https://xxxx.supabase.co"></label><label>Clave anon / publishable<input id="spK" placeholder="sb_publishable_…"></label></div>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="sb pri" id="spG">☁️ Guardar conexión</button><small id="spE"></small></div>
     </div>
@@ -588,16 +594,27 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
  window.__panelClave=pedirClave;
  var SEGL=null,sel={prod:1};
  function L(){if(!SEGL)SEGL=JSON.parse(JSON.stringify(window.SEG||{wa:"50670989264",mail:"brianyzaack@gmail.com",cmb:"",subs:[]}));SEGL.subs=SEGL.subs||[];return SEGL}
- var PERM=function(){return(window.SEGU&&SEGU.PERM)||{prod:"🛍️ Productos, fotos, inventario y tienda",ventas:"📋 Ventas y proveedores",gastos:"💸 Gastos y tarjetas",pedidos:"🛒 Pedidos y abonos (colaboradores)"}};
+ var PERM=function(){return(window.SEGU&&SEGU.PERM)||{prod:"🛍️ Productos, fotos, inventario y tienda",ventas:"📋 Ventas y proveedores",gastos:"💸 Gastos y tarjetas",pedidos:"🛒 Pedidos y abonos (colaboradores)",ver:"👥 Ver clientes y saldos",cobros:"💵 Anotar cobros y abonos",chat:"💬 Contestar chat de clientes"}};
+ var NUBE=["ver","cobros","chat"];
+ async function subNube(S){var C=window.SUPA||{};if(!C.url||!C.key||!window.supabase)return"sin";
+  var c=window.__sbSeg||(window.__sbSeg=supabase.createClient(C.url,C.key,{auth:{persistSession:true}}));
+  var u=null;try{u=(await c.auth.getUser()).data.user}catch(_){}
+  var adm=String(C.admin||"brianyzaack@gmail.com").toLowerCase();var rows=(S.subs||[]).filter(function(x){return x.co}).map(function(x){var p=x.p||[];return{email:String(x.co).toLowerCase(),nombre:x.n,ver_clientes:p.indexOf("ver")>=0,cobros:p.indexOf("cobros")>=0,chat:p.indexOf("chat")>=0,activo:!x.off,act:new Date().toISOString()}});
+  if(!u||String(u.email).toLowerCase()!==adm)return rows.length?"sesion":"nada";
+  var cur=await c.from("subadmins").select("email");if(cur.error)return/does not exist|relation|schema|could not find/i.test(cur.error.message)?"sql":"error";
+  var keep=rows.map(function(r){return r.email}),del=(cur.data||[]).map(function(r){return r.email}).filter(function(e){return keep.indexOf(String(e).toLowerCase())<0});
+  if(del.length){var d=await c.from("subadmins").delete().in("email",del);if(d.error)return"error"}
+  if(rows.length){var r=await c.from("subadmins").upsert(rows);if(r.error)return"error"}return"ok"}
  function pinta(){var S=L(),P=PERM(),ks=Object.keys(P);$("sWa").value=String(S.wa||"").replace(/^506/,"");$("sMail").value=S.mail||"";$("sCmb").value=S.cmb||"";try{$("sCmb").dispatchEvent(new Event("input"))}catch(_){}
   $("sPerm").innerHTML=ks.map(function(k){return'<button type="button" data-sp="'+k+'" aria-pressed="'+!!sel[k]+'">'+esc(P[k])+'</button>'}).join("");
-  $("sTbl").innerHTML='<thead><tr><th>Nombre</th><th>Usuario</th><th>WhatsApp</th>'+ks.map(function(k){return"<th>"+esc(P[k].split(" ").slice(0,2).join(" "))+"</th>"}).join("")+'<th>Activo</th><th>Contraseña</th><th></th></tr></thead><tbody>'+
-   ((S.subs||[]).map(function(x,i){return'<tr><td><b>'+esc(x.n)+'</b></td><td>'+esc(x.u)+'</td><td>'+esc(x.tel||"")+'</td>'+ks.map(function(k){return'<td style="text-align:center"><input type="checkbox" data-sx="'+i+'" data-k="'+k+'"'+((x.p||[]).indexOf(k)>=0?" checked":"")+'></td>'}).join("")+'<td style="text-align:center"><input type="checkbox" data-son="'+i+'"'+(x.off?"":" checked")+'></td><td><button type="button" class="sb" data-spw="'+i+'">🔑 Cambiar</button></td><td><button type="button" class="sb del" data-sdel="'+i+'">🗑 Eliminar</button></td></tr>'}).join("")||'<tr><td colspan="9" style="color:var(--m)">Todavía no hay subadministradores.</td></tr>')+'</tbody>';
+  $("sTbl").innerHTML='<thead><tr><th>Nombre</th><th>Usuario</th><th>WhatsApp / correo</th>'+ks.map(function(k){return"<th>"+esc(P[k].split(" ").slice(0,2).join(" "))+"</th>"}).join("")+'<th>Activo</th><th>Contraseña</th><th></th></tr></thead><tbody>'+
+   ((S.subs||[]).map(function(x,i){return'<tr><td><b>'+esc(x.n)+'</b></td><td>'+esc(x.u)+'</td><td>'+esc(x.tel||"")+'<br><small>'+(x.co?esc(x.co):"sin correo")+'</small> <button type="button" class="sb" data-sco="'+i+'" title="Cambiar correo" style="padding:2px 8px">✉️</button></td>'+ks.map(function(k){return'<td style="text-align:center"><input type="checkbox" data-sx="'+i+'" data-k="'+k+'"'+((x.p||[]).indexOf(k)>=0?" checked":"")+'></td>'}).join("")+'<td style="text-align:center"><input type="checkbox" data-son="'+i+'"'+(x.off?"":" checked")+'></td><td><button type="button" class="sb" data-spw="'+i+'">🔑 Cambiar</button></td><td><button type="button" class="sb del" data-sdel="'+i+'">🗑 Eliminar</button></td></tr>'}).join("")||'<tr><td colspan="13" style="color:var(--m)">Todavía no hay subadministradores.</td></tr>')+'</tbody>';
   var SP=window.SUPA||{};$("spU").value=SP.url||"";$("spK").value=SP.key||"";$("spE").textContent=SP.url?"✅ Conectada":"Todavía no está conectada"}
  var box=document.querySelector(".sgc");
  $("sCmb").addEventListener("input",function(){var k=this.value.trim(),m=!!k&&(/^\+/.test(k)||k.replace(/\D/g,"").length>=8);this.classList.toggle("mal",m);$("sCmbMal").hidden=!m});
  box.addEventListener("click",async function(e){var b=e.target.closest("button");if(!b)return;var S=L(),d=b.dataset;
   if(d.sp){sel[d.sp]=!sel[d.sp];b.setAttribute("aria-pressed",!!sel[d.sp]);return}
+  if(d.sco){var z=S.subs[+d.sco],ne=prompt("Correo de la cuenta de "+z.n+" en la tienda (el mismo con que se registró en Mi cuenta). Déjelo vacío para quitarlo:",z.co||"");if(ne===null)return;ne=ne.trim().toLowerCase();if(ne&&!/^\S+@\S+\.\S+$/.test(ne)){alert("Ese correo no es válido");return}z.co=ne;pinta();msg("Toque 💾 Guardar seguridad");return}
   if(d.sdel){var x=S.subs[+d.sdel];if(!confirm("¿Eliminar a "+x.n+"? Ya no podrá entrar."))return;S.subs.splice(+d.sdel,1);pinta();msg("Toque 💾 Guardar seguridad");return}
   if(d.spw){var y=S.subs[+d.spw],p=prompt("Nueva contraseña para "+y.n+" (mínimo 6):");if(!p)return;if(p.length<6){alert("Mínimo 6 letras o números");return}y.sal=Math.random().toString(36).slice(2,10);y.h=await SEGU.subHash(y.u,p,y.sal);msg("Contraseña de "+y.n+" cambiada. Toque 💾 Guardar seguridad");return}
   if(b.id==="sGuardar"||b.id==="sProbar"){var k=$("sCmb").value.trim();if(k&&(/^\+/.test(k)||k.replace(/\D/g,"").length>=8)){alert("Eso parece un número de teléfono, no la clave de CallMeBot.\n\nLa clave de CallMeBot es el número corto que le llega por WhatsApp de CallMeBot (ej. 123456). Si no la tiene, deje ese espacio vacío.");$("sCmb").focus();return}}
@@ -615,7 +632,8 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
    if(!S.wa||!S.mail){msg("Ponga el WhatsApp y el correo del dueño");return}if(!tok()){msg(SIN_GH);return}
    if(!(await pedirClave("Para guardar la seguridad escriba su clave de dueño.")))return;S.act=new Date().toISOString();b.disabled=true;msg("Guardando…");
    try{await subir("seguridad.js","// © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados.\n// Seguridad: avisos al dueño y subadministradores (las contraseñas van cifradas, nunca en texto)\nwindow.SEG = "+JSON.stringify(S)+";\n","Seguridad actualizada");window.SEG=JSON.parse(JSON.stringify(S));
-    try{SEGU.avisar("🛡️ Se cambió la seguridad. Subadministradores: "+(S.subs.map(function(x){return x.n+(x.off?" (desactivado)":"")}).join(", ")||"ninguno"),"🛡️ DALACELL STORE: seguridad cambiada")}catch(_){}msg("🛡️ Seguridad guardada. En 1 o 2 minutos aplica en todos los aparatos.")}
+    try{SEGU.avisar("🛡️ Se cambió la seguridad. Subadministradores: "+(S.subs.map(function(x){return x.n+(x.off?" (desactivado)":"")}).join(", ")||"ninguno"),"🛡️ DALACELL STORE: seguridad cambiada")}catch(_){}msg("🛡️ Seguridad guardada. En 1 o 2 minutos aplica en todos los aparatos.");
+    {var rn=await subNube(S);if(rn!=="ok"&&rn!=="nada")msg(rn==="sql"?"🛡️ Guardada, pero falta correr SUBADMINS.sql en Supabase (una vez) para los permisos de nube.":rn==="sesion"?"🛡️ Guardada. Para los permisos 👥 💵 💬 entre a la base de datos (Panel → 🧾 Clientes registrados) con su correo y vuelva a Guardar.":"🛡️ Guardada, pero no se pudieron subir los permisos de nube. Revise el internet.")}}
    catch(er){msg(er.txt||"No se pudo guardar")}b.disabled=false;return}
   if(b.id==="spG"){var u=$("spU").value.trim().replace(/\/$/,""),kk=$("spK").value.trim(),E=$("spE");
    if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(u)){E.textContent="El Project URL debe ser como https://xxxx.supabase.co";return}if(kk.length<20){E.textContent="Pegue la clave anon o publishable completa";return}
@@ -627,7 +645,8 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
   if(t.dataset.son!==undefined){S.subs[+t.dataset.son].off=!t.checked;msg("Toque 💾 Guardar seguridad")}});
  $("sF").onsubmit=async function(e){e.preventDefault();var S=L(),u=$("sU").value.trim().toLowerCase().replace(/\s+/g,"");if(!u)return;
   if(S.subs.some(function(x){return x.u===u})){msg("Ese usuario ya existe");return}if($("sP").value.length<6){msg("La contraseña debe tener 6 o más");return}
-  var sal=Math.random().toString(36).slice(2,10);S.subs.push({n:$("sN").value.trim(),u:u,tel:$("sT").value.replace(/\D/g,""),p:Object.keys(sel).filter(function(k){return sel[k]}),sal:sal,h:await SEGU.subHash(u,$("sP").value,sal),c:new Date().toISOString()});
+  var sal=Math.random().toString(36).slice(2,10);var co=$("sCo").value.trim().toLowerCase(),pp=Object.keys(sel).filter(function(k){return sel[k]});if(!co&&pp.some(function(k){return NUBE.indexOf(k)>=0})){msg("Para 👥 clientes, 💵 cobros o 💬 chat ponga el correo de su cuenta en la tienda");$("sCo").focus();return}
+  S.subs.push({n:$("sN").value.trim(),u:u,tel:$("sT").value.replace(/\D/g,""),co:co,p:pp,sal:sal,h:await SEGU.subHash(u,$("sP").value,sal),c:new Date().toISOString()});
   $("sF").reset();pinta();msg("➕ "+u+" agregado. Toque 💾 Guardar seguridad para activarlo.")};
  pinta();
  if(location.hash==="#seguridad"||location.hash==="#supabase")setTimeout(function(){var el=$(location.hash==="#supabase"?"conectar-supabase":"seguridad");if(el)el.scrollIntoView({block:"start"})},400)})();
