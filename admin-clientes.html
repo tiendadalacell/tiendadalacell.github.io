@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="119";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="120";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2901,16 +2901,26 @@ async function sbSesion(){const S=window.SUPA||{};if(!S.url)return null;const re
   return{S,t:x.access_token}}
 let pdImpOcupado=false;
 async function pdImportarTienda(){if(pdImpOcupado||!DB)return;pdImpOcupado=true;try{const s=await sbSesion();if(!s)return;
-  const ult=+DB.pdUltChat||0,pat=encodeURIComponent('*"t":"carrito"*');
+  const ult=+DB.pdUltChat||0,pat=encodeURIComponent('*[[DLX:{"t":"c*');
   const r=await fetch(`${s.S.url}/rest/v1/chat_tienda?select=id,conv,nombre,texto,creado&de=eq.cliente&texto=like.${pat}&id=gt.${ult}&order=id.asc&limit=200`,{headers:{apikey:s.S.key,Authorization:"Bearer "+s.t}});if(!r.ok)return;
-  const L=await r.json();if(!Array.isArray(L)||!L.length)return;const cat=pdCat();let n=0,mx=ult;
-  for(const m of L){mx=Math.max(mx,+m.id);let tg=null;const tm=/\[\[DLX:([\s\S]*?)\]\]/.exec(m.texto||"");try{tg=JSON.parse(tm[1])}catch(_){}if(!tg||tg.t!=="carrito"||!Array.isArray(tg.items))continue;
+  const L=await r.json();if(!Array.isArray(L)||!L.length)return;const cat=pdCat();let n=0,mx=ult,nm=0,nc=0;
+  for(const m of L){mx=Math.max(mx,+m.id);let tg=null;const tm=/\[\[DLX:([\s\S]*?)\]\]/.exec(m.texto||"");try{tg=JSON.parse(tm[1])}catch(_){}
+    /* El cliente eliminó su pedido */
+    if(tg&&tg.t==="cancelar"&&tg.ref){const p=(DB.pedidos||[]).find(x=>x.ref===tg.ref);if(p&&!(p.ment&&p.ment.est==="entregado")){DB.pedidos=DB.pedidos.filter(x=>x!==p);nc++;
+        const c=p.ment&&coLista().find(x=>x.id===p.ment.cid);if(c&&coTok())COLAB.cambiar(c.id,await coKey(c),coTok(),d=>{d.items=d.items.filter(x=>x.id!=="e-"+p.id)},"Pedido cancelado por el cliente").catch(()=>{})}continue}
+    if(!tg||tg.t!=="carrito"||!Array.isArray(tg.items))continue;
     if((DB.pedidos||[]).some(p=>p.mid===+m.id))continue;const tx=String(m.texto||"").replace(/\[\[DLX:[\s\S]*?\]\]/g,""),g=re=>((re.exec(tx)||[])[1]||"").trim();
     const its=tg.items.map(x=>{const i=cat[x.id]||{};return{id:x.id,n:x.n||i.n||"Producto",q:Math.max(1,+x.q||1),p:+x.p||+i.p||0}}),env=+tg.env||0;
     const p={id:"pdt"+m.id,num:pdNumNuevo(),f:isoD(new Date(m.creado||Date.now())),n:m.nombre||g(/nombre\s*:\s*(.+)/i)||"Cliente",tel:tg.tel||g(/whatsapp\s*:\s*(.+)/i),code:"",d:pdLineas(its,env)+(g(/comentarios\s*:\s*(.+)/i)?"\nNota: "+g(/comentarios\s*:\s*(.+)/i):""),foto:"",est:"pendiente",
       monto:+tg.tot||its.reduce((a,x)=>a+x.q*x.p,0)+env,dir:tg.dir||g(/direcci[oó]n\s*:\s*(.+)/i),men:"",fpP:tg.fp||g(/pago\s*:\s*(.+)/i),items:its,env,ent:tg.ent||"",nota:g(/comentarios\s*:\s*(.+)/i),origen:"tienda",conv:m.conv,mid:+m.id};
+    p.ref=tg.ref||"";
+    /* El cliente modificó su pedido: se actualiza el mismo (y al mensajero, si ya lo tenía) */
+    const viejo=tg.rep&&(DB.pedidos||[]).find(x=>x.ref===tg.rep);
+    if(viejo){if(viejo.ment&&viejo.ment.est==="entregado")continue;Object.assign(viejo,{n:p.n,tel:p.tel,d:"✏️ MODIFICADO POR EL CLIENTE\n"+p.d,monto:p.monto,dir:p.dir,fpP:p.fpP,items:p.items,env:p.env,ent:p.ent,nota:p.nota,mid:p.mid,conv:p.conv,mod:new Date().toISOString(),foto:""});nm++;
+      const c=viejo.men&&coLista().find(x=>x.id===viejo.men);if(c&&viejo.ment&&coTok())pdEnviarLista(viejo,c).catch(()=>{});continue}
     DB.pedidos=[p,...(DB.pedidos||[])];n++}
-  DB.pdUltChat=mx;if(n){saveDraft();try{pdRender()}catch(_){}toast(`🧾 ${n} pedido${n===1?"":"s"} nuevo${n===1?"":"s"} de la tienda en 🛒 Pedidos`);try{if(window.Notification&&Notification.permission==="granted")new Notification("🧾 Pedido nuevo · DALACELL STORE",{body:(DB.pedidos[0]||{}).n||""})}catch(_){}}else saveDraft()}catch(_){}finally{pdImpOcupado=false}}
+  DB.pdUltChat=mx;if(nm)toast(`✏️ ${nm} pedido${nm===1?"":"s"} modificado${nm===1?"":"s"} por el cliente`);if(nc)toast(`🗑 ${nc} pedido${nc===1?"":"s"} eliminado${nc===1?"":"s"} por el cliente`);if((nm||nc)&&!n){saveDraft();try{pdRender()}catch(_){}}
+  if(n){saveDraft();try{pdRender()}catch(_){}toast(`🧾 ${n} pedido${n===1?"":"s"} nuevo${n===1?"":"s"} de la tienda en 🛒 Pedidos`);try{if(window.Notification&&Notification.permission==="granted")new Notification("🧾 Pedido nuevo · DALACELL STORE",{body:(DB.pedidos[0]||{}).n||""})}catch(_){}}else saveDraft()}catch(_){}finally{pdImpOcupado=false}}
 (function esperaImp(k){if(DB&&DB.clientes){pdImportarTienda();setInterval(()=>{if(!document.hidden)pdImportarTienda()},45000);return}if((k||0)<480)setTimeout(()=>esperaImp((k||0)+1),1000)})();
 $("pdSave").onclick=()=>{
   const er=m=>{$("pdErr").textContent=m;$("pdErr").hidden=!m};er("");

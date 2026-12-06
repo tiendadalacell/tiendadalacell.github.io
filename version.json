@@ -1,13 +1,13 @@
 {
- "v": "2026-12-06T04:33:42.871Z",
- "notas": "Pedidos de la tienda con factura y envío",
+ "v": "2026-12-06T04:41:33.848Z",
+ "notas": "Confirmación de pedido y Mis pedidos",
  "paginas": {
   "acceder.html": "46",
-  "admin-clientes.html": "119",
+  "admin-clientes.html": "120",
   "admin.html": "61",
   "app.html": "51",
   "aprobar.html": "19",
-  "catalogo.html": "53",
+  "catalogo.html": "54",
   "colaborador.html": "35",
   "cuenta.html": "28",
   "entrar.html": "38",
