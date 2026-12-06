@@ -592,7 +592,14 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
   if(b.id==="sGuardar"||b.id==="sProbar"){var k=$("sCmb").value.trim();if(k&&(/^\+/.test(k)||k.replace(/\D/g,"").length>=8)){alert("Eso parece un número de teléfono, no la clave de CallMeBot.\n\nLa clave de CallMeBot es el número corto que le llega por WhatsApp de CallMeBot (ej. 123456). Si no la tiene, deje ese espacio vacío.");$("sCmb").focus();return}}
   var wa=function(){return $("sWa").value.replace(/\D/g,"").replace(/^(\d{8})$/,"506$1")};
   if(b.id==="sProbar"){var o=window.SEG;window.SEG=Object.assign({},L(),{wa:wa(),mail:$("sMail").value.trim(),cmb:$("sCmb").value.trim()});
-   try{await SEGU.avisar("📨 Aviso de prueba: así le van a llegar los avisos de seguridad de DALACELL STORE.","📨 DALACELL STORE: aviso de prueba")}catch(_){}window.SEG=o;msg("📨 Prueba enviada. Revise su correo (y WhatsApp si puso la clave de CallMeBot).");return}
+   if(!window.SEG.mail&&!window.SEG.cmb){window.SEG=o;alert("Ponga el correo del dueño (y la clave de CallMeBot si quiere WhatsApp) antes de probar.");return}
+   b.disabled=true;msg("📨 Mandando aviso de prueba…");var r=null;
+   try{r=await SEGU.avisar("📨 Aviso de prueba: así le van a llegar los avisos de seguridad de DALACELL STORE.","📨 DALACELL STORE: aviso de prueba")}catch(_){}window.SEG=o;b.disabled=false;
+   if(!r){msg("⚠️ No se pudo mandar la prueba. Revise el internet.");return}
+   var t="📧 CORREO: "+(r.mail.ok?"✅ ":"❌ ")+r.mail.msg+"\n\n📱 WHATSAPP: "+(r.wa.ok===false?"❌ ":"")+r.wa.msg;
+   if(r.wa.url)t+="\n\nSe va a abrir la respuesta de CallMeBot: si dice «Message queued» el WhatsApp va en camino; si dice «APIKey is invalid» la clave está mala.";
+   msg((r.mail.ok?"✅":"⚠️")+" Prueba: correo "+(r.mail.ok?"enviado":"no enviado")+(r.wa.url?", WhatsApp pedido":", WhatsApp sin clave"));alert(t);
+   if(r.wa.url)try{window.open(r.wa.url,"_blank")}catch(_){}return}
   if(b.id==="sGuardar"){S.wa=wa();S.mail=$("sMail").value.trim();S.cmb=$("sCmb").value.trim();
    if(!S.wa||!S.mail){msg("Ponga el WhatsApp y el correo del dueño");return}if(!tok()){msg(SIN_GH);return}
    if(!(await pedirClave("Para guardar la seguridad escriba su clave de dueño.")))return;S.act=new Date().toISOString();b.disabled=true;msg("Guardando…");
