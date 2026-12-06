@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="66";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="67";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1342,10 +1342,10 @@ $("gQ").addEventListener("input",gTabla);
 setTimeout(gAvisoGlobal,800);
 // ===== 🛡️ Seguridad: clave del dueño al guardar, subadministradores y autorizaciones =====
 const QUIEN=()=>window.SUB?`${window.SUB.n} (subadministrador)`:"Bryan (dueño)";
-const claveVig=()=>{try{return +sessionStorage.getItem("dalacell-clave-ok-hasta")>Date.now()}catch(_){return false}};
+const claveVig=()=>{try{return (function(){try{return +localStorage.getItem("dalacell-dueno-hasta")>Date.now()}catch(_){return false}})()||+sessionStorage.getItem("dalacell-clave-ok-hasta")>Date.now()}catch(_){return false}};
 function pedirClave(txt){if(claveVig()&&!window.SUB)return Promise.resolve(true);return new Promise(res=>{$("ckR").checked=false;$("ckX").textContent=txt||"Para guardar escriba su clave.";$("ckE").hidden=true;$("ckP").value="";$("ckM").hidden=$("ckBg").hidden=false;setTimeout(()=>$("ckP").focus(),50);
   const fin=v=>{$("ckM").hidden=$("ckBg").hidden=true;$("ckM").onsubmit=$("ckNo").onclick=null;res(v)};
-  $("ckNo").onclick=()=>fin(false);$("ckM").onsubmit=async e=>{e.preventDefault();if(await window.__claveOk($("ckP").value)){if($("ckR").checked)try{sessionStorage.setItem("dalacell-clave-ok-hasta",String(Date.now()+10*60000))}catch(_){}fin(true)}else{$("ckE").textContent="Clave incorrecta.";$("ckE").hidden=false;$("ckP").value=""}}})}
+  $("ckNo").onclick=()=>fin(false);$("ckM").onsubmit=async e=>{e.preventDefault();if(await window.__claveOk($("ckP").value)){if(!window.SUB)try{localStorage.setItem("dalacell-dueno-hasta",String(Date.now()+30*864e5))}catch(_){}if($("ckR").checked)try{sessionStorage.setItem("dalacell-clave-ok-hasta",String(Date.now()+10*60000))}catch(_){}fin(true)}else{$("ckE").textContent="Clave incorrecta.";$("ckE").hidden=false;$("ckP").value=""}}})}
 function baseCat(){const B=window.BORRADOR;return(B&&Date.parse(B.act)>Date.parse(window.PRODUCTOS_ACT||0)?B.C:(window.CATALOGO_TODO||window.CATALOGO||[]))}
 function diffResumen(){const A=new Map(),N=new Map();baseCat().forEach(c=>(c.items||[]).forEach(i=>A.set(i.id,{...i,cat:c.cat})));C.forEach(c=>c.items.forEach(i=>N.set(i.id,{...i,cat:c.cat})));
   const nu=[],bo=[],mo=[];N.forEach((i,id)=>{const a=A.get(id);if(!a)nu.push(i.n||"(sin nombre)");else if(a.n!==i.n||+a.p!==+i.p||a.d!==i.d||a.img!==i.img||a.cat!==i.cat)mo.push((a.n!==i.n?`${a.n} → ${i.n}`:i.n)+(+a.p!==+i.p?` (₡${a.p||0} → ₡${i.p||0})`:"")+(a.cat!==i.cat?` [${a.cat} → ${i.cat}]`:""))});
@@ -1369,7 +1369,7 @@ async function usarAutorizacion(code){try{const r=await SEGU.abrirAprobacion(cod
   catch(e){if($("soE")){$("soE").textContent=e.message||"No sirvió la autorización.";$("soE").hidden=false}else toast(e.message||"No sirvió la autorización.")}}
 window.addEventListener("hashchange",()=>{if(/#ok=/.test(location.hash))okDesdeHash()});
 // ---- 🔑 Ventas, gastos y proveedores: cualquier cambio pide la clave del dueño ----
-(function(){const K=new Set([AK,GK,PK2]),orig=Storage.prototype.setItem,pend=new Map();let ult=0,abierto=false;
+(function(){const K=new Set([AK,GK,PK2]),orig=Storage.prototype.setItem;window.__lsOrig=orig;const _x=0,pend=new Map();let ult=0,abierto=false;
   ["pointerdown","keydown"].forEach(t=>addEventListener(t,e=>{if(e.isTrusted)ult=Date.now()},true));
   Storage.prototype.setItem=function(k,v){if(this!==localStorage||!K.has(k)||window.SUB||!window.__claveOk||claveVig()||Date.now()-ult>15000||localStorage.getItem(k)===v)return orig.call(this,k,v);
     pend.set(k,v);if(abierto)return;abierto=true;
@@ -1473,7 +1473,7 @@ renderStore();renderList();renderEditor();
       set(sessionStorage,"dalacell-clientes-llave",JSON.stringify({s:C.maestro.sal,k:btoa(b)}));
     }catch(e){}
   }
-  $("logout").onclick=()=>{try{sessionStorage.removeItem(SK);sessionStorage.removeItem("dalacell-clientes-llave");localStorage.removeItem("dalacell-recordar")}catch(e){}location.href="entrar.html"};
+  $("logout").onclick=()=>{try{sessionStorage.removeItem(SK);sessionStorage.removeItem("dalacell-clientes-llave");localStorage.removeItem("dalacell-recordar");localStorage.removeItem("dalacell-dueno-hasta")}catch(e){}location.href="entrar.html"};
   if(document.body.classList.contains("locked"))setTimeout(()=>$("gPass").focus(),50);
 })();
 </script>
@@ -1583,5 +1583,6 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
 <script src="atras.js" defer></script><script src="chat-flotante.js?v=2" defer></script>
 <script src="icono-vivo.js" defer></script>
 <script src="cli-avisos.js?v=4" defer></script>
+<script src="nube-dueno.js?v=1"></script>
 </body>
 </html>

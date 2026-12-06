@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="131";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="132";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1027,12 +1027,12 @@ const compartidas=c=>DB.clientes.filter(x=>norm(x.code)===norm(c.code)).length;
 const totals=c=>{const t=(c.compras||[]).reduce((a,x)=>a+(+x.c||1)*(+x.p||0),0),p=(c.abonos||[]).reduce((a,x)=>a+(+x.m||0),0);return{t,p,s:t-p}};
 // ---- 🔑 Cualquier cambio pide la clave del dueño (con opción de no volver a pedirla por 10 minutos) ----
 let gSnap=null,ultAccion=0,ckAbierto=null;["pointerdown","keydown"].forEach(t=>addEventListener(t,e=>{if(e.isTrusted)ultAccion=Date.now()},true));
-const claveVig=()=>{try{return +sessionStorage.getItem("dalacell-clave-ok-hasta")>Date.now()}catch(_){return false}};
+const claveVig=()=>{try{return (function(){try{return +localStorage.getItem("dalacell-dueno-hasta")>Date.now()}catch(_){return false}})()||+sessionStorage.getItem("dalacell-clave-ok-hasta")>Date.now()}catch(_){return false}};
 function pedirClaveCambio(){if(ckAbierto)return ckAbierto;ckAbierto=new Promise(res=>{const d=document.createElement("div");d.style.cssText="position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:99998;display:grid;place-items:center;padding:16px";
   d.innerHTML='<form style="background:#fff;color:#141A24;border-radius:18px;padding:20px;width:min(400px,100%);font:400 16px system-ui"><h3 style="margin:0 0 6px">🔑 Clave del dueño</h3><p style="margin:0 0 10px;color:#4B5563">Para guardar este cambio escriba su clave.</p><input type="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #DDE3EA;border-radius:12px;font-size:1rem"><label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.9rem;color:#4B5563"><input type="checkbox" class="rec"> No volver a pedirla por 10 minutos</label><p class="e" style="color:#C2361F;font-weight:700;margin:8px 0 0" hidden>Clave incorrecta.</p><div style="display:flex;gap:8px;margin-top:12px"><button type="button" style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:700;cursor:pointer">Cancelar cambio</button><button style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;background:#7C3AED;color:#fff;cursor:pointer">Guardar</button></div></form>';
   document.body.appendChild(d);const f=d.querySelector("form"),i=d.querySelector("input[type=password]");setTimeout(()=>i.focus(),50);
   const fin=v=>{d.remove();ckAbierto=null;res(v)};d.querySelector("button[type=button]").onclick=()=>fin(false);
-  f.onsubmit=async e=>{e.preventDefault();if(await hashPw(i.value)===stored){if(d.querySelector(".rec").checked)try{sessionStorage.setItem("dalacell-clave-ok-hasta",String(Date.now()+10*60000))}catch(_){}fin(true)}else{i.value="";d.querySelector(".e").hidden=false}}});return ckAbierto}
+  f.onsubmit=async e=>{e.preventDefault();if(await hashPw(i.value)===stored){try{localStorage.setItem("dalacell-dueno-hasta",String(Date.now()+30*864e5))}catch(_){}if(d.querySelector(".rec").checked)try{sessionStorage.setItem("dalacell-clave-ok-hasta",String(Date.now()+10*60000))}catch(_){}fin(true)}else{i.value="";d.querySelector(".e").hidden=false}}});return ckAbierto}
 const nLock=(id,on)=>{const i=$(id);if(!i)return;i.readOnly=!!on;i.classList.toggle("nlock",!!on)};
 // ---- 🔑 Desbloquear un nombre bloqueado con la clave del dueño ----
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-unlock]");if(!b)return;e.preventDefault();const i=$(b.dataset.unlock);if(!i||!i.readOnly)return;
@@ -3316,7 +3316,7 @@ $("gForm").onsubmit=async e=>{
   }catch(err){er("La contraseña es correcta, pero los clientes se guardaron con una contraseña anterior. Escribe la contraseña vieja.");}
   finally{$("gBtn").disabled=false;$("gBtn").textContent="Entrar"}
 };
-$("logout").onclick=()=>{try{sessionStorage.removeItem(SKEY);sessionStorage.removeItem("dalacell-admin-abierto");localStorage.removeItem("dalacell-recordar")}catch(e){}location.href="entrar.html"};
+$("logout").onclick=()=>{try{sessionStorage.removeItem(SKEY);sessionStorage.removeItem("dalacell-admin-abierto");localStorage.removeItem("dalacell-recordar");localStorage.removeItem("dalacell-dueno-hasta")}catch(e){}location.href="entrar.html"};
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 // Si ya entró en esta pestaña, no volver a pedir la contraseña
 (async()=>{try{const rr=JSON.parse(sget(localStorage,"dalacell-recordar")||"null");if(rr&&rr.h===stored&&!sget(sessionStorage,SKEY)){sset(sessionStorage,SKEY,JSON.stringify({s:rr.s,k:rr.k}));sset(sessionStorage,"dalacell-admin-abierto",rr.h)}}catch(_){}
@@ -3702,7 +3702,7 @@ window.COLAB=(()=>{
       /* vale la clave con la que entró ahora (aunque la haya cambiado y falte publicar), la publicada o la del borrador */
       var oks=[];try{if(typeof stored!=="undefined"&&stored)oks.push(stored)}catch(_){}if(window.CLIENTES&&CLIENTES.clave)oks.push(CLIENTES.clave);try{var dr=typeof readDraft==="function"&&readDraft();if(dr&&dr.clave)oks.push(dr.clave)}catch(_){}if(!oks.length)oks.push("5fb146a27e808f6fdc6c6d9d5cf36af381782740508dfef603bfc910565cc527");
       if(oks.indexOf(h)>=0){d.remove();res(true)}else{i.value="";d.querySelector(".e").hidden=false}}})}
-  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#publish");if(!b||pasa)return;try{if(+sessionStorage.getItem("dalacell-clave-ok-hasta")>Date.now())return}catch(_){}e.preventDefault();e.stopImmediatePropagation();
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#publish");if(!b||pasa)return;try{if((function(){try{return +localStorage.getItem("dalacell-dueno-hasta")>Date.now()}catch(_){return false}})()||+sessionStorage.getItem("dalacell-clave-ok-hasta")>Date.now())return}catch(_){}e.preventDefault();e.stopImmediatePropagation();
     pedir().then(function(ok){if(!ok)return;pasa=true;try{b.click()}finally{pasa=false}try{window.SEGU&&SEGU.avisar("💾 Bryan (dueño) guardó cambios de clientes, cobros o préstamos.","💾 DALACELL STORE: clientes guardados")}catch(_){}})},true)})();</script>
 <script>/* Atajos desde el Panel: #contrasena, #rescate, #colaboradores, #respaldo */
 (function(){function esperar(f,go,n){n=n||0;if(f())return go();if(n>80)return;setTimeout(function(){esperar(f,go,n+1)},250)}
@@ -3941,6 +3941,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
   (function esperar(n){if(listo()){cargar();setTimeout(function(){window.__subSync()},4000);setInterval(function(){if(!document.hidden)cargar()},90000);return}if(n<120)setTimeout(function(){esperar(n+1)},500)})(0);
   addEventListener("hashchange",function(){if(location.hash==="#cobros")cargar()});
 })();</script>
+<script src="nube-dueno.js?v=1"></script>
 </body>
 </html>
 

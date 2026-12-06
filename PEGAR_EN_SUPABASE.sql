@@ -239,3 +239,14 @@ language sql security definer set search_path = public as $$
 $$;
 revoke all on function public.chat_visto(bigint[]) from public;
 grant execute on function public.chat_visto(bigint[]) to authenticated;
+
+-- 8) NUBE DEL DUEÑO (lo mismo que NUBE_DUENO.sql)
+create table if not exists public.nube_dueno (
+  clave text primary key,
+  valor text,
+  act timestamptz default now()
+);
+alter table public.nube_dueno enable row level security;
+drop policy if exists "solo el dueño" on public.nube_dueno;
+create policy "solo el dueño" on public.nube_dueno for all using ((auth.jwt() ->> 'email') = 'brianyzaack@gmail.com') with check ((auth.jwt() ->> 'email') = 'brianyzaack@gmail.com');
+grant select, insert, update, delete on public.nube_dueno to authenticated;
