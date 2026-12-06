@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="130";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="131";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -722,6 +722,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
 
   <div class="wrap pagos" id="cobros" hidden>
     <div class="ctop"><h2 class="ptit">Cobros y saldos</h2><button class="btn xl" id="cXls">⬇ Descargar en Excel</button></div>
+    <div class="panel" id="subAbBox" hidden></div>
     <div class="pchips cmodo" id="cModo" role="group" aria-label="Qué cobros ver"><button data-m="tienda" aria-pressed="true">🏪 Cuentas de la tienda</button><button data-m="prest" aria-pressed="false">💵 Préstamos</button></div>
     <div class="panel raros" id="rarosBox" hidden></div>
     <div id="cPrest" hidden>
@@ -1020,7 +1021,7 @@ async function clientKey(code,sal){
 
 // --- Estado
 let MK=null, MSAL=null, DB=null, cur=null, dirty=false;
-window.__acDB=()=>DB;window.__acH={"esc":(...a)=>esc(...a),"today":(...a)=>today(...a),"money":(...a)=>money(...a),"fdate":(...a)=>fdate(...a),"fPVs":(...a)=>fPVs(...a),"saveDraft":(...a)=>saveDraft(...a),"guardarNube":(...a)=>guardarNube(...a),"renderList":(...a)=>renderList(...a),"renderEditor":(...a)=>renderEditor(...a),"toast":(...a)=>toast(...a),"$":(...a)=>$(...a),getDirty:()=>dirty,setCur:c=>{cur=c}};window.__acVista=()=>vista();window.__acNuevoCli=(n,tel)=>{const c={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n:UP(n||"CLIENTE"),nc:String(n||"").trim(),tel:String(tel||"").replace(/\D/g,"").slice(-8),code:newCode(),nota:"",compras:[],abonos:[],creado:today()};DB.clientes.push(c);saveDraft();try{renderList()}catch(_){}return c};
+window.__acDB=()=>DB;window.__acH={"info":c=>cuentaInfo(c),"fpDe":a=>fpDe(a),"esc":(...a)=>esc(...a),"today":(...a)=>today(...a),"money":(...a)=>money(...a),"fdate":(...a)=>fdate(...a),"fPVs":(...a)=>fPVs(...a),"saveDraft":(...a)=>saveDraft(...a),"guardarNube":(...a)=>guardarNube(...a),"renderList":(...a)=>renderList(...a),"renderEditor":(...a)=>renderEditor(...a),"toast":(...a)=>toast(...a),"$":(...a)=>$(...a),getDirty:()=>dirty,setCur:c=>{cur=c}};window.__acVista=()=>vista();window.__acNuevoCli=(n,tel)=>{const c={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n:UP(n||"CLIENTE"),nc:String(n||"").trim(),tel:String(tel||"").replace(/\D/g,"").slice(-8),code:newCode(),nota:"",compras:[],abonos:[],creado:today()};DB.clientes.push(c);saveDraft();try{renderList()}catch(_){}return c};
 // DB = {sal, clientes:[{id,n (solo dueño),nc (lo ve el cliente),ref (solo dueño),tel,code,nota,compras:[{f,d,c,p,ni}],abonos:[{f,m,d,ni}],creado}]}  ni = nota solo para el dueño
 const compartidas=c=>DB.clientes.filter(x=>norm(x.code)===norm(c.code)).length;
 const totals=c=>{const t=(c.compras||[]).reduce((a,x)=>a+(+x.c||1)*(+x.p||0),0),p=(c.abonos||[]).reduce((a,x)=>a+(+x.m||0),0);return{t,p,s:t-p}};
@@ -2598,7 +2599,7 @@ async function guardarNube(manual){
   try{setStatus("Guardando en la tienda · revisando cambios de otros aparatos…");await traerCambiosDeOtros();const snap2=JSON.stringify(DB);
     const r=await armarClientes(m=>setStatus("Guardando en la tienda · "+m));await GHPUB.put("clientes.js",r.text,`Guardado desde el administrador (${DB.clientes.length} cuentas, ${(DB.prest&&DB.prest.lista||[]).length} préstamos)`);
     sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d:r.maestro.d,t:Date.parse(r.act),pub:r.act,clave:stored}));
-    gLastDB=snap2;gBase=snap2;window.__datAct=r.act;dirty=JSON.stringify(DB)!==snap2;setStatus("✓ Guardado en la tienda "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"}));histGuardar("guardado",true);
+    gLastDB=snap2;gBase=snap2;window.__datAct=r.act;dirty=JSON.stringify(DB)!==snap2;setStatus("✓ Guardado en la tienda "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"}));histGuardar("guardado",true);try{window.__subSync&&__subSync()}catch(_){}
     if(manual){toast("💾 Guardado. En 1 o 2 minutos se ve en la tienda.");autoCompu()}}
   catch(e){dirty=true;setStatus("⚠ No se guardó · toca 💾 Guardar");toast(e.txt||"No se pudo guardar. Revisa tu internet.")}
   finally{gCorriendo=false;b.disabled=false;ghLbl();if(gOtraVez){gOtraVez=false;programarGuardado()}}}
@@ -3908,6 +3909,38 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
 })();
 </script>
 <script src="cli-avisos.js?v=4" defer></script>
+<script>/* © Bryan Hernández Chaves. Subadministradores en la nube: sube el resumen de saldos y aplica los abonos que ellos anotan */
+(function(){
+  var esc=function(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var din=function(n){return"₡"+Math.round(+n||0).toLocaleString("es-CR")};
+  function ses(){var S=window.SUPA||{};if(!S.url)return null;var ref=(/https:\/\/([^.]+)\./.exec(S.url)||[])[1];try{var x=JSON.parse(localStorage.getItem("sb-"+ref+"-auth-token")||"null");if(x&&x.access_token&&(!x.expires_at||x.expires_at*1000>Date.now())){var em=String((x.user||{}).email||"").toLowerCase();if(em!==String(S.admin||"brianyzaack@gmail.com").toLowerCase())return null;return{S:S,t:x.access_token}}}catch(_){}return null}
+  async function api(s,path,opt){opt=opt||{};var r=await fetch(s.S.url+path,Object.assign({},opt,{headers:Object.assign({apikey:s.S.key,Authorization:"Bearer "+s.t,"Content-Type":"application/json"},opt.headers||{})}));if(!r.ok)throw new Error((await r.text())||r.status);return r.status===204||r.status===201&&!/json/.test(r.headers.get("content-type")||"")?null:r.json().catch(function(){return null})}
+  function hayNube(){var subs=(window.SEG&&SEG.subs)||[];return subs.some(function(x){return x.co&&!x.off&&(x.p||[]).some(function(k){return k==="ver"||k==="cobros"})})}
+  /* 1) Resumen de saldos para los subadministradores (nombre visible, teléfono, vendido, abonado, saldo) */
+  var corriendo=false;
+  window.__subSync=async function(){if(corriendo||!hayNube())return;var s=ses();if(!s)return;var DB=window.__acDB&&__acDB(),H=window.__acH;if(!DB||!H||!H.info)return;corriendo=true;
+    try{var L=(DB.clientes||[]).map(function(c){var i=H.info(c);return{id:c.id,nombre:String(c.nc||"").trim()||String(c.n||"").trim(),tel:String(c.tel||""),total:Math.round(i.t.t),abonado:Math.round(i.t.p),saldo:Math.round(i.t.s),ultimo:i.u?i.u.f:"",estado:i.e}});
+      await api(s,"/rest/v1/rpc/resumen_reemplazar",{method:"POST",body:JSON.stringify({p:L})})}catch(e){console.warn("resumen subadmins",e)}finally{corriendo=false}};
+  /* 2) Abonos anotados por subadministradores */
+  var box=document.getElementById("subAbBox");if(!box)return;var LST=[];
+  async function cargar(){var s=ses();if(!s){box.hidden=true;return}
+    try{LST=await api(s,"/rest/v1/abonos_sub?estado=eq.pendiente&order=id.asc")||[]}catch(e){box.hidden=true;return}pintar()}
+  function pintar(){if(!LST.length){box.hidden=true;return}box.hidden=false;var DB=__acDB();
+    box.innerHTML='<h3 style="margin:0 0 6px">💵 Abonos anotados por subadministradores ('+LST.length+')</h3><p class="muted" style="margin:0 0 10px">Revise y toque <b>✅ Aplicar</b> para sumarlo a la cuenta (después toque 💾 Guardar).</p>'+
+      LST.map(function(a){var c=(DB.clientes||[]).find(function(x){return x.id===a.cliente_id});return'<div data-sab="'+a.id+'" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid #e5e7eb"><div style="flex:1;min-width:200px"><b>'+esc(c?c.n:(a.cliente||"Cliente borrado"))+'</b> · <b>'+din(a.monto)+'</b> · '+esc(a.forma)+'<br><small class="muted">'+esc(a.fecha)+' · anotó '+esc(a.por_nombre||a.por)+(a.nota?' · '+esc(a.nota):'')+'</small></div>'+(c?'<button type="button" class="btn ok small" data-sabok>✅ Aplicar</button>':'')+'<button type="button" class="btn ghost small" data-sabno>✖ Rechazar</button></div>'}).join("")}
+  async function marcar(id,est){var s=ses();if(!s)throw new Error("sesión");await api(s,"/rest/v1/abonos_sub?id=eq."+id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({estado:est})})}
+  box.addEventListener("click",async function(e){var b=e.target.closest("[data-sabok],[data-sabno]");if(!b)return;var row=b.closest("[data-sab]"),id=+row.dataset.sab,a=LST.find(function(x){return x.id===id});if(!a)return;var H=__acH,DB=__acDB();
+    if(b.hasAttribute("data-sabno")){if(!confirm("¿Rechazar este abono de "+din(a.monto)+"?"))return;try{await marcar(id,"rechazado")}catch(_){H.toast("No se pudo. Revise el internet.");return}LST=LST.filter(function(x){return x.id!==id});pintar();H.toast("Abono rechazado");return}
+    var c=(DB.clientes||[]).find(function(x){return x.id===a.cliente_id});if(!c)return;b.disabled=true;
+    try{await marcar(id,"aplicado")}catch(_){b.disabled=false;H.toast("No se pudo. Revise el internet.");return}
+    var fp=a.forma==="SINPE"?"sinpe":a.forma==="Efectivo"?"efectivo":"";
+    (c.abonos=c.abonos||[]).push({f:a.fecha,m:+a.monto,d:"",ni:"Anotado por "+(a.por_nombre||a.por)+(a.forma==="Transferencia"?" · Transferencia":"")+(a.nota?" · "+a.nota:""),fp:fp});c.abonos.sort(function(q,r){return String(q.f).localeCompare(String(r.f))});
+    LST=LST.filter(function(x){return x.id!==id});pintar();try{H.saveDraft();H.renderList();H.renderEditor()}catch(_){}try{window.__acVista&&__acVista()}catch(_){}
+    H.toast("Abono de "+din(a.monto)+" aplicado a "+c.n+" · toque 💾 Guardar")});
+  function listo(){try{return!!(window.__acDB&&__acDB()&&__acDB().clientes)}catch(_){return false}}
+  (function esperar(n){if(listo()){cargar();setTimeout(function(){window.__subSync()},4000);setInterval(function(){if(!document.hidden)cargar()},90000);return}if(n<120)setTimeout(function(){esperar(n+1)},500)})(0);
+  addEventListener("hashchange",function(){if(location.hash==="#cobros")cargar()});
+})();</script>
 </body>
 </html>
 
