@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="115";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="116";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2829,21 +2829,42 @@ async function pdDesdeChat(){let t="";try{t=sessionStorage.getItem("dalacell-men
   let a=null;try{a=JSON.parse(decodeURIComponent(escape(atob(t))))}catch(_){}if(!a||!Array.isArray(a.items)||!a.items.length)return;
   const cat={};(window.CATALOGO_TODO||window.CATALOGO||[]).forEach(c=>(c.items||[]).forEach(i=>{cat[i.id]=i}));const pv=(DB.prodProv||{});
   const L=a.items.map(x=>{const i=cat[x.id]||{},q=Math.max(1,+x.q||1);return{n:x.n||i.n||"Producto",q,p:+i.p||0,img:i.img||"",prov:(pv[x.id]&&pv[x.id].pv)||""}});
-  pdAbrir(null);
-  if(a.texto){$("pdMsg").value=a.texto;$("pdMsg").oninput()}
-  $("pdN").value=a.cli||$("pdN").value;if(a.tel)$("pdT").value=a.tel;
-  $("pdD").value=L.map(x=>`${x.q} × ${x.n}${x.prov?" · Proveedor: "+x.prov:""}`).join("\n")+(a.nota?"\nNota: "+a.nota:"");
-  const tot=L.reduce((s2,x)=>s2+x.q*x.p,0);if(tot)$("pdMonto").value=tot;
-  const imgs=L.filter(x=>x.img).slice(0,4);
+  /* Foto del pedido: las fotos de los productos juntas, con la cantidad */
+  let foto="";const imgs=L.filter(x=>x.img).slice(0,4);
   if(imgs.length)try{const ims=await Promise.all(imgs.map(x=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=x.img})));
     const S=640,n=ims.length,cols=n===1?1:2,rows=Math.ceil(n/cols),cw=S/cols,ch=n===1?S*ims[0].naturalHeight/ims[0].naturalWidth:S/2,cv=document.createElement("canvas");cv.width=S;cv.height=Math.round(ch*rows);
     const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);
     ims.forEach((im,k)=>{const x0=(k%cols)*cw,y0=Math.floor(k/cols)*ch,sc=Math.min(cw/im.naturalWidth,ch/im.naturalHeight),w=im.naturalWidth*sc,h=im.naturalHeight*sc;cx.drawImage(im,x0+(cw-w)/2,y0+(ch-h)/2,w,h);
       const q=imgs[k].q;if(q>1){cx.fillStyle="#7c3aed";cx.beginPath();cx.arc(x0+28,y0+28,22,0,7);cx.fill();cx.fillStyle="#fff";cx.font="bold 20px sans-serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(q+"×",x0+28,y0+29)}});
-    pdFoto=cv.toDataURL("image/jpeg",.78);$("pdImg").src=pdFoto;$("pdImg").hidden=false;$("pdFotoDel").hidden=false}catch(_){}
-  $("pdTitle").textContent="🛵 Enviar pedido al mensajero";
-  toast("Escoja el 🛵 mensajero y toque Guardar pedido: le llega con la foto, el proveedor y las cantidades.");
-  setTimeout(()=>{try{$("pdMen").focus()}catch(_){}},200)}
+    foto=cv.toDataURL("image/jpeg",.78)}catch(_){}
+  const tot=L.reduce((s2,x)=>s2+x.q*x.p,0);
+  const tel=a.tel||((/whatsapp\s*:\s*([+\d][\d \-]{6,})/i.exec(a.texto||"")||[])[1]||"").trim();
+  const dir=((/direcci[oó]n\s*:\s*(.+)/i.exec(a.texto||"")||[])[1]||"").trim();
+  const msg=L.map(x=>`${x.q} × ${x.n}${x.prov?" · Proveedor: "+x.prov:""}`).join("\n")+(a.nota?"\nNota: "+a.nota:"");
+  const mm=coLista().filter(c=>c.men),mo=coLista().filter(c=>!c.men),op=c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`;
+  let d=$("menQ");if(!d){d=document.createElement("div");d.id="menQ";document.body.appendChild(d)}
+  d.style.cssText="position:fixed;inset:0;z-index:9500;background:#0009;display:grid;place-items:center;padding:12px";
+  d.innerHTML=`<div style="width:min(520px,100%);max-height:94vh;overflow:auto;background:var(--card,#fff);color:inherit;border-radius:18px;padding:16px;box-shadow:0 20px 60px -20px #000c">
+    <h2 style="margin:0 0 4px">🛵 Enviar al mensajero</h2><p class="muted" style="margin:0 0 10px">Cliente: <b>${esc(a.cli||"Cliente")}</b>${tel?" · 📱 "+esc(tel):""}</p>
+    ${foto?`<img src="${foto}" alt="Foto del pedido" style="width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#fff">`:""}
+    <label style="display:block;margin-top:10px;font-weight:800">Mensajero<select id="mqM" style="width:100%;min-height:44px;margin-top:4px">${mm.length?`<optgroup label="🛵 Mensajeros">${mm.map(op).join("")}</optgroup>`:""}${mo.length?`<optgroup label="👥 Colaboradores">${mo.map(op).join("")}</optgroup>`:""}${coLista().length?"":'<option value="">No hay mensajeros: agréguelos en Accesos</option>'}</select></label>
+    <label style="display:block;margin-top:10px;font-weight:800">Mensaje (lo puede editar)<textarea id="mqD" style="width:100%;min-height:120px;margin-top:4px">${esc(msg)}</textarea></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px"><label style="font-weight:800">Cobrar (₡)<input id="mqMo" type="number" min="0" inputmode="numeric" value="${tot||""}" style="width:100%;min-height:42px"></label><label style="font-weight:800">Dirección<input id="mqDi" value="${esc(dir)}" placeholder="Opcional" style="width:100%;min-height:42px"></label></div>
+    <p id="mqE" style="color:#c2410c;font-weight:700" hidden></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap"><button type="button" class="btn ghost" id="mqX">Cancelar</button><button type="button" class="btn main" id="mqOk">📤 Enviar al mensajero</button></div></div>`;
+  const volver=()=>{d.remove();if(a.conv)location.href="chat-clientes.html"};
+  $("mqX").onclick=volver;
+  $("mqOk").onclick=async()=>{const er=m=>{$("mqE").textContent=m;$("mqE").hidden=!m};er("");
+    const c=coLista().find(x=>x.id===$("mqM").value);if(!c)return er("Escoja el mensajero.");if(!coTok())return er("Primero conecte GitHub con 💾 Guardar (la llave de la tienda).");
+    const txt=$("mqD").value.trim();if(!txt)return er("Escriba el mensaje del pedido.");
+    const b=$("mqOk");b.disabled=true;b.textContent="Enviando…";
+    const hoy=isoD(new Date()),A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",r=rnd(3),num="P"+hoy.slice(2).replace(/-/g,"")+"-"+[...r].map(x=>A[x%31]).join("");
+    const p={id:"pd"+Date.now().toString(36),num,f:hoy,n:a.cli||"Cliente",tel,code:"",d:txt,foto,est:"pendiente",monto:Math.max(0,Math.round(+$("mqMo").value||0)),dir:$("mqDi").value.trim(),men:c.id};
+    DB.pedidos=[p,...(DB.pedidos||[])];saveDraft();
+    const ok=await pdEnviarLista(p,c);
+    if(!ok){b.disabled=false;b.textContent="📤 Enviar al mensajero";return er("No se pudo enviar. Revise el internet e intente otra vez.")}
+    try{await guardarNube(true)}catch(_){}
+    b.textContent="✅ Enviado";toast(`🛵 Ya le apareció a ${c.n} en sus Entregas (pedido ${num})`);setTimeout(volver,1200)}}
 (function esperaMen(k){if(DB&&DB.clientes){pdDesdeChat().catch(()=>{});return}if((k||0)<480)setTimeout(()=>esperaMen((k||0)+1),500)})();
 $("pdSave").onclick=()=>{
   const er=m=>{$("pdErr").textContent=m;$("pdErr").hidden=!m};er("");
