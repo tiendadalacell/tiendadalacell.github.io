@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 5/12/2026, 7:50:14 p. m.
+// Archivo generado por admin.html — 5/12/2026, 8:09:40 p. m.
 window.TIENDA = {
  "nombre": "DALACELL",
  "whatsapp": "50670477013",
@@ -11695,8 +11695,1396 @@ window.CATALOGO = [
     "img": "fotos/6204970446ae0aef.jpg"
    }
   ]
+ },
+ {
+  "cat": "Camisetas",
+  "items": [
+   {
+    "id": "picwzj1cftve",
+    "n": "Camiseta NYC tie-dye gris",
+    "d": "Tallas: M.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2c4c2c6eb2888443.jpg"
+   },
+   {
+    "id": "pick0z0u2scv",
+    "n": "Camiseta NYC tie-dye amarilla",
+    "d": "Tallas: M, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ce9b13c48332b5a8.jpg"
+   },
+   {
+    "id": "picme85lc019",
+    "n": "Camiseta NYC tie-dye celeste",
+    "d": "Tallas: M, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1ebe480a5b462258.jpg"
+   },
+   {
+    "id": "picvahdne3a0",
+    "n": "Camiseta NYC tie-dye blanca",
+    "d": "Tallas: S, M, L.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/06275d2db07bc727.jpg"
+   },
+   {
+    "id": "pichkbyfa8u0",
+    "n": "Camiseta NYC tie-dye negra",
+    "d": "Tallas: M, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/40bcefec8af01f48.jpg"
+   },
+   {
+    "id": "picih5hq84yf",
+    "n": "Camiseta calavera y cuervo, blanca",
+    "d": "Tallas: S, M, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/747f6b14f155a469.jpg"
+   },
+   {
+    "id": "pictoss4pu9r",
+    "n": "Camiseta calavera y cuervo, gris",
+    "d": "Tallas: M, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8f687eb0744c9832.jpg"
+   },
+   {
+    "id": "pic1mnak3f86",
+    "n": "Camiseta calavera y cuervo, negra",
+    "d": "Tallas: M, L.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/803341b813e9dff3.jpg"
+   },
+   {
+    "id": "picbnxp6mm9i",
+    "n": "Camiseta calavera y cuervo, verde olivo",
+    "d": "Tallas: M, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4a0907f30838ad4c.jpg"
+   },
+   {
+    "id": "piclektyj020",
+    "n": "Camiseta calavera y cuervo, café",
+    "d": "Tallas: S, M, L.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9d97fbb24cdf1f87.jpg"
+   },
+   {
+    "id": "pic5an9hlxzk",
+    "n": "Camiseta calavera y cuervo, turquesa",
+    "d": "Tallas: S, M, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5cf82e4a3528d44c.jpg"
+   },
+   {
+    "id": "picxb8qtj933",
+    "n": "Camiseta blanca con diseño bordado",
+    "d": "Hombre.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/514c3585a67395d7.jpg"
+   },
+   {
+    "id": "pica1laot7y3",
+    "n": "Camiseta blanca con cruces",
+    "d": "Tallas: M, L, S única, XL única.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ce42bde49127e6a2.jpg"
+   },
+   {
+    "id": "picoq6fhuzya",
+    "n": "Camiseta crema con cruces",
+    "d": "Tallas: S, M, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/de8f8fcdc780681d.jpg"
+   },
+   {
+    "id": "piclzlboaf6p",
+    "n": "Camiseta café claro con cruces",
+    "d": "Tallas: S, M, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/afd5d354e00fed68.jpg"
+   },
+   {
+    "id": "pic8j5t1l6pd",
+    "n": "Camiseta negra con cruces",
+    "d": "Tallas: S, M, L, XL única.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ecf61b89f0ed6234.jpg"
+   },
+   {
+    "id": "picjaxl3ascv",
+    "n": "Camiseta oversize Godspeed calavera, negra",
+    "d": "Tallas: L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/50b9345aa0ef1c9d.jpg"
+   },
+   {
+    "id": "pic6j0340wa9",
+    "n": "Camiseta oversize Godspeed piloto, negra",
+    "d": "Tallas: S, M, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/464ba829b231619d.jpg"
+   },
+   {
+    "id": "pichora21f95",
+    "n": "Camiseta oversize Godspeed carros, blanca",
+    "d": "Tallas: L única, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/20e069b0c8eb5247.jpg"
+   },
+   {
+    "id": "picx0y3vdqu4",
+    "n": "Camiseta oversize Godspeed esqueleto, negra",
+    "d": "Tallas: S, M, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8a0a092b45789190.jpg"
+   },
+   {
+    "id": "piciiwgyp1t6",
+    "n": "Camiseta oversize Godspeed letra G",
+    "d": "Negra: S única, L. Roja: S, M y L XL únicas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e04577fc4d7d0641.jpg"
+   },
+   {
+    "id": "picijmd57mgd",
+    "n": "Camiseta oversize Godspeed carros y llave, blanca",
+    "d": "Talla: XL única.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/89a30ac951432870.jpg"
+   },
+   {
+    "id": "pic20zsbcc37",
+    "n": "Camiseta oversize Godspeed esqueletos",
+    "d": "Café: S, M, L, XL. Negra: S, M, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/15973bf2bd56c9ef.jpg"
+   },
+   {
+    "id": "picqiqheel7i",
+    "n": "Camiseta oversize Godspeed carro rojo, negra",
+    "d": "Tallas: L única, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/03a49ff86e54551c.jpg"
+   },
+   {
+    "id": "pic114g07f0f",
+    "n": "Camiseta oversize Godspeed encapuchado, negra",
+    "d": "Tallas: S, M, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b16b3bc847949d32.jpg"
+   },
+   {
+    "id": "picrfktjwhk1",
+    "n": "Camiseta oversize Godspeed piloto rojo, negra",
+    "d": "Tallas: L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d1026cb5932c1410.jpg"
+   },
+   {
+    "id": "picivofrxokz",
+    "n": "Camiseta oversize Hellstar rosada, negra",
+    "d": "Tallas: M, XL única.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b522822cbf2d9c09.jpg"
+   },
+   {
+    "id": "piclxsgzcjh4",
+    "n": "Camiseta oversize Hellstar, blanca",
+    "d": "Tallas: S, L única, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2abed26115c6ea67.jpg"
+   },
+   {
+    "id": "pic3hzk65ioy",
+    "n": "Camiseta oversize Hellstar Path to Paradise, blanca",
+    "d": "Tallas: M, L única, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/61803243886102ee.jpg"
+   },
+   {
+    "id": "picrz0s6wzpl",
+    "n": "Camiseta oversize Hellstar, negra",
+    "d": "Tallas: L única, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fecd0c5ac901ba51.jpg"
+   },
+   {
+    "id": "pic0fn7k0l2m",
+    "n": "Camiseta oversize Mixed Emotion astronauta, negra",
+    "d": "Tallas: L y XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fe6a77aee4110d16.jpg"
+   },
+   {
+    "id": "picmk955g739",
+    "n": "Camiseta oversize Emotion ángeles",
+    "d": "Negra: S, L, XL. Blanca: S, M única, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/009ca30dd9a672e3.jpg"
+   },
+   {
+    "id": "piccdouzytal",
+    "n": "Camiseta oversize Mixed Emotion ángel, negra",
+    "d": "Tallas: L y XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7a6ce7edcd204fb8.jpg"
+   },
+   {
+    "id": "picrao3n8xfe",
+    "n": "Camiseta oversize Emotion ángeles, negra",
+    "d": "Talla: L única.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7e66e31d16daf97d.jpg"
+   },
+   {
+    "id": "picc370vctni",
+    "n": "Camiseta oversize Mixed Emotion ángel, blanca",
+    "d": "Talla: XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5b4f5e1ffa884c94.jpg"
+   },
+   {
+    "id": "pichyn6gdual",
+    "n": "Camiseta oversize Emotion ángel",
+    "d": "Negra: M, L, XL. Blanca: S, M, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/13465b7846cf9cfb.jpg"
+   },
+   {
+    "id": "picn7uzfetak",
+    "n": "Camiseta oversize Emotion ángel arquero, blanca",
+    "d": "Talla: XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a98d431f3eb09fdd.jpg"
+   },
+   {
+    "id": "picnckvcd49b",
+    "n": "Camiseta oversize Emotion ángeles, negra",
+    "d": "Tallas: S, L y XL únicas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/449b38027a79a846.jpg"
+   },
+   {
+    "id": "pic72heeyfmn",
+    "n": "Camiseta oversize Emotion estatua, negra",
+    "d": "Tallas: S, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1fea75e715f02d48.jpg"
+   },
+   {
+    "id": "picdfepp2vnt",
+    "n": "Camiseta oversize Life Emotion niños, negra",
+    "d": "Tallas: M única, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/16f4867b1ebb8815.jpg"
+   },
+   {
+    "id": "pictya9n9gut",
+    "n": "Camiseta oversize Mixed Emotion, blanca",
+    "d": "Talla: L única.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/59bdd446504fdebe.jpg"
+   },
+   {
+    "id": "pica3eimovty",
+    "n": "Camiseta oversize Life Emotion guerrero, negra",
+    "d": "Tallas: S, M, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a96f4783823ec1c0.jpg"
+   },
+   {
+    "id": "picvtzq5iq23",
+    "n": "Camiseta oversize Emotion bebé",
+    "d": "Verde: S, M, L, XL. Negra: M, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2dbead1d923a478e.jpg"
+   },
+   {
+    "id": "picfc96gw67s",
+    "n": "Camiseta oversize Life Emotion bebé, negra",
+    "d": "Tallas: S y XL únicas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fa57685c5752cd8f.jpg"
+   },
+   {
+    "id": "pic4uul49vah",
+    "n": "Camiseta oversize Emotion espacio, negra",
+    "d": "Talla: XL única.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/20e39a955818b4a8.jpg"
+   },
+   {
+    "id": "picblr5pww01",
+    "n": "Camiseta oversize Life Emotion ángel",
+    "d": "Negra: M única. Blanca: S, L, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e714279895112094.jpg"
+   }
+  ]
+ },
+ {
+  "cat": "Conjuntos",
+  "items": [
+   {
+    "id": "picg8mjujqv6",
+    "n": "Conjunto camiseta y jogger con franjas",
+    "d": "Blanco: M y L únicas, XL, 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/72b651ca44ec7978.jpg"
+   },
+   {
+    "id": "pic83l7wmvq2",
+    "n": "Conjunto camiseta y jogger letra C",
+    "d": "Blanco: M, L, XL, 2XL. Negro: M, L, XL, 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/49c6a7d747da5597.jpg"
+   },
+   {
+    "id": "picbgob7sh7r",
+    "n": "Conjunto camiseta y pantaloneta con placa",
+    "d": "Blanco: M, L, XL, 2XL. Negro: M, L, XL, 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cb8103b607bee5e6.jpg"
+   },
+   {
+    "id": "picxfhmzmz7i",
+    "n": "Conjunto camiseta y pantaloneta con rombos",
+    "d": "Negra: M, L, XL, 2XL. Blanca: M, L, XL, 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3f2687073f1beaff.jpg"
+   },
+   {
+    "id": "pic93hsbn4fs",
+    "n": "Conjunto camisa y pantaloneta cargo",
+    "d": "Negro, café y blanco: M, L, XL, 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e098ff5d1eb4d55e.jpg"
+   },
+   {
+    "id": "pic0wslrpvy9",
+    "n": "Conjunto camiseta y pantaloneta con franjas crema, negro",
+    "d": "Tallas: XL, 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b5f1570a4df3b361.jpg"
+   },
+   {
+    "id": "picx9w7v6eu5",
+    "n": "Conjunto camiseta y pantaloneta Off-W",
+    "d": "Blanco: M, L, XL, 2XL. Negro: M, L, XL, 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/dc6202ef20bea413.jpg"
+   },
+   {
+    "id": "picxl0m7pfu6",
+    "n": "Conjunto camiseta y pantaloneta franja verde",
+    "d": "Blanca: M, L, XL, 2XL. Negro: M, L, XL, 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c9fafeebf7232e2a.jpg"
+   },
+   {
+    "id": "picm1uufzj6l",
+    "n": "Conjunto camiseta y pantaloneta con letrero",
+    "d": "Negro: M, L, XL, 2XL. Blanco: M, L, XL, 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1e7f1bf190a9a55b.jpg"
+   },
+   {
+    "id": "pic4g83md7aw",
+    "n": "Conjunto camiseta y pantaloneta con placa al frente",
+    "d": "Negro, café y blanco: M, L, XL, 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0ca23a046b81c907.jpg"
+   },
+   {
+    "id": "pic3jha0uqui",
+    "n": "Conjunto camiseta blanca con bolsillo y pantaloneta",
+    "d": "Hombre.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c370cb7352067925.jpg"
+   }
+  ]
+ },
+ {
+  "cat": "Ropa deportiva",
+  "items": [
+   {
+    "id": "pic7qai0afea",
+    "n": "Conjunto deportivo rojo y negro",
+    "d": "Tallas: M, L, XL, 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/94efce341cacfa4c.jpg"
+   },
+   {
+    "id": "pic5h35opedu",
+    "n": "Conjunto deportivo beige con línea reflectiva",
+    "d": "Hombre.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/706be815daca0b6f.jpg"
+   },
+   {
+    "id": "picbdg0wvjyo",
+    "n": "Conjunto deportivo negro con línea reflectiva",
+    "d": "Hombre.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5e2d992622ebcbf3.jpg"
+   }
+  ]
+ },
+ {
+  "cat": "Pantalonetas",
+  "items": [
+   {
+    "id": "piczytp8phtu",
+    "n": "Pantaloneta jeans azul rota",
+    "d": "Tallas: 30, 32, 34, 36, 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5037f0609773583d.jpg"
+   },
+   {
+    "id": "pic893ie6zpo",
+    "n": "Pantaloneta jeans gris oscuro",
+    "d": "Hombre.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/065e2c73e5248c41.jpg"
+   },
+   {
+    "id": "pictrd3ee52d",
+    "n": "Pantaloneta jeans azul con estampado",
+    "d": "Tallas: 30, 32, 34, 36, 38, 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/da6a0aaa5332cefe.jpg"
+   },
+   {
+    "id": "picn4uakw726",
+    "n": "Pantaloneta jeans gris rota",
+    "d": "Tallas: 32, 34, 36.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/196978fe88e04da1.jpg"
+   },
+   {
+    "id": "picl6z6b0lyu",
+    "n": "Pantaloneta jeans negra desgastada",
+    "d": "Tallas: 34, 36 única, 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d1ce8ffb3328d0d6.jpg"
+   },
+   {
+    "id": "picauy0h7dgn",
+    "n": "Pantaloneta jeans celeste",
+    "d": "Tallas: 34, 36, 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7e9b52abded72840.jpg"
+   },
+   {
+    "id": "picommh6i62g",
+    "n": "Pantaloneta jeans celeste con parches",
+    "d": "Tallas: 34, 36, 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2891fa81920dc914.jpg"
+   },
+   {
+    "id": "piciup841yda",
+    "n": "Pantaloneta jeans negra",
+    "d": "Hombre.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e5bd0704c81ad879.jpg"
+   },
+   {
+    "id": "pic0b9hikuv2",
+    "n": "Pantaloneta jeans gris rota con cadena",
+    "d": "Tallas: 30, 32, 34, 36, 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d62f0af393d5c70b.jpg"
+   }
+  ]
+ },
+ {
+  "cat": "Polos",
+  "items": [
+   {
+    "id": "piclxysxl2jf",
+    "n": "Polo negro tejido con cuello blanco",
+    "d": "Tallas: M, L, XL, 2XL única.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e11caa0dbd77a809.jpg"
+   },
+   {
+    "id": "pich4hxfcfaj",
+    "n": "Polo negro con zíper y bordes verde neón",
+    "d": "Tallas: M, L, XL, 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a9f70e005c2d43fa.jpg"
+   },
+   {
+    "id": "piccv264dgtu",
+    "n": "Polo blanco tejido con cuello negro",
+    "d": "Tallas: L única, XL, 2XL única.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f7ba3e460f01b6ac.jpg"
+   },
+   {
+    "id": "picrx89004qm",
+    "n": "Polo celeste tejido con zíper",
+    "d": "Tallas: L, XL, 2XL única.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/34fb0b1d9d95e08d.jpg"
+   },
+   {
+    "id": "picyf1nex175",
+    "n": "Polo vino",
+    "d": "Tallas: L única, XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0654f235cbf7dd2b.jpg"
+   },
+   {
+    "id": "pico3tprrw0l",
+    "n": "Polo negro con puntos",
+    "d": "Tallas: M, L, XL, 2XL, 3XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f999c19e0b9cc720.jpg"
+   },
+   {
+    "id": "picfljtrr7pj",
+    "n": "Polo negro con logo pequeño",
+    "d": "Tallas: L única, 3XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/788a638d0cdc5c5b.jpg"
+   },
+   {
+    "id": "picdh5e83dyf",
+    "n": "Polo rojo",
+    "d": "Tallas: M, L.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a3311b384fa2635b.jpg"
+   },
+   {
+    "id": "pic79ddyfcr6",
+    "n": "Polo negro con placa roja",
+    "d": "Tallas: M, L, 2XL única, 3XL única.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a0b062f72ec1773f.jpg"
+   },
+   {
+    "id": "pic6kiao9fh2",
+    "n": "Polo blanco con placa negra",
+    "d": "Tallas: M, L única.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d3d3945d4d505269.jpg"
+   },
+   {
+    "id": "piciml8g9jqa",
+    "n": "Polo blanco con logo",
+    "d": "Tallas: L, 2XL única.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a8269bb93efa019c.jpg"
+   }
+  ]
+ },
+ {
+  "cat": "Bóxers",
+  "items": [
+   {
+    "id": "picokap0k1dr",
+    "n": "Bóxer verde olivo",
+    "d": "Hombre.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ed92abc019205f2d.jpg"
+   },
+   {
+    "id": "picvtrkz2fdp",
+    "n": "Bóxer azul",
+    "d": "Hombre.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/830c9ad00cfd4724.jpg"
+   },
+   {
+    "id": "picno0yrjafc",
+    "n": "Bóxer blanco",
+    "d": "Hombre.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b910550f9f490d62.jpg"
+   },
+   {
+    "id": "pic2awliasti",
+    "n": "Bóxer gris",
+    "d": "Hombre.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8ab27198c8689456.jpg"
+   },
+   {
+    "id": "picdvkj47a7m",
+    "n": "Bóxer vino",
+    "d": "Hombre.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5951870f197f9cc9.jpg"
+   },
+   {
+    "id": "piczk22p5ui4",
+    "n": "Bóxer negro",
+    "d": "Hombre.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/58a73a66fc557e41.jpg"
+   }
+  ]
+ },
+ {
+  "cat": "Fajas",
+  "items": [
+   {
+    "id": "picmkxjqhhjl",
+    "n": "Faja de cuero, hebilla plateada",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/41b98383d44b1a5a.jpg"
+   },
+   {
+    "id": "picx04hubnhe",
+    "n": "Faja de cuero, hebilla dorada con escudo",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/936615d06311fc9f.jpg"
+   },
+   {
+    "id": "piclsm78v1k4",
+    "n": "Faja de cuero, cuadros beige, hebilla plateada",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/851035c0546f9a7c.jpg"
+   },
+   {
+    "id": "picq4hyucn72",
+    "n": "Faja de cuero, hebilla dorada de letras",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4dda05ff33c2afdd.jpg"
+   },
+   {
+    "id": "picz7ej77slh",
+    "n": "Faja de cuero, cuadros rojos y negros",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/66939b31c1e47651.jpg"
+   },
+   {
+    "id": "picngmkzl22s",
+    "n": "Faja de cuero, hebilla de medusa bronce",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/727e7c48251fa314.jpg"
+   },
+   {
+    "id": "picdd41mq3xz",
+    "n": "Faja de cuero, hebilla plateada doble",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b3112a1cbd8ad30f.jpg"
+   },
+   {
+    "id": "picmfs9o5qhx",
+    "n": "Faja de cuero, hebilla plateada clásica",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e0c765a106861fd6.jpg"
+   },
+   {
+    "id": "picfjb3zd93o",
+    "n": "Faja de cuero, hebilla plateada de letras",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5a170b170c429a29.jpg"
+   },
+   {
+    "id": "picwucvvr52f",
+    "n": "Faja de cuero, hebilla plateada en 8",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b488c685680f096e.jpg"
+   },
+   {
+    "id": "picumh7gd57e",
+    "n": "Faja de cuero, hebilla plateada rectangular",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/82b763ec8cf7b8c1.jpg"
+   },
+   {
+    "id": "piclttz72a48",
+    "n": "Faja de cuero, hebilla plateada recortada",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ceb3d52fb7c0f04f.jpg"
+   },
+   {
+    "id": "picnngevyg5t",
+    "n": "Faja de cuero, hebilla dorada de letras grandes",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d8db994d66ed3d52.jpg"
+   },
+   {
+    "id": "piciiy4ainfl",
+    "n": "Faja de cuero, hebilla dorada en 8",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f80ceadbda4885d0.jpg"
+   },
+   {
+    "id": "pic5lko6fk7m",
+    "n": "Faja de cuero, hebilla dorada clásica",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/55b48ae902e41a75.jpg"
+   },
+   {
+    "id": "picoanf9ahbn",
+    "n": "Faja de cuero, hebilla negra",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d3052787eb84decf.jpg"
+   },
+   {
+    "id": "pic4vdtbey2e",
+    "n": "Faja de cuero, cuadros café",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/34d480d87c52703b.jpg"
+   },
+   {
+    "id": "picpsx4dl3c2",
+    "n": "Faja de cuero, hebilla negra de letras",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9c312415d8934ac5.jpg"
+   },
+   {
+    "id": "piccvdwi6qjm",
+    "n": "Faja de cuero, placa negra brillante",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a6639aee738636ec.jpg"
+   },
+   {
+    "id": "pickgehb1gk3",
+    "n": "Faja de cuero, placa dorada",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8a04f2883108c41d.jpg"
+   },
+   {
+    "id": "pic4vmlpgu3l",
+    "n": "Faja de cuero, hebilla dorada de letras AX",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8bad676b68f8265b.jpg"
+   },
+   {
+    "id": "picjx97jz4zk",
+    "n": "Faja de cuero, placa negra y dorada",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/20033d82bb5d3eb2.jpg"
+   },
+   {
+    "id": "picntltj7su6",
+    "n": "Faja de cuero, placa negra mate",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/46a98d8be6ef9fd6.jpg"
+   },
+   {
+    "id": "picrsirwtqhf",
+    "n": "Faja de cuero, placa plateada",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6e2236ac560cae6f.jpg"
+   },
+   {
+    "id": "piclkt8uzc0h",
+    "n": "Faja de cuero, perforada, hebilla negra en 8",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8bbbb1259c5a2a70.jpg"
+   },
+   {
+    "id": "picc2mhue3vc",
+    "n": "Faja de cuero, azul con monograma",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3c09fa6eb51d371b.jpg"
+   },
+   {
+    "id": "pic9p3jl6zrr",
+    "n": "Faja de cuero, perforada, hebilla dorada en 8",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cb41d6084328c885.jpg"
+   },
+   {
+    "id": "picx4uqpy878",
+    "n": "Faja de cuero, hebilla negra en 8",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/12c2dd839a1cfea3.jpg"
+   },
+   {
+    "id": "picm6qxtu97h",
+    "n": "Faja de cuero, hebilla plateada con argolla",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8e16d3c0b5170187.jpg"
+   },
+   {
+    "id": "pic1g8cd46sb",
+    "n": "Faja de cuero, rayada, hebilla plateada en 8",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3f38e037e31f509e.jpg"
+   },
+   {
+    "id": "pic5zcenze67",
+    "n": "Faja de cuero, hebilla dorada en 8, modelo 2",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/98ef09f6d471adad.jpg"
+   },
+   {
+    "id": "picqg3vaefu6",
+    "n": "Faja de cuero, perforada, hebilla negra doble",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/088b3a24ec882027.jpg"
+   },
+   {
+    "id": "pic1iwl4wlpi",
+    "n": "Faja de cuero, negra, hebilla redonda",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/797bdd1e2889cb8f.jpg"
+   },
+   {
+    "id": "picyrqyvktws",
+    "n": "Faja de cuero, negra, hebilla negra grande",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0491300de60b5b3c.jpg"
+   },
+   {
+    "id": "picg18s470hj",
+    "n": "Faja de cuero, hebilla dorada brillante",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fd4197ad20fa2e6a.jpg"
+   },
+   {
+    "id": "pic69pyi0165",
+    "n": "Faja de cuero, hebilla plateada y dorada",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1cccc50442c2467c.jpg"
+   },
+   {
+    "id": "picfqsvl8g8s",
+    "n": "Faja de cuero, perforada, hebilla clásica negra",
+    "d": "Con caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f2ad987e515474e3.jpg"
+   }
+  ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-06T01:50:14.431Z";
+window.PRODUCTOS_ACT = "2026-12-06T02:09:40.265Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
