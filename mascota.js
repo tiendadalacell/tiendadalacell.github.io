@@ -74,6 +74,7 @@
     "@keyframes dlxMe{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-3px)}}",
     ".dlxM.hov:not(.chat) .cu,.dlxM .cu:hover{filter:drop-shadow(0 0 14px #a855f7) brightness(1.08)}",
     ".dlxM .mx{position:absolute;left:52px;top:-6px;z-index:3;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#1b0b33;color:#fff;font:800 13px/1 system-ui;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;box-shadow:0 2px 8px #0008;opacity:.9}.dlxM .mx:hover{background:#dc2626;opacity:1}.dlxM.chat .mx{display:none}",
+    ".dlxM .gb .x{display:none!important}",
     ".dlxM .chq{display:flex;gap:6px;overflow-x:auto;padding:0 10px 8px;scrollbar-width:none}.dlxM .chq button{flex:none;min-height:34px;padding:6px 11px;border-radius:999px;border:1px solid #a855f777;background:transparent;color:#e9d5ff;font:600 13px system-ui;cursor:pointer}",
     ".dlxM .chf{display:flex;gap:6px;padding:8px 10px 10px;border-top:1px solid #ffffff14}",
     ".dlxM .chf input{flex:1;min-width:0;min-height:42px;border-radius:12px;border:1px solid #a855f766;background:#ffffff10;color:#fff;padding:8px 11px;font-size:16px;outline:0}",
@@ -420,7 +421,7 @@
       setTimeout(function(){
         var e = estado(); saluda();
         var txt = e.saludo + " Soy el asistente de <b>DALACELL STORE</b>. " + e.abre;
-        var boton = '<button type="button" class="wa" data-ch>🤖 Pregúnteme</button><a class="no" href="' + wa(e.abierto ? "Hola DALACELL STORE, quiero hacer una consulta." : "Hola DALACELL STORE, les dejo mi consulta para cuando abran.") + '" target="_blank" rel="noopener">💬 ' + (e.abierto ? "WhatsApp" : "Dejar mensaje") + "</a><button type=\"button\" class=\"no\" data-oc>Ocultar</button>";
+        var boton = '<button type="button" class="wa" data-ch>🤖 Pregúnteme</button><a class="no" href="' + wa(e.abierto ? "Hola DALACELL STORE, quiero hacer una consulta." : "Hola DALACELL STORE, les dejo mi consulta para cuando abran.") + '" target="_blank" rel="noopener">💬 ' + (e.abierto ? "WhatsApp" : "Dejar mensaje") + "</a>";
         dice(txt, boton, 9000);
       }, 700);
     }, document.getElementById("dlxSplash") ? 3600 : 800);
