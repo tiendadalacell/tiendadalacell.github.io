@@ -7,6 +7,8 @@
   var T = window.TIENDA || {};
   var WA = String(T.whatsapp || "50670477013").replace(/\D/g, "");
   var enCatalogo = !!document.getElementById("openCart");
+  /* El muñeco solo se ve en la tienda (inicio). En las demás páginas queda solo el chat, que se abre cuando lo llaman */
+  var SOLO_CHAT = !/(^|\/)(index\.html)?$/.test(location.pathname);
   var APP_CLI = !!window.DLX_APPCLI || /com\.dalacell\.clientes/.test(navigator.userAgent);
   var limpiaTag = function(t){ return String(t || "").replace(/\s*\[\[DLX:[\s\S]*?\]\]\s*/g, "").trim(); };
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -75,6 +77,7 @@
     ".dlxM.hov:not(.chat) .cu,.dlxM .cu:hover{filter:drop-shadow(0 0 14px #a855f7) brightness(1.08)}",
     ".dlxM .mx{position:absolute;left:52px;top:-6px;z-index:3;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#1b0b33;color:#fff;font:800 13px/1 system-ui;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;box-shadow:0 2px 8px #0008;opacity:.9}.dlxM .mx:hover{background:#dc2626;opacity:1}.dlxM.chat .mx{display:none}",
     ".dlxM .gb .x{display:none!important}",
+    ".dlxM.solo .cu,.dlxM.solo .gb,.dlxM.solo .mx{display:none!important}",
     ".dlxM .chq{display:flex;gap:6px;overflow-x:auto;padding:0 10px 8px;scrollbar-width:none}.dlxM .chq button{flex:none;min-height:34px;padding:6px 11px;border-radius:999px;border:1px solid #a855f777;background:transparent;color:#e9d5ff;font:600 13px system-ui;cursor:pointer}",
     ".dlxM .chf{display:flex;gap:6px;padding:8px 10px 10px;border-top:1px solid #ffffff14}",
     ".dlxM .chf input{flex:1;min-width:0;min-height:42px;border-radius:12px;border:1px solid #a855f766;background:#ffffff10;color:#fff;padding:8px 11px;font-size:16px;outline:0}",
@@ -243,6 +246,7 @@
       setTimeout(function(){ m.classList.remove("habla"); }, 1200); }, 650);
   }
   function abrirChat(){
+    if (SOLO_CHAT) { m.style.display = ""; m.classList.add("ver"); }
     calla(); m.classList.add("chat"); chAbierto = true; saluda();
     /* Al abrir, la notificación se quita; si había respuesta de la tienda, se muestra ese chat */
     if (vNuevos && !VIVO) { vNuevos = 0; vMarcarVisto(); marcarBadge(); setTimeout(function(){ modoVivo(true); }, 0); } else { vNuevos = 0; vMarcarVisto(); marcarBadge(); }
@@ -253,7 +257,7 @@
     }
     setTimeout(function(){ try { chInp.focus({ preventScroll: true }); } catch (_) {} }, 250);
   }
-  function cerrarChat(){ m.classList.remove("chat"); chAbierto = false; }
+  function cerrarChat(){ m.classList.remove("chat"); chAbierto = false; if (SOLO_CHAT) m.style.display = "none"; }
 
   // ---- Chat en vivo con la tienda (Supabase) ----
   var VIVO = false, vConv = "", vNombre = "", vUlt = 0, vTimer = 0, vNuevos = 0, vCont, vVisto = 0;
@@ -415,7 +419,8 @@
       if (e.target.closest("[data-vivo]")) { abrirChat(); modoVivo(true); return; }
       if (e.target.closest("[data-oc]")) ocultar();
     });
-    if (OFF) { m.style.display = "none"; pill.hidden = false; }
+    if (SOLO_CHAT) { m.classList.add("solo"); m.style.display = "none"; }
+    else if (OFF) { m.style.display = "none"; pill.hidden = false; }
     else setTimeout(function(){
       m.classList.add("ver");
       setTimeout(function(){
