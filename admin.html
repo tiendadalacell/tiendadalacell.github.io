@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="64";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="65";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -425,7 +425,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     <div class="hact"><a class="btn hbtn" href="catalogo.html" target="_blank" rel="noopener" title="Ver la tienda">🛍️<span> Ver tienda</span></a><button class="btn hbtn" id="logout" title="Cerrar sesión">⏻<span> Salir</span></button></div>
   </div></div>
   <div class="wrap tabrow">
-    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="#productos" id="tabProd" aria-current="page">📦 Productos</a><a href="#inventario" id="tabInv">🗃️ Inventario</a><a href="#articulos" id="tabArt">📋 Artículos y ventas</a><a href="#gastos" id="tabGas">💸 Gastos</a><a href="#seguridad" id="tabSeg">🛡️ Seguridad</a><a href="admin-clientes.html">👥 Clientes</a><a href="admin-clientes.html#pagos">💰 Pagos</a><a href="admin-clientes.html#cobros">📒 Cobros</a><a href="admin-clientes.html#pedidos">🛒 Pedidos</a></nav>
+    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="#productos" id="tabProd" aria-current="page">📦 Productos</a><a href="#inventario" id="tabInv">🗃️ Inventario</a><a href="#articulos" id="tabArt">📋 Artículos y ventas</a><a href="#gastos" id="tabGas">💸 Gastos</a><a href="admin-clientes.html">👥 Clientes</a><a href="admin-clientes.html#pagos">💰 Pagos</a><a href="admin-clientes.html#cobros">📒 Cobros</a><a href="admin-clientes.html#pedidos">🛒 Pedidos</a></nav>
   </div>
   <div class="wrap actrow">
     <button type="button" id="conx" class="conx" title="Estado de la conexión">…</button>
@@ -627,41 +627,6 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
       <div class="gtop"><h3 style="margin:0">📒 Movimientos</h3><input id="gQ" type="search" placeholder="Buscar…"><select id="gFil"><option value="">Todo</option><option value="g">Solo gastos</option><option value="tar">Solo con tarjeta</option><option value="pag">Pagos de tarjetas</option></select><button type="button" class="btn xls small" id="gXls">⬇ Descargar</button></div>
       <p class="gav" id="gFuera" hidden></p><div class="iscroll"><table class="itbl atbl gmov" id="gTbl"></table></div>
     </div>
-  </section>
-  <section id="seg" hidden>
-    <div class="ctop"><h2 class="itit">🛡️ Seguridad <small style="font:500 .85rem var(--body);color:var(--muted)">subadministradores, permisos y avisos</small></h2>
-      <button type="button" class="btn main" id="sGuardar">💾 Guardar seguridad</button></div>
-    <div class="gcols">
-      <div class="panel gform">
-        <h3>📣 Avisos al dueño (únicos medios de recuperación)</h3>
-        <label>WhatsApp del dueño</label><input id="sWa" inputmode="tel" placeholder="7047 7013">
-        <label>Correo del dueño</label><input id="sMail" type="email" placeholder="correo@gmail.com">
-        <label>Clave de CallMeBot (para que el WhatsApp llegue solo)</label><input id="sCmb" placeholder="Ej. 123456">
-        <details class="anota" style="margin-top:8px"><summary><b>¿Cómo saco la clave de CallMeBot?</b></summary>
-          <ol style="margin:6px 0 0;padding-left:18px"><li>Guarde en sus contactos el número <b>+34 644 51 95 23</b> (CallMeBot).</li><li>Mándele por WhatsApp este mensaje: <b>I allow callmebot to send me messages</b></li><li>Le responde con su <b>apikey</b> (un número). Póngalo aquí.</li></ol>
-          <p style="margin:6px 0 0">El <b>correo</b> llega sin clave: la primera vez le llega un correo de <b>FormSubmit</b> para activarlo; tóquelo una vez.</p></details>
-        <button type="button" class="btn act" id="sProbar" style="margin-top:10px">📨 Mandar aviso de prueba</button>
-      </div>
-      <form class="panel gform" id="sF" autocomplete="off">
-        <h3>➕ Nuevo subadministrador</h3>
-        <div class="g2"><div><label>Nombre</label><input id="sN" required placeholder="Ej. Karla"></div><div><label>WhatsApp</label><input id="sT" inputmode="tel" placeholder="8888 8888"></div></div>
-        <div class="g2"><div><label>Usuario</label><input id="sU" required placeholder="karla" autocapitalize="none"></div><div><label>Contraseña</label><input id="sP" required minlength="6" placeholder="mínimo 6" autocomplete="new-password"></div></div>
-        <label>Permisos</label><div class="sperm" id="sPerm"></div>
-        <button class="btn main" style="width:100%;margin-top:10px">➕ Agregar</button>
-      </form>
-    </div>
-    <div class="panel gform" style="margin-top:14px" id="supaBox">
-      <h3>☁️ Conectar Supabase (base de datos de clientes registrados)</h3>
-      <ol class="anota" style="margin:0 0 8px;padding-left:22px">
-        <li>Entre a <a href="https://supabase.com/dashboard" target="_blank" rel="noopener"><b>supabase.com</b></a> con Google (<b>brianyzaack@gmail.com</b>) → <b>New project</b> → nombre <b>dalacell</b>, invente una contraseña, región <b>East US</b> → <b>Create</b>. Espere 2 minutos.</li>
-        <li>Menú izquierdo → <b>SQL Editor</b> → pegue todo el archivo <a href="PEGAR_EN_SUPABASE.sql" target="_blank" rel="noopener"><b>PEGAR_EN_SUPABASE.sql</b></a> → <b>Run</b>.</li>
-        <li>Menú izquierdo → <b>Project Settings → API Keys / Data API</b>: copie el <b>Project URL</b> y la clave <b>anon public</b> (o <b>publishable</b>) y péguelos aquí abajo → <b>Guardar conexión</b>.</li>
-        <li>Abra <a href="acceder.html" target="_blank" rel="noopener"><b>Mi cuenta (acceder)</b></a> y regístrese con <b>brianyzaack@gmail.com</b>: con esa cuenta ve la lista en el Panel.</li></ol>
-      <div class="g2"><div><label>Project URL</label><input id="spU" placeholder="https://xxxx.supabase.co"></div><div><label>Clave anon / publishable</label><input id="spK" placeholder="eyJ… o sb_publishable_…"></div></div>
-      <button type="button" class="btn main" id="spG" style="margin-top:10px">☁️ Guardar conexión</button> <span id="spE" class="anota"></span>
-    </div>
-    <div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px">👥 Subadministradores</h3><div class="iscroll"><table class="itbl atbl" id="sTbl"></table></div>
-      <p class="anota" style="margin:10px 0 0">Los subadministradores entran en <b>entrar.html</b> → <b>“Soy subadministrador”</b>. Pueden trabajar, pero para <b>guardar, publicar, modificar o borrar</b> le llega a usted una solicitud por WhatsApp y correo, y solo pasa si usted la autoriza con su clave. Después de cambiar algo aquí toque <b>💾 Guardar seguridad</b>.</p></div>
   </section>
   <div class="ghbg" id="ckBg" hidden></div>
   <form class="ghm" id="ckM" hidden autocomplete="off" role="dialog" aria-modal="true"><h2 id="ckT">🔑 Clave del dueño</h2><p id="ckX" style="margin:0 0 10px">Para guardar escriba su clave.</p>
@@ -1243,7 +1208,7 @@ $("aXls").onclick=async()=>{await cargarXLSX();const L=aFiltrar(),wb=XLSX.utils.
   const a=[["Artículo","Veces vendido","Costo","Precio dado","Ganancia total","Proveedor","Última venta","En catálogo"]].concat(aArts(L).map(x=>[x.n,x.veces,x.c,x.p,x.gan,x.pv,x.f,aEnCat().get(x.k)||""]));
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(v),"Ventas");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Proveedor","Teléfono","Página web"]].concat(PV.map(p=>[p.n,p.tel,p.web]))),"Proveedores");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),"Artículos");XLSX.writeFile(wb,"articulos-y-ventas-"+new Date().toISOString().slice(0,10)+".xlsx")};
 function vistaP(){
-  const inv=location.hash==="#inventario",art=location.hash==="#articulos",gas=location.hash==="#gastos",seg=(location.hash==="#seguridad"||location.hash==="#supabase")&&!window.SUB,otra=inv||art||gas||seg;if(location.hash==="#config"){location.replace("panel.html#config");return}$("seg").hidden=!seg;$("tabSeg").setAttribute("aria-current",seg?"page":"false");if(seg&&window.SEGU){sRender();spPinta();if(location.hash==="#supabase")setTimeout(()=>{$("supaBox").scrollIntoView({behavior:"smooth",block:"start"});$("spU").focus()},300)}
+  const inv=location.hash==="#inventario",art=location.hash==="#articulos",gas=location.hash==="#gastos",otra=inv||art||gas;if(location.hash==="#config"||location.hash==="#seguridad"||location.hash==="#supabase"){location.replace("panel.html"+location.hash);return}
   $("inv").hidden=!inv;$("art").hidden=!art;$("gas").hidden=!gas;$("tabGas").setAttribute("aria-current",gas?"page":"false");if(gas){if(!AV){try{AV=JSON.parse(localStorage.getItem(AK)||"null")}catch(_){}}if(AV)AV.L.forEach(v=>aCalc(v));gRender()}document.querySelector(".cols").hidden=otra;document.querySelectorAll("main>.banner").forEach(x=>x.style.display=otra?"none":"");
   $("tabInv").setAttribute("aria-current",inv?"page":"false");$("tabArt").setAttribute("aria-current",art?"page":"false");$("tabProd").setAttribute("aria-current",otra?"false":"page");
   if(inv)iRender();if(art)aRender();
@@ -1428,37 +1393,6 @@ function modoSub(s){window.SUB=s;document.body.classList.add("modo-sub");const P
   $("status").textContent="👤 "+s.n+" · subadministrador";
   const cur=location.hash||"#productos";if(cur in ok&&!ok[cur]){const f=Object.keys(ok).find(k=>ok[k]);location.hash=f||"#articulos"}
   $("logout").onclick=()=>{try{sessionStorage.removeItem("dalacell-sub");localStorage.removeItem("dalacell-sub-rec")}catch(_){}location.href="entrar.html"}}
-// --- sección Seguridad (solo dueño)
-let SEGL=null,sPermSel=new Set(["prod"]);
-function segLocal(){if(!SEGL)SEGL=JSON.parse(JSON.stringify(window.SEG||{wa:"50670477013",mail:"brianyzaack@gmail.com",cmb:"",subs:[]}));return SEGL}
-function sRender(){const S=segLocal();$("sWa").value=S.wa||"";$("sMail").value=S.mail||"";$("sCmb").value=S.cmb||"";
-  $("sPerm").innerHTML=Object.entries(SEGU.PERM).map(([k,t])=>`<button type="button" data-sp="${k}" aria-pressed="${sPermSel.has(k)}">${t}</button>`).join("");
-  $("sTbl").innerHTML=`<thead><tr><th>Nombre</th><th>Usuario</th><th>WhatsApp</th>${Object.entries(SEGU.PERM).map(([k,t])=>`<th>${t.split(" ")[0]} ${t.split(" ").slice(1,2).join(" ")}</th>`).join("")}<th>Activo</th><th>Contraseña</th><th class="xdc">Eliminar</th></tr></thead><tbody>${(S.subs||[]).map((x,i)=>`<tr><td><b>${esc(x.n)}</b></td><td>${esc(x.u)}</td><td>${esc(x.tel||"")}</td>${Object.keys(SEGU.PERM).map(k=>`<td style="text-align:center"><input type="checkbox" data-sx="${i}" data-k="${k}" ${(x.p||[]).includes(k)?"checked":""}></td>`).join("")}<td style="text-align:center"><input type="checkbox" data-son="${i}" ${x.off?"":"checked"}></td><td><button type="button" class="btn act small" data-spw="${i}">🔑 Cambiar</button></td><td class="xdc"><button type="button" class="xdel" data-sdel="${i}" title="Eliminar">${XDEL}</button></td></tr>`).join("")||'<tr><td colspan="9" class="inote">Todavía no hay subadministradores.</td></tr>'}</tbody>`}
-$("seg").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const S=segLocal();
-  if(b.dataset.sp){const k=b.dataset.sp;sPermSel.has(k)?sPermSel.delete(k):sPermSel.add(k);b.setAttribute("aria-pressed",sPermSel.has(k));return}
-  if(b.dataset.sdel){const x=S.subs[+b.dataset.sdel];if(!confirm(`¿Eliminar a ${x.n}? Ya no podrá entrar.`))return;S.subs.splice(+b.dataset.sdel,1);sRender();toast("Toque 💾 Guardar seguridad");return}
-  if(b.dataset.spw){const x=S.subs[+b.dataset.spw];const p=prompt(`Nueva contraseña para ${x.n} (mínimo 6):`);if(!p||p.length<6)return;x.sal=Math.random().toString(36).slice(2,10);x.h=await SEGU.subHash(x.u,p,x.sal);toast("Contraseña cambiada. Toque 💾 Guardar seguridad");return}
-  if(b.id==="sGuardar"||b.id==="sProbar"){const k=$("sCmb").value.trim();if(k&&(/^\+/.test(k)||k.replace(/\D/g,"").length>=8)){alert("Eso parece un número de teléfono, no la clave de CallMeBot.\n\nLa clave de CallMeBot es el número corto que le llega por WhatsApp de CallMeBot (ej. 123456). Si no la tiene, deje ese espacio vacío.");$("sCmb").focus();return}}
-  if(b.id==="sProbar"){const o=window.SEG;window.SEG={...segLocal(),wa:$("sWa").value.replace(/\D/g,"").replace(/^(\d{8})$/,"506$1"),mail:$("sMail").value.trim(),cmb:$("sCmb").value.trim()};
-    await SEGU.avisar("📨 Aviso de prueba: así le van a llegar los avisos de seguridad de DALACELL STORE.","📨 DALACELL STORE: aviso de prueba");window.SEG=o;toast("📨 Prueba enviada. Revise su correo (y WhatsApp si puso la clave de CallMeBot).");return}
-  if(b.id==="sGuardar"){S.wa=$("sWa").value.replace(/\D/g,"").replace(/^(\d{8})$/,"506$1");S.mail=$("sMail").value.trim();S.cmb=$("sCmb").value.trim();
-    if(!S.wa||!S.mail)return toast("Ponga el WhatsApp y el correo del dueño");if(!(window.GHPUB&&GHPUB.tok()))return GHPUB.config();
-    if(!await pedirClave("Para guardar la seguridad escriba su clave de dueño."))return;S.act=new Date().toISOString();
-    try{await GHPUB.put("seguridad.js","// © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados.\n// Seguridad: avisos al dueño y subadministradores (las contraseñas van cifradas, nunca en texto)\nwindow.SEG = "+JSON.stringify(S)+";\n","Seguridad actualizada");window.SEG=JSON.parse(JSON.stringify(S));
-      SEGU.avisar(`🛡️ Se cambió la seguridad. Subadministradores: ${S.subs.map(x=>x.n+(x.off?" (desactivado)":"")).join(", ")||"ninguno"}`,"🛡️ DALACELL STORE: seguridad cambiada");toast("🛡️ Seguridad guardada. En 1 o 2 minutos aplica en todos los aparatos.")}catch(er){toast(er.txt||"No se pudo guardar")}}});
-$("seg").addEventListener("change",e=>{const t=e.target,S=segLocal();if(t.dataset.sx!==undefined){const x=S.subs[+t.dataset.sx],k=t.dataset.k;x.p=(x.p||[]).filter(z=>z!==k);if(t.checked)x.p.push(k);toast("Toque 💾 Guardar seguridad")}
-  if(t.dataset.son!==undefined){S.subs[+t.dataset.son].off=!t.checked;toast("Toque 💾 Guardar seguridad")}});
-function spPinta(){const S=window.SUPA||{};$("spU").value=S.url||"";$("spK").value=S.key||"";$("spE").textContent=S.url?"✅ Conectada":"Todavía no está conectada"}
-$("spG").onclick=async()=>{const u=$("spU").value.trim().replace(/\/$/,""),k=$("spK").value.trim();
-  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(u))return toast("El Project URL debe ser como https://xxxx.supabase.co");if(k.length<20)return toast("Pegue la clave anon o publishable completa");
-  if(!(window.GHPUB&&GHPUB.tok()))return GHPUB.config();if(!await pedirClave("Para conectar la base de datos escriba su clave de dueño."))return;
-  $("spE").textContent="Probando…";try{const r=await fetch(u+"/rest/v1/registros?select=id&limit=1",{headers:{apikey:k,Authorization:"Bearer "+k}});if(r.status===404||r.status===401&&!(await r.text()).includes("permission")){$("spE").textContent="⚠ Revise: ¿corrió el código SQL (paso 2) y copió bien la clave?";return}}catch(_){$("spE").textContent="⚠ No responde. Revise el Project URL.";return}
-  try{await GHPUB.put("supabase-config.js",`// © 2026 Bryan Hernández Chaves · DALACELL STORE\n// Conexión a la base de datos de clientes (Supabase). La clave anon/publishable es pública: es seguro ponerla aquí.\nwindow.SUPA = ${JSON.stringify({url:u,key:k,admin:"brianyzaack@gmail.com"})};\n`,"Conectar Supabase");
-    window.SUPA={url:u,key:k,admin:"brianyzaack@gmail.com"};spPinta();SEGU.avisar("☁️ Se conectó la base de datos Supabase de DALACELL STORE.","☁️ DALACELL STORE: base de datos conectada");toast("☁️ Conectada. En 1 o 2 minutos funciona en toda la tienda.")}catch(er){toast(er.txt||"No se pudo guardar")}};
-$("sF").onsubmit=async e=>{e.preventDefault();const S=segLocal(),u=$("sU").value.trim().toLowerCase().replace(/\s+/g,"");if(!u)return;
-  if(S.subs.some(x=>x.u===u))return toast("Ese usuario ya existe");if($("sP").value.length<6)return toast("La contraseña debe tener 6 o más");
-  const sal=Math.random().toString(36).slice(2,10);S.subs.push({n:$("sN").value.trim(),u,tel:$("sT").value.replace(/\D/g,""),p:[...sPermSel],sal,h:await SEGU.subHash(u,$("sP").value,sal),c:new Date().toISOString()});
-  $("sF").reset();sRender();toast(`➕ ${u} agregado. Toque 💾 Guardar seguridad para activarlo.`)};
 window.addEventListener("hashchange",vistaP);setTimeout(vistaP,0); // después de cargar los productos
 
 $("discard").onclick=()=>{const b=$("discard");
