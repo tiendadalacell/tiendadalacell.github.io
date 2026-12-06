@@ -93,7 +93,7 @@
   $(".dlx-cerrar").onclick=function(){abrir(false)};
   $(".dlx-side input").oninput=lista;
   h.addEventListener("click",function(e){var v=e.target.closest("a[data-ver]");if(v&&typeof window.DLX_VER==="function"){e.preventDefault();abrir(false);window.DLX_VER(v.getAttribute("data-ver"));return}
-    var b=e.target.closest(".dlx-list button");if(b){sel=+b.dataset.i;lista();panel();mega.classList.add("ver");return}if(e.target.closest(".dlx-back"))mega.classList.remove("ver")});
+    if(e.target.closest(".dlx-pane h3 a")){abrir(false);return}var b=e.target.closest(".dlx-list button");if(b){sel=+b.dataset.i;lista();panel();mega.classList.add("ver");return}if(e.target.closest(".dlx-back"))mega.classList.remove("ver")});
   h.addEventListener("mouseover",function(e){if(innerWidth<=720)return;var b=e.target.closest(".dlx-list button");if(b&&+b.dataset.i!==sel){sel=+b.dataset.i;lista();panel()}});
   document.addEventListener("click",function(e){if(!mega.hidden&&e.target.isConnected&&!h.contains(e.target))abrir(false)});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")abrir(false)});

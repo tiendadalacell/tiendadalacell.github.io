@@ -75,7 +75,7 @@
     ".dlxM .chm .es{align-self:flex-start;display:flex;gap:4px;padding:10px 12px;border-radius:14px;background:#ffffff12}.dlxM .chm .es i{width:6px;height:6px;border-radius:50%;background:#c4b5fd;animation:dlxMe 1s infinite}.dlxM .chm .es i:nth-child(2){animation-delay:.15s}.dlxM .chm .es i:nth-child(3){animation-delay:.3s}",
     "@keyframes dlxMe{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-3px)}}",
     ".dlxM.hov:not(.chat) .cu,.dlxM .cu:hover{filter:drop-shadow(0 0 14px #a855f7) brightness(1.08)}",
-    ".dlxM .mx{position:absolute;left:52px;top:-6px;z-index:3;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#1b0b33;color:#fff;font:800 13px/1 system-ui;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;box-shadow:0 2px 8px #0008;opacity:.9}.dlxM .mx:hover{background:#dc2626;opacity:1}.dlxM.chat .mx{display:none}",
+    ".dlxM .mx{position:absolute;left:46px;top:-10px;z-index:3;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#1b0b33;color:#fff;font:800 13px/1 system-ui;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;box-shadow:0 2px 8px #0008;opacity:.9}.dlxM .mx:hover{background:#dc2626;opacity:1}.dlxM.chat .mx{display:none}",
     ".dlxM .gb .x{display:none!important}",
     ".dlxM.solo .cu,.dlxM.solo .gb,.dlxM.solo .mx{display:none!important}",
     ".dlxM .chq{display:flex;gap:6px;overflow-x:auto;padding:0 10px 8px;scrollbar-width:none}.dlxM .chq button{flex:none;min-height:34px;padding:6px 11px;border-radius:999px;border:1px solid #a855f777;background:transparent;color:#e9d5ff;font:600 13px system-ui;cursor:pointer}",
@@ -98,7 +98,7 @@
   var m = document.createElement("div");
   m.className = "dlxM";
   m.setAttribute("aria-live", "polite");
-  m.innerHTML = '<button type="button" class="mx" aria-label="Cerrar el asistente" title="Cerrar">✕</button><div class="cu" role="button" tabindex="0" aria-label="Mascota de DALACELL STORE: toque para hablar"><b class="bdg" hidden></b>' +
+  m.innerHTML = '<div class="cu" role="button" tabindex="0" aria-label="Mascota de DALACELL STORE: toque para hablar"><button type="button" class="mx" aria-label="Cerrar el asistente" title="Cerrar">✕</button><b class="bdg" hidden></b>' +
     '<div class="hb"></div><div class="hc a"></div><div class="hc b"></div>' +
     '<div class="br a"></div><div class="br b"></div><div class="pi a"></div><div class="pi b"></div>' +
     '<div class="cp"><div class="is"></div><div class="ey a"></div><div class="ey b"></div><div class="ck a"></div><div class="ck b"></div><div class="mo"></div><div class="lb">DALACELL STORE</div></div>' +

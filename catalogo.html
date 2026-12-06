@@ -339,6 +339,8 @@ try{cart=JSON.parse(localStorage.getItem("dalacell-cart")||"{}")||{}}catch(e){}
 const save=()=>{try{localStorage.setItem("dalacell-cart",JSON.stringify(cart))}catch(e){}};
 const $=id=>document.getElementById(id);
 try{const c=new URLSearchParams(location.search).get("cat")||decodeURIComponent(location.hash.slice(1));if(CATALOGO.some(x=>x.cat===c))cat=c}catch(e){}
+/* Si ya está en el catálogo y escoge otra categoría desde el menú de arriba */
+addEventListener("hashchange",()=>{let c="";try{c=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!CATALOGO.some(x=>x.cat===c))return;cat=c;chips();render();const l=$("list");if(l)setTimeout(()=>l.scrollIntoView({behavior:"smooth",block:"start"}),60)});
 try{const qq=new URLSearchParams(location.search).get("q");if(qq)setTimeout(()=>{$("q").value=qq;render()},0)}catch(e){}
 
 function chips(){$("chips").innerHTML=["Todo",...CATALOGO.map(c=>c.cat)].map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");lado()}
@@ -458,7 +460,7 @@ document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();
 if(navigator.share){try{navigator.share=function(){return Promise.reject(new Error("Compartir requiere permiso del dueño"))}}catch(_){}}})()</script>
 <script src="atras.js" defer></script>
 <script src="canal.js?v=4"></script>
-<script src="mascota.js?v=21" defer></script>
+<script src="mascota.js?v=22" defer></script>
 <script src="icono-vivo.js" defer></script>
 <div id="qModal" hidden role="dialog" aria-modal="true" aria-labelledby="qT"><div class="qb" id="qB"></div></div>
 <script>
