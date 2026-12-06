@@ -329,25 +329,41 @@
     if (!vNombre && vPend) { vNombre = txt.slice(0, 60); try { localStorage.setItem("dlx-chat-nombre", vNombre); } catch (_) {} vNombre = (function(){ try { return localStorage.getItem("dlx-chat-nombre") || vNombre; } catch (_) { return vNombre; } })(); chInp.value = ""; chInp.placeholder = "Escriba su mensaje a la tienda…"; var p = vPend; vPend = ""; cargarSupa().then(function(){ vEnviar(p); }); return; }
     if (!vNombre) { vNombre = txt.slice(0, 60); try { localStorage.setItem("dlx-chat-nombre", vNombre); } catch (_) {} chInp.value = ""; chInp.placeholder = "Escriba su mensaje a la tienda…"; var d = document.createElement("div"); d.className = "bo"; d.textContent = "¡Mucho gusto, " + vNombre + "! Escriba su consulta y se la paso a la tienda."; vCont.appendChild(d); return; }
     if (!vConv) { vConv = nuevoConv(); try { localStorage.setItem("dlx-chat-conv", vConv); } catch (_) {} }
+    if (yaEnviado(txt)) { chInp.value = ""; avisoYa(txt); return; }
     chInp.value = ""; var b = chInp.nextElementSibling; b.disabled = true;
     rpc("chat_enviar", { p_conv: vConv, p_nombre: vNombre, p_texto: txt.slice(0, 1000) })
-      .then(function(){ vVacio = 0; vPoll(); return vLeer(); })
+      .then(function(){ marcarEnviado(txt);
+        vVacio = 0; vPoll(); return vLeer().then(function(){ var ok = vCont.querySelector(".enviado"); if (ok) ok.remove();
+          var d = document.createElement("div"); d.className = "bo enviado"; d.innerHTML = "✅ <b>Enviado.</b> Ya le llegó a la tienda" + (primerNombre() ? ", " + esc(primerNombre()) : "") + ". Le respondemos aquí mismo."; vCont.appendChild(d); vCont.scrollTop = vCont.scrollHeight; }); })
       .catch(function(){ var d = document.createElement("div"); d.className = "bo"; d.innerHTML = "No se pudo enviar 😕. Pruebe otra vez o escríbanos por WhatsApp.<br>" + btnWA("Hola DALACELL STORE, " + txt).replace("<a ", "<a data-wa-directo=\"1\" "); vCont.appendChild(d); })
       .then(function(){ b.disabled = false; });
   }
   var vPend = "";
+  /* Lo que el cliente ya consultó (para no mandarlo dos veces) */
+  function claveDe(txt){ var m = /\[\[DLX:(\{.*?\})\]\]/.exec(String(txt || "")); if (m) { try { var o = JSON.parse(m[1]); if (o.id) return (o.t || "x") + ":" + o.id; } catch (_) {} } return "txt:" + norm(limpiaTag(txt)).replace(/\s+/g, " ").trim().slice(0, 120); }
+  function yaLista(){ try { return JSON.parse(localStorage.getItem("dlx-consultado") || "{}") || {}; } catch (_) { return {}; } }
+  function yaEnviado(txt){ var k = claveDe(txt), t = yaLista()[k]; if (!t) return false; var dias = k.indexOf("txt:") === 0 ? 1 / 144 : 3; return Date.now() - t < dias * 864e5; }
+  function marcarEnviado(txt){ var l = yaLista(), k = claveDe(txt); l[k] = Date.now(); var ks = Object.keys(l); if (ks.length > 200) ks.sort(function(a, b){ return l[a] - l[b]; }).slice(0, ks.length - 200).forEach(function(x){ delete l[x]; }); try { localStorage.setItem("dlx-consultado", JSON.stringify(l)); } catch (_) {} }
+  function primerNombre(){ return String(vNombre || "").replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/, "").split(/[\s·]+/)[0]; }
+  function avisoYa(txt){ var n = primerNombre(), pr = /\[\[DLX:/.test(txt);
+    var d = document.createElement("div"); d.className = "bo";
+    d.innerHTML = "✅ " + (n ? "<b>" + esc(n) + "</b>, " : "") + (pr ? "ese producto <b>ya lo consultó</b>." : "ese mensaje <b>ya se envió</b>.") + " Ya le llegó a la tienda; cuando le respondan le sale aquí. 😊";
+    vCont.appendChild(d); vCont.scrollTop = vCont.scrollHeight; }
   window.DLX_CHAT = {
     preguntar: function(txt){
       try { vConv = vConv || localStorage.getItem("dlx-chat-conv") || ""; vNombre = vNombre || localStorage.getItem("dlx-chat-nombre") || ""; } catch (_) {}
       if (!vNombre && cliCuenta()) vNombre = cliCuenta();
       abrirChat(); if (!VIVO) modoVivo(true);
+      if (yaEnviado(txt)) { setTimeout(function(){ avisoYa(txt); }, 350); return; }
       if (vNombre) { cargarSupa().then(function(){ vEnviar(txt); }); return; }
       vPend = txt; setTimeout(function(){ var q = document.createElement("div"); q.className = "bo"; q.innerHTML = "Le paso su consulta a la tienda: <b>" + limpiaTag(txt).replace(/[<>&]/g, "") + "</b><br>Antes, ¿me dice su nombre?"; vCont.appendChild(q); vCont.scrollTop = vCont.scrollHeight; try { chInp.focus(); } catch (_) {} }, 400);
     },
     enviar: function(txt, nombre){
       if (!vNombre && nombre) { vNombre = String(nombre).slice(0, 60); try { localStorage.setItem("dlx-chat-nombre", vNombre); } catch (_) {} }
       if (!vConv) { vConv = nuevoConv(); try { localStorage.setItem("dlx-chat-conv", vConv); } catch (_) {} }
-      return cargarSupa().then(function(){ return rpc("chat_enviar", { p_conv: vConv, p_nombre: vNombre || "Cliente", p_texto: String(txt).slice(0, 1000) }); });
+      if (yaEnviado(txt)) { abrirChat(); if (!VIVO) modoVivo(true); setTimeout(function(){ avisoYa(txt); }, 350); return Promise.resolve(); }
+      return cargarSupa().then(function(){ return rpc("chat_enviar", { p_conv: vConv, p_nombre: vNombre || "Cliente", p_texto: String(txt).slice(0, 1000) }); })
+        .then(function(r){ marcarEnviado(txt); return r; });
     },
     /* Chat con la tienda (botón verde): aunque hayan cerrado el muñeco, se vuelve a mostrar con el chat abierto */
     abrirTienda: function(){
