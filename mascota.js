@@ -236,13 +236,25 @@
   }
   var chm, chInp, chAbierto = false;
   function burbuja(cls, html){ var d = document.createElement("div"); d.className = cls; if (cls === "yo") d.textContent = html; else d.innerHTML = html; chm.appendChild(d); chm.scrollTop = chm.scrollHeight; return d; }
+  /* Copia a la tienda de lo que el cliente le pregunta a la Guía (para que usted lo vea y pueda contestar) */
+  var gUlt = "";
+  function guiaRegistro(q, rsp){
+    try { if (norm(q) === gUlt || q.length < 2) return; gUlt = norm(q);
+      if (!vConv) { vConv = nuevoConv(); try { localStorage.setItem("dlx-chat-conv", vConv); } catch (_) {} }
+      var d = document.createElement("div"); d.innerHTML = String(rsp || ""); var pr = [].map.call(d.querySelectorAll(".it b"), function(x){ return x.textContent; });
+      [].forEach.call(d.querySelectorAll(".it,button,a"), function(x){ x.remove(); });
+      var resp = ((d.innerHTML || "").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim() + (pr.length ? " Le mostró: " + pr.slice(0, 6).join(", ") : "")).slice(0, 300);
+      var nom = vNombre || cliCuenta() || "Cliente (sin nombre)";
+      cargarSupa().then(function(){ return rpc("chat_enviar", { p_conv: vConv, p_nombre: nom, p_texto: "🤖 Le preguntó a la Guía: " + q.slice(0, 400) + "\n↳ La Guía contestó: " + resp + "\n[[DLX:" + JSON.stringify({ t: "guia" }) + "]]" }); }).catch(function(){});
+    } catch (_) {}
+  }
   function preguntar(q){
     q = String(q || "").trim(); if (!q) return;
     burbuja("yo", q); chInp.value = "";
     var es = burbuja("es", "<i></i><i></i><i></i>");
     m.classList.add("habla");
     setTimeout(function(){ es.remove(); var rsp = responder(q);
-      if (rsp) burbuja("bo", rsp);
+      if (rsp) { burbuja("bo", rsp); guiaRegistro(q, rsp); }
       else { burbuja("bo", "Mmm, no estoy seguro de eso 🤔. <b>Le paso su pregunta a la tienda</b> para que una persona le responda."); setTimeout(function(){ if (window.DLX_CHAT) window.DLX_CHAT.preguntar(q); }, 1300); }
       setTimeout(function(){ m.classList.remove("habla"); }, 1200); }, 650);
   }
@@ -274,6 +286,7 @@
   }
   function nuevoConv(){ var a = new Uint8Array(18); crypto.getRandomValues(a); return Array.prototype.map.call(a, function(b){ return ("0" + b.toString(16)).slice(-2); }).join(""); }
   function vBurbuja(d){
+    if (/\[\[DLX:\{"t":"guia"/.test(String(d.texto || ""))) return; /* la copia de la Guía es solo para la tienda */
     var el = document.createElement("div"); el.className = d.de === "tienda" ? "bo" : "yo";
     el.textContent = limpiaTag(d.texto);
     var h = document.createElement("small"); h.className = "hr";
@@ -361,7 +374,11 @@
       abrirChat(); if (!VIVO) modoVivo(true);
       if (yaEnviado(txt)) { setTimeout(function(){ avisoYa(txt); }, 350); return; }
       if (vNombre) { cargarSupa().then(function(){ vEnviar(txt); }); return; }
-      vPend = txt; setTimeout(function(){ var q = document.createElement("div"); q.className = "bo"; q.innerHTML = "Le paso su consulta a la tienda: <b>" + limpiaTag(txt).replace(/[<>&]/g, "") + "</b><br>Antes, ¿me dice su nombre?"; vCont.appendChild(q); vCont.scrollTop = vCont.scrollHeight; try { chInp.focus(); } catch (_) {} }, 400);
+      if (!vConv) { vConv = nuevoConv(); try { localStorage.setItem("dlx-chat-conv", vConv); } catch (_) {} }
+      cargarSupa().then(function(){ return rpc("chat_enviar", { p_conv: vConv, p_nombre: "Cliente (sin nombre)", p_texto: String(txt).slice(0, 1000) }); })
+        .then(function(){ marcarEnviado(txt); vVacio = 0; vPoll(); return vLeer(); })
+        .then(function(){ var q = document.createElement("div"); q.className = "bo"; q.innerHTML = "✅ <b>Enviado.</b> Ya le llegó a la tienda.<br>¿Me dice su nombre para que sepan quién es?"; vCont.appendChild(q); vCont.scrollTop = vCont.scrollHeight; try { chInp.focus(); } catch (_) {} })
+        .catch(function(){ vPend = txt; var q = document.createElement("div"); q.className = "bo"; q.innerHTML = "Le paso su consulta a la tienda: <b>" + limpiaTag(txt).replace(/[<>&]/g, "") + "</b><br>Antes, ¿me dice su nombre?"; vCont.appendChild(q); vCont.scrollTop = vCont.scrollHeight; });
     },
     enviar: function(txt, nombre){
       if (!vNombre && nombre) { vNombre = String(nombre).slice(0, 60); try { localStorage.setItem("dlx-chat-nombre", vNombre); } catch (_) {} }
