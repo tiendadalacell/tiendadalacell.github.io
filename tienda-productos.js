@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 5/12/2026, 6:42:43 p. m.
+// Archivo generado por admin.html — 5/12/2026, 6:43:53 p. m.
 window.TIENDA = {
  "nombre": "DALACELL",
  "whatsapp": "50670477013",
@@ -11,156 +11,6 @@ window.CATALOGO = [
  {
   "cat": "Tenis",
   "items": [
-   {
-    "id": "pmx6ydjsw79p",
-    "n": "Tenis Retro",
-    "d": "",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
-   {
-    "id": "pmx6ydjswal4",
-    "n": "Tenis Negras",
-    "d": "",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
-   {
-    "id": "pmx6ydjswim7",
-    "n": "Tenis Vance",
-    "d": "",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
-   {
-    "id": "pmx6ydjswkq1",
-    "n": "Tenis Rosada",
-    "d": "",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
-   {
-    "id": "pmx6ydjsw6mw",
-    "n": "Zapatos Colombianos",
-    "d": "",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
-   {
-    "id": "pmx6ydjswkfz",
-    "n": "Tenis 41",
-    "d": "",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
-   {
-    "id": "pmx6ydjswsk4",
-    "n": "Tenis 37",
-    "d": "",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
-   {
-    "id": "pmx6ydjswbg4",
-    "n": "Tenis 41 Iatfor",
-    "d": "",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
-   {
-    "id": "pmx6ydjswjbb",
-    "n": "Tenis 37 Iatfor",
-    "d": "",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
-   {
-    "id": "pmx6ydjsw6js",
-    "n": "Tenis/Javier",
-    "d": "",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
-   {
-    "id": "pmx6ydjswprx",
-    "n": "Tenis/Julio",
-    "d": "",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
-   {
-    "id": "pmx6ydjsvwjy",
-    "n": "Tacos",
-    "d": "",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
-   {
-    "id": "pmx6ydjsv36l",
-    "n": "Tenis",
-    "d": "",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
-   {
-    "id": "pmx6ydjsvaiz",
-    "n": "Sandalias",
-    "d": "",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
-   {
-    "id": "pmx6wae4t36u",
-    "n": "Amigo Tenis",
-    "d": "",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
    {
     "id": "t1",
     "n": "Tenis running negro con detalle plateado",
@@ -3434,6 +3284,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-06T00:42:43.871Z";
+window.PRODUCTOS_ACT = "2026-12-06T00:43:53.475Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
