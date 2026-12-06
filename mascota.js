@@ -263,11 +263,7 @@
     calla(); m.classList.add("chat"); chAbierto = true; saluda();
     /* Al abrir, la notificación se quita; si había respuesta de la tienda, se muestra ese chat */
     if (vNuevos && !VIVO) { vNuevos = 0; vMarcarVisto(); marcarBadge(); setTimeout(function(){ modoVivo(true); }, 0); } else { vNuevos = 0; vMarcarVisto(); marcarBadge(); }
-    if (!chm.children.length) {
-      var e = estado();
-      burbuja("bo", e.saludo + " Soy el asistente de <b>DALACELL STORE</b> 🤖. <b>¿En qué le ayudo?</b> Escríbame abajo lo que busca o su pregunta. Si no sé la respuesta, se la paso a la tienda. " + e.abre);
-      var bt = burbuja("bo", "¿Quiere hablar con una persona? <button type=\"button\" class=\"ct dlxHablar\">💬 Escribirle a la tienda</button>"); var hb = bt && bt.querySelector ? bt.querySelector(".dlxHablar") : null; if (hb) hb.onclick = function(){ modoVivo(true); };
-    }
+    /* Sin saludo automático: el chat abre limpio y el asistente solo habla cuando el cliente escribe */
     setTimeout(function(){ try { chInp.focus({ preventScroll: true }); } catch (_) {} }, 250);
   }
   function cerrarChat(){ m.classList.remove("chat"); chAbierto = false; if (SOLO_CHAT) m.style.display = "none"; }
@@ -449,7 +445,7 @@
     /* Con el mouse encima: saluda y ofrece ayuda */
     var tHover = 0;
     cuerpo.addEventListener("mouseenter", function(){ if (chAbierto) return; clearTimeout(tHover); saluda(); baila(900); m.classList.add("hov");
-      if (!m.classList.contains("dice")) dice("👋 <b>¿En qué le ayudo?</b> Tóqueme para escribirme.", '<button type="button" data-ch>💬 Escribir</button>', 3500); });
+    });
     cuerpo.addEventListener("mouseleave", function(){ m.classList.remove("hov"); });
     cuerpo.onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tocar(); } };
     ac.addEventListener("click", function(e){
@@ -461,12 +457,7 @@
     else if (OFF) { m.style.display = "none"; pill.hidden = false; }
     else setTimeout(function(){
       m.classList.add("ver");
-      setTimeout(function(){
-        var e = estado(); saluda();
-        var txt = e.saludo + " Soy el asistente de <b>DALACELL STORE</b>. " + e.abre;
-        var boton = '<button type="button" class="wa" data-ch>🤖 Pregúnteme</button><a class="no" href="' + wa(e.abierto ? "Hola DALACELL STORE, quiero hacer una consulta." : "Hola DALACELL STORE, les dejo mi consulta para cuando abran.") + '" target="_blank" rel="noopener">💬 ' + (e.abierto ? "WhatsApp" : "Dejar mensaje") + "</a>";
-        dice(txt, boton, 9000);
-      }, 700);
+      setTimeout(saluda, 700); /* aparece sin mandar mensaje: habla solo si el cliente lo toca */
     }, document.getElementById("dlxSplash") ? 3600 : 800);
 
     if (enCatalogo) {
@@ -474,7 +465,7 @@
       var cnt = document.getElementById("count"), antes = +(cnt && cnt.textContent) || 0;
       if (cnt) new MutationObserver(function(){
         var n = +cnt.textContent || 0;
-        if (n > antes) { baila(2200); dice(["¡Buena elección! 😍", "¡Eso está buenísimo! 🔥", "¡Excelente! 🙌"][n % 3] + " Ya lleva <b>" + n + "</b> en el carrito.", "", 4000); }
+        if (n > antes) baila(2200);
         antes = n;
       }).observe(cnt, { childList: true, characterData: true, subtree: true });
       // Ayuda cuando la búsqueda no encuentra nada
