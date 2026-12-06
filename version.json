@@ -1,6 +1,6 @@
 {
- "v": "2026-12-06T15:25:00.000Z",
- "notas": "WhatsApp de seguridad del dueño: 7098-9264",
+ "v": "2026-12-06T15:35:00.000Z",
+ "notas": "Seguridad más compacta y explicación de permisos",
  "paginas": {
   "acceder.html": "47",
   "admin-clientes.html": "130",
@@ -12,7 +12,7 @@
   "cuenta.html": "28",
   "entrar.html": "38",
   "index.html": "55",
-  "panel.html": "63",
+  "panel.html": "64",
   "pedido.html": "34",
   "equipo.html": "20",
   "factura.html": "17",

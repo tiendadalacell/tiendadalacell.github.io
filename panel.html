@@ -297,13 +297,17 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     <style>
     .sgc{display:grid;gap:16px}
     .sgc .sgcols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .sgc .blk{border:1px solid var(--l);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start}
-    .sgc h3{margin:0;font-size:1.02rem}
-    .sgc label{display:grid;gap:4px;font-weight:700;font-size:.9rem}
-    .sgc input[type=text],.sgc input[type=email],.sgc input[type=password],.sgc input:not([type]),.sgc input[inputmode]{min-height:42px;padding:0 12px;border:1px solid var(--l);border-radius:10px;font:inherit;font-weight:400;background:var(--s);color:var(--i)}
+    .sgc .blk{border:1px solid var(--l);border-radius:12px;padding:10px 12px;display:grid;gap:6px;align-content:start}
+    .sgc h3{margin:0;font-size:.95rem}
+    .sgc label{display:grid;gap:3px;font-weight:700;font-size:.82rem}
+    .sgc input[type=text],.sgc input[type=email],.sgc input[type=password],.sgc input:not([type]),.sgc input[inputmode]{min-height:36px;padding:0 10px;border:1px solid var(--l);border-radius:9px;font:inherit;font-size:.88rem;font-weight:400;background:var(--s);color:var(--i);width:100%;box-sizing:border-box}
+    .sgc .fila{display:flex;gap:8px;align-items:end}.sgc .fila label{flex:1}
+    .sgc .mal{border-color:#C2361F!important;background:#fff1ef!important}
+    .sgc .aviso-mal{color:#C2361F;font-size:.8rem;font-weight:700}
+    .sgc .pinfo{margin:0;padding-left:18px;font-size:.82rem;color:var(--m)}.sgc .pinfo li{margin:3px 0}.sgc .pinfo b{color:var(--i)}
     .sgc .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .sgc .sperm{display:flex;flex-wrap:wrap;gap:6px}
-    .sgc .sperm button,.sgc .sb{border:1px solid var(--l);background:var(--s);color:var(--i);border-radius:999px;padding:7px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+    .sgc .sperm button,.sgc .sb{border:1px solid var(--l);background:var(--s);color:var(--i);border-radius:999px;padding:6px 10px;font:inherit;font-size:.8rem;cursor:pointer;white-space:nowrap}
     .sgc .sperm button[aria-pressed="true"]{background:var(--a);border-color:var(--a);color:#fff}
     .sgc .sb.pri{background:var(--a);border-color:var(--a);color:#fff;font-weight:700}
     .sgc .sb.del{color:#C2361F}
@@ -321,19 +325,25 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     <div class="sgcols">
       <div class="blk">
         <h3>📣 Avisos al dueño <small>(únicos medios de recuperación)</small></h3>
-        <label>WhatsApp del dueño<input id="sWa" inputmode="tel" placeholder="7098 9264"></label>
-        <label>Correo del dueño<input id="sMail" type="email" placeholder="correo@gmail.com"></label>
-        <label>Clave de CallMeBot <small>(para que el WhatsApp llegue solo)</small><input id="sCmb" inputmode="numeric" placeholder="Ej. 123456"></label>
+        <div class="g2"><label>WhatsApp del dueño<input id="sWa" inputmode="tel" placeholder="7098 9264"></label><label>Correo del dueño<input id="sMail" type="email" placeholder="correo@gmail.com"></label></div>
+        <label>Clave de CallMeBot <small>(número corto que le manda CallMeBot, NO su teléfono)</small><input id="sCmb" inputmode="numeric" placeholder="Ej. 123456"></label>
+        <small class="aviso-mal" id="sCmbMal" hidden>⚠️ Eso es un número de teléfono. Aquí va la clave corta que le responde CallMeBot.</small>
         <details class="nota"><summary><b>¿Cómo saco la clave de CallMeBot?</b></summary>
-          <ol style="margin:6px 0 0;padding-left:18px"><li>Guarde en sus contactos el número <b>+34 644 51 95 23</b> (CallMeBot).</li><li>Mándele por WhatsApp: <b>I allow callmebot to send me messages</b></li><li>Le responde con su <b>apikey</b> (un número). Póngalo aquí.</li></ol>
-          <p style="margin:6px 0 0">El <b>correo</b> llega sin clave: la primera vez le llega un correo de <b>FormSubmit</b> para activarlo; tóquelo una vez.</p></details>
+          <ol style="margin:6px 0 0;padding-left:18px"><li>Desde <b>su WhatsApp (7098-9264)</b> guarde el número <b>+34 644 51 95 23</b> (CallMeBot).</li><li>Mándele: <b>I allow callmebot to send me messages</b></li><li>Le responde con su <b>apikey</b> (ej. 123456). Póngala aquí.</li></ol>
+          <p style="margin:6px 0 0">El <b>correo</b> no necesita clave: la primera vez le llega un correo de <b>FormSubmit</b> con el botón <b>Activate Form</b>; tóquelo una vez.</p></details>
         <div><button type="button" class="sb" id="sProbar">📨 Mandar aviso de prueba</button></div>
       </div>
       <form class="blk" id="sF" autocomplete="off">
         <h3>➕ Nuevo subadministrador</h3>
         <div class="g2"><label>Nombre<input id="sN" required placeholder="Ej. Karla"></label><label>WhatsApp<input id="sT" inputmode="tel" placeholder="8888 8888"></label></div>
         <div class="g2"><label>Usuario<input id="sU" required placeholder="karla" autocapitalize="none"></label><label>Contraseña<input id="sP" type="password" required minlength="6" placeholder="mínimo 6" autocomplete="new-password"></label></div>
-        <b style="font-size:.9rem">Permisos</b><div class="sperm" id="sPerm"></div>
+        <b style="font-size:.82rem">Permisos <small>(toque los que le quiere dar)</small></b><div class="sperm" id="sPerm"></div>
+        <details class="nota" open><summary><b>¿Qué puede hacer con cada permiso?</b></summary><ul class="pinfo">
+          <li><b>🛍️ Productos, fotos, inventario y tienda:</b> subir y cambiar productos, fotos, precios e inventario, y publicar la tienda.</li>
+          <li><b>📋 Ventas y proveedores:</b> anotar ventas (como en el Excel) y ver los artículos con su proveedor.</li>
+          <li><b>💸 Gastos y tarjetas:</b> anotar gastos y pagos de tarjetas.</li>
+          <li><b>🛒 Pedidos y abonos:</b> entrar como colaborador: mandar pedidos y registrar abonos (SINPE o efectivo).</li>
+          <li style="list-style:none;margin-left:-18px">🔒 <b>Nunca</b> pueden ver ni cambiar: clientes y sus cuentas, cobros, préstamos, claves ni esta seguridad. Y todo lo que guarden, publiquen o borren le llega a usted para que lo autorice.</li></ul></details>
         <button class="sb pri" style="margin-top:6px">➕ Agregar</button>
       </form>
     </div>
@@ -579,12 +589,13 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
  var SEGL=null,sel={prod:1};
  function L(){if(!SEGL)SEGL=JSON.parse(JSON.stringify(window.SEG||{wa:"50670989264",mail:"brianyzaack@gmail.com",cmb:"",subs:[]}));SEGL.subs=SEGL.subs||[];return SEGL}
  var PERM=function(){return(window.SEGU&&SEGU.PERM)||{prod:"🛍️ Productos, fotos, inventario y tienda",ventas:"📋 Ventas y proveedores",gastos:"💸 Gastos y tarjetas",pedidos:"🛒 Pedidos y abonos (colaboradores)"}};
- function pinta(){var S=L(),P=PERM(),ks=Object.keys(P);$("sWa").value=String(S.wa||"").replace(/^506/,"");$("sMail").value=S.mail||"";$("sCmb").value=S.cmb||"";
+ function pinta(){var S=L(),P=PERM(),ks=Object.keys(P);$("sWa").value=String(S.wa||"").replace(/^506/,"");$("sMail").value=S.mail||"";$("sCmb").value=S.cmb||"";try{$("sCmb").dispatchEvent(new Event("input"))}catch(_){}
   $("sPerm").innerHTML=ks.map(function(k){return'<button type="button" data-sp="'+k+'" aria-pressed="'+!!sel[k]+'">'+esc(P[k])+'</button>'}).join("");
   $("sTbl").innerHTML='<thead><tr><th>Nombre</th><th>Usuario</th><th>WhatsApp</th>'+ks.map(function(k){return"<th>"+esc(P[k].split(" ").slice(0,2).join(" "))+"</th>"}).join("")+'<th>Activo</th><th>Contraseña</th><th></th></tr></thead><tbody>'+
    ((S.subs||[]).map(function(x,i){return'<tr><td><b>'+esc(x.n)+'</b></td><td>'+esc(x.u)+'</td><td>'+esc(x.tel||"")+'</td>'+ks.map(function(k){return'<td style="text-align:center"><input type="checkbox" data-sx="'+i+'" data-k="'+k+'"'+((x.p||[]).indexOf(k)>=0?" checked":"")+'></td>'}).join("")+'<td style="text-align:center"><input type="checkbox" data-son="'+i+'"'+(x.off?"":" checked")+'></td><td><button type="button" class="sb" data-spw="'+i+'">🔑 Cambiar</button></td><td><button type="button" class="sb del" data-sdel="'+i+'">🗑 Eliminar</button></td></tr>'}).join("")||'<tr><td colspan="9" style="color:var(--m)">Todavía no hay subadministradores.</td></tr>')+'</tbody>';
   var SP=window.SUPA||{};$("spU").value=SP.url||"";$("spK").value=SP.key||"";$("spE").textContent=SP.url?"✅ Conectada":"Todavía no está conectada"}
  var box=document.querySelector(".sgc");
+ $("sCmb").addEventListener("input",function(){var k=this.value.trim(),m=!!k&&(/^\+/.test(k)||k.replace(/\D/g,"").length>=8);this.classList.toggle("mal",m);$("sCmbMal").hidden=!m});
  box.addEventListener("click",async function(e){var b=e.target.closest("button");if(!b)return;var S=L(),d=b.dataset;
   if(d.sp){sel[d.sp]=!sel[d.sp];b.setAttribute("aria-pressed",!!sel[d.sp]);return}
   if(d.sdel){var x=S.subs[+d.sdel];if(!confirm("¿Eliminar a "+x.n+"? Ya no podrá entrar."))return;S.subs.splice(+d.sdel,1);pinta();msg("Toque 💾 Guardar seguridad");return}
