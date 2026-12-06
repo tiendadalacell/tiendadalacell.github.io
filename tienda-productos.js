@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 5/12/2026, 6:48:22 p. m.
+// Archivo generado por admin.html — 5/12/2026, 7:50:14 p. m.
 window.TIENDA = {
  "nombre": "DALACELL",
  "whatsapp": "50670477013",
@@ -10925,7 +10925,7 @@ window.CATALOGO = [
     "id": "pmxcd8a4fa5815e",
     "n": "Gorra Blackout 1",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -10936,7 +10936,7 @@ window.CATALOGO = [
     "id": "pmxcd8a685d3805",
     "n": "Gorra Blackout 2",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -10947,7 +10947,7 @@ window.CATALOGO = [
     "id": "pmxcd8a84ec15cc",
     "n": "Gorra Blackout 3",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -10958,7 +10958,7 @@ window.CATALOGO = [
     "id": "pmxcd8aa4ae35fa",
     "n": "Gorra Blackout 4",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -10969,7 +10969,7 @@ window.CATALOGO = [
     "id": "pmxcd8abfa363fb",
     "n": "Gorra Blackout 5",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -10980,7 +10980,7 @@ window.CATALOGO = [
     "id": "pmxcd8adcc9b8cb",
     "n": "Gorra Blackout 6",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -10991,7 +10991,7 @@ window.CATALOGO = [
     "id": "pmxcd8b0435186b",
     "n": "Gorra Blackout 7",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11002,7 +11002,7 @@ window.CATALOGO = [
     "id": "pmxcd8b2239e1a9",
     "n": "Gorra Blackout 8",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11013,7 +11013,7 @@ window.CATALOGO = [
     "id": "pmxcd8b51cc0ccc",
     "n": "Gorra cerrada 1",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11024,7 +11024,7 @@ window.CATALOGO = [
     "id": "pmxcd8b809eed90",
     "n": "Gorra cerrada 2",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11035,7 +11035,7 @@ window.CATALOGO = [
     "id": "pmxcd8bb00a0602",
     "n": "Gorra cerrada 3",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11046,7 +11046,7 @@ window.CATALOGO = [
     "id": "pmxcd8bdf2cf932",
     "n": "Gorra cerrada 4",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11057,7 +11057,7 @@ window.CATALOGO = [
     "id": "pmxcd8c0f5fe938",
     "n": "Gorra cerrada 5",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11068,7 +11068,7 @@ window.CATALOGO = [
     "id": "pmxcd8c3ff12d29",
     "n": "Gorra cerrada 6",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11079,7 +11079,7 @@ window.CATALOGO = [
     "id": "pmxcd8c6df23ea6",
     "n": "Gorra cerrada 7",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11090,7 +11090,7 @@ window.CATALOGO = [
     "id": "pmxcd8c9b6fa35f",
     "n": "Gorra cerrada 8",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11101,7 +11101,7 @@ window.CATALOGO = [
     "id": "pmxcd8cc9123fc7",
     "n": "Gorra cerrada 9",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11112,7 +11112,7 @@ window.CATALOGO = [
     "id": "pmxcd8cf8199b56",
     "n": "Gorra cerrada 10",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11123,7 +11123,7 @@ window.CATALOGO = [
     "id": "pmxcd8d26fa298b",
     "n": "Gorra cerrada 11",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11134,7 +11134,7 @@ window.CATALOGO = [
     "id": "pmxcd8d541ae3cf",
     "n": "Gorra cerrada 12",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11145,7 +11145,7 @@ window.CATALOGO = [
     "id": "pmxcd8d8695a84b",
     "n": "Gorra abierta 1",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11156,7 +11156,7 @@ window.CATALOGO = [
     "id": "pmxcd8dba452387",
     "n": "Gorra abierta 2",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11167,7 +11167,7 @@ window.CATALOGO = [
     "id": "pmxcd8deb931926",
     "n": "Gorra abierta 3",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11178,7 +11178,7 @@ window.CATALOGO = [
     "id": "pmxcd8e217839c3",
     "n": "Gorra abierta 4",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11189,7 +11189,7 @@ window.CATALOGO = [
     "id": "pmxcd8e5ab8c571",
     "n": "Gorra abierta 5",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11200,7 +11200,7 @@ window.CATALOGO = [
     "id": "pmxcd8e8efc1f18",
     "n": "Gorra abierta 6",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11211,7 +11211,7 @@ window.CATALOGO = [
     "id": "pmxcd8ec861cc06",
     "n": "Gorra abierta 7",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11222,7 +11222,7 @@ window.CATALOGO = [
     "id": "pmxcd8efbaca389",
     "n": "Gorra abierta 8",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11233,7 +11233,7 @@ window.CATALOGO = [
     "id": "pmxcd8f3013bc44",
     "n": "Gorra abierta 9",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11244,7 +11244,7 @@ window.CATALOGO = [
     "id": "pmxcd8f6a96c193",
     "n": "Gorra abierta 10",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11255,7 +11255,7 @@ window.CATALOGO = [
     "id": "pmxcd8fa32ebc42",
     "n": "Gorra abierta 11",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11266,7 +11266,7 @@ window.CATALOGO = [
     "id": "pmxcd8fde67cc06",
     "n": "Gorra abierta 12",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11277,7 +11277,7 @@ window.CATALOGO = [
     "id": "pmxcd901b3edc9e",
     "n": "Gorra abierta 13",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11288,7 +11288,7 @@ window.CATALOGO = [
     "id": "pmxcd905774d7d3",
     "n": "Gorra abierta 14",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11299,7 +11299,7 @@ window.CATALOGO = [
     "id": "pmxcd908c8efe1a",
     "n": "Gorra abierta 15",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11310,7 +11310,7 @@ window.CATALOGO = [
     "id": "pmxcd90ccc7ebaf",
     "n": "Gorra abierta 16",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11321,7 +11321,7 @@ window.CATALOGO = [
     "id": "pmxcd910c8097bd",
     "n": "Gorra abierta 17",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11332,7 +11332,7 @@ window.CATALOGO = [
     "id": "pmxcd91433e4697",
     "n": "Gorra abierta 18",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11343,7 +11343,7 @@ window.CATALOGO = [
     "id": "pmxcd917ed80ef3",
     "n": "Gorra abierta 19",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11354,7 +11354,7 @@ window.CATALOGO = [
     "id": "pmxcd91bcc224fe",
     "n": "Gorra abierta 20",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11365,7 +11365,7 @@ window.CATALOGO = [
     "id": "pmxcd91f893a766",
     "n": "Gorra abierta 21",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11376,7 +11376,7 @@ window.CATALOGO = [
     "id": "pmxcd922ec52fe1",
     "n": "Gorra abierta 22",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11387,7 +11387,7 @@ window.CATALOGO = [
     "id": "pmxcd9263cf1a86",
     "n": "Gorra abierta 23",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11398,7 +11398,7 @@ window.CATALOGO = [
     "id": "pmxcd92969deb56",
     "n": "Gorra abierta 24",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11409,7 +11409,7 @@ window.CATALOGO = [
     "id": "pmxcd92caa08115",
     "n": "Gorra abierta 25",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11420,7 +11420,7 @@ window.CATALOGO = [
     "id": "pmxcd92fa7556fc",
     "n": "Gorra abierta 26",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11431,7 +11431,7 @@ window.CATALOGO = [
     "id": "pmxcd932c706de9",
     "n": "Gorra abierta 27",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11442,7 +11442,7 @@ window.CATALOGO = [
     "id": "pmxcd935f6ec159",
     "n": "Gorra abierta 28",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11453,7 +11453,7 @@ window.CATALOGO = [
     "id": "pmxcd9390d2f6dd",
     "n": "Gorra abierta 29",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11464,7 +11464,7 @@ window.CATALOGO = [
     "id": "pmxcd93c50299c0",
     "n": "Gorra abierta 30",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11475,7 +11475,7 @@ window.CATALOGO = [
     "id": "pmxcd93f7eb1f50",
     "n": "Gorra abierta 31",
     "d": "Gorra.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11501,7 +11501,7 @@ window.CATALOGO = [
     "id": "pmxcdacec33f434",
     "n": "Medias Nike 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11512,7 +11512,7 @@ window.CATALOGO = [
     "id": "pmxcdad6f298d17",
     "n": "Medias Nike 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11523,7 +11523,7 @@ window.CATALOGO = [
     "id": "pmxcdae329e926b",
     "n": "Medias Nike 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11534,7 +11534,7 @@ window.CATALOGO = [
     "id": "pmxcdae8a9ec665",
     "n": "Medias Nike 4",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11550,7 +11550,7 @@ window.CATALOGO = [
     "id": "pmxcdebb9a38c27",
     "n": "Sandalias promo 1",
     "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11561,7 +11561,7 @@ window.CATALOGO = [
     "id": "pmxcdebe88e5c1e",
     "n": "Sandalias promo 2",
     "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11572,7 +11572,7 @@ window.CATALOGO = [
     "id": "pmxcdec15bcbd4b",
     "n": "Sandalias promo 3",
     "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11583,7 +11583,7 @@ window.CATALOGO = [
     "id": "pmxcdec4274bbb7",
     "n": "Sandalias promo 4",
     "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11594,7 +11594,7 @@ window.CATALOGO = [
     "id": "pmxcdec7015a67d",
     "n": "Sandalias promo 5",
     "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11605,7 +11605,7 @@ window.CATALOGO = [
     "id": "pmxcdec9c249e3e",
     "n": "Sandalias promo 6",
     "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -11621,7 +11621,7 @@ window.CATALOGO = [
     "id": "pmxcdeccae0d89d",
     "n": "Tacos de fútbol promo 1",
     "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
+    "p": 35000,
     "t": [
      "nuevo"
     ],
@@ -11632,7 +11632,7 @@ window.CATALOGO = [
     "id": "pmxcdecfb80e7d0",
     "n": "Tacos de fútbol promo 2",
     "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
+    "p": 35000,
     "t": [
      "nuevo"
     ],
@@ -11643,7 +11643,7 @@ window.CATALOGO = [
     "id": "pmxcded2d1b3e4f",
     "n": "Tacos de fútbol promo 3",
     "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
+    "p": 35000,
     "t": [
      "nuevo"
     ],
@@ -11654,7 +11654,7 @@ window.CATALOGO = [
     "id": "pmxcded6cc9feba",
     "n": "Tacos de fútbol promo 4",
     "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
+    "p": 35000,
     "t": [
      "nuevo"
     ],
@@ -11665,7 +11665,7 @@ window.CATALOGO = [
     "id": "pmxcdeddb193baf",
     "n": "Tacos de fútbol promo 5",
     "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
+    "p": 35000,
     "t": [
      "nuevo"
     ],
@@ -11676,7 +11676,7 @@ window.CATALOGO = [
     "id": "pmxcdee2f3618c3",
     "n": "Tacos de fútbol promo 6",
     "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
+    "p": 35000,
     "t": [
      "nuevo"
     ],
@@ -11687,7 +11687,7 @@ window.CATALOGO = [
     "id": "pmxcdee812fd291",
     "n": "Tacos de fútbol promo 7",
     "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
+    "p": 35000,
     "t": [
      "nuevo"
     ],
@@ -11697,6 +11697,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-06T00:48:22.823Z";
+window.PRODUCTOS_ACT = "2026-12-06T01:50:14.431Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
