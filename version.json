@@ -1,10 +1,10 @@
 {
- "v": "2026-12-06T14:00:21.000Z",
- "notas": "Chats: eliminar y vaciar solo con la clave del dueño (ya acepta la clave correcta)",
+ "v": "2026-12-06T14:04:58.000Z",
+ "notas": "Productos: borrar categorías, + Categoría abre la nueva y se queda en la misma pantalla",
  "paginas": {
   "acceder.html": "47",
   "admin-clientes.html": "128",
-  "admin.html": "62",
+  "admin.html": "63",
   "app.html": "51",
   "aprobar.html": "19",
   "catalogo.html": "55",

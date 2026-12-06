@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="62";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="63";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -807,7 +807,13 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const pic=i=>i.img?`<img src="${i.img}" alt="">`:window.svg(i.ic||"chip");
 const newId=()=>"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 
+/* Quedarse en la misma pantalla: recuerda la categoría abierta y dónde iba, aunque la página se recargue */
+const VISTA_K="dalacell-admin-vista";
+function vistaGuardar(){try{sessionStorage.setItem(VISTA_K,JSON.stringify({c:window.catSel??-1,y:Math.round(scrollY),h:location.hash}))}catch(_){}}
+let vistaT=0;addEventListener("scroll",()=>{clearTimeout(vistaT);vistaT=setTimeout(vistaGuardar,250)},{passive:true});addEventListener("pagehide",vistaGuardar);
 function renderList(){
+  if(!window.__vistaOk&&C.length){window.__vistaOk=1;try{const v=JSON.parse(sessionStorage.getItem(VISTA_K)||"null");if(v&&(v.h||"")===(location.hash||"")){if(typeof v.c==="number"&&v.c<C.length)window.catSel=v.c;setTimeout(()=>scrollTo(0,v.y||0),350)}}catch(_){}}
+  if(window.catSel!=null&&window.catSel>=C.length)window.catSel=-1;
   if(!C.length){$("list").innerHTML=`<p class="empty">Todavía no hay categorías. Toca <b>+ Categoría</b>.</p>`;return}
   const nrm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   const q=nrm($("pq")&&$("pq").value).trim();
@@ -915,13 +921,13 @@ $("del").onclick=()=>{
 
 // --- Lista
 $("list").addEventListener("click",e=>{
-  const sel=e.target.closest("[data-catsel]");if(sel){window.catSel=+sel.dataset.catsel;renderList();return}
+  const sel=e.target.closest("[data-catsel]");if(sel){window.catSel=+sel.dataset.catsel;renderList();vistaGuardar();return}
   const ad=e.target.closest("[data-catadd]");if(ad){const ci=+ad.dataset.catadd;C[ci].items.unshift({id:newId(),n:"",d:"",p:0,t:[],ic:"chip"});save();renderList();pickRow(ci,0);setTimeout(()=>{try{$("fName").focus()}catch(_){}},50);toast("Producto nuevo en "+C[ci].cat.trim()+": póngale foto, nombre y precio");return}
   if(e.target.closest("input,textarea"))return;
   const b=e.target.closest("button,[data-pick]");if(!b)return;
   const d=b.dataset;
   if(d.up||d.down){const [ci,ii]=(d.up||d.down).split(",").map(Number);const j=d.up?ii-1:ii+1;const a=C[ci].items;[a[ii],a[j]]=[a[j],a[ii]];if(cur&&cur.c===ci&&(cur.i===ii||cur.i===j))cur.i=cur.i===ii?j:ii;save();renderList();return}
-  if(d.catup||d.catdown){const ci=Number(d.catup||d.catdown);const j=d.catup?ci-1:ci+1;[C[ci],C[j]]=[C[j],C[ci]];cur=null;save();renderList();renderEditor();return}
+  if(d.catup||d.catdown){const ci=Number(d.catup||d.catdown);const j=d.catup?ci-1:ci+1;[C[ci],C[j]]=[C[j],C[ci]];if(window.catSel===ci)window.catSel=j;else if(window.catSel===j)window.catSel=ci;cur=null;save();renderList();renderEditor();vistaGuardar();return}
   if(d.slot!==undefined){slotCat=Number(d.slot);$("slotFile").click();return}
   if(d.pdel){const [ci,ii]=d.pdel.split(",").map(Number);
     if(!b.dataset.armed){b.dataset.armed=1;b.classList.add("armed");b.textContent="¿Seguro?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.classList.remove("armed");b.textContent="🗑 Borrar"}},3000);return}
@@ -929,9 +935,12 @@ $("list").addEventListener("click",e=>{
   if(d.catvac){const ci=Number(d.catvac);
     if(!b.dataset.armed){b.dataset.armed=1;b.textContent=`¿Borrar los ${C[ci].items.length}?`;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Vaciar"}},3500);return}
     C[ci].items=[];if(cur&&cur.c===ci)cur=null;save();renderList();renderEditor();toast(`Categoría ${C[ci].cat} vaciada`);return}
-  if(d.catdel){const ci=Number(d.catdel);
-    if(C[ci].items.length){toast("Primero mueve o borra los productos de esta categoría");return}
-    C.splice(ci,1);cur=null;save();renderList();renderEditor();return}
+  if(d.catdel){const ci=Number(d.catdel),n=C[ci].items.length,nom=(C[ci].cat||"").trim()||"Sin nombre";
+    if(!b.dataset.armed){b.dataset.armed=1;b.classList.add("armed");b.textContent=n?`¿Borrar con sus ${n} productos?`:"¿Borrar?";b.style.width="auto";b.style.padding="0 10px";
+      setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.classList.remove("armed");b.textContent="🗑";b.style.width=b.style.padding=""}},3500);return}
+    C.splice(ci,1);cur=null;
+    if(window.catSel===ci)window.catSel=C.length?Math.min(ci,C.length-1):-1;else if(window.catSel>ci)window.catSel--;
+    save();renderList();renderEditor();vistaGuardar();toast(`🗑 Categoría “${nom}” borrada${n?` con sus ${n} productos`:""}. Toque 🚀 Publicar para que se quite de la tienda.`);return}
   if(d.pick){e.stopPropagation();const [ci,ii]=d.pick.split(",").map(Number);pickRow(ci,ii)}
 });
 $("pq").addEventListener("input",renderList);
@@ -940,7 +949,10 @@ $("list").addEventListener("input",e=>{const t=e.target,k=t.dataset.fn||t.datase
     if(t.dataset.fn!==undefined)it.n=t.value;else if(t.dataset.fp!==undefined)it.p=Number(t.value)||0;else it.d=t.value;
     t.classList.toggle("miss",t.dataset.fd===undefined&&!t.value);save();
     if(cur&&cur.c===ci&&cur.i===ii){$("fName").value=it.n||"";$("fPrice").value=it.p||"";$("fDesc").value=it.d||"";preview()}return}if(e.target.dataset.catname!==undefined){C[Number(e.target.dataset.catname)].cat=e.target.value;save();if(cur)renderEditor()}});
-$("addCat").onclick=()=>{C.push({cat:"Nueva categoría",items:[]});save();renderList();toast("Categoría creada: cámbiale el nombre en la lista")};
+$("addCat").onclick=()=>{const ya=C.findIndex(c=>c.cat.trim()==="Nueva categoría"&&!c.items.length);
+  if(ya>=0){window.catSel=ya}else{C.push({cat:"Nueva categoría",items:[]});window.catSel=C.length-1;save()}
+  renderList();vistaGuardar();setTimeout(()=>{const i=document.querySelector(`[data-catname="${window.catSel}"]`);if(i){i.scrollIntoView({behavior:"smooth",block:"center"});i.focus();i.select()}},60);
+  toast(ya>=0?"Ya tiene una categoría nueva vacía: escríbale el nombre":"Categoría creada: escríbale el nombre")};
 $("addProd").onclick=()=>{
   if(!C.length)C.push({cat:"Productos",items:[]});
   const ci=cur?cur.c:0;
