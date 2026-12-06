@@ -1,14 +1,14 @@
 {
- "v": "2026-12-06T05:00:09.300Z",
- "notas": "Mejoras en la app",
+ "v": "2026-12-06T05:01:11.101Z",
+ "notas": "Entregas con número consecutivo",
  "paginas": {
   "acceder.html": "46",
-  "admin-clientes.html": "123",
+  "admin-clientes.html": "124",
   "admin.html": "61",
   "app.html": "51",
   "aprobar.html": "19",
   "catalogo.html": "54",
-  "colaborador.html": "37",
+  "colaborador.html": "38",
   "cuenta.html": "28",
   "entrar.html": "38",
   "index.html": "53",
