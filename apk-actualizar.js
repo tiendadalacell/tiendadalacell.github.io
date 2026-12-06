@@ -1,4 +1,4 @@
-/* DALACELL · Aviso dentro de las apps Android cuando hay una APK nueva.
+/* DALACELL STORE · Aviso dentro de las apps Android cuando hay una APK nueva.
    Compara la versión instalada (DlxVer/NNN en el agente) con descargas/versiones.json.
    © 2026 Bryan Hernández Chaves. Todos los derechos reservados. */
 (function(){

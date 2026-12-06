@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Proveedores · DALACELL</title>
+<title>Proveedores · DALACELL STORE</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1a0b2e">
 <link rel="icon" type="image/png" href="favicon-v2-48.png">
@@ -39,9 +39,9 @@ main{max-width:760px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-i
 </style>
 </head>
 <body>
-<div class="top"><img src="icono-v2-192.png" alt=""><h1 id="tt">DALACELL Proveedores<small id="st">Pedidos de la tienda</small></h1><a class="btn" href="catalogo.html">🛍️ Tienda</a><button type="button" class="btn" id="out" hidden>Salir</button></div>
+<div class="top"><img src="icono-v2-192.png" alt=""><h1 id="tt">DALACELL STORE Proveedores<small id="st">Pedidos de la tienda</small></h1><a class="btn" href="catalogo.html">🛍️ Tienda</a><button type="button" class="btn" id="out" hidden>Salir</button></div>
 <main id="app"></main>
-<p class="pie">© 2026 DALACELL. Todos los derechos reservados. · <a href="aviso-legal.html" style="color:#a78bfa">Aviso legal</a></p>
+<p class="pie">© 2026 DALACELL STORE. Todos los derechos reservados. · <a href="aviso-legal.html" style="color:#a78bfa">Aviso legal</a></p>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},app=$("app"),S=window.SUPA||{},K="dlx-prov-codigo",COD="",NOM="",L=[],FIL="pend",timer=0,antes=-1,abierto=null;
@@ -51,7 +51,7 @@ function rpc(fn,b){return fetch(S.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:
 function fh(s){try{return new Date(s).toLocaleString("es-CR",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}catch(_){return s}}
 function sonar(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var c=new A(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=740;g.gain.setValueAtTime(.18,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.5);o.start();o.stop(c.currentTime+.5)}catch(_){}}
 function login(msg){$("out").hidden=true;$("st").textContent="Pedidos de la tienda";
-  app.innerHTML='<form class="log" id="lf"><img src="icono-v2-192.png" alt=""><b style="font-size:19px">Entrar como proveedor</b><p class="nota">Escriba el código que le dio DALACELL.</p><input id="lc" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO" aria-label="Código de proveedor"><p class="err" id="le" '+(msg?"":"hidden")+'>'+esc(msg||"")+'</p><button class="btn p" style="min-height:50px;font-size:17px">Entrar</button><p class="nota">¿No tiene código? Pídaselo a DALACELL.</p></form>';
+  app.innerHTML='<form class="log" id="lf"><img src="icono-v2-192.png" alt=""><b style="font-size:19px">Entrar como proveedor</b><p class="nota">Escriba el código que le dio DALACELL STORE.</p><input id="lc" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO" aria-label="Código de proveedor"><p class="err" id="le" '+(msg?"":"hidden")+'>'+esc(msg||"")+'</p><button class="btn p" style="min-height:50px;font-size:17px">Entrar</button><p class="nota">¿No tiene código? Pídaselo a DALACELL STORE.</p></form>';
   $("lf").onsubmit=function(e){e.preventDefault();entrar($("lc").value)}}
 function entrar(c){c=String(c||"").trim().toUpperCase().replace(/[^A-Z0-9-]/g,"");if(c.length<8)return login("El código está incompleto.");
   app.innerHTML='<p class="vac">Entrando…</p>';
@@ -59,8 +59,8 @@ function entrar(c){c=String(c||"").trim().toUpperCase().replace(/[^A-Z0-9-]/g,""
     COD=c;NOM=n;try{localStorage.setItem(K,c)}catch(_){}$("tt").firstChild.nodeValue="Hola, "+n+" ";$("out").hidden=false;traer(true)})
    .catch(function(){login("No se pudo conectar. Revise el internet.")})}
 function traer(prim){return rpc("prov_pedidos",{p_codigo:COD}).then(function(l){L=l||[];var nv=L.filter(function(x){return x.estado==="nuevo"}).length;
-    if(!prim&&antes>=0&&nv>antes){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(_){}sonar();try{if(window.Notification&&Notification.permission==="granted")new Notification("🆕 Pedido nuevo de DALACELL",{body:(L[0]||{}).producto||"",icon:"icono-v2-192.png",tag:"dlx-prov"})}catch(_){}}
-    antes=nv;document.title=(nv?"("+nv+") ":"")+"Proveedores · DALACELL";pintar()}).catch(function(){$("st").textContent="Sin conexión · reintentando…"}).then(ciclo)}
+    if(!prim&&antes>=0&&nv>antes){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(_){}sonar();try{if(window.Notification&&Notification.permission==="granted")new Notification("🆕 Pedido nuevo de DALACELL STORE",{body:(L[0]||{}).producto||"",icon:"icono-v2-192.png",tag:"dlx-prov"})}catch(_){}}
+    antes=nv;document.title=(nv?"("+nv+") ":"")+"Proveedores · DALACELL STORE";pintar()}).catch(function(){$("st").textContent="Sin conexión · reintentando…"}).then(ciclo)}
 function ciclo(){clearTimeout(timer);timer=setTimeout(function(){if(!document.hidden&&COD)traer()},document.hidden?120000:30000)}
 function pintar(){var pend=L.filter(function(x){return x.estado==="nuevo"||x.estado==="lo_tengo"});var V=FIL==="pend"?pend:L;
   $("st").textContent=pend.length?pend.length+" pedido"+(pend.length===1?"":"s")+" por atender":"Al día ✅";
@@ -77,7 +77,7 @@ function pintar(){var pend=L.filter(function(x){return x.estado==="nuevo"||x.est
   var f=abierto&&$("f"+abierto);if(f){f.onsubmit=function(e){e.preventDefault();var d=$("fd").value,h=$("fh").value||"09:00";if(!d){alert("Escoja el día en que está listo.");return}
     responder(abierto,"lo_tengo",new Date(d+"T"+h+":00").toISOString(),$("fr").value.trim())};$("fx").onclick=function(){abierto=null;pintar()}}}
 function form(x){var hoy=new Date(),d=x.listo_para?new Date(x.listo_para):hoy,dd=function(n){return String(n).padStart(2,"0")};
-  return'<form class="res" id="f'+x.id+'"><b>✅ ¿Qué día y a qué hora está listo?</b><div class="row2"><label>Día<input id="fd" type="date" value="'+d.getFullYear()+"-"+dd(d.getMonth()+1)+"-"+dd(d.getDate())+'" min="'+hoy.getFullYear()+"-"+dd(hoy.getMonth()+1)+"-"+dd(hoy.getDate())+'"></label><label>Hora<input id="fh" type="time" value="'+(x.listo_para?dd(d.getHours())+":"+dd(d.getMinutes()):"14:00")+'"></label></div><label>Comentario (opcional)<textarea id="fr" rows="2" maxlength="500" placeholder="Ej.: lo tengo en celeste y negro">'+esc(x.respuesta||"")+'</textarea></label><div class="acc"><button type="button" class="btn" id="fx">Cancelar</button><button class="btn v">📤 Enviar a DALACELL</button></div></form>'}
+  return'<form class="res" id="f'+x.id+'"><b>✅ ¿Qué día y a qué hora está listo?</b><div class="row2"><label>Día<input id="fd" type="date" value="'+d.getFullYear()+"-"+dd(d.getMonth()+1)+"-"+dd(d.getDate())+'" min="'+hoy.getFullYear()+"-"+dd(hoy.getMonth()+1)+"-"+dd(hoy.getDate())+'"></label><label>Hora<input id="fh" type="time" value="'+(x.listo_para?dd(d.getHours())+":"+dd(d.getMinutes()):"14:00")+'"></label></div><label>Comentario (opcional)<textarea id="fr" rows="2" maxlength="500" placeholder="Ej.: lo tengo en celeste y negro">'+esc(x.respuesta||"")+'</textarea></label><div class="acc"><button type="button" class="btn" id="fx">Cancelar</button><button class="btn v">📤 Enviar a DALACELL STORE</button></div></form>'}
 function responder(id,est,listo,resp){rpc("prov_responder",{p_codigo:COD,p_id:id,p_estado:est,p_listo:listo,p_resp:resp||""}).then(function(){abierto=null;try{navigator.vibrate&&navigator.vibrate(60)}catch(_){}return traer()}).catch(function(){alert("No se pudo enviar. Revise el internet e intente otra vez.")})}
 $("out").onclick=function(){try{localStorage.removeItem(K)}catch(_){}COD="";clearTimeout(timer);login()};
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&COD)traer()});

@@ -1,4 +1,4 @@
-// © 2026 Bryan Hernández Chaves · DALACELL. Todos los derechos reservados.
+// © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados.
 // Herramientas de seguridad compartidas: avisos por WhatsApp y correo, subadministradores y autorizaciones.
 (function(){
   var ENC=new TextEncoder(),DEC=new TextDecoder();
@@ -13,8 +13,8 @@
   function subDe(u){u=String(u||"").trim().toLowerCase();return(S().subs||[]).find(function(x){return String(x.u).toLowerCase()===u})||null}
   function subSesion(){try{var s=JSON.parse(sessionStorage.getItem("dalacell-sub")||localStorage.getItem("dalacell-sub-rec")||"null");if(!s)return null;var x=subDe(s.u);if(!x||x.off||x.h!==s.h)return null;return x}catch(_){return null}}
   // ---- avisos al dueño: correo (FormSubmit) y WhatsApp automático (CallMeBot, si tiene su clave)
-  function avisar(texto,asunto){var c=S(),out=[];var msg="DALACELL · "+new Date().toLocaleString("es-CR")+"\n"+texto;
-    try{if(c.mail)out.push(fetch("https://formsubmit.co/ajax/"+encodeURIComponent(c.mail),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:asunto||"🔐 DALACELL: aviso de seguridad",mensaje:msg,_template:"box",_captcha:"false"})}).catch(function(){}))}catch(_){}
+  function avisar(texto,asunto){var c=S(),out=[];var msg="DALACELL STORE · "+new Date().toLocaleString("es-CR")+"\n"+texto;
+    try{if(c.mail)out.push(fetch("https://formsubmit.co/ajax/"+encodeURIComponent(c.mail),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:asunto||"🔐 DALACELL STORE: aviso de seguridad",mensaje:msg,_template:"box",_captcha:"false"})}).catch(function(){}))}catch(_){}
     try{if(c.cmb&&c.wa)out.push(fetch("https://api.callmebot.com/whatsapp.php?phone=%2B"+String(c.wa).replace(/\D/g,"")+"&text="+encodeURIComponent(msg)+"&apikey="+encodeURIComponent(c.cmb),{mode:"no-cors"}).catch(function(){}))}catch(_){}
     return Promise.all(out)}
   function waLink(tel,texto){tel=String(tel||"").replace(/\D/g,"");if(tel.length===8)tel="506"+tel;return"https://wa.me/"+tel+"?text="+encodeURIComponent(texto)}

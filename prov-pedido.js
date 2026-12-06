@@ -1,6 +1,6 @@
-/* DALACELL · Pedir un producto al proveedor desde el Chat de clientes o la página de Proveedores:
+/* DALACELL STORE · Pedir un producto al proveedor desde el Chat de clientes o la página de Proveedores:
    por WhatsApp con la foto y/o a la app del proveedor. Solo para el dueño (usa su sesión).
-   © 2026 DALACELL. Todos los derechos reservados. */
+   © 2026 DALACELL STORE. Todos los derechos reservados. */
 (function(){
   var esc = function(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   function prods(){ var L = []; (window.CATALOGO_TODO || window.CATALOGO || []).forEach(function(c){ (c.items || []).forEach(function(i){ if (String(i.n || "").trim()) L.push({ id: i.id, n: i.n, img: i.img || "", cat: c.cat, d: i.d || "" }); }); }); return L; }
@@ -59,7 +59,7 @@
         return { c: c, n: n, p: pv(s.value), cod: (M[sel.id] && M[sel.id].cod) || "" }; };
       document.getElementById("ppW").onclick = function(){ var d = datos(); if (!d) return; if (!d.p) { alert("Ese proveedor no tiene número."); return; }
         var t = String(d.p.tel || "").replace(/\D/g, "").slice(-8);
-        var txt = "Hola " + d.p.n.split(" ")[0] + ", le escribe DALACELL (7047-7013). Necesito:\n• " + sel.n + (d.cod ? " (código " + d.cod + ")" : "") + "\n• Cantidad: " + d.c + (d.n ? "\n• " + (/^talla/i.test(d.n) ? d.n : "Nota: " + d.n) : "") + (sel.img ? "\n📷 Foto: " + new URL(sel.img, location.href).href : "") + "\n¿Lo tiene disponible y qué día y hora está listo?";
+        var txt = "Hola " + d.p.n.split(" ")[0] + ", le escribe DALACELL STORE (7047-7013). Necesito:\n• " + sel.n + (d.cod ? " (código " + d.cod + ")" : "") + "\n• Cantidad: " + d.c + (d.n ? "\n• " + (/^talla/i.test(d.n) ? d.n : "Nota: " + d.n) : "") + (sel.img ? "\n📷 Foto: " + new URL(sel.img, location.href).href : "") + "\n¿Lo tiene disponible y qué día y hora está listo?";
         DLX_PROV_WA({ tel: t, web: d.p.web, texto: txt, img: sel.img, conLink: true }); document.getElementById("ppM").textContent = "✅ Abriendo WhatsApp del proveedor…"; };
       A.onclick = function(){ var d = datos(); if (!d) return; var a = app(); if (!a) return; A.disabled = true; A.textContent = "Enviando…";
         sb.from("pedidos_prov").insert({ prov: a.codigo, producto: sel.n, cantidad: d.c, nota: d.n || null, img: sel.img ? new URL(sel.img, location.href).href : null }).then(function(r){

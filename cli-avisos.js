@@ -1,6 +1,6 @@
-/* DALACELL · Aviso de mensajes nuevos de CLIENTES en las páginas del dueño.
+/* DALACELL STORE · Aviso de mensajes nuevos de CLIENTES en las páginas del dueño.
    Usa la sesión de "Chat de clientes" de este aparato (solo el dueño la tiene). Toque el aviso para ir al chat.
-   © 2026 DALACELL. Todos los derechos reservados. */
+   © 2026 DALACELL STORE. Todos los derechos reservados. */
 (function(){
   if (window.__dlxCliAv) return; var enChat = /chat-clientes\.html/.test(location.pathname), enProv = /proveedores-app\.html/.test(location.pathname); window.__dlxCliAv = 1;
   var URL0 = "https://kerqjontlqwzfjljfenv.supabase.co", KEY = "sb_publishable_MeFKcXxdnC792YfsMZgDjA_HxLoD7NS";
@@ -39,7 +39,7 @@
         .then(function(r){ return r.ok ? r.json() : null; }).then(function(l){ if (!l) return; var n = l.length; if (!n) { bp.hidden = true; antesP = 0; return; }
           var u = l[0], w = ""; try { w = u.listo_para ? " · " + new Date(u.listo_para).toLocaleString("es-CR", { weekday: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : ""; } catch (_) {}
           bp.innerHTML = "📦 <span>" + n + " respuesta" + (n === 1 ? "" : "s") + " de proveedores<small></small></span>"; bp.querySelector("small").textContent = u.producto + ": " + (EST[u.estado] || u.estado) + w; bp.hidden = false;
-          if (antesP >= 0 && n > antesP) { try { navigator.vibrate && navigator.vibrate([100, 60, 100]); } catch (_) {} sonar(); try { if (window.Notification && Notification.permission === "granted") { var no = new Notification("📦 Respuesta de proveedor · DALACELL", { body: u.producto + ": " + (EST[u.estado] || u.estado) + w, icon: "icono-v2-192.png", tag: "dlx-prov" }); no.onclick = function(){ window.focus(); location.href = "proveedores-app.html"; }; } } catch (_) {} }
+          if (antesP >= 0 && n > antesP) { try { navigator.vibrate && navigator.vibrate([100, 60, 100]); } catch (_) {} sonar(); try { if (window.Notification && Notification.permission === "granted") { var no = new Notification("📦 Respuesta de proveedor · DALACELL STORE", { body: u.producto + ": " + (EST[u.estado] || u.estado) + w, icon: "icono-v2-192.png", tag: "dlx-prov" }); no.onclick = function(){ window.focus(); location.href = "proveedores-app.html"; }; } } catch (_) {} }
           antesP = n; }).catch(function(){});
       if (enChat) return;
       return fetch(S().url + "/rest/v1/chat_tienda?select=id,nombre,texto&de=eq.cliente&visto=eq.false&order=id.desc&limit=50", { headers: { apikey: S().key, Authorization: "Bearer " + t } })
@@ -53,7 +53,7 @@
           if (antes >= 0 && n > antes) {
             try { navigator.vibrate && navigator.vibrate([150, 80, 150]); } catch (_) {}
             sonar();
-            try { if (window.Notification && Notification.permission === "granted") { var no = new Notification("💬 " + q + " · DALACELL", { body: tx.slice(0, 120), icon: "icono-v2-192.png", tag: "dlx-cli" }); no.onclick = function(){ window.focus(); location.href = "chat-clientes.html"; }; } } catch (_) {}
+            try { if (window.Notification && Notification.permission === "granted") { var no = new Notification("💬 " + q + " · DALACELL STORE", { body: tx.slice(0, 120), icon: "icono-v2-192.png", tag: "dlx-cli" }); no.onclick = function(){ window.focus(); location.href = "chat-clientes.html"; }; } } catch (_) {}
           }
           antes = n;
         });

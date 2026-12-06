@@ -1,4 +1,4 @@
-// © 2026 Bryan Hernández Chaves · DALACELL — botón "Atrás" en todas las páginas
+// © 2026 Bryan Hernández Chaves · DALACELL STORE — botón "Atrás" en todas las páginas
 (function(){if(document.getElementById("dlxAtras"))return;
   var st=document.createElement("style");st.textContent="#dlxAtras{position:fixed;left:14px;width:auto;margin:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9990;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:11px 16px 11px 13px;background:rgba(20,26,36,.88);color:#fff;font:800 15px/1 system-ui,-apple-system,Roboto,sans-serif;box-shadow:0 8px 22px -6px rgba(0,0,0,.45);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .15s,background .15s}#dlxAtras:hover{background:#7C3AED;transform:translateX(-2px)}#dlxAtras:active{transform:scale(.94)}#dlxAtras b{font-size:19px;line-height:1}@media print{#dlxAtras{display:none}}";
   document.head.appendChild(st);
