@@ -14,7 +14,7 @@ Tienda en línea y sistema de cobros de **DALACELL** (Costa Rica). Vende tenis, 
 - Repositorio (público): **github.com/tiendadalacell/tiendadalacell.github.io**, rama `main`, servido con **GitHub Pages**.
 - La cuenta que publica es la del dueño (`facturasbrianyzaack-sys`). Otras cuentas no tienen permiso de escritura.
 - **No hay servidor ni base de datos.** Todo es HTML + JS puro. Los datos viven en dos archivos `.js` del repositorio y en el navegador del dueño.
-- WhatsApp de la tienda: `50670477013`. Moneda: colones (₡), formato `toLocaleString("es-CR")`.
+- WhatsApp de la tienda (clientes, pedidos, proveedores): `50670477013`. WhatsApp del dueño solo para seguridad, contraseñas y códigos de rescate: `50670989264` (en `seguridad.js`). Moneda: colones (₡), formato `toLocaleString("es-CR")`.
 
 ## 2. Archivos
 

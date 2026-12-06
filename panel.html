@@ -321,7 +321,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     <div class="sgcols">
       <div class="blk">
         <h3>📣 Avisos al dueño <small>(únicos medios de recuperación)</small></h3>
-        <label>WhatsApp del dueño<input id="sWa" inputmode="tel" placeholder="7047 7013"></label>
+        <label>WhatsApp del dueño<input id="sWa" inputmode="tel" placeholder="7098 9264"></label>
         <label>Correo del dueño<input id="sMail" type="email" placeholder="correo@gmail.com"></label>
         <label>Clave de CallMeBot <small>(para que el WhatsApp llegue solo)</small><input id="sCmb" inputmode="numeric" placeholder="Ej. 123456"></label>
         <details class="nota"><summary><b>¿Cómo saco la clave de CallMeBot?</b></summary>
@@ -577,7 +577,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
    if(oks.indexOf(h)>=0){d.remove();res(true)}else{i.value="";d.querySelector(".e").hidden=false}}})}
  window.__panelClave=pedirClave;
  var SEGL=null,sel={prod:1};
- function L(){if(!SEGL)SEGL=JSON.parse(JSON.stringify(window.SEG||{wa:"50670477013",mail:"brianyzaack@gmail.com",cmb:"",subs:[]}));SEGL.subs=SEGL.subs||[];return SEGL}
+ function L(){if(!SEGL)SEGL=JSON.parse(JSON.stringify(window.SEG||{wa:"50670989264",mail:"brianyzaack@gmail.com",cmb:"",subs:[]}));SEGL.subs=SEGL.subs||[];return SEGL}
  var PERM=function(){return(window.SEGU&&SEGU.PERM)||{prod:"🛍️ Productos, fotos, inventario y tienda",ventas:"📋 Ventas y proveedores",gastos:"💸 Gastos y tarjetas",pedidos:"🛒 Pedidos y abonos (colaboradores)"}};
  function pinta(){var S=L(),P=PERM(),ks=Object.keys(P);$("sWa").value=String(S.wa||"").replace(/^506/,"");$("sMail").value=S.mail||"";$("sCmb").value=S.cmb||"";
   $("sPerm").innerHTML=ks.map(function(k){return'<button type="button" data-sp="'+k+'" aria-pressed="'+!!sel[k]+'">'+esc(P[k])+'</button>'}).join("");

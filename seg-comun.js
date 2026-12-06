@@ -2,7 +2,7 @@
 // Herramientas de seguridad compartidas: avisos por WhatsApp y correo, subadministradores y autorizaciones.
 (function(){
   var ENC=new TextEncoder(),DEC=new TextDecoder();
-  var S=function(){return window.SEG||{wa:"50670477013",mail:"brianyzaack@gmail.com",cmb:"",subs:[]}};
+  var S=function(){return window.SEG||{wa:"50670989264",mail:"brianyzaack@gmail.com",cmb:"",subs:[]}};
   function b64u(u8){var s="";for(var i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
   function unb64u(t){t=String(t).replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";return Uint8Array.from(atob(t),function(c){return c.charCodeAt(0)})}
   var jEnc=function(o){return b64u(ENC.encode(JSON.stringify(o)))},jDec=function(t){return JSON.parse(DEC.decode(unb64u(t)))};
