@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><script src="prueba.js?v=1"></script><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="51";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="52";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL STORE</title>
@@ -87,7 +87,7 @@ h2 small{font:500 .75rem var(--body);color:var(--muted);text-transform:uppercase
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:520px){.two{grid-template-columns:1fr}}
 label{font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px}
-.field input,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
 .totals{display:flex;flex-direction:column;gap:4px;font-variant-numeric:tabular-nums}
 .totals div{display:flex;justify-content:space-between;color:var(--muted)}
 .totals .t{color:var(--ink);font-weight:700;font-size:1.15rem;font-family:var(--display)}
@@ -295,8 +295,9 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     </div>
     <div class="two">
       <div class="field"><label for="who">Tu nombre</label><input id="who" placeholder="Ej. Ana López"></div>
-      <div class="field"><label for="pay">Forma de pago</label><input id="pay" placeholder="Efectivo, tarjeta, transferencia"></div>
+      <div class="field"><label for="tel">Tu teléfono (WhatsApp)</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 8888 8888"></div>
     </div>
+    <div class="field"><label for="pay">Forma de pago</label><select id="pay"><option value="">— Escoja —</option><option>SINPE</option><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option></select></div>
     <div class="field" id="addrBox" hidden><label for="addr">Dirección de entrega</label><input id="addr" placeholder="Calle, número, colonia, ciudad"></div>
     <div class="field"><label for="notes">Comentarios</label><textarea id="notes" rows="2" placeholder="Color, modelo de tu celular, horario para recibir…"></textarea></div>
     <div class="totals">
@@ -406,6 +407,7 @@ function ticket(){
   for(const [id,q] of Object.entries(cart)) if(byId[id]) s+=`• ${q} x ${byId[id].n} — ${money(byId[id].p*q)}\n`;
   s+=`\nSubtotal: ${money(T.s)}\nEnvío: ${mode==="Recoger en tienda"?"Recojo en tienda":(T.ship?money(T.ship):"Gratis")}\nTOTAL: ${money(T.total)}\n`;
   if(v("who")) s+=`\nNombre: ${v("who")}`;
+  if(v("tel")) s+=`\nWhatsApp: ${v("tel")}`;
   s+=`\nEntrega: ${mode}`;
   if(mode==="Envío a domicilio"&&v("addr")) s+=`\nDirección: ${v("addr")}`;
   if(v("pay")) s+=`\nPago: ${v("pay")}`;
@@ -428,13 +430,18 @@ $("openCart").onclick=open;
 addEventListener("abrir-carrito",()=>{if(totals().n)open();else toast("Tu carrito está vacío")});
 if(location.hash==="#carrito")setTimeout(()=>{if(totals().n)open()},300);$("close").onclick=close;$("scrim").onclick=close;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("drawer").hidden)close()});
-$("confirm").onclick=()=>{const s=ticket();$("ticket").textContent=s;const w=$("wa"),chat=window.DLX_CANAL&&DLX_CANAL.destino==="chat";delete w.dataset.ya;
-  if(chat){w.removeAttribute("href");w.removeAttribute("target");w.dataset.chat="1";w.textContent="💬 Enviar al chat de la tienda";$("waNota").innerHTML="El pedido llega al <b>chat de la tienda</b> y le respondemos ahí mismo (toque el asistente 🤖)."}
+/* Teléfono del cliente: se acuerda y se llena solo si ya entró a su cuenta */
+try{const c=JSON.parse(localStorage.getItem("dlx-cliente")||"null")||{};const t0=localStorage.getItem("dlx-tel")||c.t||"";if(t0)$("tel").value=t0;if(!$("who").value&&c.n)$("who").value=c.n}catch(e){}
+$("tel").addEventListener("change",()=>{try{localStorage.setItem("dlx-tel",$("tel").value.trim())}catch(e){}});
+const telOk=()=>String($("tel").value).replace(/\D/g,"").length>=8;
+$("confirm").onclick=()=>{if(!telOk()){toast("Escriba su teléfono (WhatsApp) para poder contactarlo");$("tel").focus();return}const s=ticket();$("ticket").textContent=s;const w=$("wa"),chat=window.DLX_CANAL&&DLX_CANAL.destino==="chat";delete w.dataset.ya;
+  if(chat){w.removeAttribute("href");w.removeAttribute("target");w.dataset.chat="1";w.textContent="💬 Enviar al chat de la tienda";$("waNota").innerHTML="El pedido llega al <b>chat de la tienda</b> y le respondemos ahí mismo."}
   else{delete w.dataset.chat;w.target="_blank";w.href=`https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent(s)}`;w.textContent="Enviar por WhatsApp";$("waNota").innerHTML='Si WhatsApp no se abre, copia el pedido y mándalo al <b style="user-select:all">'+escC(TIENDA.telefonoVisible||("+"+TIENDA.whatsapp))+'</b>.'}
   $("ticketBox").hidden=false;$("ticket").scrollIntoView({behavior:"smooth",block:"center"})};
 $("wa").addEventListener("click",e=>{const w=$("wa");if(!w.dataset.chat)return;e.preventDefault();if(w.dataset.ya)return;
   let nom=$("who").value.trim();if(!nom){try{nom=(JSON.parse(localStorage.getItem("dlx-cliente")||"null")||{}).n||""}catch(_){}}
   if(!nom){toast("Escriba su nombre arriba para enviar el pedido");$("who").focus();return}
+  if(!telOk()){toast("Escriba su teléfono (WhatsApp) para poder contactarlo");$("tel").focus();return}
   w.style.pointerEvents="none";w.textContent="Enviando…";
   DLX_CANAL.enviarChat($("ticket").textContent+"\n[[DLX:"+JSON.stringify({t:"carrito",items:Object.entries(cart).filter(([id])=>byId[id]).map(([id,q])=>({id,n:byId[id].n,q}))})+"]]",nom).then(()=>{w.dataset.ya="1";w.textContent="✅ Enviado al chat";toast("✅ Pedido enviado a la tienda");close();try{window.DLX_CHAT&&DLX_CHAT.abrir()}catch(_){}})
     .catch(()=>{w.textContent="💬 Enviar al chat de la tienda";toast("No se pudo enviar. Revise el internet")}).finally(()=>{w.style.pointerEvents=""})});
