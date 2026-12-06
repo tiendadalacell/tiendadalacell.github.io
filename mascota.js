@@ -447,8 +447,7 @@
       var envio = document.getElementById("wa");
       if (envio) envio.addEventListener("click", function(){ baila(3000); dice("¡Gracias por su pedido! 🎉 Ya se lo respondemos por WhatsApp.", "", 6000); });
     }
-    // De vez en cuando saluda y manda un mensaje solo (consejos, novedades, ofertas)
-    setInterval(function(){ if (!OFF && !document.hidden && !m.classList.contains("dice") && !chAbierto && m.isConnected) saluda(); }, 25000);
+    // Ya no sale solo cada rato: solo habla si el cliente lo toca
     var NOVE = TODOS.filter(function(i){ return i.img; });
     function mensajeSolo(){
       if (OFF || document.hidden || chAbierto || m.classList.contains("dice") || !m.isConnected) return;
@@ -458,7 +457,6 @@
       } else html = CONSEJOS[k % CONSEJOS.length];
       saluda(); dice(html, '<button type="button" class="wa" data-ch>💬 Escribirme</button>', 9000);
     }
-    setInterval(mensajeSolo, 45000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
 })();
