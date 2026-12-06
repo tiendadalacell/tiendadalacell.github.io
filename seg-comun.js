@@ -15,7 +15,7 @@
   // ---- avisos al dueño: correo (FormSubmit) y WhatsApp automático (CallMeBot, si tiene su clave)
   // Devuelve {mail:{ok,msg}, wa:{ok,msg}} para poder decir qué pasó de verdad.
   function avisar(texto,asunto){var c=S(),r={mail:{ok:false,msg:"No hay correo puesto."},wa:{ok:false,msg:"No hay clave de CallMeBot: el WhatsApp no se manda solo."}},out=[];var msg="DALACELL STORE · "+new Date().toLocaleString("es-CR",{timeZone:"America/Costa_Rica"})+"\n"+texto;
-    try{if(c.mail)out.push(fetch("https://formsubmit.co/ajax/"+encodeURIComponent(c.mail),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:asunto||"🔐 DALACELL STORE: aviso de seguridad",mensaje:msg,_template:"box",_captcha:"false"})})
+    try{if(c.mail)out.push(fetch("https://formsubmit.co/ajax/"+encodeURIComponent(c.fid&&c.fidMail===c.mail?c.fid:c.mail),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:asunto||"🔐 DALACELL STORE: aviso de seguridad",mensaje:msg,_template:"box",_captcha:"false"})})
       .then(function(x){return x.json().catch(function(){return{success:x.ok?"true":"false",message:"Respuesta "+x.status}})})
       .then(function(j){var ok=String(j.success)==="true",m=String(j.message||"");
         if(ok)r.mail={ok:true,msg:"Correo enviado a "+c.mail+". Si no lo ve, revise Spam y Promociones."};
