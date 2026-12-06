@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 05/12/2026
+// Archivo generado por admin.html — 5/12/2026, 6:33:04 p. m.
 window.TIENDA = {
  "nombre": "DALACELL",
  "whatsapp": "50670477013",
@@ -943,24 +943,24 @@ window.CATALOGO = [
    {
     "id": "pmx6qopzut8h",
     "n": "Audífonos inalámbricos M39",
-    "d": "Bluetooth 5.3, estuche de carga con pantalla digital y sonido estéreo.",
+    "d": "",
     "p": 0,
     "t": [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/133ff56019ad2f4d.jpg"
+    "img": "fotos/c1e4a8f464370c04.jpg"
    },
    {
     "id": "pmx6qoq3abh3",
-    "n": "Cámara digital Mini Flip LK-027",
-    "d": "Pantalla abatible hacia arriba, compacta y portátil. Ideal para fotos y videos. Colores: rosado, celeste, blanco y negro.",
+    "n": "Cámara digital Mini Flip",
+    "d": "",
     "p": 0,
     "t": [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/e9f4747817098e63.jpg"
+    "img": "fotos/a7d2a932fb9aee37.jpg"
    }
   ]
  },
@@ -2478,6 +2478,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-05T15:11:50.206Z";
-// Los productos sin nombre se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
+window.PRODUCTOS_ACT = "2026-12-06T00:33:04.218Z";
+// Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
