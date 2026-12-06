@@ -28,7 +28,7 @@ Tienda en línea y sistema de cobros de **DALACELL** (Costa Rica). Vende tenis, 
 | `admin-clientes.html` | **Clientes, pagos, cobros, pedidos y préstamos**. Es el archivo más grande. **⚡ Publicar** sube `clientes.js`. | Dueño |
 | `productos.js` | Datos públicos de la tienda y el catálogo (`window.TIENDA`, `window.CATALOGO`). Lo genera `admin.html`. | Todos |
 | `clientes.js` | `window.CLIENTES`: cuentas **cifradas**. Lo genera `admin-clientes.html`. | cuenta.html y admin |
-| `tienda-config.js` | `window.TIENDA_CFG`: configuración de la tienda. Hoy: `portada` = `{modo:"auto"|"elegidas", cats:[], cant, ids:[id de producto], precio, original, cada}`. Lo genera **admin.html → ⚙️ Configuración** (`#config`, solo el dueño, pide su clave). `index.html` lo lee para el carrusel de la portada (`?vistaPortada=1` muestra la vista previa guardada en `localStorage["dalacell-portada-vista"]`). | Todos |
+| `tienda-config.js` | `window.TIENDA_CFG`: configuración de la tienda. Hoy: `portada` = `{modo:"auto"|"elegidas", cats:[], cant, ids:[id de producto], precio, original, cada}`. Lo genera **panel.html → ⚙️ Configuración de la tienda** (`panel.html#config`, solo el dueño, pide su clave; `admin.html#config` redirige allá). `index.html` lo lee para el carrusel de la portada (`?vistaPortada=1` muestra la vista previa guardada en `localStorage["dalacell-portada-vista"]`). | Todos |
 | `iconos.js` | `window.ICONS` y `window.svg(k)`: íconos SVG de respaldo cuando un producto no tiene foto. | Todos |
 | `PARA_IA.md` | Este documento. | Programadores |
 
