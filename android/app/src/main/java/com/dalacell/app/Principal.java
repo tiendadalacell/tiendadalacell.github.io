@@ -4,6 +4,8 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.DownloadManager;
 import android.content.ActivityNotFoundException;
+import android.content.BroadcastReceiver;
+import android.content.IntentFilter;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
@@ -80,7 +82,8 @@ public class Principal extends Activity {
         s.setSupportMultipleWindows(true);
         s.setJavaScriptCanOpenWindowsAutomatically(true);
         s.setAllowFileAccess(false);
-        s.setUserAgentString(s.getUserAgentString() + " DalacellApp/1 (" + getPackageName() + ")");
+        int vc = 0; try { vc = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { }
+        s.setUserAgentString(s.getUserAgentString() + " DalacellApp/1 (" + getPackageName() + ") DlxVer/" + vc);
         CookieManager.getInstance().setAcceptCookie(true);
         if (Build.VERSION.SDK_INT >= 21) CookieManager.getInstance().setAcceptThirdPartyCookies(w, true);
         w.addJavascriptInterface(new Puente(w), "DalacellApp");
@@ -97,8 +100,9 @@ public class Principal extends Activity {
                     r.setMimeType(mime);
                     r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
                     r.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, n);
-                    ((DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE)).enqueue(r);
-                    aviso("Descargando " + n);
+                    long id = ((DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE)).enqueue(r);
+                    if (n.toLowerCase().endsWith(".apk")) { apkDescarga = id; aviso("Descargando la actualización…"); }
+                    else aviso("Descargando " + n);
                 } catch (Exception e) { abrirFuera(url); }
             }
         });
@@ -115,6 +119,34 @@ public class Principal extends Activity {
         setContentView(raiz);
         if (b != null) web.restoreState(b);
         else web.loadUrl(getString(R.string.launch_url));
+        try {
+            IntentFilter f = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+            if (Build.VERSION.SDK_INT >= 33) registerReceiver(listo, f, Context.RECEIVER_EXPORTED); else registerReceiver(listo, f);
+        } catch (Exception e) { }
+    }
+
+    /** Actualización: cuando termina de bajar la APK nueva, se abre el instalador. */
+    private long apkDescarga = -1;
+    private final BroadcastReceiver listo = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context c, Intent i) {
+            long id = i.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1);
+            if (id == -1 || id != apkDescarga) return;
+            try {
+                Uri u = ((DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE)).getUriForDownloadedFile(id);
+                if (u == null) return;
+                Intent v = new Intent(Intent.ACTION_VIEW);
+                v.setDataAndType(u, "application/vnd.android.package-archive");
+                v.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(v);
+            } catch (Exception e) { aviso("Abra la descarga para instalar la actualización"); }
+        }
+    };
+
+    @Override
+    protected void onDestroy() {
+        try { unregisterReceiver(listo); } catch (Exception e) { }
+        super.onDestroy();
     }
 
     @Override
