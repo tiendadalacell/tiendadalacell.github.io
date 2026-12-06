@@ -67,6 +67,7 @@ function burb(m,c){const tg=tagDe(m.texto);let x=`<div class="m ${m.de==="tienda
   if(tg&&tg.talla)x+=`<div style="margin-top:6px;font-weight:800">📏 Talla / color: ${esc(tg.talla)}</div>`;
   if(tg&&tg.id&&m.de==="cliente")x+=`<button type="button" class="btn" data-pp="${m.id}" style="margin-top:8px;min-height:36px;background:#16a34a">📲 Pedirle al proveedor</button>`;
   if(tg&&tg.t==="carrito"&&m.de==="cliente"&&Array.isArray(tg.items))x+=`<div style="display:grid;gap:6px;margin-top:8px">${tg.items.map((it,k)=>`<button type="button" class="btn" data-pp="${m.id}" data-k="${k}" style="min-height:36px;background:#16a34a;justify-content:flex-start">📲 ${esc(it.q)} × ${esc(it.n)} → proveedor</button>`).join("")}</div>`;
+  if(m.de==="cliente"&&tg&&((tg.t==="carrito"&&Array.isArray(tg.items)&&tg.items.length)||tg.id))x+=`<button type="button" class="btn" data-men="${m.id}" style="margin-top:8px;min-height:38px;background:#7c3aed;color:#fff;width:100%">🛵 Enviar al mensajero</button>`;
   return x+`<small>${esc(hora(m.creado))}</small></div>`}
 const CF=window.SUPA||{};const app=$("app");
 let sb=null,MS=[],ult=0,abierto=null,timer=0,primera=true;
@@ -173,6 +174,10 @@ document.getElementById("bWordT").onclick=()=>ARCH.word(convs(),"Chats DALACELL 
 app.addEventListener("click",e=>{const b=e.target.closest("[data-pp]");if(!b)return;const m=MS.find(z=>+z.id===+b.dataset.pp);const tg=m&&tagDe(m.texto);if(!tg)return;
   if(tg.t==="carrito"){const it=(tg.items||[])[+b.dataset.k||0];if(it)DLX_PEDIR_PROV(sb,{id:it.id,n:it.n,c:it.q,cli:m.nombre,nota:(/Comentarios: (.*)/.exec(m.texto)||[])[1]||""});return}
   DLX_PEDIR_PROV(sb,{id:tg.id,n:tg.n,cli:tg.cli||m.nombre,nota:tg.talla?"Talla / color: "+tg.talla:""})});
+/* 🛵 Mandar el pedido del cliente al mensajero (se abre en Pedidos ya lleno) */
+app.addEventListener("click",e=>{const b=e.target.closest("[data-men]");if(!b)return;const m=MS.find(z=>+z.id===+b.dataset.men);const tg=m&&tagDe(m.texto);if(!tg)return;
+  const items=tg.t==="carrito"?(tg.items||[]).map(it=>({id:it.id,n:it.n,q:it.q})):[{id:tg.id,n:tg.n,q:tg.q||1}];
+  location.href="admin-clientes.html#mensajero="+encodeURIComponent(b64u({cli:m.nombre||tg.cli||"",conv:m.conv,mid:m.id,items,nota:tg.talla?"Talla / color: "+tg.talla:((/Comentarios: (.*)/.exec(m.texto)||[])[1]||""),texto:sinTag(m.texto)}))});
 app.addEventListener("input",e=>{const i=e.target.closest("[data-mon]");if(i)MONTOS[i.dataset.mon]=i.value});
 app.addEventListener("click",e=>{const b=e.target.closest("[data-agr]");if(!b)return;const m=MS.find(z=>+z.id===+b.dataset.agr);const tg=m&&tagDe(m.texto);if(!tg)return;
   const inp=document.querySelector(`[data-mon="${m.id}"]`),monto=Math.round(+(inp?inp.value:tg.p)||0);
