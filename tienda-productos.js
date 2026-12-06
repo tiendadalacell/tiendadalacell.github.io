@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 5/12/2026, 6:38:42 p. m.
+// Archivo generado por admin.html — 5/12/2026, 6:41:08 p. m.
 window.TIENDA = {
  "nombre": "DALACELL",
  "whatsapp": "50670477013",
@@ -15,7 +15,7 @@ window.CATALOGO = [
     "id": "pmx6ydjsw79p",
     "n": "Tenis Retro",
     "d": "",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -25,7 +25,7 @@ window.CATALOGO = [
     "id": "pmx6ydjswal4",
     "n": "Tenis Negras",
     "d": "",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -35,7 +35,7 @@ window.CATALOGO = [
     "id": "pmx6ydjswim7",
     "n": "Tenis Vance",
     "d": "",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -45,7 +45,7 @@ window.CATALOGO = [
     "id": "pmx6ydjswkq1",
     "n": "Tenis Rosada",
     "d": "",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -55,7 +55,7 @@ window.CATALOGO = [
     "id": "pmx6ydjsw6mw",
     "n": "Zapatos Colombianos",
     "d": "",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -65,7 +65,7 @@ window.CATALOGO = [
     "id": "pmx6ydjswkfz",
     "n": "Tenis 41",
     "d": "",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -75,7 +75,7 @@ window.CATALOGO = [
     "id": "pmx6ydjswsk4",
     "n": "Tenis 37",
     "d": "",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -85,7 +85,7 @@ window.CATALOGO = [
     "id": "pmx6ydjswbg4",
     "n": "Tenis 41 Iatfor",
     "d": "",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -95,7 +95,7 @@ window.CATALOGO = [
     "id": "pmx6ydjswjbb",
     "n": "Tenis 37 Iatfor",
     "d": "",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -115,7 +115,7 @@ window.CATALOGO = [
     "id": "pmx6ydjsw6js",
     "n": "Tenis/Javier",
     "d": "",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -125,7 +125,7 @@ window.CATALOGO = [
     "id": "pmx6ydjswprx",
     "n": "Tenis/Julio",
     "d": "",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -135,7 +135,7 @@ window.CATALOGO = [
     "id": "pmx6ydjsvwjy",
     "n": "Tacos",
     "d": "",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -145,7 +145,7 @@ window.CATALOGO = [
     "id": "pmx6ydjsv36l",
     "n": "Tenis",
     "d": "",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -155,7 +155,7 @@ window.CATALOGO = [
     "id": "pmx6ydjsvaiz",
     "n": "Sandalias",
     "d": "",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -165,7 +165,7 @@ window.CATALOGO = [
     "id": "pmx6wae4t36u",
     "n": "Amigo Tenis",
     "d": "",
-    "p": 22000,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -175,7 +175,7 @@ window.CATALOGO = [
     "id": "t1",
     "n": "Tenis running negro con detalle plateado",
     "d": "Suela alta y cómoda para caminar o correr. Tallas 36 al 40.",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -186,7 +186,7 @@ window.CATALOGO = [
     "id": "t2",
     "n": "Tenis running todo negro",
     "d": "Diseño limpio, todo negro. Tallas 40 al 43.",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -197,7 +197,7 @@ window.CATALOGO = [
     "id": "t3",
     "n": "Tenis running blanco con plateado",
     "d": "Blancos con detalle plateado, livianos. Tallas 40 al 43.",
-    "p": 25000,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -208,7 +208,7 @@ window.CATALOGO = [
     "id": "t4",
     "n": "Tenis retro negro",
     "d": "Estilo retro con suela gruesa y agujetas reflectivas. Tallas 36 al 40.",
-    "p": 25000,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -219,7 +219,7 @@ window.CATALOGO = [
     "id": "t5",
     "n": "Tenis retro rosado",
     "d": "Rosado con detalles plateados. Talla 36.",
-    "p": 25000,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -230,7 +230,7 @@ window.CATALOGO = [
     "id": "pmx6q6urnuj7",
     "n": "Tenis gris claro",
     "d": "Tallas 40 al 44.",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -241,7 +241,7 @@ window.CATALOGO = [
     "id": "pmx6q6uvogut",
     "n": "Tenis blanco con detalles de colores",
     "d": "Tallas 36 al 44.",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -252,7 +252,7 @@ window.CATALOGO = [
     "id": "pmx6q6uylywx",
     "n": "Tenis negro",
     "d": "Tallas 40 al 44.",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -263,7 +263,7 @@ window.CATALOGO = [
     "id": "pmx6q6v2mwtd",
     "n": "Tenis azul marino con gris",
     "d": "Tallas 40 al 45.",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -274,7 +274,7 @@ window.CATALOGO = [
     "id": "pmx6q6v6tryn",
     "n": "Tenis negro deportivo con rayas blancas",
     "d": "Tallas 36 al 44.",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -285,7 +285,7 @@ window.CATALOGO = [
     "id": "pmx6q6vcubsf",
     "n": "Tenis negro deportivo",
     "d": "Tallas 40 al 44.",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -296,7 +296,7 @@ window.CATALOGO = [
     "id": "pmx6q6vh3whj",
     "n": "Tenis negro con suela blanca",
     "d": "Tallas 36 al 39.",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -307,7 +307,7 @@ window.CATALOGO = [
     "id": "pmx6q6vo29zt",
     "n": "Tenis blanco con azul",
     "d": "Tallas 36 al 44.",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -318,7 +318,7 @@ window.CATALOGO = [
     "id": "pmx6q6vtudhc",
     "n": "Tenis blanco con azul marino",
     "d": "Tallas 40 al 44.",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -329,7 +329,7 @@ window.CATALOGO = [
     "id": "pmx6q6vx261o",
     "n": "Tenis blanco",
     "d": "Tallas 36 al 40.",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -340,7 +340,7 @@ window.CATALOGO = [
     "id": "pmx6q6w28r9y",
     "n": "Tenis blanco con rayas negras",
     "d": "Tallas 36 al 44.",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -351,7 +351,7 @@ window.CATALOGO = [
     "id": "pmx6q6w6hzra",
     "n": "Tenis gris para correr",
     "d": "Tallas 40 al 44.",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -362,7 +362,7 @@ window.CATALOGO = [
     "id": "pmx6q6wbxshb",
     "n": "Tenis café de montaña",
     "d": "Tallas 40 al 44.",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -373,7 +373,7 @@ window.CATALOGO = [
     "id": "pmx6q6wf9ni8",
     "n": "Tenis verde olivo para niños",
     "d": "Tallas 24 al 29.",
-    "p": 0,
+    "p": 30000,
     "t": [
      "nuevo"
     ],
@@ -3434,6 +3434,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-06T00:38:42.562Z";
+window.PRODUCTOS_ACT = "2026-12-06T00:41:08.109Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
