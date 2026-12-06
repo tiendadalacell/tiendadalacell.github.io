@@ -78,6 +78,7 @@
     ".dlxM .mx{position:absolute;left:46px;top:-10px;z-index:3;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#1b0b33;color:#fff;font:800 13px/1 system-ui;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;box-shadow:0 2px 8px #0008;opacity:.9}.dlxM .mx:hover{background:#dc2626;opacity:1}.dlxM.chat .mx{display:none}",
     ".dlxM .gb .x{display:none!important}",
     ".dlxM.solo .cu,.dlxM.solo .gb,.dlxM.solo .mx{display:none!important}",
+    ".dlxM .chv .pend{opacity:.75}",
     ".dlxM .chq{display:flex;gap:6px;overflow-x:auto;padding:0 10px 8px;scrollbar-width:none}.dlxM .chq button{flex:none;min-height:34px;padding:6px 11px;border-radius:999px;border:1px solid #a855f777;background:transparent;color:#e9d5ff;font:600 13px system-ui;cursor:pointer}",
     ".dlxM .chf{display:flex;gap:6px;padding:8px 10px 10px;border-top:1px solid #ffffff14}",
     ".dlxM .chf input{flex:1;min-width:0;min-height:42px;border-radius:12px;border:1px solid #a855f766;background:#ffffff10;color:#fff;padding:8px 11px;font-size:16px;outline:0}",
@@ -263,7 +264,7 @@
   var VIVO = false, vConv = "", vNombre = "", vUlt = 0, vTimer = 0, vNuevos = 0, vCont, vVisto = 0;
   try { vVisto = +localStorage.getItem("dlx-chat-visto") || 0; } catch (_) {}
   function vMarcarVisto(){ if (vUlt > vVisto) { vVisto = vUlt; try { localStorage.setItem("dlx-chat-visto", String(vVisto)); } catch (_) {} } }
-  try { vConv = localStorage.getItem("dlx-chat-conv") || ""; vNombre = localStorage.getItem("dlx-chat-nombre") || ""; } catch (_) {}
+  try { vConv = localStorage.getItem("dlx-chat-conv") || ""; vNombre = localStorage.getItem("dlx-chat-nombre") || ""; if (/^(hola|holi|buenas?|buenos|hey|hi|ok)\b/i.test(vNombre)) { vNombre = ""; localStorage.removeItem("dlx-chat-nombre"); } } catch (_) {}
   function supa(){ return window.SUPA && SUPA.url && SUPA.key ? SUPA : null; }
   function cargarSupa(){ return new Promise(function(ok){ if (supa()) return ok(); var s = document.createElement("script"); s.src = "supabase-config.js"; s.onload = function(){ ok(); }; s.onerror = function(){ ok(); }; document.head.appendChild(s); }); }
   function rpc(fn, body){
@@ -299,7 +300,7 @@
   function vCerrada(){
     try { localStorage.removeItem("dlx-chat-conv"); } catch (_) {}
     vConv = ""; vUlt = 0; vNuevos = 0; vVisto = 0; try { localStorage.removeItem("dlx-chat-visto"); } catch (_) {} marcarBadge(); if (!vCont) return;
-    vCont.innerHTML = ""; var d = document.createElement("div"); d.className = "bo";
+    vCont.innerHTML = ""; var d = document.createElement("div"); d.className = "bo cerrada";
     d.innerHTML = "✅ La tienda cerró esta conversación.<br>Si necesita algo más, escríbanos aquí y empezamos una nueva. 😊"; vCont.appendChild(d);
   }
   function vPoll(){ clearTimeout(vTimer); var base = (VIVO && chAbierto) ? 4000 : 25000; vTimer = setTimeout(function(){ if (!document.hidden && vConv) vLeer(); vPoll(); }, base + vVacio * ((VIVO && chAbierto) ? 2000 : 10000)); }
@@ -327,15 +328,18 @@
     if (!vNombre && cliCuenta()) vNombre = cliCuenta();
     if (!vNombre && (/^(hola|holi|buenas?|buenos|buen d[ií]a|hey|hi|ok|okey|s[ií]|no|gracias|pura vida|saludos)[\s!.,¡¿?]*$/i.test(txt) || txt.length < 2 || /\d{5,}/.test(txt))) { chInp.value = ""; var q = document.createElement("div"); q.className = "bo"; q.textContent = "¡Hola! 😊 Antes de pasarle con la tienda, ¿me dice su nombre?"; vCont.appendChild(q); vCont.scrollTop = vCont.scrollHeight; return; }
     if (!vNombre && vPend) { vNombre = txt.slice(0, 60); try { localStorage.setItem("dlx-chat-nombre", vNombre); } catch (_) {} vNombre = (function(){ try { return localStorage.getItem("dlx-chat-nombre") || vNombre; } catch (_) { return vNombre; } })(); chInp.value = ""; chInp.placeholder = "Escriba su mensaje a la tienda…"; var p = vPend; vPend = ""; cargarSupa().then(function(){ vEnviar(p); }); return; }
+    if (!vNombre && SALUDO.test(String(txt).trim().split(/\s+/)[0])) { chInp.value = ""; var q2 = document.createElement("div"); q2.className = "bo"; q2.textContent = "😊 ¿Me dice su nombre, por favor? (solo el nombre)"; vCont.appendChild(q2); vCont.scrollTop = vCont.scrollHeight; return; }
     if (!vNombre) { vNombre = txt.slice(0, 60); try { localStorage.setItem("dlx-chat-nombre", vNombre); } catch (_) {} chInp.value = ""; chInp.placeholder = "Escriba su mensaje a la tienda…"; var d = document.createElement("div"); d.className = "bo"; d.textContent = "¡Mucho gusto, " + vNombre + "! Escriba su consulta y se la paso a la tienda."; vCont.appendChild(d); return; }
     if (!vConv) { vConv = nuevoConv(); try { localStorage.setItem("dlx-chat-conv", vConv); } catch (_) {} }
     if (yaEnviado(txt)) { chInp.value = ""; avisoYa(txt); return; }
     chInp.value = ""; var b = chInp.nextElementSibling; b.disabled = true;
+    [].forEach.call(vCont.querySelectorAll(".cerrada"), function(x){ x.remove(); });
+    var pend = document.createElement("div"); pend.className = "yo pend"; pend.textContent = limpiaTag(txt); var hp = document.createElement("small"); hp.className = "hr"; hp.textContent = "Enviando…"; pend.appendChild(hp); vCont.appendChild(pend); vCont.scrollTop = vCont.scrollHeight;
     rpc("chat_enviar", { p_conv: vConv, p_nombre: vNombre, p_texto: txt.slice(0, 1000) })
       .then(function(){ marcarEnviado(txt);
-        vVacio = 0; vPoll(); return vLeer().then(function(){ var ok = vCont.querySelector(".enviado"); if (ok) ok.remove();
+        vVacio = 0; vPoll(); return vLeer().then(function(){ if (pend.isConnected) pend.remove(); var ok = vCont.querySelector(".enviado"); if (ok) ok.remove();
           var d = document.createElement("div"); d.className = "bo enviado"; d.innerHTML = "✅ <b>Enviado.</b> Ya le llegó a la tienda" + (primerNombre() ? ", " + esc(primerNombre()) : "") + ". Le respondemos aquí mismo."; vCont.appendChild(d); vCont.scrollTop = vCont.scrollHeight; }); })
-      .catch(function(){ var d = document.createElement("div"); d.className = "bo"; d.innerHTML = "No se pudo enviar 😕. Pruebe otra vez o escríbanos por WhatsApp.<br>" + btnWA("Hola DALACELL STORE, " + txt).replace("<a ", "<a data-wa-directo=\"1\" "); vCont.appendChild(d); })
+      .catch(function(){ if (pend.isConnected) pend.remove(); var d = document.createElement("div"); d.className = "bo"; d.innerHTML = "No se pudo enviar 😕. Pruebe otra vez o escríbanos por WhatsApp.<br>" + btnWA("Hola DALACELL STORE, " + txt).replace("<a ", "<a data-wa-directo=\"1\" "); vCont.appendChild(d); })
       .then(function(){ b.disabled = false; });
   }
   var vPend = "";
@@ -344,7 +348,8 @@
   function yaLista(){ try { return JSON.parse(localStorage.getItem("dlx-consultado") || "{}") || {}; } catch (_) { return {}; } }
   function yaEnviado(txt){ var k = claveDe(txt), t = yaLista()[k]; if (!t) return false; var dias = k.indexOf("txt:") === 0 ? 1 / 144 : 3; return Date.now() - t < dias * 864e5; }
   function marcarEnviado(txt){ var l = yaLista(), k = claveDe(txt); l[k] = Date.now(); var ks = Object.keys(l); if (ks.length > 200) ks.sort(function(a, b){ return l[a] - l[b]; }).slice(0, ks.length - 200).forEach(function(x){ delete l[x]; }); try { localStorage.setItem("dlx-consultado", JSON.stringify(l)); } catch (_) {} }
-  function primerNombre(){ return String(vNombre || "").replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/, "").split(/[\s·]+/)[0]; }
+  var SALUDO = /^(hola|holi|buenas?|buenos|buen|hey|hi|ok|okey|si|sí|no|gracias|saludos|pura)$/i;
+  function primerNombre(){ var n = String(vNombre || "").replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/, "").split(/[\s·]+/)[0]; return SALUDO.test(n) ? "" : n; }
   function avisoYa(txt){ var n = primerNombre(), pr = /\[\[DLX:/.test(txt);
     var d = document.createElement("div"); d.className = "bo";
     d.innerHTML = "✅ " + (n ? "<b>" + esc(n) + "</b>, " : "") + (pr ? "ese producto <b>ya lo consultó</b>." : "ese mensaje <b>ya se envió</b>.") + " Ya le llegó a la tienda; cuando le respondan le sale aquí. 😊";
