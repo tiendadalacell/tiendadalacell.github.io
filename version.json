@@ -1,9 +1,9 @@
 {
- "v": "2026-12-06T13:49:19.000Z",
- "notas": "Portada con fotos de productos y nueva pestaña ⚙️ Configuración",
+ "v": "2026-12-06T14:00:21.000Z",
+ "notas": "Chats: eliminar y vaciar solo con la clave del dueño (ya acepta la clave correcta)",
  "paginas": {
   "acceder.html": "47",
-  "admin-clientes.html": "127",
+  "admin-clientes.html": "128",
   "admin.html": "62",
   "app.html": "51",
   "aprobar.html": "19",
