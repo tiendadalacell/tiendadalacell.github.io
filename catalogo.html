@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><script src="prueba.js?v=1"></script><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="52";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="catalogo.html",V="53";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL STORE</title>
@@ -434,7 +434,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("drawer").hidden
 try{const c=JSON.parse(localStorage.getItem("dlx-cliente")||"null")||{};const t0=localStorage.getItem("dlx-tel")||c.t||"";if(t0)$("tel").value=t0;if(!$("who").value&&c.n)$("who").value=c.n}catch(e){}
 $("tel").addEventListener("change",()=>{try{localStorage.setItem("dlx-tel",$("tel").value.trim())}catch(e){}});
 const telOk=()=>String($("tel").value).replace(/\D/g,"").length>=8;
-$("confirm").onclick=()=>{if(!telOk()){toast("Escriba su teléfono (WhatsApp) para poder contactarlo");$("tel").focus();return}const s=ticket();$("ticket").textContent=s;const w=$("wa"),chat=window.DLX_CANAL&&DLX_CANAL.destino==="chat";delete w.dataset.ya;
+$("confirm").onclick=()=>{if(!telOk()){toast("Escriba su teléfono (WhatsApp) para poder contactarlo");$("tel").focus();return}if(mode==="Envío a domicilio"&&!$("addr").value.trim()){toast("Escriba la dirección de entrega");$("addr").focus();return}const s=ticket();$("ticket").textContent=s;const w=$("wa"),chat=window.DLX_CANAL&&DLX_CANAL.destino==="chat";delete w.dataset.ya;
   if(chat){w.removeAttribute("href");w.removeAttribute("target");w.dataset.chat="1";w.textContent="💬 Enviar al chat de la tienda";$("waNota").innerHTML="El pedido llega al <b>chat de la tienda</b> y le respondemos ahí mismo."}
   else{delete w.dataset.chat;w.target="_blank";w.href=`https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent(s)}`;w.textContent="Enviar por WhatsApp";$("waNota").innerHTML='Si WhatsApp no se abre, copia el pedido y mándalo al <b style="user-select:all">'+escC(TIENDA.telefonoVisible||("+"+TIENDA.whatsapp))+'</b>.'}
   $("ticketBox").hidden=false;$("ticket").scrollIntoView({behavior:"smooth",block:"center"})};
@@ -442,8 +442,9 @@ $("wa").addEventListener("click",e=>{const w=$("wa");if(!w.dataset.chat)return;e
   let nom=$("who").value.trim();if(!nom){try{nom=(JSON.parse(localStorage.getItem("dlx-cliente")||"null")||{}).n||""}catch(_){}}
   if(!nom){toast("Escriba su nombre arriba para enviar el pedido");$("who").focus();return}
   if(!telOk()){toast("Escriba su teléfono (WhatsApp) para poder contactarlo");$("tel").focus();return}
+  if(mode==="Envío a domicilio"&&!$("addr").value.trim()){toast("Escriba la dirección de entrega");$("addr").focus();return}
   w.style.pointerEvents="none";w.textContent="Enviando…";
-  DLX_CANAL.enviarChat($("ticket").textContent+"\n[[DLX:"+JSON.stringify({t:"carrito",items:Object.entries(cart).filter(([id])=>byId[id]).map(([id,q])=>({id,n:byId[id].n,q}))})+"]]",nom).then(()=>{w.dataset.ya="1";w.textContent="✅ Enviado al chat";toast("✅ Pedido enviado a la tienda");close();try{window.DLX_CHAT&&DLX_CHAT.abrir()}catch(_){}})
+  DLX_CANAL.enviarChat($("ticket").textContent+"\n[[DLX:"+JSON.stringify({t:"carrito",items:Object.entries(cart).filter(([id])=>byId[id]).map(([id,q])=>({id,n:byId[id].n,q,p:byId[id].p})),env:mode==="Recoger en tienda"?0:totals().ship,ent:mode,tot:totals().total,tel:$("tel").value.trim(),fp:$("pay").value,dir:mode==="Envío a domicilio"?$("addr").value.trim():""})+"]]",nom).then(()=>{w.dataset.ya="1";w.textContent="✅ Enviado al chat";toast("✅ Pedido enviado a la tienda");close();try{window.DLX_CHAT&&DLX_CHAT.abrir()}catch(_){}})
     .catch(()=>{w.textContent="💬 Enviar al chat de la tienda";toast("No se pudo enviar. Revise el internet")}).finally(()=>{w.style.pointerEvents=""})});
 $("copy").onclick=()=>{const s=$("ticket").textContent;
   (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast("Pedido copiado"))
