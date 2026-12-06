@@ -1,9 +1,9 @@
 {
- "v": "2026-12-06T05:16:57.949Z",
- "notas": "Chats del equipo en el Chat de clientes",
+ "v": "2026-12-06T13:41:27.000Z",
+ "notas": "Ganancia: si las facturas no tienen costo, sale del Excel PEDIDOS_DIARIOS",
  "paginas": {
   "acceder.html": "46",
-  "admin-clientes.html": "126",
+  "admin-clientes.html": "127",
   "admin.html": "61",
   "app.html": "51",
   "aprobar.html": "19",
