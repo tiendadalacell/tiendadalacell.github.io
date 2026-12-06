@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="118";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="119";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2678,9 +2678,10 @@ function pdFotosCargar(){$("pdList").querySelectorAll("img[data-cof]").forEach(a
 const FPI={Efectivo:"💵",SINPE:"📱",Transferencia:"🏦","Ya pagado":"✅"};
 function pdMenHTML(p){if(!p.men)return"";const c=coLista().find(x=>x.id===p.men),m=p.ment,n=c?c.n:"mensajero borrado";
   if(!m)return`<div class="pdmen">🛵 Mensajero: <b>${esc(n)}</b> · todavía no se le ha enviado</div>`;
-  if(m.est!=="entregado")return`<div class="pdmen">🛵 <b>${esc(n)}</b> · 📤 enviado ${coFH(m.fs)} · 🕓 en camino${pdChatHTML(p,n)}</div>`;
+  if(m.est!=="entregado")return`<div class="pdmen">🛵 <b>${esc(n)}</b> · 📤 enviado ${coFH(m.fs)} · ${m.est==="aceptado"?"👍 <b>aceptó el pedido</b>"+(m.fa?" "+coFH(m.fa):""):"🕓 esperando que lo acepte"}${pdChatHTML(p,n)}</div>`;
   return`<div class="pdmen ok">🛵 <b>${esc(n)}</b> · ✅ entregado ${coFH(m.fe)}<br>${FPI[m.fp]||""} Pagó <b>${esc(m.fp||"")}</b>${m.fp!=="Ya pagado"?` · cobró <b>${money(m.cob)}</b>`:""}${m.nota?`<br>📝 ${esc(m.nota)}`:""}${p.abAp?`<br>💵 Pasado a la cuenta de <b>${esc(p.abAp.n)}</b>`:""}${(m.fotos||[]).length?`<div class="cofotos">${m.fotos.map(f=>`<img alt="Foto de la entrega" data-zoom="1" data-cof="${esc(m.cid)}|${esc(f)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`).join("")}</div>`:""}${pdChatHTML(p,n)}</div>`}
-function pdMenBtns(p){let h="";if(p.men&&(!p.ment||p.ment.est!=="entregado"))h+=`<button class="btn ok small" data-pe="${p.id}" data-a="mensajero">${p.ment?"📲 Avisar por WhatsApp":"🛵 Enviar al mensajero"}</button>`;
+function pdMenBtns(p){let h="";if(p.origen==="tienda"||(p.items&&p.items.length))h+=`<button class="btn ghost small" data-pe="${p.id}" data-a="factura">🧾 Factura</button>`;
+  if(p.est==="pendiente"&&(!p.ment||p.ment.est!=="entregado"))h+=`<button class="btn main small" data-pe="${p.id}" data-a="confirmar">${p.ment?"✏️ Modificar y reenviar":"✅ Confirmar y enviar al mensajero"}</button>`;if(p.men&&(!p.ment||p.ment.est!=="entregado"))h+=`<button class="btn ok small" data-pe="${p.id}" data-a="mensajero">${p.ment?"📲 Avisar por WhatsApp":"🛵 Enviar al mensajero"}</button>`;
   if(p.ment&&p.ment.est==="entregado"&&p.ment.fp!=="Ya pagado"&&p.ment.cob>0&&!p.abAp)h+=`<button class="btn main small" data-pe="${p.id}" data-a="abono">💵 Pasar ${money(p.ment.cob)} a la cuenta</button>`;return h}
 async function pdMandar(p,b){const c=coLista().find(x=>x.id===p.men);if(!c){toast("Elija el mensajero con ✏️");return}
   if(!coTok()){toast("Primero conecte GitHub con el botón 💾 Guardar");return}
@@ -2708,7 +2709,7 @@ function pdSyncEnt(){let ch=0;
   for(const x of coItems){const it=x.it;if(!it||it.tipo!=="entrega"||!it.pid)continue;if((DB.pedidos||[]).some(y=>y.id===it.pid))continue;
     DB.pedidos=[{id:it.pid,num:it.ped||"",f:isoD(new Date(it.f||Date.now())),n:it.cn||"",tel:it.tel||"",code:"",d:it.d||"",foto:"",est:"pendiente",monto:+it.monto||0,dir:it.dir||"",men:x.c.id},...(DB.pedidos||[])];ch=1}
   for(const x of coItems){const it=x.it;if(!it||it.tipo!=="entrega")continue;const p=(DB.pedidos||[]).find(y=>y.id===it.pid);if(!p)continue;
-  const m={cid:x.c.id,est:it.est,fs:(p.ment&&p.ment.fs)||it.f,fotoP:!!(p.ment&&p.ment.fotoP)};if(it.est==="entregado")Object.assign(m,{fe:it.fe,fp:it.fp,cob:it.cob||0,nota:it.nota||"",fotos:it.fotos||[]});
+  const m={cid:x.c.id,est:it.est,fs:(p.ment&&p.ment.fs)||it.f,fotoP:!!(p.ment&&p.ment.fotoP)};if(it.fa)m.fa=it.fa;if(it.est==="entregado")Object.assign(m,{fe:it.fe,fp:it.fp,cob:it.cob||0,nota:it.nota||"",fotos:it.fotos||[]});
   if(JSON.stringify(m)!==JSON.stringify(p.ment)){p.ment=m;ch=1;if(it.est==="entregado"&&p.est==="pendiente"){p.est="entregado";p.fe=isoD(new Date(it.fe))}}}
   let nuevos=0;for(const x of coItems){const it=x.it;if(!it||it.tipo!=="entrega"||!it.pid)continue;const ms=it.msgs||[],prev=pdChat.get(it.pid)||[];if(ms.length>prev.length&&prev.length&&ms[ms.length-1].de!=="admin")nuevos++;if(JSON.stringify(ms)!==JSON.stringify(prev)){pdChat.set(it.pid,ms);ch=ch||2}}
   const escribiendo=$("pdList").contains(document.activeElement)&&document.activeElement.tagName==="INPUT";
@@ -2760,6 +2761,7 @@ $("pdList").onclick=e=>{
   if(a==="editar"){pdAbrir(p);return}
   if(a==="cargar"){cgAbrir(p);return}
   if(a==="mensajero"){pdMandar(p,b);return}
+  if(a==="factura"){pdFactura(p);return}if(a==="confirmar"){pdConfirmar(p);return}
   if(a==="abono"){pdAbono(p);return}
   p.est=a;if(a==="entregado")p.fe=isoD(new Date());if(a==="completado"){p.fc=isoD(new Date());if(!p.fe)p.fe=p.fc}if(a==="pendiente"){delete p.fe;delete p.fc}
   saveDraft();pdRender();toast(a==="entregado"?"Pedido marcado como entregado":a==="completado"?"Pedido completado":"Pedido otra vez pendiente");
@@ -2826,49 +2828,90 @@ $("pdFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f
     pdFoto=cv.toDataURL("image/jpeg",.72);$("pdImg").src=pdFoto;$("pdImg").hidden=false;$("pdFotoDel").hidden=false}catch(_){toast("No se pudo abrir esa foto")}};
 $("pdFotoDel").onclick=()=>{pdFoto="";$("pdImg").hidden=true;$("pdFotoDel").hidden=true};
 /* 🛵 Pedido que viene del chat de la tienda: se llena solo (cliente, artículos, cantidad, proveedor, monto y foto) para escoger el mensajero */
-async function pdDesdeChat(){let t="";try{t=sessionStorage.getItem("dalacell-men")||"";sessionStorage.removeItem("dalacell-men")}catch(_){}if(!t)return;
-  let a=null;try{a=JSON.parse(decodeURIComponent(escape(atob(t))))}catch(_){}if(!a||!Array.isArray(a.items)||!a.items.length)return;
-  const cat={};(window.CATALOGO_TODO||window.CATALOGO||[]).forEach(c=>(c.items||[]).forEach(i=>{cat[i.id]=i}));const pv=(DB.prodProv||{});
-  const L=a.items.map(x=>{const i=cat[x.id]||{},q=Math.max(1,+x.q||1);return{n:x.n||i.n||"Producto",q,p:+i.p||0,img:i.img||"",prov:String((pv[x.id]&&pv[x.id].pv)||"").trim()}});
-  /* Foto del pedido: las fotos de los productos juntas, con la cantidad */
-  let foto="";const imgs=L.filter(x=>x.img).slice(0,4);
-  if(imgs.length)try{const ims=await Promise.all(imgs.map(x=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=x.img})));
+/* ===== 🧾 Pedidos de la tienda (carrito) → Pedidos con factura → confirmar → mensajero ===== */
+const pdCat=()=>{const m={};(window.CATALOGO_TODO||window.CATALOGO||[]).forEach(c=>(c.items||[]).forEach(i=>{m[i.id]=i}));return m};
+const pdProv=id=>String(((DB.prodProv||{})[id]||{}).pv||"").trim();
+async function pdCollage(L){const imgs=L.filter(x=>x.img).slice(0,4);if(!imgs.length)return"";
+  try{const ims=await Promise.all(imgs.map(x=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=x.img})));
     const S=640,n=ims.length,cols=n===1?1:2,rows=Math.ceil(n/cols),cw=S/cols,ch=n===1?S*ims[0].naturalHeight/ims[0].naturalWidth:S/2,cv=document.createElement("canvas");cv.width=S;cv.height=Math.round(ch*rows);
     const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);
     ims.forEach((im,k)=>{const x0=(k%cols)*cw,y0=Math.floor(k/cols)*ch,sc=Math.min(cw/im.naturalWidth,ch/im.naturalHeight),w=im.naturalWidth*sc,h=im.naturalHeight*sc;cx.drawImage(im,x0+(cw-w)/2,y0+(ch-h)/2,w,h);
       const q=imgs[k].q;if(q>1){cx.fillStyle="#7c3aed";cx.beginPath();cx.arc(x0+28,y0+28,22,0,7);cx.fill();cx.fillStyle="#fff";cx.font="bold 20px sans-serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(q+"×",x0+28,y0+29)}});
-    foto=cv.toDataURL("image/jpeg",.78)}catch(_){}
-  const tot=L.reduce((s2,x)=>s2+x.q*x.p,0);
-  const tel=a.tel||((/whatsapp\s*:\s*([+\d][\d \-]{6,})/i.exec(a.texto||"")||[])[1]||"").trim();
-  const dir=((/direcci[oó]n\s*:\s*(.+)/i.exec(a.texto||"")||[])[1]||"").trim();
-  const msg=L.map(x=>`${x.q} × ${x.n}${x.prov?" · Proveedor: "+x.prov:""}`).join("\n")+(a.nota?"\nNota: "+a.nota:"");
-  const mm=coLista().filter(c=>c.men),mo=coLista().filter(c=>!c.men),op=c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`;
+    return cv.toDataURL("image/jpeg",.78)}catch(_){return""}}
+const pdNumNuevo=()=>{const hoy=isoD(new Date()),A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",r=rnd(3);return"P"+hoy.slice(2).replace(/-/g,"")+"-"+[...r].map(x=>A[x%31]).join("")};
+const pdLineas=(its,env)=>its.map(x=>`${x.q} × ${x.n}${x.p?" — "+money(x.p*x.q):""}${pdProv(x.id)?" · Proveedor: "+pdProv(x.id):""}`).join("\n")+(env?`\n🚚 Envío: ${money(env)}`:"");
+/* Factura del pedido (para imprimir o guardar en PDF) */
+function pdFactura(p){const its=p.items||[],sub=its.reduce((a,x)=>a+(+x.p||0)*(+x.q||1),0),env=+p.env||0,tot=p.monto||sub+env;
+  const w=window.open("","_blank");if(!w){toast("Permita ventanas emergentes para ver la factura");return}
+  w.document.write(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Factura ${esc(p.num)} · DALACELL STORE</title>
+  <style>body{font:15px system-ui,sans-serif;color:#141A24;max-width:720px;margin:24px auto;padding:0 16px}h1{margin:0;font-size:26px}.hd{display:flex;justify-content:space-between;gap:12px;border-bottom:3px solid #7c3aed;padding-bottom:12px}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{padding:8px;border-bottom:1px solid #ddd;text-align:left}td.n,th.n{text-align:right}.tot td{font-weight:800;font-size:17px}.muted{color:#5B6576}.no-print{margin:16px 0;display:flex;gap:8px}button{padding:10px 16px;border:0;border-radius:10px;background:#7c3aed;color:#fff;font-weight:800}@media print{.no-print{display:none}}</style>
+  <div class="hd"><div><h1>DALACELL STORE</h1><div class="muted">${esc((window.TIENDA||{}).telefonoVisible||"")}</div></div><div style="text-align:right"><b>FACTURA</b><br>${esc(p.num)}<br><span class="muted">${esc(fLarga(p.f))}</span></div></div>
+  <p><b>Cliente:</b> ${esc(p.n||"")}${p.tel?" · 📱 "+esc(p.tel):""}<br>${p.dir?"<b>Dirección:</b> "+esc(p.dir)+"<br>":""}<b>Entrega:</b> ${esc(p.ent||(env?"Envío a domicilio":"Recoger en tienda"))} · <b>Pago:</b> ${esc(p.fpP||"—")}</p>
+  <table><thead><tr><th>Cant.</th><th>Artículo</th><th class="n">Precio</th><th class="n">Total</th></tr></thead><tbody>
+  ${its.length?its.map(x=>`<tr><td>${+x.q||1}</td><td>${esc(x.n)}</td><td class="n">${x.p?money(x.p):"Consultar"}</td><td class="n">${x.p?money(x.p*(+x.q||1)):"—"}</td></tr>`).join(""):`<tr><td colspan="4" style="white-space:pre-wrap">${esc(p.d||"")}</td></tr>`}
+  <tr><td></td><td>Subtotal</td><td></td><td class="n">${money(sub)}</td></tr><tr><td></td><td>🚚 Envío</td><td></td><td class="n">${env?money(env):"Sin costo"}</td></tr>
+  <tr class="tot"><td></td><td>TOTAL</td><td></td><td class="n">${money(tot)}</td></tr></tbody></table>
+  <p class="muted">Gracias por su compra · © ${new Date().getFullYear()} Bryan Hernández Chaves · DALACELL STORE</p>
+  <div class="no-print"><button onclick="print()">🖨️ Imprimir o guardar PDF</button><button onclick="close()" style="background:#5B6576">Cerrar</button></div>`);w.document.close()}
+/* Ventana: enviar (o confirmar) un pedido al mensajero, con todo editable */
+async function pdVentana(o){const p=o.p||null;
   let d=$("menQ");if(!d){d=document.createElement("div");d.id="menQ";document.body.appendChild(d)}
+  const mm=coLista().filter(c=>c.men),mo=coLista().filter(c=>!c.men),op=c=>`<option value="${esc(c.id)}"${o.men===c.id?" selected":""}>${esc(c.n)}</option>`;
+  const fps=["SINPE","Efectivo","Transferencia","Tarjeta","Ya pagado"];
   d.style.cssText="position:fixed;inset:0;z-index:9500;background:#0009;display:grid;place-items:center;padding:12px";
   d.innerHTML=`<div style="width:min(520px,100%);max-height:94vh;overflow:auto;background:var(--card,#fff);color:inherit;border-radius:18px;padding:16px;box-shadow:0 20px 60px -20px #000c">
-    <h2 style="margin:0 0 4px">🛵 Enviar al mensajero</h2><p class="muted" style="margin:0 0 10px">Cliente: <b>${esc(a.cli||"Cliente")}</b>${tel?" · 📱 "+esc(tel):""}</p>
-    ${foto?`<img src="${foto}" alt="Foto del pedido" title="Toque para ver más grande" onclick="this.style.maxHeight=this.style.maxHeight==='80vh'?'260px':'80vh'" style="width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#fff;cursor:zoom-in">`:""}
+    <h2 style="margin:0 0 4px">🛵 ${p?"Confirmar y enviar al mensajero":"Enviar al mensajero"}</h2><p class="muted" style="margin:0 0 10px">Cliente: <b>${esc(o.cli||"Cliente")}</b>${p?" · Pedido "+esc(p.num):""}</p>
+    ${o.foto?`<img src="${o.foto}" alt="Foto del pedido" title="Toque para ver más grande" onclick="this.style.maxHeight=this.style.maxHeight==='80vh'?'260px':'80vh'" style="width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#fff;cursor:zoom-in">`:""}
     <label style="display:block;margin-top:10px;font-weight:800">Mensajero<select id="mqM" style="width:100%;min-height:44px;margin-top:4px">${mm.length?`<optgroup label="🛵 Mensajeros">${mm.map(op).join("")}</optgroup>`:""}${mo.length?`<optgroup label="👥 Colaboradores">${mo.map(op).join("")}</optgroup>`:""}${coLista().length?"":'<option value="">No hay mensajeros: agréguelos en Accesos</option>'}</select></label>
-    <label style="display:block;margin-top:10px;font-weight:800">Mensaje (lo puede editar)<textarea id="mqD" style="width:100%;min-height:120px;margin-top:4px">${esc(msg)}</textarea></label>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px"><label style="font-weight:800">Teléfono del cliente<input id="mqT" inputmode="tel" value="${esc(tel)}" placeholder="8888 8888" style="width:100%;min-height:42px"></label><label style="font-weight:800">Forma de pago<select id="mqF" style="width:100%;min-height:42px"><option>SINPE</option><option>Efectivo</option><option>Transferencia</option><option>Ya pagado</option></select></label></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px"><label style="font-weight:800">Cobrar (₡)<input id="mqMo" type="number" min="0" inputmode="numeric" value="${tot||""}" style="width:100%;min-height:42px"></label><label style="font-weight:800">Dirección<input id="mqDi" value="${esc(dir)}" placeholder="Opcional" style="width:100%;min-height:42px"></label></div>
+    <label style="display:block;margin-top:10px;font-weight:800">Mensaje (lo puede editar)<textarea id="mqD" style="width:100%;min-height:120px;margin-top:4px">${esc(o.msg||"")}</textarea></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px"><label style="font-weight:800">Teléfono del cliente<input id="mqT" inputmode="tel" value="${esc(o.tel||"")}" placeholder="8888 8888" style="width:100%;min-height:42px"></label><label style="font-weight:800">Forma de pago<select id="mqF" style="width:100%;min-height:42px">${fps.map(f=>`<option${f===o.fp?" selected":""}>${f}</option>`).join("")}</select></label></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px"><label style="font-weight:800">Cobrar (₡)<input id="mqMo" type="number" min="0" inputmode="numeric" value="${o.tot||""}" style="width:100%;min-height:42px"></label><label style="font-weight:800">Dirección<input id="mqDi" value="${esc(o.dir||"")}" placeholder="Opcional" style="width:100%;min-height:42px"></label></div>
     <p id="mqE" style="color:#c2410c;font-weight:700" hidden></p>
     <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap"><button type="button" class="btn ghost" id="mqX">Cancelar</button><button type="button" class="btn main" id="mqOk">📤 Enviar al mensajero</button></div></div>`;
-  const volver=()=>{d.remove();if(a.conv)location.href="chat-clientes.html"};
+  const volver=()=>{d.remove();if(o.alChat)location.href="chat-clientes.html"};
   $("mqX").onclick=volver;
   $("mqOk").onclick=async()=>{const er=m=>{$("mqE").textContent=m;$("mqE").hidden=!m};er("");
     const c=coLista().find(x=>x.id===$("mqM").value);if(!c)return er("Escoja el mensajero.");if(!coTok())return er("Primero conecte GitHub con 💾 Guardar (la llave de la tienda).");
     const txt=$("mqD").value.trim();if(!txt)return er("Escriba el mensaje del pedido.");
     const b=$("mqOk");b.disabled=true;b.textContent="Enviando…";
-    const hoy=isoD(new Date()),A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",r=rnd(3),num="P"+hoy.slice(2).replace(/-/g,"")+"-"+[...r].map(x=>A[x%31]).join("");
-    const tel2=$("mqT").value.trim(),fpP=$("mqF").value;
-    const p={id:"pd"+Date.now().toString(36),num,f:hoy,n:a.cli||"Cliente",tel:tel2,code:"",d:txt+"\n💳 Pago: "+fpP+(tel2?"\n📱 Tel.: "+tel2:""),foto,est:"pendiente",monto:Math.max(0,Math.round(+$("mqMo").value||0)),dir:$("mqDi").value.trim(),men:c.id,fpP};
-    DB.pedidos=[p,...(DB.pedidos||[])];saveDraft();
-    const ok=await pdEnviarLista(p,c);
+    const tel2=$("mqT").value.trim(),fpP=$("mqF").value,monto=Math.max(0,Math.round(+$("mqMo").value||0)),dir=$("mqDi").value.trim();
+    const dd=txt+"\n💳 Pago: "+fpP+(tel2?"\n📱 Tel.: "+tel2:"");
+    let q=p;if(q)Object.assign(q,{tel:tel2,d:dd,foto:o.foto||q.foto||"",monto,dir,men:c.id,fpP,conf:new Date().toISOString()});
+    else{q={id:"pd"+Date.now().toString(36),num:pdNumNuevo(),f:isoD(new Date()),n:o.cli||"Cliente",tel:tel2,code:"",d:dd,foto:o.foto||"",est:"pendiente",monto,dir,men:c.id,fpP,items:o.items||[],env:o.env||0,conf:new Date().toISOString()};DB.pedidos=[q,...(DB.pedidos||[])]}
+    saveDraft();const ok=await pdEnviarLista(q,c);
     if(!ok){b.disabled=false;b.textContent="📤 Enviar al mensajero";return er("No se pudo enviar. Revise el internet e intente otra vez.")}
-    try{await guardarNube(true)}catch(_){}
-    b.textContent="✅ Enviado";toast(`🛵 Ya le apareció a ${c.n} en sus Entregas (pedido ${num})`);setTimeout(volver,1200)}}
+    try{await guardarNube(true)}catch(_){}try{pdRender()}catch(_){}
+    b.textContent="✅ Enviado";toast(`🛵 Ya le apareció a ${c.n} en sus Entregas (pedido ${q.num})`);setTimeout(volver,1200)}}
+/* Desde el chat (botón 🛵 Enviar al mensajero) */
+async function pdDesdeChat(){let t="";try{t=sessionStorage.getItem("dalacell-men")||"";sessionStorage.removeItem("dalacell-men")}catch(_){}if(!t)return;
+  let a=null;try{a=JSON.parse(decodeURIComponent(escape(atob(t))))}catch(_){}if(!a||!Array.isArray(a.items)||!a.items.length)return;
+  const cat=pdCat(),its=a.items.map(x=>{const i=cat[x.id]||{};return{id:x.id,n:x.n||i.n||"Producto",q:Math.max(1,+x.q||1),p:+x.p||+i.p||0,img:i.img||""}});
+  const ya=(DB.pedidos||[]).find(p=>a.mid&&p.mid===a.mid);if(ya){pdConfirmar(ya);return}
+  const tel=a.tel||((/whatsapp\s*:\s*([+\d][\d \-]{6,})/i.exec(a.texto||"")||[])[1]||"").trim();
+  const dir=a.dir||((/direcci[oó]n\s*:\s*(.+)/i.exec(a.texto||"")||[])[1]||"").trim();
+  const env=+a.env||0,tot=+a.tot||its.reduce((s2,x)=>s2+x.q*x.p,0)+env;
+  pdVentana({cli:a.cli,tel,dir,tot,env,items:its.map(({img,...x})=>x),fp:a.fp||((/pago\s*:\s*(\w+)/i.exec(a.texto||"")||[])[1]||"SINPE"),msg:pdLineas(its,env)+(a.nota?"\nNota: "+a.nota:""),foto:await pdCollage(its),alChat:!!a.conv})}
 (function esperaMen(k){if(DB&&DB.clientes){pdDesdeChat().catch(()=>{});return}if((k||0)<480)setTimeout(()=>esperaMen((k||0)+1),500)})();
+/* Confirmar un pedido de la tienda: abre la ventana para el mensajero */
+async function pdConfirmar(p){const cat=pdCat(),its=(p.items||[]).map(x=>({...x,img:(cat[x.id]||{}).img||""}));
+  pdVentana({p,cli:p.n,tel:p.tel,dir:p.dir,tot:p.monto,fp:p.fpP||"SINPE",men:p.men,msg:p.items&&p.items.length?pdLineas(p.items,p.env)+(p.nota?"\nNota: "+p.nota:""):p.d,foto:p.foto||await pdCollage(its)})}
+/* Los pedidos que hacen los clientes en la tienda llegan solos a Pedidos (desde el chat de la tienda) */
+async function sbSesion(){const S=window.SUPA||{};if(!S.url)return null;const ref=(/https:\/\/([^.]+)\./.exec(S.url)||[])[1],k="sb-"+ref+"-auth-token";let x=null;try{x=JSON.parse(localStorage.getItem(k)||"null")}catch(_){}if(!x||!x.access_token)return null;
+  if(x.expires_at&&x.expires_at*1000<Date.now()+60000){if(!x.refresh_token)return null;try{const r=await fetch(S.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:S.key,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:x.refresh_token})});if(!r.ok)return null;const n=await r.json();x=Object.assign({},x,n,{expires_at:n.expires_at||Math.floor(Date.now()/1000)+(n.expires_in||3600)});localStorage.setItem(k,JSON.stringify(x))}catch(_){return null}}
+  return{S,t:x.access_token}}
+let pdImpOcupado=false;
+async function pdImportarTienda(){if(pdImpOcupado||!DB)return;pdImpOcupado=true;try{const s=await sbSesion();if(!s)return;
+  const ult=+DB.pdUltChat||0,pat=encodeURIComponent('*"t":"carrito"*');
+  const r=await fetch(`${s.S.url}/rest/v1/chat_tienda?select=id,conv,nombre,texto,creado&de=eq.cliente&texto=like.${pat}&id=gt.${ult}&order=id.asc&limit=200`,{headers:{apikey:s.S.key,Authorization:"Bearer "+s.t}});if(!r.ok)return;
+  const L=await r.json();if(!Array.isArray(L)||!L.length)return;const cat=pdCat();let n=0,mx=ult;
+  for(const m of L){mx=Math.max(mx,+m.id);let tg=null;const tm=/\[\[DLX:([\s\S]*?)\]\]/.exec(m.texto||"");try{tg=JSON.parse(tm[1])}catch(_){}if(!tg||tg.t!=="carrito"||!Array.isArray(tg.items))continue;
+    if((DB.pedidos||[]).some(p=>p.mid===+m.id))continue;const tx=String(m.texto||"").replace(/\[\[DLX:[\s\S]*?\]\]/g,""),g=re=>((re.exec(tx)||[])[1]||"").trim();
+    const its=tg.items.map(x=>{const i=cat[x.id]||{};return{id:x.id,n:x.n||i.n||"Producto",q:Math.max(1,+x.q||1),p:+x.p||+i.p||0}}),env=+tg.env||0;
+    const p={id:"pdt"+m.id,num:pdNumNuevo(),f:isoD(new Date(m.creado||Date.now())),n:m.nombre||g(/nombre\s*:\s*(.+)/i)||"Cliente",tel:tg.tel||g(/whatsapp\s*:\s*(.+)/i),code:"",d:pdLineas(its,env)+(g(/comentarios\s*:\s*(.+)/i)?"\nNota: "+g(/comentarios\s*:\s*(.+)/i):""),foto:"",est:"pendiente",
+      monto:+tg.tot||its.reduce((a,x)=>a+x.q*x.p,0)+env,dir:tg.dir||g(/direcci[oó]n\s*:\s*(.+)/i),men:"",fpP:tg.fp||g(/pago\s*:\s*(.+)/i),items:its,env,ent:tg.ent||"",nota:g(/comentarios\s*:\s*(.+)/i),origen:"tienda",conv:m.conv,mid:+m.id};
+    DB.pedidos=[p,...(DB.pedidos||[])];n++}
+  DB.pdUltChat=mx;if(n){saveDraft();try{pdRender()}catch(_){}toast(`🧾 ${n} pedido${n===1?"":"s"} nuevo${n===1?"":"s"} de la tienda en 🛒 Pedidos`);try{if(window.Notification&&Notification.permission==="granted")new Notification("🧾 Pedido nuevo · DALACELL STORE",{body:(DB.pedidos[0]||{}).n||""})}catch(_){}}else saveDraft()}catch(_){}finally{pdImpOcupado=false}}
+(function esperaImp(k){if(DB&&DB.clientes){pdImportarTienda();setInterval(()=>{if(!document.hidden)pdImportarTienda()},45000);return}if((k||0)<480)setTimeout(()=>esperaImp((k||0)+1),1000)})();
 $("pdSave").onclick=()=>{
   const er=m=>{$("pdErr").textContent=m;$("pdErr").hidden=!m};er("");
   const n=$("pdN").value.trim(),tel=$("pdT").value.trim(),d=$("pdD").value.trim();

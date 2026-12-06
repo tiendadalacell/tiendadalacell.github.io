@@ -3,7 +3,7 @@ window.TIENDA = {
  "nombre": "DALACELL STORE",
  "whatsapp": "50670477013",
  "moneda": "₡",
- "envio": 0,
+ "envio": 2500,
  "envioGratisDesde": 40000,
  "telefonoVisible": "+506 7047 7013"
 };
