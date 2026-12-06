@@ -13,10 +13,18 @@
   function subDe(u){u=String(u||"").trim().toLowerCase();return(S().subs||[]).find(function(x){return String(x.u).toLowerCase()===u})||null}
   function subSesion(){try{var s=JSON.parse(sessionStorage.getItem("dalacell-sub")||localStorage.getItem("dalacell-sub-rec")||"null");if(!s)return null;var x=subDe(s.u);if(!x||x.off||x.h!==s.h)return null;return x}catch(_){return null}}
   // ---- avisos al dueño: correo (FormSubmit) y WhatsApp automático (CallMeBot, si tiene su clave)
-  function avisar(texto,asunto){var c=S(),out=[];var msg="DALACELL STORE · "+new Date().toLocaleString("es-CR")+"\n"+texto;
-    try{if(c.mail)out.push(fetch("https://formsubmit.co/ajax/"+encodeURIComponent(c.mail),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:asunto||"🔐 DALACELL STORE: aviso de seguridad",mensaje:msg,_template:"box",_captcha:"false"})}).catch(function(){}))}catch(_){}
-    try{if(c.cmb&&c.wa)out.push(fetch("https://api.callmebot.com/whatsapp.php?phone=%2B"+String(c.wa).replace(/\D/g,"")+"&text="+encodeURIComponent(msg)+"&apikey="+encodeURIComponent(c.cmb),{mode:"no-cors"}).catch(function(){}))}catch(_){}
-    return Promise.all(out)}
+  // Devuelve {mail:{ok,msg}, wa:{ok,msg}} para poder decir qué pasó de verdad.
+  function avisar(texto,asunto){var c=S(),r={mail:{ok:false,msg:"No hay correo puesto."},wa:{ok:false,msg:"No hay clave de CallMeBot: el WhatsApp no se manda solo."}},out=[];var msg="DALACELL STORE · "+new Date().toLocaleString("es-CR",{timeZone:"America/Costa_Rica"})+"\n"+texto;
+    try{if(c.mail)out.push(fetch("https://formsubmit.co/ajax/"+encodeURIComponent(c.mail),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:asunto||"🔐 DALACELL STORE: aviso de seguridad",mensaje:msg,_template:"box",_captcha:"false"})})
+      .then(function(x){return x.json().catch(function(){return{success:x.ok?"true":"false",message:"Respuesta "+x.status}})})
+      .then(function(j){var ok=String(j.success)==="true",m=String(j.message||"");
+        if(ok)r.mail={ok:true,msg:"Correo enviado a "+c.mail+". Si no lo ve, revise Spam y Promociones."};
+        else if(/activ/i.test(m))r.mail={ok:false,act:true,msg:"El correo todavía NO está activado. FormSubmit le mandó a "+c.mail+" un correo con el botón «Activate Form» (búsquelo también en Spam). Tóquelo una vez y vuelva a probar."};
+        else r.mail={ok:false,msg:"El correo no salió: "+(m||"error desconocido")}})
+      .catch(function(e){r.mail={ok:false,msg:"El correo no salió: no hay internet o el servicio no respondió."}}))}catch(_){}
+    try{if(c.cmb&&c.wa){var u="https://api.callmebot.com/whatsapp.php?phone=%2B"+String(c.wa).replace(/\D/g,"")+"&text="+encodeURIComponent(msg)+"&apikey="+encodeURIComponent(c.cmb);r.wa={ok:null,url:u,msg:"WhatsApp pedido a CallMeBot."};
+      out.push(fetch(u,{mode:"no-cors"}).catch(function(){r.wa={ok:false,url:u,msg:"El WhatsApp no salió: no hay internet."}}))}}catch(_){}
+    return Promise.all(out).then(function(){return r})}
   function waLink(tel,texto){tel=String(tel||"").replace(/\D/g,"");if(tel.length===8)tel="506"+tel;return"https://wa.me/"+tel+"?text="+encodeURIComponent(texto)}
   // ---- autorizaciones (llave ECDH de un solo uso)
   async function nuevaSolicitud(datos){var kp=await crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},true,["deriveKey"]);
