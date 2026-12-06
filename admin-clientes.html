@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="124";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="125";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3043,8 +3043,12 @@ const chVisto=id=>{try{return localStorage.getItem("dalacell-chv-"+id)||""}catch
 const chNoLeidos=c=>((chData.get(c.id)||{}).msgs||[]).filter(m=>m.de!=="admin"&&m.f>chVisto(c.id)).length;
 const chKey=c=>COLAB.imp(COLAB.unb64(c.k));
 const chNombre=id=>(coLista().find(x=>x.id===id)||{}).n||"(ya no está)";
+/* Las llaves de los chats del equipo quedan en este aparato para verlos también en el Chat de clientes */
+function chGuardarLlaves(){try{const l=JSON.stringify(chats().map(c=>({id:c.id,n:c.n,k:c.k,m:c.m||[]})));sessionStorage.setItem("dalacell-chat-convs",l);localStorage.setItem("dalacell-chat-convs",l);
+  localStorage.setItem("dalacell-equipo-n",JSON.stringify(coLista().map(c=>({id:c.id,n:c.n,men:!!c.men}))))}catch(_){}}
+(function esperaLl(k){let ok=false;try{ok=!!(DB&&DB.clientes)}catch(_){}if(ok){chGuardarLlaves();setInterval(chGuardarLlaves,60000);return}if((k||0)<480)setTimeout(()=>esperaLl((k||0)+1),1000)})();
 async function chCargarTodos(){if(!coTok())return;for(const c of chats()){try{const d=await COLAB.cargar("chat-"+c.id,await chKey(c),coTok());chData.set(c.id,{msgs:d.msgs||[],m:d.m||c.m})}catch(_){}}
-  try{sessionStorage.setItem("dalacell-chat-convs",JSON.stringify(chats().map(c=>({id:c.id,n:c.n,k:c.k}))))}catch(_){}
+  chGuardarLlaves();
   if(!$("chM").hidden&&!($("chM").contains(document.activeElement)&&document.activeElement.tagName==="INPUT"))chPintar()}
 async function chDarLlave(c,mid){const p=coLista().find(x=>x.id===mid);if(!p)return;
   await COLAB.cambiar(p.id,await coKey(p),coTok(),d=>{if(!d.items.some(i=>i.id==="ck-"+c.id))d.items.push({id:"ck-"+c.id,tipo:"chatk",conv:c.id,k:c.k,n:c.n,f:new Date().toISOString()})},`Chat ${c.n} para ${p.n}`)}
