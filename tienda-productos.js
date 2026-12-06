@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 5/12/2026, 6:33:04 p. m.
+// Archivo generado por admin.html — 5/12/2026, 6:38:42 p. m.
 window.TIENDA = {
  "nombre": "DALACELL",
  "whatsapp": "50670477013",
@@ -2476,8 +2476,964 @@ window.CATALOGO = [
     "ic": "chip"
    }
   ]
+ },
+ {
+  "cat": "Relojes",
+  "items": [
+   {
+    "id": "pic43cpk95zh",
+    "n": "Reloj plateado, bisel azul y negro, esfera blanca",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7fa1cd2b6ac276f3.jpg"
+   },
+   {
+    "id": "picvxjlw1br1",
+    "n": "Reloj plateado, bisel negro, esfera negra",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c377578990f883cf.jpg"
+   },
+   {
+    "id": "picj80e825g0",
+    "n": "Reloj cronógrafo plateado, esfera blanca y bisel negro",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5efaec61de139ca2.jpg"
+   },
+   {
+    "id": "picuy5j5vqmb",
+    "n": "Reloj plateado, esfera y bisel verde",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a16294371f786919.jpg"
+   },
+   {
+    "id": "picyn7ib7ts1",
+    "n": "Reloj dorado, bisel azul y rojo, esfera azul",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cf677779576cf96f.jpg"
+   },
+   {
+    "id": "picl7b0ie1mx",
+    "n": "Reloj cronógrafo plateado, esfera negra",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ea70e14288640845.jpg"
+   },
+   {
+    "id": "picavo3f5yx3",
+    "n": "Reloj plateado, esfera negra con números árabes",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3e2dd31592222001.jpg"
+   },
+   {
+    "id": "picjd1ojc8ls",
+    "n": "Reloj cronógrafo dorado, esfera dorada",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5dee199e8d32c9ed.jpg"
+   },
+   {
+    "id": "pickqkmzadxg",
+    "n": "Reloj plateado, bisel verde y negro, esfera blanca",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/68010ae082f23270.jpg"
+   },
+   {
+    "id": "picnud3sltha",
+    "n": "Reloj bicolor, bisel negro y dorado, esfera blanca",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/33c7c91c0b8aaeee.jpg"
+   },
+   {
+    "id": "pic6oqcgxe3j",
+    "n": "Reloj plateado, esfera blanca con números árabes",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/46147213721a31c5.jpg"
+   },
+   {
+    "id": "picm5157gzcg",
+    "n": "Reloj bicolor, esfera negra",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/60b92e25883f4b15.jpg"
+   },
+   {
+    "id": "pic2fnf0p7mn",
+    "n": "Reloj plateado, esfera y bisel azul",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/500f7c9b1349413b.jpg"
+   },
+   {
+    "id": "picpb1021mhm",
+    "n": "Reloj plateado, esfera y bisel negro",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1a1e67e35c8afea1.jpg"
+   },
+   {
+    "id": "picpy1h8egdu",
+    "n": "Reloj plateado, esfera azul con números árabes",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/158d94eb8dccc816.jpg"
+   },
+   {
+    "id": "picwoprq4amv",
+    "n": "Reloj plateado, esfera verde con números árabes",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b9a2a35555ad6fcc.jpg"
+   },
+   {
+    "id": "picmldi8rfrh",
+    "n": "Reloj dorado, esfera y bisel negro",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6c2bb6e69b9e4b77.jpg"
+   },
+   {
+    "id": "picz265ce039",
+    "n": "Reloj bicolor, esfera y bisel azul",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0496c0704352cc1c.jpg"
+   },
+   {
+    "id": "pichv0pyy6we",
+    "n": "Reloj dorado, esfera y bisel azul",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cf39e0840d734a31.jpg"
+   },
+   {
+    "id": "pic4qi1d16wm",
+    "n": "Reloj bicolor, esfera y bisel verde",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/423c424df8f45e51.jpg"
+   },
+   {
+    "id": "picazpxlgrt1",
+    "n": "Reloj dorado, esfera negra y bisel dorado",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/48c4a6ef4a436544.jpg"
+   },
+   {
+    "id": "pic9j6b26ybz",
+    "n": "Reloj dorado, bisel rojo y negro, esfera negra",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2f33de985b46b4d3.jpg"
+   },
+   {
+    "id": "picw8f8h2xxx",
+    "n": "Reloj bicolor, esfera y bisel azul, pulso jubileo",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b07cc49bfdb85303.jpg"
+   },
+   {
+    "id": "picc9rcswfv7",
+    "n": "Reloj dorado, bisel verde y negro",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1aa4ba214130d7d9.jpg"
+   },
+   {
+    "id": "picv9es3dc2q",
+    "n": "Reloj dorado, bisel negro, esfera blanca",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cf6c9a3826723d27.jpg"
+   },
+   {
+    "id": "picccp1uvf5q",
+    "n": "Reloj dorado, esfera negra con números árabes",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/89f4f5e6e135d973.jpg"
+   },
+   {
+    "id": "picynwjk2wju",
+    "n": "Reloj bicolor, esfera negra con números árabes",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cd6dfda74e6687a2.jpg"
+   },
+   {
+    "id": "picwqy12f6wg",
+    "n": "Reloj bicolor, bisel verde y negro",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4382b301d74b63b0.jpg"
+   },
+   {
+    "id": "pic1cc38ibo4",
+    "n": "Reloj dorado, bisel rojo y negro, esfera blanca",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/53a6f7a8b08d656a.jpg"
+   },
+   {
+    "id": "pic8irth644k",
+    "n": "Reloj cronógrafo bicolor, esfera negra",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/850f0e10e8fe51e2.jpg"
+   },
+   {
+    "id": "pic283e6r8sx",
+    "n": "Reloj automático dorado, esfera esqueleto y bisel negro",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/079130539ad911c9.jpg"
+   },
+   {
+    "id": "pic360y1yx3g",
+    "n": "Reloj automático dorado, esfera esqueleto negra",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5aa6d92c9227092e.jpg"
+   },
+   {
+    "id": "picmtbetw5e0",
+    "n": "Reloj automático plateado, esfera esqueleto y bisel verde",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ca16676908e4bb58.jpg"
+   },
+   {
+    "id": "picseev21kim",
+    "n": "Reloj dorado GMT, bisel negro, esfera negra",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d6cc2651684e4a2f.jpg"
+   },
+   {
+    "id": "pic6e0cytxfc",
+    "n": "Reloj cronógrafo bicolor, esfera blanca",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6b1ec128782f0673.jpg"
+   },
+   {
+    "id": "picwkmpk11o5",
+    "n": "Reloj automático bicolor, esfera esqueleto y bisel negro",
+    "d": "Reloj de acero.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/315cb3d16440f1df.jpg"
+   }
+  ]
+ },
+ {
+  "cat": "Colonias",
+  "items": [
+   {
+    "id": "pic2kxlwej7d",
+    "n": "Colonia inspirada en 1 Million",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a0f15ecdfe0674cf.jpg"
+   },
+   {
+    "id": "picy7cpgunr2",
+    "n": "Colonia inspirada en 1 Million (caja roja)",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/767d9bc28beb7882.jpg"
+   },
+   {
+    "id": "picj6o9wxjak",
+    "n": "Colonia inspirada en Good Girl",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/09879480d03f9078.jpg"
+   },
+   {
+    "id": "picd02sju9fr",
+    "n": "Colonia inspirada en 1 Million (plateado)",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/be650b04066ad8ae.jpg"
+   },
+   {
+    "id": "picbx30r4zxb",
+    "n": "Colonia inspirada en Good Girl Blush",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3977ba85bf2cd44c.jpg"
+   },
+   {
+    "id": "picp2uey3s8g",
+    "n": "Colonia inspirada en Very Good Girl",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ecef67e6366ad635.jpg"
+   },
+   {
+    "id": "picqovgsjbct",
+    "n": "Colonia inspirada en Toy Boy",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1b9d204cf560cdf5.jpg"
+   },
+   {
+    "id": "picpzmz42ho5",
+    "n": "Colonia inspirada en Toy 2 Pearl",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/89da764d5b80afe4.jpg"
+   },
+   {
+    "id": "picbtr5t436b",
+    "n": "Colonia inspirada en Toy 2",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/22571cbd82685829.jpg"
+   },
+   {
+    "id": "picf1dfl6nno",
+    "n": "Colonia inspirada en Club de Nuit Intense Man",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/371a283da81fb86c.jpg"
+   },
+   {
+    "id": "picqmf6lqg4h",
+    "n": "Colonia inspirada en Toy 2 Bubble Gum",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2e03bc6682202491.jpg"
+   },
+   {
+    "id": "pic8cqk3ohfq",
+    "n": "Colonia inspirada en 212 Heroes (rosado)",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e61d0ae79d3e24cd.jpg"
+   },
+   {
+    "id": "picp3wqfcw38",
+    "n": "Colonia inspirada en 212 Men Heroes",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d6454253ec3aeac8.jpg"
+   },
+   {
+    "id": "picxw5wyivog",
+    "n": "Colonia inspirada en Invictus (azul y dorado)",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/08778545dc0611f3.jpg"
+   },
+   {
+    "id": "pic4m4dg9kbl",
+    "n": "Colonia inspirada en 212 VIP Men",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d0574b741a570bc9.jpg"
+   },
+   {
+    "id": "picjiurgt41n",
+    "n": "Colonia inspirada en 212 Sexy Men",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8f54cc4ce5910750.jpg"
+   },
+   {
+    "id": "pickrijzaph4",
+    "n": "Colonia inspirada en 212 Men NYC",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7e1fd4af05b706de.jpg"
+   },
+   {
+    "id": "picm3xloxhdu",
+    "n": "Colonia inspirada en CH Men",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/73e5be9339c10148.jpg"
+   },
+   {
+    "id": "picy5moteqy5",
+    "n": "Colonia inspirada en 212 VIP Black",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/736a522eb06e4ca5.jpg"
+   },
+   {
+    "id": "pic20dyhvnlc",
+    "n": "Colonia inspirada en CH (rojo)",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/241852bd8d217300.jpg"
+   },
+   {
+    "id": "picl1qrhezta",
+    "n": "Colonia inspirada en Creed (blanco)",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a834096d1a00f9a6.jpg"
+   },
+   {
+    "id": "picbfldfezie",
+    "n": "Colonia inspirada en Fame",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/457d03a2aabc2927.jpg"
+   },
+   {
+    "id": "pic75nl9bfkq",
+    "n": "Colonia inspirada en Valentino Uomo Born in Roma",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7b7f6f8655da8de3.jpg"
+   },
+   {
+    "id": "picg06h9obib",
+    "n": "Colonia inspirada en J'adore",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/27c6ba27f101a5d6.jpg"
+   },
+   {
+    "id": "picmm5jklzse",
+    "n": "Colonia inspirada en Lacoste L.12.12 Blanc",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/60e6c01c23325348.jpg"
+   },
+   {
+    "id": "picetwo2sbmn",
+    "n": "Colonia inspirada en Valentino Donna Born in Roma",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f2cd52fdf1f866a9.jpg"
+   },
+   {
+    "id": "picggw6a3z3i",
+    "n": "Colonia inspirada en Versace (dorado)",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/bd3905bd7ce32c79.jpg"
+   },
+   {
+    "id": "picp2xcytww9",
+    "n": "Colonia inspirada en Versace Eros",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7ab1d77aae300d0e.jpg"
+   },
+   {
+    "id": "picdu4gafoma",
+    "n": "Colonia inspirada en Chance Eau Tendre",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b616d53b96556b58.jpg"
+   },
+   {
+    "id": "picdo0af6h2m",
+    "n": "Colonia inspirada en Coco Mademoiselle",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b577883e489e2417.jpg"
+   },
+   {
+    "id": "picdrgqczuqq",
+    "n": "Colonia inspirada en Baccarat Rouge 540 (rojo)",
+    "d": "Unisex.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ee0336426db165b8.jpg"
+   },
+   {
+    "id": "picn1kqzcys4",
+    "n": "Colonia inspirada en Bright Crystal",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5f653489efee0643.jpg"
+   },
+   {
+    "id": "pic2txgxgyk0",
+    "n": "Colonia inspirada en Miss Dior",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e9b6fa582d8986e4.jpg"
+   },
+   {
+    "id": "picnji37ilki",
+    "n": "Colonia inspirada en Omnia",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/bdd01885a789342f.jpg"
+   },
+   {
+    "id": "pic2bypnystj",
+    "n": "Colonia inspirada en Amber Rouge",
+    "d": "Unisex.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ebf544b6629b7a19.jpg"
+   },
+   {
+    "id": "pic8rpqwbzmc",
+    "n": "Colonia inspirada en Bharara King",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f2de2dbd80c946b4.jpg"
+   },
+   {
+    "id": "pic0y24xrdb4",
+    "n": "Colonia inspirada en Scandal Pour Homme",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/08479d37d00852ba.jpg"
+   },
+   {
+    "id": "picq3doec5n8",
+    "n": "Colonia inspirada en Y",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2248bc27af18e34c.jpg"
+   },
+   {
+    "id": "pic33ri0l6v7",
+    "n": "Colonia inspirada en Layton",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9702663ecc1deb20.jpg"
+   },
+   {
+    "id": "picpylqslb5f",
+    "n": "Colonia inspirada en Fahrenheit",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5e49db94921617c0.jpg"
+   },
+   {
+    "id": "pici5n0hvgo5",
+    "n": "Colonia inspirada en Sauvage",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7bc7ec705b5fdbac.jpg"
+   },
+   {
+    "id": "picu6leaf86r",
+    "n": "Colonia inspirada en Le Male (azul)",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/360c987c3d65dbe3.jpg"
+   },
+   {
+    "id": "pichy82dnohb",
+    "n": "Colonia inspirada en Le Male (dorado)",
+    "d": "Para hombre.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/59a390e5a47519df.jpg"
+   },
+   {
+    "id": "picx8ym31uy0",
+    "n": "Colonia inspirada en Xerjoff (turquesa)",
+    "d": "Unisex.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/48d13b9b2aa2f3d8.jpg"
+   },
+   {
+    "id": "picfp8u7btsa",
+    "n": "Colonia inspirada en Olympéa",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/601e041b76184930.jpg"
+   },
+   {
+    "id": "pic4y9bp9z9n",
+    "n": "Colonia inspirada en Thank U, Next",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2f06814b08454990.jpg"
+   },
+   {
+    "id": "picufoe9lzoe",
+    "n": "Colonia inspirada en Scandal (mujer)",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/aaac797b41f406c5.jpg"
+   },
+   {
+    "id": "picnc6cargew",
+    "n": "Colonia inspirada en Yum Yum",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/748ba554cea350e3.jpg"
+   },
+   {
+    "id": "pict8y3wj7j4",
+    "n": "Colonia inspirada en Bon Bon",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b59a87cb1bf2e192.jpg"
+   },
+   {
+    "id": "picvidnsyrfj",
+    "n": "Colonia inspirada en Cloud",
+    "d": "Para mujer.",
+    "p": 25000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d899f75d12bc7cd5.jpg"
+   }
+  ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-06T00:33:04.218Z";
+window.PRODUCTOS_ACT = "2026-12-06T00:38:42.562Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
