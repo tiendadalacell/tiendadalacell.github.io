@@ -1,6 +1,6 @@
 // Archivo generado por admin.html — 5/12/2026, 8:35:11 p. m.
 window.TIENDA = {
- "nombre": "DALACELL",
+ "nombre": "DALACELL STORE",
  "whatsapp": "50670477013",
  "moneda": "₡",
  "envio": 0,

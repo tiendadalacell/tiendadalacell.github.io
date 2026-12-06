@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ejemplo mensajero DALACELL</title><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="favicon-v2-48.png">
+<title>Ejemplo mensajero DALACELL STORE</title><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="favicon-v2-48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: claro y paso a paso, como el programa DALACELL
+/* VOICE: claro y paso a paso, como el programa DALACELL STORE
    IDEA: dos teléfonos lado a lado (usted y el mensajero) que avanzan juntos
    PICTURE: las dos pantallas vivas, tocables
-   COLOUR and TYPE: azul DALACELL #7C3AED, naranja mensajero #C2620A, verde entregado; Sora + Inter
+   COLOUR and TYPE: azul DALACELL STORE #7C3AED, naranja mensajero #C2620A, verde entregado; Sora + Inter
    LAYOUT: pasos arriba, dos teléfonos, instrucción grande abajo */
 :root{color-scheme:light dark;--bg:light-dark(#EEF3FA,#0B1424);--ink:light-dark(#141A24,#E8EEF7);--mut:light-dark(#5B6576,#9AA7BA);--card:light-dark(#fff,#142238);--line:light-dark(#DFE3EA,#24344F);--blue:#7C3AED;--org:#C2620A;--ok:#1FAF5A}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -73,7 +73,7 @@ const prod='<svg width="70" height="84" viewBox="0 0 70 84"><rect x="6" y="4" wi
 const caja='<svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="14" r="9" fill="#E3B795"/><rect x="8" y="26" width="46" height="30" fill="#A8743F"/><rect x="8" y="26" width="46" height="7" fill="#8A5A2B"/></svg>';
 const pBtn=(id,txt,cls,on)=>`<button class="b ${cls} ${on?"pulse":""}" data-a="${id}">${txt}</button>`;
 function admin(){
-  if(s===0)return`<div class="bar"><b>🛒 Registrar pedido</b><small>Pedidos · DALACELL</small></div><div class="in"><div class="c">
+  if(s===0)return`<div class="bar"><b>🛒 Registrar pedido</b><small>Pedidos · DALACELL STORE</small></div><div class="in"><div class="c">
     <div class="lb">Cliente de su lista</div><div class="f">ANA · 8888-1111</div>
     <div class="g2"><div><div class="lb">Nombre</div><div class="f">ANA</div></div><div><div class="lb">WhatsApp</div><div class="f">8888 1111</div></div></div>
     <div class="lb">Descripción</div><div class="f">Cargador tipo C + audífonos bluetooth</div>
@@ -90,7 +90,7 @@ function admin(){
 }
 function mens(){
   if(s<2)return`<div class="wait"><div><div style="font-size:44px">📱</div><b>Esperando…</b><br>Cuando usted le envíe el pedido, aquí le llega el WhatsApp.</div></div>`;
-  if(s===2)return`<div class="wa"><div class="hd">DALACELL<br><small style="font-weight:400;opacity:.8">WhatsApp</small></div><div class="bub">🛵 Pedido P261203-36K para entregar
+  if(s===2)return`<div class="wa"><div class="hd">DALACELL STORE<br><small style="font-weight:400;opacity:.8">WhatsApp</small></div><div class="bub">🛵 Pedido P261203-36K para entregar
 Cliente: ANA · 8888-1111
 Dirección: Hatillo 2, frente al parque, casa verde
 Artículos: Cargador tipo C + audífonos bluetooth
@@ -98,7 +98,7 @@ Cobrar: ₡18 500
 
 Cuando lo entregue, márquelo aquí:
 <a data-a="link">tiendadalacell.github.io/colaborador.html#entregas</a><small>3:16 p. m.</small></div></div>`;
-  if(s===3)return`<div class="bar m"><b>👥 Colaboradores</b><small>DALACELL</small></div><div class="in"><div class="c"><div class="lb">Su nombre</div><div class="f">CARLOS</div><div class="lb">Su clave</div><div class="f">••••</div>${pBtn("entrar","Entrar","p",1)}</div></div>`;
+  if(s===3)return`<div class="bar m"><b>👥 Colaboradores</b><small>DALACELL STORE</small></div><div class="in"><div class="c"><div class="lb">Su nombre</div><div class="f">CARLOS</div><div class="lb">Su clave</div><div class="f">••••</div>${pBtn("entrar","Entrar","p",1)}</div></div>`;
   const head=`<div class="bar m"><b>🛵 Hola, CARLOS</b><small>${s<=5?"1 pedido por entregar":"✅ No tiene entregas pendientes"}</small></div>`;
   if(s>=6)return head+`<div class="in"><div class="c"><div style="display:flex;justify-content:space-between"><b>🛵 Pedido P261203-36K</b><span class="tag ok">✅ Entregado</span></div><span class="mut">ANA</span>
     <div class="g2"><div><div class="lb">Entregado</div><b>Hoy 3:24 p. m.</b></div><div><div class="lb">Cómo pagó</div><b>📱 SINPE</b></div></div><div><div class="lb">Cobrado</div><b>₡18 500</b></div><span>📝 Lo recibió la mamá</span><div class="ph"><div class="img">${caja}</div></div></div></div>`;
@@ -125,7 +125,7 @@ function act(a,el){
   else if(a==="link"&&s===2)go(3);
   else if(a==="entrar"&&s===3)go(4);
   else if(a==="foto"&&s===4){foto=true;draw();toast("pM","📷 Foto agregada");if(fp)go(5)}
-  else if(a==="entregado"&&(s===4||s===5)){if(!fp||!foto){const e=$("er");e.textContent=!fp?"Toque cómo pagó el cliente.":"Agregue la foto de la entrega.";e.hidden=false;return}go(6,"✅ Entrega registrada. DALACELL ya la puede ver.","pM")}
+  else if(a==="entregado"&&(s===4||s===5)){if(!fp||!foto){const e=$("er");e.textContent=!fp?"Toque cómo pagó el cliente.":"Agregue la foto de la entrega.";e.hidden=false;return}go(6,"✅ Entrega registrada. DALACELL STORE ya la puede ver.","pM")}
   else if(a==="act"&&s===6)go(7,"🛵 Hay entregas nuevas de los mensajeros","pA");
   else if(a==="abono"&&s===7)go(8,"💵 Abono de ₡18 500 pasado a ANA","pA");
   else if(a==="x")toast("pM","En el teléfono real esto llama, abre WhatsApp o el mapa")}
@@ -137,5 +137,5 @@ $("rs").onclick=()=>{s=0;fp="";foto=false;draw()};
 draw();
 }
 </script>
-<p style="text-align:center;font-size:12px;color:var(--mut);padding:0 14px 20px">© 2026 <b>Bryan Hernández Chaves</b> · DALACELL. Todos los derechos reservados.</p>
+<p style="text-align:center;font-size:12px;color:var(--mut);padding:0 14px 20px">© 2026 <b>Bryan Hernández Chaves</b> · DALACELL STORE. Todos los derechos reservados.</p>
 </body></html>

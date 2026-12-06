@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<title>Chat de clientes · DALACELL</title><meta name="theme-color" content="#120822">
+<title>Chat de clientes · DALACELL STORE</title><meta name="theme-color" content="#120822">
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png"><link rel="manifest" href="manifest.webmanifest">
 <script>try{if(location.hash.indexOf("#hecho=")===0){sessionStorage.setItem("dlx-hecho",decodeURIComponent(location.hash.slice(7)));history.replaceState(null,"",location.pathname)}}catch(_){}</script>
 <script src="prov-wa.js?v=2"></script>
@@ -91,11 +91,11 @@ const ARCH=(()=>{
   async function word(lista,titulo){if(!lista.length){alert("No hay conversaciones para el registro.");return}
     try{await cargarDocx()}catch(_){alert("No se pudo preparar el Word. Revise el internet.");return}
     const D=window.docx,P=(t,o)=>new D.Paragraph(Object.assign({children:[new D.TextRun(Object.assign({text:t,font:"Arial",size:22},o&&o.run||{}))]},o&&o.par||{}));
-    const hijos=[P("DALACELL · Registro de mensajes de clientes",{run:{bold:true,size:32},par:{spacing:{after:120}}}),P("Generado: "+fh(new Date()),{run:{color:"666666",size:20},par:{spacing:{after:240}}})];
+    const hijos=[P("DALACELL STORE · Registro de mensajes de clientes",{run:{bold:true,size:32},par:{spacing:{after:120}}}),P("Generado: "+fh(new Date()),{run:{color:"666666",size:20},par:{spacing:{after:240}}})];
     lista.forEach(c=>{const L=c.l||[];hijos.push(P("Cliente: "+(c.nombre||"Sin nombre"),{run:{bold:true,size:26},par:{heading:D.HeadingLevel.HEADING_2,spacing:{before:240,after:60}}}));
       hijos.push(P((L[0]?fh(L[0].creado):"")+" — "+(L.length?fh(L[L.length-1].creado):"")+" · "+L.length+" mensaje"+(L.length===1?"":"s")+(c.archivado?" · Archivada "+fh(c.archivado)+(c.motivo?" ("+c.motivo+")":""):""),{run:{color:"666666",size:20},par:{spacing:{after:120}}}));
-      L.forEach(m=>hijos.push(new D.Paragraph({spacing:{after:80},children:[new D.TextRun({text:"["+fh(m.creado)+"] ",font:"Arial",size:20,color:"666666"}),new D.TextRun({text:(m.de==="tienda"?"DALACELL":(m.nombre||c.nombre||"Cliente"))+": ",font:"Arial",size:22,bold:true,color:m.de==="tienda"?"5B21B6":"111111"}),new D.TextRun({text:sinTag(m.texto),font:"Arial",size:22})]})))});
-    const doc=new D.Document({creator:"DALACELL",title:titulo,sections:[{properties:{page:{size:{width:12240,height:15840},margin:{top:1440,bottom:1440,left:1440,right:1440}}},children:hijos}]});
+      L.forEach(m=>hijos.push(new D.Paragraph({spacing:{after:80},children:[new D.TextRun({text:"["+fh(m.creado)+"] ",font:"Arial",size:20,color:"666666"}),new D.TextRun({text:(m.de==="tienda"?"DALACELL STORE":(m.nombre||c.nombre||"Cliente"))+": ",font:"Arial",size:22,bold:true,color:m.de==="tienda"?"5B21B6":"111111"}),new D.TextRun({text:sinTag(m.texto),font:"Arial",size:22})]})))});
+    const doc=new D.Document({creator:"DALACELL STORE",title:titulo,sections:[{properties:{page:{size:{width:12240,height:15840},margin:{top:1440,bottom:1440,left:1440,right:1440}}},children:hijos}]});
     const blob=await D.Packer.toBlob(doc),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(titulo+" "+new Date().toISOString().slice(0,10)).replace(/[^\w áéíóúñÁÉÍÓÚÑ.-]/g,"")+".docx";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
   const dias=()=>{try{return+localStorage.getItem("dlx-chat-dias")||7}catch(_){return 7}};
   async function auto(){const lim=Date.now()-dias()*864e5;const viejas=convs().filter(c=>Date.parse(c.l[c.l.length-1].creado)<lim);let n=0;
@@ -106,7 +106,7 @@ const ARCH=(()=>{
     bg.innerHTML=`<div class="arM"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="flex:1;margin:0">📦 Conversaciones archivadas</h2><button type="button" class="btn" id="arW">📄 Word de todo</button><button type="button" class="btn" id="arX">✕</button></div>
       <p class="nota" style="margin:8px 0">Se borran de la página y quedan guardadas aquí, en este aparato. Archivar solas después de <select id="arD">${[3,7,15,30,60].map(d=>`<option value="${d}"${d===dias()?" selected":""}>${d} días</option>`).join("")}</select> sin mensajes nuevos.</p>
       ${L.length?L.map(r=>`<div class="arI" data-ar="${esc(r.id)}"><div style="flex:1;min-width:0"><b>👤 ${esc(r.nombre)}</b><small>${r.l.length} mensajes · archivada ${esc(fh(r.archivado))}${r.motivo?" · "+esc(r.motivo):""}</small><span>${esc((r.l[r.l.length-1]||{}).texto||"")}</span></div><button type="button" class="btn" data-arw>📄</button><button type="button" class="btn r" data-ard>🗑</button></div>`).join(""):'<p class="vac">No hay conversaciones archivadas.</p>'}</div>`;
-    document.getElementById("arX").onclick=()=>bg.remove();document.getElementById("arW").onclick=()=>word(L,"Archivo de chats DALACELL");
+    document.getElementById("arX").onclick=()=>bg.remove();document.getElementById("arW").onclick=()=>word(L,"Archivo de chats DALACELL STORE");
     document.getElementById("arD").onchange=e=>{try{localStorage.setItem("dlx-chat-dias",e.target.value)}catch(_){}auto()};
     bg.querySelectorAll("[data-ar]").forEach(el=>{const r=L.find(x=>x.id===el.dataset.ar);el.querySelector("[data-arw]").onclick=()=>word([r],"Chat "+r.nombre);
       el.querySelector("[data-ard]").onclick=async()=>{if(!confirm("¿Borrar para siempre esta conversación del archivo?\\nBaje antes el Word si la quiere guardar."))return;await tx("readwrite",st=>st.delete(r.id));ver()}})}
@@ -116,7 +116,7 @@ function convs(){const g={};MS.forEach(m=>{(g[m.conv]=g[m.conv]||{conv:m.conv,no
   return L.sort((a,b)=>(b.pend-a.pend)||(b.l[b.l.length-1].id-a.l[a.l.length-1].id))}
 function pintar(){
   const L=convs(),nv=L.reduce((a,c)=>a+c.nv,0);
-  document.title=(nv?"("+nv+") ":"")+"Chat de clientes · DALACELL";
+  document.title=(nv?"("+nv+") ":"")+"Chat de clientes · DALACELL STORE";
   $("est").textContent=L.length?`${L.length} conversaci${L.length===1?"ón":"ones"}${nv?" · "+nv+" sin leer":""}`:"Todavía no hay mensajes";
   if(!$("lst")){app.innerHTML=`<div class="wrap" id="wr"><div class="lst" id="lst"><div class="lh"><input id="bus" type="search" placeholder="🔎 Buscar cliente o mensaje" autocomplete="off"><div class="fch"><button type="button" data-fil="todas" class="on2">Todas</button><button type="button" data-fil="pend">⏳ Sin responder</button></div></div><div id="lstI"></div></div><div class="hilo" id="hilo"></div></div>`;
     $("bus").oninput=e=>{BUS=e.target.value.trim().toLowerCase();pintar()};
@@ -137,7 +137,7 @@ function hilo(){
     $("at").onclick=()=>{abierto=null;pintar()};
     $("rq").onclick=e=>{const b=e.target.closest("button");if(b){$("tx").value=b.textContent;$("tx").focus()}};
     $("tx").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("rs").requestSubmit()}};
-    $("rs").onsubmit=async e=>{e.preventDefault();const t=$("tx").value.trim();if(!t)return;$("tx").value="";BORR[c.conv]="";const r=await sb.from("chat_tienda").insert({conv:c.conv,nombre:"DALACELL",de:"tienda",texto:t.slice(0,1000)});if(r.error){alert("No se pudo enviar. Revise el internet.");$("tx").value=t;return}vacio=0;await traer()};
+    $("rs").onsubmit=async e=>{e.preventDefault();const t=$("tx").value.trim();if(!t)return;$("tx").value="";BORR[c.conv]="";const r=await sb.from("chat_tienda").insert({conv:c.conv,nombre:"DALACELL STORE",de:"tienda",texto:t.slice(0,1000)});if(r.error){alert("No se pudo enviar. Revise el internet.");$("tx").value=t;return}vacio=0;await traer()};
     $("bpv").onclick=()=>{const cc=convs().find(x=>x.conv===c.conv);let ini={cli:cc&&cc.nombre};if(cc)for(let k=cc.l.length-1;k>=0;k--){const tg=tagDe(cc.l[k].texto);if(tg&&tg.id){ini.id=tg.id;ini.n=tg.n;if(tg.talla)ini.nota="Talla / color: "+tg.talla;break}}if(cc&&!ini.id)ini.textos=cc.l.filter(m=>m.de==="cliente").map(m=>m.texto).reverse();DLX_PEDIR_PROV(sb,ini)};
     $("bw").onclick=()=>{const cc=convs().find(x=>x.conv===c.conv);if(cc)ARCH.word([cc],"Chat "+(cc.nombre||"cliente"))};
     $("bo").onclick=async()=>{const cc=convs().find(x=>x.conv===c.conv);if(!cc)return;if(!confirm("¿Borrar esta conversación de la página?\nQueda guardada en 📦 Archivo (y la puede bajar en Word)."))return;await ARCH.archivar(cc,"borrada");abierto=null;pintar()};
@@ -157,7 +157,7 @@ async function traer0(){
   nuevos.forEach(m=>{ult=Math.max(ult,m.id);MS.push(m)});
   const delCliente=nuevos.filter(m=>m.de==="cliente");
   if(!primera&&delCliente.length){try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(_){}
-    try{if(window.Notification&&Notification.permission==="granted")new Notification("💬 "+(delCliente[0].nombre||"Cliente")+" · DALACELL",{body:delCliente[0].texto.slice(0,120),icon:"icono-v2-192.png",tag:"dlx-chat"})}catch(_){}}
+    try{if(window.Notification&&Notification.permission==="granted")new Notification("💬 "+(delCliente[0].nombre||"Cliente")+" · DALACELL STORE",{body:delCliente[0].texto.slice(0,120),icon:"icono-v2-192.png",tag:"dlx-chat"})}catch(_){}}
   primera=false;pintar();
 }
 function ciclo(){clearTimeout(timer);timer=setTimeout(async()=>{if(!document.hidden)await traer().catch(()=>{});ciclo()},document.hidden?30000:4000+vacio*1500)}
@@ -169,7 +169,7 @@ async function iniciar(){
 }
 app.addEventListener("click",e=>{const it=e.target.closest(".it");if(it){abierto=it.dataset.c;pintar()}});
 document.getElementById("bArch").onclick=()=>ARCH.ver().catch(()=>alert("No se pudo abrir el archivo en este navegador."));
-document.getElementById("bWordT").onclick=()=>ARCH.word(convs(),"Chats DALACELL");
+document.getElementById("bWordT").onclick=()=>ARCH.word(convs(),"Chats DALACELL STORE");
 app.addEventListener("click",e=>{const b=e.target.closest("[data-pp]");if(!b)return;const m=MS.find(z=>+z.id===+b.dataset.pp);const tg=m&&tagDe(m.texto);if(!tg)return;
   if(tg.t==="carrito"){const it=(tg.items||[])[+b.dataset.k||0];if(it)DLX_PEDIR_PROV(sb,{id:it.id,n:it.n,c:it.q,cli:m.nombre,nota:(/Comentarios: (.*)/.exec(m.texto)||[])[1]||""});return}
   DLX_PEDIR_PROV(sb,{id:tg.id,n:tg.n,cli:tg.cli||m.nombre,nota:tg.talla?"Talla / color: "+tg.talla:""})});
@@ -182,7 +182,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-agr]");if(!b)re
 async function hechoPendiente(){let h="";try{h=sessionStorage.getItem("dlx-hecho")||"";sessionStorage.removeItem("dlx-hecho")}catch(_){}if(!h)return;
   let d=null;try{d=JSON.parse(decodeURIComponent(escape(atob(h))))}catch(_){}if(!d||!d.conv)return;
   const t=`✅ ¡Listo${d.cli?", "+String(d.cli).split(" ")[0]:""}! Se agregó a su cuenta:\n• ${d.n}\n• Monto: ${din(d.m)}\nLo puede ver en Mi cuenta. ¡Gracias por su compra! 💜\n[[DLX:${JSON.stringify({t:"ok",mid:d.mid})}]]`;
-  const r=await sb.from("chat_tienda").insert({conv:d.conv,nombre:"DALACELL",de:"tienda",texto:t.slice(0,1000)});
+  const r=await sb.from("chat_tienda").insert({conv:d.conv,nombre:"DALACELL STORE",de:"tienda",texto:t.slice(0,1000)});
   if(r.error)alert("Se agregó a la cuenta, pero no se pudo avisar al cliente por el chat. Revise el internet.");
   abierto=d.conv;await traer();
   let pr=null;try{pr=JSON.parse(sessionStorage.getItem("dlx-prov")||"null");sessionStorage.removeItem("dlx-prov")}catch(_){}

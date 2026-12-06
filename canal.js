@@ -1,4 +1,4 @@
-/* DALACELL · A dónde llegan los pedidos (chat de la tienda o WhatsApp) y número de WhatsApp.
+/* DALACELL STORE · A dónde llegan los pedidos (chat de la tienda o WhatsApp) y número de WhatsApp.
    Se cambia en el Panel → "📨 Pedidos". © 2026 Bryan Hernández Chaves. Todos los derechos reservados. */
 (function(){
   var C = window.DLX_CANAL = { destino: "chat", whatsapp: "", listo: null };
@@ -17,7 +17,7 @@
       var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), t; while ((t = w.nextNode())) t.nodeValue = t.nodeValue.replace(/WhatsApp/g, "el chat"); }); }
   document.addEventListener("click", function(e){
     var a = e.target.closest && e.target.closest('a[href*="wa.me/"]'); if (!a || a.dataset.waDirecto || C.destino !== "chat" || !esTienda(a)) return;
-    var q = /[?&]text=([^&]*)/.exec(a.getAttribute("href") || ""), txt = q ? decodeURIComponent(q[1].replace(/\+/g, " ")) : "Hola DALACELL 👋";
+    var q = /[?&]text=([^&]*)/.exec(a.getAttribute("href") || ""), txt = q ? decodeURIComponent(q[1].replace(/\+/g, " ")) : "Hola DALACELL STORE 👋";
     if (window.DLX_CHAT && DLX_CHAT.preguntar) { e.preventDefault(); e.stopPropagation(); DLX_CHAT.preguntar(txt); }
   }, true);
   C.listo.then(function(){ rotular(); new MutationObserver(function(){ clearTimeout(C._r); C._r = setTimeout(rotular, 200); }).observe(document.documentElement, { childList: true, subtree: true }); });

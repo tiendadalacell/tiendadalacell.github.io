@@ -1,4 +1,4 @@
-/* DALACELL · Lista de proveedores (la misma de Facturación) + los que usted agregó en este aparato. © 2026 DALACELL. */
+/* DALACELL STORE · Lista de proveedores (la misma de Facturación) + los que usted agregó en este aparato. © 2026 DALACELL STORE. */
 window.PV_BASE = [];
 window.DLX_PVS = function(){
   var l = []; try { l = JSON.parse(localStorage.getItem("dalacell-proveedores") || "[]") || []; } catch (_) {}

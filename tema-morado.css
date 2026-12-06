@@ -68,3 +68,4 @@ body{background:radial-gradient(700px 420px at 72% 120px,rgba(124,58,237,.35),tr
  body.dlx-oc .cside{top:12px!important;max-height:calc(100vh - 24px)!important}
 }
 .sticky{background:rgba(7,4,15,.94)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #2B2148!important;box-shadow:0 10px 24px -14px rgba(0,0,0,.8)}
+.cside button:hover{background:#2A1B52!important;color:#fff!important}

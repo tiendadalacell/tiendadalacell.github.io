@@ -1,6 +1,6 @@
-/* DALACELL · Reenviar el pedido al proveedor por WhatsApp CON la foto del producto.
-   En la app DALACELL manda la foto directo al chat del proveedor; en el celular usa "Compartir"; en la compu, el enlace de la foto.
-   © 2026 DALACELL. Todos los derechos reservados. */
+/* DALACELL STORE · Reenviar el pedido al proveedor por WhatsApp CON la foto del producto.
+   En la app DALACELL STORE manda la foto directo al chat del proveedor; en el celular usa "Compartir"; en la compu, el enlace de la foto.
+   © 2026 DALACELL STORE. Todos los derechos reservados. */
 window.DLX_PROV_WA = function(o){
   var num = String(o.tel || "").replace(/\D/g, ""); if (num.length === 8) num = "506" + num;
   var img = o.img ? new URL(o.img, location.href).href : "";

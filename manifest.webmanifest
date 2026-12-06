@@ -1,7 +1,7 @@
 {
-  "name": "DALACELL Tienda",
-  "short_name": "DALACELL",
-  "description": "Tienda, clientes, cobros y colaboradores de DALACELL",
+  "name": "DALACELL STORE",
+  "short_name": "DALACELL STORE",
+  "description": "Tienda, clientes, cobros y colaboradores de DALACELL STORE",
   "lang": "es",
   "id": "/app.html",
   "start_url": "/app.html",

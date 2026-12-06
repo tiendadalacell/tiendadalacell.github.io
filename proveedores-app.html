@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Proveedores con app · DALACELL</title>
+<title>Proveedores con app · DALACELL STORE</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1a0b2e">
 <link rel="icon" type="image/png" href="favicon-v2-48.png">
@@ -49,7 +49,7 @@ function login(m){app.innerHTML='<form class="log" id="lf"><b>Entre con su cuent
 async function traer(){var a=await sb.from("proveedores_app").select("*").order("nombre");if(a.error){app.innerHTML='<p class="vac">'+(/relation|does not exist|schema/i.test(a.error.message)?"⚠️ Falta correr en Supabase el código de <b>proveedores</b> (PROVEEDORES_PEGAR_EN_SUPABASE.sql).":"No se pudo leer: "+esc(a.error.message))+'</p>';return false}
   PRV=a.data||[];var b=await sb.from("pedidos_prov").select("*").order("id",{ascending:false}).limit(300);PED=(b&&b.data)||[];return true}
 function pintar(){var nv=PED.filter(function(x){return!x.visto_dueno}).length,pend=PED.filter(function(x){return x.estado==="nuevo"}).length;
-  $("st").textContent=PRV.length+" proveedor"+(PRV.length===1?"":"es")+" con app"+(nv?" · "+nv+" respuesta"+(nv===1?"":"s")+" nueva"+(nv===1?"":"s"):"");document.title=(nv?"("+nv+") ":"")+"Proveedores con app · DALACELL";
+  $("st").textContent=PRV.length+" proveedor"+(PRV.length===1?"":"es")+" con app"+(nv?" · "+nv+" respuesta"+(nv===1?"":"s")+" nueva"+(nv===1?"":"s"):"");document.title=(nv?"("+nv+") ":"")+"Proveedores con app · DALACELL STORE";
   var h='<div class="tabs"><button type="button" data-t="ped" class="'+(TAB==="ped"?"on":"")+'">📦 Pedidos'+(nv?" ("+nv+")":"")+'</button><button type="button" data-t="prv" class="'+(TAB==="prv"?"on":"")+'">🤝 Proveedores ('+PRV.length+')</button></div>';
   if(TAB==="ped"){var V=PED.filter(function(x){return FIL==="todos"||(FIL==="pend"?x.estado==="nuevo":x.estado!=="nuevo"&&x.estado!=="cancelado")});
     h+='<div class="tabs" style="margin-top:-4px">'+[["pend","⏳ Esperando ("+pend+")"],["resp","💬 Respondidos"],["todos","Todos"]].map(function(f){return'<button type="button" data-f="'+f[0]+'" class="'+(FIL===f[0]?"on":"")+'" style="min-height:38px;font-size:13px">'+f[1]+'</button>'}).join("")+'</div>';
@@ -73,7 +73,7 @@ function pintar(){var nv=PED.filter(function(x){return!x.visto_dueno}).length,pe
   app.querySelectorAll("[data-bor]").forEach(function(b){b.onclick=async function(){if(!confirm("¿Quitarle la app a este proveedor? Se borran también sus pedidos."))return;await sb.from("proveedores_app").delete().eq("codigo",b.dataset.bor);ciclo(true)}});
 }
 function enviar(cod){var p=PRV.find(function(x){return x.codigo===cod});if(!p)return;var t=String(p.telefono||"").replace(/\D/g,"").slice(-8);
-  var txt="Hola "+p.nombre.split(" ")[0]+", le escribe DALACELL (7047-7013) 👋\nLe di acceso a nuestra app de proveedores: ahí ve la tienda y los pedidos que le mandamos, y nos dice si lo tiene y qué día y hora está listo.\n\n📲 App (Android): https://tiendadalacell.github.io/descargas/DALACELL-Proveedores.apk\n🌐 O en el navegador: https://tiendadalacell.github.io/proveedor.html#"+cod+"\n🔑 Su código: "+cod+"\n\nGracias 🙌";
+  var txt="Hola "+p.nombre.split(" ")[0]+", le escribe DALACELL STORE (7047-7013) 👋\nLe di acceso a nuestra app de proveedores: ahí ve la tienda y los pedidos que le mandamos, y nos dice si lo tiene y qué día y hora está listo.\n\n📲 App (Android): https://tiendadalacell.github.io/descargas/DALACELL-Proveedores.apk\n🌐 O en el navegador: https://tiendadalacell.github.io/proveedor.html#"+cod+"\n🔑 Su código: "+cod+"\n\nGracias 🙌";
   if(!t){navigator.clipboard&&navigator.clipboard.writeText(txt);alert("Mensaje copiado.");return}
   var u="https://wa.me/506"+t+"?text="+encodeURIComponent(txt);var w=window.open(u,"_blank","noopener");if(!w)location.href=u}
 async function ciclo(ya){clearTimeout(timer);if(await traer())pintar();timer=setTimeout(ciclo,document.hidden?60000:20000)}

@@ -1,5 +1,5 @@
-/* DALACELL · Modo prueba como cliente: separa la conversación y la cuenta de prueba de las de verdad en este aparato.
-   Se activa desde prueba-cliente.html. © 2026 DALACELL. Todos los derechos reservados. */
+/* DALACELL STORE · Modo prueba como cliente: separa la conversación y la cuenta de prueba de las de verdad en este aparato.
+   Se activa desde prueba-cliente.html. © 2026 DALACELL STORE. Todos los derechos reservados. */
 (function(){
   var on = false, app = false;
   try { on = sessionStorage.getItem("dlx-prueba") === "1"; app = sessionStorage.getItem("dlx-prueba-app") === "1"; } catch (_) {}

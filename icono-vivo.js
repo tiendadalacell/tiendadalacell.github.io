@@ -1,4 +1,4 @@
-// © 2026 Bryan Hernández Chaves · DALACELL. Ícono de la pestaña animado: la mascota se mece y parpadea.
+// © 2026 Bryan Hernández Chaves · DALACELL STORE. Ícono de la pestaña animado: la mascota se mece y parpadea.
 (function(){
   if (window.__dlxIconoVivo) return; window.__dlxIconoVivo = true;
   try { if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (_) {}

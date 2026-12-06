@@ -15,27 +15,27 @@ android {
         tienda {
             dimension "app"
             applicationId "com.dalacell.tienda"
-            resValue "string", "app_name", "DALACELL"
+            resValue "string", "app_name", "DALACELL STORE"
             resValue "string", "launch_url", "https://tiendadalacell.github.io/app.html"
         }
         clientes {
             dimension "app"
             applicationId "com.dalacell.clientes"
-            resValue "string", "app_name", "DALACELL Tienda"
+            resValue "string", "app_name", "DALACELL STORE Tienda"
             resValue "string", "launch_url", "https://tiendadalacell.github.io/index.html"
             resValue "string", "permitidas", "index.html,catalogo.html,pedido.html,acceder.html,cuenta.html,factura.html,aviso-legal.html"
         }
         proveedores {
             dimension "app"
             applicationId "com.dalacell.proveedores"
-            resValue "string", "app_name", "DALACELL Proveedores"
+            resValue "string", "app_name", "DALACELL STORE Proveedores"
             resValue "string", "launch_url", "https://tiendadalacell.github.io/proveedor.html"
             resValue "string", "permitidas", "proveedor.html,index.html,catalogo.html,aviso-legal.html"
         }
         equipo {
             dimension "app"
             applicationId "com.dalacell.equipo"
-            resValue "string", "app_name", "DALACELL Equipo"
+            resValue "string", "app_name", "DALACELL STORE Equipo"
             resValue "string", "launch_url", "https://tiendadalacell.github.io/equipo.html"
         }
     }
