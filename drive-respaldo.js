@@ -1,0 +1,64 @@
+// © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados.
+// 📁 Copia automática en Google Drive cada 30 minutos (mientras el programa esté abierto).
+// Guarda en la carpeta "DALACELL Respaldos" de su Drive: ventas, gastos, proveedores, clientes (cifrados),
+// productos y configuración de la tienda. Solo el dueño; el permiso de Google es solo para archivos que crea esta página.
+(function(){
+  var CFG=window.DRIVE_CFG||{};
+  try{if(window.SUB||sessionStorage.getItem("dalacell-sub")||localStorage.getItem("dalacell-sub-rec"))return}catch(_){}
+  var CADA=30*60000,CARPETA="DALACELL Respaldos",GUARDAR=150;
+  var LS=["dalacell-ventas-excel","dalacell-gastos","dalacell-proveedores"];
+  var ARCH=["clientes.js","tienda-productos.js","tienda-config.js","tienda-borrador.js","seguridad.js","supabase-config.js","version.json"];
+  var tok=null,tokHasta=0,cliente=null,carpetaId=null;
+  var ls=function(k){try{return localStorage.getItem(k)}catch(_){return null}};
+  var lset=function(k,v){try{(window.__lsOrig||Storage.prototype.setItem).call(localStorage,k,v)}catch(_){}};
+  var hora=function(t){return new Date(t).toLocaleString("es-CR",{timeZone:"America/Costa_Rica",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})};
+
+  function chip(txt,color){var b=document.getElementById("driveChip");if(!b){b=document.createElement("button");b.id="driveChip";b.type="button";
+      b.style.cssText="position:fixed;left:12px;bottom:calc(52px + env(safe-area-inset-bottom,0px));z-index:9990;border:0;border-radius:999px;padding:8px 12px;font:700 13px system-ui;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)";
+      b.onclick=clic;document.body.appendChild(b)}
+    b.style.background=color==="ok"?"#1a73e8":"#F59E0B";b.style.color=color==="ok"?"#fff":"#1f1300";b.textContent=txt}
+  function pinta(){var u=+ls("dalacell-drive-ult")||0;
+    if(!CFG.clientId)return chip("📁 Drive: falta el permiso de Google","no");
+    if(!ls("dalacell-drive-ok"))return chip("📁 Conectar Google Drive (copias cada 30 min)","no");
+    chip(u?"📁 Copia en Drive: "+hora(u):"📁 Drive conectado","ok")}
+  function clic(){if(!CFG.clientId){alert("Para las copias automáticas en Google Drive falta el permiso de Google (se hace una vez).\n\nPídale a Claude los pasos de \"Google Cloud\" y mándele el Client ID.");return}
+    pedirToken(true).then(function(){lset("dalacell-drive-ok","1");return copia(true)}).catch(function(e){alert("No se pudo conectar con Google Drive: "+(e&&e.message||e))})}
+
+  function cargarGIS(){return window.google&&google.accounts&&google.accounts.oauth2?Promise.resolve():new Promise(function(ok,no){var s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=ok;s.onerror=function(){no(new Error("sin internet"))};document.head.appendChild(s)})}
+  function pedirToken(conVentana){if(tok&&tokHasta>Date.now()+60000)return Promise.resolve(tok);
+    return cargarGIS().then(function(){return new Promise(function(ok,no){
+      cliente=google.accounts.oauth2.initTokenClient({client_id:CFG.clientId,scope:"https://www.googleapis.com/auth/drive.file",hint:CFG.correo||"brianyzaack@gmail.com",
+        callback:function(r){if(r&&r.access_token){tok=r.access_token;tokHasta=Date.now()+(+r.expires_in||3600)*1000;ok(tok)}else no(new Error(r&&r.error||"sin permiso"))},
+        error_callback:function(e){no(new Error(e&&e.type||"cancelado"))}});
+      cliente.requestAccessToken({prompt:conVentana?"consent":""})})})}
+
+  async function api(url,opt){opt=opt||{};opt.headers=Object.assign({Authorization:"Bearer "+tok},opt.headers||{});var r=await fetch(url,opt);if(!r.ok)throw new Error("Drive "+r.status+": "+(await r.text()).slice(0,120));return r.status===204?null:r.json()}
+  async function carpeta(){if(carpetaId)return carpetaId;carpetaId=ls("dalacell-drive-carpeta");
+    if(carpetaId){try{var f=await api("https://www.googleapis.com/drive/v3/files/"+carpetaId+"?fields=id,trashed");if(!f.trashed)return carpetaId}catch(_){}}
+    var q=encodeURIComponent("name='"+CARPETA+"' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+    var L=await api("https://www.googleapis.com/drive/v3/files?q="+q+"&fields=files(id)");
+    carpetaId=L.files&&L.files[0]?L.files[0].id:(await api("https://www.googleapis.com/drive/v3/files?fields=id",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:CARPETA,mimeType:"application/vnd.google-apps.folder"})})).id;
+    lset("dalacell-drive-carpeta",carpetaId);return carpetaId}
+
+  async function armar(){var d={tipo:"respaldo-auto-dalacell",v:1,fecha:new Date().toISOString(),aparato:navigator.userAgent.slice(0,120),local:{},archivos:{}};
+    LS.forEach(function(k){var v=ls(k);if(v)d.local[k]=v});
+    for(var i=0;i<ARCH.length;i++){try{var r=await fetch(ARCH[i]+"?v="+Date.now(),{cache:"no-store"});if(r.ok)d.archivos[ARCH[i]]=await r.text()}catch(_){}}
+    return JSON.stringify(d)}
+  async function limpiar(id){try{var L=await api("https://www.googleapis.com/drive/v3/files?q="+encodeURIComponent("'"+id+"' in parents and trashed=false and name contains 'respaldo-auto'")+"&orderBy=createdTime desc&pageSize=1000&fields=files(id)");
+      var viejos=(L.files||[]).slice(GUARDAR);for(var i=0;i<viejos.length;i++)await api("https://www.googleapis.com/drive/v3/files/"+viejos[i].id,{method:"DELETE"})}catch(_){}}
+
+  var corriendo=false;
+  async function copia(aviso){if(corriendo||!CFG.clientId||!ls("dalacell-drive-ok"))return;corriendo=true;
+    try{await pedirToken(false);var id=await carpeta(),cuerpo=await armar();
+      var f=new Date().toLocaleString("sv-SE",{timeZone:"America/Costa_Rica"}).slice(0,16).replace(" ","-").replace(":","");
+      var meta={name:"respaldo-auto-dalacell-"+f+".json",parents:[id],mimeType:"application/json"},b="dlx"+Date.now();
+      var body="--"+b+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify(meta)+"\r\n--"+b+"\r\nContent-Type: application/json\r\n\r\n"+cuerpo+"\r\n--"+b+"--";
+      await api("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body:body});
+      lset("dalacell-drive-ult",String(Date.now()));pinta();limpiar(id);if(aviso)alert("📁 Listo: copia guardada en Google Drive, carpeta \""+CARPETA+"\".\nDesde ahora se hace sola cada 30 minutos mientras el programa esté abierto.")}
+    catch(e){chip("📁 Drive: toque para reconectar","no");tok=null}finally{corriendo=false}}
+
+  function revisar(){var u=+ls("dalacell-drive-ult")||0;if(Date.now()-u>=CADA)copia(false)}
+  function iniciar(){pinta();setTimeout(revisar,15000);setInterval(revisar,60000)}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);else iniciar();
+  window.DRIVE_RESPALDO={copia:copia};
+})();
