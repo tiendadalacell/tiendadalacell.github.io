@@ -14,14 +14,14 @@
   var hora=function(t){return new Date(t).toLocaleString("es-CR",{timeZone:"America/Costa_Rica",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})};
 
   function chip(txt,color){var b=document.getElementById("driveChip");if(!b){b=document.createElement("button");b.id="driveChip";b.type="button";
-      b.style.cssText="position:fixed;left:12px;bottom:calc(52px + env(safe-area-inset-bottom,0px));z-index:9990;border:0;border-radius:999px;padding:8px 12px;font:700 13px system-ui;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)";
+      b.style.cssText="position:fixed;left:10px;z-index:9990;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:#1c1528;color:#fff;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;opacity:.85;box-shadow:0 2px 8px rgba(0,0,0,.3);bottom:calc(50px + env(safe-area-inset-bottom,0px))";b.innerHTML='📁<i style="position:absolute;right:1px;top:1px;width:10px;height:10px;border-radius:50%;border:2px solid #1c1528"></i>';
       b.onclick=clic;document.body.appendChild(b)}
-    b.style.background=color==="ok"?"#1a73e8":"#F59E0B";b.style.color=color==="ok"?"#fff":"#1f1300";b.textContent=txt}
+    b.querySelector("i").style.background=color==="ok"?"#22c55e":"#F59E0B";b.title=b.ariaLabel=txt}
   function pinta(){var u=+ls("dalacell-drive-ult")||0;
-    if(!CFG.clientId)return chip("📁 Drive: falta el permiso de Google","no");
-    if(!ls("dalacell-drive-ok"))return chip("📁 Conectar Google Drive (copias cada 30 min)","no");
-    chip(u?"📁 Copia en Drive: "+hora(u):"📁 Drive conectado","ok")}
-  function clic(){if(!CFG.clientId){alert("Para las copias automáticas en Google Drive falta el permiso de Google (se hace una vez).\n\nPídale a Claude los pasos de \"Google Cloud\" y mándele el Client ID.");return}
+    if(!CFG.clientId)return chip("Drive: falta el permiso de Google","no");
+    if(!ls("dalacell-drive-ok"))return chip("Toque para conectar Google Drive (copias cada 30 min)","no");
+    chip(u?"Copia en Google Drive hace "+Math.max(0,Math.round((Date.now()-u)/60000))+" min · toque para copiar ahora":"Google Drive conectado","ok")}
+  function clic(){if(ls("dalacell-drive-ok")&&CFG.clientId){copia(true);return}if(!CFG.clientId){alert("Para las copias automáticas en Google Drive falta el permiso de Google (se hace una vez).\n\nPídale a Claude los pasos de \"Google Cloud\" y mándele el Client ID.");return}
     pedirToken(true).then(function(){lset("dalacell-drive-ok","1");return copia(true)}).catch(function(e){alert("No se pudo conectar con Google Drive: "+(e&&e.message||e))})}
 
   function cargarGIS(){return window.google&&google.accounts&&google.accounts.oauth2?Promise.resolve():new Promise(function(ok,no){var s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=ok;s.onerror=function(){no(new Error("sin internet"))};document.head.appendChild(s)})}
@@ -58,7 +58,7 @@
     catch(e){chip("📁 Drive: toque para reconectar","no");tok=null}finally{corriendo=false}}
 
   function revisar(){var u=+ls("dalacell-drive-ult")||0;if(Date.now()-u>=CADA)copia(false)}
-  function iniciar(){pinta();setTimeout(revisar,15000);setInterval(revisar,60000)}
+  function iniciar(){pinta();setTimeout(revisar,15000);setInterval(function(){revisar();pinta()},60000)}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);else iniciar();
   window.DRIVE_RESPALDO={copia:copia};
 })();

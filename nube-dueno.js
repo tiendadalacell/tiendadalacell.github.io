@@ -31,10 +31,10 @@
 
   var estado="",falta=false,malo=false,ultErr="";
   function pinta(){var b=document.getElementById("nubeChip");if(!b){b=document.createElement("button");b.id="nubeChip";b.type="button";
-      b.style.cssText="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9990;border:0;border-radius:999px;padding:8px 12px;font:700 13px system-ui;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)";
-      b.onclick=function(){if(falta)entrar();else if(malo&&/NUBE_DUENO/.test(estado))alert("Falta activar la nube una sola vez:\n\n1. Entre a supabase.com con brianyzaack@gmail.com\n2. Abra su proyecto → SQL Editor → New query\n3. Pegue todo el archivo NUBE_DUENO.sql (tiendadalacell.github.io/NUBE_DUENO.sql) y toque Run\n4. Vuelva aquí y toque este botón.");else if(malo)alert("Detalle del error de la nube:\n\n"+ultErr.slice(0,400));else sync(true)};document.body.appendChild(b)}
-    var am=falta||/⚠️/.test(estado);b.style.background=am?"#F59E0B":"#16a34a";b.style.color=am?"#1f1300":"#fff";
-    b.textContent=falta?"☁️ Entrar a la nube para no perder nada":estado||"☁️ Guardado en la nube"}
+      b.style.cssText="position:fixed;left:10px;z-index:9990;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:#1c1528;color:#fff;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;opacity:.85;box-shadow:0 2px 8px rgba(0,0,0,.3);bottom:calc(10px + env(safe-area-inset-bottom,0px))";b.innerHTML='☁️<i style="position:absolute;right:1px;top:1px;width:10px;height:10px;border-radius:50%;border:2px solid #1c1528"></i>';
+      b.onclick=function(){if(falta)entrar();else if(malo&&/NUBE_DUENO/.test(estado))alert("Falta activar la nube una sola vez:\n\n1. Entre a supabase.com con brianyzaack@gmail.com\n2. Abra su proyecto → SQL Editor → New query\n3. Pegue todo el archivo NUBE_DUENO.sql y toque Run\n4. Vuelva aquí y toque este botón.");else if(malo)alert("Detalle del error de la nube:\n\n"+ultErr.slice(0,400));else sync(true)};document.body.appendChild(b)}
+    var am=falta||/⚠️/.test(estado);b.querySelector("i").style.background=am?"#F59E0B":"#22c55e";
+    b.title=b.ariaLabel=falta?"Nube: toque para entrar (así no se pierde nada)":estado||"Guardado en la nube"}
 
   // 1) traer de la nube lo que falta o es más nuevo
   async function traer(){var L=await api("/rest/v1/nube_dueno?select=clave,valor,act");var cambio=false;
@@ -54,7 +54,7 @@
     try{if(!(await token())){falta=true;pinta();return}falta=false;malo=false;
       var cambio=await traer();
       if(cambio){var k="dalacell-nube-recarga";try{if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload();return}}catch(_){}}
-      var n=await subir();estado="☁️ Guardado en la nube "+new Date().toLocaleTimeString("es-CR",{hour:"numeric",minute:"2-digit",timeZone:"America/Costa_Rica"});pinta();
+      var n=await subir();estado="☁️ Guardado en la nube";pinta();
       if(aviso)alert(n?"☁️ Listo: se guardaron "+n+" cosas en la nube.":"☁️ Todo ya estaba guardado en la nube.")}
     catch(e){var m=String(e&&e.message||"");ultErr=m;
       if(e instanceof TypeError||/Failed to fetch|NetworkError|Load failed/i.test(m)){estado=navigator.onLine===false?"⚠️ Sin internet: se guarda al volver":"⚠️ No se pudo conectar a la nube"}
