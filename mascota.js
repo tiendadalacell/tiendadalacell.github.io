@@ -196,6 +196,8 @@
   }
   function abrirChat(){
     calla(); m.classList.add("chat"); chAbierto = true; saluda();
+    /* Al abrir, la notificación se quita; si había respuesta de la tienda, se muestra ese chat */
+    if (vNuevos && !VIVO) { vNuevos = 0; vMarcarVisto(); marcarBadge(); setTimeout(function(){ modoVivo(true); }, 0); } else { vNuevos = 0; vMarcarVisto(); marcarBadge(); }
     if (!chm.children.length) {
       var e = estado();
       burbuja("bo", e.saludo + " Soy el asistente de <b>DALACELL</b> 🤖. Pregúnteme por precios, " + (APP_CLI ? "abonos, " : "") + "envíos u horario. " + e.abre);
@@ -206,7 +208,9 @@
   function cerrarChat(){ m.classList.remove("chat"); chAbierto = false; }
 
   // ---- Chat en vivo con la tienda (Supabase) ----
-  var VIVO = false, vConv = "", vNombre = "", vUlt = 0, vTimer = 0, vNuevos = 0, vCont;
+  var VIVO = false, vConv = "", vNombre = "", vUlt = 0, vTimer = 0, vNuevos = 0, vCont, vVisto = 0;
+  try { vVisto = +localStorage.getItem("dlx-chat-visto") || 0; } catch (_) {}
+  function vMarcarVisto(){ if (vUlt > vVisto) { vVisto = vUlt; try { localStorage.setItem("dlx-chat-visto", String(vVisto)); } catch (_) {} } }
   try { vConv = localStorage.getItem("dlx-chat-conv") || ""; vNombre = localStorage.getItem("dlx-chat-nombre") || ""; } catch (_) {}
   function supa(){ return window.SUPA && SUPA.url && SUPA.key ? SUPA : null; }
   function cargarSupa(){ return new Promise(function(ok){ if (supa()) return ok(); var s = document.createElement("script"); s.src = "supabase-config.js"; s.onload = function(){ ok(); }; s.onerror = function(){ ok(); }; document.head.appendChild(s); }); }
@@ -233,15 +237,16 @@
       return l; });
     vEnCurso.then(function(){ vEnCurso = null; }, function(){ vEnCurso = null; vVacio = Math.min(vVacio + 1, 6); });
     return vEnCurso.then(function(l){
-      (l || []).forEach(function(d){ vUlt = Math.max(vUlt, +d.id); vBurbuja(d); if (d.de === "tienda" && !(VIVO && chAbierto)) vNuevos++; });
-      if ((l || []).some(function(d){ return d.de === "tienda"; })) { m.classList.add("habla"); setTimeout(function(){ m.classList.remove("habla"); }, 1500); if (!(VIVO && chAbierto)) { saluda(); dice("💬 <b>La tienda le respondió.</b> Tóqueme para verlo.", '<button type="button" class="wa" data-vivo>Ver respuesta</button>', 12000); } }
+      (l || []).forEach(function(d){ vUlt = Math.max(vUlt, +d.id); vBurbuja(d); if (d.de === "tienda" && !chAbierto && +d.id > vVisto) vNuevos++; });
+      if (chAbierto) vMarcarVisto();
+      if ((l || []).some(function(d){ return d.de === "tienda"; })) { m.classList.add("habla"); setTimeout(function(){ m.classList.remove("habla"); }, 1500); if (vNuevos && !chAbierto) { saluda(); dice("💬 <b>La tienda le respondió.</b> Tóqueme para verlo.", '<button type="button" class="wa" data-vivo>Ver respuesta</button>', 12000); } }
       marcarBadge();
     }).catch(function(){});
   }
   function marcarBadge(){ var b = m.querySelector(".bdg"); if (b) { b.hidden = !vNuevos; b.textContent = vNuevos; } }
   function vCerrada(){
     try { localStorage.removeItem("dlx-chat-conv"); } catch (_) {}
-    vConv = ""; vUlt = 0; vNuevos = 0; marcarBadge(); if (!vCont) return;
+    vConv = ""; vUlt = 0; vNuevos = 0; vVisto = 0; try { localStorage.removeItem("dlx-chat-visto"); } catch (_) {} marcarBadge(); if (!vCont) return;
     vCont.innerHTML = ""; var d = document.createElement("div"); d.className = "bo";
     d.innerHTML = "✅ La tienda cerró esta conversación.<br>Si necesita algo más, escríbanos aquí y empezamos una nueva. 😊"; vCont.appendChild(d);
   }
@@ -254,7 +259,7 @@
     m.querySelector(".chvb").textContent = on ? "🤖 Asistente" : "👩‍💼 Tienda";
     chInp.placeholder = on ? (vNombre ? "Escriba su mensaje a la tienda…" : "Primero, ¿cuál es su nombre?") : "Busque un producto o categoría…";
     if (on) {
-      vNuevos = 0; marcarBadge();
+      vNuevos = 0; vMarcarVisto(); marcarBadge();
       cargarSupa().then(function(){
         if (!supa()) { vCont.innerHTML = '<div class="bo">Ahora mismo no puedo conectar con la tienda. Escríbanos por WhatsApp.<br>' + btnWA("Hola DALACELL, tengo una consulta.").replace("<a ", "<a data-wa-directo=\"1\" ") + "</div>"; return; }
         if (!vCont.children.length) { var d = document.createElement("div"); d.className = "bo"; d.innerHTML = "👋 Aquí habla directo con <b>DALACELL</b>. " + (estado().abierto ? "Le respondemos en unos minutos." : "Ahora estamos cerrados; le respondemos apenas abramos.") + (vNombre ? "<br><small>¿No es " + vNombre.replace(/^🧪\s*/, "").split(" ")[0] + "? <a href=\"#\" class=\"ct dlxNueva\">Empezar otra conversación</a></small>" : "<br>¿Cuál es su nombre?"); vCont.appendChild(d); var nv = d.querySelector(".dlxNueva"); if (nv) nv.onclick = function(e){ e.preventDefault(); try { localStorage.removeItem("dlx-chat-conv"); localStorage.removeItem("dlx-chat-nombre"); } catch (_) {} vConv = ""; vNombre = ""; vUlt = 0; vCont.innerHTML = ""; modoVivo(true); }; vUlt = 0; vLeer(); }
