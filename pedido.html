@@ -308,7 +308,7 @@ document.addEventListener("selectstart",function(e){if(!ok(e.target))e.preventDe
 document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==="u"||k==="s"||k==="p"||(e.shiftKey&&(k==="i"||k==="j"||k==="c"))))e.preventDefault();if(k==="f12")e.preventDefault()});
 if(navigator.share){try{navigator.share=function(){return Promise.reject(new Error("Compartir requiere permiso del dueño"))}}catch(_){}}})()</script>
 <script src="canal.js?v=3"></script>
-<script src="mascota.js?v=19" defer></script>
+<script src="mascota.js?v=20" defer></script>
 <script src="atras.js" defer></script>
 <script src="icono-vivo.js" defer></script>
 </body>
