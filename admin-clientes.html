@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="111";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="112";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1020,7 +1020,7 @@ async function clientKey(code,sal){
 
 // --- Estado
 let MK=null, MSAL=null, DB=null, cur=null, dirty=false;
-window.__acDB=()=>DB;window.__acVista=()=>vista();window.__acNuevoCli=(n,tel)=>{const c={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n:UP(n||"CLIENTE"),nc:String(n||"").trim(),tel:String(tel||"").replace(/\D/g,"").slice(-8),code:newCode(),nota:"",compras:[],abonos:[],creado:today()};DB.clientes.push(c);saveDraft();try{renderList()}catch(_){}return c};
+window.__acDB=()=>DB;window.__acH={"esc":(...a)=>esc(...a),"today":(...a)=>today(...a),"money":(...a)=>money(...a),"fdate":(...a)=>fdate(...a),"fPVs":(...a)=>fPVs(...a),"saveDraft":(...a)=>saveDraft(...a),"guardarNube":(...a)=>guardarNube(...a),"renderList":(...a)=>renderList(...a),"renderEditor":(...a)=>renderEditor(...a),"toast":(...a)=>toast(...a),"$":(...a)=>$(...a),getDirty:()=>dirty,setCur:c=>{cur=c}};window.__acVista=()=>vista();window.__acNuevoCli=(n,tel)=>{const c={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n:UP(n||"CLIENTE"),nc:String(n||"").trim(),tel:String(tel||"").replace(/\D/g,"").slice(-8),code:newCode(),nota:"",compras:[],abonos:[],creado:today()};DB.clientes.push(c);saveDraft();try{renderList()}catch(_){}return c};
 // DB = {sal, clientes:[{id,n (solo dueño),nc (lo ve el cliente),ref (solo dueño),tel,code,nota,compras:[{f,d,c,p,ni}],abonos:[{f,m,d,ni}],creado}]}  ni = nota solo para el dueño
 const compartidas=c=>DB.clientes.filter(x=>norm(x.code)===norm(c.code)).length;
 const totals=c=>{const t=(c.compras||[]).reduce((a,x)=>a+(+x.c||1)*(+x.p||0),0),p=(c.abonos||[]).reduce((a,x)=>a+(+x.m||0),0);return{t,p,s:t-p}};
@@ -3608,6 +3608,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
 </style>
 <script>/* Pedidos desde la app de clientes: agregar a la cuenta y hoja "Ventas por app" */
 (function(){
+  const __H=()=>window.__acH||{};const esc=(...a)=>__H()["esc"](...a);const today=(...a)=>__H()["today"](...a);const money=(...a)=>__H()["money"](...a);const fdate=(...a)=>__H()["fdate"](...a);const saveDraft=(...a)=>__H()["saveDraft"](...a);const guardarNube=(...a)=>__H()["guardarNube"](...a);const renderList=(...a)=>__H()["renderList"](...a);const renderEditor=(...a)=>__H()["renderEditor"](...a);const toast=(...a)=>__H()["toast"](...a);const $=(...a)=>__H()["$"](...a);
   const N=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
   const listo=()=>{try{return!!(window.__acDB&&__acDB()&&__acDB().clientes)}catch(_){return false}};
   function esperar(f,go,n){n=n||0;if(f())return go();if(n>240)return;setTimeout(()=>esperar(f,go,n+1),250)}
@@ -3641,7 +3642,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
       try{window.__ppTrasAgregar&&__ppTrasAgregar(a.pid,d,q)}catch(_){}
       try{renderList();renderEditor()}catch(_){}
       b.textContent="Subiendo a la nube…";try{await guardarNube(true)}catch(_){}
-      for(let i=0;i<50&&dirty;i++)await new Promise(r=>setTimeout(r,500));
+      for(let i=0;i<50&&__H().getDirty();i++)await new Promise(r=>setTimeout(r,500));
       if(a.conv){location.href="chat-clientes.html#hecho="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({conv:a.conv,mid:a.mid,cli:c2.n,n:d,m:q*p})))))}
       else{let pr=null;try{pr=JSON.parse(sessionStorage.getItem("dlx-prov")||"null");sessionStorage.removeItem("dlx-prov")}catch(_){}if(pr){modal(`<h2>✅ Agregado</h2><p>Se agregó a la cuenta de <b>${esc(c2.n)}</b>.</p><div class="vaB"><button type="button" class="btn ghost" id="vaX">Cerrar</button><button type="button" class="btn main" id="vaPr">📲 Pedírselo a ${esc(pr.n)} con la foto</button></div>`);g("vaX").onclick=cerrar;g("vaPr").onclick=()=>{DLX_PROV_WA(pr);setTimeout(cerrar,300)}}else{cerrar();toast("✅ Agregado a la cuenta de "+c2.n)}}}}
   let vaMes="";
@@ -3658,12 +3659,13 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
     g("vaX").onclick=cerrar;g("vaMes").onchange=e=>{vaMes=e.target.value;__vaHoja()};
     g("vaCsv").onclick=()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv="﻿"+["Fecha;Cliente;Artículo;Cantidad;Monto;Total"].concat(V.map(x=>[fdate(x.f),(D.clientes.find(c=>c.id===x.cid)||{}).n||x.n,x.d,x.q,x.p,x.q*x.p].map(q).join(";"))).join("\r\n");
       const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="Ventas por app "+(vaMes==="todo"?"todas":vaMes)+".csv";document.body.appendChild(a);a.click();a.remove()};
-    document.querySelectorAll("#vaBg [data-vacli]").forEach(tr=>tr.onclick=()=>{const c=__acDB().clientes.find(x=>x.id===tr.dataset.vacli);if(!c)return;cerrar();location.hash="#clientes";cur=c;renderList();renderEditor();try{$("layout").classList.add("editing")}catch(_){}scrollTo(0,0)})};
+    document.querySelectorAll("#vaBg [data-vacli]").forEach(tr=>tr.onclick=()=>{const c=__acDB().clientes.find(x=>x.id===tr.dataset.vacli);if(!c)return;cerrar();location.hash="#clientes";__H().setCur(c);renderList();renderEditor();try{$("layout").classList.add("editing")}catch(_){}scrollTo(0,0)})};
   const ir=()=>esperar(listo,agregar);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ir);else ir();
 })();
 </script>
 <script>/* 🏷️ Proveedor de cada producto (privado: va cifrado con las cuentas, solo el dueño lo ve) */
 (function(){
+  const __H=()=>window.__acH||{};const esc=(...a)=>__H()["esc"](...a);const fPVs=(...a)=>__H()["fPVs"](...a);const saveDraft=(...a)=>__H()["saveDraft"](...a);const guardarNube=(...a)=>__H()["guardarNube"](...a);const toast=(...a)=>__H()["toast"](...a);
   const g=id=>document.getElementById(id);
   const PRODS=()=>{const L=[];(window.CATALOGO_TODO||window.CATALOGO||[]).forEach(c=>(c.items||[]).forEach(i=>{if(String(i.n||"").trim())L.push({id:i.id,n:i.n,cat:c.cat,img:i.img||"",p:+i.p||0})}));return L};
   const PP=()=>{const D=__acDB();if(!D)return{};D.prodProv=D.prodProv||{};return D.prodProv};
