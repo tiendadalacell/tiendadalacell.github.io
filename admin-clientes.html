@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="116";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="117";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2693,7 +2693,7 @@ async function pdEnviarLista(p,c){c=c||coLista().find(x=>x.id===p.men);if(!c||!c
   try{const K=await coKey(c),ahora=new Date().toISOString(),iid="e-"+p.id;
     if(p.ment&&p.ment.cid&&p.ment.cid!==c.id){const o=coLista().find(x=>x.id===p.ment.cid);if(o)try{await COLAB.cambiar(o.id,await coKey(o),coTok(),d=>{d.items=d.items.filter(x=>x.id!==iid)},"Pedido pasado a otro mensajero")}catch(_){}}
     let fotosP=null;if(p.foto&&!(p.ment&&p.ment.cid===c.id&&p.ment.fotoP)){try{fotosP=[await COLAB.subirFoto(c.id,K,coTok(),p.foto)]}catch(_){}}
-    await COLAB.cambiar(c.id,K,coTok(),d=>{let it=d.items.find(x=>x.id===iid);const base={tipo:"entrega",pid:p.id,ped:p.num,cn:p.n,tel:p.tel||"",dir:p.dir||"",d:p.d||"",monto:p.monto||0,u:ahora};if(fotosP)base.fotosP=fotosP;
+    await COLAB.cambiar(c.id,K,coTok(),d=>{let it=d.items.find(x=>x.id===iid);const base={tipo:"entrega",pid:p.id,ped:p.num,cn:p.n,tel:p.tel||"",dir:p.dir||"",d:p.d||"",monto:p.monto||0,fpP:p.fpP||"",u:ahora};if(fotosP)base.fotosP=fotosP;
       if(it)Object.assign(it,base);else d.items.push({id:iid,f:ahora,est:"asignado",fotos:[],msgs:[],...base})},`Pedido ${p.num} para ${c.n}`);
     p.ment={cid:c.id,est:"asignado",fs:ahora,fotoP:!!(fotosP||(p.ment&&p.ment.fotoP))};saveDraft();pdRender();return true}
   catch(err){toast(err.txt||"No se pudo enviar al mensajero. Revise el internet.");return false}}
@@ -2755,7 +2755,8 @@ setInterval(()=>{try{if(DB&&!document.hidden&&coLista().length&&coTok())coCargar
 $("pdList").onclick=e=>{
   const z=e.target.closest("[data-zoom]");if(z){$("pdZoom").src=z.src;$("pdZoom").hidden=$("pdZoomBg").hidden=false;return}
   const b=e.target.closest("[data-pe]");if(!b)return;const p=(DB.pedidos||[]).find(x=>x.id===b.dataset.pe);if(!p)return;const a=b.dataset.a;
-  if(a==="borrar"){if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Borrar?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑"}},3000);return}DB.pedidos=DB.pedidos.filter(x=>x!==p);saveDraft();pdRender();toast("Pedido borrado");return}
+  if(a==="borrar"){if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Borrar?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑"}},3000);return}DB.pedidos=DB.pedidos.filter(x=>x!==p);saveDraft();pdRender();toast("Pedido borrado");
+    const cid=(p.ment&&p.ment.cid)||p.men,c=cid&&coLista().find(x=>x.id===cid);if(c&&coTok())(async()=>{try{await COLAB.cambiar(c.id,await coKey(c),coTok(),d=>{d.items=d.items.filter(x=>x.id!=="e-"+p.id)},"Pedido borrado");coItems=coItems.filter(x=>!(x.it&&x.it.pid===p.id))}catch(_){}})();return}
   if(a==="editar"){pdAbrir(p);return}
   if(a==="cargar"){cgAbrir(p);return}
   if(a==="mensajero"){pdMandar(p,b);return}
@@ -2828,7 +2829,7 @@ $("pdFotoDel").onclick=()=>{pdFoto="";$("pdImg").hidden=true;$("pdFotoDel").hidd
 async function pdDesdeChat(){let t="";try{t=sessionStorage.getItem("dalacell-men")||"";sessionStorage.removeItem("dalacell-men")}catch(_){}if(!t)return;
   let a=null;try{a=JSON.parse(decodeURIComponent(escape(atob(t))))}catch(_){}if(!a||!Array.isArray(a.items)||!a.items.length)return;
   const cat={};(window.CATALOGO_TODO||window.CATALOGO||[]).forEach(c=>(c.items||[]).forEach(i=>{cat[i.id]=i}));const pv=(DB.prodProv||{});
-  const L=a.items.map(x=>{const i=cat[x.id]||{},q=Math.max(1,+x.q||1);return{n:x.n||i.n||"Producto",q,p:+i.p||0,img:i.img||"",prov:(pv[x.id]&&pv[x.id].pv)||""}});
+  const L=a.items.map(x=>{const i=cat[x.id]||{},q=Math.max(1,+x.q||1);return{n:x.n||i.n||"Producto",q,p:+i.p||0,img:i.img||"",prov:String((pv[x.id]&&pv[x.id].pv)||"").trim()}});
   /* Foto del pedido: las fotos de los productos juntas, con la cantidad */
   let foto="";const imgs=L.filter(x=>x.img).slice(0,4);
   if(imgs.length)try{const ims=await Promise.all(imgs.map(x=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=x.img})));
@@ -2849,6 +2850,7 @@ async function pdDesdeChat(){let t="";try{t=sessionStorage.getItem("dalacell-men
     ${foto?`<img src="${foto}" alt="Foto del pedido" style="width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#fff">`:""}
     <label style="display:block;margin-top:10px;font-weight:800">Mensajero<select id="mqM" style="width:100%;min-height:44px;margin-top:4px">${mm.length?`<optgroup label="🛵 Mensajeros">${mm.map(op).join("")}</optgroup>`:""}${mo.length?`<optgroup label="👥 Colaboradores">${mo.map(op).join("")}</optgroup>`:""}${coLista().length?"":'<option value="">No hay mensajeros: agréguelos en Accesos</option>'}</select></label>
     <label style="display:block;margin-top:10px;font-weight:800">Mensaje (lo puede editar)<textarea id="mqD" style="width:100%;min-height:120px;margin-top:4px">${esc(msg)}</textarea></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px"><label style="font-weight:800">Teléfono del cliente<input id="mqT" inputmode="tel" value="${esc(tel)}" placeholder="8888 8888" style="width:100%;min-height:42px"></label><label style="font-weight:800">Forma de pago<select id="mqF" style="width:100%;min-height:42px"><option>SINPE</option><option>Efectivo</option><option>Transferencia</option><option>Ya pagado</option></select></label></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px"><label style="font-weight:800">Cobrar (₡)<input id="mqMo" type="number" min="0" inputmode="numeric" value="${tot||""}" style="width:100%;min-height:42px"></label><label style="font-weight:800">Dirección<input id="mqDi" value="${esc(dir)}" placeholder="Opcional" style="width:100%;min-height:42px"></label></div>
     <p id="mqE" style="color:#c2410c;font-weight:700" hidden></p>
     <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap"><button type="button" class="btn ghost" id="mqX">Cancelar</button><button type="button" class="btn main" id="mqOk">📤 Enviar al mensajero</button></div></div>`;
@@ -2859,7 +2861,8 @@ async function pdDesdeChat(){let t="";try{t=sessionStorage.getItem("dalacell-men
     const txt=$("mqD").value.trim();if(!txt)return er("Escriba el mensaje del pedido.");
     const b=$("mqOk");b.disabled=true;b.textContent="Enviando…";
     const hoy=isoD(new Date()),A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",r=rnd(3),num="P"+hoy.slice(2).replace(/-/g,"")+"-"+[...r].map(x=>A[x%31]).join("");
-    const p={id:"pd"+Date.now().toString(36),num,f:hoy,n:a.cli||"Cliente",tel,code:"",d:txt,foto,est:"pendiente",monto:Math.max(0,Math.round(+$("mqMo").value||0)),dir:$("mqDi").value.trim(),men:c.id};
+    const tel2=$("mqT").value.trim(),fpP=$("mqF").value;
+    const p={id:"pd"+Date.now().toString(36),num,f:hoy,n:a.cli||"Cliente",tel:tel2,code:"",d:txt+"\n💳 Pago: "+fpP+(tel2?"\n📱 Tel.: "+tel2:""),foto,est:"pendiente",monto:Math.max(0,Math.round(+$("mqMo").value||0)),dir:$("mqDi").value.trim(),men:c.id,fpP};
     DB.pedidos=[p,...(DB.pedidos||[])];saveDraft();
     const ok=await pdEnviarLista(p,c);
     if(!ok){b.disabled=false;b.textContent="📤 Enviar al mensajero";return er("No se pudo enviar. Revise el internet e intente otra vez.")}
@@ -3722,7 +3725,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
   setInterval(badge,3000);
   setInterval(()=>{try{const D=__acDB();if(D&&D.prodProv){const j=JSON.stringify(D.prodProv);if(j!==localStorage.getItem("dalacell-prodprov"))localStorage.setItem("dalacell-prodprov",j)}}catch(_){}},4000);
   /* Lotes de fotos subidas: pregunta de qué proveedor son (el nombre no se publica, solo su huella) */
-  let LOTES=[];fetch("lotes-fotos.json?_="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(d=>{LOTES=(d&&d.lotes)||[]}).catch(()=>{});
+  let LOTES=[],QUITAR=[];fetch("lotes-fotos.json?_="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(d=>{LOTES=(d&&d.lotes)||[];QUITAR=(d&&d.quitarProv)||[]}).catch(()=>{});
   async function huella(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
   async function lotePendiente(){const D=__acDB();if(!D)return null;const ok=D.lotesOk||[];const m=D.prodProv||{};
     for(const l of LOTES){if(ok.includes(l.id))continue;const ids=l.ids.filter(id=>!(m[id]&&m[id].pv));if(!ids.length)continue;let sug="";if(l.h)for(const p of fPVs()){if(await huella(p.n.toUpperCase())===l.h){sug=p.n;break}}return{l,ids,sug}}return null}
@@ -3736,6 +3739,8 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
   async function autoLigar(){const D=__acDB();if(!D||!LOTES.length)return;const ok=D.lotesOk||[],m=PP(),pvs=fPVs();let n=0;
     for(const l of LOTES){if(!l.h)continue;let pv="";for(const p of pvs){if(await huella(String(p.n).toUpperCase())===l.h){pv=p.n;break}}if(!pv)continue;
       l.ids.forEach(id=>{if(!(m[id]&&m[id].pv)){m[id]=Object.assign({},m[id],{pv});n++}});if(!ok.includes(l.id))ok.push(l.id)}
+    /* Correcciones: productos que se ligaron al proveedor equivocado (ej. tenis que no son de NEOS) */
+    for(const q of QUITAR){for(const id of q.ids||[]){const t=m[id];if(t&&t.pv&&await huella(String(t.pv).toUpperCase())===q.h){delete t.pv;n++}}}
     D.lotesOk=ok;if(!n)return;try{await saveDraft();await guardarNube(true)}catch(_){}try{badge()}catch(_){}toast(`✅ ${n} productos ligados solos a su proveedor`)}
   (function esperaLigar(k){k=k||0;let D=null;try{D=__acDB()}catch(_){}let hay=false;try{hay=!!(D&&D.clientes&&LOTES.length&&fPVs().length)}catch(_){}if(hay){autoLigar().catch(()=>{});return}if(k<240)setTimeout(()=>esperaLigar(k+1),500)})();
   /* Hoja para ligar cada producto a su proveedor */
