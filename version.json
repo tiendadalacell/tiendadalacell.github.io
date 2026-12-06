@@ -1,10 +1,10 @@
 {
- "v": "2026-12-06T14:48:07.000Z",
- "notas": "Configuración de la tienda pasó al Panel",
+ "v": "2026-12-06T14:55:17.000Z",
+ "notas": "Seguridad pasó al Panel",
  "paginas": {
   "acceder.html": "47",
-  "admin-clientes.html": "128",
-  "admin.html": "64",
+  "admin-clientes.html": "129",
+  "admin.html": "65",
   "app.html": "51",
   "aprobar.html": "19",
   "catalogo.html": "55",
@@ -12,7 +12,7 @@
   "cuenta.html": "28",
   "entrar.html": "38",
   "index.html": "55",
-  "panel.html": "60",
+  "panel.html": "61",
   "pedido.html": "34",
   "equipo.html": "20",
   "factura.html": "17",
