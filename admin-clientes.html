@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="112";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="113";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -783,7 +783,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
             <div class="qacli wide" hidden><label for="qaNo">Nota / dirección del cliente (opcional)</label><input id="qaNo" placeholder="Ej. trabaja en…, vive en…"></div>
             <div><label for="qaP">Monto prestado (₡)</label><input id="qaP" type="number" min="0" step="1" inputmode="numeric" placeholder="Escriba el monto"></div>
             <div><label for="qaI">Interés (₡)</label><input id="qaI" type="number" min="0" step="1" inputmode="numeric" placeholder="₡ del interés (0 si no cobra)"></div>
-            <div><label for="qaPc">o interés %</label><input id="qaPc" type="number" min="0" step="0.5" inputmode="decimal" placeholder="% (ej. escriba 20)"></div>
+            <input id="qaPc" type="hidden" value="">
             <div><label for="qaS">Saldo que debe hoy (si ya pagó algo)</label><input id="qaS" type="number" min="0" step="1" inputmode="numeric" placeholder="Opcional"></div>
             <div><label for="qaF">Fecha del préstamo</label><input id="qaF" type="date"></div>
             <div><label for="qaM">Cada cuánto paga</label><select id="qaM"><option>Diario</option><option selected>Semanal</option><option>Quincenal</option><option>Mensual</option><option>Bimestral</option><option>Trimestral</option><option>Semestral</option><option>Anual</option></select></div>
@@ -2009,7 +2009,7 @@ function prForm(p){
     <div><label for="pfI0">Fecha del préstamo</label><input id="pfI0" type="date" value="${esc(p.ini||(n?isoD(new Date()):(prInfo(p).ini||"")))}" required></div>
     <div><label for="pfP">Monto prestado (₡)</label><input id="pfP" type="number" min="0" step="1" inputmode="numeric" value="${p.pr||""}" placeholder="Escriba el monto"></div>
     <div><label for="pfIn">Interés (₡)</label><input id="pfIn" type="number" min="0" step="1" inputmode="numeric" value="${p.in||""}" placeholder="₡ del interés (0 si no cobra)"></div>
-    <div><label for="pfPct">o interés en %</label><input id="pfPct" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ej. 20"></div>
+    <input id="pfPct" type="hidden" value="">
     <div><label for="pfM">Cada cuánto paga</label><select id="pfM">${PR_MODS.map(m=>`<option ${m===(p.mod||"Semanal")?"selected":""}>${m}</option>`).join("")}</select></div>
     <div><label for="pfC">Número de cuotas</label><input id="pfC" type="number" min="1" max="400" step="1" inputmode="numeric" value="${p.cu||1}"></div>
     <div class="wide"><label for="pfNo">Nota privada (opcional)</label><input id="pfNo" value="${esc(p.nota||"")}" placeholder="Ej. fiador, artículo, acuerdo"></div>
@@ -2095,7 +2095,7 @@ function qaModo(p){qaEdit=p||null;const sm=$("prAddBox").querySelector("summary"
   if(p){sm.textContent="✏️ Editar préstamo";bt.textContent="💾 Guardar cambios";$("qaS").closest("div").hidden=true;$("prAddBox").classList.add("editando")}
   else{sm.textContent="➕ Agregar préstamo";bt.textContent="💾 Guardar préstamo";$("qaS").closest("div").hidden=false;$("prAddBox").classList.remove("editando")}}
 function qaCargar(p){const cc=qaCli,ced=$("qaCed").value,no=$("qaNo").value;qaLimpiar();if(cc){qaCli=cc;document.querySelectorAll(".qacli").forEach(x=>x.hidden=false);$("qaCed").value=ced;$("qaNo").value=no}const base=cliBase(p.n),cta=String(p.n).includes("/")?String(p.n).split("/").slice(1).join("/").trim():"";
-  $("qaN").value=base;$("qaD").value=cta;$("qaT").value=p.tel||"";$("qaP").value=+p.pr||"";$("qaI").value=+p.in||0;$("qaPc").value=(+p.pr&&+p.in)?Math.round(+p.in/+p.pr*1000)/10:"";
+  $("qaN").value=base;$("qaD").value=cta;$("qaT").value=p.tel||"";$("qaP").value=+p.pr||"";$("qaI").value=+p.in||0;$("qaPc").value="";
   $("qaF").value=p.ini||(prInfo(p).ini||"");$("qaM").value=p.mod||"Semanal";$("qaC").value=+p.cu||1;qaModo(p);qaPrev();qaYa();
   $("prAddBox").open=true;$("prAddBox").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("qaP").focus(),400)}
 function qaYa(){const box=$("qaYa"),n=UP($("qaN").value);const ps=n?(DB.prest&&DB.prest.lista||[]).filter(p=>cliBase(p.n)===n).map(prInfo):[];
