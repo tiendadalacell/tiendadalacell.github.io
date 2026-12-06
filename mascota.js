@@ -3,7 +3,7 @@
 // ayuda cuando una búsqueda no encuentra nada y lleva a WhatsApp.
 (function(){
   if (window.__dlxMascota) return; window.__dlxMascota = true;
-  var OFF = false; try { OFF = sessionStorage.getItem("dlx-masc-off") === "1"; } catch (_) {}
+  var OFF = false; try { sessionStorage.removeItem("dlx-masc-off"); } catch (_) {} /* al cerrar, vuelve al recargar o entrar otra vez */
   var T = window.TIENDA || {};
   var WA = String(T.whatsapp || "50670477013").replace(/\D/g, "");
   var enCatalogo = !!document.getElementById("openCart");
@@ -73,6 +73,7 @@
     ".dlxM .chm .es{align-self:flex-start;display:flex;gap:4px;padding:10px 12px;border-radius:14px;background:#ffffff12}.dlxM .chm .es i{width:6px;height:6px;border-radius:50%;background:#c4b5fd;animation:dlxMe 1s infinite}.dlxM .chm .es i:nth-child(2){animation-delay:.15s}.dlxM .chm .es i:nth-child(3){animation-delay:.3s}",
     "@keyframes dlxMe{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-3px)}}",
     ".dlxM.hov:not(.chat) .cu,.dlxM .cu:hover{filter:drop-shadow(0 0 14px #a855f7) brightness(1.08)}",
+    ".dlxM .mx{position:absolute;left:52px;top:-6px;z-index:3;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#1b0b33;color:#fff;font:800 13px/1 system-ui;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;box-shadow:0 2px 8px #0008;opacity:.9}.dlxM .mx:hover{background:#dc2626;opacity:1}.dlxM.chat .mx{display:none}",
     ".dlxM .chq{display:flex;gap:6px;overflow-x:auto;padding:0 10px 8px;scrollbar-width:none}.dlxM .chq button{flex:none;min-height:34px;padding:6px 11px;border-radius:999px;border:1px solid #a855f777;background:transparent;color:#e9d5ff;font:600 13px system-ui;cursor:pointer}",
     ".dlxM .chf{display:flex;gap:6px;padding:8px 10px 10px;border-top:1px solid #ffffff14}",
     ".dlxM .chf input{flex:1;min-width:0;min-height:42px;border-radius:12px;border:1px solid #a855f766;background:#ffffff10;color:#fff;padding:8px 11px;font-size:16px;outline:0}",
@@ -93,7 +94,7 @@
   var m = document.createElement("div");
   m.className = "dlxM";
   m.setAttribute("aria-live", "polite");
-  m.innerHTML = '<div class="cu" role="button" tabindex="0" aria-label="Mascota de DALACELL STORE: toque para hablar"><b class="bdg" hidden></b>' +
+  m.innerHTML = '<button type="button" class="mx" aria-label="Cerrar el asistente" title="Cerrar">✕</button><div class="cu" role="button" tabindex="0" aria-label="Mascota de DALACELL STORE: toque para hablar"><b class="bdg" hidden></b>' +
     '<div class="hb"></div><div class="hc a"></div><div class="hc b"></div>' +
     '<div class="br a"></div><div class="br b"></div><div class="pi a"></div><div class="pi b"></div>' +
     '<div class="cp"><div class="is"></div><div class="ey a"></div><div class="ey b"></div><div class="ck a"></div><div class="ck b"></div><div class="mo"></div><div class="lb">DALACELL STORE</div></div>' +
@@ -366,7 +367,7 @@
     else if (h.indexOf("#cat=") === 0) irCat(h.slice(5));
   }
   var pill;
-  function ocultar(){ calla(); cerrarChat(); m.classList.remove("ver"); try { sessionStorage.setItem("dlx-masc-off", "1"); } catch (_) {} setTimeout(function(){ m.style.display = "none"; pill.hidden = false; }, 600); }
+  function ocultar(){ OFF = true; calla(); cerrarChat(); m.classList.remove("ver"); setTimeout(function(){ m.style.display = "none"; pill.hidden = true; }, 600); }
   function volver(){ try { sessionStorage.removeItem("dlx-masc-off"); } catch (_) {} pill.hidden = true; m.style.display = ""; requestAnimationFrame(function(){ m.classList.add("ver"); setTimeout(function(){ saluda(); abrirChat(); }, 600); }); }
   function iniciar(){
     pill = document.createElement("button"); pill.type = "button"; pill.className = "dlxR"; pill.hidden = true; pill.textContent = "🤖 Asistente"; pill.setAttribute("aria-label", "Mostrar el asistente de DALACELL STORE"); pill.onclick = volver; document.body.appendChild(pill);
@@ -393,6 +394,7 @@
     m.querySelector(".chx").onclick = function(e){ e.stopPropagation(); cerrarChat(); };
     function tocar(){ if (chAbierto) { cerrarChat(); return; } baila(1200); abrirChat(); }
     cuerpo.onclick = tocar;
+    m.querySelector(".mx").onclick = function(e){ e.stopPropagation(); ocultar(); };
     /* Con el mouse encima: saluda y ofrece ayuda */
     var tHover = 0;
     cuerpo.addEventListener("mouseenter", function(){ if (chAbierto) return; clearTimeout(tHover); saluda(); baila(900); m.classList.add("hov");
@@ -437,8 +439,18 @@
       var envio = document.getElementById("wa");
       if (envio) envio.addEventListener("click", function(){ baila(3000); dice("¡Gracias por su pedido! 🎉 Ya se lo respondemos por WhatsApp.", "", 6000); });
     }
-    // De vez en cuando saluda
-    setInterval(function(){ if (!document.hidden && !m.classList.contains("dice") && !chAbierto && m.isConnected) saluda(); }, 25000);
+    // De vez en cuando saluda y manda un mensaje solo (consejos, novedades, ofertas)
+    setInterval(function(){ if (!OFF && !document.hidden && !m.classList.contains("dice") && !chAbierto && m.isConnected) saluda(); }, 25000);
+    var NOVE = TODOS.filter(function(i){ return i.img; });
+    function mensajeSolo(){
+      if (OFF || document.hidden || chAbierto || m.classList.contains("dice") || !m.isConnected) return;
+      var k = nc++ % (CONSEJOS.length + 1), html;
+      if (k === CONSEJOS.length && NOVE.length) { var i = NOVE[Math.floor(Math.random() * NOVE.length)];
+        html = "👀 ¿Ya vio esto? <b>" + esc(i.n) + "</b>" + (i.p ? " a <b>" + mon(i.p) + "</b>" : "") + ".";
+      } else html = CONSEJOS[k % CONSEJOS.length];
+      saluda(); dice(html, '<button type="button" class="wa" data-ch>💬 Escribirme</button>', 9000);
+    }
+    setInterval(mensajeSolo, 45000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
 })();
