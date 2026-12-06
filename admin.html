@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="67";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="68";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -555,7 +555,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     <div class="ctop"><h2 class="itit">📋 Artículos y ventas <small style="font:500 .85rem var(--body);color:var(--muted)">desde su Excel PEDIDOS_DIARIOS</small></h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn main" id="aCargar" type="button">📊 Cargar Excel</button><button class="btn xls" id="aXls" type="button" hidden>⬇ Descargar lista</button></div>
       <input type="file" id="aFile" accept=".xlsx,.xlsm,.xls" hidden></div>
-    <p class="anota" id="aInfo">Elija su Excel <b>PEDIDOS_DIARIOS</b>. Se lee aquí en su aparato: <b>los nombres de clientes, costos y ganancias NO se suben a internet</b>. Solo se publican los artículos que usted agregue al catálogo (nombre y precio).</p>
+    <p class="anota" id="aInfo">Elija su Excel <b>PEDIDOS_DIARIOS</b>. Se guarda en <b>su nube privada</b> (solo usted la ve, con el botón ☁️ de abajo a la izquierda en verde): <b>los nombres de clientes, costos y ganancias NO se publican en la tienda</b>. Solo se publican los artículos que usted agregue al catálogo (nombre y precio).</p>
     <div id="aBody" hidden>
       <div class="ak" id="aK"></div>
       <div class="aseg" role="tablist"><button type="button" data-av="ventas" aria-pressed="false">🧾 Ventas (escribir como en Excel)</button><button type="button" data-av="arts" aria-pressed="true">🏷️ Artículos (para el catálogo)</button><button type="button" data-av="provs" aria-pressed="false">🏪 Proveedores</button></div>

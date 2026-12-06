@@ -1,10 +1,10 @@
 {
- "v": "2026-12-06T17:10:00.000Z",
- "notas": "Nube del dueño y la clave ya no se pide a cada rato",
+ "v": "2026-12-06T15:50:00.000Z",
+ "notas": "Texto de ventas: nube privada",
  "paginas": {
   "acceder.html": "47",
   "admin-clientes.html": "132",
-  "admin.html": "67",
+  "admin.html": "68",
   "app.html": "51",
   "aprobar.html": "19",
   "catalogo.html": "55",
