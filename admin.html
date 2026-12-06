@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="61";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="62";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -425,7 +425,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     <div class="hact"><a class="btn hbtn" href="catalogo.html" target="_blank" rel="noopener" title="Ver la tienda">🛍️<span> Ver tienda</span></a><button class="btn hbtn" id="logout" title="Cerrar sesión">⏻<span> Salir</span></button></div>
   </div></div>
   <div class="wrap tabrow">
-    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="#productos" id="tabProd" aria-current="page">📦 Productos</a><a href="#inventario" id="tabInv">🗃️ Inventario</a><a href="#articulos" id="tabArt">📋 Artículos y ventas</a><a href="#gastos" id="tabGas">💸 Gastos</a><a href="#seguridad" id="tabSeg">🛡️ Seguridad</a><a href="admin-clientes.html">👥 Clientes</a><a href="admin-clientes.html#pagos">💰 Pagos</a><a href="admin-clientes.html#cobros">📒 Cobros</a><a href="admin-clientes.html#pedidos">🛒 Pedidos</a></nav>
+    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="#productos" id="tabProd" aria-current="page">📦 Productos</a><a href="#inventario" id="tabInv">🗃️ Inventario</a><a href="#articulos" id="tabArt">📋 Artículos y ventas</a><a href="#gastos" id="tabGas">💸 Gastos</a><a href="#seguridad" id="tabSeg">🛡️ Seguridad</a><a href="#config" id="tabCfg">⚙️ Configuración</a><a href="admin-clientes.html">👥 Clientes</a><a href="admin-clientes.html#pagos">💰 Pagos</a><a href="admin-clientes.html#cobros">📒 Cobros</a><a href="admin-clientes.html#pedidos">🛒 Pedidos</a></nav>
   </div>
   <div class="wrap actrow">
     <button type="button" id="conx" class="conx" title="Estado de la conexión">…</button>
@@ -628,6 +628,74 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
       <p class="gav" id="gFuera" hidden></p><div class="iscroll"><table class="itbl atbl gmov" id="gTbl"></table></div>
     </div>
   </section>
+  <section id="cfg" hidden>
+    <style>
+    #cfg .cfmodo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 16px}
+    #cfg .cfmodo label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:var(--surface)}
+    #cfg .cfmodo label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+    #cfg label{text-transform:none;letter-spacing:normal;font-size:1rem;font-weight:400;color:var(--ink);margin:0}
+    #cfg .cfmodo b{font-size:1.05rem}
+    #cfg .cfbus select{flex:0 1 240px}
+    #cfg .cfmodo input{margin-top:4px;accent-color:var(--accent);width:18px;height:18px}
+    #cfg .cfmodo small{display:block;color:var(--muted);font-size:.86rem;margin-top:3px}
+    #cfg .cfcats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+    #cfg .cfcats button,#cfg .cfbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:.9rem;cursor:pointer}
+    #cfg .cfcats button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+    #cfg .cfsel{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;min-height:120px;align-items:flex-start}
+    #cfg .cfsel .vac{color:var(--muted);align-self:center;padding:10px}
+    #cfg .cfit{position:relative;flex:0 0 104px;border:2px solid var(--accent);border-radius:12px;overflow:hidden;background:var(--tile)}
+    #cfg .cfit img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+    #cfg .cfit b{position:absolute;left:5px;top:5px;background:var(--accent);color:var(--accent-ink);border-radius:999px;font-size:.75rem;min-width:22px;height:22px;display:grid;place-items:center}
+    #cfg .cfit .bt{display:flex}
+    #cfg .cfit .bt button{flex:1;border:0;background:var(--surface);color:var(--ink);padding:6px 0;cursor:pointer;font-size:.95rem}
+    #cfg .cfit .bt button:hover{background:var(--chip)}
+    #cfg .cfbus{display:flex;gap:8px;margin:12px 0 10px;flex-wrap:wrap}
+    #cfg .cfbus input,#cfg .cfbus select,#cfg .cfopc input[type=number]{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;background:var(--surface);color:var(--ink)}
+    #cfg .cfbus input{flex:1;min-width:180px}
+    #cfg .cfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;max-height:62vh;overflow:auto;padding:2px}
+    #cfg .cfp{position:relative;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);cursor:pointer;text-align:left;padding:0;font:inherit;color:var(--ink)}
+    #cfg .cfp img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--tile)}
+    #cfg .cfp small{display:block;padding:5px 7px;font-size:.76rem;line-height:1.25;height:2.9em;overflow:hidden}
+    #cfg .cfp.on{border-color:var(--accent)}
+    #cfg .cfp.on::after{content:"✓";position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700}
+    #cfg .cfopc{display:grid;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+    #cfg .cfopc label{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+    #cfg .cfopc input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent)}
+    #cfg .cfopc input[type=number]{width:80px}
+    #cfg .cfbot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+    #cfg .cfest{color:var(--muted);font-size:.9rem}
+    @media (max-width:640px){#cfg .cfmodo{grid-template-columns:1fr}}
+    </style>
+    <div class="ctop"><h2 class="itit">⚙️ Configuración de la tienda <small style="font:500 .85rem var(--body);color:var(--muted)">lo que ven los clientes en la página principal</small></h2>
+      <button type="button" class="btn main" id="cfGuardar">💾 Guardar y publicar</button></div>
+    <div class="panel">
+      <h3 style="margin:0 0 4px">🖼️ Fotos de la portada</h3>
+      <p class="muted" style="margin:0">Las fotos que pasan arriba, en el cuadro grande de la página principal de la tienda.</p>
+      <div class="cfmodo">
+        <label><input type="radio" name="cfModo" value="auto"><span><b>🎲 Automático</b><small>Pasan fotos de los productos que tenemos, al azar y mezcladas por categoría. Cambian cada vez que alguien entra.</small></span></label>
+        <label><input type="radio" name="cfModo" value="elegidas"><span><b>✋ Yo las escojo</b><small>Solo pasan las fotos que usted elija, en el orden que usted quiera.</small></span></label>
+      </div>
+      <div id="cfAuto">
+        <b>¿De cuáles categorías?</b> <small class="muted">Si no marca ninguna, salen de todas.</small>
+        <div class="cfcats" id="cfCats"></div>
+        <div class="cfopc" style="margin-top:0;padding-top:0;border:0"><label>Cuántas fotos pasan: <input type="number" id="cfCant" min="1" max="30" inputmode="numeric"></label></div>
+      </div>
+      <div id="cfEleg" hidden>
+        <b>Fotos escogidas (<span id="cfN">0</span>)</b> <small class="muted">Use ◀ ▶ para cambiar el orden y ✕ para quitar.</small>
+        <div class="cfsel" id="cfSel"></div>
+        <b>Toque los productos para agregarlos o quitarlos</b>
+        <div class="cfbus"><input type="search" id="cfQ" placeholder="🔎 Buscar producto…"><select id="cfCat"></select></div>
+        <div class="cfgrid" id="cfGrid"></div>
+        <p style="text-align:center;margin:10px 0 0"><button type="button" class="cfbtn" id="cfMas">Ver más productos</button></p>
+      </div>
+      <div class="cfopc">
+        <label><input type="checkbox" id="cfPrecio"> Mostrar el precio en la foto</label>
+        <label><input type="checkbox" id="cfOrig"> Incluir también la imagen de los celulares y los avisos de la tienda (envío gratis, abonos)</label>
+        <label>Cambiar de foto cada <input type="number" id="cfCada" min="3" max="30" inputmode="numeric"> segundos</label>
+      </div>
+      <div class="cfbot"><button type="button" class="cfbtn" id="cfVer">👁️ Ver cómo queda (sin publicar)</button><span class="cfest" id="cfEst"></span></div>
+    </div>
+  </section>
   <section id="seg" hidden>
     <div class="ctop"><h2 class="itit">🛡️ Seguridad <small style="font:500 .85rem var(--body);color:var(--muted)">subadministradores, permisos y avisos</small></h2>
       <button type="button" class="btn main" id="sGuardar">💾 Guardar seguridad</button></div>
@@ -695,7 +763,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
 
 <script src="iconos.js"></script>
 <!-- productos.js siempre se carga nuevo (sin copia vieja) -->
-<script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script><script src="tienda-borrador.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script><script src="seguridad.js?v='+Date.now()+'"><\/script><script src="seg-comun.js?v='+Date.now()+'"><\/script><script src="supabase-config.js?v='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script><script src="tienda-borrador.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script><script src="seguridad.js?v='+Date.now()+'"><\/script><script src="seg-comun.js?v='+Date.now()+'"><\/script><script src="supabase-config.js?v='+Date.now()+'"><\/script><script src="tienda-config.js?v='+Date.now()+'"><\/script>')</script>
 <script>// Lo guardado sin publicar (borrador) manda en el administrador; la tienda solo ve lo publicado
 window.PUB_ACT=window.PRODUCTOS_ACT||"";if(window.BORRADOR&&Date.parse(BORRADOR.act)>Date.parse(window.PRODUCTOS_ACT||0)){window.TIENDA=BORRADOR.T;window.CATALOGO_TODO=BORRADOR.C;window.CATALOGO=BORRADOR.C;window.PRODUCTOS_ACT=BORRADOR.act}</script>
 <script>
@@ -1231,11 +1299,59 @@ $("aXls").onclick=async()=>{await cargarXLSX();const L=aFiltrar(),wb=XLSX.utils.
   const a=[["Artículo","Veces vendido","Costo","Precio dado","Ganancia total","Proveedor","Última venta","En catálogo"]].concat(aArts(L).map(x=>[x.n,x.veces,x.c,x.p,x.gan,x.pv,x.f,aEnCat().get(x.k)||""]));
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(v),"Ventas");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Proveedor","Teléfono","Página web"]].concat(PV.map(p=>[p.n,p.tel,p.web]))),"Proveedores");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),"Artículos");XLSX.writeFile(wb,"articulos-y-ventas-"+new Date().toISOString().slice(0,10)+".xlsx")};
 function vistaP(){
-  const inv=location.hash==="#inventario",art=location.hash==="#articulos",gas=location.hash==="#gastos",seg=(location.hash==="#seguridad"||location.hash==="#supabase")&&!window.SUB,otra=inv||art||gas||seg;$("seg").hidden=!seg;$("tabSeg").setAttribute("aria-current",seg?"page":"false");if(seg&&window.SEGU){sRender();spPinta();if(location.hash==="#supabase")setTimeout(()=>{$("supaBox").scrollIntoView({behavior:"smooth",block:"start"});$("spU").focus()},300)}
+  const inv=location.hash==="#inventario",art=location.hash==="#articulos",gas=location.hash==="#gastos",seg=(location.hash==="#seguridad"||location.hash==="#supabase")&&!window.SUB,cfg=location.hash==="#config"&&!window.SUB,otra=inv||art||gas||seg||cfg;$("cfg").hidden=!cfg;$("tabCfg").setAttribute("aria-current",cfg?"page":"false");if(cfg)cfRender();$("seg").hidden=!seg;$("tabSeg").setAttribute("aria-current",seg?"page":"false");if(seg&&window.SEGU){sRender();spPinta();if(location.hash==="#supabase")setTimeout(()=>{$("supaBox").scrollIntoView({behavior:"smooth",block:"start"});$("spU").focus()},300)}
   $("inv").hidden=!inv;$("art").hidden=!art;$("gas").hidden=!gas;$("tabGas").setAttribute("aria-current",gas?"page":"false");if(gas){if(!AV){try{AV=JSON.parse(localStorage.getItem(AK)||"null")}catch(_){}}if(AV)AV.L.forEach(v=>aCalc(v));gRender()}document.querySelector(".cols").hidden=otra;document.querySelectorAll("main>.banner").forEach(x=>x.style.display=otra?"none":"");
   $("tabInv").setAttribute("aria-current",inv?"page":"false");$("tabArt").setAttribute("aria-current",art?"page":"false");$("tabProd").setAttribute("aria-current",otra?"false":"page");
   if(inv)iRender();if(art)aRender();
 }
+// ===== ⚙️ Configuración de la tienda: fotos de la portada (solo el dueño) =====
+const CFG_DEF={modo:"auto",cats:[],cant:10,ids:[],precio:true,original:true,cada:6};
+let CFP=Object.assign({},CFG_DEF,(window.TIENDA_CFG&&window.TIENDA_CFG.portada)||{});CFP.cats=[...(CFP.cats||[])];CFP.ids=[...(CFP.ids||[])];
+let cfLim=60,cfSucio=false;
+function cfTodos(){const L=[];(window.CATALOGO||[]).forEach(c=>(c.items||[]).forEach(i=>{if(i.img&&String(i.n||"").trim())L.push({id:i.id,n:i.n,p:i.p,img:i.img,cat:c.cat})}));return L}
+const cfEsc=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cfNorm=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function cfMarca(){cfSucio=true;$("cfEst").textContent="● Hay cambios sin publicar";$("cfGuardar").classList.add("pend")}
+function cfRender(){const L=cfTodos(),M=new Map(L.map(x=>[x.id,x])),cats=[...new Set(L.map(x=>x.cat))];
+  document.querySelectorAll('input[name="cfModo"]').forEach(r=>r.checked=r.value===CFP.modo);
+  $("cfAuto").hidden=CFP.modo!=="auto";$("cfEleg").hidden=CFP.modo!=="elegidas";
+  $("cfCats").innerHTML=cats.map(c=>`<button type="button" data-cfc="${cfEsc(c)}" aria-pressed="${CFP.cats.includes(c)}">${cfEsc(c)} <small>${L.filter(x=>x.cat===c).length}</small></button>`).join("");
+  $("cfCant").value=CFP.cant;$("cfPrecio").checked=CFP.precio!==false;$("cfOrig").checked=CFP.original!==false;$("cfCada").value=CFP.cada;
+  CFP.ids=CFP.ids.filter(id=>M.has(id));$("cfN").textContent=CFP.ids.length;
+  $("cfSel").innerHTML=CFP.ids.length?CFP.ids.map((id,k)=>{const x=M.get(id);return`<div class="cfit" title="${cfEsc(x.n)}"><b>${k+1}</b><img src="${cfEsc(x.img)}" alt="" loading="lazy"><div class="bt"><button type="button" data-cfm="${k}|-1" aria-label="Antes">◀</button><button type="button" data-cfx="${k}" aria-label="Quitar">✕</button><button type="button" data-cfm="${k}|1" aria-label="Después">▶</button></div></div>`}).join(""):`<span class="vac">Todavía no ha escogido fotos. Tóquelas abajo.</span>`;
+  const sc=$("cfCat"),cv=sc.value;sc.innerHTML=`<option value="">Todas las categorías</option>`+cats.map(c=>`<option>${cfEsc(c)}</option>`).join("");sc.value=cats.includes(cv)?cv:"";
+  if(CFP.modo==="elegidas")cfGrid()}
+function cfGrid(){const q=cfNorm($("cfQ").value).trim(),c=$("cfCat").value,sel=new Set(CFP.ids);
+  const L=cfTodos().filter(x=>(!c||x.cat===c)&&(!q||cfNorm(x.n+" "+x.cat).includes(q)));
+  $("cfGrid").innerHTML=L.slice(0,cfLim).map(x=>`<button type="button" class="cfp${sel.has(x.id)?" on":""}" data-cfp="${cfEsc(x.id)}" title="${cfEsc(x.n)}"><img src="${cfEsc(x.img)}" alt="" loading="lazy"><small>${cfEsc(x.n)}</small></button>`).join("")||`<p class="muted">No encontré productos con eso.</p>`;
+  $("cfMas").hidden=L.length<=cfLim;$("cfMas").textContent=`Ver más productos (${L.length-cfLim} más)`}
+$("cfg").addEventListener("change",e=>{const t=e.target;
+  if(t.name==="cfModo"){CFP.modo=t.value;cfMarca();cfRender();return}
+  if(t.id==="cfPrecio"){CFP.precio=t.checked;cfMarca()}
+  if(t.id==="cfOrig"){CFP.original=t.checked;cfMarca()}
+  if(t.id==="cfCant"){CFP.cant=Math.min(30,Math.max(1,Math.round(+t.value)||10));t.value=CFP.cant;cfMarca()}
+  if(t.id==="cfCada"){CFP.cada=Math.min(30,Math.max(3,Math.round(+t.value)||6));t.value=CFP.cada;cfMarca()}
+  if(t.id==="cfCat"){cfLim=60;cfGrid()}});
+$("cfQ").addEventListener("input",()=>{cfLim=60;cfGrid()});
+$("cfMas").onclick=()=>{cfLim+=60;cfGrid()};
+$("cfg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.cfc!=null){const c=b.dataset.cfc,i=CFP.cats.indexOf(c);if(i>=0)CFP.cats.splice(i,1);else CFP.cats.push(c);b.setAttribute("aria-pressed",i<0);cfMarca();return}
+  if(b.dataset.cfp!=null){const id=b.dataset.cfp,i=CFP.ids.indexOf(id);if(i>=0)CFP.ids.splice(i,1);else{if(CFP.ids.length>=30){toast("Máximo 30 fotos");return}CFP.ids.push(id)}cfMarca();cfRender();return}
+  if(b.dataset.cfx!=null){CFP.ids.splice(+b.dataset.cfx,1);cfMarca();cfRender();return}
+  if(b.dataset.cfm!=null){const[k,d]=b.dataset.cfm.split("|").map(Number),j=k+d;if(j<0||j>=CFP.ids.length)return;[CFP.ids[k],CFP.ids[j]]=[CFP.ids[j],CFP.ids[k]];cfMarca();cfRender()}});
+$("cfVer").onclick=()=>{if(CFP.modo==="elegidas"&&!CFP.ids.length){toast("Escoja al menos una foto");return}
+  try{localStorage.setItem("dalacell-portada-vista",JSON.stringify(CFP))}catch(_){}window.open("index.html?vistaPortada=1","_blank")};
+$("cfGuardar").onclick=async()=>{if(window.SUB){toast("Solo el dueño puede cambiar la configuración");return}
+  if(CFP.modo==="elegidas"&&!CFP.ids.length){toast("Escoja al menos una foto o use el modo Automático");return}
+  if(!(window.GHPUB&&GHPUB.tok())){GHPUB.config();return}
+  if(!await pedirClave("Para publicar la portada escriba su clave."))return;
+  const b=$("cfGuardar");b.disabled=true;b.textContent="Publicando…";
+  try{const cfg=Object.assign({},window.TIENDA_CFG||{},{portada:CFP,act:new Date().toISOString()});
+    await GHPUB.put("tienda-config.js","// © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados.\n// Configuración de la tienda (se cambia en Administrar → ⚙️ Configuración)\nwindow.TIENDA_CFG = "+JSON.stringify(cfg,null,1)+";\n","Configuración: fotos de la portada");
+    window.TIENDA_CFG=cfg;cfSucio=false;b.classList.remove("pend");$("cfEst").textContent="✅ Publicado "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})+" · se ve en 1 o 2 minutos";toast("✅ Portada publicada. En 1 o 2 minutos se ve en la tienda.");
+    try{SEGU.avisar("🖼️ "+QUIEN()+" cambió las fotos de la portada.","🖼️ DALACELL STORE: portada cambiada")}catch(_){}}
+  catch(e){toast(e.txt||"No se pudo publicar. Revise el internet.")}finally{b.disabled=false;b.textContent="💾 Guardar y publicar"}};
+addEventListener("beforeunload",e=>{if(cfSucio){e.preventDefault();e.returnValue=""}});
 // ===== 💸 Gastos y tarjetas (solo en este aparato) =====
 const GK="dalacell-gastos";let GS=null;
 try{GS=JSON.parse(localStorage.getItem(GK)||"null")}catch(_){}
