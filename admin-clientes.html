@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="122";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="123";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -697,7 +697,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   </div>
 
   <div class="wrap pagos" id="pedidos" hidden>
-    <div class="ctop"><h2 class="ptit">Pedidos</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="pdChats" type="button" onclick="window.__dlxChatAbrir&&window.__dlxChatAbrir()">💬 Chats</button><button class="btn ghost" id="pdDemo" type="button">🎬 Ver ejemplo con mensajero</button><button class="btn main" id="pdNew">+ Registrar pedido</button></div></div>
+    <div class="ctop"><h2 class="ptit">Pedidos</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn main" id="pdInfB" type="button">📒 Informe de mensajeros</button><button class="btn ghost" id="pdChats" type="button" onclick="window.__dlxChatAbrir&&window.__dlxChatAbrir()">💬 Chats</button><button class="btn ghost" id="pdDemo" type="button">🎬 Ver ejemplo con mensajero</button><button class="btn main" id="pdNew">+ Registrar pedido</button></div></div>
     <div class="pk" id="pdK"></div>
     <div class="panel cf" style="grid-template-columns:1fr 1.4fr">
       <div><label for="pdQ">Buscar</label><input id="pdQ" type="search" placeholder="Nombre, teléfono, número de pedido o producto" autocomplete="off"></div>
@@ -2710,7 +2710,7 @@ function pdSyncEnt(){let ch=0;
     DB.pedidos=[{id:it.pid,num:it.ped||"",f:isoD(new Date(it.f||Date.now())),n:it.cn||"",tel:it.tel||"",code:"",d:it.d||"",foto:"",est:"pendiente",monto:+it.monto||0,dir:it.dir||"",men:x.c.id},...(DB.pedidos||[])];ch=1}
   for(const x of coItems){const it=x.it;if(!it||it.tipo!=="entrega")continue;const p=(DB.pedidos||[]).find(y=>y.id===it.pid);if(!p)continue;
   const m={cid:x.c.id,est:it.est,fs:(p.ment&&p.ment.fs)||it.f,fotoP:!!(p.ment&&p.ment.fotoP)};if(it.fa)m.fa=it.fa;if(it.est==="entregado")Object.assign(m,{fe:it.fe,fp:it.fp,cob:it.cob||0,nota:it.nota||"",fotos:it.fotos||[]});
-  if(JSON.stringify(m)!==JSON.stringify(p.ment)){p.ment=m;ch=1;if(it.est==="entregado"&&p.est==="pendiente"){p.est="entregado";p.fe=isoD(new Date(it.fe))}}}
+  if(JSON.stringify(m)!==JSON.stringify(p.ment)){const yaEnt=p.ment&&p.ment.est==="entregado";p.ment=m;ch=1;if(it.est==="entregado"&&!yaEnt)try{pdLog("✅ Entregado",p,x.c.n+" cobró "+(it.fp==="Ya pagado"?"(ya pagado)":money(it.cob||0)+" por "+it.fp)+((it.fotos||[]).length?" · 📸 "+it.fotos.length:""))}catch(_){}if(it.est==="entregado"&&p.est==="pendiente"){p.est="entregado";p.fe=isoD(new Date(it.fe))}}}
   let nuevos=0;for(const x of coItems){const it=x.it;if(!it||it.tipo!=="entrega"||!it.pid)continue;const ms=it.msgs||[],prev=pdChat.get(it.pid)||[];if(ms.length>prev.length&&prev.length&&ms[ms.length-1].de!=="admin")nuevos++;if(JSON.stringify(ms)!==JSON.stringify(prev)){pdChat.set(it.pid,ms);ch=ch||2}}
   const escribiendo=$("pdList").contains(document.activeElement)&&document.activeElement.tagName==="INPUT";
   if(ch===1){saveDraft();toast("🛵 Hay entregas nuevas de los mensajeros")}if(ch&&!escribiendo&&!$("pedidos").hidden)pdRender();pdChatAvisar()}
@@ -2756,8 +2756,8 @@ setInterval(()=>{try{if(DB&&!document.hidden&&coLista().length&&coTok())coCargar
 $("pdList").onclick=e=>{
   const z=e.target.closest("[data-zoom]");if(z){$("pdZoom").src=z.src;$("pdZoom").hidden=$("pdZoomBg").hidden=false;return}
   const b=e.target.closest("[data-pe]");if(!b)return;const p=(DB.pedidos||[]).find(x=>x.id===b.dataset.pe);if(!p)return;const a=b.dataset.a;
-  if(a==="borrar"){if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Borrar?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑"}},3000);return}DB.pedidos=DB.pedidos.filter(x=>x!==p);saveDraft();pdRender();toast("Pedido borrado");
-    const cid=(p.ment&&p.ment.cid)||p.men,c=cid&&coLista().find(x=>x.id===cid);if(c&&coTok())(async()=>{try{await COLAB.cambiar(c.id,await coKey(c),coTok(),d=>{d.items=d.items.filter(x=>x.id!=="e-"+p.id)},"Pedido borrado");coItems=coItems.filter(x=>!(x.it&&x.it.pid===p.id))}catch(_){}})();return}
+  if(a==="borrar"){if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Borrar?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑"}},3000);return}pdClave("Para borrar el pedido "+p.num+" escriba su clave.").then(okc=>{if(!okc){delete b.dataset.armed;b.textContent="🗑";return}pdLog("🗑 Borró el pedido",p,"desde Pedidos");DB.pedidos=DB.pedidos.filter(x=>x!==p);saveDraft();pdRender();toast("Pedido borrado");
+    const cid=(p.ment&&p.ment.cid)||p.men,c=cid&&coLista().find(x=>x.id===cid);if(c&&coTok())(async()=>{try{await COLAB.cambiar(c.id,await coKey(c),coTok(),d=>{d.items=d.items.filter(x=>x.id!=="e-"+p.id)},"Pedido borrado");coItems=coItems.filter(x=>!(x.it&&x.it.pid===p.id))}catch(_){}})();});return}
   if(a==="editar"){pdAbrir(p);return}
   if(a==="cargar"){cgAbrir(p);return}
   if(a==="mensajero"){pdMandar(p,b);return}
@@ -2828,6 +2828,60 @@ $("pdFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f
     pdFoto=cv.toDataURL("image/jpeg",.72);$("pdImg").src=pdFoto;$("pdImg").hidden=false;$("pdFotoDel").hidden=false}catch(_){toast("No se pudo abrir esa foto")}};
 $("pdFotoDel").onclick=()=>{pdFoto="";$("pdImg").hidden=true;$("pdFotoDel").hidden=true};
 /* 🛵 Pedido que viene del chat de la tienda: se llena solo (cliente, artículos, cantidad, proveedor, monto y foto) para escoger el mensajero */
+/* ===== 📒 Informe de mensajeros: ver, editar y borrar (siempre con la clave del dueño) y registro de todo ===== */
+const pdClave=t=>window.__claveDueno?window.__claveDueno(t):Promise.resolve(confirm(t));
+function pdLog(acc,p,det){DB.pdLog=DB.pdLog||[];DB.pdLog.unshift({f:new Date().toISOString(),acc,num:p&&p.num||"",cli:p&&p.n||"",men:p&&((coLista().find(x=>x.id===((p.ment&&p.ment.cid)||p.men))||{}).n||""),det:det||""});if(DB.pdLog.length>2000)DB.pdLog.length=2000;saveDraft()}
+let infF={men:"",per:"mes",est:"",q:""};
+async function pdInforme(sinClave){if(!DB)return;if(!sinClave&&!(await pdClave("Para ver el informe de mensajeros escriba su clave.")))return;
+  let d=$("infM");if(!d){d=document.createElement("div");d.id="infM";document.body.appendChild(d)}
+  d.style.cssText="position:fixed;inset:0;z-index:9400;background:#0009;display:grid;place-items:center;padding:10px";
+  const hoy=isoD(new Date()),desde=infF.per==="hoy"?hoy:infF.per==="semana"?isoD(new Date(Date.now()-6*864e5)):infF.per==="mes"?hoy.slice(0,8)+"01":"";
+  const nom=id=>(coLista().find(x=>x.id===id)||{}).n||"—";
+  let L=(DB.pedidos||[]).filter(p=>p.men||p.ment).filter(p=>!desde||String(p.f)>=desde).filter(p=>!infF.men||((p.ment&&p.ment.cid)||p.men)===infF.men)
+    .filter(p=>!infF.est||(infF.est==="ent"?(p.ment&&p.ment.est==="entregado"):!(p.ment&&p.ment.est==="entregado")))
+    .filter(p=>!infF.q||[p.num,p.n,p.tel,p.d].join(" ").toLowerCase().includes(infF.q.toLowerCase())).sort((a,b)=>String(b.f).localeCompare(String(a.f))||String(b.num).localeCompare(String(a.num)));
+  const ent=L.filter(p=>p.ment&&p.ment.est==="entregado"),cob={};ent.forEach(p=>{if(p.ment.fp!=="Ya pagado")cob[p.ment.fp||"—"]=(cob[p.ment.fp||"—"]||0)+(+p.ment.cob||0)});const tot=Object.values(cob).reduce((a,b)=>a+b,0);
+  const ms=[...new Set((DB.pedidos||[]).map(p=>(p.ment&&p.ment.cid)||p.men).filter(Boolean))];
+  d.innerHTML=`<div style="width:min(1100px,100%);max-height:96vh;overflow:auto;background:var(--card,#fff);color:inherit;border-radius:18px;padding:16px;box-shadow:0 20px 60px -20px #000c">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">📒 Informe de mensajeros</h2><button type="button" class="btn ghost small" id="infLogB">📜 Registro</button><button type="button" class="btn ghost small" id="infCsv">⬇️ Excel</button><button type="button" class="btn ghost small" id="infPr">🖨️ Imprimir</button><button type="button" class="btn small" id="infX">✕ Cerrar</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><select id="infMen"><option value="">Todos los mensajeros</option>${ms.map(id=>`<option value="${esc(id)}"${infF.men===id?" selected":""}>${esc(nom(id))}</option>`).join("")}</select>
+      <select id="infPer">${[["hoy","Hoy"],["semana","Últimos 7 días"],["mes","Este mes"],["todo","Todo"]].map(([v,t])=>`<option value="${v}"${infF.per===v?" selected":""}>${t}</option>`).join("")}</select>
+      <select id="infEst"><option value="">Todos</option><option value="pen"${infF.est==="pen"?" selected":""}>🕓 Por entregar</option><option value="ent"${infF.est==="ent"?" selected":""}>✅ Entregados</option></select>
+      <input id="infQ" placeholder="🔍 Buscar cliente, pedido…" value="${esc(infF.q)}" style="flex:1;min-width:160px"></div>
+    <div class="pk" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px"><div><span>Pedidos</span><b>${L.length}</b></div><div><span>✅ Entregados</span><b>${ent.length}</b></div><div><span>🕓 Por entregar</span><b>${L.length-ent.length}</b></div><div><span>💰 Cobrado</span><b>${money(tot)}</b><small>${Object.entries(cob).map(([k,v])=>esc(k)+" "+money(v)).join(" · ")}</small></div></div>
+    <div style="overflow:auto"><table class="ptbl" style="width:100%;font-size:.9rem"><thead><tr><th>Fecha</th><th>Pedido</th><th>Cliente</th><th>Mensajero</th><th>Artículos</th><th class="n">Cobrar</th><th>Estado</th><th>Pagó</th><th class="n">Cobró</th><th></th></tr></thead><tbody>
+    ${L.length?L.map(p=>{const m=p.ment||{},e=m.est==="entregado";return`<tr><td>${esc(fLarga(p.f))}</td><td><b>${esc(p.num)}</b></td><td>${esc(p.n||"")}<br><small class="muted">${esc(p.tel||"")}</small></td><td>${esc(nom(m.cid||p.men))}</td><td style="max-width:260px;white-space:pre-wrap"><small>${esc(String(p.d||"").split("\n💳")[0]).slice(0,180)}</small></td><td class="n">${money(p.monto||0)}</td><td>${e?"✅ Entregado<br><small class='muted'>"+esc(coFH(m.fe))+"</small>":"🕓 Por entregar"}</td><td>${e?esc(m.fp||""):"—"}</td><td class="n">${e&&m.fp!=="Ya pagado"?money(m.cob||0):"—"}${(m.fotos||[]).length?" 📸":""}</td>
+      <td style="white-space:nowrap"><button type="button" class="btn ghost small" data-infe="${esc(p.id)}">✏️</button> <button type="button" class="btn ghost small" data-infd="${esc(p.id)}">🗑</button></td></tr>`}).join(""):'<tr><td colspan="10" class="muted" style="text-align:center;padding:20px">No hay pedidos de mensajeros con esos filtros.</td></tr>'}</tbody></table></div></div>`;
+  const re=()=>pdInforme(true);
+  $("infX").onclick=()=>d.remove();$("infMen").onchange=e=>{infF.men=e.target.value;re()};$("infPer").onchange=e=>{infF.per=e.target.value;re()};$("infEst").onchange=e=>{infF.est=e.target.value;re()};
+  $("infQ").onchange=e=>{infF.q=e.target.value;re()};
+  $("infPr").onclick=()=>{const w=window.open("","_blank");if(!w)return;w.document.write('<meta charset="utf-8"><title>Informe de mensajeros</title><style>body{font:13px system-ui;margin:16px}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #ccc;padding:5px;text-align:left;vertical-align:top}button{display:none}</style><h2>📒 Informe de mensajeros · DALACELL STORE</h2>'+d.querySelector(".pk").outerHTML+d.querySelector("table").outerHTML+'<script>print()<\/script>');w.document.close()};
+  $("infCsv").onclick=()=>{const rows=[["Fecha","Pedido","Cliente","Teléfono","Mensajero","Artículos","Cobrar","Estado","Pagó","Cobró","Nota"]].concat(L.map(p=>{const m=p.ment||{};return[p.f,p.num,p.n,p.tel,nom(m.cid||p.men),String(p.d||"").split("\n💳")[0].replace(/\n/g," / "),p.monto||0,m.est==="entregado"?"Entregado":"Por entregar",m.fp||"",m.cob||0,m.nota||""]}));
+    const csv="\ufeff"+rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(";")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="Informe mensajeros "+hoy+".csv";document.body.appendChild(a);a.click();a.remove()};
+  $("infLogB").onclick=()=>{const lg=DB.pdLog||[];d.querySelector("div").innerHTML=`<div style="display:flex;gap:8px;align-items:center"><h2 style="margin:0;flex:1">📜 Registro de pedidos y mensajeros</h2><button type="button" class="btn small" id="infV">← Volver</button></div>
+    <p class="muted">Todo lo que se envía, entrega, edita o borra queda aquí. No se puede borrar.</p><table class="ptbl" style="width:100%;font-size:.9rem"><thead><tr><th>Cuándo</th><th>Qué pasó</th><th>Pedido</th><th>Cliente</th><th>Mensajero</th><th>Detalle</th></tr></thead><tbody>
+    ${lg.length?lg.slice(0,500).map(x=>`<tr><td>${esc(coFH(x.f))}</td><td>${esc(x.acc)}</td><td>${esc(x.num)}</td><td>${esc(x.cli)}</td><td>${esc(x.men)}</td><td>${esc(x.det)}</td></tr>`).join(""):'<tr><td colspan="6" class="muted">Todavía no hay movimientos.</td></tr>'}</tbody></table>`;$("infV").onclick=re};
+  d.querySelector("tbody").onclick=async e=>{const be=e.target.closest("[data-infe]"),bd=e.target.closest("[data-infd]");const p=(DB.pedidos||[]).find(x=>x.id===(be||bd||{}).dataset?.infe||x.id===(bd&&bd.dataset.infd));if(!p)return;
+    if(bd){if(!(await pdClave("Para BORRAR el pedido "+p.num+" de "+(p.n||"")+" escriba su clave.")))return;
+      const c=coLista().find(x=>x.id===((p.ment&&p.ment.cid)||p.men));if(c&&coTok())try{await COLAB.cambiar(c.id,await coKey(c),coTok(),x=>{x.items=x.items.filter(y=>y.id!=="e-"+p.id)},"Pedido borrado por el dueño")}catch(_){}
+      pdLog("🗑 Borró el pedido",p,"desde el informe");DB.pedidos=DB.pedidos.filter(x=>x!==p);saveDraft();try{await guardarNube(true)}catch(_){}try{pdRender()}catch(_){}toast("🗑 Pedido "+p.num+" borrado");re();return}
+    if(be){if(!(await pdClave("Para EDITAR el pedido "+p.num+" escriba su clave.")))return;pdEditarInf(p)}}}
+function pdEditarInf(p){const m=p.ment||{},e=m.est==="entregado",fps=["SINPE","Efectivo","Transferencia","Tarjeta","Ya pagado"];
+  const d=$("infM").querySelector("div");d.innerHTML=`<h2 style="margin:0 0 8px">✏️ Editar pedido ${esc(p.num)}</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Cliente<input id="ieN" value="${esc(p.n||"")}"></label><label>Teléfono<input id="ieT" value="${esc(p.tel||"")}"></label>
+    <label style="grid-column:1/-1">Artículos / mensaje<textarea id="ieD" style="min-height:90px">${esc(p.d||"")}</textarea></label><label>Cobrar (₡)<input id="ieM" type="number" value="${+p.monto||0}"></label><label>Dirección<input id="ieDi" value="${esc(p.dir||"")}"></label>
+    ${e?`<label>Cómo pagó<select id="ieF">${fps.map(f=>`<option${f===m.fp?" selected":""}>${f}</option>`).join("")}</select></label><label>Cobró (₡)<input id="ieC" type="number" value="${+m.cob||0}"></label><label style="grid-column:1/-1">Nota del mensajero<input id="ieNo" value="${esc(m.nota||"")}"></label>`:""}</div>
+    <label style="display:block;margin-top:8px">¿Por qué lo edita? (queda en el registro)<input id="ieW" placeholder="Ej. el cliente pagó menos, se corrigió el monto"></label>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" class="btn ghost" id="ieX">Cancelar</button><button type="button" class="btn main" id="ieOk">💾 Guardar cambios</button></div>`;
+  $("ieX").onclick=()=>pdInforme(true);
+  $("ieOk").onclick=async()=>{const b=$("ieOk");b.disabled=true;b.textContent="Guardando…";const antes=JSON.stringify({n:p.n,tel:p.tel,monto:p.monto,dir:p.dir,fp:m.fp,cob:m.cob});
+    Object.assign(p,{n:$("ieN").value.trim(),tel:$("ieT").value.trim(),d:$("ieD").value,monto:Math.round(+$("ieM").value||0),dir:$("ieDi").value.trim()});
+    const c=coLista().find(x=>x.id===((p.ment&&p.ment.cid)||p.men));
+    if(e){Object.assign(p.ment,{fp:$("ieF").value,cob:Math.round(+$("ieC").value||0),nota:$("ieNo").value.trim()})}
+    if(c&&coTok())try{await COLAB.cambiar(c.id,await coKey(c),coTok(),x=>{const it=x.items.find(y=>y.id==="e-"+p.id);if(!it)return;Object.assign(it,{cn:p.n,tel:p.tel,d:p.d,monto:p.monto,dir:p.dir,u:new Date().toISOString()});if(e)Object.assign(it,{fp:p.ment.fp,cob:p.ment.cob,nota:p.ment.nota})},"Pedido editado por el dueño")}catch(_){}
+    pdLog("✏️ Editó el pedido",p,($("ieW").value.trim()?$("ieW").value.trim()+" · ":"")+"antes: "+antes.replace(/[{}"]/g,"").replace(/,/g,", "));saveDraft();try{await guardarNube(true)}catch(_){}try{pdRender()}catch(_){}toast("✅ Pedido "+p.num+" actualizado");pdInforme(true)}}
+$("pdInfB").onclick=()=>pdInforme();
+(function esperaInf(k){if(DB&&DB.clientes){if(location.hash==="#informe")setTimeout(()=>{location.hash="#pedidos";pdInforme()},600);return}if((k||0)<480)setTimeout(()=>esperaInf((k||0)+1),500)})();
 /* ===== 🧾 Pedidos de la tienda (carrito) → Pedidos con factura → confirmar → mensajero ===== */
 const pdCat=()=>{const m={};(window.CATALOGO_TODO||window.CATALOGO||[]).forEach(c=>(c.items||[]).forEach(i=>{m[i.id]=i}));return m};
 const pdProv=id=>String(((DB.prodProv||{})[id]||{}).pv||"").trim();
@@ -2878,7 +2932,7 @@ async function pdVentana(o){const p=o.p||null;
     const dd=txt+"\n💳 Pago: "+fpP+(tel2?"\n📱 Tel.: "+tel2:"");
     let q=p;if(q)Object.assign(q,{tel:tel2,d:dd,foto:o.foto||q.foto||"",monto,dir,men:c.id,fpP,conf:new Date().toISOString()});
     else{q={id:"pd"+Date.now().toString(36),num:pdNumNuevo(),f:isoD(new Date()),n:o.cli||"Cliente",tel:tel2,code:"",d:dd,foto:o.foto||"",est:"pendiente",monto,dir,men:c.id,fpP,items:o.items||[],env:o.env||0,conf:new Date().toISOString()};DB.pedidos=[q,...(DB.pedidos||[])]}
-    saveDraft();const ok=await pdEnviarLista(q,c);
+    saveDraft();const ok=await pdEnviarLista(q,c);if(ok)pdLog(p?"📤 Envió (confirmado) al mensajero":"📤 Envió al mensajero",q,"a "+c.n+" · cobrar "+money(q.monto)+" · "+fpP);
     if(!ok){b.disabled=false;b.textContent="📤 Enviar al mensajero";return er("No se pudo enviar. Revise el internet e intente otra vez.")}
     try{await guardarNube(true)}catch(_){}try{pdRender()}catch(_){}
     b.textContent="✅ Enviado";toast(`🛵 Ya le apareció a ${c.n} en sus Entregas (pedido ${q.num})`);setTimeout(volver,1200)}}
@@ -3628,9 +3682,9 @@ window.COLAB=(()=>{
 <div class="dlx-legal" style="text-align:center;font:500 12px/1.5 system-ui,-apple-system,Roboto,sans-serif;color:#7B8594;padding:18px 14px calc(18px + env(safe-area-inset-bottom,0px));clear:both">© 2026 <b>Bryan Hernández Chaves</b> · DALACELL STORE. Todos los derechos reservados. · <a href="aviso-legal.html" style="color:inherit">Aviso legal</a></div>
 <script src="seguridad.js"></script><script src="seg-comun.js"></script>
 <script>/* © Bryan Hernández Chaves. Clave del dueño para guardar clientes, cobros y préstamos, con aviso por WhatsApp y correo */
-(function(){var pasa=false;
-  function pedir(){return new Promise(function(res){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:99999;display:grid;place-items:center;padding:16px";
-    d.innerHTML='<form style="background:#fff;border-radius:18px;padding:20px;width:min(400px,100%);font:400 16px system-ui"><h3 style="margin:0 0 8px">🔑 Clave del dueño</h3><p style="margin:0 0 10px;color:#4B5563">Para guardar clientes, cobros y préstamos escriba su clave.</p><input type="password" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #DDE3EA;border-radius:12px;font-size:1rem"><p class="e" style="color:#C2361F;font-weight:700" hidden>Clave incorrecta.</p><div style="display:flex;gap:8px;margin-top:12px"><button type="button" style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:700">Cancelar</button><button style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;background:#7C3AED;color:#fff">Guardar</button></div></form>';
+(function(){var pasa=false;window.__claveDueno=function(t){return pedir(t)};
+  function pedir(txt){return new Promise(function(res){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:99999;display:grid;place-items:center;padding:16px";
+    d.innerHTML='<form style="background:#fff;border-radius:18px;padding:20px;width:min(400px,100%);font:400 16px system-ui"><h3 style="margin:0 0 8px">🔑 Clave del dueño</h3><p style="margin:0 0 10px;color:#4B5563">'+(txt||"Para guardar clientes, cobros y préstamos escriba su clave.")+'</p><input type="password" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #DDE3EA;border-radius:12px;font-size:1rem"><p class="e" style="color:#C2361F;font-weight:700" hidden>Clave incorrecta.</p><div style="display:flex;gap:8px;margin-top:12px"><button type="button" style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:700">Cancelar</button><button style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;background:#7C3AED;color:#fff">Guardar</button></div></form>';
     document.body.appendChild(d);var f=d.querySelector("form"),i=d.querySelector("input");setTimeout(function(){i.focus()},50);
     d.querySelector("button[type=button]").onclick=function(){d.remove();res(false)};
     f.onsubmit=async function(e){e.preventDefault();var h=[].map.call(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dalacell·2026·"+i.value))),function(x){return x.toString(16).padStart(2,"0")}).join("");
