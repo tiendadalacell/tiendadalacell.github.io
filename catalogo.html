@@ -457,7 +457,7 @@ document.addEventListener("selectstart",function(e){if(!ok(e.target))e.preventDe
 document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==="u"||k==="s"||k==="p"||(e.shiftKey&&(k==="i"||k==="j"||k==="c"))))e.preventDefault();if(k==="f12")e.preventDefault()});
 if(navigator.share){try{navigator.share=function(){return Promise.reject(new Error("Compartir requiere permiso del dueño"))}}catch(_){}}})()</script>
 <script src="atras.js" defer></script>
-<script src="canal.js?v=3"></script>
+<script src="canal.js?v=4"></script>
 <script src="mascota.js?v=21" defer></script>
 <script src="icono-vivo.js" defer></script>
 <div id="qModal" hidden role="dialog" aria-modal="true" aria-labelledby="qT"><div class="qb" id="qB"></div></div>
@@ -491,7 +491,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-consulta]");if(!a)return;
   if(!(window.DLX_CANAL&&DLX_CANAL.destino==="chat"&&window.DLX_CHAT&&DLX_CHAT.preguntar))return;
   var id=a.dataset.consulta,it=null;(window.CATALOGO_TODO||window.CATALOGO||[]).forEach(function(c){(c.items||[]).forEach(function(i){if(String(i.id)===String(id))it=i})});if(!it)return;
-  e.preventDefault();DLX_CHAT.preguntar("💬 Hola, ¿qué precio tiene "+it.n+"?\n[[DLX:"+JSON.stringify({t:"precio",id:it.id,n:it.n})+"]]")},true);
+  e.preventDefault();e.stopImmediatePropagation();var dm=document.getElementById("detM");if(dm&&!dm.hidden){dm.hidden=true;document.documentElement.style.overflow=""}DLX_CHAT.preguntar("💬 Hola, ¿qué precio tiene "+it.n+"?\n[[DLX:"+JSON.stringify({t:"precio",id:it.id,n:it.n})+"]]")},true);
 </script>
 <div id="vidM" hidden><button type="button" aria-label="Cerrar">✕</button><video controls playsinline preload="metadata"></video></div>
 <script>(function(){var M=document.getElementById("vidM"),V=M.querySelector("video");function cerrar(){V.pause();V.removeAttribute("src");V.load();M.hidden=true}

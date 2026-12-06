@@ -16,7 +16,7 @@
   function rotular(){ if (C.destino !== "chat") return; [].forEach.call(document.querySelectorAll('a[href*="wa.me/"]'), function(a){ if (a.dataset.waDirecto || !esTienda(a) || a.dataset.rot) return; a.dataset.rot = "1";
       var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), t; while ((t = w.nextNode())) t.nodeValue = a.classList.contains("wa-float") ? t.nodeValue.replace(/WhatsApp/g, "Chat con la tienda") : t.nodeValue.replace(/WhatsApp/g, "el chat"); }); }
   document.addEventListener("click", function(e){
-    var a = e.target.closest && e.target.closest('a[href*="wa.me/"]'); if (!a || a.dataset.waDirecto || C.destino !== "chat" || !esTienda(a)) return;
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/"]'); if (!a || a.dataset.waDirecto || a.hasAttribute("data-consulta") || C.destino !== "chat" || !esTienda(a)) return;
     /* Botón verde flotante: abre directo el chat con la tienda (una persona contesta) */
     if (a.classList.contains("wa-float") && window.DLX_CHAT && DLX_CHAT.abrirTienda) { e.preventDefault(); e.stopPropagation(); DLX_CHAT.abrirTienda(); return; }
     var q = /[?&]text=([^&]*)/.exec(a.getAttribute("href") || ""), txt = q ? decodeURIComponent(q[1].replace(/\+/g, " ")) : "Hola DALACELL STORE 👋";
