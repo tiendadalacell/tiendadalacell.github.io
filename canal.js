@@ -14,9 +14,11 @@
   /* Con "Chat" escogido, TODOS los botones de WhatsApp de la tienda abren el chat de la tienda */
   function esTienda(a){ var m = /wa\.me\/(\d+)/.exec(a.getAttribute("href") || ""); if (!m) return false; var n = m[1].slice(-8); return n === String(C.whatsapp || "50670477013").slice(-8) || n === "70477013"; }
   function rotular(){ if (C.destino !== "chat") return; [].forEach.call(document.querySelectorAll('a[href*="wa.me/"]'), function(a){ if (a.dataset.waDirecto || !esTienda(a) || a.dataset.rot) return; a.dataset.rot = "1";
-      var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), t; while ((t = w.nextNode())) t.nodeValue = t.nodeValue.replace(/WhatsApp/g, "el chat"); }); }
+      var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), t; while ((t = w.nextNode())) t.nodeValue = a.classList.contains("wa-float") ? t.nodeValue.replace(/WhatsApp/g, "Chat con la tienda") : t.nodeValue.replace(/WhatsApp/g, "el chat"); }); }
   document.addEventListener("click", function(e){
     var a = e.target.closest && e.target.closest('a[href*="wa.me/"]'); if (!a || a.dataset.waDirecto || C.destino !== "chat" || !esTienda(a)) return;
+    /* Botón verde flotante: abre directo el chat con la tienda (una persona contesta) */
+    if (a.classList.contains("wa-float") && window.DLX_CHAT && DLX_CHAT.abrirTienda) { e.preventDefault(); e.stopPropagation(); DLX_CHAT.abrirTienda(); return; }
     var q = /[?&]text=([^&]*)/.exec(a.getAttribute("href") || ""), txt = q ? decodeURIComponent(q[1].replace(/\+/g, " ")) : "Hola DALACELL STORE 👋";
     if (window.DLX_CHAT && DLX_CHAT.preguntar) { e.preventDefault(); e.stopPropagation(); DLX_CHAT.preguntar(txt); }
   }, true);

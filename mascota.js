@@ -98,7 +98,7 @@
     '<div class="hb"></div><div class="hc a"></div><div class="hc b"></div>' +
     '<div class="br a"></div><div class="br b"></div><div class="pi a"></div><div class="pi b"></div>' +
     '<div class="cp"><div class="is"></div><div class="ey a"></div><div class="ey b"></div><div class="ck a"></div><div class="ck b"></div><div class="mo"></div><div class="lb">DALACELL STORE</div></div>' +
-    '</div><div class="ch" role="dialog" aria-label="Asistente DALACELL STORE"><div class="chh"><span>🤖</span><div>Asistente DALACELL STORE<small class="su">Respondo al instante</small></div><button type="button" class="chvb">👩‍💼 Tienda</button><button type="button" class="chx" aria-label="Cerrar chat">✕</button></div><div class="chm"></div><div class="chv" hidden></div><div class="chq"></div><form class="chf" autocomplete="off"><input type="text" placeholder="¿En qué le ayudo? Escríbalo aquí…" aria-label="Busque un producto o categoría"><button aria-label="Enviar">➤</button></form></div><div class="gb" role="status"><button type="button" class="x" aria-label="Cerrar">✕</button><div class="tx"></div><div class="ac"></div></div>';
+    '</div><div class="ch" role="dialog" aria-label="Asistente DALACELL STORE"><div class="chh"><span>🤖</span><div><span class="tt">Guía de ayuda</span><small class="su">Respondo al instante</small></div><button type="button" class="chvb">💬 Chat tienda</button><button type="button" class="chx" aria-label="Cerrar chat">✕</button></div><div class="chm"></div><div class="chv" hidden></div><div class="chq"></div><form class="chf" autocomplete="off"><input type="text" placeholder="¿En qué le ayudo? Escríbalo aquí…" aria-label="Busque un producto o categoría"><button aria-label="Enviar">➤</button></form></div><div class="gb" role="status"><button type="button" class="x" aria-label="Cerrar">✕</button><div class="tx"></div><div class="ac"></div></div>';
 
   var gb, tx, ac, cuerpo, tDice = 0, tBaila = 0;
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -302,8 +302,9 @@
   function modoVivo(on){
     VIVO = on; m.classList.toggle("vivo", on);
     m.querySelector(".chh .su").textContent = on ? "Le responde una persona de la tienda" : "Respondo al instante";
+    m.querySelector(".chh .tt").textContent = on ? "💬 Chat con la tienda" : "Guía de ayuda";
     m.querySelector(".chv").hidden = !on; chm.hidden = on; m.querySelector(".chq").hidden = on;
-    m.querySelector(".chvb").textContent = on ? "🤖 Asistente" : "👩‍💼 Tienda";
+    m.querySelector(".chvb").textContent = on ? "🤖 Guía" : "💬 Chat tienda";
     chInp.placeholder = on ? (vNombre ? "Escriba su mensaje a la tienda…" : "Primero, ¿cuál es su nombre?") : "¿En qué le ayudo? Escríbalo aquí…";
     if (on) {
       vNuevos = 0; vMarcarVisto(); marcarBadge();
@@ -342,6 +343,13 @@
       if (!vNombre && nombre) { vNombre = String(nombre).slice(0, 60); try { localStorage.setItem("dlx-chat-nombre", vNombre); } catch (_) {} }
       if (!vConv) { vConv = nuevoConv(); try { localStorage.setItem("dlx-chat-conv", vConv); } catch (_) {} }
       return cargarSupa().then(function(){ return rpc("chat_enviar", { p_conv: vConv, p_nombre: vNombre || "Cliente", p_texto: String(txt).slice(0, 1000) }); });
+    },
+    /* Chat con la tienda (botón verde): aunque hayan cerrado el muñeco, se vuelve a mostrar con el chat abierto */
+    abrirTienda: function(){
+      try { vConv = vConv || localStorage.getItem("dlx-chat-conv") || ""; vNombre = vNombre || localStorage.getItem("dlx-chat-nombre") || ""; } catch (_) {}
+      if (!vNombre && cliCuenta()) vNombre = cliCuenta();
+      if (OFF || m.style.display === "none") { OFF = false; m.style.display = ""; m.classList.add("ver"); }
+      abrirChat(); if (!VIVO) modoVivo(true); else vLeer();
     },
     abrir: function(){ try { vConv = vConv || localStorage.getItem("dlx-chat-conv") || ""; vNombre = vNombre || localStorage.getItem("dlx-chat-nombre") || ""; } catch (_) {} abrirChat(); if (!VIVO) modoVivo(true); else { vLeer(); } }
   };
