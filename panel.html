@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="panel.html",V="59";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="panel.html",V="60";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Panel · DALACELL STORE</title>
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><meta name="theme-color" content="#3B0F8C"><link rel="manifest" href="manifest.webmanifest">
@@ -157,7 +157,7 @@ function ver(){if(document.getElementById("dlxSplash"))return;var d=document.cre
 window.__dlxVer=ver;
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||a.target==="_blank"||a.hasAttribute("download"))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;if(!/\.html?$|\/$/.test(u.pathname))return;ver()});
 addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElementById("dlxSplash");if(n)n.remove()}})})()</script>
-<script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script><script src="tienda-borrador.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script><script src="supabase-config.js?v='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script><script src="tienda-borrador.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script><script src="tienda-config.js?v='+Date.now()+'"><\/script><script src="supabase-config.js?v='+Date.now()+'"><\/script>')</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <div class="gate"><form class="gbox" id="gF">
@@ -181,10 +181,67 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     <a class="tile" href="admin.html#inventario"><i>🗃️</i><div><b>Inventario</b><small>Existencias, agregar y eliminar</small></div></a>
     <a class="tile" href="admin.html#productos"><i>🚀</i><div><b>Publicar en la tienda</b><small>Lo guardado no se ve hasta publicar</small></div><span class="bd" id="bdPub" hidden>Pendiente</span></a>
     <a class="tile" href="admin.html#productos"><i>🏪</i><div><b>Datos de la tienda</b><small>Nombre, WhatsApp y envíos</small></div></a>
-    <a class="tile" href="admin.html#config"><i>⚙️</i><div><b>Configuración de la tienda</b><small>Fotos que pasan en la portada</small></div></a>
+    <a class="tile" href="#config"><i>⚙️</i><div><b>Configuración de la tienda</b><small>Fotos que pasan en la portada</small></div></a>
     <a class="tile" href="catalogo.html?borrador=1" target="_blank" rel="noopener"><i>👁️</i><div><b>Ver borrador (sin publicar)</b><small>Las fotos nuevas antes de publicarlas</small></div></a>
     <a class="tile" href="prueba-cliente.html" target="_blank" rel="noopener"><i>🧪</i><div><b>Probar como cliente</b><small>Ver la tienda y el chat como un cliente</small></div></a>
     <a class="tile" href="catalogo.html" target="_blank" rel="noopener"><i>🖼️</i><div><b>Ver catálogo</b><small>Como lo ven sus clientes</small></div></a>
+  </div>
+
+  <h2 id="config" style="scroll-margin-top:16px">⚙️ Configuración de la tienda</h2>
+  <div class="card cfgc">
+    <style>
+    .cfgc{display:grid;gap:14px}
+    .cfgc .cfmodo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .cfgc .cfmodo label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--l);border-radius:14px;padding:14px;cursor:pointer;font-weight:400}
+    .cfgc .cfmodo label:has(input:checked){border-color:var(--a);box-shadow:0 0 0 3px #7c3aed33}
+    .cfgc .cfmodo input{margin-top:4px;accent-color:var(--a);width:18px;height:18px}
+    .cfgc .cfmodo small{display:block;color:var(--m);margin-top:3px}
+    .cfgc .cfcats{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .cfgc .cfcats button,.cfgc .cfbtn{border:1px solid var(--l);background:var(--s);color:var(--i);border-radius:999px;padding:7px 13px;font:inherit;font-size:.9rem;cursor:pointer}
+    .cfgc .cfcats button[aria-pressed="true"]{background:var(--a);border-color:var(--a);color:#fff}
+    .cfgc .cfsel{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;min-height:110px;align-items:flex-start}
+    .cfgc .cfsel .vac{color:var(--m);align-self:center}
+    .cfgc .cfit{position:relative;flex:0 0 100px;border:2px solid var(--a);border-radius:12px;overflow:hidden;background:var(--bg)}
+    .cfgc .cfit img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+    .cfgc .cfit b{position:absolute;left:5px;top:5px;background:var(--a);color:#fff;border-radius:999px;font-size:.75rem;min-width:22px;height:22px;display:grid;place-items:center}
+    .cfgc .cfit .bt{display:flex}.cfgc .cfit .bt button{flex:1;border:0;background:var(--s);color:var(--i);padding:6px 0;cursor:pointer}
+    .cfgc .cfbus{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+    .cfgc input[type=search],.cfgc select,.cfgc input[type=number]{border:1px solid var(--l);border-radius:10px;padding:9px 11px;font:inherit;background:var(--s);color:var(--i)}
+    .cfgc input[type=search]{flex:1;min-width:180px}.cfgc input[type=number]{width:80px}
+    .cfgc .cfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;max-height:60vh;overflow:auto;padding:2px}
+    .cfgc .cfp{position:relative;border:2px solid var(--l);border-radius:12px;overflow:hidden;background:var(--s);cursor:pointer;text-align:left;padding:0;font:inherit;color:var(--i)}
+    .cfgc .cfp img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--bg)}
+    .cfgc .cfp small{display:block;padding:5px 7px;font-size:.76rem;line-height:1.25;height:2.9em;overflow:hidden}
+    .cfgc .cfp.on{border-color:var(--a)}
+    .cfgc .cfp.on::after{content:"✓";position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font-weight:700}
+    .cfgc .cfopc{display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--l)}
+    .cfgc .cfopc label{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-weight:400}
+    .cfgc .cfopc input[type=checkbox]{width:19px;height:19px;accent-color:var(--a)}
+    .cfgc .cfbot{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .cfgc [hidden]{display:none!important}
+    @media (max-width:640px){.cfgc .cfmodo{grid-template-columns:1fr}}
+    </style>
+    <div><b>🖼️ Fotos de la portada</b><br><small>Las fotos que pasan arriba, en el cuadro grande de la página principal de la tienda.</small></div>
+    <div class="cfmodo">
+      <label><input type="radio" name="cfModo" value="auto"><span><b>🎲 Automático</b><small>Pasan fotos de los productos que tenemos, al azar y mezcladas por categoría. Cambian cada vez que alguien entra.</small></span></label>
+      <label><input type="radio" name="cfModo" value="elegidas"><span><b>✋ Yo las escojo</b><small>Solo pasan las fotos que usted elija, en el orden que usted quiera.</small></span></label>
+    </div>
+    <div id="cfAuto"><b>¿De cuáles categorías?</b> <small style="color:var(--m)">Si no marca ninguna, salen de todas.</small><div class="cfcats" id="cfCats"></div>
+      <div class="cfopc" style="border:0;padding-top:12px"><label>Cuántas fotos pasan: <input type="number" id="cfCant" min="1" max="30" inputmode="numeric"></label></div></div>
+    <div id="cfEleg" hidden>
+      <b>Fotos escogidas (<span id="cfN">0</span>)</b> <small style="color:var(--m)">◀ ▶ cambian el orden · ✕ quita</small>
+      <div class="cfsel" id="cfSel"></div>
+      <b>Toque los productos para agregarlos o quitarlos</b>
+      <div class="cfbus"><input type="search" id="cfQ" placeholder="🔎 Buscar producto…"><select id="cfCat"></select></div>
+      <div class="cfgrid" id="cfGrid"></div>
+      <p style="text-align:center;margin:10px 0 0"><button type="button" class="cfbtn" id="cfMas">Ver más productos</button></p>
+    </div>
+    <div class="cfopc">
+      <label><input type="checkbox" id="cfPrecio"> Mostrar el precio en la foto</label>
+      <label><input type="checkbox" id="cfOrig"> Incluir también la imagen de los celulares y los avisos de la tienda (envío gratis, abonos)</label>
+      <label>Cambiar de foto cada <input type="number" id="cfCada" min="3" max="30" inputmode="numeric"> segundos</label>
+    </div>
+    <div class="cfbot"><button type="button" class="hb" id="cfGuardar" style="background:#7c3aed;color:#fff;border-color:#7c3aed">💾 Guardar y publicar</button><button type="button" class="cfbtn" id="cfVer">👁️ Ver cómo queda</button><small id="cfEst"></small></div>
   </div>
 
   <h2>👥 Clientes y cobros</h2>
@@ -373,6 +430,67 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
    if(!w.ok)throw w.status;m.textContent="✅ Guardado. En 1 o 2 minutos se aplica en la tienda."}
   catch(e){m.textContent=e===401?"El permiso de GitHub se venció. Conéctelo de nuevo en Clientes y saldos → 💾 Guardar.":"No se pudo guardar ("+e+"). Revise el internet e intente de nuevo."}
   this.disabled=false}})();
+</script>
+<script>/* ⚙️ Configuración de la tienda: fotos de la portada (solo el dueño, con su clave) */
+(function(){var $=function(i){return document.getElementById(i)};if(!$("cfGrid"))return;
+ var F="tienda-config.js",U="https://api.github.com/repos/tiendadalacell/tiendadalacell.github.io/contents/"+F,
+  tok=function(){try{return localStorage.getItem("dalacell-gh-token")||""}catch(_){return""}},
+  H=function(t){return{Authorization:"Bearer "+t,"X-GitHub-Api-Version":"2022-11-28",Accept:"application/vnd.github+json"}},
+  esc=function(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})},
+  nrm=function(x){return String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()};
+ var P=Object.assign({modo:"auto",cats:[],cant:10,ids:[],precio:true,original:true,cada:6},(window.TIENDA_CFG&&TIENDA_CFG.portada)||{});P.cats=(P.cats||[]).slice();P.ids=(P.ids||[]).slice();
+ var lim=60,sucio=false;
+ function todos(){var L=[];(window.CATALOGO||[]).forEach(function(c){(c.items||[]).forEach(function(i){if(i.img&&String(i.n||"").trim())L.push({id:i.id,n:i.n,img:i.img,cat:c.cat})})});return L}
+ function marca(){sucio=true;$("cfEst").textContent="● Cambios sin publicar"}
+ function pinta(){var L=todos(),M={},cats=[];L.forEach(function(x){M[x.id]=x;if(cats.indexOf(x.cat)<0)cats.push(x.cat)});
+  [].forEach.call(document.querySelectorAll('input[name="cfModo"]'),function(r){r.checked=r.value===P.modo});
+  $("cfAuto").hidden=P.modo!=="auto";$("cfEleg").hidden=P.modo!=="elegidas";
+  $("cfCats").innerHTML=cats.map(function(c){return'<button type="button" data-cfc="'+esc(c)+'" aria-pressed="'+(P.cats.indexOf(c)>=0)+'">'+esc(c)+' <small>'+L.filter(function(x){return x.cat===c}).length+'</small></button>'}).join("");
+  $("cfCant").value=P.cant;$("cfPrecio").checked=P.precio!==false;$("cfOrig").checked=P.original!==false;$("cfCada").value=P.cada;
+  P.ids=P.ids.filter(function(id){return M[id]});$("cfN").textContent=P.ids.length;
+  $("cfSel").innerHTML=P.ids.length?P.ids.map(function(id,k){var x=M[id];return'<div class="cfit" title="'+esc(x.n)+'"><b>'+(k+1)+'</b><img src="'+esc(x.img)+'" alt="" loading="lazy"><div class="bt"><button type="button" data-cfm="'+k+'|-1" aria-label="Antes">◀</button><button type="button" data-cfx="'+k+'" aria-label="Quitar">✕</button><button type="button" data-cfm="'+k+'|1" aria-label="Después">▶</button></div></div>'}).join(""):'<span class="vac">Todavía no ha escogido fotos. Tóquelas abajo.</span>';
+  var sc=$("cfCat"),cv=sc.value;sc.innerHTML='<option value="">Todas las categorías</option>'+cats.map(function(c){return"<option>"+esc(c)+"</option>"}).join("");sc.value=cats.indexOf(cv)>=0?cv:"";
+  if(P.modo==="elegidas")grid()}
+ function grid(){var q=nrm($("cfQ").value).trim(),c=$("cfCat").value,L=todos().filter(function(x){return(!c||x.cat===c)&&(!q||nrm(x.n+" "+x.cat).indexOf(q)>=0)});
+  $("cfGrid").innerHTML=L.slice(0,lim).map(function(x){return'<button type="button" class="cfp'+(P.ids.indexOf(x.id)>=0?" on":"")+'" data-cfp="'+esc(x.id)+'" title="'+esc(x.n)+'"><img src="'+esc(x.img)+'" alt="" loading="lazy"><small>'+esc(x.n)+'</small></button>'}).join("")||'<p style="color:var(--m)">No encontré productos con eso.</p>';
+  $("cfMas").hidden=L.length<=lim;$("cfMas").textContent="Ver más productos ("+(L.length-lim)+" más)"}
+ var box=document.querySelector(".cfgc");
+ box.addEventListener("change",function(e){var t=e.target;
+  if(t.name==="cfModo"){P.modo=t.value;marca();pinta();return}
+  if(t.id==="cfPrecio"){P.precio=t.checked;marca()}if(t.id==="cfOrig"){P.original=t.checked;marca()}
+  if(t.id==="cfCant"){P.cant=Math.min(30,Math.max(1,Math.round(+t.value)||10));t.value=P.cant;marca()}
+  if(t.id==="cfCada"){P.cada=Math.min(30,Math.max(3,Math.round(+t.value)||6));t.value=P.cada;marca()}
+  if(t.id==="cfCat"){lim=60;grid()}});
+ $("cfQ").addEventListener("input",function(){lim=60;grid()});$("cfMas").onclick=function(){lim+=60;grid()};
+ box.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
+  if(d.cfc!=null){var i=P.cats.indexOf(d.cfc);if(i>=0)P.cats.splice(i,1);else P.cats.push(d.cfc);b.setAttribute("aria-pressed",i<0);marca();return}
+  if(d.cfp!=null){var j=P.ids.indexOf(d.cfp);if(j>=0)P.ids.splice(j,1);else{if(P.ids.length>=30){alert("Máximo 30 fotos");return}P.ids.push(d.cfp)}marca();var y=$("cfGrid").scrollTop;pinta();$("cfGrid").scrollTop=y;return}
+  if(d.cfx!=null){P.ids.splice(+d.cfx,1);marca();pinta();return}
+  if(d.cfm!=null){var a=d.cfm.split("|").map(Number),k=a[0],n=k+a[1];if(n<0||n>=P.ids.length)return;var t=P.ids[k];P.ids[k]=P.ids[n];P.ids[n]=t;marca();pinta()}});
+ $("cfVer").onclick=function(){if(P.modo==="elegidas"&&!P.ids.length){alert("Escoja al menos una foto");return}try{localStorage.setItem("dalacell-portada-vista",JSON.stringify(P))}catch(_){}window.open("index.html?vistaPortada=1","_blank")};
+ function pedirClave(){return new Promise(function(res){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:99999;display:grid;place-items:center;padding:16px";
+  d.innerHTML='<form style="background:#fff;color:#141A24;border-radius:18px;padding:20px;width:min(400px,100%);font:400 16px system-ui"><h3 style="margin:0 0 8px">🔑 Clave del dueño</h3><p style="margin:0 0 10px;color:#4B5563">Para publicar la portada escriba su clave.</p><input type="password" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #DDE3EA;border-radius:12px;font-size:1rem"><p class="e" style="color:#C2361F;font-weight:700" hidden>Clave incorrecta.</p><div style="display:flex;gap:8px;margin-top:12px"><button type="button" style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:700">Cancelar</button><button style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:700;background:#7C3AED;color:#fff">Aceptar</button></div></form>';
+  document.body.appendChild(d);var f=d.querySelector("form"),i=d.querySelector("input");setTimeout(function(){i.focus()},50);
+  d.querySelector("button[type=button]").onclick=function(){d.remove();res(false)};
+  f.onsubmit=async function(e){e.preventDefault();var h=[].map.call(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dalacell·2026·"+i.value))),function(x){return x.toString(16).padStart(2,"0")}).join("");
+   var oks=[(window.CLIENTES&&CLIENTES.clave),(window.TIENDA&&TIENDA.claveAdmin),"5fb146a27e808f6fdc6c6d9d5cf36af381782740508dfef603bfc910565cc527"].filter(Boolean);
+   try{var dr=JSON.parse(localStorage.getItem("dalacell-clientes-borrador")||"null");if(dr&&dr.clave)oks.push(dr.clave)}catch(_){}
+   if(oks.indexOf(h)>=0){d.remove();res(true)}else{i.value="";d.querySelector(".e").hidden=false}}})}
+ $("cfGuardar").onclick=async function(){var m=$("cfEst"),t=tok();
+  if(P.modo==="elegidas"&&!P.ids.length){m.textContent="Escoja al menos una foto o use Automático.";return}
+  if(!t){m.textContent="Primero conecte GitHub (🔑 Conectar la tienda en Productos). Mientras tanto puede usar 👁️ Ver cómo queda.";return}
+  if(!(await pedirClave()))return;var b=this;b.disabled=true;m.textContent="Publicando…";
+  try{var cfg=Object.assign({},window.TIENDA_CFG||{},{portada:P,act:new Date().toISOString()});
+   var txt="// © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados.\n// Configuración de la tienda (se cambia en el Panel → ⚙️ Configuración de la tienda)\nwindow.TIENDA_CFG = "+JSON.stringify(cfg,null,1)+";\n";
+   var r=await fetch(U+"?ref=main&_="+Date.now(),{headers:H(t),cache:"no-store"}),sha=r.ok?(await r.json()).sha:undefined;
+   var bytes=new TextEncoder().encode(txt),bin="";bytes.forEach(function(x){bin+=String.fromCharCode(x)});
+   var w=await fetch(U,{method:"PUT",headers:Object.assign(H(t),{"Content-Type":"application/json"}),body:JSON.stringify({message:"Configuración: fotos de la portada",content:btoa(bin),branch:"main",sha:sha})});
+   if(!w.ok)throw w.status;window.TIENDA_CFG=cfg;sucio=false;m.textContent="✅ Publicado. En 1 o 2 minutos se ve en la tienda.";
+   try{window.SEGU&&SEGU.avisar("🖼️ Bryan (dueño) cambió las fotos de la portada.","🖼️ DALACELL STORE: portada cambiada")}catch(_){}}
+  catch(e){m.textContent=e===401?"El permiso de GitHub se venció. Conéctelo de nuevo en Productos → 🔑 Conectar la tienda.":"No se pudo publicar ("+e+"). Revise el internet e intente de nuevo."}
+  b.disabled=false};
+ addEventListener("beforeunload",function(e){if(sucio){e.preventDefault();e.returnValue=""}});
+ pinta()})();
 </script>
 <script src="cli-avisos.js?v=4" defer></script>
 </body>
