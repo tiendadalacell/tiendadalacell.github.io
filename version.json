@@ -1,14 +1,14 @@
 {
- "v": "2026-12-06T04:41:33.848Z",
- "notas": "Confirmación de pedido y Mis pedidos",
+ "v": "2026-12-06T04:45:30.107Z",
+ "notas": "Chats entre mensajeros y colaboradores",
  "paginas": {
   "acceder.html": "46",
-  "admin-clientes.html": "120",
+  "admin-clientes.html": "121",
   "admin.html": "61",
   "app.html": "51",
   "aprobar.html": "19",
   "catalogo.html": "54",
-  "colaborador.html": "35",
+  "colaborador.html": "36",
   "cuenta.html": "28",
   "entrar.html": "38",
   "index.html": "53",

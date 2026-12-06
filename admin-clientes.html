@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="120";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="121";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2997,10 +2997,15 @@ async function chQuitarLlave(c,mid){const p=coLista().find(x=>x.id===mid);if(!p)
   await COLAB.cambiar(p.id,await coKey(p),coTok(),d=>{d.items=d.items.filter(i=>i.id!=="ck-"+c.id)},`Chat ${c.n} sin ${p.n}`)}
 /* 💬 Cada colaborador y mensajero tiene su chat directo con la tienda (se crea solo) */
 let chDirOk=false;async function chDirectos(){if(chDirOk||!DB||!coTok())return;chDirOk=true;let n=0;
+  /* Chats en pareja: cada mensajero con cada colaborador (los colaboradores entre ellos no) */
+  const men=coLista().filter(x=>x.men),col=coLista().filter(x=>!x.men);
+  for(const a of men)for(const b of col){const par=[a.id,b.id].sort().join("|");if(chats().some(c=>c.par===par))continue;
+    try{const id=COLAB.nid(),k=COLAB.b64(COLAB.rnd(32)),c={id,n:`${a.n} y ${b.n}`,k,m:[a.id,b.id],par,f:new Date().toISOString()};
+      await chGuardarConv(c,null,`Chat ${c.n}`);await chDarLlave(c,a.id);await chDarLlave(c,b.id);chats().push(c);n++}catch(_){}}
   for(const p of coLista()){if(chats().some(c=>c.dir===p.id))continue;
     try{const id=COLAB.nid(),k=COLAB.b64(COLAB.rnd(32)),c={id,n:p.n,k,m:[p.id],dir:p.id,f:new Date().toISOString()};
       await chGuardarConv(c,null,`Chat directo con ${p.n}`);await chDarLlave(c,p.id);chats().push(c);n++}catch(_){}}
-  if(n){saveDraft();try{await guardarNube(true)}catch(_){}toast(`💬 ${n} chat${n===1?"":"s"} directo${n===1?"":"s"} con colaboradores y mensajeros listo${n===1?"":"s"}`)}}
+  if(n){saveDraft();try{await guardarNube(true)}catch(_){}toast(`💬 ${n} chat${n===1?"":"s"} nuevo${n===1?"":"s"} (tienda, mensajeros y colaboradores) listo${n===1?"":"s"}`)}}
 (function esperaDir(k){let ok=false;try{ok=!!(DB&&DB.clientes&&coTok()&&coLista().length)}catch(_){}if(ok){setTimeout(()=>chDirectos().catch(()=>{}),2500);return}if((k||0)<240)setTimeout(()=>esperaDir((k||0)+1),1000)})();
 async function chGuardarConv(c,fn,msg){const d=await COLAB.cambiar("chat-"+c.id,await chKey(c),coTok(),x=>{x.n=c.n;x.m=c.m;x.msgs=x.msgs||[];fn&&fn(x)},msg);chData.set(c.id,{msgs:d.msgs||[],m:d.m||c.m});return d}
 function chAbrir(id){$("chM").hidden=false;document.body.style.overflow="hidden";chAbierto=id||chAbierto;chPintar();if(coTok())chCargarTodos()}
