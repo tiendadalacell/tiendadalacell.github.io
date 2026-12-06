@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 5/12/2026, 6:46:11 p. m.
+// Archivo generado por admin.html — 5/12/2026, 6:48:22 p. m.
 window.TIENDA = {
  "nombre": "DALACELL",
  "whatsapp": "50670477013",
@@ -6326,149 +6326,6 @@ window.CATALOGO = [
     "img": "fotos/cd30a46cdb8cfc37.jpg"
    },
    {
-    "id": "pmxcdebb9a38c27",
-    "n": "Sandalias promo 1",
-    "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/f8a112eced21f0fe.jpg"
-   },
-   {
-    "id": "pmxcdebe88e5c1e",
-    "n": "Sandalias promo 2",
-    "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/92d6241f9b6e83e6.jpg"
-   },
-   {
-    "id": "pmxcdec15bcbd4b",
-    "n": "Sandalias promo 3",
-    "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/f76462669f2756ba.jpg"
-   },
-   {
-    "id": "pmxcdec4274bbb7",
-    "n": "Sandalias promo 4",
-    "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/18b2f80f81cc03aa.jpg"
-   },
-   {
-    "id": "pmxcdec7015a67d",
-    "n": "Sandalias promo 5",
-    "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/32a818375d51a83a.jpg"
-   },
-   {
-    "id": "pmxcdec9c249e3e",
-    "n": "Sandalias promo 6",
-    "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/edaee3b656bd086d.jpg"
-   },
-   {
-    "id": "pmxcdeccae0d89d",
-    "n": "Tacos de fútbol promo 1",
-    "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/be65dc434acf42b0.jpg"
-   },
-   {
-    "id": "pmxcdecfb80e7d0",
-    "n": "Tacos de fútbol promo 2",
-    "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/59e889f1a3d7dfd4.jpg"
-   },
-   {
-    "id": "pmxcded2d1b3e4f",
-    "n": "Tacos de fútbol promo 3",
-    "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/99392fcae9ba553f.jpg"
-   },
-   {
-    "id": "pmxcded6cc9feba",
-    "n": "Tacos de fútbol promo 4",
-    "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/346428b915e4244e.jpg"
-   },
-   {
-    "id": "pmxcdeddb193baf",
-    "n": "Tacos de fútbol promo 5",
-    "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/72519715a221baed.jpg"
-   },
-   {
-    "id": "pmxcdee2f3618c3",
-    "n": "Tacos de fútbol promo 6",
-    "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/f7edf64475bf590d.jpg"
-   },
-   {
-    "id": "pmxcdee812fd291",
-    "n": "Tacos de fútbol promo 7",
-    "d": "Promoción. Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/6204970446ae0aef.jpg"
-   },
-   {
     "id": "pmxcdeea785674f",
     "n": "Tenis Adidas 1",
     "d": "Tallas en la foto.",
@@ -8734,16 +8591,6 @@ window.CATALOGO = [
   "cat": "Ropa",
   "items": [
    {
-    "id": "pmx6ydjsw06f",
-    "n": "Medias",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip"
-   },
-   {
     "id": "pmx6ydjswxnr",
     "n": "Boxer",
     "d": "",
@@ -8811,50 +8658,6 @@ window.CATALOGO = [
     "t": [],
     "ic": "chip",
     "img": "fotos/9f8a80765a1fef62.jpg"
-   },
-   {
-    "id": "pmxcdacec33f434",
-    "n": "Medias Nike 1",
-    "d": "Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/2e6870204dcf6fee.jpg"
-   },
-   {
-    "id": "pmxcdad6f298d17",
-    "n": "Medias Nike 2",
-    "d": "Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/7abdd7e32a0add7d.jpg"
-   },
-   {
-    "id": "pmxcdae329e926b",
-    "n": "Medias Nike 3",
-    "d": "Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/38c8afedcd7d23dd.jpg"
-   },
-   {
-    "id": "pmxcdae8a9ec665",
-    "n": "Medias Nike 4",
-    "d": "Tallas en la foto.",
-    "p": 30000,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/86003c0772490bbf.jpg"
    }
   ]
  },
@@ -11680,8 +11483,220 @@ window.CATALOGO = [
     "img": "fotos/325ac939efb301d7.jpg"
    }
   ]
+ },
+ {
+  "cat": "Medias",
+  "items": [
+   {
+    "id": "pmx6ydjsw06f",
+    "n": "Medias",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxcdacec33f434",
+    "n": "Medias Nike 1",
+    "d": "Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2e6870204dcf6fee.jpg"
+   },
+   {
+    "id": "pmxcdad6f298d17",
+    "n": "Medias Nike 2",
+    "d": "Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7abdd7e32a0add7d.jpg"
+   },
+   {
+    "id": "pmxcdae329e926b",
+    "n": "Medias Nike 3",
+    "d": "Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/38c8afedcd7d23dd.jpg"
+   },
+   {
+    "id": "pmxcdae8a9ec665",
+    "n": "Medias Nike 4",
+    "d": "Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/86003c0772490bbf.jpg"
+   }
+  ]
+ },
+ {
+  "cat": "Sandalias",
+  "items": [
+   {
+    "id": "pmxcdebb9a38c27",
+    "n": "Sandalias promo 1",
+    "d": "Promoción. Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f8a112eced21f0fe.jpg"
+   },
+   {
+    "id": "pmxcdebe88e5c1e",
+    "n": "Sandalias promo 2",
+    "d": "Promoción. Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/92d6241f9b6e83e6.jpg"
+   },
+   {
+    "id": "pmxcdec15bcbd4b",
+    "n": "Sandalias promo 3",
+    "d": "Promoción. Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f76462669f2756ba.jpg"
+   },
+   {
+    "id": "pmxcdec4274bbb7",
+    "n": "Sandalias promo 4",
+    "d": "Promoción. Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/18b2f80f81cc03aa.jpg"
+   },
+   {
+    "id": "pmxcdec7015a67d",
+    "n": "Sandalias promo 5",
+    "d": "Promoción. Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/32a818375d51a83a.jpg"
+   },
+   {
+    "id": "pmxcdec9c249e3e",
+    "n": "Sandalias promo 6",
+    "d": "Promoción. Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/edaee3b656bd086d.jpg"
+   }
+  ]
+ },
+ {
+  "cat": "Tacos de fútbol",
+  "items": [
+   {
+    "id": "pmxcdeccae0d89d",
+    "n": "Tacos de fútbol promo 1",
+    "d": "Promoción. Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/be65dc434acf42b0.jpg"
+   },
+   {
+    "id": "pmxcdecfb80e7d0",
+    "n": "Tacos de fútbol promo 2",
+    "d": "Promoción. Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/59e889f1a3d7dfd4.jpg"
+   },
+   {
+    "id": "pmxcded2d1b3e4f",
+    "n": "Tacos de fútbol promo 3",
+    "d": "Promoción. Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/99392fcae9ba553f.jpg"
+   },
+   {
+    "id": "pmxcded6cc9feba",
+    "n": "Tacos de fútbol promo 4",
+    "d": "Promoción. Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/346428b915e4244e.jpg"
+   },
+   {
+    "id": "pmxcdeddb193baf",
+    "n": "Tacos de fútbol promo 5",
+    "d": "Promoción. Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/72519715a221baed.jpg"
+   },
+   {
+    "id": "pmxcdee2f3618c3",
+    "n": "Tacos de fútbol promo 6",
+    "d": "Promoción. Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f7edf64475bf590d.jpg"
+   },
+   {
+    "id": "pmxcdee812fd291",
+    "n": "Tacos de fútbol promo 7",
+    "d": "Promoción. Tallas en la foto.",
+    "p": 30000,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6204970446ae0aef.jpg"
+   }
+  ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-06T00:46:11.872Z";
+window.PRODUCTOS_ACT = "2026-12-06T00:48:22.823Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
