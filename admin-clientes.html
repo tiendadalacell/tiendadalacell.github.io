@@ -3473,7 +3473,7 @@ $("rescB").onclick=async()=>{const a=prompt("Para crear su código de rescate, e
   const kek=await importAes(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(sal),iterations:200000,hash:"SHA-256"},base,256)));
   DB.rescR=b64(R);DB.resc={s:sal,w1:await aesEnc(kek,{r:b64(R)}),w2:await aesEnc(await importAes(R),{p:a})};
   await saveDraft();try{await guardarNube(true)}catch(_){}
-  const tel=(prompt("¿A qué WhatsApp le mando el código? (su número)",String(WA||"").replace(/^506/,""))||"").replace(/\D/g,"");
+  const tel=(prompt("¿A qué WhatsApp le mando el código? (su número)",String((window.SEG&&SEG.wa)||"50670989264").replace(/^506/,""))||"").replace(/\D/g,"");
   const msg=`🔐 Código de rescate de administrador DALACELL STORE:\n\n${code}\n\nSi olvida su contraseña, entre a ${SITE}/entrar.html y toque “¿Olvidó su contraseña?”. No se lo dé a nadie.`;
   if(tel)window.open(`https://wa.me/${tel.length===8?"506"+tel:tel}?text=${encodeURIComponent(msg)}`,"_blank");
   const mails=(prompt("¿A qué correos le mando el código? (separados por coma)",DB.rescMails||"brianyzaack@gmail.com, isaackmoracastro@gmail.com")||"").split(/[,;\s]+/).filter(x=>/@/.test(x));

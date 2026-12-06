@@ -1,9 +1,9 @@
 {
- "v": "2026-12-06T15:20:00.000Z",
- "notas": "Aviso de prueba muestra si salió",
+ "v": "2026-12-06T15:25:00.000Z",
+ "notas": "WhatsApp de seguridad del dueño: 7098-9264",
  "paginas": {
   "acceder.html": "47",
-  "admin-clientes.html": "129",
+  "admin-clientes.html": "130",
   "admin.html": "65",
   "app.html": "51",
   "aprobar.html": "19",
@@ -12,7 +12,7 @@
   "cuenta.html": "28",
   "entrar.html": "38",
   "index.html": "55",
-  "panel.html": "62",
+  "panel.html": "63",
   "pedido.html": "34",
   "equipo.html": "20",
   "factura.html": "17",
