@@ -5,8 +5,8 @@
   var money=function(v){return(T.moneda||"₡")+Math.round(+v||0).toLocaleString("es-CR")};
   var wa=String(T.whatsapp||"50670477013").replace(/\D/g,""),tel=T.telefono||"+506 7047 7013";
   var waTxt=wa.slice(-8).replace(/(\d{4})(\d{4})/,"$1-$2");
-  var ICO=[[/zapater/i,"🗄️"],[/teni|zapat|calzad/i,"👟"],[/escritor|mueble|silla|mesa/i,"🪑"],[/zapater/i,"🗄️"],[/maquill|belleza|cosm/i,"💄"],[/electr|audio|aud[ií]f|c[aá]mara/i,"🎧"],[/lavador|l[ií]nea blanca|hogar/i,"🧺"],[/ropa|camis|conjunt/i,"👕"],[/celular|tel[eé]f/i,"📱"],[/pantall|tv|tele/i,"📺"],[/reloj/i,"⌚"],[/computad|laptop/i,"💻"],[/juguet|niñ/i,"🧸"],[/accesor/i,"🔌"]];
-  var ICOF=[[/zapater/i,"cat-zapateras"],[/teni|calzad/i,"cat-tenis"],[/escritor|mueble/i,"cat-escritorios"],[/electr|audio|aud[ií]f|c[aá]mara/i,"cat-electronica"],[/lavador/i,"cat-lavadoras"],[/maquill|belleza/i,"cat-maquillaje"],[/ropa|conjunt|camis/i,"cat-ropa"]];
+  var ICO=[[/zapater/i,"🗄️"],[/teni|zapat|calzad/i,"👟"],[/escritor|mueble|silla|mesa/i,"🪑"],[/zapater/i,"🗄️"],[/maquill|belleza|cosm/i,"💄"],[/electr|audio|aud[ií]f|c[aá]mara/i,"🎧"],[/lavador|l[ií]nea blanca|hogar/i,"🧺"],[/ropa|camis|conjunt/i,"👕"],[/celular|tel[eé]f/i,"📱"],[/pantall|tv|tele/i,"📺"],[/reloj/i,"⌚"],[/colonia|perfum/i,"🧴"],[/computad|laptop/i,"💻"],[/juguet|niñ/i,"🧸"],[/accesor/i,"🔌"]];
+  var ICOF=[[/zapater/i,"cat-zapateras"],[/teni|calzad/i,"cat-tenis"],[/escritor|mueble/i,"cat-escritorios"],[/electr|audio|aud[ií]f|c[aá]mara/i,"cat-electronica"],[/lavador/i,"cat-lavadoras"],[/maquill|belleza/i,"cat-maquillaje"],[/ropa|conjunt|camis/i,"cat-ropa"],[/reloj/i,"cat-relojes"],[/colonia|perfum|fragan/i,"cat-colonias"]];
   var ico=function(n){for(var i=0;i<ICOF.length;i++)if(ICOF[i][0].test(n))return'<img class="dlx-ic" src="'+ICOF[i][1]+'.svg" alt="">';for(i=0;i<ICO.length;i++)if(ICO[i][0].test(n))return ICO[i][1];return"🛍️"};window.DLX_ICO=ico;
   var cats=C.filter(function(c){return(c.items||[]).length});
   var css='\
