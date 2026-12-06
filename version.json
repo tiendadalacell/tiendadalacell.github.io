@@ -1,14 +1,14 @@
 {
- "v": "2026-12-06T04:13:14.835Z",
- "notas": "Pedidos al mensajero desde el chat",
+ "v": "2026-12-06T04:22:42.765Z",
+ "notas": "Chat directo del mensajero con la tienda",
  "paginas": {
   "acceder.html": "46",
-  "admin-clientes.html": "117",
+  "admin-clientes.html": "118",
   "admin.html": "61",
   "app.html": "51",
   "aprobar.html": "19",
   "catalogo.html": "51",
-  "colaborador.html": "33",
+  "colaborador.html": "34",
   "cuenta.html": "28",
   "entrar.html": "38",
   "index.html": "53",
