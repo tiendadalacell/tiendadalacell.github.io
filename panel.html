@@ -191,11 +191,11 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   <div class="card cfgc">
     <style>
     .cfgc{display:grid;gap:14px}
-    .cfgc .cfmodo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .cfgc .cfmodo label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--l);border-radius:14px;padding:14px;cursor:pointer;font-weight:400}
+    .cfgc .cfmodo{display:flex;flex-wrap:wrap;gap:8px}
+    .cfgc .cfmodo label{display:inline-flex;gap:7px;align-items:center;border:2px solid var(--l);border-radius:999px;padding:6px 14px 6px 10px;cursor:pointer;font-weight:400;font-size:.9rem;width:auto}
     .cfgc .cfmodo label:has(input:checked){border-color:var(--a);box-shadow:0 0 0 3px #7c3aed33}
-    .cfgc .cfmodo input{margin-top:4px;accent-color:var(--a);width:18px;height:18px}
-    .cfgc .cfmodo small{display:block;color:var(--m);margin-top:3px}
+    .cfgc .cfmodo input{margin:0;accent-color:var(--a);width:16px;height:16px;padding:0;flex:none}
+    .cfgc .cfmodo small{display:none}
     .cfgc .cfcats{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
     .cfgc .cfcats button,.cfgc .cfbtn{border:1px solid var(--l);background:var(--s);color:var(--i);border-radius:999px;padding:7px 13px;font:inherit;font-size:.9rem;cursor:pointer}
     .cfgc .cfcats button[aria-pressed="true"]{background:var(--a);border-color:var(--a);color:#fff}
@@ -219,12 +219,12 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     .cfgc .cfopc input[type=checkbox]{width:19px;height:19px;accent-color:var(--a)}
     .cfgc .cfbot{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
     .cfgc [hidden]{display:none!important}
-    @media (max-width:640px){.cfgc .cfmodo{grid-template-columns:1fr}}
+    
     </style>
     <div><b>🖼️ Fotos de la portada</b><br><small>Las fotos que pasan arriba, en el cuadro grande de la página principal de la tienda.</small></div>
     <div class="cfmodo">
-      <label><input type="radio" name="cfModo" value="auto"><span><b>🎲 Automático</b><small>Pasan fotos de los productos que tenemos, al azar y mezcladas por categoría. Cambian cada vez que alguien entra.</small></span></label>
-      <label><input type="radio" name="cfModo" value="elegidas"><span><b>✋ Yo las escojo</b><small>Solo pasan las fotos que usted elija, en el orden que usted quiera.</small></span></label>
+      <label title="Pasan fotos de los productos que tenemos, al azar y mezcladas por categoría."><input type="radio" name="cfModo" value="auto"><span><b>🎲 Automático</b><small>Pasan fotos de los productos que tenemos, al azar y mezcladas por categoría. Cambian cada vez que alguien entra.</small></span></label>
+      <label title="Solo pasan las fotos que usted elija, en el orden que usted quiera."><input type="radio" name="cfModo" value="elegidas"><span><b>✋ Yo las escojo</b><small>Solo pasan las fotos que usted elija, en el orden que usted quiera.</small></span></label>
     </div>
     <div id="cfAuto"><b>¿De cuáles categorías?</b> <small style="color:var(--m)">Si no marca ninguna, salen de todas.</small><div class="cfcats" id="cfCats"></div>
       <div class="cfopc" style="border:0;padding-top:12px"><label>Cuántas fotos pasan: <input type="number" id="cfCant" min="1" max="30" inputmode="numeric"></label></div></div>
@@ -267,9 +267,9 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   <h2>📨 Pedidos de los clientes</h2>
   <div class="card" style="display:grid;gap:12px">
     <div><b>¿A dónde llegan los pedidos del carrito y de "Hacer un pedido"?</b><br><small>Con el chat, el cliente no sale de la tienda y usted le responde en 💬 Chat de clientes.</small></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap" role="radiogroup" aria-label="Destino de los pedidos">
-      <label style="flex:1;min-width:200px;display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;border:2px solid #7c3aed55;cursor:pointer"><input type="radio" name="cnD" value="chat"> <span><b>💬 Chat de la tienda</b><br><small>Recomendado</small></span></label>
-      <label style="flex:1;min-width:200px;display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;border:2px solid #22c55e55;cursor:pointer"><input type="radio" name="cnD" value="whatsapp"> <span><b>📲 WhatsApp</b><br><small>Como antes</small></span></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap" role="radiogroup" aria-label="Destino de los pedidos">
+      <label style="display:inline-flex;gap:7px;align-items:center;padding:6px 14px 6px 10px;border-radius:999px;border:2px solid #7c3aed55;cursor:pointer;font-size:.9rem"><input type="radio" name="cnD" value="chat" style="width:16px;height:16px;margin:0;padding:0;flex:none;accent-color:#7c3aed"> <span><b>💬 Chat de la tienda</b> <small style="opacity:.7">(Recomendado)</small></span></label>
+      <label style="display:inline-flex;gap:7px;align-items:center;padding:6px 14px 6px 10px;border-radius:999px;border:2px solid #22c55e55;cursor:pointer;font-size:.9rem"><input type="radio" name="cnD" value="whatsapp" style="width:16px;height:16px;margin:0;padding:0;flex:none;accent-color:#7c3aed"> <span><b>📲 WhatsApp</b> <small style="opacity:.7">(Como antes)</small></span></label>
     </div>
     <label style="display:grid;gap:4px;font-weight:700">Número de WhatsApp de la tienda<input id="cnW" type="tel" inputmode="numeric" placeholder="7047-7013" style="min-height:44px;padding:0 12px;border-radius:12px;font:inherit;max-width:260px"><small style="font-weight:400">Se usa en los botones de WhatsApp de la tienda (y para los pedidos si escoge WhatsApp).</small></label>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="hb" id="cnG" style="background:#7c3aed;color:#fff;border-color:#7c3aed">💾 Guardar</button><small id="cnM"></small></div>
