@@ -213,6 +213,7 @@ else{sb=supabase.createClient(CF.url,CF.key,{auth:{persistSession:true}});inicia
  const OP=[
   ["✍️","Cómo crear su cuenta",()=>"Para crear su cuenta 🙌\n1. Entre a "+ACC+"\n2. Toque «Registrarse».\n3. Ponga su nombre, WhatsApp, correo y una contraseña (mínimo 6).\n4. Marque la casilla y toque «Crear mi cuenta».\nY listo, entra de una vez 💜"],
   ["🔓","Cómo entrar a su cuenta",()=>"Para entrar a su cuenta:\n1. Abra "+ACC+"\n2. En «Acceder» ponga su correo y su contraseña.\n3. Toque «Iniciar sesión» 💜"],
+  ["🔐","Ponerle una contraseña nueva",null,"poner"],
   ["🔑","Mandarle enlace para cambiar la contraseña",null,"clave"],
   ["✅","Ya lo reparamos, intente otra vez",()=>"¡Ya lo reparamos! 🙌 Entre otra vez a "+ACC+" con su correo y la contraseña que puso. Si no se acuerda de la contraseña, toque «¿Ha olvidado su contraseña?» 💜"],
   ["📒","Ver su estado de cuenta (saldo)",()=>"Para ver su saldo y sus abonos entre a "+CU+" 📒 Si le pide un código, se lo pasamos por aquí."],
@@ -221,6 +222,16 @@ else{sb=supabase.createClient(CF.url,CF.key,{auth:{persistSession:true}});inicia
  function cerrar(){if(men){men.remove();men=null;document.removeEventListener("click",fuera,true)}}
  function fuera(e){if(men&&!men.contains(e.target))cerrar()}
  async function mandar(c,t){const r=await sb.from("chat_tienda").insert({conv:c.conv,nombre:"DALACELL STORE",de:"tienda",texto:t.slice(0,1000)});if(r.error){alert("No se pudo enviar. Revise el internet.");return false}try{await traer()}catch(_){}return true}
+ async function poner(c){
+  const cc=(typeof convs==="function"?convs():[]).find(x=>x.conv===c.conv),txt=cc?cc.l.map(m=>m.texto).join(" "):"";
+  const sug=(/[\w.+-]+@[\w-]+\.[\w.]+/.exec(txt)||[])[0]||"";
+  const em=(prompt("Correo con el que el cliente se registró:",sug)||"").trim().toLowerCase();if(!em)return;
+  if(!/^\S+@\S+\.\S+$/.test(em))return alert("Ese correo no está bien escrito.");
+  const nv=(prompt("Contraseña nueva para el cliente (mínimo 6):",String(Math.floor(100000+Math.random()*900000)))||"").trim();if(!nv)return;
+  if(nv.length<6)return alert("La contraseña debe tener al menos 6 letras o números.");
+  const r=await sb.rpc("dueno_poner_clave",{p_email:em,p_clave:nv});
+  if(r.error){const m=r.error.message||"";alert(/no existe/.test(m)?"No hay ninguna cuenta con el correo "+em+". Pídale al cliente que se registre primero.":/function|does not exist|schema cache/i.test(m)?"Falta pegar el código nuevo en Supabase (PEGAR_EN_SUPABASE.sql, parte 9).":/solo el due/.test(m)?"Solo el dueño puede cambiar contraseñas.":"No se pudo: "+m);return}
+  await mandar(c,"Listo 🙌 Ya le pusimos una contraseña nueva.\nCorreo: "+em+"\nContraseña: "+nv+"\nEntre en "+ACC+" con esos datos. Después puede cambiarla en Mi cuenta → «Cambiar mi contraseña» 💜")}
  async function clave(c){
   const cc=(typeof convs==="function"?convs():[]).find(x=>x.conv===c.conv),txt=cc?cc.l.map(m=>m.texto).join(" "):"";
   const sug=(/[\w.+-]+@[\w-]+\.[\w.]+/.exec(txt)||[])[0]||"";
@@ -236,6 +247,7 @@ else{sb=supabase.createClient(CF.url,CF.key,{auth:{persistSession:true}});inicia
   document.body.appendChild(men);
   const r=btn.getBoundingClientRect();men.style.top=(r.bottom+6)+"px";men.style.left=Math.max(8,Math.min(r.left,innerWidth-men.offsetWidth-8))+"px";
   men.onclick=async e=>{const b=e.target.closest("[data-i]");if(!b)return;const o=OP[+b.dataset.i];cerrar();
+   if(o[3]==="poner")return poner(c);
    if(o[3]==="clave")return clave(c);
    const t=o[2]();if(confirm("¿Mandarle este mensaje al cliente?\n\n"+t))mandar(c,t)};
   setTimeout(()=>document.addEventListener("click",fuera,true),0)};
