@@ -292,8 +292,8 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     <a class="tile" href="admin-clientes.html#claves" style="grid-column:1/-1"><i>🔐</i><div><b>Todas las claves y contraseñas</b><small>En un solo lugar: su contraseña de dueño, código de rescate, subadministradores, colaboradores, mensajeros, llave de GitHub, avisos de seguridad y permiso para copiar</small></div><span class="bd" id="bdCol" hidden></span></a>
   </div>
 
-  <h2 id="seguridad" style="scroll-margin-top:16px">🛡️ Seguridad</h2>
-  <div class="card sgc">
+  <h2 id="seguridad" style="scroll-margin-top:16px;cursor:pointer;user-select:none" role="button" tabindex="0" aria-expanded="false" title="Toque para abrir o cerrar">🛡️ Seguridad <small id="sgFle" style="font-size:.8rem;opacity:.7">▸ toque para abrir</small></h2>
+  <div class="card sgc" id="sgCaja" hidden>
     <style>
     .sgc{display:grid;gap:10px;font-size:.85rem}
     .sgc .sgcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
@@ -571,6 +571,13 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
   b.disabled=false};
  pinta()})();
 </script>
+<script>/* Seguridad cerrada: se abre al tocar el título */
+(function(){var h=document.getElementById("seguridad"),c=document.getElementById("sgCaja"),f=document.getElementById("sgFle");
+ function pon(ab){c.hidden=!ab;h.setAttribute("aria-expanded",ab);f.textContent=ab?"▾ toque para cerrar":"▸ toque para abrir"}
+ h.onclick=function(){pon(c.hidden)};h.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pon(c.hidden)}};
+ function hash(){if(/^#(seguridad|conectar-supabase)$/.test(location.hash)){pon(true);var t=document.querySelector(location.hash);if(t)setTimeout(function(){t.scrollIntoView()},50)}}
+ addEventListener("hashchange",hash);hash();
+})();</script>
 <script>/* 🛡️ Seguridad en el Panel: avisos al dueño, subadministradores y Supabase (solo el dueño, con su clave) */
 (function(){var $=function(i){return document.getElementById(i)};if(!$("sTbl"))return;
  var GHU="https://api.github.com/repos/tiendadalacell/tiendadalacell.github.io/contents/",
