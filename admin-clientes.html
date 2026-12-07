@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="133";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="134";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2468,7 +2468,8 @@ $("fxBody").addEventListener("change",e=>{const t=e.target,k=t.dataset.fxf??t.da
   if(k==="new"&&t.dataset.fxm!=null&&!a.f)a.f=isoD(new Date());
   fxDirty=true;const foc=t.dataset.fxf!=null?"fxm":"fxf";fxRender();});
 $("fxBody").addEventListener("click",e=>{const b=e.target.closest("[data-fxdel]");if(!b)return;fxWork.splice(+b.dataset.fxdel,1);fxDirty=true;fxRender();toast("Abono quitado. Toca 💾 Guardar ficha para confirmar.")});
-window.addEventListener("beforeunload",e=>{if(fxDirty){e.preventDefault();e.returnValue=""}});
+// Al cerrar o salir con cambios en una ficha, se guardan solos (sin preguntar)
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&fxDirty&&$("fxSave")&&!$("fxSave").disabled)$("fxSave").click()});
 
 // --- 💻 Guardar todo en mi compu (carpeta elegida) + 🕘 historial automático en este navegador
 const IDB=(()=>{let pr;const op=()=>pr||(pr=new Promise((ok,no)=>{const r=indexedDB.open("dalacell-respaldos",1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("kv");d.createObjectStore("hist",{keyPath:"t"})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
@@ -2603,7 +2604,7 @@ async function guardarNube(manual){
     if(manual){toast("💾 Guardado. En 1 o 2 minutos se ve en la tienda.");autoCompu()}}
   catch(e){dirty=true;setStatus("⚠ No se guardó · toca 💾 Guardar");toast(e.txt||"No se pudo guardar. Revisa tu internet.")}
   finally{gCorriendo=false;b.disabled=false;ghLbl();if(gOtraVez){gOtraVez=false;programarGuardado()}}}
-window.addEventListener("beforeunload",e=>{if(dirty&&window.GHPUB&&GHPUB.tok()){e.preventDefault();e.returnValue=""}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&dirty&&window.GHPUB&&GHPUB.tok()&&typeof guardarNube==="function")guardarNube(false)});
 
 // 💾 Guardar: nunca pide códigos. Con conexión a la tienda (si algún día se activa) sube solo; si no, guarda en la compu.
 $("publish").onclick=async()=>{const b=$("publish");
@@ -3317,7 +3318,6 @@ $("gForm").onsubmit=async e=>{
   finally{$("gBtn").disabled=false;$("gBtn").textContent="Entrar"}
 };
 $("logout").onclick=()=>{try{sessionStorage.removeItem(SKEY);sessionStorage.removeItem("dalacell-admin-abierto");localStorage.removeItem("dalacell-recordar");localStorage.removeItem("dalacell-dueno-hasta")}catch(e){}location.href="entrar.html"};
-window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 // Si ya entró en esta pestaña, no volver a pedir la contraseña
 (async()=>{try{const rr=JSON.parse(sget(localStorage,"dalacell-recordar")||"null");if(rr&&rr.h===stored&&!sget(sessionStorage,SKEY)){sset(sessionStorage,SKEY,JSON.stringify({s:rr.s,k:rr.k}));sset(sessionStorage,"dalacell-admin-abierto",rr.h)}}catch(_){}
   try{const s=JSON.parse(sget(sessionStorage,SKEY)||"null");const dr0=readDraft();if(s&&(s.s===pickSal()||(dr0&&dr0.clave&&dr0.msal===s.s))){MSAL=s.s;if(dr0&&dr0.msal===s.s&&dr0.clave)stored=dr0.clave;await start(unb64(s.k));return}}catch(e){}
