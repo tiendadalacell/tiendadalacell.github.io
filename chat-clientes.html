@@ -134,13 +134,14 @@ function hilo(){
   if(!c){h.innerHTML=`<p class="vac">Escoja una conversación.</p>`;return}
   const ya=h.dataset.c===c.conv&&$("ms");
   if(!ya&&$("tx")&&h.dataset.c)BORR[h.dataset.c]=$("tx").value;
-  if(!ya){h.dataset.c=c.conv;h.innerHTML=`<div class="hh"><button class="btn atras" id="at">⬅</button><b>👤 Cliente · ${esc(c.nombre||"Sin nombre")}</b><button class="btn" id="bpv" title="Pedirle el producto al proveedor">📲 Proveedor</button><button class="btn" id="bw" title="Registro en Word de esta conversación">📄 Word</button><button class="btn r" id="bo" title="Borrar conversación">🗑</button></div><div class="ms" id="ms"></div><div class="rq" id="rq">${RAP.map(t=>`<button type="button">${esc(t)}</button>`).join("")}</div><form class="rs" id="rs"><textarea id="tx" placeholder="Escriba su respuesta…" rows="1"></textarea><button class="btn p" aria-label="Enviar">➤</button></form>`;
+  if(!ya){h.dataset.c=c.conv;h.innerHTML=`<div class="hh"><button class="btn atras" id="at">⬅</button><b>👤 Cliente · ${esc(c.nombre||"Sin nombre")}</b><button class="btn" id="bcu" title="Ayudar al cliente con su cuenta">🔑 Cuenta</button><button class="btn" id="bpv" title="Pedirle el producto al proveedor">📲 Proveedor</button><button class="btn" id="bw" title="Registro en Word de esta conversación">📄 Word</button><button class="btn r" id="bo" title="Borrar conversación">🗑</button></div><div class="ms" id="ms"></div><div class="rq" id="rq">${RAP.map(t=>`<button type="button">${esc(t)}</button>`).join("")}</div><form class="rs" id="rs"><textarea id="tx" placeholder="Escriba su respuesta…" rows="1"></textarea><button class="btn p" aria-label="Enviar">➤</button></form>`;
     $("tx").value=BORR[c.conv]||"";$("tx").oninput=()=>{BORR[c.conv]=$("tx").value};
     $("at").onclick=()=>{abierto=null;pintar()};
     $("rq").onclick=e=>{const b=e.target.closest("button");if(b){$("tx").value=b.textContent;$("tx").focus()}};
     $("tx").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("rs").requestSubmit()}};
     $("rs").onsubmit=async e=>{e.preventDefault();const t=$("tx").value.trim();if(!t)return;$("tx").value="";BORR[c.conv]="";const r=await sb.from("chat_tienda").insert({conv:c.conv,nombre:"DALACELL STORE",de:"tienda",texto:t.slice(0,1000)});if(r.error){alert("No se pudo enviar. Revise el internet.");$("tx").value=t;return}vacio=0;await traer()};
     $("bpv").onclick=()=>{const cc=convs().find(x=>x.conv===c.conv);let ini={cli:cc&&cc.nombre};if(cc)for(let k=cc.l.length-1;k>=0;k--){const tg=tagDe(cc.l[k].texto);if(tg&&tg.id){ini.id=tg.id;ini.n=tg.n;if(tg.talla)ini.nota="Talla / color: "+tg.talla;break}}if(cc&&!ini.id)ini.textos=cc.l.filter(m=>m.de==="cliente").map(m=>m.texto).reverse();DLX_PEDIR_PROV(sb,ini)};
+    $("bcu").onclick=e=>{e.stopPropagation();CUENTA_MENU(e.currentTarget,c)};
     $("bw").onclick=()=>{const cc=convs().find(x=>x.conv===c.conv);if(cc)ARCH.word([cc],"Chat "+(cc.nombre||"cliente"))};
     $("bo").onclick=async()=>{const cc=convs().find(x=>x.conv===c.conv);if(!cc)return;if(!confirm("¿Borrar esta conversación de la página?\nQueda guardada en 📦 Archivo (y la puede bajar en Word)."))return;await ARCH.archivar(cc,"borrada");abierto=null;pintar()};
   }
@@ -206,5 +207,38 @@ else{sb=supabase.createClient(CF.url,CF.key,{auth:{persistSession:true}});inicia
 </script>
 <script src="cli-avisos.js?v=4" defer></script>
 <script src="equipo-chat.js?v=1" defer></script>
+<script>/* 🔑 Menú para ayudar al cliente con su cuenta, directo desde el chat */
+(function(){
+ const W="https://tiendadalacell.github.io/",ACC=W+"acceder.html",CU=W+"cuenta.html";
+ const OP=[
+  ["✍️","Cómo crear su cuenta",()=>"Para crear su cuenta 🙌\n1. Entre a "+ACC+"\n2. Toque «Registrarse».\n3. Ponga su nombre, WhatsApp, correo y una contraseña (mínimo 6).\n4. Marque la casilla y toque «Crear mi cuenta».\nY listo, entra de una vez 💜"],
+  ["🔓","Cómo entrar a su cuenta",()=>"Para entrar a su cuenta:\n1. Abra "+ACC+"\n2. En «Acceder» ponga su correo y su contraseña.\n3. Toque «Iniciar sesión» 💜"],
+  ["🔑","Mandarle enlace para cambiar la contraseña",null,"clave"],
+  ["✅","Ya lo reparamos, intente otra vez",()=>"¡Ya lo reparamos! 🙌 Entre otra vez a "+ACC+" con su correo y la contraseña que puso. Si no se acuerda de la contraseña, toque «¿Ha olvidado su contraseña?» 💜"],
+  ["📒","Ver su estado de cuenta (saldo)",()=>"Para ver su saldo y sus abonos entre a "+CU+" 📒 Si le pide un código, se lo pasamos por aquí."],
+  ["❓","Preguntarle qué le sale",()=>"Con gusto le ayudo 🙌 ¿Me manda una foto de lo que le sale en la pantalla, o me dice qué mensaje le aparece?"]];
+ let men=null;
+ function cerrar(){if(men){men.remove();men=null;document.removeEventListener("click",fuera,true)}}
+ function fuera(e){if(men&&!men.contains(e.target))cerrar()}
+ async function mandar(c,t){const r=await sb.from("chat_tienda").insert({conv:c.conv,nombre:"DALACELL STORE",de:"tienda",texto:t.slice(0,1000)});if(r.error){alert("No se pudo enviar. Revise el internet.");return false}try{await traer()}catch(_){}return true}
+ async function clave(c){
+  const cc=(typeof convs==="function"?convs():[]).find(x=>x.conv===c.conv),txt=cc?cc.l.map(m=>m.texto).join(" "):"";
+  const sug=(/[\w.+-]+@[\w-]+\.[\w.]+/.exec(txt)||[])[0]||"";
+  const em=(prompt("Correo con el que el cliente se registró:",sug)||"").trim().toLowerCase();if(!em)return;
+  if(!/^\S+@\S+\.\S+$/.test(em))return alert("Ese correo no está bien escrito.");
+  const r=await sb.auth.resetPasswordForEmail(em,{redirectTo:ACC});
+  if(r.error){alert(/rate limit|seconds/i.test(r.error.message)?"Supabase no deja mandar tantos correos seguidos. Espere unos minutos.":"No se pudo mandar el enlace: "+r.error.message);return}
+  await mandar(c,"Le acabamos de mandar un correo a "+em+" para poner una contraseña nueva 🔑\n1. Abra su correo (revise también Spam o Promociones).\n2. Toque el enlace del correo.\n3. Escriba su contraseña nueva y guárdela.\nCualquier cosa me avisa por aquí 💜")}
+ window.CUENTA_MENU=function(btn,c){if(men){cerrar();return}
+  men=document.createElement("div");
+  men.style.cssText="position:fixed;z-index:9999;background:#1a1028;border:1px solid #7c3aed;border-radius:14px;padding:6px;display:grid;gap:2px;min-width:290px;box-shadow:0 14px 34px -10px #000";
+  men.innerHTML='<b style="padding:6px 10px;color:#c4b5fd;font-size:.8rem">Ayudar con la cuenta · se manda al cliente</b>'+OP.map((o,i)=>'<button type="button" data-i="'+i+'" style="all:unset;cursor:pointer;padding:9px 10px;border-radius:9px;color:#fff;font:600 .9rem Inter,system-ui,sans-serif;display:flex;gap:8px" onmouseover="this.style.background=\'#2d1b4e\'" onmouseout="this.style.background=\'\'"><span>'+o[0]+'</span><span>'+o[1]+'</span></button>').join("");
+  document.body.appendChild(men);
+  const r=btn.getBoundingClientRect();men.style.top=(r.bottom+6)+"px";men.style.left=Math.max(8,Math.min(r.left,innerWidth-men.offsetWidth-8))+"px";
+  men.onclick=async e=>{const b=e.target.closest("[data-i]");if(!b)return;const o=OP[+b.dataset.i];cerrar();
+   if(o[3]==="clave")return clave(c);
+   const t=o[2]();if(confirm("¿Mandarle este mensaje al cliente?\n\n"+t))mandar(c,t)};
+  setTimeout(()=>document.addEventListener("click",fuera,true),0)};
+})();</script>
 </body>
 </html>
