@@ -250,3 +250,20 @@ alter table public.nube_dueno enable row level security;
 drop policy if exists "solo el dueño" on public.nube_dueno;
 create policy "solo el dueño" on public.nube_dueno for all using ((auth.jwt() ->> 'email') = 'brianyzaack@gmail.com') with check ((auth.jwt() ->> 'email') = 'brianyzaack@gmail.com');
 grant select, insert, update, delete on public.nube_dueno to authenticated;
+
+-- 9) El dueño le pone una contraseña nueva a un cliente (desde el Chat de clientes → 🔑 Cuenta)
+create or replace function public.dueno_poner_clave(p_email text, p_clave text) returns text
+language plpgsql security definer set search_path = public, extensions, auth as $$
+declare n int;
+begin
+  if (auth.jwt() ->> 'email') is distinct from 'brianyzaack@gmail.com' then raise exception 'solo el dueño'; end if;
+  if char_length(coalesce(p_clave, '')) < 6 then raise exception 'minimo 6'; end if;
+  update auth.users set encrypted_password = extensions.crypt(p_clave, extensions.gen_salt('bf')),
+    email_confirmed_at = coalesce(email_confirmed_at, now()), updated_at = now()
+  where lower(email) = lower(trim(p_email));
+  get diagnostics n = row_count;
+  if n = 0 then raise exception 'no existe'; end if;
+  return 'ok';
+end $$;
+revoke all on function public.dueno_poner_clave(text, text) from public, anon;
+grant execute on function public.dueno_poner_clave(text, text) to authenticated;
