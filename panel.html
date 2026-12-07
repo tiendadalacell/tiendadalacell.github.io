@@ -188,7 +188,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   </div>
 
   <h2 id="config" style="scroll-margin-top:16px">⚙️ Configuración de la tienda</h2>
-  <div class="card cfgc">
+  <div class="card cfgc" id="cfCaja">
     <style>
     .cfgc{display:grid;gap:14px}
     .cfgc .cfmodo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -265,7 +265,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   </div>
 
   <h2>📨 Pedidos de los clientes</h2>
-  <div class="card" style="display:grid;gap:12px">
+  <div class="card" id="pdCaja" style="display:grid;gap:12px">
     <div><b>¿A dónde llegan los pedidos del carrito y de "Hacer un pedido"?</b><br><small>Con el chat, el cliente no sale de la tienda y usted le responde en 💬 Chat de clientes.</small></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap" role="radiogroup" aria-label="Destino de los pedidos">
       <label style="flex:1;min-width:200px;display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;border:2px solid #7c3aed55;cursor:pointer"><input type="radio" name="cnD" value="chat"> <span><b>💬 Chat de la tienda</b><br><small>Recomendado</small></span></label>
@@ -292,8 +292,8 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     <a class="tile" href="admin-clientes.html#claves" style="grid-column:1/-1"><i>🔐</i><div><b>Todas las claves y contraseñas</b><small>En un solo lugar: su contraseña de dueño, código de rescate, subadministradores, colaboradores, mensajeros, llave de GitHub, avisos de seguridad y permiso para copiar</small></div><span class="bd" id="bdCol" hidden></span></a>
   </div>
 
-  <h2 id="seguridad" style="scroll-margin-top:16px;cursor:pointer;user-select:none" role="button" tabindex="0" aria-expanded="false" title="Toque para abrir o cerrar">🛡️ Seguridad <small id="sgFle" style="font-size:.8rem;opacity:.7">▸ toque para abrir</small></h2>
-  <div class="card sgc" id="sgCaja" hidden>
+  <h2 id="seguridad" style="scroll-margin-top:16px">🛡️ Seguridad</h2>
+  <div class="card sgc" id="sgCaja">
     <style>
     .sgc{display:grid;gap:10px;font-size:.85rem}
     .sgc .sgcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
@@ -571,13 +571,6 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
   b.disabled=false};
  pinta()})();
 </script>
-<script>/* Seguridad cerrada: se abre al tocar el título */
-(function(){var h=document.getElementById("seguridad"),c=document.getElementById("sgCaja"),f=document.getElementById("sgFle");
- function pon(ab){c.hidden=!ab;h.setAttribute("aria-expanded",ab);f.textContent=ab?"▾ toque para cerrar":"▸ toque para abrir"}
- h.onclick=function(){pon(c.hidden)};h.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pon(c.hidden)}};
- function hash(){if(/^#(seguridad|conectar-supabase)$/.test(location.hash)){pon(true);var t=document.querySelector(location.hash);if(t)setTimeout(function(){t.scrollIntoView()},50)}}
- addEventListener("hashchange",hash);hash();
-})();</script>
 <script>/* 🛡️ Seguridad en el Panel: avisos al dueño, subadministradores y Supabase (solo el dueño, con su clave) */
 (function(){var $=function(i){return document.getElementById(i)};if(!$("sTbl"))return;
  var GHU="https://api.github.com/repos/tiendadalacell/tiendadalacell.github.io/contents/",
@@ -663,5 +656,25 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
 <script src="cli-avisos.js?v=4" defer></script>
 <script src="nube-dueno.js?v=3"></script>
 <script>document.write('<script src="drive-config.js?v='+Date.now()+'"><\/script>')</script><script src="drive-respaldo.js?v=2"></script>
+<script>/* Secciones del Panel como cuadritos: se abren al tocarlos */
+(function(){
+ var L=[["cfCaja","⚙️","Configuración","Fotos que pasan en la portada",["config"]],
+        ["pdCaja","📨","Pedidos","Chat o WhatsApp de la tienda",[]],
+        ["apkBox","📲","App para clientes","Publicar o quitar la app",[]],
+        ["sgCaja","🛡️","Seguridad","Subadministradores, permisos y avisos",["seguridad","conectar-supabase"]],
+        ["regBox","🧾","Clientes registrados","Clientes con cuenta en la tienda",[]]];
+ var st=document.createElement("style");st.textContent=".tile.abierto{border-color:var(--a);box-shadow:0 0 0 3px #7c3aed33}.tile .fl{margin-left:auto;align-self:center;color:var(--m);font-size:.9rem}.tiles.pleg{margin-bottom:10px}";document.head.appendChild(st);
+ var M={};
+ L.forEach(function(x){var c=document.getElementById(x[0]);if(!c)return;
+  var w=document.createElement("div");w.className="tiles pleg";
+  var b=document.createElement("button");b.type="button";b.className="tile";b.setAttribute("aria-expanded","false");
+  b.innerHTML="<i>"+x[1]+"</i><div><b>"+x[2]+"</b><small>"+x[3]+"</small></div><span class=\"fl\">▸</span>";
+  w.appendChild(b);c.parentNode.insertBefore(w,c);c.hidden=true;
+  function pon(a){c.hidden=!a;b.classList.toggle("abierto",a);b.setAttribute("aria-expanded",a);b.querySelector(".fl").textContent=a?"▾":"▸"}
+  b.onclick=function(){pon(c.hidden)};x[4].forEach(function(h){M[h]=pon});});
+ function ir(h){h=(h||"").replace("#","");if(M[h]){M[h](true);var t=document.getElementById(h);if(t)setTimeout(function(){t.scrollIntoView({behavior:"smooth"})},30);return true}}
+ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&ir(a.getAttribute("href")))e.preventDefault()});
+ addEventListener("hashchange",function(){ir(location.hash)});ir(location.hash);
+})();</script>
 </body>
 </html>
