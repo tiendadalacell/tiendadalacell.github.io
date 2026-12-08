@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="71";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="72";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1200,12 +1200,21 @@ $("aTbl").addEventListener("change",e=>{if(aVista!=="revs")return;const t=e.targ
   rvGuardar();$("rvTop").dataset.n="";rvRender();toast("Revendedor guardado")});
 // El cliente es del revendedor: al escribir un cliente que ya tiene revendedor, se pone solo
 $("vCl").addEventListener("change",()=>{if($("vRev").value||!AV)return;const v=AV.L.find(x=>x.rev&&aNorm(x.cl)===aNorm($("vCl").value));if(v){$("vRev").value=v.rev;toast("🤝 Cliente de "+v.rev)}});
+// ☁️ Estado de la nube de Artículos y ventas
+function aNubeTxt(){const e=$("aNube");if(!e)return;const N=window.NUBE_DUENO,d=N&&N.estado?N.estado():null;
+  if(!N){e.innerHTML="<b>⚠️ Solo en este aparato.</b>";return}
+  if(d&&d.ok){e.innerHTML="<b style='color:#15803d'>☁️ Guardado en internet</b> (nube privada, solo usted lo ve) y copia en Google Drive.";return}
+  if(d&&d.falta){e.innerHTML="<b style='color:#b45309'>⚠️ Todavía no está en internet.</b> <button type='button' class='btn main small' id='aNubeB'>☁️ Subir a internet</button>";return}
+  if(d&&d.malo){e.innerHTML="<b style='color:#b45309'>"+esc(d.estado)+"</b> <button type='button' class='btn main small' id='aNubeB'>☁️ Intentar otra vez</button>";return}
+  e.innerHTML="<b>☁️ Revisando la nube…</b>"}
+addEventListener("nube-dueno",aNubeTxt);
+document.addEventListener("click",e=>{if(e.target.id!=="aNubeB")return;const N=window.NUBE_DUENO,d=N.estado();if(d.falta)N.entrar();else N.sync(true)});
 function aRender(){
   if(!$("vF").value)$("vF").value=aHoy();
   if(!AV){$("aBody").hidden=false;$("aXls").hidden=true;$("aK").innerHTML="";$("aTbl").innerHTML='<tbody><tr><td class="inote">Cargue su Excel o agregue la primera venta con el formulario de arriba.</td></tr></tbody>';return}
   AV.L.forEach((v,k)=>{if(!v.id)v.id="x"+k;aCalc(v)});pvAuto();pvTraer();vListas();
   $("aBody").hidden=false;$("aXls").hidden=false;
-  $("aInfo").innerHTML=`📄 <b>${esc(AV.archivo)}</b> · hoja “${esc(AV.hoja)}” · ${AV.L.length} ventas · leído ${new Date(AV.fecha).toLocaleString("es-CR")}. <b>Solo en este aparato</b>: clientes, costos y ganancias no se suben a internet.`;
+  $("aInfo").innerHTML=`📄 <b>${esc(AV.archivo)}</b> · hoja “${esc(AV.hoja)}” · ${AV.L.length} ventas · leído ${new Date(AV.fecha).toLocaleString("es-CR")}. <span id="aNube"></span>`;aNubeTxt();
   if(window._aFilMes!==undefined){$("aMes").innerHTML=`<option>${esc(window._aFilMes)}</option>`;$("aMes").value=window._aFilMes;delete window._aFilMes}
   if(window._aFilPv!==undefined){$("aProv").innerHTML=`<option>${esc(window._aFilPv)}</option>`;$("aProv").value=window._aFilPv;delete window._aFilPv}
   const meses=[...new Set(AV.L.map(v=>(v.f||"").slice(0,7)).filter(Boolean))].sort().reverse(),pm=$("aMes").value;
@@ -1658,7 +1667,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
 <script src="atras.js" defer></script><script src="chat-flotante.js?v=2" defer></script>
 <script src="icono-vivo.js" defer></script>
 <script src="cli-avisos.js?v=4" defer></script>
-<script src="nube-dueno.js?v=4"></script>
+<script src="nube-dueno.js?v=5"></script>
 <script>document.write('<script src="drive-config.js?v='+Date.now()+'"><\/script>')</script><script src="drive-respaldo.js?v=3"></script>
 </body>
 </html>
