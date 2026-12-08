@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="69";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin.html",V="70";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -205,6 +205,7 @@ body:not(.locked) .gate{display:none}
 /* artículos y ventas */
 .anota{background:#EEF5FF;border:1px solid #CFE0FA;border-radius:12px;padding:10px 14px;color:#24406B;font-size:.9rem;margin:0 0 12px}
 .ak{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}.ak div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.ak span{display:block;color:var(--muted);font-size:.8rem;font-weight:600}.ak b{display:block;font:800 1.25rem var(--display)}.ak small{color:var(--muted)}.ak .hi{background:linear-gradient(135deg,#1FAF5A,#16924A);color:#fff;border:0}.ak .hi span,.ak .hi small{color:rgba(255,255,255,.9)}
+.rvcf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.rvcf label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.85rem}.rvk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}.rvk>div{background:var(--chip);border-radius:12px;padding:10px}.rvk>div.hi{outline:2px solid #a855f7}.rvk span{display:block;font-size:.8rem;opacity:.8}.rvk b{display:block;font-size:1.25rem}.rvk small{opacity:.8}
 .aseg{display:flex;gap:6px;background:var(--chip);border-radius:12px;padding:4px;margin-bottom:10px;max-width:max-content;flex-wrap:wrap}.aseg button{border:0;background:transparent;border-radius:9px;padding:9px 14px;font:700 .9rem var(--body);cursor:pointer;color:var(--muted)}.aseg button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .afil{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.afil input[type=search]{flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.afil select{padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .achk{display:flex;gap:6px;align-items:center;font-size:.85rem;font-weight:600;color:var(--muted)}.achk input{width:auto}
@@ -558,7 +559,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     <p class="anota" id="aInfo">Elija su Excel <b>PEDIDOS_DIARIOS</b>. Se guarda en <b>su nube privada</b> (solo usted la ve, con el botón ☁️ de abajo a la izquierda en verde): <b>los nombres de clientes, costos y ganancias NO se publican en la tienda</b>. Solo se publican los artículos que usted agregue al catálogo (nombre y precio).</p>
     <div id="aBody" hidden>
       <div class="ak" id="aK"></div>
-      <div class="aseg" role="tablist"><button type="button" data-av="ventas" aria-pressed="false">🧾 Ventas (escribir como en Excel)</button><button type="button" data-av="arts" aria-pressed="true">🏷️ Artículos (para el catálogo)</button><button type="button" data-av="provs" aria-pressed="false">🏪 Proveedores</button></div>
+      <div class="aseg" role="tablist"><button type="button" data-av="ventas" aria-pressed="false">🧾 Ventas (escribir como en Excel)</button><button type="button" data-av="arts" aria-pressed="true">🏷️ Artículos (para el catálogo)</button><button type="button" data-av="provs" aria-pressed="false">🏪 Proveedores</button><button type="button" data-av="revs" aria-pressed="false">🤝 Revendedores</button></div>
       <div class="afil">
         <div class="af1"><label>🔎 Buscar por nombre</label><input id="aQ" type="search" placeholder="Cliente, artículo, factura, teléfono…" autocomplete="off"></div>
         <div class="af2"><label>📅 Desde</label><input id="aD1" type="date"></div>
@@ -593,6 +594,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
           <datalist id="dlCl"></datalist><datalist id="dlA"></datalist><datalist id="dlPv"></datalist><datalist id="dlRev"></datalist>
         </form></details>
       <div class="abulk" id="aBulk" hidden><b id="aSelN">0</b> marcados<span id="aBCatW"> → <select id="aBCat"></select><button type="button" class="btn main small" id="aBGo">➕ Agregar al catálogo</button></span><button type="button" class="btn small" id="aBDel" style="background:#C2361F;color:#fff">🗑 Eliminar marcados</button><button type="button" class="btn ghost small" id="aBNo">Desmarcar</button></div>
+      <div id="rvTop" hidden></div>
       <div class="panel"><div class="iscroll"><table class="itbl atbl" id="aTbl"></table></div></div>
     </div>
   </section>
@@ -1094,7 +1096,7 @@ function vCalc(){const c=+$("vC").value||0,p=+$("vP").value||0,g=p-c;$("vG").tex
   const gh=aSumar(f,$("vGar").value);$("vGh").textContent=gh?fechaC(gh):"—";$("vGe").textContent=gh?(gh>=aHoy()?"✅ Vigente":"⛔ Vencida"):""}
 ["vF","vC","vP","vS","vLim","vGar"].forEach(k=>$(k).addEventListener("input",vCalc));
 let vEdit=null;
-function vListas(){const u=k=>[...new Set(AV.L.map(v=>v[k]).filter(Boolean))].sort().map(x=>`<option value="${esc(x)}">`).join("");$("dlCl").innerHTML=u("cl");$("dlA").innerHTML=u("a");$("dlPv").innerHTML=[...new Set([...PV.map(p=>p.n),...AV.L.map(v=>v.pv).filter(Boolean)])].sort().map(x=>`<option value="${esc(x)}">${esc((pvDe(x)||{}).tel||(pvDe(x)||{}).web||"")}</option>`).join("");$("dlRev").innerHTML=u("rev")}
+function vListas(){const u=k=>[...new Set(AV.L.map(v=>v[k]).filter(Boolean))].sort().map(x=>`<option value="${esc(x)}">`).join("");$("dlCl").innerHTML=u("cl");$("dlA").innerHTML=u("a");$("dlPv").innerHTML=[...new Set([...PV.map(p=>p.n),...AV.L.map(v=>v.pv).filter(Boolean)])].sort().map(x=>`<option value="${esc(x)}">${esc((pvDe(x)||{}).tel||(pvDe(x)||{}).web||"")}</option>`).join("");$("dlRev").innerHTML=[...new Set([...(typeof RV!=="undefined"?RV.map(r=>r.n):[]),...AV.L.map(v=>v.rev).filter(Boolean)])].sort().map(x=>`<option value="${esc(x)}">`).join("")}
 $("vPv").addEventListener("input",()=>{const p=pvDe($("vPv").value);$("vPvInfo").innerHTML=p?(p.tel?`📞 ${esc(p.tel)} `:"")+(p.web?`🌐 ${esc(p.web)} `:"")+pvLink(p.n):""});
 $("vCl").addEventListener("change",()=>{const v=AV&&AV.L.find(x=>aNorm(x.cl)===aNorm($("vCl").value)&&x.tel);if(v&&!$("vTel").value)$("vTel").value=v.tel});
 $("vA").addEventListener("change",()=>{const v=AV&&[...AV.L].reverse().find(x=>aNorm(x.a)===aNorm($("vA").value));if(v){if(!$("vC").value&&v.c)$("vC").value=v.c;if(!$("vP").value&&v.p)$("vP").value=v.p;if(!$("vPv").value&&v.pv)$("vPv").value=v.pv;vCalc()}});
@@ -1126,6 +1128,78 @@ const aTh=(k,t,n)=>`<th class="${n?"n ":""}ord" data-ord="${k}">${t}${aOrd.k===k
 const AFK="dalacell-ventas-filtros";
 function aFilGuardar(){try{localStorage.setItem(AFK,JSON.stringify({q:$("aQ").value,d1:$("aD1").value,d2:$("aD2").value,mes:$("aMes").value,pv:$("aProv").value,vista:aVista}))}catch(_){}}
 (function(){try{const f=JSON.parse(localStorage.getItem(AFK)||"null");if(!f)return;$("aQ").value=f.q||"";$("aD1").value=f.d1||"";$("aD2").value=f.d2||"";if(f.vista)aVista=f.vista;window._aFilMes=f.mes;window._aFilPv=f.pv}catch(_){}})();
+// ===== 🤝 Revendedores: sus clientes, comisión sobre la ganancia y pagos =====
+const RK="dalacell-revendedores";
+let RV=[];const rvLoad=()=>{try{RV=JSON.parse(localStorage.getItem(RK)||"[]")||[]}catch(_){RV=[]}return RV};rvLoad();
+const rvGuardar=()=>{try{localStorage.setItem(RK,JSON.stringify(RV))}catch(_){}};
+const RV_PCT=30;// comisión por defecto: 30% de la ganancia
+const rvDe=n=>RV.find(r=>aNorm(r.n)===aNorm(n||""));
+const rvHoyCR=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Costa_Rica"});
+// Comisión de una venta: % de la ganancia; se gana conforme el cliente paga
+function rvCom(v,pct){const g=Math.max(0,+v.g||0),p=+v.p||0,s=Math.max(0,+v.s||0),c=Math.round(g*pct/100),fr=p>0?Math.min(1,Math.max(0,(p-s)/p)):1,gan=Math.round(c*fr);return{c,gan,por:c-gan}}
+function rvDatos(){rvLoad();const L=AV?AV.L:[],m=new Map();
+  L.forEach(v=>{if(v.rev&&!rvDe(v.rev)){RV.push({n:v.rev.trim(),tel:"",pct:RV_PCT,pag:[]});rvGuardar()}});
+  RV.forEach(r=>{const vs=L.filter(v=>aNorm(v.rev)===aNorm(r.n)).sort((a,b)=>String(b.f||"").localeCompare(String(a.f||"")));
+    const o={r,vs,cl:new Set(vs.map(v=>aNorm(v.cl)).filter(Boolean)),ven:0,gan:0,c:0,cg:0,cp:0,pag:(r.pag||[]).reduce((a,x)=>a+(+x.m||0),0)};
+    vs.forEach(v=>{const k=rvCom(v,+r.pct||0);o.ven+=+v.p||0;o.gan+=+v.g||0;o.c+=k.c;o.cg+=k.gan;o.cp+=k.por});o.deb=o.cg-o.pag;m.set(r,o)});return m}
+let rvAbierto="";
+function rvCalcHtml(){const ops=RV.map((r,i)=>`<option value="${i}">${esc(r.n)} · ${+r.pct||0}%</option>`).join("");
+  return`<div class="panel" style="margin-bottom:12px"><h3 style="margin:0 0 8px">🧮 Calculadora: margen y comisión del revendedor</h3>
+  <div class="rvcf"><label>Costo (compra)<input id="rcC" type="number" min="0" inputmode="numeric" placeholder="15000"></label>
+  <label>Precio de venta<input id="rcP" type="number" min="0" inputmode="numeric" placeholder="25000"></label>
+  <label>Revendedor<select id="rcR"><option value="">— Escribir el % —</option>${ops}</select></label>
+  <label>% de la ganancia para él<input id="rcPct" type="number" min="0" max="100" inputmode="numeric" value="${RV_PCT}"></label></div>
+  <div id="rcOut" class="rvout"></div>
+  <p class="inote" style="margin:8px 0 0">💡 Lo común es darle al revendedor entre <b>20% y 35% de la ganancia</b> (no del precio). Así usted nunca pierde: si gana poco, él gana poco. Procure que su margen no baje de <b>35%</b> del precio de venta.</p></div>`}
+function rvCalc(){const o=$("rcOut");if(!o)return;const c=+$("rcC").value||0,p=+$("rcP").value||0,pct=+$("rcPct").value||0;
+  if(!c){o.innerHTML="";return}
+  const red=v=>Math.ceil(v/500)*500;
+  if(!p){o.innerHTML=`<div class="rvk">${[["Mínimo",35],["Sugerido",50],["Ideal",60]].map(([t,m],i)=>{const pv=red(c/(1-m/100)),g=pv-c,k=Math.round(g*pct/100);return`<div class="${i===1?"hi":""}"><span>${t} · ${m}% de margen</span><b>${money(pv)}</b><small>Ganancia ${money(g)} · revendedor ${money(k)} · usted ${money(g-k)}</small></div>`}).join("")}</div>`;return}
+  const g=p-c,mg=p?g/p*100:0,k=Math.max(0,Math.round(g*pct/100)),tx=g<=0?"🔴 Con ese precio pierde plata":mg<35?"🔴 Margen muy bajo para pagar comisión":mg<50?"🟡 Margen aceptable":"🟢 Buen margen";
+  o.innerHTML=`<div class="rvk"><div><span>Ganancia</span><b>${money(g)}</b><small>${Math.round(mg)}% de margen · ${tx}</small></div><div><span>Comisión del revendedor</span><b>${money(k)}</b><small>${pct}% de la ganancia</small></div><div class="hi"><span>Le queda a usted</span><b>${money(g-k)}</b><small>${p?Math.round((g-k)/p*100):0}% del precio</small></div></div>`}
+function rvRender(){const D=rvDatos(),q=aNorm($("aQ").value);
+  if(!$("rvTop").innerHTML||$("rvTop").dataset.n!==String(RV.length)){$("rvTop").innerHTML=rvCalcHtml();$("rvTop").dataset.n=RV.length}
+  const l=RV.filter(r=>!q||aNorm([r.n,r.tel].join(" ")).includes(q)||D.get(r).vs.some(v=>aNorm(v.cl).includes(q))).sort((a,b)=>a.n.localeCompare(b.n,"es"));
+  const T=[...D.values()].reduce((a,o)=>(a.cg+=o.cg,a.cp+=o.cp,a.deb+=Math.max(0,o.deb),a),{cg:0,cp:0,deb:0});
+  $("aTbl").innerHTML=`<thead><tr><th>Revendedor</th><th>WhatsApp</th><th class="n">% de la ganancia</th><th class="n">Clientes</th><th class="n">Ventas</th><th class="n">Ganancia</th><th class="n">Comisión ganada</th><th class="n">Por ganar <small>(clientes deben)</small></th><th class="n">Ya le pagó</th><th class="n">Le debe</th><th>Acciones</th><th class="xdc">Eliminar</th></tr></thead><tbody>
+  <tr class="nueva"><td><input class="xc" data-rn="nuevo" placeholder="Nuevo revendedor…"></td><td><input class="xc" data-rt="nuevo" placeholder="8888-8888"></td><td class="n"><input class="xc n" data-rp="nuevo" type="number" min="0" max="100" value="${RV_PCT}" style="max-width:70px"></td><td colspan="9"><button type="button" class="btn main small" id="rvAdd">➕ Agregar revendedor</button></td></tr>
+  ${l.map(r=>{const o=D.get(r),i=RV.indexOf(r),ab=rvAbierto===aNorm(r.n);
+    return`<tr><td><input class="xc b" data-rn="${i}" value="${esc(r.n)}"></td><td><input class="xc" data-rt="${i}" value="${esc(r.tel||"")}" placeholder="—"></td><td class="n"><input class="xc n" data-rp="${i}" type="number" min="0" max="100" value="${+r.pct||0}" style="max-width:70px"></td><td class="n">${o.cl.size}</td><td class="n">${o.vs.length} · ${money(o.ven)}</td><td class="n">${money(o.gan)}</td><td class="n"><b>${money(o.cg)}</b></td><td class="n">${money(o.cp)}</td><td class="n">${money(o.pag)}</td><td class="n"><b style="color:${o.deb>0?"#f59e0b":"inherit"}">${money(o.deb)}</b></td>
+    <td style="white-space:nowrap"><button type="button" class="btn small" data-rver="${i}">${ab?"▲ Cerrar":"📋 Ver ventas"}</button> <button type="button" class="btn small" data-rpag="${i}">💵 Pagar</button> <button type="button" class="btn small" data-rwa="${i}">📲 Resumen</button></td><td class="xdc"><button type="button" class="xdel" data-rdel="${i}" title="Eliminar revendedor" aria-label="Eliminar revendedor">${XDEL}</button></td></tr>
+    ${ab?`<tr><td colspan="12" style="background:var(--chip)">${rvDetalle(r,o)}</td></tr>`:""}`}).join("")}
+  ${RV.length?`<tr><td colspan="6"><b>Total</b></td><td class="n"><b>${money(T.cg)}</b></td><td class="n">${money(T.cp)}</td><td></td><td class="n"><b>${money(T.deb)}</b></td><td colspan="2"></td></tr>`:`<tr><td colspan="12" class="inote">Agregue su primer revendedor arriba. Después, en cada venta ponga su nombre en la columna <b>Revendedor</b>.</td></tr>`}</tbody>`;
+  $("aTbl").classList.remove("xgrid","xart");$("aBulk").hidden=true;rvCalc()}
+function rvDetalle(r,o){const pct=+r.pct||0;
+  const cl=[...new Set(o.vs.map(v=>v.cl).filter(Boolean))];
+  return`<p style="margin:4px 0 8px"><b>Clientes de ${esc(r.n)}:</b> ${cl.length?cl.map(esc).join(", "):"todavía ninguno"}</p>
+  ${o.vs.length?`<div class="pscroll" style="max-height:40vh"><table class="itbl"><thead><tr><th>Fecha</th><th>Cliente</th><th>Artículo</th><th class="n">Precio</th><th class="n">Ganancia</th><th class="n">Debe el cliente</th><th class="n">Comisión</th><th class="n">Ya ganada</th></tr></thead><tbody>
+    ${o.vs.map(v=>{const k=rvCom(v,pct);return`<tr><td>${esc(v.f||"")}</td><td>${esc(v.cl)}</td><td>${esc(v.a)}</td><td class="n">${money(v.p)}</td><td class="n">${money(v.g)}</td><td class="n">${(+v.s||0)>0?money(v.s):"✔ Pagado"}</td><td class="n">${money(k.c)}</td><td class="n"><b>${money(k.gan)}</b></td></tr>`}).join("")}</tbody></table></div>`:""}
+  <p style="margin:10px 0 4px"><b>Pagos de comisión:</b> ${(r.pag||[]).length?(r.pag||[]).map((x,j)=>`${esc(x.f)} · <b>${money(x.m)}</b>${x.n?" ("+esc(x.n)+")":""} <button type="button" class="xdel" data-rpdel="${RV.indexOf(r)},${j}" title="Quitar pago" aria-label="Quitar pago" style="vertical-align:middle">${XDEL}</button>`).join(" · "):"ninguno todavía"}</p>`}
+function rvResumen(r){const o=rvDatos().get(r);let t=`*DALACELL STORE* · Resumen de comisiones\n👤 ${r.n} · ${+r.pct||0}% de la ganancia\n\n`;
+  o.vs.slice(0,25).forEach(v=>{const k=rvCom(v,+r.pct||0);t+=`• ${v.f||""} ${v.cl} – ${v.a}: ${money(k.gan)}${k.por?` (falta ${money(k.por)} cuando pague el cliente)`:""}\n`});
+  if(o.vs.length>25)t+=`…y ${o.vs.length-25} ventas más\n`;
+  t+=`\n✅ Comisión ganada: ${money(o.cg)}\n⏳ Por ganar: ${money(o.cp)}\n💵 Ya pagado: ${money(o.pag)}\n👉 *Le debemos: ${money(Math.max(0,o.deb))}*`;return t}
+// --- eventos
+$("rvTop").addEventListener("input",e=>{if(e.target.id==="rcR"){const r=RV[+e.target.value];if(r)$("rcPct").value=+r.pct||0}rvCalc()});
+$("rvTop").addEventListener("change",e=>{if(e.target.id==="rcR"){const r=RV[+e.target.value];if(r)$("rcPct").value=+r.pct||0}rvCalc()});
+$("aTbl").addEventListener("click",e=>{if(aVista!=="revs")return;const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+  if(t.id==="rvAdd"){const g=k=>$("aTbl").querySelector(`[data-${k}="nuevo"]`);const n=g("rn").value.trim().toUpperCase();if(!n)return toast("Escriba el nombre del revendedor");if(rvDe(n))return toast("Ese revendedor ya está");
+    RV.push({n,tel:g("rt").value.trim(),pct:Math.min(100,Math.max(0,+g("rp").value||0)),pag:[]});rvGuardar();$("rvTop").dataset.n="";rvRender();vListas();toast("🤝 Revendedor agregado: "+n);return}
+  if(d.rver!==undefined){const r=RV[+d.rver];rvAbierto=rvAbierto===aNorm(r.n)?"":aNorm(r.n);rvRender();return}
+  if(d.rpag!==undefined){const r=RV[+d.rpag],o=rvDatos().get(r);const s=prompt(`¿Cuánto le pagó a ${r.n}?\nLe debe ${money(Math.max(0,o.deb))}.`,Math.max(0,o.deb)||"");if(s==null)return;const m=Math.round(+String(s).replace(/[^\d.]/g,"")||0);if(!m)return toast("Escriba un monto");
+    const n=(prompt("¿Cómo le pagó? (SINPE, efectivo…) · opcional","SINPE")||"").trim();r.pag=r.pag||[];r.pag.push({f:rvHoyCR(),m,n});rvGuardar();rvRender();toast(`💵 Pago de ${money(m)} anotado a ${r.n}`);return}
+  if(d.rwa!==undefined){const r=RV[+d.rwa],t2=String(r.tel||"").replace(/\D/g,""),txt=encodeURIComponent(rvResumen(r));window.open(`https://wa.me/${t2?(t2.length===8?"506"+t2:t2):""}?text=${txt}`,"_blank","noopener");return}
+  if(d.rpdel){const[i,j]=d.rpdel.split(",").map(Number);if(!t.dataset.armed){t.dataset.armed=1;t.classList.add("arm");t.textContent="¿Quitar?";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.classList.remove("arm");t.innerHTML=XDEL}},3000);return}RV[i].pag.splice(j,1);rvGuardar();rvRender();return}
+  if(d.rdel!==undefined){if(!t.dataset.armed){t.dataset.armed=1;t.classList.add("arm");t.textContent="¿Eliminar?";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.classList.remove("arm");t.innerHTML=XDEL}},3000);return}
+    const r=RV[+d.rdel];if(AV&&AV.L.some(v=>aNorm(v.rev)===aNorm(r.n)))return toast("Tiene ventas a su nombre: primero quíteselas en 🧾 Ventas");RV.splice(+d.rdel,1);rvGuardar();$("rvTop").dataset.n="";rvRender();return}});
+$("aTbl").addEventListener("change",e=>{if(aVista!=="revs")return;const t=e.target,d=t.dataset,i=d.rn??d.rt??d.rp;if(i===undefined||i==="nuevo")return;const r=RV[+i];if(!r)return;
+  if(d.rn!==undefined){const n=t.value.trim().toUpperCase(),viejo=r.n;if(!n||(rvDe(n)&&rvDe(n)!==r)){t.value=viejo;return toast("Ese nombre no se puede usar")}
+    r.n=n;if(AV){AV.L.forEach(v=>{if(aNorm(v.rev)===aNorm(viejo))v.rev=n});xGuardar()}}
+  if(d.rt!==undefined)r.tel=t.value.trim();
+  if(d.rp!==undefined)r.pct=Math.min(100,Math.max(0,+t.value||0));
+  rvGuardar();$("rvTop").dataset.n="";rvRender();toast("Revendedor guardado")});
+// El cliente es del revendedor: al escribir un cliente que ya tiene revendedor, se pone solo
+$("vCl").addEventListener("change",()=>{if($("vRev").value||!AV)return;const v=AV.L.find(x=>x.rev&&aNorm(x.cl)===aNorm($("vCl").value));if(v){$("vRev").value=v.rev;toast("🤝 Cliente de "+v.rev)}});
 function aRender(){
   if(!$("vF").value)$("vF").value=aHoy();
   if(!AV){$("aBody").hidden=false;$("aXls").hidden=true;$("aK").innerHTML="";$("aTbl").innerHTML='<tbody><tr><td class="inote">Cargue su Excel o agregue la primera venta con el formulario de arriba.</td></tr></tbody>';return}
@@ -1143,6 +1217,7 @@ function aRender(){
   const arts=aArts(L);
   $("aK").innerHTML=`<div><span>Ventas</span><b>${L.length}</b><small>${arts.length} artículos distintos</small></div><div><span>Compra (costo)</span><b>${money(tc)}</b></div><div><span>Precio dado</span><b>${money(tp)}</b></div><div class="hi"><span>Ganancia</span><b>${money(tg)}</b><small>${tp?Math.round(tg/tp*100):0}% de margen</small></div><div><span>En el catálogo</span><b>${arts.filter(a=>enc.has(a.k)).length} / ${arts.length}</b><small>artículos ya publicados o guardados</small></div>`;
   const cats=[...new Set([...C.map(c=>c.cat),...CATG.map(x=>x[1]),"Otros"])];
+  $("rvTop").hidden=aVista!=="revs";if(aVista==="revs"){rvRender();return}
   if(aVista==="provs"){pvRender();return}
   if(aVista==="arts"){
     let l=arts;if($("aNoCat").checked)l=l.filter(a=>!enc.has(a.k));l=aOrdenar(l);
@@ -1185,7 +1260,7 @@ $("art").addEventListener("change",e=>{const t=e.target;
       if(k==="pv"&&!xNuevo.tel){const p=pvDe(val);if(p&&(p.tel||p.web)){xNuevo.tel=p.tel||p.web;const i=t.closest("tr").querySelector('[data-k="tel"]');if(i)i.value=xNuevo.tel}}
       if(false&&k==="cl"&&!xNuevo.tel){const u=AV.L.find(x=>aNorm(x.cl)===aNorm(val)&&x.tel);if(u){xNuevo.tel=u.tel;const i=t.closest("tr").querySelector('[data-k="tel"]');if(i)i.value=u.tel}}
       if(k==="a"){const u=[...AV.L].reverse().find(x=>aNorm(x.a)===aNorm(val));if(u){const tr=t.closest("tr");[["c",u.c],["p",u.p],["pv",u.pv]].forEach(([kk,vv])=>{if(!xNuevo[kk]&&vv){xNuevo[kk]=vv;const i=tr.querySelector(`[data-k="${kk}"]`);if(i)i.value=vv}})}}
-      if(xNuevo.cl&&xNuevo.a){const v=Object.assign({id:"w"+Date.now().toString(36),web:1,f:aHoy(),cl:"",tel:"",a:"",pv:"",fac:"",rev:"",c:0,p:0,s:0,lim:"",gar:"",ft:""},xNuevo);v.ft=aSumar(v.f,v.lim);aCalc(v);AV.L.unshift(v);xNuevo={};xGuardar();
+      if(xNuevo.cl&&xNuevo.a){const v=Object.assign({id:"w"+Date.now().toString(36),web:1,f:aHoy(),cl:"",tel:"",a:"",pv:"",fac:"",rev:"",c:0,p:0,s:0,lim:"",gar:"",ft:""},xNuevo);if(!v.rev){const o=AV.L.find(x=>x.rev&&aNorm(x.cl)===aNorm(v.cl));if(o)v.rev=o.rev}v.ft=aSumar(v.f,v.lim);aCalc(v);AV.L.unshift(v);xNuevo={};xGuardar();
         const sig=k;aRender();toast("➕ Venta agregada: "+v.a);const f=$("aTbl").querySelector(`tr[data-row="${v.id}"] [data-k="${sig==="a"?"c":"a"}"]`);if(f)f.focus()}
       return}
     const v=AV.L.find(x=>x.id===t.dataset.x);if(!v)return;const pvAnt=v.pv;v[k]=val;
@@ -1369,13 +1444,13 @@ async function usarAutorizacion(code){try{const r=await SEGU.abrirAprobacion(cod
   catch(e){if($("soE")){$("soE").textContent=e.message||"No sirvió la autorización.";$("soE").hidden=false}else toast(e.message||"No sirvió la autorización.")}}
 window.addEventListener("hashchange",()=>{if(/#ok=/.test(location.hash))okDesdeHash()});
 // ---- 🔑 Ventas, gastos y proveedores: cualquier cambio pide la clave del dueño ----
-(function(){const K=new Set([AK,GK,PK2]),orig=Storage.prototype.setItem;window.__lsOrig=orig;const _x=0,pend=new Map();let ult=0,abierto=false;
+(function(){const K=new Set([AK,GK,PK2,"dalacell-revendedores"]),orig=Storage.prototype.setItem;window.__lsOrig=orig;const _x=0,pend=new Map();let ult=0,abierto=false;
   ["pointerdown","keydown"].forEach(t=>addEventListener(t,e=>{if(e.isTrusted)ult=Date.now()},true));
   Storage.prototype.setItem=function(k,v){if(this!==localStorage||!K.has(k)||window.SUB||!window.__claveOk||claveVig()||Date.now()-ult>15000||localStorage.getItem(k)===v)return orig.call(this,k,v);
     pend.set(k,v);if(abierto)return;abierto=true;
     pedirClave("Para guardar este cambio escriba su clave de dueño.").then(ok=>{abierto=false;const P=[...pend];pend.clear();
       if(ok){P.forEach(([kk,vv])=>orig.call(localStorage,kk,vv));return}
-      try{AV=JSON.parse(localStorage.getItem(AK)||"null")}catch(_){}try{const g=JSON.parse(localStorage.getItem(GK)||"null");if(g)GS=g;else{GS.G=[];GS.P=[]}}catch(_){}try{PV=JSON.parse(localStorage.getItem(PK2)||"[]")||[]}catch(_){}
+      try{AV=JSON.parse(localStorage.getItem(AK)||"null")}catch(_){}try{const g=JSON.parse(localStorage.getItem(GK)||"null");if(g)GS=g;else{GS.G=[];GS.P=[]}}catch(_){}try{PV=JSON.parse(localStorage.getItem(PK2)||"[]")||[]}catch(_){}try{rvLoad()}catch(_){}
       try{if(!$("art").hidden&&AV)aRender()}catch(_){}try{if(!$("gas").hidden)gRender()}catch(_){}toast("✋ Cambio cancelado: no se guardó")})}})();
 window.addEventListener("storage",e=>{if(e.key==="dalacell-autorizado"&&e.newValue){usarAutorizacion(e.newValue);localStorage.removeItem("dalacell-autorizado")}});
 function okDesdeHash(){const m=/#ok=([\w-]+)/.exec(location.hash);if(!m)return;history.replaceState(null,"",location.pathname+"#productos");
@@ -1583,7 +1658,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
 <script src="atras.js" defer></script><script src="chat-flotante.js?v=2" defer></script>
 <script src="icono-vivo.js" defer></script>
 <script src="cli-avisos.js?v=4" defer></script>
-<script src="nube-dueno.js?v=3"></script>
-<script>document.write('<script src="drive-config.js?v='+Date.now()+'"><\/script>')</script><script src="drive-respaldo.js?v=2"></script>
+<script src="nube-dueno.js?v=4"></script>
+<script>document.write('<script src="drive-config.js?v='+Date.now()+'"><\/script>')</script><script src="drive-respaldo.js?v=3"></script>
 </body>
 </html>

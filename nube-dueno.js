@@ -5,7 +5,7 @@
   var C=window.SUPA||{};if(!C.url||!C.key)return;
   var ADM=String(C.admin||"brianyzaack@gmail.com").toLowerCase();
   var REF=(/https:\/\/([^.]+)\./.exec(C.url)||[])[1],SKEY="sb-"+REF+"-auth-token";
-  var CLAVES=["dalacell-ventas-excel","dalacell-gastos","dalacell-proveedores"];
+  var CLAVES=["dalacell-ventas-excel","dalacell-gastos","dalacell-proveedores","dalacell-revendedores"];
   var ls={get:function(k){try{return localStorage.getItem(k)}catch(_){return null}},
           set:function(k,v){try{(window.__lsOrig||Storage.prototype.setItem).call(localStorage,k,v)}catch(_){}},
           del:function(k){try{localStorage.removeItem(k)}catch(_){}}};
