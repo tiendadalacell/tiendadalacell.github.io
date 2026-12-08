@@ -6,7 +6,7 @@
   var CFG=window.DRIVE_CFG||{};
   try{if(window.SUB||sessionStorage.getItem("dalacell-sub")||localStorage.getItem("dalacell-sub-rec"))return}catch(_){}
   var CADA=30*60000,CARPETA="DALACELL Respaldos",GUARDAR=150;
-  var LS=["dalacell-ventas-excel","dalacell-gastos","dalacell-proveedores"];
+  var LS=["dalacell-ventas-excel","dalacell-gastos","dalacell-proveedores","dalacell-revendedores"];
   var ARCH=["clientes.js","tienda-productos.js","tienda-config.js","tienda-borrador.js","seguridad.js","supabase-config.js","version.json"];
   var tok=null,tokHasta=0,cliente=null,carpetaId=null;
   var ls=function(k){try{return localStorage.getItem(k)}catch(_){return null}};
