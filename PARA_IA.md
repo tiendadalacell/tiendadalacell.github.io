@@ -151,3 +151,9 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - Pagos al colaborador: `DB.colPag[idColaborador] = [{f, m, n}]`.
 - Solo el dueño lo ve (va dentro de `maestro`, cifrado). `armarClientes` publica al cliente solo `{f,d,c,p}` de cada compra: **no agregue** `com`, `col` ni `co` ahí.
 - Pantalla: 👥 Colaboradores → **💰 Ventas y ganancia** de cada uno. El código está dentro del programa principal de `admin-clientes.html`, justo antes de su cierre (busque "Ventas de colaboradores").
+
+## Clientes y ganancias de cada colaborador (dic 2026)
+- En **Pedidos → ⚙️ Colaboradores**, cada colaborador (no mensajero) tiene un cuadro con: clientes, vendido, abonado, saldo, **ganancia de la tienda** (precio − costo 🔒 − comisión), **comisión ganada** (conforme pagan los clientes) y **le debe**. Arriba va el total de todos.
+- **👥 Ver y ligar clientes**: buscar y ligar clientes (pone `cliente.vcol = id del colaborador`), pasar un cliente de un colaborador a otro, o quitarlo.
+- **Comisión % de la ganancia** por colaborador (`colab.pct`, privado: no se publica en `colab/equipo.json`). Se usa en los artículos que no tienen comisión anotada en la factura (`x.com`) y que sí tienen costo (`x.co`). Lo calcula `comDe(x,id)` dentro de `colDatos()`.
+- **💵 Pagar** anota en `DB.colPag[id]` (lo mismo que el detalle de Colaboradores).
