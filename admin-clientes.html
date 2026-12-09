@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="134";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="135";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3965,6 +3965,96 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
 })();</script>
 <script src="nube-dueno.js?v=5"></script>
 <script>document.write('<script src="drive-config.js?v='+Date.now()+'"><\/script>')</script><script src="drive-respaldo.js?v=3"></script>
+<!-- ✨ Mejoras de apariencia (dic 2026): estado de guardado claro, aviso cuando no se sube a internet, menú Herramientas y botones legibles. Solo cambia cómo se ve; no toca los datos. -->
+<style>
+.hero .status{display:none!important}
+#tkChip{display:none!important}
+.gpill{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:0 16px 0 6px;border-radius:999px;font:700 .92rem var(--body,Inter),system-ui;border:1px solid;cursor:default;white-space:nowrap;margin-right:auto}
+.gpill i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.95rem}
+.gpill[data-e=ok]{background:#f0fdf4;color:#15803d;border-color:#bbf7d0}.gpill[data-e=ok] i{background:#dcfce7}
+.gpill[data-e=saving]{background:#f5f3ff;color:#5b21b6;border-color:#ddd6fe}.gpill[data-e=saving] i{background:#ede9fe}
+.gpill[data-e=pend]{background:#fffbeb;color:#92400e;border-color:#fde68a}.gpill[data-e=pend] i{background:#fef3c7}
+.gpill[data-e=bad],.gpill[data-e=off]{background:#fef2f2;color:#b91c1c;border-color:#fecaca;cursor:pointer;animation:gpulse 1.8s ease infinite}.gpill[data-e=bad] i,.gpill[data-e=off] i{background:#fee2e2}
+.gspin{width:15px;height:15px;border:3px solid #c4b5fd;border-top-color:#7c3aed;border-radius:50%;animation:gsp .8s linear infinite}
+@keyframes gsp{to{transform:rotate(360deg)}}@keyframes gpulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.45)}50%{box-shadow:0 0 0 8px rgba(239,68,68,0)}}
+.gcardw{margin-top:14px}.gcard{width:100%;background:linear-gradient(135deg,#fff,#fff7f7);border:1px solid #fecaca;border-radius:20px;padding:18px 22px;display:flex;gap:18px;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.35);color:#3b1d1d;animation:gin .5s ease}
+.gcard .gi{width:58px;height:58px;border-radius:16px;background:#fee2e2;display:grid;place-items:center;font-size:28px;flex:none}
+.gcard b.t{display:block;font:800 1.15rem var(--display,Inter),system-ui;color:#7f1d1d}.gcard p{margin:4px 0 0;font-size:.95rem;line-height:1.45;color:#6b4b4b}
+.gcard .gb{display:flex;gap:8px;flex-wrap:wrap}.gcard button{min-height:48px;border-radius:14px;font:800 1rem system-ui;padding:0 20px;cursor:pointer;border:0}
+.gcard .gc{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff}.gcard .gl{background:transparent;color:#7f1d1d;border:1px solid #fecaca}
+@keyframes gin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.gwrap{position:relative;margin-left:auto}.actrow .save{margin-left:0!important}
+.gmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:290px;background:var(--surface,#fff);color:var(--ink,#1f1630);border:1px solid var(--line,#e5e0ee);border-radius:18px;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:gin .2s ease}
+.gmenu[hidden]{display:none!important}
+.gmenu h6{margin:8px 10px 4px;font:800 .7rem system-ui;letter-spacing:.09em;color:var(--muted,#8a7aa6);text-transform:uppercase}
+.gmenu hr{border:0;border-top:1px solid var(--line,#eee);margin:6px 4px}
+.gmenu .btn.act{display:flex!important;width:100%;justify-content:flex-start;background:transparent!important;border:0!important;box-shadow:none!important;padding:11px 12px!important;border-radius:11px;font-size:.95rem;transform:none!important}
+.gmenu .btn.act[hidden]{display:none!important}
+.gmenu .btn.act:hover{background:rgba(124,58,237,.1)!important}
+#pdChats,#pdDemo{background:#2a1748!important;color:#f3e8ff!important;border:1px solid #7c3aed!important}
+#pdK>*{position:relative;overflow:hidden}#pdK>*:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#a855f7}
+#pdK>*:nth-child(1):before{background:#f59e0b}#pdK>*:nth-child(2):before{background:#3b82f6}#pdK>*:nth-child(3):before{background:#22c55e}
+#dlxAtras{left:14px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
+#nubeChip,#driveChip{left:18px!important;width:40px!important;height:40px!important;border-radius:13px!important}
+#nubeChip{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}#driveChip{bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
+.gwiz{position:fixed;inset:0;z-index:9995;background:rgba(11,7,16,.6);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px}
+.gwiz>div{background:#fff;color:#1f1630;border-radius:24px;padding:26px 28px;max-width:600px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.55);animation:gin .3s ease}
+.gwiz .st{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-radius:14px;margin-top:10px;border:1px solid #eee7f7}
+.gwiz .st i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#ede9fe;color:#6d28d9;display:grid;place-items:center;font-weight:800;flex:none}
+.gwiz .st span{color:#6b5b86;font-size:.92rem}
+.gwiz button{min-height:48px;border-radius:14px;font:800 1rem system-ui;padding:0 20px;cursor:pointer;border:0}
+@media(max-width:700px){.gpill{width:100%;justify-content:flex-start;margin-right:0}.gcard{flex-direction:column;align-items:stretch;text-align:left}.gwrap{width:100%;margin-left:0}.gwrap>.btn{width:100%;justify-content:center}.gmenu{left:0;right:0;min-width:0}}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var row=document.querySelector(".actrow"),st=$("status");if(!row||!st)return;
+  // --- 🧰 Herramientas: se mueven los mismos botones (siguen funcionando igual)
+  var w=document.createElement("div");w.className="gwrap";
+  w.innerHTML='<button type="button" class="btn act" id="gHerr" aria-haspopup="true" aria-expanded="false">🧰 Herramientas ▾</button><div class="gmenu" id="gMenu" hidden role="menu"><h6>Cobros</h6><div id="gM1"></div><hr><h6>Seguridad de los datos</h6><div id="gM2"></div><hr><div id="gM3"></div></div>';
+  var pub=$("publish");row.insertBefore(w,pub);
+  function mover(){["atrBtn","abn"].forEach(function(i){var b=$(i);if(b)$("gM1").appendChild(b)});
+    ["bkBtn","rcBtn","ghCfgBtn"].forEach(function(i){var b=$(i);if(b)$("gM2").appendChild(b)});
+    [].slice.call(row.querySelectorAll(":scope > .btn.act.ghost")).forEach(function(b){if(/Avisar/.test(b.textContent))$("gM3").appendChild(b)})}
+  mover();setTimeout(mover,0);setTimeout(mover,1500);
+  var menu=$("gMenu"),hb=$("gHerr");
+  hb.onclick=function(e){e.stopPropagation();menu.hidden=!menu.hidden;hb.setAttribute("aria-expanded",!menu.hidden)};
+  menu.addEventListener("click",function(e){if(e.target.closest(".btn"))setTimeout(function(){menu.hidden=true;hb.setAttribute("aria-expanded","false")},0)});
+  document.addEventListener("click",function(e){if(!w.contains(e.target)){menu.hidden=true;hb.setAttribute("aria-expanded","false")}});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")menu.hidden=true});
+  // --- estado de guardado
+  var pill=document.createElement("span");pill.className="gpill";pill.id="gPill";pill.setAttribute("role","status");pill.setAttribute("aria-live","polite");row.insertBefore(pill,row.firstChild);
+  var card=null,luego=false;try{luego=sessionStorage.getItem("dlx-gcard-luego")==="1"}catch(_){}
+  function ultimo(){var a=window.__datAct;if(!a)return"";try{return new Date(a).toLocaleString("es-CR",{timeZone:"America/Costa_Rica",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}catch(_){return""}}
+  function pinta(){var t=st.textContent||"",tok=!!(window.GHPUB&&GHPUB.tok()),e,txt,ic;
+    if(/Guardando/i.test(t)){e="saving";ic='<span class="gspin"></span>';txt="Guardando en internet…"}
+    else if(/No se guardó|no se guardó|sin nombre/i.test(t)){e="bad";ic="⚠️";txt="No se pudo guardar en internet"}
+    else if(!tok){e="off";ic="⚠️";txt="No se guarda en internet en este aparato"}
+    else if(/Se guarda solo|sin guardar/i.test(t)){e="pend";ic="●";txt="Cambios por subir · se guardan solos"}
+    else{e="ok";ic="✓";var h=/(\d{1,2}:\d{2}.*)$/.exec(t);txt="Guardado en internet"+(h?" · "+h[1]:"")}
+    pill.dataset.e=e;pill.innerHTML="<i>"+ic+"</i>"+txt;pill.title=t;
+    var mal=e==="bad"||e==="off";
+    if(mal&&!luego){if(!card){var cw=document.createElement("div");cw.className="wrap gcardw";card=document.createElement("div");card.className="gcard";card.setAttribute("role","alert");cw.appendChild(card);var bar=document.querySelector(".bar");bar.parentNode.insertBefore(cw,bar.nextSibling)}
+      var u=ultimo();
+      card.innerHTML='<div class="gi">☁️</div><div style="flex:1;min-width:0"><b class="t">Tus cambios están seguros en este aparato</b><p>Pero <b>no se están subiendo a internet</b>, así que no se ven en el celular, la app ni otros aparatos.'+(u?'<br><b style="color:#b91c1c">Lo último que se subió fue el '+u.replace(/\.$/,"")+'.</b>':'')+'</p></div><div class="gb"><button type="button" class="gc" id="gCon">🔑 Conectar ahora</button><button type="button" class="gl" id="gLue">Luego</button></div>';
+      $("gCon").onclick=wiz;$("gLue").onclick=function(){luego=true;try{sessionStorage.setItem("dlx-gcard-luego","1")}catch(_){}card.parentNode.remove();card=null}}
+    else if(!mal&&card){card.parentNode.remove();card=null}}
+  pill.onclick=function(){if(pill.dataset.e==="bad"||pill.dataset.e==="off")wiz()};
+  // --- asistente para conectar
+  function wiz(){if(!window.GHPUB)return;var d=document.createElement("div");d.className="gwiz";
+    d.innerHTML='<div role="dialog" aria-modal="true" aria-labelledby="gwT"><div style="display:flex;gap:12px;align-items:center"><div style="width:48px;height:48px;border-radius:14px;background:#ede9fe;display:grid;place-items:center;font-size:24px">🔑</div><div><b id="gwT" style="font:800 1.35rem system-ui">Conectar con internet</b><div style="color:#6b5b86;font-size:.92rem">3 pasos · menos de 2 minutos · no se borra nada</div></div></div>'+
+      '<div class="st"><i>1</i><div><b>Abrir GitHub</b><br><span>Se abre la página para crear la llave nueva.</span></div></div>'+
+      '<div class="st"><i>2</i><div><b>Copiar la llave nueva</b><br><span>Póngale la fecha más larga para que no se venza.</span></div></div>'+
+      '<div class="st"><i>3</i><div><b>Pegarla aquí</b><br><span>El programa revisa que sirva y después sube todo, juntándolo con lo que haya en internet.</span></div></div>'+
+      '<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button type="button" id="gwGo" style="flex:1;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff">Empezar</button><button type="button" id="gwX" style="background:#f1edf8;color:#3b2a57">Cerrar</button></div></div>';
+    document.body.appendChild(d);
+    d.querySelector("#gwX").onclick=function(){d.remove()};d.onclick=function(e){if(e.target===d)d.remove()};
+    d.querySelector("#gwGo").onclick=function(){d.remove();GHPUB.config(function(){try{if(typeof guardarNube==="function")guardarNube(true)}catch(_){}setTimeout(pinta,500)})}}
+  new MutationObserver(pinta).observe(st,{childList:true,characterData:true,subtree:true});
+  pinta();setInterval(pinta,5000);
+})();
+</script>
+
 </body>
 </html>
 
