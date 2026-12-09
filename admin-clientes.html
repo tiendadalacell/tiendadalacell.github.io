@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="138";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="admin-clientes.html",V="139";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -186,6 +186,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .cobt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.copct{display:flex;align-items:center;gap:6px;font-size:.85rem;margin:0;text-transform:none;letter-spacing:0;font-weight:600}.copct input{width:70px;padding:6px 8px}
 .coll,.cores{display:flex;flex-direction:column;gap:6px;margin-top:8px}.colr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);flex-wrap:wrap}.colr>div:first-child{flex:1;min-width:150px}.colr small{display:block}.colr .n{text-align:right}.colr .n b{display:block}
 .coadd2{margin-top:10px}.coadd2 label{text-transform:none;letter-spacing:0;font-weight:700}.coadd2 input{width:100%;margin-top:4px}
+.cosin{margin-top:10px;display:flex;flex-direction:column;gap:6px;border:1px dashed #f59e0b;border-radius:12px;padding:10px;background:rgba(245,158,11,.08)}.cosin>b{font-size:.88rem;color:#b45309}
 .cotot{border:1px solid #a855f7;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(135deg,rgba(124,58,237,.08),transparent)}
 .cogrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0}.cogrow small{display:block}.cogrow .btns{display:flex;gap:6px;flex-wrap:wrap}
 .coadd{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;align-items:end;margin-top:6px}.coadd>b{grid-column:1/-1}.coadd .err{grid-column:1/-1}
@@ -3627,14 +3628,15 @@ $("chpF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("chpE").textConte
     function stats(id){const o=colDatos().get(id)||{com:0,ya:0,por:0,pag:0,deb:0};
       const cls=(DB.clientes||[]).filter(c=>c.vcol===id);let ven=0,ab=0,sal=0,gan=0,sinc=0;
       cls.forEach(c=>{const T=totals(c);ven+=T.t;ab+=T.p;sal+=Math.max(0,T.s)});
-      (DB.clientes||[]).forEach(c=>(c.compras||[]).forEach(x=>{if((x.col||c.vcol)!==id)return;const g=gananciaDe(x);if(g==null){sinc++;return}gan+=g-comDe(x,id)}));
-      return{cls,ven,ab,sal,gan,sinc,com:o.com,ya:o.ya,por:o.por,pag:o.pag,deb:o.deb}}
+      const sinL=[];(DB.clientes||[]).forEach(c=>(c.compras||[]).forEach((x,i)=>{if((x.col||c.vcol)!==id)return;const g=gananciaDe(x);if(g==null){sinc++;if(!(+x.com>0))sinL.push({c,x,i});return}gan+=g-comDe(x,id)}));
+      return{cls,ven,ab,sal,gan,sinc,sinL,com:o.com,ya:o.ya,por:o.por,pag:o.pag,deb:o.deb}}
     const kpi=(t,v,s,cl)=>`<div class="${cl||""}"><span>${t}</span><b>${v}</b>${s?`<small>${s}</small>`:""}</div>`;
     function caja(c){const S=stats(c.id),ab=abiertos.has(c.id),q=busca[c.id]||"";
       let h=`<div class="cocli" data-cocli="${esc(c.id)}"><div class="cock">
         ${kpi("👥 Clientes",S.cls.length)}${kpi("Vendido",money(S.ven))}${kpi("Abonado",money(S.ab),"","g")}${kpi("Saldo",money(S.sal),"","r")}
         ${kpi("🏪 Ganancia de la tienda",money(S.gan),S.sinc?`ya restada la comisión · ${S.sinc} artículo${S.sinc===1?"":"s"} sin costo 🔒`:"ya restada la comisión","hi")}
-        ${kpi("🤝 Comisión ganada",money(S.ya),S.por?`falta ${money(S.por)} (clientes deben)`:"")}${kpi("Le debe",money(Math.max(0,S.deb)),S.pag?`ya le pagó ${money(S.pag)}`:"","r")}</div>
+        ${kpi("🤝 Comisión"+(+c.pct?" "+(+c.pct)+"%":""),money(S.com),S.com?`ganada ${money(S.ya)}${S.por?` · falta ${money(S.por)} (se gana cuando paguen)`:""}`:(S.sinL.length?"falta el costo 🔒 (abajo)":""))}${kpi("Le debe",money(Math.max(0,S.deb)),S.pag?`ya le pagó ${money(S.pag)}`:"","r")}</div>
+        ${S.sinL.length?`<div class="cosin"><b>⚠️ ${S.sinL.length} artículo${S.sinL.length===1?"":"s"} sin costo 🔒: escriba cuánto le costó a usted (cada uno) para calcular la ganancia${+c.pct?" y el "+(+c.pct)+"% de "+esc(c.n):""}.</b>${S.sinL.slice(0,15).map(v=>`<div class="colr"><div><b>${esc(v.x.d||"Artículo")}</b><small class="muted">${esc(nomCli(v.c))} · ${fdate(v.x.f)} · ${Math.max(1,+v.x.c||1)} × ${money(+v.x.p||0)}</small></div><label class="copct">Costo c/u 🔒 <input type="number" min="0" step="1" inputmode="numeric" data-cocost="${esc(v.c.id)}|${v.i}" placeholder="₡" style="width:110px"></label></div>`).join("")}</div>`:""}
         <div class="cobt"><button type="button" class="btn main small" data-cover="${esc(c.id)}">${ab?"▲ Cerrar":"👥 Ver y ligar clientes"}</button>
         <label class="copct">Comisión <input type="number" min="0" max="100" step="1" inputmode="numeric" data-copct="${esc(c.id)}" value="${+c.pct||""}" placeholder="0"> % de la ganancia</label>
         <button type="button" class="btn ok small" data-copag="${esc(c.id)}">💵 Pagar</button></div>`;
@@ -3663,7 +3665,9 @@ $("chpF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("chpE").textConte
       if(d.copag){const id=d.copag,S=stats(id),n=nomCol(id);const s=prompt(`¿Cuánto le pagó a ${n}?\nLe debe ${money(Math.max(0,S.deb))}.`,Math.max(0,S.deb)||"");if(s==null)return;const m=Math.round(+String(s).replace(/[^\d.]/g,"")||0);if(!(m>0))return toast("Escriba un monto");
         const how=(prompt("¿Cómo le pagó? (SINPE, efectivo…) · opcional","SINPE")||"").trim();(PAG()[id]=PAG()[id]||[]).push({f:today(),m,n:how});saveDraft();repintar();toast(`💵 Pago de ${money(m)} anotado a ${n}`)}});
     box.addEventListener("input",e=>{const i=e.target;if(i.dataset.cobus){busca[i.dataset.cobus]=i.value;const r=i.closest(".coadd2").querySelector(".cores");if(r)r.innerHTML=resultados(i.dataset.cobus,i.value)}});
-    box.addEventListener("change",e=>{const i=e.target;if(!i.dataset.copct)return;const c=colabs().find(x=>x.id===i.dataset.copct);if(!c)return;const v=Math.min(100,Math.max(0,Math.round(+i.value||0)));if(v)c.pct=v;else delete c.pct;saveDraft();repintar();toast(v?`Comisión de ${c.n}: ${v}% de la ganancia (en lo que no tenga comisión anotada)`:`Sin % de comisión para ${c.n}`)});
+    box.addEventListener("change",e=>{const i=e.target;if(i.dataset.cocost){const[cid,ix]=i.dataset.cocost.split("|"),c=(DB.clientes||[]).find(z=>z.id===cid),x=c&&c.compras[+ix];const v=Math.round(+i.value||0);if(!x||!(v>0))return;
+        if(v>=(+x.p||0)&&!confirm(`El costo (${money(v)}) es igual o más que el precio (${money(+x.p||0)}). ¿Lo guardo así?`))return;x.co=v;saveDraft();repintar();toast(`Costo de ${x.d||"artículo"} guardado 🔒`);return}
+      if(!i.dataset.copct)return;const c=colabs().find(x=>x.id===i.dataset.copct);if(!c)return;const v=Math.min(100,Math.max(0,Math.round(+i.value||0)));if(v)c.pct=v;else delete c.pct;saveDraft();repintar();toast(v?`Comisión de ${c.n}: ${v}% de la ganancia (en lo que no tenga comisión anotada)`:`Sin % de comisión para ${c.n}`)});
   }
 })();
 })();
