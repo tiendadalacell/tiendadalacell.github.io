@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"146"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"147"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3866,22 +3866,6 @@ window.COLAB=(()=>{
     catch(_){er("Clave incorrecta.");$("gColB").disabled=false;$("gColB").textContent="Entrar"}};
   let m="adm";try{m=localStorage.getItem(MK)||"adm"}catch(_){}
   if(m==="col")modo("col");
-})();
-</script>
-<!-- 🔄 Aviso de versión nueva: cuando se sube un version.json nuevo, todas las apps abiertas lo avisan -->
-<div id="avisoAct" hidden style="position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;width:min(460px,calc(100% - 24px));background:#141A24;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35);font:500 15px/1.4 system-ui,-apple-system,Roboto,sans-serif;display:none;gap:12px;align-items:center">
-  <div style="flex:1;min-width:0"><b style="display:block;font-size:16px">🔄 Hay una versión nueva</b><span id="avisoActN" style="opacity:.85;font-size:13px"></span></div>
-  <button type="button" id="avisoActB" style="border:0;border-radius:12px;padding:11px 16px;background:#1FAF5A;color:#fff;font:800 15px system-ui;cursor:pointer;white-space:nowrap">Actualizar</button>
-</div>
-<script>
-(function(){
-  var V0=null,el=document.getElementById("avisoAct");
-  function ver(){return fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
-  function revisar(){ver().then(function(j){if(!j||!j.v)return;if(V0===null){V0=j.v;return}
-    if(j.v!==V0){document.getElementById("avisoActN").textContent=j.notas||"Toque Actualizar para ver los cambios.";el.hidden=false;el.style.display="flex"}})}
-  document.getElementById("avisoActB").onclick=function(){location.reload()};
-  revisar();setInterval(function(){if(!document.hidden)revisar()},120000);
-  document.addEventListener("visibilitychange",function(){if(!document.hidden)revisar()});
 })();
 </script>
 <script>

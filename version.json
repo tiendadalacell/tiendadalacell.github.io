@@ -1,9 +1,9 @@
 {
- "v": "2026-12-09T17:00:00.000Z",
- "notas": "Colaboradores: la comisión por % se redondea a los miles (₡28 800 → ₡29 000).",
+ "v": "2026-12-09T17:05:00.000Z",
+ "notas": "Un solo aviso de actualizaciones (se quitó el repetido).",
  "paginas": {
   "acceder.html": "48",
-  "admin-clientes.html": "146",
+  "admin-clientes.html": "147",
   "admin.html": "74",
   "app.html": "52",
   "aprobar.html": "20",
