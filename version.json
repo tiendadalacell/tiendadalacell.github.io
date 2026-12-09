@@ -1,9 +1,9 @@
 {
- "v": "2026-12-09T16:50:00.000Z",
- "notas": "Colaboradores: el % de comisión acepta decimales (ej. 2.5 %).",
+ "v": "2026-12-09T17:00:00.000Z",
+ "notas": "Colaboradores: la comisión por % se redondea a los miles (₡28 800 → ₡29 000).",
  "paginas": {
   "acceder.html": "48",
-  "admin-clientes.html": "145",
+  "admin-clientes.html": "146",
   "admin.html": "74",
   "app.html": "52",
   "aprobar.html": "20",
