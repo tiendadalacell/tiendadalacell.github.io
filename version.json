@@ -1,9 +1,9 @@
 {
- "v": "2026-12-09T16:40:00.000Z",
- "notas": "Colaboradores: la comisión va completa desde la factura; los abonos del cliente ya no la rebajan.",
+ "v": "2026-12-09T16:50:00.000Z",
+ "notas": "Colaboradores: el % de comisión acepta decimales (ej. 2.5 %).",
  "paginas": {
   "acceder.html": "48",
-  "admin-clientes.html": "144",
+  "admin-clientes.html": "145",
   "admin.html": "74",
   "app.html": "52",
   "aprobar.html": "20",
