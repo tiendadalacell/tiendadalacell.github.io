@@ -143,3 +143,11 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - `admin-clientes.html` sube el resumen de saldos (nombre visible `nc`, o `n` si no hay) al guardar, y muestra en Cobros los abonos pendientes para **Aplicar/Rechazar**.
 - El sub entra en `subadmin.html`; el chat en `chat-clientes.html` en modo sub (sin borrar, archivar ni agregar montos).
 - **Versiones:** si sube el número de una página en `version.json`, cambie también `V="…"` en la primera línea de esa página; si no coinciden, la página se recarga.
+
+## Ventas de colaboradores (dic 2026)
+- En la factura (Facturación) el dueño elige **🤝 Vendido por**: `cliente.vcol = id del colaborador` (de `DB.colabs`).
+- Cada artículo puede llevar comisión en colones: `compra.com` (monto) y `compra.col` (id del colaborador). El programa avisa si la comisión está bien comparándola con la ganancia (`(p - co) × c`); sin costo `co`, la compara con el precio.
+- La comisión **se gana conforme el cliente paga**: comisión × (abonado ÷ total de compras del cliente).
+- Pagos al colaborador: `DB.colPag[idColaborador] = [{f, m, n}]`.
+- Solo el dueño lo ve (va dentro de `maestro`, cifrado). `armarClientes` publica al cliente solo `{f,d,c,p}` de cada compra: **no agregue** `com`, `col` ni `co` ahí.
+- Pantalla: 👥 Colaboradores → **💰 Ventas y ganancia** de cada uno. El código está dentro del programa principal de `admin-clientes.html`, justo antes de su cierre (busque "Ventas de colaboradores").
