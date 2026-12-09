@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados. Prohibida su copia, reproducción, distribución o modificación sin autorización escrita del titular. -->
 <html lang="es"><head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Siempre la versión más nueva: si version.json dice otra, se abre la nueva */(function(){var P="app.html",V="51";try{fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var w=j&&j.paginas&&j.paginas[P];if(w&&w!==V){var k="recarga-"+P+w;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(P+"?v="+encodeURIComponent(w)+location.search.replace(/^\?/,"&").replace(/&v=[^&]*/,"")+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"app.html",V:"52"};</script><script src="actualizar.js" defer></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DALACELL STORE</title>
 <style>
@@ -278,22 +278,6 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   addEventListener("mousemove",function(e){if(!arr)return;var dx=e.clientX-arr.x;if(Math.abs(dx)>6){arr.m=true;car.classList.add("arr")}if(arr.m)car.scrollLeft=arr.s-dx});
   addEventListener("mouseup",function(){if(!arr)return;var m=arr.m;arr=null;car.classList.remove("arr");if(m){ir(actual());var bloq=function(ev){ev.preventDefault();ev.stopPropagation();car.removeEventListener("click",bloq,true)};car.addEventListener("click",bloq,true);setTimeout(function(){car.removeEventListener("click",bloq,true)},50)}});
   puntos();setTimeout(pinta,30);addEventListener("resize",pinta);
-})();
-</script>
-<!-- 🔄 Aviso de versión nueva: cuando se sube un version.json nuevo, todas las apps abiertas lo avisan -->
-<div id="avisoAct" hidden style="position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;width:min(460px,calc(100% - 24px));background:#141A24;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35);font:500 15px/1.4 system-ui,-apple-system,Roboto,sans-serif;display:none;gap:12px;align-items:center">
-  <div style="flex:1;min-width:0"><b style="display:block;font-size:16px">🔄 Hay una versión nueva</b><span id="avisoActN" style="opacity:.85;font-size:13px"></span></div>
-  <button type="button" id="avisoActB" style="border:0;border-radius:12px;padding:11px 16px;background:#1FAF5A;color:#fff;font:800 15px system-ui;cursor:pointer;white-space:nowrap">Actualizar</button>
-</div>
-<script>
-(function(){
-  var V0=null,el=document.getElementById("avisoAct");
-  function ver(){return fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
-  function revisar(){ver().then(function(j){if(!j||!j.v)return;if(V0===null){V0=j.v;return}
-    if(j.v!==V0){document.getElementById("avisoActN").textContent=j.notas||"Toque Actualizar para ver los cambios.";el.hidden=false;el.style.display="flex"}})}
-  document.getElementById("avisoActB").onclick=function(){location.reload()};
-  revisar();setInterval(function(){if(!document.hidden)revisar()},120000);
-  document.addEventListener("visibilitychange",function(){if(!document.hidden)revisar()});
 })();
 </script>
 <style id="nocopia">body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,a{-webkit-user-drag:none}@media print{body{display:none!important}}</style>

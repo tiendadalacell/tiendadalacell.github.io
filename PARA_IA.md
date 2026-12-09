@@ -157,3 +157,7 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - **👥 Ver y ligar clientes**: buscar y ligar clientes (pone `cliente.vcol = id del colaborador`), pasar un cliente de un colaborador a otro, o quitarlo.
 - **Comisión % de la ganancia** por colaborador (`colab.pct`, privado: no se publica en `colab/equipo.json`). Se usa en los artículos que no tienen comisión anotada en la factura (`x.com`) y que sí tienen costo (`x.co`). Lo calcula `comDe(x,id)` dentro de `colDatos()`.
 - **💵 Pagar** anota en `DB.colPag[id]` (lo mismo que el detalle de Colaboradores).
+
+## Aviso "Hay actualizaciones" (dic 2026)
+- Cada página tiene arriba `window.__PV={P:"pagina.html",V:"número"}` y carga `actualizar.js`. Ya **no** se recarga sola: si `version.json` trae otro número para esa página (o cambia `v`), sale una ventana **🔄 Hay actualizaciones** con **✅ Aceptar** (recarga con `?v=`) y **Después** (20 min).
+- Al subir cambios: suba el número de la página en `version.json` **y** en su `window.__PV`, cambie `v` y escriba en `notas` qué hay de nuevo (eso se le muestra al dueño).
