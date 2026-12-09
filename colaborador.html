@@ -280,8 +280,9 @@ window.COLAB=(()=>{
   function achicar(file,max=1280){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{
     const s=Math.min(1,max/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s),cv=document.createElement("canvas");cv.width=w;cv.height=h;
     const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,w,h);cx.drawImage(im,0,0,w,h);ok(cv.toDataURL("image/jpeg",.78))};im.src=fr.result};fr.readAsDataURL(file)})}
-  async function equipoPublico(){for(const u of[`colab/equipo.json?v=${Date.now()}`,`https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}/colab/equipo.json?v=${Date.now()}`]){
-    try{const r=await fetch(u,{cache:"no-store"});if(r.ok)return await r.json()}catch(_){}}return{l:[]}}
+  // Primero la API de GitHub (siempre al día); si no responde, las copias de la página (pueden tardar unos minutos)
+  async function equipoPublico(){const v=Date.now();for(const[u,h]of[[`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/colab/equipo.json?ref=${GH.branch}&_=${v}`,{Accept:"application/vnd.github.raw+json"}],[`https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}/colab/equipo.json?v=${v}`],[`colab/equipo.json?v=${v}`]]){
+    try{const r=await fetch(u,{cache:"no-store",headers:h||{}});if(r.ok){const j=await r.json();if(j&&Array.isArray(j.l))return j}}catch(_){}}return{l:[]}}
   const nid=()=>Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,"");
   // --- Inscripción de colaboradores: la clave nunca viaja; solo una llave pública
   const EC={name:"ECDH",namedCurve:"P-256"};
@@ -337,7 +338,9 @@ $("rF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("rE").textContent=m
   try{const s=JSON.parse(sget(SK)||"null");if(s&&s.k&&s.t){await entrar(s);return}}catch(_){}
   try{const m=sessionStorage.getItem("dalacell-colab-msg");if(m){sessionStorage.removeItem("dalacell-colab-msg");$("gE").textContent=m;$("gE").hidden=false}}catch(_){}
   const eq=await C.equipoPublico();const l=eq.l||[];
-  $("gN").innerHTML=l.length?'<option value="">Elija su nombre</option>'+l.map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join(""):'<option value="">Todavía no hay colaboradores</option>';if(!l.length){$("gE").textContent="La administradora debe agregarlo primero en Pedidos → ⚙️ Colaboradores.";$("gE").hidden=false}
+  const pintarNombres=()=>{const sel=$("gN").value;$("gN").innerHTML=l.length?'<option value="">Elija su nombre</option>'+l.map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join(""):'<option value="">Todavía no hay colaboradores</option>';if(sel&&l.some(c=>c.id===sel))$("gN").value=sel};pintarNombres();
+  // La lista de nombres se actualiza sola cada minuto (si alguien se agrega o se quita)
+  setInterval(async()=>{if($("gate").hidden||document.hidden||document.activeElement===$("gN"))return;try{const n=(await C.equipoPublico()).l||[];if(!n.length||JSON.stringify(n.map(x=>[x.id,x.n]))===JSON.stringify(l.map(x=>[x.id,x.n])))return;l.length=0;l.push(...n);pintarNombres()}catch(_){}},60000);if(!l.length){$("gE").textContent="La administradora debe agregarlo primero en Pedidos → ⚙️ Colaboradores.";$("gE").hidden=false}
   try{const pend=JSON.parse(localStorage.getItem("dalacell-colab-solicitud")||"null");if(pend){const c=l.find(x=>x.n.toUpperCase()===String(pend.n).toUpperCase());
     if(c){$("gN").value=c.id;localStorage.removeItem("dalacell-colab-solicitud");$("gE").hidden=true}else{$("gE").textContent="Su solicitud ("+pend.n+") todavía no ha sido aceptada.";$("gE").hidden=false}}}catch(_){}
   if(location.hash==="#registro")$("gReg").click();
