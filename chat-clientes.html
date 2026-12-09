@@ -41,14 +41,15 @@ form.rs textarea:focus{border-color:#c084fc}
 .log{max-width:380px;margin:40px auto;padding:22px;border-radius:18px;background:#160a28;border:1px solid #a855f777;display:flex;flex-direction:column;gap:10px}
 .log input{min-height:46px;border-radius:12px;border:1px solid #a855f766;background:#ffffff10;color:#fff;padding:10px 12px;font-size:16px}
 .err{color:#fca5a5;margin:0}.nota{color:#c4b5fd;font-size:13px;margin:0}
-.atras{display:none}
+.atras{display:inline-flex;font-weight:800}
+.topAtras{flex:0 0 auto;font-size:1.05rem;font-weight:800}
 @media(max-width:760px){.wrap{grid-template-columns:1fr}.wrap.ver .lst{display:none}.wrap:not(.ver) .hilo{display:none}.atras{display:inline-flex}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <style>.modo-sub .top a[href^="admin-clientes"],.modo-sub #bArch,.modo-sub #bWordT,.modo-sub [data-pp],.modo-sub [data-men],.modo-sub .sol,.modo-sub #bpv,.modo-sub #bo,.modo-sub #bw{display:none!important}</style>
 </head>
 <body>
-<div class="top"><h1>💬 Chat de clientes<small id="est">Conectando…</small></h1><a class="btn" href="admin-clientes.html#informe" title="Pedidos de los mensajeros (pide la clave del dueño)">🛵 Informe</a><button type="button" class="btn" id="bArch">📦 Archivo</button><button type="button" class="btn" id="bWordT" title="Registro en Word de todas las conversaciones">📄 Word</button><a class="btn" href="panel.html">⬅ Panel</a></div>
+<div class="top"><button type="button" class="btn topAtras" id="topAtras" title="Regresar">⬅ Atrás</button><h1>💬 Chat de clientes<small id="est">Conectando…</small></h1><a class="btn" href="admin-clientes.html#informe" title="Pedidos de los mensajeros (pide la clave del dueño)">🛵 Informe</a><button type="button" class="btn" id="bArch">📦 Archivo</button><button type="button" class="btn" id="bWordT" title="Registro en Word de todas las conversaciones">📄 Word</button><a class="btn" href="panel.html">⬅ Panel</a></div>
 <div id="app"></div>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -134,7 +135,7 @@ function hilo(){
   if(!c){h.innerHTML=`<p class="vac">Escoja una conversación.</p>`;return}
   const ya=h.dataset.c===c.conv&&$("ms");
   if(!ya&&$("tx")&&h.dataset.c)BORR[h.dataset.c]=$("tx").value;
-  if(!ya){h.dataset.c=c.conv;h.innerHTML=`<div class="hh"><button class="btn atras" id="at">⬅</button><b>👤 Cliente · ${esc(c.nombre||"Sin nombre")}</b><button class="btn" id="bcu" title="Ayudar al cliente con su cuenta">🔑 Cuenta</button><button class="btn" id="bpv" title="Pedirle el producto al proveedor">📲 Proveedor</button><button class="btn" id="bw" title="Registro en Word de esta conversación">📄 Word</button><button class="btn r" id="bo" title="Borrar conversación">🗑</button></div><div class="ms" id="ms"></div><div class="rq" id="rq">${RAP.map(t=>`<button type="button">${esc(t)}</button>`).join("")}</div><form class="rs" id="rs"><textarea id="tx" placeholder="Escriba su respuesta…" rows="1"></textarea><button class="btn p" aria-label="Enviar">➤</button></form>`;
+  if(!ya){h.dataset.c=c.conv;h.innerHTML=`<div class="hh"><button class="btn atras" id="at" title="Volver a la lista de chats">⬅ Atrás</button><b>👤 Cliente · ${esc(c.nombre||"Sin nombre")}</b><button class="btn" id="bcu" title="Ayudar al cliente con su cuenta">🔑 Cuenta</button><button class="btn" id="bpv" title="Pedirle el producto al proveedor">📲 Proveedor</button><button class="btn" id="bw" title="Registro en Word de esta conversación">📄 Word</button><button class="btn r" id="bo" title="Borrar conversación">🗑</button></div><div class="ms" id="ms"></div><div class="rq" id="rq">${RAP.map(t=>`<button type="button">${esc(t)}</button>`).join("")}</div><form class="rs" id="rs"><textarea id="tx" placeholder="Escriba su respuesta…" rows="1"></textarea><button class="btn p" aria-label="Enviar">➤</button></form>`;
     $("tx").value=BORR[c.conv]||"";$("tx").oninput=()=>{BORR[c.conv]=$("tx").value};
     $("at").onclick=()=>{abierto=null;pintar()};
     $("rq").onclick=e=>{const b=e.target.closest("button");if(b){$("tx").value=b.textContent;$("tx").focus()}};
@@ -252,5 +253,6 @@ else{sb=supabase.createClient(CF.url,CF.key,{auth:{persistSession:true}});inicia
    const t=o[2]();if(confirm("¿Mandarle este mensaje al cliente?\n\n"+t))mandar(c,t)};
   setTimeout(()=>document.addEventListener("click",fuera,true),0)};
 })();</script>
+<script>document.getElementById("topAtras").onclick=function(){var at=document.getElementById("at");if(at&&at.offsetParent){at.click();return}var mismo=false;try{mismo=document.referrer&&new URL(document.referrer).origin===location.origin}catch(_){}if(mismo&&history.length>1)history.back();else location.href="panel.html"};</script>
 </body>
 </html>
