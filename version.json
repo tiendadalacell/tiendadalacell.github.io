@@ -1,9 +1,9 @@
 {
- "v": "2026-12-09T16:30:00.000Z",
- "notas": "Pago de comisión a colaboradores: ahora se anota el monto, la fecha, la forma de pago y una nota (y se puede editar).",
+ "v": "2026-12-09T16:40:00.000Z",
+ "notas": "Colaboradores: la comisión va completa desde la factura; los abonos del cliente ya no la rebajan.",
  "paginas": {
   "acceder.html": "48",
-  "admin-clientes.html": "143",
+  "admin-clientes.html": "144",
   "admin.html": "74",
   "app.html": "52",
   "aprobar.html": "20",
