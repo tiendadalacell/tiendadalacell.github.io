@@ -1,9 +1,9 @@
 {
- "v": "2026-12-09T16:20:00.000Z",
- "notas": "Colaboradores: clientes, comisión del monto de la factura y todo editable. Aviso de actualizaciones con Aceptar.",
+ "v": "2026-12-09T16:30:00.000Z",
+ "notas": "Pago de comisión a colaboradores: ahora se anota el monto, la fecha, la forma de pago y una nota (y se puede editar).",
  "paginas": {
   "acceder.html": "48",
-  "admin-clientes.html": "142",
+  "admin-clientes.html": "143",
   "admin.html": "74",
   "app.html": "52",
   "aprobar.html": "20",
