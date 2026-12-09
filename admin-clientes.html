@@ -3010,9 +3010,9 @@ function pdMenRes(all){const el=$("pdMRes");if(pdEst!=="men"){el.hidden=true;ret
 async function coAgregarPersona(n,tel,clave,men){n=String(n||"").trim().toUpperCase();
   if(n.length<2)throw{txt:"Escriba el nombre."};if(String(clave||"").length<4)throw{txt:"La clave debe tener mínimo 4 letras o números."};
   if(!coTok())throw{txt:"Primero conecte GitHub (🔗 Llave de GitHub, abajo)."};
-  if(coLista().some(c=>c.n.toLowerCase()===n.toLowerCase()))throw{txt:"Ya hay alguien con ese nombre. Agregue el apellido."};
+  if(!(await coLimpiarFantasma(n))){const o=coLista().find(c=>c.n.trim().toLowerCase()===n.toLowerCase());throw{txt:`${n} ya está en la lista${o&&o.men?" de mensajeros":" de colaboradores"}. Agregue el apellido.`}}
   const c={id:COLAB.nid(),n,tel:String(tel||"").trim(),k:COLAB.b64(COLAB.rnd(32)),creado:isoD(new Date())};if(men)c.men=true;
-  await coEnvolver(c,clave);coLista().push(c);saveDraft();await coPublicarEquipo();return c}
+  await coEnvolver(c,clave);coLista().push(c);saveDraft();try{await coPublicarEquipo()}catch(err){DB.colabs=coLista().filter(x=>x!==c);saveDraft();throw{txt:(err&&err.txt)||"No se pudo guardar. Revise el internet y vuelva a intentarlo."}}return c}
 function clvPersonas(men){const l=coLista().filter(c=>!!c.men===men);const tipo=men?"mensajero":"colaborador";
   return`<div class="clv"><h3>${men?"🛵 Mensajeros":"👥 Colaboradores"}<small>${l.length} ${men?"mensajero":"colaborador"}${l.length===1?"":"es"}</small></h3>
     <p>Entran en <b>${SITE.replace("https://","")}/colaborador.html</b> con su nombre y su clave.${men?" Ven sus entregas en 🛵 Entregas.":" Mandan pedidos, consultas y abonos."}</p>
@@ -3337,6 +3337,11 @@ async function coPublicarEquipo(){
   await GHPUB.put("colab/equipo.json",JSON.stringify({v:2,l:coLista().map(c=>({id:c.id,n:c.n,sal:c.sal,w:c.w,ep:c.ep,apub:c.apub,w2:c.w2,u:c.u||0,men:!!c.men}))}),"Colaboradores actualizados");
 }
 const coSol=()=>(DB.colabSol=DB.colabSol||[]);
+// Si un guardado anterior falló, la persona quedó solo en este aparato ("fantasma"): se quita para poder guardarla de nuevo
+async function coLimpiarFantasma(n){const ya=coLista().filter(c=>c.n.trim().toLowerCase()===n.trim().toLowerCase());if(!ya.length)return true;
+  let pub=null;try{const r=await fetch(SITE+"/colab/equipo.json?v="+Date.now(),{cache:"no-store"});if(r.ok)pub=new Set(((await r.json()).l||[]).map(x=>x.id))}catch(_){}
+  if(!pub)return false;const usado=id=>(DB.pedidos||[]).some(p=>p.men===id||(p.ment&&p.ment.cid===id));
+  if(ya.some(c=>pub.has(c.id)||usado(c.id)))return false;DB.colabs=coLista().filter(c=>!ya.includes(c));saveDraft();return true}
 function coSolAgregar(txt){let t=String(txt||"").trim();const i=t.indexOf("#solicitud=");if(i>=0)t=t.slice(i+11);t=t.split(/\s/)[0];
   let o;try{o=JSON.parse(COLAB.unb64u(t))}catch(_){return"Ese enlace no es una solicitud válida."}
   if(!o||!o.n||!o.sal||!o.pub||!o.ep)return"Ese enlace no es una solicitud válida.";
@@ -3363,11 +3368,11 @@ function coGestRender(){
   $("coAddF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("coErr").textContent=m;$("coErr").hidden=!m};er("");
     const n=$("coN").value.trim(),tel=$("coT").value.trim(),clave=$("coC").value;
     if(!coTok())return er("Primero conecte GitHub con el botón 💾 Guardar (la llave de la tienda).");
-    if(coLista().some(c=>c.n.toLowerCase()===n.toLowerCase()))return er("Ya hay un colaborador con ese nombre.");
     const b=e.submitter||$("coAddF").querySelector("button");b.disabled=true;b.textContent="Guardando…";
-    try{const c={id:COLAB.nid(),n,tel,k:COLAB.b64(COLAB.rnd(32)),creado:isoD(new Date())};await coEnvolver(c,clave);coLista().push(c);saveDraft();await coPublicarEquipo();
+    if(!(await coLimpiarFantasma(n))){const o=coLista().find(c=>c.n.trim().toLowerCase()===n.toLowerCase());b.disabled=false;b.textContent="Guardar colaborador";coGestRender();$("coN").value=n;$("coT").value=tel;$("coC").value=clave;$("coErr").textContent=`${o?o.n:n} ya está en la lista${o&&o.men?" como mensajero (🛵)":""}. Use otro nombre, por ejemplo con el apellido.`;$("coErr").hidden=false;return}
+    let c;try{c={id:COLAB.nid(),n,tel,k:COLAB.b64(COLAB.rnd(32)),creado:isoD(new Date())};await coEnvolver(c,clave);coLista().push(c);saveDraft();await coPublicarEquipo();
       toast(`Listo. ${n} ya puede entrar con su clave (en 1 o 2 minutos).`);coGestRender()}
-    catch(err){er(err.txt||"No se pudo guardar. Revise el internet.");b.disabled=false;b.textContent="Guardar colaborador"}};
+    catch(err){if(c){DB.colabs=coLista().filter(x=>x!==c);saveDraft()}er(err.txt||"No se pudo guardar. Revise el internet y vuelva a tocar Guardar.");b.disabled=false;b.textContent="Guardar colaborador"}};
   el.onclick=async e=>{const cl=e.target.closest("[data-coclave]"),dl=e.target.closest("[data-codel]"),sok=e.target.closest("[data-cosok]"),sno=e.target.closest("[data-cosno]");
     if(e.target.id==="coSolGo"){const m=coSolAgregar($("coSolTxt").value);if(m){toast(m)}else{toast("Solicitud agregada");coGestRender()}return}
     if(sno){const x=coSol()[+sno.dataset.cosno];if(!x)return;if(!sno.dataset.armed){sno.dataset.armed=1;sno.textContent="¿Rechazar?";setTimeout(()=>{if(sno.isConnected){delete sno.dataset.armed;sno.textContent="✖ Rechazar"}},3000);return}
