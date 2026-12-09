@@ -3034,11 +3034,11 @@ function clvRender(){const el=$("clvBox");if(!el||!DB)return;const S=window.SEG|
     <div class="clv"><h3>☁️ Supabase (clientes registrados)<small>${window.SUPA&&SUPA.url?"✅ conectada":"⚠️ sin conectar"}</small></h3><p>Las cuentas de los clientes usan su propia clave (la crean ellos en Mi cuenta).</p><div class="acts"><a class="btn ghost small" href="panel.html#supabase">Ver conexión</a></div></div>`}
 document.addEventListener("click",async e=>{const box=e.target.closest("#clvBox");if(!box)return;
   const x=e.target.closest("[data-clvx]");if(x){const k=x.dataset.clvx;if(k==="pass")$("chPass").click();else if(k==="resc"){location.hash="#clientes";setTimeout(()=>{$("chPass").click();setTimeout(()=>{const r=$("rescB");if(r)r.scrollIntoView({behavior:"smooth",block:"center"})},300)},200)}else if(k==="gh"){try{GHPUB.config()}catch(_){}}return}
-  const k=e.target.closest("[data-clvk]");if(k){const c=coLista().find(y=>y.id===k.dataset.clvk);if(!c)return;const clave=prompt(`Nueva clave para ${c.n} (mínimo 4):`);if(!clave)return;if(clave.length<4){toast("Mínimo 4 letras o números");return}
-    if(!coTok()){toast("Primero conecte la llave de GitHub");return}k.disabled=true;try{await coEnvolver(c,clave);saveDraft();await coPublicarEquipo();toast(`🔑 Clave de ${c.n} cambiada`);clvRender()}catch(err){toast(err.txt||"No se pudo cambiar");k.disabled=false}return}
-  const m=e.target.closest("[data-clvm]");if(m){const c=coLista().find(y=>y.id===m.dataset.clvm);if(!c)return;if(c.men)delete c.men;else c.men=true;saveDraft();try{await coPublicarEquipo()}catch(_){}toast(c.men?`🛵 ${c.n} ahora es mensajero`:`👥 ${c.n} ahora es colaborador`);clvRender();return}
+  const k=e.target.closest("[data-clvk]");if(k){const c=coLista().find(y=>y.id===k.dataset.clvk);if(!c)return;if(!coTok()){toast("Primero conecte la llave de GitHub");try{GHPUB.config()}catch(_){}return}const clave=await coPedirClave(c.n);if(!clave)return;
+    k.disabled=true;try{await coEnvolver(c,clave);saveDraft()}catch(err){toast(err.txt||"No se pudo cambiar");k.disabled=false;return}if(await coPubSeguro())toast(`🔑 Clave de ${c.n} cambiada. En 1 o 2 minutos ya entra con la nueva.`);clvRender();return}
+  const m=e.target.closest("[data-clvm]");if(m){const c=coLista().find(y=>y.id===m.dataset.clvm);if(!c)return;if(c.men)delete c.men;else c.men=true;saveDraft();await coPubSeguro();toast(c.men?`🛵 ${c.n} ahora es mensajero`:`👥 ${c.n} ahora es colaborador`);clvRender();return}
   const d=e.target.closest("[data-clvd]");if(d){if(!d.dataset.armed){d.dataset.armed=1;d.textContent="¿Quitar?";setTimeout(()=>{if(d.isConnected){delete d.dataset.armed;d.textContent="🗑"}},3000);return}
-    const c=coLista().find(y=>y.id===d.dataset.clvd);if(!c)return;DB.colabs=coLista().filter(y=>y!==c);saveDraft();try{await coPublicarEquipo()}catch(_){}toast(`${c.n} ya no puede entrar`);clvRender()}});
+    const c=coLista().find(y=>y.id===d.dataset.clvd);if(!c)return;DB.colabs=coLista().filter(y=>y!==c);saveDraft();if(await coPubSeguro())toast(`${c.n} ya no puede entrar`);clvRender()}});
 document.addEventListener("submit",async e=>{const f=e.target.closest("[data-clva]");if(!f)return;e.preventDefault();const men=f.dataset.clva==="1",er=$("clvBox").querySelector(`[data-clve="${f.dataset.clva}"]`);er.hidden=true;
   const b=f.querySelector("button");b.disabled=true;b.textContent="Guardando…";
   try{const c=await coAgregarPersona(f.n.value,f.t.value,f.c.value,men);toast(`✅ ${c.n} agregado. En 1 o 2 minutos puede entrar con su clave.`);clvRender()}
@@ -3337,6 +3337,22 @@ async function coPublicarEquipo(){
   await GHPUB.put("colab/equipo.json",JSON.stringify({v:2,l:coLista().map(c=>({id:c.id,n:c.n,sal:c.sal,w:c.w,ep:c.ep,apub:c.apub,w2:c.w2,u:c.u||0,men:!!c.men}))}),"Colaboradores actualizados");
 }
 const coSol=()=>(DB.colabSol=DB.colabSol||[]);
+// Sube la lista del equipo; si falla, queda pendiente y se reintenta sola cada 30 s (y al volver el internet)
+async function coPubSeguro(silencio){
+  if(!coTok()){DB.colabPend=1;saveDraft();if(!silencio)coPubFallo("Falta conectar la llave de GitHub.");return false}
+  try{await coPublicarEquipo();if(DB.colabPend){delete DB.colabPend;saveDraft()}return true}
+  catch(e){DB.colabPend=1;saveDraft();if(!silencio)coPubFallo((e&&e.txt)||"No hubo respuesta de internet.");return false}}
+function coPubFallo(m){const t=`⚠️ El cambio quedó en este aparato pero NO se subió a internet: ${m} Se vuelve a intentar solo.`;toast(t);
+  try{if(/token|llave|permiso/i.test(m)&&window.GHPUB&&confirm(t+"\n\n¿Quiere conectar la llave de GitHub ahora?"))GHPUB.config()}catch(_){}}
+setInterval(()=>{try{if(DB&&DB.colabPend&&coTok()&&navigator.onLine)coPubSeguro(true)}catch(_){}},30000);
+addEventListener("online",()=>{try{if(DB&&DB.colabPend)coPubSeguro(true)}catch(_){}});
+// Ventana para escribir la clave nueva (sin prompt, funciona en la app y en la computadora)
+function coPedirClave(nombre){return new Promise(ok=>{const bg=document.createElement("div");
+  bg.style.cssText="position:fixed;inset:0;background:rgba(6,10,22,.6);z-index:120;display:flex;align-items:center;justify-content:center;padding:14px";
+  bg.innerHTML=`<form style="background:var(--surface,#fff);color:var(--ink,#141A24);border-radius:16px;padding:18px;width:min(380px,100%);display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.35)" autocomplete="off"><b style="font-size:1.05rem">🔑 Nueva clave para ${esc(nombre)}</b><input type="text" minlength="4" required placeholder="Mínimo 4 letras o números" style="padding:12px;border-radius:10px;border:1.5px solid var(--line,#DFE3EA);font-size:1rem"><p class="err" hidden style="margin:0"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn ghost small">Cancelar</button><button class="btn main small">Guardar clave</button></div></form>`;
+  document.body.appendChild(bg);const f=bg.querySelector("form"),i=f.querySelector("input"),er=f.querySelector(".err");setTimeout(()=>i.focus(),50);
+  const fin=v=>{bg.remove();ok(v)};f.querySelector('button[type="button"]').onclick=()=>fin(null);bg.onclick=e=>{if(e.target===bg)fin(null)};
+  f.onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(v.length<4){er.textContent="Mínimo 4 letras o números.";er.hidden=false;return}fin(v)}})}
 // Si un guardado anterior falló, la persona quedó solo en este aparato ("fantasma"): se quita para poder guardarla de nuevo
 async function coLimpiarFantasma(n){const ya=coLista().filter(c=>c.n.trim().toLowerCase()===n.trim().toLowerCase());if(!ya.length)return true;
   let pub=null;try{const r=await fetch(SITE+"/colab/equipo.json?v="+Date.now(),{cache:"no-store"});if(r.ok)pub=new Set(((await r.json()).l||[]).map(x=>x.id))}catch(_){}
@@ -3384,12 +3400,13 @@ function coGestRender(){
         Object.assign(c,await COLAB.envolverSol(c.rpub,{id:c.id,n:c.n,k:c.k,t:coTok()}));coLista().push(c);DB.colabSol=coSol().filter(y=>y!==x);saveDraft();await coPublicarEquipo();
         toast(`✅ ${n} ya es colaborador. En 1 o 2 minutos puede entrar con su nombre y su clave.`);coGestRender();coRender()}
       catch(err){toast(err.txt||"No se pudo aceptar. Revise el internet.");sok.disabled=false;sok.textContent="✅ Aceptar"}return}
-    if(cl){const c=coLista().find(x=>x.id===cl.dataset.coclave);if(!c)return;const clave=prompt(`Nueva clave para ${c.n} (mínimo 4):`);if(!clave||clave.length<4)return;
-      if(!coTok()){toast("Primero conecte GitHub con 💾 Guardar");return}
-      try{await coEnvolver(c,clave);saveDraft();await coPublicarEquipo();toast(`Clave de ${c.n} cambiada`)}catch(err){toast(err.txt||"No se pudo cambiar")}return}
+    if(cl){const c=coLista().find(x=>x.id===cl.dataset.coclave);if(!c)return;
+      if(!coTok()){toast("Primero conecte GitHub con 💾 Guardar");try{GHPUB.config()}catch(_){}return}
+      const clave=await coPedirClave(c.n);if(!clave)return;
+      try{await coEnvolver(c,clave);saveDraft()}catch(err){toast(err.txt||"No se pudo cambiar");return}if(await coPubSeguro())toast(`🔑 Clave de ${c.n} cambiada. En 1 o 2 minutos ya entra con la nueva.`);return}
     if(dl){if(!dl.dataset.armed){dl.dataset.armed=1;dl.textContent="¿Quitar?";setTimeout(()=>{if(dl.isConnected){delete dl.dataset.armed;dl.textContent="🗑"}},3000);return}
       const c=coLista().find(x=>x.id===dl.dataset.codel);if(!c)return;DB.colabs=coLista().filter(x=>x!==c);saveDraft();
-      try{await coPublicarEquipo()}catch(_){}toast(`${c.n} ya no puede entrar`);coGestRender();coRender()}};
+      if(await coPubSeguro())toast(`${c.n} ya no puede entrar`);coGestRender();coRender()}};
 }
 async function coCargar(sil){
   if(coCargando)return;const t=coTok(),l=coLista();
