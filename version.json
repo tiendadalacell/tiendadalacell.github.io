@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-10T22:08:38.000Z",
-  "notas": "Préstamos: ningún interés se suma sin que usted lo autorice.",
+  "v": "2026-12-10T22:29:23.000Z",
+  "notas": "Artículos y ventas: diseño nuevo, 🧮 Calculadora con plazos de 1 a 5 años y aviso de si el cliente tiene cuenta.",
   "paginas": {
     "acceder.html": "50",
     "admin-clientes.html": "178",
-    "admin.html": "80",
+    "admin.html": "81",
     "app.html": "54",
     "aprobar.html": "22",
     "catalogo.html": "62",
