@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"174"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"175"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -812,7 +812,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   <div class="wrap pagos" id="cobros" hidden>
     <div class="ctop"><h2 class="ptit">Cobros y saldos</h2><button class="btn xl" id="cXls">⬇ Descargar en Excel</button></div>
     <div class="panel" id="subAbBox" hidden></div>
-    <div class="pchips cmodo" id="cModo" role="group" aria-label="Qué cobros ver"><button data-m="tienda" aria-pressed="true">🏪 Cuentas de la tienda</button><button data-m="prest" aria-pressed="false">💵 Préstamos</button></div>
+    <div class="pchips cmodo" id="cModo" role="group" aria-label="Qué cobros ver"><button data-m="tienda" aria-pressed="true">🏪 Cuentas de la tienda</button><button data-m="prest" aria-pressed="false" title="Pide su clave para entrar">🔒 Préstamos</button></div>
     <div class="panel raros" id="rarosBox" hidden></div>
     <div id="cPrest" hidden>
       <div id="prAlertWrap" hidden><div class="pral" id="prAlert" role="status"></div></div>
@@ -1962,7 +1962,13 @@ function prMensaje(x){
   const tpl=$("prTpl").value||PR_TPL_DEF;
   return tpl.replace(/\{nombre\}/g,prNombre(x.p.n)).replace(/\{cuenta\}/g,prCuenta(x.p.n)).replace(/\{cuota\}/g,money(x.montoProx||x.cuota)).replace(/\{fecha\}/g,fLarga(x.prox||x.term)).replace(/\{estado\}/g,prEstado(x.dias)||PR_EST[x.e][1].replace(/^\S+\s/,"").toLowerCase()).replace(/\{saldo\}/g,money(Math.max(0,x.saldo))).replace(/\{atrasado\}/g,money(x.atrasado)).replace(/\{total\}/g,money(x.tot)).replace(/\{abonado\}/g,money(x.abo)).replace(/ \(\)/g,"");
 }
-function prSetModo(m){cModo=m;try{localStorage.setItem("dalacell-cobros-modo",m)}catch(_){}
+/* 🔒 Préstamos con clave: al entrar pide la clave del dueño (una vez cada vez que se abre el programa) */
+const prOk=()=>{try{return sessionStorage.getItem("dlx-prest-ok")==="1"}catch(_){return false}};
+let prPidiendo=false;
+function prSetModo(m){if(m==="prest"&&!prOk()){if(prPidiendo)return;prPidiendo=true;if(cModo==="prest")cModo="tienda";
+    if(!$("cobros").hidden){document.querySelectorAll("#cModo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==="tienda"));$("cPrest").hidden=true;$("cTienda").hidden=false}
+    prClave("🔒 Para entrar a Préstamos escriba su clave.").then(ok=>{prPidiendo=false;if(!ok){if(!$("cobros").hidden)prSetModo("tienda");return}try{sessionStorage.setItem("dlx-prest-ok","1")}catch(_){}prSetModo("prest")});return}
+  cModo=m;try{localStorage.setItem("dalacell-cobros-modo",m)}catch(_){}
   document.querySelectorAll("#cModo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
   $("cPrest").hidden=m!=="prest";$("cTienda").hidden=m==="prest";$("cXls").textContent=m==="prest"?"⬇ Préstamos en Excel":"⬇ Descargar en Excel";
   if(m==="prest")prRender();else cRender()}
