@@ -41,7 +41,7 @@
         (ini.cli ? '<p style="margin:0;color:#c4b5fd;font-size:13px">Pedido de: <b>' + esc(ini.cli) + "</b> (el proveedor no ve los datos del cliente)</p>" : "") +
         (sel ? '<div class="sel" style="margin-top:10px">' + (sel.img ? '<img src="' + esc(sel.img) + '" alt="">' : "") + '<div style="flex:1"><b>' + esc(sel.n) + '</b><br><small style="color:#a78bfa">' + esc(sel.cat) + '</small><br><a href="#" id="ppCam" style="color:#fde68a;font-size:13px">Cambiar producto</a></div></div>' :
           '<label>Producto<input id="ppQ" placeholder="Busque el producto…" autocomplete="off" value="' + esc(qIni) + '"></label><div class="lst" id="ppL"></div>') +
-        '<label>Proveedor<select id="ppP">' + opts(pvSel) + '</select></label><div style="display:grid;grid-template-columns:110px 1fr;gap:8px"><label>Cantidad<input id="ppC" type="number" min="1" value="' + (ini.c || 1) + '"></label><label>Talla / color / nota<input id="ppN" maxlength="300" placeholder="Ej.: talla 38, color celeste" value="' + esc(ini.nota || "") + '"></label></div>' +
+        '<label>Proveedor<select id="ppP">' + opts(pvSel) + '</select></label>' + (sel && M[sel.id] && M[sel.id].pv2 ? '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px"><small style="color:#c4b5fd">Lo venden:</small>' + [M[sel.id].pv, M[sel.id].pv2].filter(Boolean).map(function(n){ return '<button type="button" data-pp2="' + esc(n) + '" style="min-height:34px;border:1px solid #ffffff40;border-radius:999px;background:#ffffff14;color:#fff;padding:4px 12px;cursor:pointer">' + esc(n) + "</button>"; }).join("") + "</div>" : "") + '<div style="display:grid;grid-template-columns:110px 1fr;gap:8px"><label>Cantidad<input id="ppC" type="number" min="1" value="' + (ini.c || 1) + '"></label><label>Talla / color / nota<input id="ppN" maxlength="300" placeholder="Ej.: talla 38, color celeste" value="' + esc(ini.nota || "") + '"></label></div>' +
         '<div class="bb"><button type="button" class="wa" id="ppW">📲 WhatsApp con foto</button><button type="button" class="ap" id="ppA">📦 A su app de proveedor</button></div><p class="ms" id="ppM"></p></div>';
       document.getElementById("ppX").onclick = function(){ bg.remove(); };
       var q = document.getElementById("ppQ");
@@ -53,9 +53,10 @@
       var s = document.getElementById("ppP"), A = document.getElementById("ppA");
       var app = function(){ return apps.find(function(a){ return a.activo && a.nombre.toUpperCase() === String(s.value).toUpperCase(); }); };
       var revisa = function(){ A.disabled = !app(); A.title = app() ? "" : "Ese proveedor todavía no tiene la app (dele acceso en Proveedores)"; }; s.onchange = revisa; revisa();
+      bg.querySelectorAll("[data-pp2]").forEach(function(b){ b.onclick = function(){ s.value = b.dataset.pp2; revisa(); }; });
       var datos = function(){ if (!sel) { alert("Escoja el producto."); return null; } if (!s.value) { alert("Escoja el proveedor."); return null; }
         var c = Math.max(1, Math.round(+document.getElementById("ppC").value || 1)), n = document.getElementById("ppN").value.trim();
-        M[sel.id] = Object.assign({}, M[sel.id], { pv: s.value }); try { localStorage.setItem("dalacell-prodprov", JSON.stringify(M)); } catch (_) {}
+        var t0 = M[sel.id] || {}; if (!(t0.pv2 && String(t0.pv2).toUpperCase() === String(s.value).toUpperCase())) M[sel.id] = Object.assign({}, t0, { pv: s.value }); try { localStorage.setItem("dalacell-prodprov", JSON.stringify(M)); } catch (_) {}
         return { c: c, n: n, p: pv(s.value), cod: (M[sel.id] && M[sel.id].cod) || "" }; };
       document.getElementById("ppW").onclick = function(){ var d = datos(); if (!d) return; if (!d.p) { alert("Ese proveedor no tiene número."); return; }
         var t = String(d.p.tel || "").replace(/\D/g, "").slice(-8);
