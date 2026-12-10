@@ -1,9 +1,9 @@
 {
- "v": "2026-12-10T15:57:13.479Z",
- "notas": "Préstamos: el buscador encuentra con o sin tildes y avisa si el cliente solo está en Facturación.",
+ "v": "2026-12-10T15:59:24.421Z",
+ "notas": "Se quitó el ejemplo de pedido con mensajero.",
  "paginas": {
   "acceder.html": "49",
-  "admin-clientes.html": "155",
+  "admin-clientes.html": "156",
   "admin.html": "76",
   "app.html": "53",
   "aprobar.html": "21",
