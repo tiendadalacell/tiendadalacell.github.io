@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"156"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"157"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2706,7 +2706,7 @@ function pdRender(){
   $("pdList").innerHTML=l.length?l.map(p=>{const t=tels8(p.tel)[0],ctas=cuentasDe(p.code,p.tel);return`<article class="pd ${p.est}"><div class="top"><div><div class="num">${esc(p.num)}</div><div class="meta">Recibido el ${fLarga(p.f)}${p.fe?` · entregado ${fLarga(p.fe)}`:""}${p.fc?` · completado ${fLarga(p.fc)}`:""}</div></div><span style="display:flex;gap:6px;align-items:center">${pdNoLeidos(p.id)?`<span class="pdnl">💬 ${pdNoLeidos(p.id)}</span>`:""}<span class="pest ${p.est}">${EP[p.est]}</span></span></div>
     <div class="who"><b>${esc(p.n||"Sin nombre")}</b><span>${t?"WhatsApp "+t.slice(0,4)+"-"+t.slice(4):"Sin número"}${ctas.length?` · 🔗 ${ctas.length} cuenta${ctas.length===1?"":"s"}`:""}</span></div>
     ${p.foto?`<img src="${p.foto}" alt="Foto del pedido ${esc(p.num)}" data-zoom="1">`:""}
-    <div class="desc">${esc(p.d)}</div>${p.monto&&!p.cta?`<div class="meta">💰 Cobrar: <b>${money(p.monto)}</b></div>`:""}${p.dir?`<div class="meta">📍 ${esc(p.dir)}</div>`:""}${pdMenHTML(p)}${p.cta?`<div class="meta">💳 Cargado a <b>${esc((DB.clientes.find(c=>c.id===p.cta)||{}).n||"cuenta borrada")}</b> por ${money(p.monto||0)}</div>`:""}
+    <div class="desc">${esc(p.d)}</div>${p.rec?(()=>{const col=pdColDe(p.rec)||(p.col&&(DB.colabs||[]).find(c=>c.id===p.col));return`<div class="meta">👥 Recomendado por <b>${esc(p.rec)}</b>${col?` · ✅ colaborador <b>${esc(col.n)}</b>`:" · ⚠️ no hay colaborador con ese nombre"}</div>`})():""}${p.monto&&!p.cta?`<div class="meta">💰 Cobrar: <b>${money(p.monto)}</b></div>`:""}${p.dir?`<div class="meta">📍 ${esc(p.dir)}</div>`:""}${pdMenHTML(p)}${p.cta?`<div class="meta">💳 Cargado a <b>${esc((DB.clientes.find(c=>c.id===p.cta)||{}).n||"cuenta borrada")}</b> por ${money(p.monto||0)}</div>`:""}
     <div class="acts">${p.est==="pendiente"?`<button class="btn ok small" data-pe="${p.id}" data-a="entregado">📦 Marcar entregado</button>`:""}${p.est!=="completado"?`<button class="btn main small" data-pe="${p.id}" data-a="completado">✅ Completar</button>`:`<button class="btn ghost small" data-pe="${p.id}" data-a="pendiente">↩ Volver a pendiente</button>`}${t?`<a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(p.est==="pendiente"?`Hola ${String(p.n||"").split(" ")[0]}, recibimos tu pedido ${p.num} en DALACELL STORE. Te avisamos cuando esté listo.`:p.est==="entregado"?`Hola ${String(p.n||"").split(" ")[0]}, tu pedido ${p.num} de DALACELL STORE fue entregado. ¡Gracias por tu compra!`:`Hola ${String(p.n||"").split(" ")[0]}, tu pedido ${p.num} de DALACELL STORE está completado. ¡Gracias!`)}">💬 WhatsApp</a>`:""}${pdMenBtns(p)}<button class="btn ghost small" data-pe="${p.id}" data-a="cargar">💳 ${p.cta?"Cargado":"Cargar a cuenta"}</button><button class="btn ghost small" data-pe="${p.id}" data-a="editar">✏️</button><button class="btn danger small" data-pe="${p.id}" data-a="borrar">🗑</button></div></article>`}).join(""):`<div class="panel"><p class="muted">${all.length?"No hay pedidos con este filtro.":"Todavía no hay pedidos. Cuando un cliente te mande uno por WhatsApp, toca <b>+ Registrar pedido</b> y pega su mensaje."}</p></div>`;
   pdFotosCargar();
 }
@@ -2999,15 +2999,22 @@ async function pdImportarTienda(){if(pdImpOcupado||!DB)return;pdImpOcupado=true;
     const its=tg.items.map(x=>{const i=cat[x.id]||{};return{id:x.id,n:x.n||i.n||"Producto",q:Math.max(1,+x.q||1),p:+x.p||+i.p||0}}),env=+tg.env||0;
     const p={id:"pdt"+m.id,num:pdNumNuevo(),f:isoD(new Date(m.creado||Date.now())),n:m.nombre||g(/nombre\s*:\s*(.+)/i)||"Cliente",tel:tg.tel||g(/whatsapp\s*:\s*(.+)/i),code:"",d:pdLineas(its,env)+(g(/comentarios\s*:\s*(.+)/i)?"\nNota: "+g(/comentarios\s*:\s*(.+)/i):""),foto:"",est:"pendiente",
       monto:+tg.tot||its.reduce((a,x)=>a+x.q*x.p,0)+env,dir:tg.dir||g(/direcci[oó]n\s*:\s*(.+)/i),men:"",fpP:tg.fp||g(/pago\s*:\s*(.+)/i),items:its,env,ent:tg.ent||"",nota:g(/comentarios\s*:\s*(.+)/i),origen:"tienda",conv:m.conv,mid:+m.id};
-    p.ref=tg.ref||"";
+    p.ref=tg.ref||"";if(tg.rec)p.rec=String(tg.rec).slice(0,40);
     /* El cliente modificó su pedido: se actualiza el mismo (y al mensajero, si ya lo tenía) */
     const viejo=tg.rep&&(DB.pedidos||[]).find(x=>x.ref===tg.rep);
     if(viejo){if(viejo.ment&&viejo.ment.est==="entregado")continue;Object.assign(viejo,{n:p.n,tel:p.tel,d:"✏️ MODIFICADO POR EL CLIENTE\n"+p.d,monto:p.monto,dir:p.dir,fpP:p.fpP,items:p.items,env:p.env,ent:p.ent,nota:p.nota,mid:p.mid,conv:p.conv,mod:new Date().toISOString(),foto:""});nm++;
       const c=viejo.men&&coLista().find(x=>x.id===viejo.men);if(c&&viejo.ment&&coTok())pdEnviarLista(viejo,c).catch(()=>{});continue}
     DB.pedidos=[p,...(DB.pedidos||[])];n++}
+  try{pdLigarRec()}catch(_){}
   DB.pdUltChat=mx;if(nm)toast(`✏️ ${nm} pedido${nm===1?"":"s"} modificado${nm===1?"":"s"} por el cliente`);if(nc)toast(`🗑 ${nc} pedido${nc===1?"":"s"} eliminado${nc===1?"":"s"} por el cliente`);if((nm||nc)&&!n){saveDraft();try{pdRender()}catch(_){}}
   if(n){saveDraft();try{pdRender()}catch(_){}toast(`🧾 ${n} pedido${n===1?"":"s"} nuevo${n===1?"":"s"} de la tienda en 🛒 Pedidos`);try{if(window.Notification&&Notification.permission==="granted")new Notification("🧾 Pedido nuevo · DALACELL STORE",{body:(DB.pedidos[0]||{}).n||""})}catch(_){}}else saveDraft()}catch(_){}finally{pdImpOcupado=false}}
-(function esperaImp(k){if(DB&&DB.clientes){pdImportarTienda();setInterval(()=>{if(!document.hidden)pdImportarTienda()},45000);return}if((k||0)<480)setTimeout(()=>esperaImp((k||0)+1),1000)})();
+/* 👥 "Recomendado por" en los pedidos de la tienda: se busca el colaborador por el nombre y el cliente queda ligado a él (comisión) */
+const pdNrm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9ñ ]/g," ").replace(/\s+/g," ").trim();
+function pdColDe(nom){const q=pdNrm(nom);if(!q)return null;const L=(DB.colabs||[]);
+  return L.find(c=>pdNrm(c.n)===q)||L.find(c=>pdNrm(c.n).split(" ")[0]===q.split(" ")[0])||L.find(c=>pdNrm(c.n).startsWith(q)||q.startsWith(pdNrm(c.n)))||null}
+function pdLigarRec(){let n=0;(DB.pedidos||[]).forEach(p=>{if(!p.rec)return;const col=p.col&&(DB.colabs||[]).find(c=>c.id===p.col)||pdColDe(p.rec);if(!col)return;p.col=col.id;
+  const cs=cuentasDe(p.code,p.tel);cs.forEach(c=>{if(!c.vcol){c.vcol=col.id;n++}})});if(n){saveDraft();toast(`👥 ${n} cliente${n===1?"":"s"} ligado${n===1?"":"s"} a su colaborador por recomendación`)}return n}
+(function esperaImp(k){if(DB&&DB.clientes){pdImportarTienda();try{pdLigarRec()}catch(_){}setInterval(()=>{if(!document.hidden){pdImportarTienda();try{pdLigarRec()}catch(_){}}},45000);return}if((k||0)<480)setTimeout(()=>esperaImp((k||0)+1),1000)})();
 $("pdSave").onclick=()=>{
   const er=m=>{$("pdErr").textContent=m;$("pdErr").hidden=!m};er("");
   const n=$("pdN").value.trim(),tel=$("pdT").value.trim(),d=$("pdD").value.trim();
