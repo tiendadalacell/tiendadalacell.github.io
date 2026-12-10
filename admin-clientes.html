@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"163"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"164"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2373,6 +2373,30 @@ function clFicha(c,foco){if(!c)return;if(fcC!==c){fcSt=new Map();fcHechos=[]}fcC
   prModal("👤 Ficha del cliente");
   if(foco){const r=$("prBody").querySelector(`.cob[data-k="${CSS.escape(foco)}"]`);if(r){r.classList.add("foco");setTimeout(()=>r.scrollIntoView({block:"center"}),50)}}
 }
+// 👥 Pasar los préstamos de un cliente para que salgan como "clientes de" otra persona (ej. MIRANDA → KEVIN/MIRANDA).
+// Solo cambia el nombre de la cuenta del préstamo: montos, fechas, cuotas y abonos quedan iguales. Pide la clave del dueño.
+function prRenombrar(p,nuevo){const k0=prInfo(p).key;p.n=nuevo;const k1=prInfo(p).key;if(DB.prestEnv&&k0!==k1&&DB.prestEnv[k0]!=null){DB.prestEnv[k1]=DB.prestEnv[k0];delete DB.prestEnv[k0]}}
+function clMover(c,solo){const ps=solo?solo.map(x=>x.p):prestDe(c);if(!ps.length){toast("Este cliente no tiene préstamos");return}
+  const otros=prClientes().filter(x=>x!==c).map(x=>x.n).sort((a,b)=>a.localeCompare(b,"es"));
+  const subN=p=>{const n=String(p.n);if(!n.includes("/"))return UP(n);const r=n.split("/").slice(1).join(" - ").trim();return solo?UP(r):UP(c.n)+(r?" - "+UP(r):"")};
+  $("prBody").innerHTML=`<p>${solo?`El préstamo <b>${esc(ps[0].n)}</b> va`:ps.length===1?`El préstamo de <b>${esc(c.n)}</b> va`:`Los <b>${ps.length}</b> préstamos de <b>${esc(c.n)}</b> van`} a salir debajo de la persona que escoja, como los clientes de ROSI.</p>
+    <label for="mvN">¿De quién es cliente?</label><input id="mvN" list="mvL" placeholder="Ej. KEVIN" autocomplete="off"><datalist id="mvL">${otros.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+    <div id="mvPrev" class="muted" style="margin:10px 0"></div>
+    <p class="muted" style="margin:0 0 10px">🔒 No cambia montos, fechas, cuotas ni abonos. Solo el nombre de la cuenta. Se puede deshacer.</p>
+    <div class="btns"><button type="button" class="btn ok" id="mvOk">👥 Pasar</button><button type="button" class="btn ghost" id="mvX">Cancelar</button></div>`;
+  prModal("👥 Es cliente de otra persona");
+  const prev=()=>{const d=UP($("mvN").value);$("mvPrev").innerHTML=d?`Quedará así:<br>${ps.map(p=>`• <b>${esc(d)}/${esc(subN(p))}</b>`).join("<br>")}`:""};$("mvN").oninput=prev;setTimeout(()=>$("mvN").focus(),100);
+  $("mvX").onclick=prCerrar;
+  $("mvOk").onclick=()=>{const d=UP($("mvN").value).replace(/\//g," ").trim();if(!d){toast("Escriba de quién es cliente");return}if(d===UP(c.n)&&!solo){toast("Escoja otra persona");return}
+    prClave(`Para pasar ${solo?"el préstamo":"los préstamos de "+c.n} a ${d} escriba su clave.`).then(ok=>{if(!ok)return;
+      const tel=c.tel;ps.forEach(p=>{if(!p.tel&&tel)p.tel=tel;prRenombrar(p,d+"/"+subN(p))});
+      cliGuardar(d,"");if(!prestDe(c).length)DB.prestCli=DB.prestCli.filter(x=>x!==c);
+      if(fxCli===c.id){fxCli=null;fxKey=null;fxWork=null;fxDirty=false}
+      saveDraft();prCerrar();clRender();try{fxCliRender()}catch(_){}toast(`👥 Listo: ahora sale como cliente de ${d}`)})}}
+function clSacar(c,x){const r=String(x.p.n).split("/").slice(1).join(" - ").trim();const nn=UP(r.split(" - ")[0]||r);if(!nn){toast("No tiene nombre propio");return}
+  prClave(`Para sacar a ${nn} de ${c.n} (que sea cliente aparte) escriba su clave.`).then(ok=>{if(!ok)return;
+    const rest=r.split(" - ").slice(1).join(" - ").trim();prRenombrar(x.p,rest?nn+"/"+UP(rest):nn);cliGuardar(nn,x.p.tel||"");
+    saveDraft();clRender();toast(`↩ ${nn} ahora es cliente aparte`)})}
 function clEliminar(c){const ps=prestDe(c),keys=new Set(ps.map(p=>prInfo(p).key));
   DB.prest.lista=DB.prest.lista.filter(p=>!ps.includes(p));DB.prestCli=DB.prestCli.filter(x=>x!==c);
   if(DB.prestEnv)keys.forEach(k=>delete DB.prestEnv[k]);keys.forEach(k=>{abSt.delete(k);fcSt.delete(k)});if(clEdit===c)clReset();
@@ -2405,7 +2429,7 @@ function clRender(){
     <div class="nm"><b>${esc(o.c.n)}</b><small>${t?`${t.slice(0,4)}-${t.slice(4)}`:"Sin teléfono"} · ${o.ps.length} préstamo${o.ps.length===1?"":"s"}</small><span class="st ${col}">${est}</span>${viejo?`<small class="vj">🕰️ Más viejo: ${esc(ctaN(viejo))} · ${money(viejo.saldo)}${viejo.ini?" desde "+fLarga(viejo.ini).slice(0,5):""}</small>`:""}${clSubN(o)>0?`<button type="button" class="subtg" data-subtg="${o.c.id}">${clSubOff.has(o.c.id)?`👥 Ver sus ${clSubN(o)} clientes ▾`:`👥 Sus clientes (${clSubN(o)}) · ocultar ▴`}</button>`:""}</div>
     <div class="sal"><small>Debe</small><b>${money(o.saldo)}</b></div>
     <div class="acc">${o.saldo>0?`<button class="btn main" data-cl="abonar" data-id="${o.c.id}">💵 Cobrar</button>`:""}${o.saldo>0&&t?`<a class="btn ok" target="_blank" rel="noopener" title="Mandar estado de cuenta por WhatsApp" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(o.c,o.ps))}">📲</a>`:""}<button class="btn ghost" data-cl="edit" data-id="${o.c.id}" title="Editar todo: cliente, préstamos y abonos">✏️ Editar</button><button type="button" class="btn ghost rmas" data-rmas="${o.c.id}" title="Más opciones">⋯</button>
-      <div class="rmenu" hidden>${o.ps.some(x=>x.saldo<=0)?`<button class="btn ghost small" data-cl="retomar" data-id="${o.c.id}">🔁 Retomar préstamo</button>`:""}<button class="btn ghost small" data-cl="prest" data-id="${o.c.id}">➕ Nuevo préstamo</button>${o.saldo>0?`<button class="btn ghost small" data-cl="cancelar" data-id="${o.c.id}">✅ Marcar cancelado</button>`:o.canc.length?`<button class="btn ghost small" data-cl="reactivar" data-id="${o.c.id}">↩ Reactivar</button>`:""}<button type="button" class="btn ghost small cdel" data-cdel="${o.c.id}">🗑 Eliminar cliente</button></div></div>
+      <div class="rmenu" hidden>${o.ps.some(x=>x.saldo<=0)?`<button class="btn ghost small" data-cl="retomar" data-id="${o.c.id}">🔁 Retomar préstamo</button>`:""}<button class="btn ghost small" data-cl="prest" data-id="${o.c.id}">➕ Nuevo préstamo</button><button class="btn ghost small" data-cl="mover" data-id="${o.c.id}">👥 Es cliente de otra persona</button>${o.saldo>0?`<button class="btn ghost small" data-cl="cancelar" data-id="${o.c.id}">✅ Marcar cancelado</button>`:o.canc.length?`<button class="btn ghost small" data-cl="reactivar" data-id="${o.c.id}">↩ Reactivar</button>`:""}<button type="button" class="btn ghost small cdel" data-cdel="${o.c.id}">🗑 Eliminar cliente</button></div></div>
   </div>${clSubs(o,q,en7,hoyI,ini2,t)}`}).join(""):(()=>{/* No tiene préstamos: si está en Facturación, ofrecer hacerle uno */
     const fac=q?(DB.clientes||[]).filter(c=>nrmQ([c.n,c.tel].join(" ")).includes(q)).slice(0,6):[];
     return`<div class="muted" style="padding:20px">No hay nadie en <b>préstamos</b> con «${esc($("prQ").value.trim())}».${fac.length?`<br><br>En <b>Facturación</b> sí está:<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${fac.map(c=>`<button type="button" class="btn ok small" data-prfac="${esc(c.n)}" data-tel="${esc(c.tel||"")}">➕ Préstamo a ${esc(c.n)}</button>`).join("")}</div>`:""}</div>`})();
@@ -2415,7 +2439,7 @@ function clRender(){
 const clSubOff=new Set((()=>{try{return JSON.parse(localStorage.getItem("dlx-clsub-off")||"[]")}catch(_){return[]}})());
 const clSubNom=x=>String(x.p.n).includes("/")?String(x.p.n).split("/").slice(1).join("/").trim():"";
 const clSubL=o=>o.ps.filter(x=>x.saldo>0&&clSubNom(x));
-const clSubN=o=>{const l=clSubL(o);return l.length>=2||(l.length===1&&o.ps.length>1)?l.length:0};
+const clSubN=o=>clSubL(o).length;
 function clSubs(o,q,en7,hoyI,ini2,t){const qHit=q&&!nrmQ(o.c.n).includes(q)&&o.ps.some(x=>clSubNom(x)&&nrmQ(x.p.n).includes(q));if(!qHit&&(!clSubN(o)||clSubOff.has(o.c.id)))return"";
   const fx=q?()=>true:({atr:x=>x.atrasado>0,sem:x=>x.atrasado>0||(x.prox&&x.prox<=en7),ok:x=>!x.atrasado,todos:()=>true}[clFil]||(()=>true));
   let l=clSubL(o).filter(fx);
@@ -2428,7 +2452,7 @@ function clSubs(o,q,en7,hoyI,ini2,t){const qHit=q&&!nrmQ(o.c.n).includes(q)&&o.p
       <div class="av">${esc(ini2(nn))}</div>
       <div class="nm"><b>${esc(nn)}</b><small>👥 Cliente de ${esc(o.c.n)}${x.ini?" · desde "+fLarga(x.ini).slice(0,5):""}</small><span class="st ${col}">${est}</span></div>
       <div class="sal"><small>Debe</small><b>${money(x.saldo)}</b></div>
-      <div class="acc">${x.saldo>0?`<button class="btn main" data-cl="abonar" data-id="${o.c.id}" data-k="${esc(x.key)}">💵 Cobrar</button>`:""}${t?`<a class="btn ok" target="_blank" rel="noopener" title="Mandar estado de cuenta por WhatsApp a ${esc(o.c.n)}" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(o.c,[x]))}">📲</a>`:""}<button class="btn ghost" data-cl="verk" data-id="${o.c.id}" data-k="${esc(x.key)}">🗂️ Ficha</button></div>
+      <div class="acc">${x.saldo>0?`<button class="btn main" data-cl="abonar" data-id="${o.c.id}" data-k="${esc(x.key)}">💵 Cobrar</button>`:""}${t?`<a class="btn ok" target="_blank" rel="noopener" title="Mandar estado de cuenta por WhatsApp a ${esc(o.c.n)}" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(o.c,[x]))}">📲</a>`:""}<button class="btn ghost" data-cl="verk" data-id="${o.c.id}" data-k="${esc(x.key)}">🗂️ Ficha</button><button type="button" class="btn ghost rmas" data-rmas="s" title="Más opciones">⋯</button><div class="rmenu" hidden><button class="btn ghost small" data-subsep="${esc(x.key)}" data-id="${o.c.id}">↩ Sacar de ${esc(o.c.n)} (que sea cliente aparte)</button><button class="btn ghost small" data-submov="${esc(x.key)}" data-id="${o.c.id}">👥 Pasarlo a otra persona</button></div></div>
     </div>`}).join("")||`<p class="muted subvac">Ninguno de sus clientes entra en este filtro.</p>`}</div>`}
 let clFil="todos";
 const clSelK=new Map();
@@ -2447,7 +2471,8 @@ $("clList").addEventListener("click",e=>{const sb=e.target.closest("[data-sel]")
     clEliminar(c);clSelK.delete(c.id);clRender();try{prRender()}catch(_){}return}},true);
 $("clList").addEventListener("click",e=>{const m=e.target.closest(".clmas");if(!m)return;e.stopPropagation();const sub=m.previousElementSibling;const ab=sub.classList.toggle("corta");m.textContent=ab?`Ver los ${sub.children.length} préstamos ▾`:"Ver menos ▴"},true);
 $("clList").onclick=e=>{if(e.target.closest("a"))return;const tg=e.target.closest("[data-subtg]");if(tg){e.stopPropagation();const id=tg.dataset.subtg;clSubOff.has(id)?clSubOff.delete(id):clSubOff.add(id);try{localStorage.setItem("dlx-clsub-off",JSON.stringify([...clSubOff]))}catch(_){}clRender();return}
-  {const sc=e.target.closest(".crow.sub");if(sc&&!e.target.closest("[data-rmas]")){const c=prClientes().find(x=>x.id===sc.dataset.open);const bb=e.target.closest("[data-cl]");if(c){if(bb&&bb.dataset.cl==="abonar"){clFicha(c,sc.dataset.sub);return}clSel(c);fxAbrir(sc.dataset.sub);return}}}const rm=e.target.closest("[data-rmas]");if(rm){e.stopPropagation();const mn=rm.parentElement.querySelector(".rmenu");document.querySelectorAll("#clList .rmenu").forEach(x=>{if(x!==mn)x.hidden=true});mn.hidden=!mn.hidden;return}const b=e.target.closest("[data-cl]");const card=e.target.closest(".clc");if(!card)return;const c=prClientes().find(x=>x.id===(b?b.dataset.id:card.dataset.open));if(!c)return;const a=b?b.dataset.cl:"ver";
+  {const sm=e.target.closest("[data-subsep],[data-submov]");if(sm){e.stopPropagation();const c=prClientes().find(x=>x.id===sm.dataset.id);if(!c)return;const k=sm.dataset.subsep||sm.dataset.submov;const x=prestDe(c).map(prInfo).find(y=>y.key===k);if(!x)return;if(sm.dataset.subsep)clSacar(c,x);else clMover(c,[x]);return}}
+  {const sc=e.target.closest(".crow.sub");if(sc&&!e.target.closest("[data-rmas]")&&!e.target.closest(".rmenu")){const c=prClientes().find(x=>x.id===sc.dataset.open);const bb=e.target.closest("[data-cl]");if(c){if(bb&&bb.dataset.cl==="abonar"){clFicha(c,sc.dataset.sub);return}clSel(c);fxAbrir(sc.dataset.sub);return}}}const rm=e.target.closest("[data-rmas]");if(rm){e.stopPropagation();const mn=rm.parentElement.querySelector(".rmenu");document.querySelectorAll("#clList .rmenu").forEach(x=>{if(x!==mn)x.hidden=true});mn.hidden=!mn.hidden;return}const b=e.target.closest("[data-cl]");const card=e.target.closest(".clc");if(!card)return;const c=prClientes().find(x=>x.id===(b?b.dataset.id:card.dataset.open));if(!c)return;const a=b?b.dataset.cl:"ver";
   if(a==="edit"){qaEditarCliente(c);return}
   if(a==="cancelar"){cancElegir(c,"cancelar",clSelK.get(c.id));return}
   if(a==="reactivar"){cancElegir(c,"reactivar");return}
@@ -2457,6 +2482,7 @@ $("clList").onclick=e=>{if(e.target.closest("a"))return;const tg=e.target.closes
     if(v&&(+v.p.pr||0)>0){$("qaP").value=+v.p.pr;$("qaI").value=+v.p.in||0;$("qaM").value=v.p.mod||"Semanal";$("qaC").value=+v.p.cu||1}
     qaPrev();qaYa();$("prAddBox").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("qaP").focus(),300);
     toast(v&&(+v.p.pr||0)>0?`🔁 Préstamo nuevo para ${c.n} con los datos del anterior (${money(+v.p.pr)} + ${money(+v.p.in||0)}). Revise y toque Guardar.`:`🔁 El préstamo anterior de ${c.n} no tiene monto: escriba el monto nuevo y toque Guardar.`);return}
+  if(a==="mover"){clMover(c);return}
   if(a==="prest"){qaLimpiar();$("prAddBox").open=true;$("qaN").value=c.n;$("qaT").value=c.tel||"";qaPrev();qaYa();$("prAddBox").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("qaD").focus(),300);return}
   if(b&&a==="abonar"){clFicha(c);return}
   clSel(c)};
