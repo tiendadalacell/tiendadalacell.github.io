@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-10T18:34:54.000Z",
-  "notas": "Google Drive: la ventana de permiso ahora abre bien al tocar 📁.",
+  "v": "2026-12-10T21:25:23.000Z",
+  "notas": "Préstamos: si cambia de hoja o sale del programa, vuelve a pedir la clave.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "175",
+    "admin-clientes.html": "176",
     "admin.html": "79",
     "app.html": "54",
     "aprobar.html": "22",

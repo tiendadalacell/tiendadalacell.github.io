@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"175"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"176"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1962,17 +1962,22 @@ function prMensaje(x){
   const tpl=$("prTpl").value||PR_TPL_DEF;
   return tpl.replace(/\{nombre\}/g,prNombre(x.p.n)).replace(/\{cuenta\}/g,prCuenta(x.p.n)).replace(/\{cuota\}/g,money(x.montoProx||x.cuota)).replace(/\{fecha\}/g,fLarga(x.prox||x.term)).replace(/\{estado\}/g,prEstado(x.dias)||PR_EST[x.e][1].replace(/^\S+\s/,"").toLowerCase()).replace(/\{saldo\}/g,money(Math.max(0,x.saldo))).replace(/\{atrasado\}/g,money(x.atrasado)).replace(/\{total\}/g,money(x.tot)).replace(/\{abonado\}/g,money(x.abo)).replace(/ \(\)/g,"");
 }
-/* 🔒 Préstamos con clave: al entrar pide la clave del dueño (una vez cada vez que se abre el programa) */
+/* 🔒 Préstamos con clave: pide la clave del dueño cada vez que entra (si cambia de hoja, sale del programa o lo deja en segundo plano, la vuelve a pedir) */
 const prOk=()=>{try{return sessionStorage.getItem("dlx-prest-ok")==="1"}catch(_){return false}};
+const prCerrarClave=()=>{try{sessionStorage.removeItem("dlx-prest-ok")}catch(_){}};
 let prPidiendo=false;
 function prSetModo(m){if(m==="prest"&&!prOk()){if(prPidiendo)return;prPidiendo=true;if(cModo==="prest")cModo="tienda";
     if(!$("cobros").hidden){document.querySelectorAll("#cModo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==="tienda"));$("cPrest").hidden=true;$("cTienda").hidden=false}
     prClave("🔒 Para entrar a Préstamos escriba su clave.").then(ok=>{prPidiendo=false;if(!ok){if(!$("cobros").hidden)prSetModo("tienda");return}try{sessionStorage.setItem("dlx-prest-ok","1")}catch(_){}prSetModo("prest")});return}
+  if(m!=="prest")prCerrarClave();
   cModo=m;try{localStorage.setItem("dalacell-cobros-modo",m)}catch(_){}
   document.querySelectorAll("#cModo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
   $("cPrest").hidden=m!=="prest";$("cTienda").hidden=m==="prest";$("cXls").textContent=m==="prest"?"⬇ Préstamos en Excel":"⬇ Descargar en Excel";
   if(m==="prest")prRender();else cRender()}
 $("cModo").onclick=e=>{const b=e.target.closest("button");if(b)prSetModo(b.dataset.m)};
+/* Si deja el programa en segundo plano estando en Préstamos, al volver pide la clave otra vez */
+document.addEventListener("visibilitychange",()=>{try{if(document.hidden){prCerrarClave();return}
+  if(!$("cobros").hidden&&cModo==="prest")prSetModo("prest")}catch(_){}});
 $("prVer").onclick=e=>{const b=e.target.closest("button");if(!b)return;prVer=b.dataset.v;document.querySelectorAll("#prVer button").forEach(x=>x.setAttribute("aria-pressed",x===b));prRender()};
 $("prQ").oninput=$("prDias").oninput=()=>prRender();
 
@@ -3383,7 +3388,7 @@ function vista(){
   $("tabPag").setAttribute("aria-current",pag?"page":"false");$("tabCob").setAttribute("aria-current",cob?"page":"false");$("tabCli").setAttribute("aria-current",pag||neg||cob||ped||clv?"false":"page");if(neg)ngRender();
   if(ped)pdRender();
   if(pag){if(!$("pDe").value&&!$("pA").value&&pR)pSetPreset(pR);else pRender()}
-  if(cob)prSetModo(cModo);
+  if(cob)prSetModo(cModo);else prCerrarClave();
 }
 window.addEventListener("hashchange",vista);
 
