@@ -1,9 +1,9 @@
 {
- "v": "2026-12-10T15:41:42.965Z",
- "notas": "Préstamos: la fecha ya no se cambia y editar o borrar cobros pide su clave.",
+ "v": "2026-12-10T15:45:26.287Z",
+ "notas": "Préstamos: botón 🔁 Retomar para volver a prestarle a un cliente que ya pagó.",
  "paginas": {
   "acceder.html": "49",
-  "admin-clientes.html": "153",
+  "admin-clientes.html": "154",
   "admin.html": "76",
   "app.html": "53",
   "aprobar.html": "21",
