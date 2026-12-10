@@ -4066,7 +4066,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
     /* Segundo proveedor: productos que también vende otro proveedor (ej. maletines de NEOS que también tiene JULY) */
     for(const q of TAMBIEN){if(!q.h)continue;let pv2="";for(const p of pvs){if(await huella(String(p.n).toUpperCase())===q.h){pv2=p.n;break}}if(!pv2)continue;
       for(const id of q.ids||[]){const t=m[id]||{};if(String(t.pv||"").toUpperCase()===pv2.toUpperCase()||String(t.pv2||"").toUpperCase()===pv2.toUpperCase())continue;
-        if(!t.pv)m[id]=Object.assign({},t,{pv:pv2});else m[id]=Object.assign({},t,{pv2});n++}}
+        if(!t.pv)m[id]=Object.assign({},t,{pv:pv2});else if(!t.pv2)m[id]=Object.assign({},t,{pv2});else continue;n++}}
     D.lotesOk=ok;if(!n)return;try{await saveDraft();await guardarNube(true)}catch(_){}try{badge()}catch(_){}toast(`✅ ${n} productos ligados solos a su proveedor`)}
   (function esperaLigar(k){k=k||0;let D=null;try{D=__acDB()}catch(_){}let hay=false;try{hay=!!(D&&D.clientes&&(LOTES.length||TAMBIEN.length)&&fPVs().length)}catch(_){}if(hay){autoLigar().catch(()=>{});return}if(k<240)setTimeout(()=>esperaLigar(k+1),500)})();
   /* Hoja para ligar cada producto a su proveedor */
