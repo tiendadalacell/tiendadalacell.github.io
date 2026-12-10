@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-10T22:35:08.000Z",
-  "notas": "Ventas: la ganancia negativa se pasa a positiva con un toque y se suma al precio dado.",
+  "v": "2026-12-10T22:38:37.000Z",
+  "notas": "Ventas: la ganancia negativa se puede escribir en positivo y se suma al precio dado.",
   "paginas": {
     "acceder.html": "50",
     "admin-clientes.html": "178",
-    "admin.html": "83",
+    "admin.html": "84",
     "app.html": "54",
     "aprobar.html": "22",
     "catalogo.html": "62",

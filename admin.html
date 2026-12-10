@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"83"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"84"};</script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -241,7 +241,7 @@ body:not(.locked) .gate{display:none}
 .afil .af1{flex:1 1 240px}.afil .af1 input{width:100%!important}.afil .af2 input,.afil .af2 select{padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 /* cuadrícula tipo Excel */
 .atbl .xc{width:100%;min-width:90px;border:1px solid transparent;background:transparent;border-radius:6px;padding:6px 6px;font:500 .88rem var(--body);color:var(--ink)}
-.atbl .xc.n{text-align:right;min-width:95px}.atbl td.xneg{background:#FFF1F0!important}.atbl .xpos{display:block;margin:3px 0 0 auto;border:1px solid #86EFAC;background:#DCFCE7;color:#166534;border-radius:8px;padding:3px 8px;font:700 .72rem var(--body);cursor:pointer;white-space:nowrap}.atbl .xpos:hover{background:#BBF7D0}.atbl .xpos.und{border-color:#E5E7EB;background:#F8FAFC;color:#64748B}.atbl .xc.b{font-weight:700;min-width:140px}.atbl input[type=date].xc{min-width:130px}
+.atbl .xc.n{text-align:right;min-width:95px}.atbl td.xneg{background:#FFF1F0!important;min-width:150px}.atbl td.xneg.xfix{background:#F0FDF4!important}.atbl td.xneg .xc{border-color:#F5C2BC;background:#fff}.atbl td.xfix .xc{border-color:#86EFAC}.atbl .xpos{display:block;margin:3px 0 0 auto;border:1px solid #86EFAC;background:#DCFCE7;color:#166534;border-radius:8px;padding:3px 8px;font:700 .72rem var(--body);cursor:pointer;white-space:nowrap}.atbl .xpos:hover{background:#BBF7D0}.atbl .xpos.und{border-color:#E5E7EB;background:#F8FAFC;color:#64748B}.atbl .xc.b{font-weight:700;min-width:140px}.atbl input[type=date].xc{min-width:130px}
 .atbl .xc:hover{border-color:var(--line);background:var(--surface)}.atbl .xc:focus{outline:0;border-color:var(--accent);background:#fff;box-shadow:0 0 0 2px rgba(124,58,237,.15)}
 .atbl td{padding:3px 4px!important;border-right:1px solid #EEF1F5}.atbl tr.nueva td{background:#EAF7EF}.atbl tr.nueva .xc{background:#fff;border-color:#BFE6CD}
 .atbl .xg{font-weight:800}.atbl .xpv{white-space:nowrap}.atbl .xpv .xc{display:inline-block;width:calc(100% - 46px)}.pvl{text-decoration:none;margin-left:2px}
@@ -1089,10 +1089,10 @@ function aQuitarRep(){if(!AV)return 0;const vis=new Map(),n0=AV.L.length;const k
   const L=[];AV.L.forEach(v=>{const k=key(v);const i=vis.get(k);if(i===undefined){vis.set(k,L.length);L.push(v)}else{const o=L[i];if((v.web||v.ed)&&!(o.web||o.ed))L[i]=v;["tel","pv","fac","rev","gar","lim"].forEach(c=>{if(!L[i][c]&&v[c])L[i][c]=v[c]})}});
   AV.L=L;if(L.length!==n0)xGuardar();return n0-L.length}
 function xCelda(v,col){const[k,,t,o]=col,val=v?v[k]:"";const id=v?v.id:"nuevo";
-  if(t==="calc"){if(k==="dd")return`<td class="n xdd" data-xc="dd">${v?aDdTxt(aDias(v)):""}</td>`;if(k==="fl")return`<td data-xc="fl">${v?aFlTxt(aDias(v)):""}</td>`;if(k==="g"){/* ↔ Ganancia negativa: un toque la pasa a positiva y se suma al Precio dado (se puede deshacer) */
-      const col=(+val||0)<0?"#C2361F":"#1E7F4E",dh=v&&v.p0!=null?`<button type="button" class="xpos und" data-gdes="${v.id}" title="Volver al precio dado de antes (${esc(money(v.p0))})">↩ Deshacer</button>`:"";
-      if(v&&(+val||0)<0)return`<td class="n xg xneg" data-xc="${k}" style="color:${col}">${money(val)}<button type="button" class="xpos" data-gpos="${v.id}" title="Pasar a positivo: la ganancia queda en ${esc(money(-val))} y se suma al precio dado">➕ Pasar a positivo</button></td>`;
-      return`<td class="n xg" data-xc="${k}" style="color:${col}">${v?money(val):""}${dh}</td>`}
+  if(t==="calc"){if(k==="dd")return`<td class="n xdd" data-xc="dd">${v?aDdTxt(aDias(v)):""}</td>`;if(k==="fl")return`<td data-xc="fl">${v?aFlTxt(aDias(v)):""}</td>`;if(k==="g"){/* ↔ Ganancia negativa: se escribe en positivo (o un toque la pasa a positiva) y se suma al Precio dado. Se puede editar y deshacer */
+      const col=(+val||0)<0?"#C2361F":"#1E7F4E",neg=v?(+v.c||0)-(+v.p||0):0;
+      if(v&&((+val||0)<0||v.p0!=null))return`<td class="n xg xneg${v.p0!=null?" xfix":""}" data-xc="${k}"><input class="xc n" data-x="${v.id}" data-k="gpos" type="number" min="0" step="1" inputmode="numeric" value="${v.p0!=null?esc(val):""}" placeholder="${esc(money(val))}" title="Escriba la ganancia en positivo: se suma al precio dado" style="color:${col};font-weight:800">${(+val||0)<0?`<button type="button" class="xpos" data-gpos="${v.id}" title="La ganancia queda en ${esc(money(neg))} y se suma al precio dado">➕ Pasar a positivo</button>`:`<button type="button" class="xpos und" data-gdes="${v.id}" title="Volver al precio dado de antes (${esc(money(v.p0))})">↩ Deshacer</button>`}</td>`;
+      return`<td class="n xg" data-xc="${k}" style="color:${col}">${v?money(val):""}</td>`}
     if(k==="al2")return`<td data-xc="${k}">${val?`<span class="ist ${/VENC/i.test(val)?"ago":/MITAD/i.test(val)?"bajo":"ok"}">${esc(val)}</span>`:""}</td>`;
     return`<td data-xc="${k}">${val?fechaC(val)+(k==="gh"?(val>=aHoy()?" ✅":" ⛔"):""):""}</td>`}
   if(t==="sel"){const cur=String(val||"").toUpperCase().trim();return`<td><select class="xc" data-x="${id}" data-k="${k}">${o.map(x=>`<option ${x===cur?"selected":""} value="${x}">${x||(k==="lim"?"Contado":"Sin garantía")}</option>`).join("")}${cur&&!o.includes(cur)?`<option selected>${esc(cur)}</option>`:""}</select></td>`}
@@ -1294,6 +1294,9 @@ $("art").addEventListener("change",e=>{const t=e.target;
         const sig=k;aRender();toast("➕ Venta agregada: "+v.a);const f=$("aTbl").querySelector(`tr[data-row="${v.id}"] [data-k="${sig==="a"?"c":"a"}"]`);if(f)f.focus()}
       return}
     const v=AV.L.find(x=>x.id===t.dataset.x);if(!v)return;
+    if(k==="gpos"){const tx=t.value.trim();
+      if(tx===""){if(v.p0!=null){v.p=+v.p0||0;delete v.p0;if(v.lim&&v.s)v.s=v.p;aCalc(v);xGuardar();aRender();toast("↩ Precio dado otra vez en "+money(v.p))}return}
+      const g=Math.max(0,Math.round(+tx||0));if(v.p0==null)v.p0=+v.p||0;v.p=(+v.c||0)+g;if(v.lim&&v.s)v.s=v.p;if(!v.web)v.ed=1;aCalc(v);xGuardar();aRender();toast(`✅ Ganancia ${money(g)} · precio dado ahora ${money(v.p)}`);return}
     const pvAnt=v.pv;v[k]=val;
     if(k==="lim"){v.ft="";v.s=val?(+v.p||0):0}if(k==="p"&&v.lim&&v.s)v.s=+v.p||0;
     if(k==="pv"){const p=pvDe(val),pa=pvDe(pvAnt||"");if(p&&(p.tel||p.web)&&(!v.tel||(pa&&(v.tel===pa.tel||v.tel===pa.web)))){v.tel=p.tel||p.web;const i=t.closest("tr").querySelector('[data-k="tel"]');if(i)i.value=v.tel}}if(k==="f"||k==="lim")v.ft=aSumar(v.f,v.lim);if(!v.web)v.ed=1;xRecalc(t.closest("tr"),v);xGuardar();
