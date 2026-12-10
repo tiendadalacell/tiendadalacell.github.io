@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"154"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"155"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1900,14 +1900,14 @@ function prRender(){
   try{rarosRender()}catch(_){}
   if(!DB)return;if($("cobros").hidden||cModo!=="prest"){prAlertas();return}
   if(!DB.prest)DB.prest={act:new Date().toISOString(),fuente:"",lista:[]};$("prPend").hidden=DB.prest.lista.length>0||hecho(PPRE);$("prMain").hidden=false;prAlertas();if(!$("qaF").value)qaPrev(),$("qaF").value=isoD(new Date()),qaPrev();$("qaNs").innerHTML=prClientes().map(c=>c.n).sort().map(x=>`<option value="${esc(x)}">`).join("");if(!$("abF").value)$("abF").value=isoD(new Date());$("prVLista").hidden=prVista!=="lista";$("prVAbonar").hidden=prVista!=="abonar";$("prVCli").hidden=prVista!=="clientes";$("prVFicha").hidden=prVista!=="ficha";if(prVista==="ficha"){fxRender();return}document.querySelectorAll("#prVista button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===prVista));if(prVista==="abonar"){abRender();pgRender();return}if(prVista==="clientes"){clRender();fxCliRender();return}
-  const av=Math.max(0,parseInt($("prDias").value)||0),q=$("prQ").value.trim().toLowerCase();
+  const av=Math.max(0,parseInt($("prDias").value)||0),q=nrmQ($("prQ").value);
   const all=DB.prest.lista.map(prInfo);
   const S=(l,f)=>l.reduce((a,x)=>a+f(x),0),cnt=k=>all.filter(x=>x.e===k);
   const porV=all.filter(x=>x.saldo>0&&x.dias!=null&&x.dias>=0&&x.dias<=av),venP=all.filter(x=>x.saldo>0&&x.dias!=null&&x.dias<0);
   $("prAct").textContent=`${all.filter(x=>x.e!=="vac").length} préstamos${DB.prest.fuente?` · Excel ${DB.prest.fuente} del ${new Date(DB.prest.act).toLocaleDateString("es-CR",{day:"2-digit",month:"2-digit",year:"numeric"})}`:""}${all.some(x=>x.p.src==="web")?` · ${all.filter(x=>x.p.src==="web").length} registrados aquí`:""}`;
   $("prK").innerHTML=`<div class="hi"><span>Saldo pendiente</span><b>${money(S(all,x=>Math.max(0,x.saldo)))}</b><small>${all.filter(x=>x.saldo>0).length} con saldo</small></div><div><span>Total prestado</span><b>${money(S(all,x=>+x.p.pr||0))}</b><small>interés ${money(S(all,x=>+x.p.in||0))}</small></div><div><span>Total a cobrar</span><b>${money(S(all,x=>x.tot))}</b><small>préstamo + interés</small></div><div><span>Total abonado</span><b>${money(S(all,x=>x.abo))}</b><small>${S(all,x=>(x.p.ab||[]).length)} abonos</small></div>
   <div><span>🔴 Pagos vencidos</span><b>${money(S(venP,x=>x.atrasado||x.montoProx))}</b><small>${venP.length} préstamos atrasados</small></div><div><span>⏰ Por vencer (${av} días)</span><b>${money(S(porV,x=>x.montoProx))}</b><small>${porV.length} pagos</small></div><div><span>Alerta de tiempo</span><b style="font-size:1.05rem">🔴 ${cnt("ven").length+cnt("cven").length} · 🟡 ${cnt("mit").length} · 🟢 ${cnt("ati").length}</b><small>vencido · mitad · a tiempo</small></div><div><span>✓ Pagados</span><b>${cnt("pag").length}</b><small>${cnt("sinf").length} sin fecha de inicio</small></div>`;
-  let l=all.filter(x=>!q||[x.p.n,x.p.tel].join(" ").toLowerCase().includes(q)||String(x.p.tel).replace(/\D/g,"").includes(q.replace(/\D/g,"")||"~"));
+  let l=all.filter(x=>!q||nrmQ([x.p.n,x.p.tel].join(" ")).includes(q)||String(x.p.tel).replace(/\D/g,"").includes(q.replace(/\D/g,"")||"~"));
   l=l.filter(x=>prVer==="todos"?true:prVer==="pag"?x.e==="pag":x.saldo<=0?false:prVer==="saldo"?true:x.dias==null?false:prVer==="ven"?x.dias<0:prVer==="pv"?x.dias>=0&&x.dias<=av:x.dias<=av);
   l.sort((a,b)=>(a.dias??1e9)-(b.dias??1e9)||b.saldo-a.saldo||a.p.n.localeCompare(b.p.n,"es"));
   prVis=l;
@@ -2252,9 +2252,9 @@ let abHechos=[];
 function abRender(){
   $("abF").max=isoD(new Date());if($("abF").value>$("abF").max)$("abF").value=$("abF").max;
   if($("abFpW"))$("abFpW").innerHTML=`<label>Forma de pago</label>${fpChips()}`;
-  const fecha=$("abF").value||isoD(new Date()),q=$("prQ").value.trim().toLowerCase();
+  const fecha=$("abF").value||isoD(new Date()),q=nrmQ($("prQ").value);
   const all=(DB.prest&&DB.prest.lista||[]).map(prInfo).filter(x=>x.saldo>0);
-  let l=all.filter(x=>!q||[x.p.n,x.p.tel].join(" ").toLowerCase().includes(q)||(q.replace(/\D/g,"")&&String(x.p.tel).replace(/\D/g,"").includes(q.replace(/\D/g,""))));
+  let l=all.filter(x=>!q||nrmQ([x.p.n,x.p.tel].join(" ")).includes(q)||(q.replace(/\D/g,"")&&String(x.p.tel).replace(/\D/g,"").includes(q.replace(/\D/g,""))));
   l=l.filter(x=>abVer==="saldo"?true:abVer==="marc"?(abSt.get(x.key)||{}).on:abDue(x,fecha).toca>0||(abSt.get(x.key)||{}).on);
   l.sort((a,b)=>a.p.n.localeCompare(b.p.n,"es"));
   $("abRes").innerHTML=`<b>${l.length}</b> préstamo${l.length===1?"":"s"}${abVer==="toca"?` con pago pendiente al ${fLarga(fecha)}`:""}`;
@@ -2307,10 +2307,11 @@ function clEliminar(c){const ps=prestDe(c),keys=new Set(ps.map(p=>prInfo(p).key)
   saveDraft();toast(`${c.n} eliminado con ${ps.length} préstamo${ps.length===1?"":"s"}. Toca ⬆ Publicar cambios.`)}
 // Clientes
 let clEdit=null;
+const nrmQ=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
 function clRender(){
-  const q=$("prQ").value.trim().toLowerCase();
+  const q=nrmQ($("prQ").value);
   const l=prClientes().map(c=>{const ps=prestDe(c).map(prInfo),act=ps.filter(x=>x.saldo>0);return{c,ps,act,canc:ps.filter(x=>x.p.canc),saldo:act.reduce((a,x)=>a+x.saldo,0),atr:act.reduce((a,x)=>a+x.atrasado,0),venc:act.filter(x=>x.dias!=null&&x.dias<0).length,nx:act.filter(x=>x.prox).sort((a,b)=>a.prox.localeCompare(b.prox))[0]}})
-    .filter(o=>!q||[o.c.n,o.c.tel,o.c.ced,...o.ps.map(x=>x.p.n)].join(" ").toLowerCase().includes(q)).sort((a,b)=>b.atr-a.atr||b.saldo-a.saldo||a.c.n.localeCompare(b.c.n,"es"));
+    .filter(o=>!q||nrmQ([o.c.n,o.c.tel,o.c.ced,...o.ps.map(x=>x.p.n)].join(" ")).includes(q)||(q.replace(/\D/g,"").length>=4&&String(o.c.tel||"").replace(/\D/g,"").includes(q.replace(/\D/g,"")))).sort((a,b)=>b.atr-a.atr||b.saldo-a.saldo||a.c.n.localeCompare(b.c.n,"es"));
   const ini2=n=>String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase(),hoyI=isoD(new Date()),en7=isoD(new Date(Date.now()+7*864e5));
   const tS=l.reduce((a,o)=>a+o.saldo,0),tA=l.reduce((a,o)=>a+o.atr,0),tW=l.reduce((a,o)=>a+o.act.filter(x=>x.prox&&x.prox<=en7).reduce((s2,x)=>s2+(+x.montoProx||0),0),0),nOk=l.filter(o=>o.saldo>0&&!o.atr).length;
   $("clRes").innerHTML=`<div class="clsum"><div><span>Por cobrar · ${l.length} cliente${l.length===1?"":"s"}</span><b>${money(tS)}</b></div><div class="r"><span>🔴 Atrasado</span><b>${money(tA)}</b></div><div><span>📅 Cobros esta semana</span><b>${money(tW)}</b></div><div class="g"><span>🟢 Al día</span><b>${nOk} cliente${nOk===1?"":"s"}</b></div></div>`;
@@ -2320,7 +2321,7 @@ function clRender(){
     const dPr=o.nx?Math.round((dISO(o.nx.prox)-dISO(hoyI))/864e5):null;
     const ordI=new Map(o.ps.map((x,i)=>[x,i])),fIni=x=>(x.ini||(x.p.f)||"9999")+String(ordI.get(x)).padStart(4,"0");
     const actV=o.ps.filter(x=>x.saldo>0),viejo=actV.length>1?actV.slice().sort((a,b)=>fIni(a).localeCompare(fIni(b)))[0]:null;
-    const subs=o.ps.length>1||o.ps.some(x=>/\//.test(x.p.n))?o.ps.slice().sort((a,b)=>(b.saldo>0)-(a.saldo>0)||fIni(a).localeCompare(fIni(b))).map(x=>{const nn=String(x.p.n).includes("/")?String(x.p.n).split("/").slice(1).join("/").trim():String(x.p.n);return`<button type="button" data-sel="${esc(x.key)}" data-cid="${o.c.id}" class="${x.saldo>0?"d":""}${x===viejo?" viejo":""}${sx===x?" on":""}${q&&String(x.p.n).toLowerCase().includes(q)?" hit":""}" title="${x===viejo?"El préstamo más viejo · ":""}Ver solo ${esc(x.p.n)}">${x===viejo?"🕰️ Más viejo · ":""}${esc(nn||x.p.n)}${x.saldo>0?" · "+money(x.saldo):" ✓"}${x.ini&&o.ps.length>1?` <small style="font-weight:600;opacity:.85">desde ${fLarga(x.ini).slice(0,5)}</small>`:""}</button>`}):[];
+    const subs=o.ps.length>1||o.ps.some(x=>/\//.test(x.p.n))?o.ps.slice().sort((a,b)=>(b.saldo>0)-(a.saldo>0)||fIni(a).localeCompare(fIni(b))).map(x=>{const nn=String(x.p.n).includes("/")?String(x.p.n).split("/").slice(1).join("/").trim():String(x.p.n);return`<button type="button" data-sel="${esc(x.key)}" data-cid="${o.c.id}" class="${x.saldo>0?"d":""}${x===viejo?" viejo":""}${sx===x?" on":""}${q&&nrmQ(x.p.n).includes(q)?" hit":""}" title="${x===viejo?"El préstamo más viejo · ":""}Ver solo ${esc(x.p.n)}">${x===viejo?"🕰️ Más viejo · ":""}${esc(nn||x.p.n)}${x.saldo>0?" · "+money(x.saldo):" ✓"}${x.ini&&o.ps.length>1?` <small style="font-weight:600;opacity:.85">desde ${fLarga(x.ini).slice(0,5)}</small>`:""}</button>`}):[];
     return`<div class="clc c2 ${col}" data-open="${o.c.id}" tabindex="0" role="button" aria-label="Ver fichas de ${esc(o.c.n)}">
     <div class="hd"><div class="av">${esc(ini2(o.c.n))}</div><div class="nm"><b>${esc(o.c.n)}</b><small>${t?`<i>●</i> ${t.slice(0,4)}-${t.slice(4)}`:"Sin teléfono"} · ${o.ps.length} préstamo${o.ps.length===1?"":"s"}</small></div>${o.venc?`<span class="st r">${o.venc} vencido${o.venc===1?"":"s"}</span>`:o.saldo>0?(pronto?`<span class="st y">${dPr<=0?"vence hoy":"vence en "+dPr+" día"+(dPr===1?"":"s")}</span>`:`<span class="st g">al día</span>`):o.canc.length?`<span class="st n">✅ Cancelado</span>`:`<span class="st n">✓ sin saldo</span>`}</div>
     <div class="mo"><div><small>${sx?"Saldo de "+esc(ctaN(sx)):"Saldo total"}</small><div class="v">${money(sx?sx.saldo:o.saldo)}</div></div><div class="ics">${o.ps.some(x=>x.saldo<=0)?`<button class="btn ghost small" data-cl="retomar" data-id="${o.c.id}" title="Volver a prestarle: préstamo nuevo con el mismo monto, interés y cuotas del anterior">🔁</button>`:""}<button class="btn ghost small" data-cl="prest" data-id="${o.c.id}" title="Nuevo préstamo">➕</button><button class="btn ghost small" data-cl="edit" data-id="${o.c.id}" title="Editar">✏️</button><button type="button" class="btn ghost small cdel" data-cdel="${o.c.id}" title="${sx?"Eliminar este préstamo":"Eliminar cliente y sus préstamos"}">🗑</button></div></div>
@@ -2329,7 +2330,10 @@ function clRender(){
     ${sx?(sx.atrasado>0?`<div class="al r">⚠ Atrasado ${money(sx.atrasado)}</div>`:sx.prox&&sx.saldo>0?`<div class="al g">📅 Próximo pago ${fLarga(sx.prox).slice(0,5)} · ${money(sx.montoProx)}</div>`:sx.saldo<=0?`<div class="al g">✅ Este préstamo está pagado</div>`:""):o.atr?`<div class="al r">⚠ Atrasado ${money(o.atr)}</div>`:o.nx?`<div class="al ${col}">📅 Próximo pago ${fLarga(o.nx.prox).slice(0,5)} · ${money(o.nx.montoProx)}</div>`:""}
     ${subs.length?`<div class="clsub c2s${subs.length>4?" corta":""}">${subs.join("")}</div>${subs.length>4?`<button type="button" class="clmas">Ver los ${subs.length} préstamos ▾</button>`:""}`:""}
     <div class="btns">${o.saldo>0?`<button class="btn main small" data-cl="abonar" data-id="${o.c.id}">💵 Cobrar</button>`:""}${o.saldo>0&&t?`<a class="btn ok small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(o.c,o.ps))}">📲 Estado</a>`:""}${o.saldo>0?`<button class="btn ghost small" data-cl="cancelar" data-id="${o.c.id}" title="Marcar como cancelado">✅ Cancelado</button>`:o.canc.length?`<button class="btn ghost small" data-cl="reactivar" data-id="${o.c.id}" title="Quitar el cancelado">↩ Reactivar</button>`:""}</div>
-  </div>`}).join(""):`<div class="muted" style="padding:20px">No hay clientes con ese nombre.</div>`;
+  </div>`}).join(""):(()=>{/* No tiene préstamos: si está en Facturación, ofrecer hacerle uno */
+    const fac=q?(DB.clientes||[]).filter(c=>nrmQ([c.n,c.tel].join(" ")).includes(q)).slice(0,6):[];
+    return`<div class="muted" style="padding:20px">No hay nadie en <b>préstamos</b> con «${esc($("prQ").value.trim())}».${fac.length?`<br><br>En <b>Facturación</b> sí está:<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${fac.map(c=>`<button type="button" class="btn ok small" data-prfac="${esc(c.n)}" data-tel="${esc(c.tel||"")}">➕ Préstamo a ${esc(c.n)}</button>`).join("")}</div>`:""}</div>`})();
+  $("clList").querySelectorAll("[data-prfac]").forEach(b=>b.onclick=()=>{qaLimpiar();$("prAddBox").open=true;$("qaN").value=b.dataset.prfac;$("qaT").value=b.dataset.tel||"";qaPrev();try{qaYa()}catch(_){}$("prAddBox").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("qaP").focus(),300)});
 }
 const clSelK=new Map();
 function clPsRender(c){const ps=prestDe(c).map(prInfo),box=$("clPs");if(!ps.length){box.hidden=true;return}
@@ -2396,8 +2400,8 @@ $("clF").onsubmit=e=>{e.preventDefault();const n=clEdit&&$("clN").readOnly?UP(cl
   saveDraft();clReset();$("clBox").open=false;clRender()};
 
 // Pagos registrados: lista para borrar cualquier pago
-function pgRender(){const q=$("prQ").value.trim().toLowerCase();const r=[];
-  (DB.prest&&DB.prest.lista||[]).forEach(p=>(p.ab||[]).forEach((a,i)=>{if(!q||[p.n,p.tel].join(" ").toLowerCase().includes(q))r.push({p,a,i})}));
+function pgRender(){const q=nrmQ($("prQ").value);const r=[];
+  (DB.prest&&DB.prest.lista||[]).forEach(p=>(p.ab||[]).forEach((a,i)=>{if(!q||nrmQ([p.n,p.tel].join(" ")).includes(q))r.push({p,a,i})}));
   r.sort((x,y)=>String(y.a.f).localeCompare(String(x.a.f)));
   const rp=r.filter(o=>fpEnPer(o.a.f));if($("pgFpBox"))$("pgFpBox").innerHTML=fpFiltros()+fpCards(rp.map(o=>o.a));const rv=rp.filter(o=>fpOk(o.a));
   $("pgTbl").innerHTML=rv.length?`<thead><tr><th>Fecha</th><th>Cliente / cuenta</th><th>Forma</th><th class="n">Pago</th><th></th></tr></thead><tbody>${rv.slice(0,300).map(o=>`<tr><td>${fLarga(o.a.f)}${o.a.d?`<br><small class="muted">${esc(o.a.d)}</small>`:""}</td><td>${esc(o.p.n)}${o.a.w?"":' <small class="muted">· Excel</small>'}</td><td>${fpTag(o.a)||'<small class="muted">—</small>'}</td><td class="n g">${money(o.a.m)}</td><td><button class="btn danger small" data-pgdel="1" data-k="${prInfo(o.p).key}" data-i="${o.i}">🗑</button></td></tr>`).join("")}</tbody>`:'<tbody><tr><td class="muted">No hay pagos en ese periodo.</td></tr></tbody>'}
