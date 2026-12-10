@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-10T23:36:20.000Z",
-  "notas": "Cargar Excel: vuelve a funcionar como antes.",
+  "v": "2026-12-10T23:42:04.000Z",
+  "notas": "Tarjetas: nueva parte de 🟢 Tasa cero (3, 6, 9, 12 meses o los que quiera).",
   "paginas": {
     "acceder.html": "50",
     "admin-clientes.html": "179",
-    "admin.html": "91",
+    "admin.html": "92",
     "app.html": "54",
     "aprobar.html": "22",
     "catalogo.html": "62",
