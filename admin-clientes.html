@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"161"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"162"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -380,6 +380,8 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .alr{display:flex;flex-direction:column;gap:6px;margin-top:8px}.alr label{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:0;text-transform:none;letter-spacing:0;font-size:.92rem;color:var(--ink);font-weight:500;cursor:pointer}
 .alr input{width:18px;height:18px}.alr b.m{color:var(--sale);font-variant-numeric:tabular-nums}.alr small{color:var(--muted);display:block}.alr .env{color:var(--ok);font-weight:700;font-size:.78rem}
 .pral{align-items:stretch}.pral .t{flex:1 1 100%}.pral .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}
+.pral.min{align-items:center}.pral.min .t{flex:1 1 200px}
+.alsub{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.alsub i{font-style:normal;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#FEE4E2;color:#B42318}.alsub i.y{background:#FEF0C7;color:#93370D}
 #publish.save{background:#1FAF5A;color:#fff}
 .cmodo{margin:10px 0 14px}.cmodo button{font-size:.95rem;padding:9px 16px}
 .prbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -2137,18 +2139,24 @@ function prAlertas(){
   const cls=(DB&&DB.prest?prClientes():[]).map(c=>{const ps=prestDe(c).map(prInfo).filter(x=>x.saldo>0);const ven=ps.filter(x=>x.dias!=null&&x.dias<0),hoy=ps.filter(x=>x.dias===0);
     return{c,ps,ven,hoy,atr:ps.reduce((a,x)=>a+x.atrasado,0),hoyM:hoy.reduce((a,x)=>a+x.montoProx,0)}}).filter(o=>o.ven.length||o.hoy.length).sort((a,b)=>b.atr-a.atr);
   if(tab){tab.innerHTML="📒 Cobros"+(cls.length?`<span class="bdg" title="Clientes con pagos vencidos o que vencen hoy">${cls.length}</span>`:"")}
-  const ver=!prAlertCerrada&&cls.length;w.hidden=!ver;if(!ver)return;
+  const ver=cls.length;w.hidden=!ver;if(!ver)return;let alMin=false;try{alMin=localStorage.getItem("dlx-al-min")==="1"}catch(_){}
   if(!alSel)alSel=new Set(cls.map(o=>o.c.id));
   const env=k=>(DB.prestEnv||{})["c:"+k];
   const tot=cls.reduce((a,o)=>a+o.atr,0),totH=cls.reduce((a,o)=>a+o.hoyM,0);
+  const alTg=`<button type="button" class="btn ${alMin?"ok":"ghost"} small altg" id="prAlTg">${alMin?`👁 Ver todos (${cls.length}) ▾`:"Ocultar ▴"}</button>`;
+  if(alMin){$("prAlert").innerHTML=`<span style="font-size:1.5rem">🔔</span><div class="t"><b>${cls.length} cliente${cls.length===1?"":"s"} con pagos pendientes · Atrasado ${money(tot)}${totH?` · Vence hoy ${money(totH)}`:""}</b></div>${alTg}`;$("prAlert").classList.add("min");
+    $("prAlTg").onclick=()=>{try{localStorage.setItem("dlx-al-min","0")}catch(_){}prAlertas()};return}
+  $("prAlert").classList.remove("min");
+  const alSub=o=>{const l=o.ps.filter(x=>(x.dias!=null&&x.dias<=0)&&String(x.p.n).includes("/"));if(l.length<2&&!(l.length&&o.ps.length>1))return"";
+    return`<span class="alsub">${l.sort((a,b)=>b.atrasado-a.atrasado).map(x=>`<i class="${x.dias<0?"r":"y"}">${esc(String(x.p.n).split("/").slice(1).join("/").trim())} · ${x.dias<0?money(x.atrasado):"hoy "+money(x.montoProx)}</i>`).join("")}</span>`};
   $("prAlert").innerHTML=`<span style="font-size:1.5rem">🔔</span><div class="t"><b>${cls.length} cliente${cls.length===1?"":"s"} con pagos pendientes · Atrasado ${money(tot)}${totH?` · Vence hoy ${money(totH)}`:""}</b>
-    <div class="alr">${cls.map(o=>{const t=tels8(o.c.tel)[0],e=env(o.c.id);return`<label><input type="checkbox" data-al="${o.c.id}" ${alSel.has(o.c.id)?"checked":""} ${t?"":"disabled"}><span><b>${esc(o.c.n)}</b><small>${o.ven.length?`🔴 ${o.ven.length} vencido${o.ven.length===1?"":"s"}`:""}${o.ven.length&&o.hoy.length?" · ":""}${o.hoy.length?"🟡 vence hoy":""}${t?"":" · sin teléfono"}${e?` · <span class="env">✓ avisado ${e===isoD(new Date())?"hoy":fLarga(e).slice(0,5)}</span>`:""}</small></span><b class="m">${o.atr?"Atrasado "+money(o.atr):""}${o.atr&&o.hoyM?"<br>":""}${o.hoyM?`<span style="color:var(--warn)">Hoy ${money(o.hoyM)}</span>`:""}</b></label>`}).join("")}</div></div>
-    <div class="acts"><button class="btn ok small" id="prAlGo">📲 Avisar a los marcados</button><button class="btn ghost small" id="prAlAll">Marcar todos</button><button class="btn ghost small" id="prAlNone">Ninguno</button><button class="x" id="prAlX" aria-label="Ocultar por hoy" style="margin-left:auto">×</button></div>`;
+    <div class="alr">${cls.map(o=>{const t=tels8(o.c.tel)[0],e=env(o.c.id);return`<label><input type="checkbox" data-al="${o.c.id}" ${alSel.has(o.c.id)?"checked":""} ${t?"":"disabled"}><span><b>${esc(o.c.n)}</b><small>${o.ven.length?`🔴 ${o.ven.length} vencido${o.ven.length===1?"":"s"}`:""}${o.ven.length&&o.hoy.length?" · ":""}${o.hoy.length?"🟡 vence hoy":""}${t?"":" · sin teléfono"}${e?` · <span class="env">✓ avisado ${e===isoD(new Date())?"hoy":fLarga(e).slice(0,5)}</span>`:""}</small>${alSub(o)}</span><b class="m">${o.atr?"Atrasado "+money(o.atr):""}${o.atr&&o.hoyM?"<br>":""}${o.hoyM?`<span style="color:var(--warn)">Hoy ${money(o.hoyM)}</span>`:""}</b></label>`}).join("")}</div></div>
+    <div class="acts"><button class="btn ok small" id="prAlGo">📲 Avisar a los marcados</button><button class="btn ghost small" id="prAlAll">Marcar todos</button><button class="btn ghost small" id="prAlNone">Ninguno</button><span style="margin-left:auto"></span>${alTg}</div>`;
   const upd=()=>{const n=cls.filter(o=>alSel.has(o.c.id)&&tels8(o.c.tel)[0]).length;$("prAlGo").textContent=n?`📲 Avisar a ${n} marcado${n===1?"":"s"}`:"📲 Avisar a los marcados";$("prAlGo").disabled=!n};upd();
   w.querySelectorAll("[data-al]").forEach(cb=>cb.onchange=()=>{cb.checked?alSel.add(cb.dataset.al):alSel.delete(cb.dataset.al);upd()});
   $("prAlAll").onclick=()=>{cls.forEach(o=>alSel.add(o.c.id));prAlertas()};$("prAlNone").onclick=()=>{alSel.clear();prAlertas()};
   $("prAlGo").onclick=()=>{const l=cls.filter(o=>alSel.has(o.c.id)&&tels8(o.c.tel)[0]);if(l.length)alCola(l)};
-  $("prAlX").onclick=()=>{prAlertCerrada=true;try{sessionStorage.setItem("dalacell-alerta-prest",isoD(new Date()))}catch(_){}w.hidden=true};
+  $("prAlTg").onclick=()=>{try{localStorage.setItem("dlx-al-min","1")}catch(_){}prAlertas()};
 }
 function alMsg(o){const nom=tCase(String(o.c.n).split(/\s+/)[0]);let t=`Hola ${nom} 👋, te saludamos de DALACELL STORE.\n`;
   if(o.ven.length){t+=`Te recordamos que tienes pagos *atrasados*:\n`;o.ven.forEach(x=>{const vc=prCuotas(x).filter(q=>!q.pag&&q.ve);t+=`• *${prCuenta(x.p.n)}*: ${money(x.atrasado)}${vc.length?` (venció ${vc.map(q=>fLarga(q.f).slice(0,5)).join(", ")})`:""}\n`})}
