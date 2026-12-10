@@ -1,13 +1,13 @@
 {
- "v": "2026-12-10T14:55:40.275Z",
- "notas": "Arreglo: el carrito ya no queda tapado en el celular.",
+ "v": "2026-12-10T15:05:59.806Z",
+ "notas": "Arreglo: tocar una categoría borra la búsqueda y muestra esa categoría.",
  "paginas": {
   "acceder.html": "48",
   "admin-clientes.html": "151",
   "admin.html": "75",
   "app.html": "52",
   "aprobar.html": "20",
-  "catalogo.html": "58",
+  "catalogo.html": "59",
   "colaborador.html": "40",
   "cuenta.html": "30",
   "entrar.html": "40",
