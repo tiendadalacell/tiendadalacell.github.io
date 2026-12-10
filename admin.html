@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"92"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"93"};</script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -277,6 +277,7 @@ body:not(.locked) .gate{display:none}
 .tci .t1{font-weight:800}.tci .t2{font-size:.82rem;color:var(--muted)}.tci .tr{text-align:right}.tci .tr b{display:block;font-size:1.1rem}
 .tcbar{grid-column:1/-1;height:8px;background:var(--chip);border-radius:99px;overflow:hidden}.tcbar i{display:block;height:100%;background:#16a34a;border-radius:99px}
 .tci .ta{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}.tci .ta button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:4px 9px;font:600 .78rem var(--body);cursor:pointer}
+.tccat{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;color:var(--muted);margin:0}.tccat select{padding:3px 6px;border:1px solid var(--line);border-radius:8px;font-size:.78rem}.tcrow td{background:#F0FDF4}
 .gcard .gtc{font-size:.8rem;background:rgba(255,255,255,.16);border-radius:8px;padding:4px 8px;position:relative;z-index:1}
 .gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
 .gcard{position:relative;border-radius:18px;padding:18px 18px 14px;color:#fff;min-height:180px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 24px -12px rgba(15,23,42,.5);overflow:hidden}
@@ -633,12 +634,13 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     <h3 class="gsub">💳 Mis tarjetas</h3>
     <div class="gcards" id="gCards"></div>
     <section class="panel tcero" id="tcBox">
-      <div class="tch"><h3 style="margin:0">🟢 Tasa cero</h3><small>Compras a 0% de interés en cuotas. Se guardan aparte: no cambian lo que debe cada tarjeta arriba.</small></div>
+      <div class="tch"><h3 style="margin:0">🟢 Tasa cero</h3><small>Compras a 0% de interés en cuotas. En cada <b>día de corte</b> de la tarjeta (⚙️) se cobra la cuota: sube lo que debe la tarjeta y sale como gasto en Movimientos.</small></div>
       <form id="tcF" class="tcf" autocomplete="off">
         <div><label>Tarjeta</label><select id="tcT"></select></div>
         <div><label>Fecha de compra</label><input id="tcFe" type="date" required></div>
         <div><label>Monto total ₡</label><input id="tcM" type="number" min="0" step="1" inputmode="numeric" required placeholder="0"></div>
         <div class="tcmw"><label>Plazo</label><div class="tcms" id="tcMs"></div></div>
+        <div><label>Tipo de gasto</label><select id="tcCat"></select></div>
         <div class="tcd"><label>Detalle</label><input id="tcD" placeholder="Ej. Pantalla 50 para JOSE, refrigeradora de la casa…" required></div>
         <div class="tcq"><label>Cuota al mes</label><output id="tcQ">—</output></div>
         <div class="tcb"><button class="btn main">➕ Agregar a tasa cero</button></div>
@@ -1352,7 +1354,7 @@ const gId=()=>"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const gEnRango=f=>{const a=$("gD1").value,b=$("gD2").value;return f&&(!a||f>=a)&&(!b||f<=b)};
 const gTar=id=>GS.T.find(t=>t.id===id);
 const gIco=c=>(GCATS.find(x=>x[1]===c)||["🧾"])[0];
-function gSaldoT(t){const c=GS.G.filter(g=>g.fp==="T:"+t.id).reduce((a,g)=>a+(+g.m||0),0),p=GS.P.filter(x=>x.t===t.id).reduce((a,x)=>a+(+x.m||0),0);return c-p}
+function gSaldoT(t){const c=gGs().filter(g=>g.fp==="T:"+t.id).reduce((a,g)=>a+(+g.m||0),0),p=GS.P.filter(x=>x.t===t.id).reduce((a,x)=>a+(+x.m||0),0);return c-p}
 function gProxPago(t){const h=aHoy(),y=+h.slice(0,4),m=+h.slice(5,7),dia=Math.min(+t.pago||1,28),p=n=>String(n).padStart(2,"0");const f=`${y}-${p(m)}-${p(dia)}`;
   if(h<=f)return f;const pagoMes=GS.P.some(x=>x.t===t.id&&x.f>=`${y}-${p(m)}-01`);if(!pagoMes)return f;const n=new Date(y,m,dia);return`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(dia)}`}
 function gVencTarjeta(t){if(!/^\d{2}\/\d{2}$/.test(t.venc||""))return null;const[mm,aa]=t.venc.split("/").map(Number);const fin=new Date(2000+aa,mm,0);return fin.toISOString().slice(0,10)}
@@ -1383,14 +1385,14 @@ async function gRender(){
   $("gFp").innerHTML=fps(gFpSel,"gfp");$("gPFp").innerHTML=fps(gPFpSel,"gpfp");
   $("gPT").innerHTML=GS.T.map(t=>`<option value="${t.id}">${esc(t.n)} · debe ${money(Math.max(0,gSaldoT(t)))}</option>`).join("");
   // tarjetas
-  $("gCards").innerHTML=GS.T.map(t=>{const s=gSaldoT(t),f=gProxPago(t),d=aDiasEntre(aHoy(),f),mes=GS.G.filter(g=>g.fp==="T:"+t.id&&gEnRango(g.f)).reduce((a,g)=>a+(+g.m||0),0);
-    const tc=GS.G.filter(g=>g.fp==="T:"+t.id).reduce((a,g)=>a+(+g.m||0),0),tp=GS.P.filter(x=>x.t===t.id).reduce((a,x)=>a+(+x.m||0),0);
+  $("gCards").innerHTML=GS.T.map(t=>{const s=gSaldoT(t),f=gProxPago(t),d=aDiasEntre(aHoy(),f),mes=gGs().filter(g=>g.fp==="T:"+t.id&&gEnRango(g.f)).reduce((a,g)=>a+(+g.m||0),0);
+    const tc=gGs().filter(g=>g.fp==="T:"+t.id).reduce((a,g)=>a+(+g.m||0),0),tp=GS.P.filter(x=>x.t===t.id).reduce((a,x)=>a+(+x.m||0),0);
     return`<div class="gcard ${t.est||"otra"}"><div class="gchip"></div><div class="gcn">${esc(t.n)}</div><div class="gcs"><small>Debe (todas las fechas)</small><b>${money(Math.max(0,s))}</b></div><div class="gcx">Compras ${money(tc)} − Pagos ${money(tp)}</div>${tcLineaTarjeta(t)}
       <div class="gcf"><span>Compras del período: <b>${money(mes)}</b></span><span>${s>0?`Pagar antes del <b>${fechaC(f)}</b> · ${d<0?"VENCIDA":d===0?"HOY":d+" días"}`:"Al día ✅"}</span></div>
-      <details class="gcfg"><summary>⚙️</summary><label>Nombre <input data-tc="n" data-t="${t.id}" value="${esc(t.n)}"></label><label>Día de pago <input type="number" min="1" max="28" data-tc="pago" data-t="${t.id}" value="${+t.pago||""}"></label><label>Vence (MM/AA) <input data-tc="venc" data-t="${t.id}" placeholder="08/28" value="${esc(t.venc||"")}"></label><label>Límite ₡ <input type="number" data-tc="lim" data-t="${t.id}" value="${+t.lim||""}"></label>${t.lim?`<small>Disponible: ${money(t.lim-Math.max(0,s))}</small>`:""}<button type="button" class="btn act small" data-tdel="${t.id}">🗑 Quitar tarjeta</button></details></div>`}).join("")+`<button type="button" class="gcard gnew" id="gTNew"><b>➕</b><span>Agregar otra tarjeta</span></button>`;
+      <details class="gcfg"><summary>⚙️</summary><label>Nombre <input data-tc="n" data-t="${t.id}" value="${esc(t.n)}"></label><label>Día de pago <input type="number" min="1" max="28" data-tc="pago" data-t="${t.id}" value="${+t.pago||""}"></label><label>Día de corte <input type="number" min="1" max="28" data-tc="corte" data-t="${t.id}" value="${+t.corte||""}" title="Ese día se le cobra a la tarjeta la cuota de las compras a tasa cero"></label><label>Vence (MM/AA) <input data-tc="venc" data-t="${t.id}" placeholder="08/28" value="${esc(t.venc||"")}"></label><label>Límite ₡ <input type="number" data-tc="lim" data-t="${t.id}" value="${+t.lim||""}"></label>${t.lim?`<small>Disponible: ${money(t.lim-Math.max(0,s))}</small>`:""}<button type="button" class="btn act small" data-tdel="${t.id}">🗑 Quitar tarjeta</button></details></div>`}).join("")+`<button type="button" class="gcard gnew" id="gTNew"><b>➕</b><span>Agregar otra tarjeta</span></button>`;
   tcRender();
   // números del período
-  const G=GS.G.filter(g=>gEnRango(g.f)),P=GS.P.filter(p=>gEnRango(p.f));
+  const G=gGs().filter(g=>gEnRango(g.f)),P=GS.P.filter(p=>gEnRango(p.f));
   const V=(AV?AV.L:[]).filter(v=>gEnRango(v.f)),gan=V.reduce((a,v)=>a+(+v.g||0),0),compras=V.reduce((a,v)=>a+(+v.c||0),0);
   const GG=G.filter(g=>g.cat!==GART),artT=G.filter(g=>g.cat===GART&&String(g.fp).startsWith("T:")).reduce((a,g)=>a+(+g.m||0),0);
   const tGas=GG.reduce((a,g)=>a+(+g.m||0),0),neta=gan-tGas;
@@ -1428,12 +1430,12 @@ function gPie(L){const sum=f=>L.filter(f).reduce((a,x)=>a+(+x.m||0),0),G=L.filte
   const pg=G.filter(x=>String(x.fp).startsWith("T:")&&/\b(pago|mensual|abono)\b/i.test(x.d||""));if(pg.length)h+=`<tr><td colspan="6" class="inote" style="color:#B45309">⚠ "${esc(pg[0].d)}" está anotado como <b>compra con tarjeta</b> y por eso <b>sube</b> lo que debe. Si fue un pago a la tarjeta, bórrelo y anótelo en <b>💳 Pagar tarjeta</b>.</td></tr>`;
   return h}
 function gTabla(){const q=aNorm($("gQ").value),fil=$("gFil").value;
-  let T=[...GS.G.map(g=>({...g,k:"g"})),...GS.P.map(p=>({...p,k:"p",cat:"Pago de tarjeta",d:"Pago "+((gTar(p.t)||{}).n||"")}))];
+  let T=[...gGs().map(g=>({...g,k:"g"})),...GS.P.map(p=>({...p,k:"p",cat:"Pago de tarjeta",d:"Pago "+((gTar(p.t)||{}).n||"")}))];
   if(fil==="g")T=T.filter(x=>x.k==="g");if(fil==="tar")T=T.filter(x=>x.k==="g"&&String(x.fp).startsWith("T:"));if(fil==="pag")T=T.filter(x=>x.k==="p");
   if(q)T=T.filter(x=>aNorm([x.d,x.cat,x.fp,(gTar(String(x.fp).slice(2))||{}).n].join(" ")).includes(q));
   const L=T.filter(x=>gEnRango(x.f)),fuera=T.length-L.length;L.sort((a,b)=>String(b.f).localeCompare(String(a.f)));
   const fps=(cur,conT)=>[["Efectivo","💵 Efectivo"],["SINPE","📱 SINPE"],...(conT?GS.T.map(t=>["T:"+t.id,"💳 "+t.n]):[])].map(([v,l])=>`<option value="${esc(v)}" ${v===cur?"selected":""}>${esc(l)}</option>`).join("");
-  $("gTbl").innerHTML=`<thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Pagó con</th><th class="n">Monto</th><th class="xdc">Eliminar</th></tr></thead><tbody>${L.map(x=>{const id=x.k+":"+x.id;return`<tr${x.k==="p"?' class="web"':""}>
+  $("gTbl").innerHTML=`<thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Pagó con</th><th class="n">Monto</th><th class="xdc">Eliminar</th></tr></thead><tbody>${L.map(x=>{const id=x.k+":"+x.id;if(x.tc)return`<tr class="tcrow"><td>${fechaC(x.f)}</td><td>🟢 ${esc(x.cat)}</td><td>${esc(x.d)}</td><td>💳 ${esc((gTar(String(x.fp).slice(2))||{}).n||"")}</td><td class="n"><b>${money(x.m)}</b></td><td class="xdc" title="Se cambia en 🟢 Tasa cero">🔒</td></tr>`;return`<tr${x.k==="p"?' class="web"':""}>
     <td><input class="xc" type="date" data-ge="${id}" data-gk="f" value="${esc(x.f)}"></td>
     <td>${x.k==="p"?`<select class="xc" data-ge="${id}" data-gk="t">${GS.T.map(t=>`<option value="${t.id}" ${t.id===x.t?"selected":""}>💳 Pago ${esc(t.n)}</option>`).join("")}</select>`:`<select class="xc" data-ge="${id}" data-gk="cat">${GCATS.map(([i,n])=>`<option value="${esc(n)}" ${n===x.cat?"selected":""}>${i} ${esc(n)}</option>`).join("")}</select>`}</td>
     <td>${x.k==="p"?"":`<input class="xc" data-ge="${id}" data-gk="d" value="${esc(x.d||"")}" placeholder="—">`}</td>
@@ -1446,24 +1448,32 @@ function gTabla(){const q=aNorm($("gQ").value),fil=$("gFil").value;
 const TC_PL=[3,6,9,12,18,24];let tcPl=3;
 const tcLista=()=>{if(!GS.TC)GS.TC=[];return GS.TC};
 const tcCuota=x=>Math.round((+x.m||0)/Math.max(1,+x.n||1));
-function tcMesesDesde(f){if(!f)return 0;const h=aHoy(),a=+f.slice(0,4),m=+f.slice(5,7),b=+h.slice(0,4),n=+h.slice(5,7);return Math.max(0,(b-a)*12+(n-m))}
-function tcInfo(x){const n=Math.max(1,+x.n||1),q=tcCuota(x),pag=x.pag!=null?Math.min(n,+x.pag||0):Math.min(n,tcMesesDesde(x.f)),falta=Math.max(0,(+x.m||0)-(pag>=n?(+x.m||0):q*pag));
-  const d=new Date((x.f||aHoy())+"T12:00");d.setMonth(d.getMonth()+n);const fin=d.toISOString().slice(0,7);return{n,q,pag,falta,fin,listo:pag>=n}}
+/* Cada cuota se cobra a la tarjeta en su día de corte: la primera en el primer corte desde la compra */
+function tcFechas(x){const t=gTar(x.t),c=Math.max(1,Math.min(28,+(t&&t.corte)||28)),n=Math.max(1,+x.n||1),f=x.f||aHoy(),p=v=>String(v).padStart(2,"0");
+  let y=+f.slice(0,4),m=+f.slice(5,7);if(+f.slice(8,10)>c){m++;if(m>12){m=1;y++}}const L=[];for(let i=0;i<n;i++){let mm=m+i,yy=y+Math.floor((mm-1)/12);mm=(mm-1)%12+1;L.push(`${yy}-${p(mm)}-${p(c)}`)}return L}
+function tcCobradas(x){const F=tcFechas(x),h=aHoy();return x.pag!=null?Math.min(F.length,Math.max(0,+x.pag||0)):F.filter(d=>d<=h).length}
+function tcInfo(x){const n=Math.max(1,+x.n||1),q=tcCuota(x),F=tcFechas(x),pag=tcCobradas(x),m=+x.m||0,cob=pag>=n?m:q*pag,falta=Math.max(0,m-cob);
+  return{n,q,pag,falta,fin:F[n-1].slice(0,7),prox:F[pag]||"",listo:pag>=n}}
+/* Las cuotas ya cortadas entran como gastos con la tarjeta: suben lo que debe y salen en Movimientos */
+function tcCargos(){const out=[];tcLista().forEach(x=>{const t=gTar(x.t);if(!t)return;const F=tcFechas(x),n=F.length,q=tcCuota(x),k=tcCobradas(x),m=+x.m||0;
+  for(let i=0;i<k;i++)out.push({id:"tc"+x.id+"_"+i,tc:1,f:F[i],m:i===n-1?m-q*(n-1):q,cat:x.cat||"Otros",d:`Cuota ${i+1} de ${n} · ${x.d||"tasa cero"} (tasa cero)`,fp:"T:"+x.t})});return out}
+const gGs=()=>GS.G.concat(tcCargos());
 const tcMesTxt=ym=>{const M=["ene","feb","mar","abr","may","jun","jul","ago","set","oct","nov","dic"];return ym?M[+ym.slice(5,7)-1]+" "+ym.slice(0,4):""};
 function tcLineaTarjeta(t){const L=tcLista().filter(x=>x.t===t.id&&!tcInfo(x).listo);if(!L.length)return"";const q=L.reduce((a,x)=>a+tcInfo(x).q,0),f=L.reduce((a,x)=>a+tcInfo(x).falta,0);
-  return`<div class="gtc">🟢 Tasa cero: ${L.length} compra${L.length===1?"":"s"} · cuota ${money(q)}/mes · faltan ${money(f)}</div>`}
+  return`<div class="gtc">🟢 Tasa cero: ${L.length} compra${L.length===1?"":"s"} · ${money(q)} en cada corte (día ${+t.corte||28}) · faltan ${money(f)}</div>`}
 function tcPlazos(){const otro=!TC_PL.includes(tcPl);$("tcMs").innerHTML=TC_PL.map(n=>`<button type="button" data-tcpl="${n}" aria-pressed="${n===tcPl}">${n} meses</button>`).join("")+`<button type="button" data-tcpl="otro" aria-pressed="${otro}">Otro</button>${otro?`<input id="tcOtro" type="number" min="1" max="72" value="${tcPl}" aria-label="Meses"> meses`:""}`}
 function tcQ(){const m=+$("tcM").value||0;$("tcQ").textContent=m?money(Math.round(m/tcPl))+` × ${tcPl}`:"—"}
-function tcRender(){if(!$("tcL"))return;const sel=$("tcT").value;$("tcT").innerHTML=GS.T.map(t=>`<option value="${t.id}" ${t.id===sel?"selected":""}>💳 ${esc(t.n)}</option>`).join("");if(!$("tcFe").value)$("tcFe").value=aHoy();if(!$("tcMs").children.length)tcPlazos();tcQ();
+function tcRender(){if(!$("tcL"))return;const sel=$("tcT").value;$("tcT").innerHTML=GS.T.map(t=>`<option value="${t.id}" ${t.id===sel?"selected":""}>💳 ${esc(t.n)}</option>`).join("");if(!$("tcFe").value)$("tcFe").value=aHoy();if(!$("tcMs").children.length)tcPlazos();if(!$("tcCat").options.length)$("tcCat").innerHTML=GCATS.map(([ic,nn])=>`<option value="${esc(nn)}" ${nn==="Otros"?"selected":""}>${ic} ${esc(nn)}</option>`).join("");tcQ();
   const L=tcLista().slice().sort((a,b)=>tcInfo(a).listo-tcInfo(b).listo||String(b.f).localeCompare(String(a.f))),act=L.filter(x=>!tcInfo(x).listo);
   const qm=act.reduce((a,x)=>a+tcInfo(x).q,0),fal=act.reduce((a,x)=>a+tcInfo(x).falta,0);
-  $("tcL").innerHTML=L.length?`<div class="tcres"><div><span>Cuota de este mes</span><b>${money(qm)}</b></div><div><span>Falta por pagar</span><b>${money(fal)}</b></div><div><span>Compras activas</span><b>${act.length}</b></div></div><div class="tcl">${L.map(x=>{const i=tcInfo(x),t=gTar(x.t);
+  $("tcL").innerHTML=L.length?`<div class="tcres"><div><span>Cuota al mes</span><b>${money(qm)}</b></div><div><span>Falta por pagar</span><b>${money(fal)}</b></div><div><span>Compras activas</span><b>${act.length}</b></div></div><div class="tcl">${L.map(x=>{const i=tcInfo(x),t=gTar(x.t);
     return`<div class="tci${i.listo?" fin":""}"><div><div class="t1">${esc(x.d||"Compra")}</div><div class="t2">💳 ${esc(t?t.n:"Tarjeta quitada")} · ${fechaC(x.f)} · ${money(x.m)} a ${i.n} meses</div></div>
-      <div class="tr"><b>${i.listo?"✅ Pagada":money(i.q)+"/mes"}</b><span class="t2">${i.listo?"terminó "+tcMesTxt(i.fin):`cuota ${Math.min(i.pag+1,i.n)} de ${i.n} · faltan ${money(i.falta)} · termina ${tcMesTxt(i.fin)}`}</span></div>
+      <div class="tr"><b>${i.listo?"✅ Pagada":money(i.q)+"/mes"}</b><span class="t2">${i.listo?"terminó "+tcMesTxt(i.fin):`${i.pag} de ${i.n} cuotas cobradas · próximo corte ${fechaC(i.prox)} · faltan ${money(i.falta)} · termina ${tcMesTxt(i.fin)}`}</span></div>
       <div class="tcbar"><i style="width:${Math.round(i.pag/i.n*100)}%"></i></div>
-      <div class="ta"><button type="button" data-tcpag="${x.id}" title="Si pagó más o menos cuotas de las que cuenta el programa">✏️ Cuotas pagadas (${i.pag})</button><button type="button" data-tced="${x.id}">✏️ Editar</button><button type="button" data-tcdel="${x.id}">🗑 Eliminar</button></div></div>`}).join("")}</div>`:'<p class="anota" style="margin:12px 0 0">Todavía no hay compras a tasa cero.</p>'}
+      <div class="ta"><button type="button" data-tcpag="${x.id}" title="Si pagó más o menos cuotas de las que cuenta el programa">✏️ Cuotas pagadas (${i.pag})</button><label class="tccat">Tipo de gasto <select data-tccat="${x.id}">${GCATS.map(([ic,nn])=>`<option value="${esc(nn)}" ${(x.cat||"Otros")===nn?"selected":""}>${ic} ${esc(nn)}</option>`).join("")}</select></label><button type="button" data-tced="${x.id}">✏️ Editar</button><button type="button" data-tcdel="${x.id}">🗑 Eliminar</button></div></div>`}).join("")}</div>`:'<p class="anota" style="margin:12px 0 0">Todavía no hay compras a tasa cero.</p>'}
 $("tcF").onsubmit=e=>{e.preventDefault();const m=Math.round(+$("tcM").value||0),d=$("tcD").value.trim();if(m<=0)return toast("Escriba el monto");if(!d)return toast("Escriba el detalle");if(!$("tcT").value)return toast("Primero agregue una tarjeta");
-  tcLista().push({id:gId(),t:$("tcT").value,f:$("tcFe").value||aHoy(),m,n:tcPl,d});gGuardar();$("tcM").value="";$("tcD").value="";toast(`🟢 Tasa cero guardada: ${money(m)} a ${tcPl} meses (${money(Math.round(m/tcPl))} al mes)`);gRender()};
+  tcLista().push({id:gId(),t:$("tcT").value,f:$("tcFe").value||aHoy(),m,n:tcPl,d,cat:$("tcCat").value||"Otros"});gGuardar();$("tcM").value="";$("tcD").value="";toast(`🟢 Tasa cero guardada: ${money(m)} a ${tcPl} meses (${money(Math.round(m/tcPl))} al mes)`);gRender()};
+$("tcBox").addEventListener("change",e=>{const id=e.target.dataset.tccat;if(!id)return;const x=tcLista().find(z=>z.id===id);if(!x)return;x.cat=e.target.value;gGuardar();gRender();toast("✅ Tipo de gasto guardado")});
 $("tcBox").addEventListener("input",e=>{if(e.target.id==="tcOtro"){tcPl=Math.max(1,Math.min(72,parseInt(e.target.value)||1))}if(e.target.id==="tcM"||e.target.id==="tcOtro")tcQ()});
 $("tcBox").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.tcpl){tcPl=b.dataset.tcpl==="otro"?(TC_PL.includes(tcPl)?15:tcPl):+b.dataset.tcpl;tcPlazos();tcQ();if(b.dataset.tcpl==="otro")setTimeout(()=>{try{$("tcOtro").focus();$("tcOtro").select()}catch(_){}},30);return}
@@ -1490,11 +1500,11 @@ $("gas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
     if(!confirm(`¿Eliminar ${k==="g"?(x.cat+(x.d?" · "+x.d:"")):"el pago de tarjeta"} de ${money(x.m)} (${fechaC(x.f)})?`))return;
     if(k==="g")GS.G=GS.G.filter(z=>z.id!==id);else GS.P=GS.P.filter(z=>z.id!==id);gGuardar();gRender();toast("🗑 Eliminado");return}
   if(b.id==="gXls"){(async()=>{await cargarXLSX();const wb=XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Fecha","Tipo","Detalle","Pagó con","Monto"]].concat(GS.G.map(g=>[g.f,g.cat,g.d,g.fp.startsWith("T:")?(gTar(g.fp.slice(2))||{}).n:g.fp,g.m])).concat(GS.P.map(p=>[p.f,"Pago de tarjeta",(gTar(p.t)||{}).n,p.fp,p.m]))),"Gastos");
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Fecha","Tipo","Detalle","Pagó con","Monto"]].concat(gGs().map(g=>[g.f,g.cat,g.d,g.fp.startsWith("T:")?(gTar(g.fp.slice(2))||{}).n:g.fp,g.m])).concat(GS.P.map(p=>[p.f,"Pago de tarjeta",(gTar(p.t)||{}).n,p.fp,p.m]))),"Gastos");
     XLSX.writeFile(wb,"gastos-dalacell.xlsx")})();return}});
 $("gas").addEventListener("change",e=>{const t=e.target;
   if(t.dataset.ge){const[k,id]=t.dataset.ge.split(":");const x=(k==="g"?GS.G:GS.P).find(z=>z.id===id);if(!x)return;const f=t.dataset.gk;x[f]=f==="m"?(+t.value||0):t.value;gGuardar();toast("✅ Cambio guardado");gRender();return}if(t.id==="gD1"||t.id==="gD2"){gRender();return}if(t.id==="gFil"){gTabla();return}
-  if(t.dataset.tc){const c=gTar(t.dataset.t);if(!c)return;const k=t.dataset.tc;c[k]=k==="pago"?Math.max(1,Math.min(28,+t.value||1)):k==="lim"?(+t.value||0):t.value.trim();gGuardar();toast("💳 Tarjeta guardada");
+  if(t.dataset.tc){const c=gTar(t.dataset.t);if(!c)return;const k=t.dataset.tc;c[k]=k==="pago"||k==="corte"?Math.max(1,Math.min(28,+t.value||1)):k==="lim"?(+t.value||0):t.value.trim();gGuardar();toast("💳 Tarjeta guardada");
     if(k!=="n"){const op=t.closest("details");gRender();}}});
 $("gQ").addEventListener("input",gTabla);
 setTimeout(gAvisoGlobal,800);
