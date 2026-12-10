@@ -1,9 +1,9 @@
 {
- "v": "2026-12-10T00:30:00.000Z",
- "notas": "Nuevo en Panel → 📲 Apps: quién usa cada app, si tienen la versión nueva, errores, cambios sin subir y cuándo estuvieron sin internet.",
+ "v": "2026-12-10T14:07:32.041Z",
+ "notas": "Ahora cada producto puede tener un 2.º proveedor (también lo vende).",
  "paginas": {
   "acceder.html": "48",
-  "admin-clientes.html": "148",
+  "admin-clientes.html": "149",
   "admin.html": "74",
   "app.html": "52",
   "aprobar.html": "20",
