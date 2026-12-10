@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-10T22:38:57.000Z",
-  "notas": "Ventas: se quitaron los cambios de ganancia negativa; todo quedó como antes.",
+  "v": "2026-12-10T22:40:03.000Z",
+  "notas": "Artículos y ventas: vuelve al diseño de antes.",
   "paginas": {
     "acceder.html": "50",
     "admin-clientes.html": "178",
-    "admin.html": "85",
+    "admin.html": "86",
     "app.html": "54",
     "aprobar.html": "22",
     "catalogo.html": "62",
