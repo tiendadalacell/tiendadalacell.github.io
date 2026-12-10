@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-10T21:59:13.000Z",
-  "notas": "El chat del equipo ahora está en la barra de arriba, junto a Facturación, Pagos y Cobros.",
+  "v": "2026-12-10T22:08:38.000Z",
+  "notas": "Préstamos: ningún interés se suma sin que usted lo autorice.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "177",
+    "admin-clientes.html": "178",
     "admin.html": "80",
     "app.html": "54",
     "aprobar.html": "22",
