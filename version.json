@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-10T22:41:21.000Z",
-  "notas": "Ventas: cuando la ganancia sale negativa, usted escribe el monto.",
+  "v": "2026-12-10T22:49:05.000Z",
+  "notas": "La 🏷️ Calculadora se abre ahí mismo, sin salir de la página.",
   "paginas": {
     "acceder.html": "50",
     "admin-clientes.html": "178",
-    "admin.html": "87",
+    "admin.html": "88",
     "app.html": "54",
     "aprobar.html": "22",
     "catalogo.html": "62",
