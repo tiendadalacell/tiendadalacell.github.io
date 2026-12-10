@@ -1,6 +1,6 @@
 {
- "v": "2026-12-10T15:05:59.806Z",
- "notas": "Arreglo: tocar una categoría borra la búsqueda y muestra esa categoría.",
+ "v": "2026-12-10T15:30:14.972Z",
+ "notas": "Todo actualizado: carrito, categorías, calculadora, avisos a clientes y segundo proveedor.",
  "paginas": {
   "acceder.html": "48",
   "admin-clientes.html": "151",
@@ -16,7 +16,8 @@
   "pedido.html": "35",
   "equipo.html": "21",
   "factura.html": "18",
-  "chat-clientes.html": "2",
-  "subadmin.html": "2"
+  "chat-clientes.html": "1",
+  "subadmin.html": "2",
+  "proveedores-app.html": "1"
  }
 }
