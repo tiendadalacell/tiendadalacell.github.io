@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-10T23:42:04.000Z",
-  "notas": "Tarjetas: nueva parte de 🟢 Tasa cero (3, 6, 9, 12 meses o los que quiera).",
+  "v": "2026-12-10T23:50:18.000Z",
+  "notas": "Tasa cero: la cuota se cobra en el día de corte de la tarjeta y sale en gastos y pagos.",
   "paginas": {
     "acceder.html": "50",
     "admin-clientes.html": "179",
-    "admin.html": "92",
+    "admin.html": "93",
     "app.html": "54",
     "aprobar.html": "22",
     "catalogo.html": "62",
