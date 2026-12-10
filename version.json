@@ -1,6 +1,6 @@
 {
- "v": "2026-12-10T15:59:24.421Z",
- "notas": "Se quitó el ejemplo de pedido con mensajero.",
+ "v": "2026-12-10T16:17:29.589Z",
+ "notas": "Arreglos: barra de arriba del Chat de clientes en el celular.",
  "paginas": {
   "acceder.html": "49",
   "admin-clientes.html": "156",
@@ -16,7 +16,7 @@
   "pedido.html": "36",
   "equipo.html": "22",
   "factura.html": "19",
-  "chat-clientes.html": "1",
+  "chat-clientes.html": "2",
   "subadmin.html": "2",
   "proveedores-app.html": "1"
  }
