@@ -1,9 +1,9 @@
 {
- "v": "2026-12-10T16:22:25.543Z",
- "notas": "Nuevo: el cliente puede escribir quién se lo recomendó y queda ligado a ese colaborador.",
+ "v": "2026-12-10T17:11:16.318Z",
+ "notas": "Préstamos más sencillo: un cliente por fila, filtros arriba y ✏️ Editar todo.",
  "paginas": {
   "acceder.html": "49",
-  "admin-clientes.html": "157",
+  "admin-clientes.html": "158",
   "admin.html": "76",
   "app.html": "53",
   "aprobar.html": "21",
