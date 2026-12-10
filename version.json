@@ -1,13 +1,13 @@
 {
- "v": "2026-12-10T16:17:29.589Z",
- "notas": "Arreglos: barra de arriba del Chat de clientes en el celular.",
+ "v": "2026-12-10T16:22:25.543Z",
+ "notas": "Nuevo: el cliente puede escribir quién se lo recomendó y queda ligado a ese colaborador.",
  "paginas": {
   "acceder.html": "49",
-  "admin-clientes.html": "156",
+  "admin-clientes.html": "157",
   "admin.html": "76",
   "app.html": "53",
   "aprobar.html": "21",
-  "catalogo.html": "60",
+  "catalogo.html": "61",
   "colaborador.html": "41",
   "cuenta.html": "31",
   "entrar.html": "41",

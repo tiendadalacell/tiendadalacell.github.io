@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><script src="prueba.js?v=1"></script><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"catalogo.html",V:"60"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"catalogo.html",V:"61"};</script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL STORE</title>
@@ -299,6 +299,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     </div>
     <div class="field"><label for="pay">Forma de pago</label><select id="pay"><option value="">— Escoja —</option><option>SINPE</option><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option></select></div>
     <div class="field" id="addrBox" hidden><label for="addr">Dirección de entrega</label><input id="addr" placeholder="Calle, número, colonia, ciudad"></div>
+    <div class="field"><label for="rec">¿Quién se lo recomendó? <small style="font-weight:500;opacity:.75">(opcional)</small></label><input id="rec" maxlength="40" autocomplete="off" placeholder="Escriba el nombre, ej. David"></div>
     <div class="field"><label for="notes">Comentarios</label><textarea id="notes" rows="2" placeholder="Color, modelo de tu celular, horario para recibir…"></textarea></div>
     <div class="totals">
       <div><span>Subtotal</span><span id="sub">₡0</span></div>
@@ -411,6 +412,7 @@ function ticket(){
   s+=`\nEntrega: ${mode}`;
   if(mode==="Envío a domicilio"&&v("addr")) s+=`\nDirección: ${v("addr")}`;
   if(v("pay")) s+=`\nPago: ${v("pay")}`;
+  if(v("rec")) s+=`\nRecomendado por: ${v("rec")}`;
   if(v("notes")) s+=`\nComentarios: ${v("notes")}`;
   return s}
 document.addEventListener("click",e=>{
@@ -434,6 +436,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("drawer").hidden
 try{const c=JSON.parse(localStorage.getItem("dlx-cliente")||"null")||{};const t0=localStorage.getItem("dlx-tel")||c.t||"";if(t0)$("tel").value=t0;if(!$("who").value&&c.n)$("who").value=c.n}catch(e){}
 $("tel").addEventListener("change",()=>{try{localStorage.setItem("dlx-tel",$("tel").value.trim())}catch(e){}});
 const telOk=()=>String($("tel").value).replace(/\D/g,"").length>=8;
+(function(){const r=$("rec");if(!r)return;let v="";try{v=new URL(location.href).searchParams.get("de")||""}catch(_){}
+  try{if(v)localStorage.setItem("dlx-rec",v.slice(0,40));v=v||localStorage.getItem("dlx-rec")||""}catch(_){}if(v)r.value=v;
+  r.addEventListener("change",()=>{try{localStorage.setItem("dlx-rec",r.value.trim().slice(0,40))}catch(_){}})})();
 $("confirm").onclick=()=>{if(!telOk()){toast("Escriba su teléfono (WhatsApp) para poder contactarlo");$("tel").focus();return}if(mode==="Envío a domicilio"&&!$("addr").value.trim()){toast("Escriba la dirección de entrega");$("addr").focus();return}const s=ticket();$("ticket").textContent=s;const w=$("wa"),chat=window.DLX_CANAL&&DLX_CANAL.destino==="chat";delete w.dataset.ya;
   if(chat){w.removeAttribute("href");w.removeAttribute("target");w.dataset.chat="1";w.textContent="💬 Enviar al chat de la tienda";$("waNota").innerHTML="El pedido llega al <b>chat de la tienda</b> y le respondemos ahí mismo."}
   else{delete w.dataset.chat;w.target="_blank";w.href=`https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent(s)}`;w.textContent="Enviar por WhatsApp";$("waNota").innerHTML='Si WhatsApp no se abre, copia el pedido y mándalo al <b style="user-select:all">'+escC(TIENDA.telefonoVisible||("+"+TIENDA.whatsapp))+'</b>.'}
@@ -447,7 +452,7 @@ $("wa").addEventListener("click",e=>{const w=$("wa");if(!w.dataset.chat)return;e
   const ref=(__editRef||("r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)));
   window.__pedActual={ref,f:new Date().toISOString(),nom,tel:$("tel").value.trim(),fp:$("pay").value,ent:mode,dir:mode==="Envío a domicilio"?$("addr").value.trim():"",nota:$("notes").value.trim(),
     items:Object.entries(cart).filter(([id])=>byId[id]).map(([id,q])=>({id,n:byId[id].n,q,p:byId[id].p,img:byId[id].img||""})),env:mode==="Recoger en tienda"?0:totals().ship,tot:totals().total,mod:!!__editRef};
-  DLX_CANAL.enviarChat((__editRef?"✏️ PEDIDO MODIFICADO (reemplaza el anterior)\n":"")+$("ticket").textContent+"\n[[DLX:"+JSON.stringify({t:"carrito",ref,rep:__editRef||undefined,items:Object.entries(cart).filter(([id])=>byId[id]).map(([id,q])=>({id,n:byId[id].n,q,p:byId[id].p})),env:mode==="Recoger en tienda"?0:totals().ship,ent:mode,tot:totals().total,tel:$("tel").value.trim(),fp:$("pay").value,dir:mode==="Envío a domicilio"?$("addr").value.trim():""})+"]]",nom).then(()=>{w.dataset.ya="1";w.textContent="✅ Enviado";const ped=__pedActual;__pedActual=null;misGuardar(ped);
+  DLX_CANAL.enviarChat((__editRef?"✏️ PEDIDO MODIFICADO (reemplaza el anterior)\n":"")+$("ticket").textContent+"\n[[DLX:"+JSON.stringify({t:"carrito",ref,rep:__editRef||undefined,items:Object.entries(cart).filter(([id])=>byId[id]).map(([id,q])=>({id,n:byId[id].n,q,p:byId[id].p})),env:mode==="Recoger en tienda"?0:totals().ship,ent:mode,tot:totals().total,tel:$("tel").value.trim(),fp:$("pay").value,dir:mode==="Envío a domicilio"?$("addr").value.trim():"",rec:$("rec").value.trim()||undefined})+"]]",nom).then(()=>{w.dataset.ya="1";w.textContent="✅ Enviado";const ped=__pedActual;__pedActual=null;misGuardar(ped);
     cart={};save();render();bar();lines();$("ticketBox").hidden=true;close();confirmar(ped)})
     .catch(()=>{w.textContent="💬 Enviar al chat de la tienda";toast("No se pudo enviar. Revise el internet")}).finally(()=>{w.style.pointerEvents=""})});
 /* 📦 Mis pedidos: el cliente ve lo que mandó, lo puede modificar o eliminar (le llega a la tienda) */
