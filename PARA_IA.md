@@ -161,3 +161,10 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 ## Aviso "Hay actualizaciones" (dic 2026)
 - Cada página tiene arriba `window.__PV={P:"pagina.html",V:"número"}` y carga `actualizar.js`. Ya **no** se recarga sola: si `version.json` trae otro número para esa página (o cambia `v`), sale una ventana **🔄 Hay actualizaciones** con **✅ Aceptar** (recarga con `?v=`) y **Después** (20 min).
 - Al subir cambios: suba el número de la página en `version.json` **y** en su `window.__PV`, cambie `v` y escriba en `notas` qué hay de nuevo (eso se le muestra al dueño).
+
+## 📲 Apps: cómo funcionan las APK desde el Panel (dic 2026)
+- `apps-monitor.js` corre **solo** dentro de las apps (agente `DalacellApp/… (paquete) DlxVer/N`) o en la app web instalada (`display-mode: standalone`). Lo carga `actualizar.js`, así que toda página con `actualizar.js` reporta sin tocar el HTML ni reinstalar la APK.
+- Cada 5 min (y al volver el internet) llama `rpc/app_latido` con: id del aparato (`localStorage["dalacell-dispositivo"]`), app, `vc` de la APK, página y su versión, modelo, quién (Dueño / Colaborador / Sub / Cliente), `pend` (la variable global `dirty` o `window.DLX_PEND` encendida más de 2 min) y el último rato sin internet (`dalacell-mon-srd/srh`).
+- Errores (`error`, `unhandledrejection` y `DLX_ERROR(msg, donde)`) se guardan en `localStorage["dalacell-mon-err"]` y se mandan con `rpc/app_error` (máx. 20/hora por aparato, se borran a los 45 días).
+- Tablas `apps_uso` y `apps_errores` (`APPS_MONITOR.sql`, también al final de `PEGAR_EN_SUPABASE.sql`): solo el dueño lee, edita el apodo o borra; los demás solo pueden llamar las dos funciones.
+- Pantalla: `panel-apps.js` dentro de la caja `#apkBox` del Panel (`panel.html#apps`). Compara la APK con `descargas/versiones.json` y la app web con `version.json`. Usa la sesión de nube del dueño (la misma de `nube-dueno.js`).
