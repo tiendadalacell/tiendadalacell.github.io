@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"155"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"156"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -707,7 +707,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   </div>
 
   <div class="wrap pagos" id="pedidos" hidden>
-    <div class="ctop"><h2 class="ptit">Pedidos</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn main" id="pdInfB" type="button">🛵 Entregas (informe)</button><button class="btn ghost" id="pdChats" type="button" onclick="window.__dlxChatAbrir&&window.__dlxChatAbrir()">💬 Chats</button><button class="btn ghost" id="pdDemo" type="button">🎬 Ver ejemplo con mensajero</button><button class="btn main" id="pdNew">+ Registrar pedido</button></div></div>
+    <div class="ctop"><h2 class="ptit">Pedidos</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn main" id="pdInfB" type="button">🛵 Entregas (informe)</button><button class="btn ghost" id="pdChats" type="button" onclick="window.__dlxChatAbrir&&window.__dlxChatAbrir()">💬 Chats</button><button class="btn main" id="pdNew">+ Registrar pedido</button></div></div>
     <div class="pk" id="pdK"></div>
     <div class="panel cf" style="grid-template-columns:1fr 1.4fr">
       <div><label for="pdQ">Buscar</label><input id="pdQ" type="search" placeholder="Nombre, teléfono, número de pedido o producto" autocomplete="off"></div>
@@ -2844,11 +2844,6 @@ function pdAbrir(p){
 }
 function pdMatch(){const l=cuentasDe(pdEdit&&pdEdit.code||($("pdMsg").value.match(/c[oó]digo\s*:\s*([A-Za-z0-9-]{8,9})/i)||[])[1],$("pdT").value);$("pdMatch").hidden=!l.length;$("pdMatch").textContent=l.length?`🔗 Este cliente tiene ${l.length} cuenta${l.length===1?"":"s"}: ${l.slice(0,3).map(c=>c.n).join(", ")}${l.length>3?"…":""}. Verá el estado del pedido en “Mi cuenta”.`:""}
 $("pdNew").onclick=()=>pdAbrir(null);
-function pdVerDemo(){let d=$("pdDemoBox");if(!d){d=document.createElement("div");d.id="pdDemoBox";d.style.cssText="position:fixed;inset:0;z-index:100000;background:rgba(10,20,40,.92);display:flex;flex-direction:column;padding:10px";
-  d.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff;padding:4px 6px 10px"><b style="font:800 1.05rem var(--display)">🎬 Ejemplo: pedido con mensajero (datos de prueba)</b><button type="button" class="btn" id="pdDemoX" style="background:#fff;color:#141A24">✕ Cerrar</button></div><iframe src="ejemplo-mensajero.html" title="Ejemplo de pedido con mensajero" style="flex:1;width:100%;border:0;border-radius:16px;background:#EEF3FA"></iframe>';
-  document.body.appendChild(d);$("pdDemoX").onclick=()=>{d.remove()}}}
-$("pdDemo").onclick=pdVerDemo;
-document.addEventListener("click",e=>{if(e.target.closest("[data-demo]")){e.preventDefault();pdVerDemo()}});
 $("pdClose").onclick=()=>{$("pdmodal").hidden=true;$("scrim").hidden=true};
 $("pdMsg").oninput=()=>{const t=$("pdMsg").value;
   const g=(re)=>(t.match(re)||[])[1];
@@ -3034,7 +3029,7 @@ $("pdSave").onclick=()=>{
 function pdMenRes(all){const el=$("pdMRes");if(pdEst!=="men"){el.hidden=true;return}const hoy=isoD(new Date()),por=new Map();
   all.filter(p=>p.men).forEach(p=>{const o=por.get(p.men)||{pen:0,hoy:0,cob:{}};if(!p.ment||p.ment.est!=="entregado")o.pen++;else if(isoD(new Date(p.ment.fe))===hoy){o.hoy++;if(p.ment.fp!=="Ya pagado")o.cob[p.ment.fp]=(o.cob[p.ment.fp]||0)+(+p.ment.cob||0)}por.set(p.men,o)});
   const ms=coLista().filter(c=>c.men||por.has(c.id));el.hidden=false;
-  el.innerHTML=ms.length?ms.map(c=>{const o=por.get(c.id)||{pen:0,hoy:0,cob:{}},tot=Object.values(o.cob).reduce((a,b)=>a+b,0);return`<div><b>🛵 ${esc(c.n)}</b><small>🕓 ${o.pen} por entregar · ✅ ${o.hoy} entregado${o.hoy===1?"":"s"} hoy</small><small>Cobrado hoy: <b>${money(tot)}</b>${Object.entries(o.cob).map(([k,v])=>` · ${esc(k)} ${money(v)}`).join("")}</small></div>`}).join(""):'<div><b>Todavía no hay mensajeros</b><small>Agréguelos en <a href="#claves">🔐 Claves → Mensajeros</a>. <a href="#" data-demo="1">🎬 Ver cómo funciona</a></small></div>'}
+  el.innerHTML=ms.length?ms.map(c=>{const o=por.get(c.id)||{pen:0,hoy:0,cob:{}},tot=Object.values(o.cob).reduce((a,b)=>a+b,0);return`<div><b>🛵 ${esc(c.n)}</b><small>🕓 ${o.pen} por entregar · ✅ ${o.hoy} entregado${o.hoy===1?"":"s"} hoy</small><small>Cobrado hoy: <b>${money(tot)}</b>${Object.entries(o.cob).map(([k,v])=>` · ${esc(k)} ${money(v)}`).join("")}</small></div>`}).join(""):'<div><b>Todavía no hay mensajeros</b><small>Agréguelos en <a href="#claves">🔐 Claves → Mensajeros</a>.</small></div>'}
 // --- 🔐 Contraseñas y accesos: todas las claves por lugar
 async function coAgregarPersona(n,tel,clave,men){n=String(n||"").trim().toUpperCase();
   if(n.length<2)throw{txt:"Escriba el nombre."};if(String(clave||"").length<4)throw{txt:"La clave debe tener mínimo 4 letras o números."};
