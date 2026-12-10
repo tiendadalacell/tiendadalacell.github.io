@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-10T22:29:23.000Z",
-  "notas": "Artículos y ventas: diseño nuevo, 🧮 Calculadora con plazos de 1 a 5 años y aviso de si el cliente tiene cuenta.",
+  "v": "2026-12-10T22:31:15.000Z",
+  "notas": "Ventas: la ganancia negativa ahora se puede corregir a mano.",
   "paginas": {
     "acceder.html": "50",
     "admin-clientes.html": "178",
-    "admin.html": "81",
+    "admin.html": "82",
     "app.html": "54",
     "aprobar.html": "22",
     "catalogo.html": "62",
