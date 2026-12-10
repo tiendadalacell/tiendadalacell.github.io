@@ -1,9 +1,9 @@
 {
- "v": "2026-12-10T15:37:59.773Z",
- "notas": "Las páginas abren más rápido: la animación de entrada sale solo la primera vez.",
+ "v": "2026-12-10T15:41:42.965Z",
+ "notas": "Préstamos: la fecha ya no se cambia y editar o borrar cobros pide su clave.",
  "paginas": {
   "acceder.html": "49",
-  "admin-clientes.html": "152",
+  "admin-clientes.html": "153",
   "admin.html": "76",
   "app.html": "53",
   "aprobar.html": "21",

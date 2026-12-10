@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"152"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"153"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2026,7 +2026,7 @@ function prForm(p){
   $("prBody").innerHTML=`<form class="prform" id="prF" autocomplete="off">
     <div class="wide"><label for="pfN">Cliente / cuenta</label><input id="pfN" list="pfNs" value="${esc(p.n)}" placeholder="Ej. ROSI/ANDREA 3" required><datalist id="pfNs">${nombres.map(x=>`<option value="${esc(x)}">`).join("")}</datalist></div>
     <div><label for="pfT">Teléfono (WhatsApp)</label><input id="pfT" inputmode="tel" value="${esc(p.tel)}" placeholder="8888 8888"></div>
-    <div><label for="pfI0">Fecha del préstamo</label><input id="pfI0" type="date" value="${esc(p.ini||(n?isoD(new Date()):(prInfo(p).ini||"")))}" required></div>
+    <div><label for="pfI0">Fecha del préstamo${n?"":" 🔒"}</label><input id="pfI0" type="date" value="${esc(p.ini||(n?isoD(new Date()):(prInfo(p).ini||"")))}" required${n?"":' readonly title="La fecha del préstamo no se cambia" style="opacity:.7"'}></div>
     <div><label for="pfP">Monto prestado (₡)</label><input id="pfP" type="number" min="0" step="1" inputmode="numeric" value="${p.pr||""}" placeholder="Escriba el monto"></div>
     <div><label for="pfIn">Interés (₡)</label><input id="pfIn" type="number" min="0" step="1" inputmode="numeric" value="${p.in||""}" placeholder="₡ del interés (0 si no cobra)"></div>
     <input id="pfPct" type="hidden" value="">
@@ -2044,12 +2044,12 @@ function prForm(p){
     <div class="pscroll" style="max-height:22vh;margin-top:6px"><table class="ptbl"><tbody>${f.map((x,i)=>`<tr><td>${i+1}</td><td>${fLarga(x)}</td><td class="n">${money(i===d.cu-1?tot-cuo*(d.cu-1):cuo)}</td></tr>`).join("")}</tbody></table></div>`};
   $("prF").oninput=e=>{if(e.target.id==="pfIn"){$("pfPct").value=""}if(e.target.id==="pfPct"){const pc=+$("pfPct").value||0;$("pfIn").value=pc?Math.round(prNum($("pfP").value)*pc/100):""}if(e.target.id==="pfP"&&$("pfPct").value){$("pfIn").value=Math.round(prNum($("pfP").value)*(+$("pfPct").value||0)/100)}prev()};
   $("pfM").onchange=prev;prev();
-  $("prF").onsubmit=e=>{e.preventDefault();const d=v(),er=m=>{$("pfErr").textContent=m;$("pfErr").hidden=!m};
+  $("prF").onsubmit=async e=>{e.preventDefault();const d=v(),er=m=>{$("pfErr").textContent=m;$("pfErr").hidden=!m};
     if(!d.n)return er("Escribe el nombre del cliente.");if(!(d.pr+d.in))return er("Escribe el monto prestado.");if(!d.ini)return er("Elige la fecha del préstamo.");
     if(n){const np={id:"w"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),src:"web",...d,ab:[],creado:isoD(new Date())};prLista().push(np);cliGuardar(cliBase(np.n),np.tel);saveDraft();toast("Préstamo guardado. Recuerda ⬆ Publicar cambios.");prFicha(prInfo(np))}
-    else{Object.assign(p,d);saveDraft();toast("Cambios guardados");prFicha(prInfo(p))}};
+    else{d.ini=p.ini||prInfo(p).ini||d.ini;if(!(await prClave(`Para cambiar el préstamo de ${cliBase(p.n)} escriba su clave.`)))return;Object.assign(p,d);saveDraft();toast("Cambios guardados");prFicha(prInfo(p))}};
   if(!n)$("pfDel").onclick=e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Seguro? Toca otra vez";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑 Borrar préstamo"}},3500);return}
-    DB.prest.lista=DB.prest.lista.filter(x=>x!==p);saveDraft();prCerrar();toast("Préstamo borrado")};
+    prClave(`Para BORRAR el préstamo de ${cliBase(p.n)} escriba su clave.`).then(ok=>{if(!ok)return;DB.prest.lista=DB.prest.lista.filter(x=>x!==p);saveDraft();prCerrar();toast("Préstamo borrado")})};
   prModal(n?"➕ Nuevo préstamo":"✏️ Editar préstamo");setTimeout(()=>$(n?"pfN":"pfP").focus(),30);
 }
 document.querySelectorAll(".prNuevo").forEach(b=>b.onclick=()=>{if($("prMain").hidden)return prForm(null);$("prAddBox").open=true;$("prAddBox").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("qaN").focus(),300)});
@@ -2065,7 +2065,7 @@ function prAbonoForm(x){
 }
 $("prBody").addEventListener("click",e=>{const d=e.target.closest("[data-abdel]");if(!d)return;
   if(!d.dataset.armed){d.dataset.armed=1;d.textContent="¿Borrar?";setTimeout(()=>{if(d.isConnected){delete d.dataset.armed;d.textContent="×"}},3000);return}
-  const x=prBuscar(d.dataset.k);if(!x)return;x.p.ab.splice(+d.dataset.abdel,1);saveDraft();prFicha(prInfo(x.p));toast("Abono borrado")});
+  const x=prBuscar(d.dataset.k);if(!x)return;prClave("Para borrar este abono escriba su clave.").then(ok=>{if(!ok)return;x.p.ab.splice(+d.dataset.abdel,1);saveDraft();prFicha(prInfo(x.p));toast("Abono borrado")})});
 // Avisos de vencidos al abrir la página
 let prAlertCerrada=false;try{prAlertCerrada=sessionStorage.getItem("dalacell-alerta-prest")===isoD(new Date())}catch(_){}
 let alSel=null;
@@ -2101,6 +2101,8 @@ function alCola(l){let i=0;const paso=()=>{if(i>=l.length){$("prBody").innerHTML
   $("alNext").onclick=()=>{i++;paso()}};prModal("📲 Avisar pagos vencidos");paso()}
 
 // --- Agregar préstamo ahí mismo (sin ventana)
+/* Cambios de cobros (editar o borrar préstamos y abonos) piden la clave del dueño */
+const prClave=t=>window.__claveDueno?window.__claveDueno(t):Promise.resolve(confirm(t));
 const qa=()=>({n:UP($("qaN").value)+($("qaD").value.trim()?"/"+$("qaD").value.trim().toUpperCase():""),tel:$("qaT").value.trim(),pr:prNum($("qaP").value),in:prNum($("qaI").value),sal:$("qaS").value===""?null:prNum($("qaS").value),ini:$("qaF").value,mod:$("qaM").value,cu:Math.max(1,parseInt($("qaC").value)||1)});
 function qaPrev(){const d=qa(),tot=d.pr+d.in;if(!tot||!d.ini){$("qaPrev").innerHTML='<span class="muted">Escribe el monto y la fecha y aquí ves las cuotas.</span>';return}
   const cuo=Math.round(tot/d.cu),f=[];for(let i=1;i<=d.cu;i++)f.push(prFecha(d.ini,d.mod,i));
@@ -2112,8 +2114,8 @@ $("qaN").onchange=()=>{const c=cliDe($("qaN").value);if(c&&c.tel&&!$("qaT").valu
 // ---- Editar un préstamo en este mismo formulario (se ve todo: monto, interés, total, cuotas) ----
 let qaEdit=null;
 function qaModo(p){qaEdit=p||null;const sm=$("prAddBox").querySelector("summary"),bt=$("prAdd").querySelector("button.main");
-  if(p){sm.textContent="✏️ Editar préstamo";bt.textContent="💾 Guardar cambios";$("qaS").closest("div").hidden=true;$("prAddBox").classList.add("editando")}
-  else{sm.textContent="➕ Agregar préstamo";bt.textContent="💾 Guardar préstamo";$("qaS").closest("div").hidden=false;$("prAddBox").classList.remove("editando")}}
+  if(p){sm.textContent="✏️ Editar préstamo";bt.textContent="💾 Guardar cambios";$("qaS").closest("div").hidden=true;$("prAddBox").classList.add("editando");$("qaF").readOnly=true;$("qaF").title="🔒 La fecha del préstamo no se cambia";$("qaF").style.opacity=".7"}
+  else{sm.textContent="➕ Agregar préstamo";bt.textContent="💾 Guardar préstamo";$("qaS").closest("div").hidden=false;$("prAddBox").classList.remove("editando");$("qaF").readOnly=false;$("qaF").title="";$("qaF").style.opacity=""}}
 function qaCargar(p){const cc=qaCli,ced=$("qaCed").value,no=$("qaNo").value;qaLimpiar();if(cc){qaCli=cc;document.querySelectorAll(".qacli").forEach(x=>x.hidden=false);$("qaCed").value=ced;$("qaNo").value=no}const base=cliBase(p.n),cta=String(p.n).includes("/")?String(p.n).split("/").slice(1).join("/").trim():"";
   $("qaN").value=base;$("qaD").value=cta;$("qaT").value=p.tel||"";$("qaP").value=+p.pr||"";$("qaI").value=+p.in||0;$("qaPc").value="";
   $("qaF").value=p.ini||(prInfo(p).ini||"");$("qaM").value=p.mod||"Semanal";$("qaC").value=+p.cu||1;qaModo(p);qaPrev();qaYa();
@@ -2135,10 +2137,12 @@ function qaGuardarCliente(nuevoNombre,tel){const c=qaCli;if(!c)return;const n=$(
   if(tel)c.tel=tel;c.ced=$("qaCed").value.trim();c.nota=$("qaNo").value.trim()}
 function qaLimpiar(){qaCli=null;try{$("qaN").readOnly=false;$("qaN").classList.remove("nlock");nLock("qaT",false)}catch(_){}try{document.querySelectorAll(".qacli").forEach(x=>x.hidden=true)}catch(_){}qaModo(null);$("prAdd").reset();$("qaF").value=isoD(new Date());$("qaErr").hidden=true;qaPrev();try{qaYa()}catch(_){}}
 $("qaClr").onclick=qaLimpiar;
-$("prAdd").onsubmit=e=>{e.preventDefault();const d=qa(),er=m=>{$("qaErr").textContent=m;$("qaErr").hidden=!m};er("");
+$("prAdd").onsubmit=async e=>{e.preventDefault();const d=qa(),er=m=>{$("qaErr").textContent=m;$("qaErr").hidden=!m};er("");
   if(qaCli&&!qaEdit){if(!UP($("qaN").value))return er("Escribe el nombre del cliente.");qaGuardarCliente($("qaN").value,d.tel);saveDraft();toast("Cliente actualizado");qaLimpiar();$("prAddBox").open=false;try{clRender();prRender()}catch(_){}return}
   if(qaEdit){if(!d.n)return er("Escribe el nombre del cliente.");if(!(d.pr+d.in))return er("Escribe el monto prestado.");if(!d.ini)return er("Elige la fecha del préstamo.");
-    const p=qaEdit;if(qaCli){const viejo=UP(qaCli.n);qaGuardarCliente($("qaN").value,d.tel);if(cliBase(d.n)===viejo&&UP($("qaN").value)!==viejo)d.n=UP($("qaN").value)+d.n.slice(viejo.length)}
+    const p=qaEdit;d.ini=p.ini||d.ini;/* la fecha del préstamo no se cambia */
+    if(!(await prClave(`Para cambiar el préstamo de ${cliBase(p.n)} escriba su clave.`)))return;
+    if(qaCli){const viejo=UP(qaCli.n);qaGuardarCliente($("qaN").value,d.tel);if(cliBase(d.n)===viejo&&UP($("qaN").value)!==viejo)d.n=UP($("qaN").value)+d.n.slice(viejo.length)}
     Object.assign(p,{n:d.n,tel:d.tel,pr:d.pr,in:d.in,ini:d.ini,mod:d.mod,cu:d.cu});cliGuardar(cliBase(p.n),p.tel);saveDraft();
     toast(`Préstamo de ${cliBase(p.n)} corregido: total ${money(d.pr+d.in)}`);qaLimpiar();$("prAddBox").open=false;try{prRender();clRender()}catch(_){}return}
   if(!d.n)return er("Escribe el nombre del cliente.");const tot=d.pr+d.in;if(!tot)return er("Escribe el monto prestado.");if(!d.ini)return er("Elige la fecha del préstamo.");
@@ -2226,11 +2230,12 @@ function rarosLista(){const h=isoD(new Date()),r=[],mal=f=>!!f&&(f>h||f<"2015-01
 function rarosRender(){const el=$("rarosBox");if(!el)return;const l=rarosLista();el.hidden=!l.length;if(!l.length){el.innerHTML="";return}const h=isoD(new Date());
   el.innerHTML=`<h3>⚠ ${l.length} abono${l.length===1?"":"s"} con fecha equivocada</h3><p class="pnote" style="margin:0 0 8px">Tienen una fecha del futuro o muy vieja (por ejemplo 2204 o 2923), por eso salen días negativos. Ponga la fecha correcta y toque <b>✓ Corregir</b>, o toque <b>🗑</b> dos veces si ese abono no existe.</p>
   <div class="pscroll"><table class="ptbl"><thead><tr><th>Cuenta</th><th class="n">Monto</th><th>Fecha que tiene</th><th>Fecha correcta</th><th>Nota</th><th></th></tr></thead><tbody>${l.map((o,k)=>`<tr><td><b>${esc(o.n)}</b>${o.t==="p"?' <small class="muted">· préstamo</small>':""}</td><td class="n g">${money(o.a.m)}</td><td style="color:#b42318;font-weight:700">${fLarga(o.a.f)}</td><td><input type="date" max="${h}" data-rf="${k}"></td><td><small class="muted">${esc([o.a.d,o.a.ni].filter(Boolean).join(" · "))||"—"}</small></td><td style="white-space:nowrap"><button type="button" class="btn ok small" data-rok="${k}">✓ Corregir</button> <button type="button" class="btn danger small" data-rdel="${k}">🗑</button></td></tr>`).join("")}</tbody></table></div>`;
-  el.onclick=e=>{const ok=e.target.closest("[data-rok]"),dl=e.target.closest("[data-rdel]");if(!ok&&!dl)return;const o=l[+(ok||dl).dataset[ok?"rok":"rdel"]];if(!o)return;
-    if(ok){const v=el.querySelector(`[data-rf="${ok.dataset.rok}"]`).value;if(!v){toast("Elija primero la fecha correcta");return}if(v>h){toast("La fecha no puede ser del futuro");return}o.a.f=v;
+  el.onclick=async e=>{const ok=e.target.closest("[data-rok]"),dl=e.target.closest("[data-rdel]");if(!ok&&!dl)return;const o=l[+(ok||dl).dataset[ok?"rok":"rdel"]];if(!o)return;
+    if(ok){const v=el.querySelector(`[data-rf="${ok.dataset.rok}"]`).value;if(!v){toast("Elija primero la fecha correcta");return}if(v>h){toast("La fecha no puede ser del futuro");return}if(!(await prClave(`Para cambiar la fecha del abono de ${money(o.a.m)} escriba su clave.`)))return;o.a.f=v;
       if(o.t==="c"){const c=DB.clientes.find(x=>x.id===o.id);if(c)c.abonos.sort((x,y)=>String(x.f).localeCompare(String(y.f)))}else o.p.ab.sort((x,y)=>String(x.f).localeCompare(String(y.f)));
       saveDraft();toast(`Fecha corregida: ${o.n} · ${money(o.a.m)} el ${fLarga(v)}`);rarosRender();return}
     if(!dl.dataset.armed){dl.dataset.armed=1;dl.textContent="¿Borrar?";setTimeout(()=>{if(dl.isConnected){delete dl.dataset.armed;dl.textContent="🗑"}},3000);return}
+    if(!(await prClave(`Para borrar el abono de ${money(o.a.m)} escriba su clave.`)))return;
     if(o.t==="c"){const c=DB.clientes.find(x=>x.id===o.id);if(c)c.abonos=c.abonos.filter(x=>x!==o.a)}else o.p.ab=o.p.ab.filter(x=>x!==o.a);
     saveDraft();toast(`Abono de ${money(o.a.m)} borrado de ${o.n}`);rarosRender()}}
 // Abonos de las cuentas de la tienda, por forma de pago
@@ -2289,7 +2294,7 @@ function clFicha(c,foco){if(!c)return;if(fcC!==c){fcSt=new Map();fcHechos=[]}fcC
   $("fcPrest").onclick=()=>{prCerrar();$("prQ").value="";prSetVista("lista");$("prAddBox").open=true;$("qaN").value=c.n;$("qaT").value=c.tel||"";qaPrev();$("prAddBox").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("qaD").focus(),300)};
   $("fcEdit").onclick=()=>{prCerrar();prSetVista("clientes");clEditar(c)};
   $("prBody").querySelectorAll("[data-fdel]").forEach(b=>b.onclick=()=>{if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Borrar?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑"}},3000);return}
-    const x=prBuscar(b.dataset.fdel);if(!x)return;const a=x.p.ab[+b.dataset.i];x.p.ab.splice(+b.dataset.i,1);saveDraft();clFicha(c);toast(`Pago de ${money(a.m)} borrado. El saldo volvió a ${money(Math.max(0,prInfo(x.p).saldo))}.`)});
+    const x=prBuscar(b.dataset.fdel);if(!x)return;const a=x.p.ab[+b.dataset.i];prClave(`Para borrar el pago de ${money(a.m)} escriba su clave.`).then(ok=>{if(!ok)return;x.p.ab.splice(+b.dataset.i,1);saveDraft();clFicha(c);toast(`Pago de ${money(a.m)} borrado. El saldo volvió a ${money(Math.max(0,prInfo(x.p).saldo))}.`)})});
   $("fcDel").onclick=e=>{const b=e.currentTarget,ps2=prestDe(c),nab=ps2.reduce((n,p)=>n+(p.ab||[]).length,0);
     if(!b.dataset.armed){b.dataset.armed=1;b.textContent=`¿Seguro? Se borran ${ps2.length} préstamo${ps2.length===1?"":"s"} y ${nab} pago${nab===1?"":"s"}. Toca otra vez`;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑 Eliminar cliente y todos sus datos"}},4000);return}
     clEliminar(c);prCerrar()};
@@ -2392,7 +2397,7 @@ function pgRender(){const q=$("prQ").value.trim().toLowerCase();const r=[];
   $("pgTbl").innerHTML=rv.length?`<thead><tr><th>Fecha</th><th>Cliente / cuenta</th><th>Forma</th><th class="n">Pago</th><th></th></tr></thead><tbody>${rv.slice(0,300).map(o=>`<tr><td>${fLarga(o.a.f)}${o.a.d?`<br><small class="muted">${esc(o.a.d)}</small>`:""}</td><td>${esc(o.p.n)}${o.a.w?"":' <small class="muted">· Excel</small>'}</td><td>${fpTag(o.a)||'<small class="muted">—</small>'}</td><td class="n g">${money(o.a.m)}</td><td><button class="btn danger small" data-pgdel="1" data-k="${prInfo(o.p).key}" data-i="${o.i}">🗑</button></td></tr>`).join("")}</tbody>`:'<tbody><tr><td class="muted">No hay pagos en ese periodo.</td></tr></tbody>'}
 $("pgTbl").onclick=e=>{const b=e.target.closest("[data-pgdel]");if(!b)return;
   if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Borrar?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑"}},3000);return}
-  const x=prBuscar(b.dataset.k);if(!x)return;const a=x.p.ab[+b.dataset.i];if(!a)return;x.p.ab.splice(+b.dataset.i,1);saveDraft();toast(`Pago de ${money(a.m)} borrado. ${x.p.n} ahora debe ${money(Math.max(0,prInfo(x.p).saldo))}.`)};
+  const x=prBuscar(b.dataset.k);if(!x)return;const a=x.p.ab[+b.dataset.i];if(!a)return;prClave(`Para borrar el pago de ${money(a.m)} escriba su clave.`).then(ok=>{if(!ok)return;x.p.ab.splice(+b.dataset.i,1);saveDraft();toast(`Pago de ${money(a.m)} borrado. ${x.p.n} ahora debe ${money(Math.max(0,prInfo(x.p).saldo))}.`);try{pgRender()}catch(_){}})};
 
 // Tarjeta del cliente: cuotas con fechas, abonar ahí mismo y estado de cuenta por WhatsApp
 function prCuotas(x){const r=[];if(!(x.ini&&x.p.mod&&x.p.cu>0))return r;const hoy=isoD(new Date());let acum=0;
