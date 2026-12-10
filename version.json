@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-10T22:49:05.000Z",
-  "notas": "La 🏷️ Calculadora se abre ahí mismo, sin salir de la página.",
+  "v": "2026-12-10T22:51:20.000Z",
+  "notas": "El número de factura queda bloqueado; se cambia solo tocando ✏️.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "178",
-    "admin.html": "88",
+    "admin-clientes.html": "179",
+    "admin.html": "89",
     "app.html": "54",
     "aprobar.html": "22",
     "catalogo.html": "62",
