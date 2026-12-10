@@ -42,17 +42,17 @@ grant select, delete on public.apps_errores to authenticated;
 
 -- Reporte de cada app (cada 5 minutos mientras está abierta)
 create or replace function public.app_latido(p jsonb) returns void
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public as $f$
 declare d text := left(coalesce(p->>'disp',''), 40);
 begin
   if char_length(d) < 12 then return; end if;
   insert into public.apps_uso as u (disp, app, vc, pagina, pv, quien, modelo, android, pend, sin_red_desde, sin_red_hasta, ultimo)
   values (d, left(coalesce(nullif(p->>'app',''),'?'), 40),
-          case when p->>'vc' ~ '^\d{1,7}$' then (p->>'vc')::int end,
+          case when length(p->>'vc') between 1 and 7 and p->>'vc' !~ '[^0-9]' then (p->>'vc')::int end,
           left(p->>'pagina', 60), left(p->>'pv', 12), left(p->>'quien', 60), left(p->>'modelo', 60), left(p->>'android', 12),
           coalesce((p->>'pend')::boolean, false),
-          case when p->>'srd' ~ '^\d{4}-\d\d-\d\dT' then (p->>'srd')::timestamptz end,
-          case when p->>'srh' ~ '^\d{4}-\d\d-\d\dT' then (p->>'srh')::timestamptz end,
+          case when p->>'srd' ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T' then (p->>'srd')::timestamptz end,
+          case when p->>'srh' ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T' then (p->>'srh')::timestamptz end,
           now())
   on conflict (disp) do update set
     app = excluded.app, vc = excluded.vc, pagina = excluded.pagina, pv = excluded.pv,
@@ -65,23 +65,23 @@ begin
     delete from public.apps_uso where disp in (select disp from public.apps_uso order by ultimo asc limit 100);
   end if;
 exception when others then return;
-end; $$;
+end; $f$;
 
 -- Errores de las apps (máximo 20 por hora por celular; se borran solos a los 45 días)
 create or replace function public.app_error(p jsonb) returns void
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public as $f$
 declare d text := left(coalesce(p->>'disp',''), 40);
 begin
   if char_length(d) < 12 then return; end if;
   if (select count(*) from public.apps_errores where disp = d and cuando > now() - interval '1 hour') >= 20 then return; end if;
   if (select count(*) from public.apps_errores where cuando > now() - interval '1 hour') >= 600 then return; end if;
   insert into public.apps_errores (disp, app, vc, pagina, msg, donde)
-  values (d, left(p->>'app', 40), case when p->>'vc' ~ '^\d{1,7}$' then (p->>'vc')::int end,
+  values (d, left(p->>'app', 40), case when length(p->>'vc') between 1 and 7 and p->>'vc' !~ '[^0-9]' then (p->>'vc')::int end,
           left(p->>'pagina', 60), left(coalesce(p->>'msg',''), 400), left(p->>'donde', 200));
   update public.apps_uso set errores = errores + 1 where disp = d;
   delete from public.apps_errores where cuando < now() - interval '45 days';
 exception when others then return;
-end; $$;
+end; $f$;
 
 revoke all on function public.app_latido(jsonb) from public;
 revoke all on function public.app_error(jsonb) from public;
