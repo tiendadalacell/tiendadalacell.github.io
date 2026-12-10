@@ -1,10 +1,10 @@
 {
   "v": "2026-12-10T18:34:54.000Z",
-  "notas": "Menú de arriba nuevo: botones con ícono, ordenados y caben todos.",
+  "notas": "Google Drive: la ventana de permiso ahora abre bien al tocar 📁.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "171",
-    "admin.html": "78",
+    "admin-clientes.html": "172",
+    "admin.html": "79",
     "app.html": "54",
     "aprobar.html": "22",
     "catalogo.html": "62",
@@ -12,7 +12,7 @@
     "cuenta.html": "32",
     "entrar.html": "42",
     "index.html": "59",
-    "panel.html": "72",
+    "panel.html": "73",
     "pedido.html": "37",
     "equipo.html": "23",
     "factura.html": "20",

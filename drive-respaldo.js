@@ -22,15 +22,19 @@
     if(!ls("dalacell-drive-ok"))return chip("Toque para conectar Google Drive (copias cada 30 min)","no");
     chip(u?"Copia en Google Drive hace "+Math.max(0,Math.round((Date.now()-u)/60000))+" min · toque para copiar ahora":"Google Drive conectado","ok")}
   function clic(){if(ls("dalacell-drive-ok")&&CFG.clientId){copia(true);return}if(!CFG.clientId){alert("Para las copias automáticas en Google Drive falta el permiso de Google (se hace una vez).\n\nPídale a Claude los pasos de \"Google Cloud\" y mándele el Client ID.");return}
-    pedirToken(true).then(function(){lset("dalacell-drive-ok","1");return copia(true)}).catch(function(e){alert("No se pudo conectar con Google Drive: "+(e&&e.message||e))})}
+    pedirToken(true).then(function(){lset("dalacell-drive-ok","1");return copia(true)}).catch(function(e){var m=e&&e.message||String(e);
+      if(/popup_failed_to_open|popup_closed|bloque/i.test(m))alert("El navegador no dejó abrir la ventana de Google.\n\n1. Arriba a la derecha de la barra de dirección toque el ícono de ventana bloqueada y escoja «Permitir siempre ventanas emergentes de tiendadalacell.github.io».\n2. Vuelva a tocar 📁.");
+      else alert("No se pudo conectar con Google Drive: "+m)})}
 
   function cargarGIS(){return window.google&&google.accounts&&google.accounts.oauth2?Promise.resolve():new Promise(function(ok,no){var s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=ok;s.onerror=function(){no(new Error("sin internet"))};document.head.appendChild(s)})}
   function pedirToken(conVentana){if(tok&&tokHasta>Date.now()+60000)return Promise.resolve(tok);
-    return cargarGIS().then(function(){return new Promise(function(ok,no){
-      cliente=google.accounts.oauth2.initTokenClient({client_id:CFG.clientId,scope:"https://www.googleapis.com/auth/drive.file",hint:CFG.correo||"brianyzaack@gmail.com",
-        callback:function(r){if(r&&r.access_token){tok=r.access_token;tokHasta=Date.now()+(+r.expires_in||3600)*1000;ok(tok)}else no(new Error(r&&r.error||"sin permiso"))},
-        error_callback:function(e){no(new Error(e&&e.type||"cancelado"))}});
-      cliente.requestAccessToken({prompt:conVentana?"consent":""})})})}
+    var pide=function(){return new Promise(function(ok,no){espera={ok:ok,no:no};if(!cliente)prepararCliente();cliente.requestAccessToken({prompt:conVentana?"consent":""})})};
+    if(window.google&&google.accounts&&google.accounts.oauth2)return pide(); /* ya cargado: se abre la ventana en el mismo toque */
+    return cargarGIS().then(pide)}
+  var espera=null;
+  function prepararCliente(){cliente=google.accounts.oauth2.initTokenClient({client_id:CFG.clientId,scope:"https://www.googleapis.com/auth/drive.file",hint:CFG.correo||"brianyzaack@gmail.com",
+      callback:function(r){var w=espera;espera=null;if(!w)return;if(r&&r.access_token){tok=r.access_token;tokHasta=Date.now()+(+r.expires_in||3600)*1000;w.ok(tok)}else w.no(new Error(r&&r.error||"sin permiso"))},
+      error_callback:function(e){var w=espera;espera=null;if(w)w.no(new Error(e&&e.type||"cancelado"))}})}
 
   async function api(url,opt){opt=opt||{};opt.headers=Object.assign({Authorization:"Bearer "+tok},opt.headers||{});var r=await fetch(url,opt);if(!r.ok)throw new Error("Drive "+r.status+": "+(await r.text()).slice(0,120));return r.status===204?null:r.json()}
   async function carpeta(){if(carpetaId)return carpetaId;carpetaId=ls("dalacell-drive-carpeta");
@@ -58,7 +62,8 @@
     catch(e){chip("📁 Drive: toque para reconectar","no");tok=null}finally{corriendo=false}}
 
   function revisar(){var u=+ls("dalacell-drive-ult")||0;if(Date.now()-u>=CADA)copia(false)}
-  function iniciar(){pinta();setTimeout(revisar,15000);setInterval(function(){revisar();pinta()},60000)}
+  /* Se carga Google desde antes, para que al tocar 📁 la ventana de permiso abra de una vez (si se carga al tocar, el navegador la bloquea) */
+  function iniciar(){pinta();if(CFG.clientId)setTimeout(function(){cargarGIS().then(function(){if(!cliente&&window.google&&google.accounts&&google.accounts.oauth2)prepararCliente()}).catch(function(){})},800);setTimeout(revisar,15000);setInterval(function(){revisar();pinta()},60000)}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);else iniciar();
   window.DRIVE_RESPALDO={copia:copia};
 })();
