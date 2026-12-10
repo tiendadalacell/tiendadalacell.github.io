@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"93"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"94"};</script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -634,7 +634,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     <h3 class="gsub">💳 Mis tarjetas</h3>
     <div class="gcards" id="gCards"></div>
     <section class="panel tcero" id="tcBox">
-      <div class="tch"><h3 style="margin:0">🟢 Tasa cero</h3><small>Compras a 0% de interés en cuotas. En cada <b>día de corte</b> de la tarjeta (⚙️) se cobra la cuota: sube lo que debe la tarjeta y sale como gasto en Movimientos.</small></div>
+      <div class="tch"><h3 style="margin:0">🟢 Tasa cero</h3><small>Compras a 0% de interés en cuotas. El monto completo se suma a lo que debe la tarjeta. En cada <b>día de corte</b> (⚙️) la cuota sale como gasto en Movimientos.</small></div>
       <form id="tcF" class="tcf" autocomplete="off">
         <div><label>Tarjeta</label><select id="tcT"></select></div>
         <div><label>Fecha de compra</label><input id="tcFe" type="date" required></div>
@@ -1354,7 +1354,9 @@ const gId=()=>"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const gEnRango=f=>{const a=$("gD1").value,b=$("gD2").value;return f&&(!a||f>=a)&&(!b||f<=b)};
 const gTar=id=>GS.T.find(t=>t.id===id);
 const gIco=c=>(GCATS.find(x=>x[1]===c)||["🧾"])[0];
-function gSaldoT(t){const c=gGs().filter(g=>g.fp==="T:"+t.id).reduce((a,g)=>a+(+g.m||0),0),p=GS.P.filter(x=>x.t===t.id).reduce((a,x)=>a+(+x.m||0),0);return c-p}
+/* Lo que debe la tarjeta: compras normales + TODO lo de tasa cero (completo desde el día de la compra) − pagos */
+const tcTotT=t=>(GS.TC||[]).filter(x=>x.t===t.id).reduce((a,x)=>a+(+x.m||0),0);
+function gSaldoT(t){const c=GS.G.filter(g=>g.fp==="T:"+t.id).reduce((a,g)=>a+(+g.m||0),0)+tcTotT(t),p=GS.P.filter(x=>x.t===t.id).reduce((a,x)=>a+(+x.m||0),0);return c-p}
 function gProxPago(t){const h=aHoy(),y=+h.slice(0,4),m=+h.slice(5,7),dia=Math.min(+t.pago||1,28),p=n=>String(n).padStart(2,"0");const f=`${y}-${p(m)}-${p(dia)}`;
   if(h<=f)return f;const pagoMes=GS.P.some(x=>x.t===t.id&&x.f>=`${y}-${p(m)}-01`);if(!pagoMes)return f;const n=new Date(y,m,dia);return`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(dia)}`}
 function gVencTarjeta(t){if(!/^\d{2}\/\d{2}$/.test(t.venc||""))return null;const[mm,aa]=t.venc.split("/").map(Number);const fin=new Date(2000+aa,mm,0);return fin.toISOString().slice(0,10)}
@@ -1386,8 +1388,8 @@ async function gRender(){
   $("gPT").innerHTML=GS.T.map(t=>`<option value="${t.id}">${esc(t.n)} · debe ${money(Math.max(0,gSaldoT(t)))}</option>`).join("");
   // tarjetas
   $("gCards").innerHTML=GS.T.map(t=>{const s=gSaldoT(t),f=gProxPago(t),d=aDiasEntre(aHoy(),f),mes=gGs().filter(g=>g.fp==="T:"+t.id&&gEnRango(g.f)).reduce((a,g)=>a+(+g.m||0),0);
-    const tc=gGs().filter(g=>g.fp==="T:"+t.id).reduce((a,g)=>a+(+g.m||0),0),tp=GS.P.filter(x=>x.t===t.id).reduce((a,x)=>a+(+x.m||0),0);
-    return`<div class="gcard ${t.est||"otra"}"><div class="gchip"></div><div class="gcn">${esc(t.n)}</div><div class="gcs"><small>Debe (todas las fechas)</small><b>${money(Math.max(0,s))}</b></div><div class="gcx">Compras ${money(tc)} − Pagos ${money(tp)}</div>${tcLineaTarjeta(t)}
+    const tc=GS.G.filter(g=>g.fp==="T:"+t.id).reduce((a,g)=>a+(+g.m||0),0),tz=tcTotT(t),tp=GS.P.filter(x=>x.t===t.id).reduce((a,x)=>a+(+x.m||0),0);
+    return`<div class="gcard ${t.est||"otra"}"><div class="gchip"></div><div class="gcn">${esc(t.n)}</div><div class="gcs"><small>Debe (todas las fechas)</small><b>${money(Math.max(0,s))}</b></div><div class="gcx">Compras ${money(tc)}${tz?` + Tasa cero ${money(tz)}`:""} − Pagos ${money(tp)}</div>${tcLineaTarjeta(t)}
       <div class="gcf"><span>Compras del período: <b>${money(mes)}</b></span><span>${s>0?`Pagar antes del <b>${fechaC(f)}</b> · ${d<0?"VENCIDA":d===0?"HOY":d+" días"}`:"Al día ✅"}</span></div>
       <details class="gcfg"><summary>⚙️</summary><label>Nombre <input data-tc="n" data-t="${t.id}" value="${esc(t.n)}"></label><label>Día de pago <input type="number" min="1" max="28" data-tc="pago" data-t="${t.id}" value="${+t.pago||""}"></label><label>Día de corte <input type="number" min="1" max="28" data-tc="corte" data-t="${t.id}" value="${+t.corte||""}" title="Ese día se le cobra a la tarjeta la cuota de las compras a tasa cero"></label><label>Vence (MM/AA) <input data-tc="venc" data-t="${t.id}" placeholder="08/28" value="${esc(t.venc||"")}"></label><label>Límite ₡ <input type="number" data-tc="lim" data-t="${t.id}" value="${+t.lim||""}"></label>${t.lim?`<small>Disponible: ${money(t.lim-Math.max(0,s))}</small>`:""}<button type="button" class="btn act small" data-tdel="${t.id}">🗑 Quitar tarjeta</button></details></div>`}).join("")+`<button type="button" class="gcard gnew" id="gTNew"><b>➕</b><span>Agregar otra tarjeta</span></button>`;
   tcRender();
