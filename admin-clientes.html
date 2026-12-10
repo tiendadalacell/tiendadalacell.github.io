@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"168"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"169"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2342,7 +2342,16 @@ $("abClr").onclick=()=>{abSt.clear();abRender()};
 $("abGo").onclick=()=>{const f=$("abF").value||isoD(new Date());const h=cobGuardar(abSt,f);if(!h.length)return;abHechos=[...h,...abHechos];resRender($("abDone"),abHechos);abRender();$("abDone").scrollIntoView({behavior:"smooth",block:"start"});toast(`${h.length} abono${h.length===1?"":"s"} guardado${h.length===1?"":"s"}. Recuerda ⬆ Publicar cambios.`)};
 // Ficha del cliente: todo en un solo lugar (cobrar, estado de cuenta, pagos)
 let fcC=null,fcSt=new Map(),fcHechos=[];
-function clFicha(c,foco){if(!c)return;if(fcC!==c){fcSt=new Map();fcHechos=[]}fcC=c;
+// 💵 Cobrar: abre la ficha nueva del préstamo con "Anotar abono" listo (ya no la lista de todas las cuotas)
+function clFicha(c,foco){if(!c)return;try{if(!$("prmodal").hidden&&fcC)prCerrar()}catch(_){}
+  const act=prestDe(c).map(prInfo).filter(x=>x.saldo>0).sort((a,b)=>b.atrasado-a.atrasado||(a.prox||"9").localeCompare(b.prox||"9"));
+  let x=foco?prBuscar(foco):null;if(x&&!(x.saldo>0))x=null;if(!x&&act.length===1)x=act[0];
+  if(!x&&act.length>1&&act.some(y=>clSubNom(y))){clSubOn.add(c.id);try{localStorage.setItem("dlx-clsub-on",JSON.stringify([...clSubOn]))}catch(_){}clRender();
+    const r=document.querySelector(`#clList [data-open="${CSS.escape(c.id)}"]`);if(r)r.scrollIntoView({behavior:"smooth",block:"start"});toast(`Toque 💵 Cobrar en el cliente de ${c.n} que pagó`);return}
+  if(!x)x=act[0];if(!x){clSel(c);toast(`${c.n} no debe nada`);return}
+  clSel(c);fxAbrir(x.key);const q=prCuotas(x).find(y=>!y.pag);fxAbo=q?q.i:"x";fxRender();
+  setTimeout(()=>{const f=$("fxBody").querySelector(".fn-form");if(f){f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>f.m.focus(),300)}},250)}
+function clFichaVieja(c,foco){if(!c)return;if(fcC!==c){fcSt=new Map();fcHechos=[]}fcC=c;
   const ps=prestDe(c).map(prInfo),act=ps.filter(x=>x.saldo>0).sort((a,b)=>(a.dias??1e9)-(b.dias??1e9)),pag=ps.filter(x=>x.saldo<=0);
   const t=tels8(c.tel)[0],sal=act.reduce((a,x)=>a+x.saldo,0),atr=act.reduce((a,x)=>a+x.atrasado,0),nx=act.filter(x=>x.prox).sort((a,b)=>a.prox.localeCompare(b.prox))[0];
   const f=($("fcF")&&$("fcF").value)||isoD(new Date());
@@ -2359,14 +2368,14 @@ function clFicha(c,foco){if(!c)return;if(fcC!==c){fcSt=new Map();fcHechos=[]}fcC
     <div class="btns"><button type="button" class="btn danger small" id="fcDel">🗑 Eliminar cliente y todos sus datos</button></div>`;
   if(act.length){const sel=()=>{const on=[...fcSt.values()].filter(v=>v.on&&prNum(v.m)>0),tt=on.reduce((a,v)=>a+prNum(v.m),0);$("fcGo").disabled=!on.length;$("fcGo").textContent=on.length?`💾 Guardar ${on.length>1?on.length+" abonos":"abono"} · ${money(tt)}`:"💾 Guardar abono";$("fcSel").innerHTML=on.length?`<b>${money(tt)}</b> el ${fLarga($("fcF").value||isoD(new Date()))}`:"Marca las cuotas que pagó o escribe el monto.";$("fcFoot").classList.toggle("act",!!on.length)};
     cobBind($("fcRows"),fcSt,()=>$("fcF").value||isoD(new Date()),sel);sel();
-    $("fcF").onchange=()=>clFicha(c);
-    $("fcGo").onclick=()=>{const h=cobGuardar(fcSt,$("fcF").value||isoD(new Date()));if(!h.length)return;fcHechos=[...h,...fcHechos];clFicha(c);resRender($("fcRes"),fcHechos);$("fcRes").scrollIntoView({behavior:"smooth",block:"nearest"});toast("Abono guardado. Envía el recibo y recuerda ⬆ Publicar cambios.")}}
+    $("fcF").onchange=()=>clFichaVieja(c);
+    $("fcGo").onclick=()=>{const h=cobGuardar(fcSt,$("fcF").value||isoD(new Date()));if(!h.length)return;fcHechos=[...h,...fcHechos];clFichaVieja(c);resRender($("fcRes"),fcHechos);$("fcRes").scrollIntoView({behavior:"smooth",block:"nearest"});toast("Abono guardado. Envía el recibo y recuerda ⬆ Publicar cambios.")}}
   if(fcHechos.length)resRender($("fcRes"),fcHechos);
-  $("fcRes").addEventListener("click",()=>setTimeout(()=>{if(fcC===c&&!$("prmodal").hidden){const keep=$("fcRes").innerHTML;clFicha(c)}},0));
+  $("fcRes").addEventListener("click",()=>setTimeout(()=>{if(fcC===c&&!$("prmodal").hidden){const keep=$("fcRes").innerHTML;clFichaVieja(c)}},0));
   $("fcPrest").onclick=()=>{prCerrar();$("prQ").value="";prSetVista("lista");$("prAddBox").open=true;$("qaN").value=c.n;$("qaT").value=c.tel||"";qaPrev();$("prAddBox").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("qaD").focus(),300)};
   $("fcEdit").onclick=()=>{prCerrar();prSetVista("clientes");clEditar(c)};
   $("prBody").querySelectorAll("[data-fdel]").forEach(b=>b.onclick=()=>{if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Borrar?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑"}},3000);return}
-    const x=prBuscar(b.dataset.fdel);if(!x)return;const a=x.p.ab[+b.dataset.i];prClave(`Para borrar el pago de ${money(a.m)} escriba su clave.`).then(ok=>{if(!ok)return;x.p.ab.splice(+b.dataset.i,1);saveDraft();clFicha(c);toast(`Pago de ${money(a.m)} borrado. El saldo volvió a ${money(Math.max(0,prInfo(x.p).saldo))}.`)})});
+    const x=prBuscar(b.dataset.fdel);if(!x)return;const a=x.p.ab[+b.dataset.i];prClave(`Para borrar el pago de ${money(a.m)} escriba su clave.`).then(ok=>{if(!ok)return;x.p.ab.splice(+b.dataset.i,1);saveDraft();clFichaVieja(c);toast(`Pago de ${money(a.m)} borrado. El saldo volvió a ${money(Math.max(0,prInfo(x.p).saldo))}.`)})});
   $("fcDel").onclick=e=>{const b=e.currentTarget,ps2=prestDe(c),nab=ps2.reduce((n,p)=>n+(p.ab||[]).length,0);
     if(!b.dataset.armed){b.dataset.armed=1;b.textContent=`¿Seguro? Se borran ${ps2.length} préstamo${ps2.length===1?"":"s"} y ${nab} pago${nab===1?"":"s"}. Toca otra vez`;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑 Eliminar cliente y todos sus datos"}},4000);return}
     clEliminar(c);prCerrar()};
@@ -2602,7 +2611,7 @@ function fxRender(){
       </form></div>
     <div class="fxbar${fxDirty?" dirty":""}"><span>${fxDirty?"● Cambios sin guardar en esta ficha":"Escribe la fecha y el monto en una fila vacía para agregar un abono. Toca 🗑 para borrar uno."}</span>
       <button type="button" class="btn ghost small" id="fxUndo" ${fxDirty?"":"disabled"}>Descartar</button><button type="button" class="btn ok" id="fxSave" ${fxDirty?"":"disabled"}>💾 Guardar ficha</button></div>
-    <div class="btns fxacts">${t&&x.saldo>0&&c?`<a class="btn ok small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(c,[prInfo(x0.p)]))}">📲 Enviar estado</a>`:""}${c?`<button type="button" class="btn ghost small" id="fxCli">👤 Ficha del cliente</button>`:""}<button type="button" class="btn ghost small" id="fxEdit">✏️ Editar préstamo</button><button type="button" class="btn danger small" id="fxDelP">🗑 Eliminar ficha</button></div>
+    <div class="btns fxacts">${t&&x.saldo>0&&c?`<a class="btn ok small" target="_blank" rel="noopener" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(c,[prInfo(x0.p)]))}">📲 Enviar estado</a>`:""}<button type="button" class="btn ghost small" id="fxEdit">✏️ Editar préstamo</button><button type="button" class="btn danger small" id="fxDelP">🗑 Eliminar ficha</button></div>
   </div>`;
   $("fxVolverN").onclick=()=>{if(fxDirty&&!confirm("Tiene cambios sin guardar en la tabla. ¿Salir sin guardarlos?"))return;if(fxDirty){const x1=prBuscar(fxKey);fxWork=(x1.p.ab||[]).map(a=>({...a}));fxDirty=false}fxModoSet("nueva");fxRender()};
   $("fxSave").onclick=()=>{setTimeout(()=>{clRender();fxCliRender()},0);const x1=prBuscar(fxKey);if(!x1)return;const bad=fxWork.find(a=>prNum(a.m)>0&&!a.f);if(bad)return toast("Falta la fecha de un abono");
@@ -2620,7 +2629,6 @@ function fxRender(){
   B.querySelectorAll("[data-fxintdel]").forEach(b=>b.onclick=()=>{if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Quitar?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑"}},3000);return}
     const x1=prBuscar(fxKey);if(!x1)return;const a=(x1.p.ints||[])[+b.dataset.fxintdel];x1.p.ints=(x1.p.ints||[]).filter((_,i)=>i!==+b.dataset.fxintdel);if(!x1.p.ints.length)delete x1.p.ints;
     saveDraft();fxRender();clRender();toast(`Interés de ${money(a&&a.m)} quitado`)});
-  if(c)$("fxCli").onclick=()=>clFicha(c,fxKey);
   $("fxDelP").onclick=e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent=`¿Seguro? Se borra el préstamo y sus ${(x0.p.ab||[]).length} abonos. Toca otra vez`;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑 Eliminar ficha"}},4000);return}
     prClave(`Para BORRAR el préstamo de ${cliBase(x0.p.n)} escriba su clave.`).then(ok=>{if(!ok)return;DB.prest.lista=DB.prest.lista.filter(p=>p!==x0.p);if(DB.prestEnv)delete DB.prestEnv[fxKey];fxKey=null;fxWork=null;fxDirty=false;saveDraft();$("fxQ").value="";fxCliRender();clRender();toast("Ficha eliminada")})};
 }
@@ -2668,13 +2676,12 @@ function fxNueva(B,x0,x,cs,c,t,E,pagadas){
         <div class="wide" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ok">💾 Agregar interés</button><button type="button" class="btn ghost" id="fxIntX">Cancelar</button></div>
       </form></div>
     ${x.p.nota?`<p class="muted fn-pad">🔒 ${esc(x.p.nota)}</p>`:""}
-    <div class="fn-pie"><button type="button" class="btn main small" data-fncerrar>✕ Cerrar ficha</button>${c?`<button type="button" class="btn ghost small" id="fxCli">👤 Ficha del cliente</button>`:""}<button type="button" class="btn ghost small" id="fnExcel">📋 Ver como tabla (Excel)</button><button type="button" class="btn danger small" id="fnDel">🗑 Eliminar ficha</button></div>
+    <div class="fn-pie"><button type="button" class="btn main small" data-fncerrar>✕ Cerrar ficha</button><button type="button" class="btn ghost small" id="fnExcel">📋 Ver como tabla (Excel)</button><button type="button" class="btn danger small" id="fnDel">🗑 Eliminar ficha</button></div>
   </div>`;
   const re=()=>{clRender();fxCliRender()};
   $("fnEdit").onclick=()=>prForm(prBuscar(fxKey).p);
   B.querySelectorAll("[data-fncerrar]").forEach(b=>b.onclick=()=>{const id=fxCli;fxAbo=null;fxCli=null;fxKey=null;fxWork=null;fxDirty=false;fxCliRender();const r=id&&document.querySelector(`#clList [data-open="${CSS.escape(id)}"]`);if(r)r.scrollIntoView({behavior:"smooth",block:"center"})});
   $("fnExcel").onclick=()=>{fxModoSet("excel");fxAbo=null;fxRender()};
-  if(c)$("fxCli").onclick=()=>clFicha(c,fxKey);
   $("fnDel").onclick=()=>{const x1=prBuscar(fxKey);if(!x1)return;prClave(`Para BORRAR el préstamo de ${cliBase(x1.p.n)} y sus ${(x1.p.ab||[]).length} abonos escriba su clave.`).then(ok=>{if(!ok)return;
     DB.prest.lista=DB.prest.lista.filter(p=>p!==x1.p);if(DB.prestEnv)delete DB.prestEnv[fxKey];fxKey=null;fxWork=null;fxDirty=false;fxAbo=null;saveDraft();$("fxQ").value="";re();toast("Ficha eliminada")})};
   const ds=$("fnDeshacer");if(ds)ds.onclick=()=>{const x1=prBuscar(fxKey);if(!x1||!fxUlt)return;x1.p.ab=(x1.p.ab||[]).filter(a=>a!==fxUlt.a);fxUlt=null;fxWork=x1.p.ab.map(a=>({...a}));saveDraft();re();toast(`Abono quitado. Vuelve a deber ${money(Math.max(0,prInfo(x1.p).saldo))}.`)};
