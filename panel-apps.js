@@ -8,8 +8,8 @@
   var TZ = "America/Costa_Rica";
   var APPS = {
     "com.dalacell.tienda":      { n: "DALACELL STORE", i: "📱", d: "App principal (administración)" },
-    "com.dalacell.clientes":    { n: "Clientes",       i: "🛍️", d: "Tienda, registro y Mi cuenta" },
-    "com.dalacell.equipo":      { n: "Equipo",         i: "👥", d: "Colaboradores y mensajeros" },
+    "com.dalacell.clientes":    { n: "Tienda en línea", i: "🛍️", d: "App de clientes: tienda, registro y Mi cuenta" },
+    "com.dalacell.equipo":      { n: "Equipo DALACELL", i: "👥", d: "Colaboradores y mensajeros" },
     "com.dalacell.proveedores": { n: "Proveedores",    i: "🤝", d: "Pedidos a proveedores" },
     "web":                      { n: "App web instalada", i: "🌐", d: "Instalada desde el navegador" }
   };

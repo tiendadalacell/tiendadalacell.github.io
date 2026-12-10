@@ -21,7 +21,7 @@ android {
         clientes {
             dimension "app"
             applicationId "com.dalacell.clientes"
-            resValue "string", "app_name", "DALACELL STORE Tienda"
+            resValue "string", "app_name", "Tienda en línea DALACELL"
             resValue "string", "launch_url", "https://tiendadalacell.github.io/index.html"
             resValue "string", "permitidas", "index.html,catalogo.html,pedido.html,acceder.html,cuenta.html,factura.html,aviso-legal.html"
         }
@@ -35,7 +35,7 @@ android {
         equipo {
             dimension "app"
             applicationId "com.dalacell.equipo"
-            resValue "string", "app_name", "DALACELL STORE Equipo"
+            resValue "string", "app_name", "Equipo DALACELL"
             resValue "string", "launch_url", "https://tiendadalacell.github.io/equipo.html"
         }
     }
