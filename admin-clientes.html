@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"150"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"151"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -640,7 +640,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     </div>
    </div></div>
    <div class="wrap tabrow">
-    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="admin.html">📦 Productos</a><a href="admin.html#inventario">🗃️ Inventario</a><a href="#clientes" id="tabCli" aria-current="page">🧾 Facturación</a><a href="#pagos" id="tabPag">💰 Pagos</a><a href="#negocio" id="tabNeg">📈 Negocio</a><a href="#cobros" id="tabCob">📒 Cobros</a><a href="#pedidos" id="tabPed">🛒 Pedidos</a><a href="chat-clientes.html">💬 Clientes</a><a href="#claves" id="tabClv">🔐 Claves</a></nav>
+    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="admin.html">📦 Productos</a><a href="admin.html#inventario">🗃️ Inventario</a><a href="#clientes" id="tabCli" aria-current="page">🧾 Facturación</a><a href="#pagos" id="tabPag">💰 Pagos</a><a href="#negocio" id="tabNeg">📈 Negocio</a><a href="#calc" id="tabCalc" title="Calculadora de precio y margen">🏷️ Calculadora</a><a href="#cobros" id="tabCob">📒 Cobros</a><a href="#pedidos" id="tabPed">🛒 Pedidos</a><a href="chat-clientes.html">💬 Clientes</a><a href="#claves" id="tabClv">🔐 Claves</a></nav>
    </div>
    <div class="wrap actrow">
     <button class="btn act" id="atrBtn">📲 Atrasados</button>
@@ -1598,8 +1598,16 @@ function mgCalc(){const o=$("mgOut");if(!o)return;const c=+$("mgC").value||0,p=+
   if(p){const g=p-c,mg=p?g/p*100:0,cl=mg<MG_MIN?"r":mg<m?"y":"g",tx=g<0?"🔴 Pierde plata con ese precio":mg<MG_MIN?"🔴 Margen muy bajo":mg<m?"🟡 Por debajo de su promedio":"🟢 Buen precio";
     h+=`<p class="mgres ${cl}">Con ${money(p)}: gana <b>${money(g)}</b> · margen <b>${ngPct(mg)}</b> · ${tx}</p>`}
   o.innerHTML=h}
-$("ngRes").addEventListener("input",e=>{if(e.target.closest("#mgCalc"))mgCalc()});
-$("ngRes").addEventListener("change",e=>{if(e.target.closest("#mgCalc"))mgCalc()});
+document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#mgCalc"))mgCalc()});
+document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("#mgCalc"))mgCalc()});
+/* 🏷️ Calculadora en el menú de arriba: se abre en una ventana encima de cualquier sección */
+function mgAbrir(){let d=$("mgBg");if(!d){d=document.createElement("div");d.id="mgBg";d.style.cssText="position:fixed;inset:0;background:#0009;z-index:9999;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px";d.onclick=e=>{if(e.target===d)d.hidden=true};document.body.appendChild(d)}
+  d.innerHTML=`<div class="panel" role="dialog" aria-modal="true" style="max-width:760px;width:100%;margin-top:40px"><div id="mgCalc" class="ngcalc"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1">🏷️ Calculadora de precio y margen</b><button type="button" class="btn ghost" id="mgX">✕</button></div>
+    <div class="ngcf"><label>Artículo / tipo<select id="mgCat">${MG_CAT.map(([n,m],i)=>`<option value="${i}">${n} · usted gana ${m}%</option>`).join("")}</select></label><label>Costo (compra)<input id="mgC" type="number" min="0" inputmode="numeric" placeholder="15000"></label><label>Precio que piensa dar <small class="muted">(opcional)</small><input id="mgP" type="number" min="0" inputmode="numeric" placeholder="—"></label></div>
+    <div id="mgOut" class="mgout"></div></div></div>`;d.hidden=false;$("mgX").onclick=()=>{d.hidden=true};setTimeout(()=>{try{$("mgC").focus()}catch(_){}},50)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("mgBg")&&!$("mgBg").hidden)$("mgBg").hidden=true});
+$("tabCalc").onclick=e=>{e.preventDefault();mgAbrir()};
+if(location.hash==="#calc"){history.replaceState(null,"",location.pathname+location.search);setTimeout(()=>{try{mgAbrir()}catch(_){}},800)}
 
 // Lee PEDIDOS_DIARIOS (hoja Buscados) y saca la ganancia por mes sin préstamos
 async function geLeer(file){await cargarXLSX();const X=window.XLSX,wb=X.read(await file.arrayBuffer(),{type:"array",cellDates:true});
@@ -1720,10 +1728,6 @@ function ngRender(){
   const usaEx=!!gx&&sinCo>0,gVal=usaEx?gx.p-gx.c:tg,
     gSub=usaEx?`${ngPct((gx.p-gx.c)/gx.p*100)} de margen · según Excel PEDIDOS_DIARIOS (${gx.n} ventas)`:tvc?`${ngPct(tg/tvc*100)} de margen · de ${money(tvc)} con costo`:"cargue el Excel PEDIDOS_DIARIOS (arriba) o anote el costo";
   h+=`<div class="panel"><h3>🏪 Tienda (sin préstamos)</h3><div class="pk">${card("Vendido",money(tv),"en el periodo")}${card("Ganancia",money(gVal),gSub,"hi")}${card("Cobrado",money(tcob),"abonos del periodo")}${card("Por cobrar",money(tpor),nCtas+" cuentas con saldo")}</div>${usaEx?`<p class="pnote">📊 La ganancia sale de su Excel <b>PEDIDOS_DIARIOS</b> (columna COMPRA), porque ${sinCo} venta${sinCo===1?"":"s"} de las facturas no tiene${sinCo===1?"":"n"} costo anotado. Para tenerla al día, toque <b>📥 Actualizar Excel</b> cuando lo cambie.</p>`:sinCo?`<p class="pnote">⚠️ ${sinCo} venta${sinCo===1?"":"s"} del periodo no tiene${sinCo===1?"":"n"} costo anotado, así que no se cuenta${sinCo===1?"":"n"} en la ganancia. Anótelo en la columna <b>Costo c/u 🔒</b> de cada factura.</p>`:""}</div>`;
-  // Calculadora de precios y márgenes
-  h+=`<div class="panel" style="margin-top:16px"><div id="mgCalc" class="ngcalc"><b>🏷️ Calculadora de precio y margen</b>
-    <div class="ngcf"><label>Artículo / tipo<select id="mgCat">${MG_CAT.map(([n,m],i)=>`<option value="${i}">${n} · usted gana ${m}%</option>`).join("")}</select></label><label>Costo (compra)<input id="mgC" type="number" min="0" inputmode="numeric" placeholder="15000"></label><label>Precio que piensa dar <small class="muted">(opcional)</small><input id="mgP" type="number" min="0" inputmode="numeric" placeholder="—"></label></div>
-    <div id="mgOut" class="mgout"></div></div></div>`;
   // Comisiones
   const gente=coLista();
   if(gente.length){const rows=gente.map(c=>{const k=ngComis(c.id);let ent=0,ven=0,cob=0;
