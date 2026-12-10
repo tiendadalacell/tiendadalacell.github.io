@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"162"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"163"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -662,7 +662,7 @@ div:has(> input:not(.nlock)) .nbtn{display:none}
 @media (prefers-reduced-motion:reduce){#dlxSplash *{animation-duration:.01s!important;animation-delay:0s!important}}
 </style><div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div><div class="ve"></div><div class="c"><div class="bob"><div class="stp"><div class="ph"><div class="ly" style="transform:translateZ(-5.0px)"></div><div class="ly" style="transform:translateZ(-3.6px)"></div><div class="ly" style="transform:translateZ(-2.2px)"></div><div class="ly" style="transform:translateZ(-0.8px)"></div><div class="ly" style="transform:translateZ(0.6px)"></div><div class="ly" style="transform:translateZ(2.0px)"></div><div class="ly" style="transform:translateZ(3.4px)"></div><div class="ly" style="transform:translateZ(4.8px)"></div><div class="bk"><em></em>D</div><div class="ar l"></div><div class="ar r"></div><div class="pi l"></div><div class="pi r"></div><div class="hp"><div class="hb k"></div><div class="hb"></div><div class="hb m"></div><div class="cu l"><b></b><b></b><b></b></div><div class="cu r"><b></b><b></b><b></b></div></div><div class="fr"><div class="wp"></div><i></i><u><span>9:41</span><span>5G ▮</span></u><div class="nt">👋 ¡Hola!<small>Bienvenido a DALACELL STORE</small></div><div class="fc"><div class="ey a"><i></i></div><div class="ey b"><i></i></div><div class="ck a"></div><div class="ck b"></div><div class="mo"></div></div><div class="lb">DALACELL STORE</div><s></s><div class="lt"></div></div></div></div><div class="sh"></div></div><div class="n">DALACELL STORE</div><div class="t">CELULARES · AUDIO · ESTILO</div><div class="dt"><i></i><i></i><i></i></div></div></div><script>(function(){
 var s=document.getElementById("dlxSplash"),h=s.outerHTML,t0=Date.now(),pri=true;try{pri=!sessionStorage.getItem("dlx-spl");sessionStorage.setItem("dlx-spl","1")}catch(_){}/* la animación completa solo la primera vez; después se quita apenas carga */requestAnimationFrame(function(){s.classList.add("on")});
-function q(){if(!s)return;var w=Math.max(0,(pri?1800:0)-(Date.now()-t0));setTimeout(function(){if(!s)return;s.style.transition="opacity "+(pri?".6s":".2s");s.style.opacity="0";var x=s;s=null;setTimeout(function(){x.remove()},pri?620:220)},w)}
+function q(){if(!s)return;var w=Math.max(0,(pri?700:0)-(Date.now()-t0));setTimeout(function(){if(!s)return;s.style.transition="opacity "+(pri?".35s":".2s");s.style.opacity="0";var x=s;s=null;setTimeout(function(){x.remove()},pri?620:220)},w)}
 if(document.readyState==="complete")q();else addEventListener("load",q);setTimeout(q,7000);
 function ver(){if(document.getElementById("dlxSplash"))return;var d=document.createElement("div");d.innerHTML=h;var n=d.firstChild;n.classList.remove("on");n.style.opacity="0";document.body.appendChild(n);requestAnimationFrame(function(){n.style.opacity="1";n.classList.add("on")});setTimeout(function(){n.remove()},9000)}
 window.__dlxVer=ver;
@@ -676,6 +676,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     <p>Escribe tu contraseña de administrador (la misma de productos).</p>
     <div><label for="gPass">Contraseña</label><input id="gPass" type="password" autocomplete="current-password"></div>
     <label class="check" style="text-transform:none;letter-spacing:0;font-weight:500;display:flex;gap:8px;align-items:center"><input type="checkbox" id="gShow" style="width:auto"> Mostrar contraseña</label>
+    <label class="check" style="text-transform:none;letter-spacing:0;font-weight:500;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="gRec" style="width:auto;margin-top:3px"><span>Mantener la sesión abierta en este aparato<small style="display:block;color:var(--muted)">Así no le pide la contraseña cada vez que abre o actualiza. Solo en su celular o compu personal; con ⏻ Salir se cierra.</small></span></label>
     <p class="err" id="gErr" hidden></p>
     <button class="btn main" id="gBtn">Entrar</button>
   </form>
@@ -1047,12 +1048,13 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   <button type="button" class="btn ghost small" id="rescB">🆘 Crear mi código de rescate (por si olvido la contraseña)</button>
 </form></div>
 
-<script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script>')</script>
+<script>/* Los productos se cargan aparte (no detienen la apertura); los clientes sí se necesitan para abrir */document.write('<script src="clientes.js?v='+Date.now()+'"><\/script>');
+addEventListener("load",function(){setTimeout(function(){var x=document.createElement("script");x.src="tienda-productos.js?v="+Date.now();document.head.appendChild(x)},400)});</script>
 <script>document.write('<script src="tienda-borrador.js?v='+Date.now()+'" async><\/script>')</script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const T=window.TIENDA||{}, PUB=window.CLIENTES||null;
+const T=new Proxy({},{get:(o,k)=>(window.TIENDA||{})[k]}), PUB=window.CLIENTES||null;
 const MON=T.moneda||"₡", WA=T.whatsapp||"50670477013";
 const SITE="https://tiendadalacell.github.io", REPO="https://github.com/tiendadalacell/tiendadalacell.github.io";
 const ITER=120000, ENC=new TextEncoder(), DEC=new TextDecoder();
@@ -3487,13 +3489,15 @@ async function start(raw){
   if(draft&&(!PUB||draft.t>pubT)){DB=await aesDec(MK,draft.d);dirty=!draft.pub;pending=!!draft.pub}
   else if(PUB&&PUB.maestro){DB=await aesDec(MK,PUB.maestro.d);dirty=false;try{gLastDB=JSON.stringify(DB)}catch(_){}}
   else DB={sal:b64(rnd(16)),clientes:[]};
-  try{if(PUB&&PUB.maestro&&PUB.maestro.sal===MSAL)gBase=JSON.stringify(await aesDec(MK,PUB.maestro.d))}catch(_){}
+  /* Lo publicado: si DB salió de ahí mismo no se descifra dos veces (abre más rápido) */
+  try{if(PUB&&PUB.maestro&&PUB.maestro.sal===MSAL)gBase=(gLastDB&&!dirty&&!pending)?gLastDB:JSON.stringify(await aesDec(MK,PUB.maestro.d))}catch(_){}
   setStatus();if(pending){setStatus("Falta pegar el archivo en GitHub");$("status").classList.add("dirty")}
   try{gSnap=JSON.stringify(DB)}catch(_){}
   document.body.classList.remove("locked");renderList();renderEditor();showPend();vista();prAlertas();try{ghLbl();setStatus()}catch(_){}
   // Prepara las llaves de las cuentas en segundo plano para que 💾 Guardar sea rápido
-  setTimeout(async()=>{try{const vistos=new Set();for(const c of DB.clientes){const k=norm(c.code);if(vistos.has(k))continue;vistos.add(k);await clientKey(c.code,DB.sal);if(vistos.size%10===0)await new Promise(r=>setTimeout(r,30))}}catch(_){}},2500);
+  setTimeout(async()=>{try{const vistos=new Set();for(const c of DB.clientes){const k=norm(c.code);if(vistos.has(k))continue;vistos.add(k);await clientKey(c.code,DB.sal);await new Promise(r=>setTimeout(r,vistos.size%5===0?120:15))}}catch(_){}},6000);
 }
+try{$("gRec").checked=!!localStorage.getItem("dalacell-recordar")}catch(_){}
 $("gShow").onchange=e=>{$("gPass").type=e.target.checked?"text":"password"};
 $("gForm").onsubmit=async e=>{
   e.preventDefault();const er=m=>{$("gErr").textContent=m;$("gErr").hidden=false};$("gErr").hidden=true;
@@ -3507,6 +3511,7 @@ $("gForm").onsubmit=async e=>{
     const raw=await masterKeyRaw(p,MSAL);
     await start(raw);
     sset(sessionStorage,SKEY,JSON.stringify({s:MSAL,k:b64(raw)}));sset(sessionStorage,"dalacell-admin-abierto",await hashPw(p));$("gPass").value="";
+    try{if($("gRec").checked)localStorage.setItem("dalacell-recordar",JSON.stringify({h:hp,s:MSAL,k:b64(raw)}))}catch(_){}
   }catch(err){er("La contraseña es correcta, pero los clientes se guardaron con una contraseña anterior. Escribe la contraseña vieja.");}
   finally{$("gBtn").disabled=false;$("gBtn").textContent="Entrar"}
 };
