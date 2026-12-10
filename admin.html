@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"94"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"95"};</script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -278,6 +278,7 @@ body:not(.locked) .gate{display:none}
 .tcbar{grid-column:1/-1;height:8px;background:var(--chip);border-radius:99px;overflow:hidden}.tcbar i{display:block;height:100%;background:#16a34a;border-radius:99px}
 .tci .ta{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}.tci .ta button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:4px 9px;font:600 .78rem var(--body);cursor:pointer}
 .tccat{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;color:var(--muted);margin:0}.tccat select{padding:3px 6px;border:1px solid var(--line);border-radius:8px;font-size:.78rem}.tcrow td{background:#F0FDF4}
+.ptc{border:1px solid #BBF7D0;background:#F0FDF4;border-radius:12px;padding:10px;margin:8px 0}.ptc>b{display:block;font-size:.85rem;color:#166534;margin-bottom:6px}.ptci{display:flex!important;align-items:center;gap:8px;text-transform:none!important;font-size:.88rem!important;color:var(--ink)!important;margin:4px 0!important;font-weight:600!important}.ptci input{width:18px!important;height:18px}.ptci span{flex:1}.ptci small{color:var(--muted);font-weight:500}.ptct{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.85rem;margin-top:6px}
 .gcard .gtc{font-size:.8rem;background:rgba(255,255,255,.16);border-radius:8px;padding:4px 8px;position:relative;z-index:1}
 .gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
 .gcard{position:relative;border-radius:18px;padding:18px 18px 14px;color:#fff;min-height:180px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 24px -12px rgba(15,23,42,.5);overflow:hidden}
@@ -659,6 +660,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
       <form class="panel gform" id="gPF" autocomplete="off">
         <h3>💳 Pagar tarjeta</h3>
         <label>Tarjeta</label><select id="gPT"></select>
+        <div id="gPTC"></div>
         <div class="g2"><div><label>Fecha</label><input id="gPFe" type="date" required></div><div><label>Monto ₡</label><input id="gPM" type="number" min="0" step="1" inputmode="numeric" required placeholder="0"></div></div>
         <label>¿Con qué pagó?</label><div class="gfp" id="gPFp"></div>
         <button class="btn main" style="width:100%;margin-top:10px">✅ Registrar pago</button>
@@ -1385,7 +1387,7 @@ async function gRender(){
   $("gCats").innerHTML=GCATS.map(([i,n])=>`<button type="button" data-gcat="${esc(n)}" aria-pressed="${n===gCat}">${i} ${esc(n)}</button>`).join("");
   const fps=(sel,attr)=>[["Efectivo","💵 Efectivo"],["SINPE","📱 SINPE"],...GS.T.map(t=>["T:"+t.id,"💳 "+t.n])].filter(x=>attr!=="gpfp"||!x[0].startsWith("T:")).map(([v,l])=>`<button type="button" data-${attr}="${esc(v)}" aria-pressed="${v===sel}">${esc(l)}</button>`).join("");
   $("gFp").innerHTML=fps(gFpSel,"gfp");$("gPFp").innerHTML=fps(gPFpSel,"gpfp");
-  $("gPT").innerHTML=GS.T.map(t=>`<option value="${t.id}">${esc(t.n)} · debe ${money(Math.max(0,gSaldoT(t)))}</option>`).join("");
+  {const sel=$("gPT").value;$("gPT").innerHTML=GS.T.map(t=>`<option value="${t.id}" ${t.id===sel?"selected":""}>${esc(t.n)} · debe ${money(Math.max(0,gSaldoT(t)))}</option>`).join("");gPTC()}
   // tarjetas
   $("gCards").innerHTML=GS.T.map(t=>{const s=gSaldoT(t),f=gProxPago(t),d=aDiasEntre(aHoy(),f),mes=gGs().filter(g=>g.fp==="T:"+t.id&&gEnRango(g.f)).reduce((a,g)=>a+(+g.m||0),0);
     const tc=GS.G.filter(g=>g.fp==="T:"+t.id).reduce((a,g)=>a+(+g.m||0),0),tz=tcTotT(t),tp=GS.P.filter(x=>x.t===t.id).reduce((a,x)=>a+(+x.m||0),0);
@@ -1437,7 +1439,7 @@ function gTabla(){const q=aNorm($("gQ").value),fil=$("gFil").value;
   if(q)T=T.filter(x=>aNorm([x.d,x.cat,x.fp,(gTar(String(x.fp).slice(2))||{}).n].join(" ")).includes(q));
   const L=T.filter(x=>gEnRango(x.f)),fuera=T.length-L.length;L.sort((a,b)=>String(b.f).localeCompare(String(a.f)));
   const fps=(cur,conT)=>[["Efectivo","💵 Efectivo"],["SINPE","📱 SINPE"],...(conT?GS.T.map(t=>["T:"+t.id,"💳 "+t.n]):[])].map(([v,l])=>`<option value="${esc(v)}" ${v===cur?"selected":""}>${esc(l)}</option>`).join("");
-  $("gTbl").innerHTML=`<thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Pagó con</th><th class="n">Monto</th><th class="xdc">Eliminar</th></tr></thead><tbody>${L.map(x=>{const id=x.k+":"+x.id;if(x.tc)return`<tr class="tcrow"><td>${fechaC(x.f)}</td><td>🟢 ${esc(x.cat)}</td><td>${esc(x.d)}</td><td>💳 ${esc((gTar(String(x.fp).slice(2))||{}).n||"")}</td><td class="n"><b>${money(x.m)}</b></td><td class="xdc" title="Se cambia en 🟢 Tasa cero">🔒</td></tr>`;return`<tr${x.k==="p"?' class="web"':""}>
+  $("gTbl").innerHTML=`<thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Pagó con</th><th class="n">Monto</th><th class="xdc">Eliminar</th></tr></thead><tbody>${L.map(x=>{const id=x.k+":"+x.id;if(x.k==="g"&&x.tc===1)return`<tr class="tcrow"><td>${fechaC(x.f)}</td><td>🟢 ${esc(x.cat)}</td><td>${esc(x.d)}</td><td>💳 ${esc((gTar(String(x.fp).slice(2))||{}).n||"")}</td><td class="n"><b>${money(x.m)}</b></td><td class="xdc" title="Se cambia en 🟢 Tasa cero">🔒</td></tr>`;return`<tr${x.k==="p"?' class="web"':""}>
     <td><input class="xc" type="date" data-ge="${id}" data-gk="f" value="${esc(x.f)}"></td>
     <td>${x.k==="p"?`<select class="xc" data-ge="${id}" data-gk="t">${GS.T.map(t=>`<option value="${t.id}" ${t.id===x.t?"selected":""}>💳 Pago ${esc(t.n)}</option>`).join("")}</select>`:`<select class="xc" data-ge="${id}" data-gk="cat">${GCATS.map(([i,n])=>`<option value="${esc(n)}" ${n===x.cat?"selected":""}>${i} ${esc(n)}</option>`).join("")}</select>`}</td>
     <td>${x.k==="p"?"":`<input class="xc" data-ge="${id}" data-gk="d" value="${esc(x.d||"")}" placeholder="—">`}</td>
@@ -1453,9 +1455,11 @@ const tcCuota=x=>Math.round((+x.m||0)/Math.max(1,+x.n||1));
 /* Cada cuota se cobra a la tarjeta en su día de corte: la primera en el primer corte desde la compra */
 function tcFechas(x){const t=gTar(x.t),c=Math.max(1,Math.min(28,+(t&&t.corte)||28)),n=Math.max(1,+x.n||1),f=x.f||aHoy(),p=v=>String(v).padStart(2,"0");
   let y=+f.slice(0,4),m=+f.slice(5,7);if(+f.slice(8,10)>c){m++;if(m>12){m=1;y++}}const L=[];for(let i=0;i<n;i++){let mm=m+i,yy=y+Math.floor((mm-1)/12);mm=(mm-1)%12+1;L.push(`${yy}-${p(mm)}-${p(c)}`)}return L}
-function tcCobradas(x){const F=tcFechas(x),h=aHoy();return x.pag!=null?Math.min(F.length,Math.max(0,+x.pag||0)):F.filter(d=>d<=h).length}
-function tcInfo(x){const n=Math.max(1,+x.n||1),q=tcCuota(x),F=tcFechas(x),pag=tcCobradas(x),m=+x.m||0,cob=pag>=n?m:q*pag,falta=Math.max(0,m-cob);
-  return{n,q,pag,falta,fin:F[n-1].slice(0,7),prox:F[pag]||"",listo:pag>=n}}
+function tcCobradas(x){const h=aHoy();return tcFechas(x).filter(d=>d<=h).length}
+/* Cuotas PAGADAS: se suman cuando usted registra un pago de la tarjeta con esa cuota marcada (o las corrige a mano) */
+const tcPagadas=x=>{if(x.pag!=null&&x.pg==null){x.pg=+x.pag||0;delete x.pag}return Math.max(0,Math.min(Math.max(1,+x.n||1),+x.pg||0))};
+function tcInfo(x){const n=Math.max(1,+x.n||1),q=tcCuota(x),F=tcFechas(x),pag=tcPagadas(x),cob=tcCobradas(x),m=+x.m||0,falta=Math.max(0,m-(pag>=n?m:q*pag));
+  return{n,q,pag,cob,falta,fin:F[n-1].slice(0,7),prox:F[cob]||"",listo:pag>=n}}
 /* Las cuotas ya cortadas entran como gastos con la tarjeta: suben lo que debe y salen en Movimientos */
 function tcCargos(){const out=[];tcLista().forEach(x=>{const t=gTar(x.t);if(!t)return;const F=tcFechas(x),n=F.length,q=tcCuota(x),k=tcCobradas(x),m=+x.m||0;
   for(let i=0;i<k;i++)out.push({id:"tc"+x.id+"_"+i,tc:1,f:F[i],m:i===n-1?m-q*(n-1):q,cat:x.cat||"Otros",d:`Cuota ${i+1} de ${n} · ${x.d||"tasa cero"} (tasa cero)`,fp:"T:"+x.t})});return out}
@@ -1470,7 +1474,7 @@ function tcRender(){if(!$("tcL"))return;const sel=$("tcT").value;$("tcT").innerH
   const qm=act.reduce((a,x)=>a+tcInfo(x).q,0),fal=act.reduce((a,x)=>a+tcInfo(x).falta,0);
   $("tcL").innerHTML=L.length?`<div class="tcres"><div><span>Cuota al mes</span><b>${money(qm)}</b></div><div><span>Falta por pagar</span><b>${money(fal)}</b></div><div><span>Compras activas</span><b>${act.length}</b></div></div><div class="tcl">${L.map(x=>{const i=tcInfo(x),t=gTar(x.t);
     return`<div class="tci${i.listo?" fin":""}"><div><div class="t1">${esc(x.d||"Compra")}</div><div class="t2">💳 ${esc(t?t.n:"Tarjeta quitada")} · ${fechaC(x.f)} · ${money(x.m)} a ${i.n} meses</div></div>
-      <div class="tr"><b>${i.listo?"✅ Pagada":money(i.q)+"/mes"}</b><span class="t2">${i.listo?"terminó "+tcMesTxt(i.fin):`${i.pag} de ${i.n} cuotas cobradas · próximo corte ${fechaC(i.prox)} · faltan ${money(i.falta)} · termina ${tcMesTxt(i.fin)}`}</span></div>
+      <div class="tr"><b>${i.listo?"✅ Pagada":money(i.q)+"/mes"}</b><span class="t2">${i.listo?"terminó "+tcMesTxt(i.fin):`${i.pag} de ${i.n} cuotas pagadas${i.prox?` · próximo corte ${fechaC(i.prox)}`:""} · faltan ${money(i.falta)} · termina ${tcMesTxt(i.fin)}`}</span></div>
       <div class="tcbar"><i style="width:${Math.round(i.pag/i.n*100)}%"></i></div>
       <div class="ta"><button type="button" data-tcpag="${x.id}" title="Si pagó más o menos cuotas de las que cuenta el programa">✏️ Cuotas pagadas (${i.pag})</button><label class="tccat">Tipo de gasto <select data-tccat="${x.id}">${GCATS.map(([ic,nn])=>`<option value="${esc(nn)}" ${(x.cat||"Otros")===nn?"selected":""}>${ic} ${esc(nn)}</option>`).join("")}</select></label><button type="button" data-tced="${x.id}">✏️ Editar</button><button type="button" data-tcdel="${x.id}">🗑 Eliminar</button></div></div>`}).join("")}</div>`:'<p class="anota" style="margin:12px 0 0">Todavía no hay compras a tasa cero.</p>'}
 $("tcF").onsubmit=e=>{e.preventDefault();const m=Math.round(+$("tcM").value||0),d=$("tcD").value.trim();if(m<=0)return toast("Escriba el monto");if(!d)return toast("Escriba el detalle");if(!$("tcT").value)return toast("Primero agregue una tarjeta");
@@ -1481,14 +1485,24 @@ $("tcBox").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   if(b.dataset.tcpl){tcPl=b.dataset.tcpl==="otro"?(TC_PL.includes(tcPl)?15:tcPl):+b.dataset.tcpl;tcPlazos();tcQ();if(b.dataset.tcpl==="otro")setTimeout(()=>{try{$("tcOtro").focus();$("tcOtro").select()}catch(_){}},30);return}
   const id=b.dataset.tcpag||b.dataset.tced||b.dataset.tcdel;if(!id)return;const x=tcLista().find(z=>z.id===id);if(!x)return;
   if(b.dataset.tcdel){if(!confirm(`¿Eliminar la compra a tasa cero "${x.d}" de ${money(x.m)}?`))return;GS.TC=tcLista().filter(z=>z!==x);gGuardar();gRender();toast("🗑 Eliminada");return}
-  if(b.dataset.tcpag){const i=tcInfo(x),v=prompt(`¿Cuántas cuotas lleva pagadas de ${i.n}? (deje vacío para que el programa las cuente por los meses)`,x.pag!=null?x.pag:i.pag);if(v===null)return;if(v.trim()==="")delete x.pag;else x.pag=Math.max(0,Math.min(i.n,parseInt(v)||0));gGuardar();gRender();return}
+  if(b.dataset.tcpag){const i=tcInfo(x),v=prompt(`¿Cuántas cuotas lleva pagadas de ${i.n}?`,i.pag);if(v===null||v.trim()==="")return;x.pg=Math.max(0,Math.min(i.n,parseInt(v)||0));gGuardar();gRender();return}
   if(b.dataset.tced){const d=prompt("Detalle:",x.d||"");if(d===null)return;const m=prompt("Monto total ₡:",x.m);if(m===null)return;const n=prompt("Plazo en meses (3, 6, 9, 12…):",x.n);if(n===null)return;const f=prompt("Fecha de compra (AAAA-MM-DD):",x.f);if(f===null)return;
     x.d=d.trim()||x.d;x.m=Math.max(0,Math.round(+m||0))||x.m;x.n=Math.max(1,parseInt(n)||x.n);if(/^\d{4}-\d{2}-\d{2}$/.test(f.trim()))x.f=f.trim();gGuardar();gRender();toast("✅ Cambios guardados")}});
 $("gF").onsubmit=e=>{e.preventDefault();const m=+$("gM").value||0;if(m<=0)return toast("Escriba el monto");
   GS.G.push({id:gId(),f:$("gFe").value||aHoy(),m,cat:gCat,d:$("gDe").value.trim(),fp:gFpSel});gGuardar();$("gM").value="";$("gDe").value="";
   toast(`✅ Gasto guardado: ${gCat} ${money(m)}${gFpSel.startsWith("T:")?" (se sumó a la tarjeta)":""}`);gRender();$("gM").focus()};
+/* 🟢 Al pagar la tarjeta: marque las cuotas de tasa cero que incluye el pago y se rebajan */
+function gPTC(){const b=$("gPTC");if(!b)return;const t=$("gPT").value,L=(GS.TC||[]).filter(x=>x.t===t&&!tcInfo(x).listo);
+  if(!L.length){b.innerHTML="";return}
+  b.innerHTML=`<div class="ptc"><b>🟢 Cuotas de tasa cero que incluye este pago</b>${L.map(x=>{const i=tcInfo(x);return`<label class="ptci"><input type="checkbox" data-ptc="${x.id}" checked><span>${esc(x.d||"Compra")} <small>cuota ${i.pag+1} de ${i.n}</small></span><b>${money(i.q)}</b></label>`}).join("")}<div class="ptct">Cuotas marcadas: <b id="gPTCs"></b> <button type="button" class="btn act small" id="gPTCm">Sumar al monto</button></div></div>`;gPTCsum()}
+function gPTCsum(){const e=$("gPTCs");if(!e)return;let s=0;$("gPTC").querySelectorAll("[data-ptc]:checked").forEach(c=>{const x=(GS.TC||[]).find(z=>z.id===c.dataset.ptc);if(x)s+=tcInfo(x).q});e.textContent=money(s);return s}
+$("gPT").addEventListener("change",gPTC);
+$("gPTC").addEventListener("change",gPTCsum);
+$("gPTC").addEventListener("click",e=>{if(e.target.id!=="gPTCm")return;e.preventDefault();$("gPM").value=(+$("gPM").value||0)+gPTCsum()});
 $("gPF").onsubmit=e=>{e.preventDefault();const m=+$("gPM").value||0;if(m<=0)return toast("Escriba el monto");const t=$("gPT").value;
-  GS.P.push({id:gId(),f:$("gPFe").value||aHoy(),m,t,fp:gPFpSel});gGuardar();$("gPM").value="";toast(`✅ Pago de ${(gTar(t)||{}).n} registrado: ${money(m)}`);gRender()};
+  const tc=[...$("gPTC").querySelectorAll("[data-ptc]:checked")].map(c=>c.dataset.ptc);
+  tc.forEach(id=>{const x=(GS.TC||[]).find(z=>z.id===id);if(x)x.pg=Math.min(Math.max(1,+x.n||1),tcPagadas(x)+1)});
+  GS.P.push({id:gId(),f:$("gPFe").value||aHoy(),m,t,fp:gPFpSel,...(tc.length?{tc}:{})});gGuardar();$("gPM").value="";toast(`✅ Pago de ${(gTar(t)||{}).n} registrado: ${money(m)}${tc.length?` · se rebajó ${tc.length} cuota${tc.length===1?"":"s"} de tasa cero`:""}`);gRender()};
 $("gas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.gcat){gCat=b.dataset.gcat;$("gCats").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));return}
   if(b.dataset.gfp){gFpSel=b.dataset.gfp;$("gFp").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));return}
@@ -1500,6 +1514,7 @@ $("gas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   if(b.dataset.tdel){const t=gTar(b.dataset.tdel);if(!t)return;if(!confirm(`¿Quitar la tarjeta ${t.n}? Sus gastos quedan guardados.`))return;GS.T=GS.T.filter(x=>x!==t);gGuardar();gRender();return}
   if(b.dataset.gdel){const[k,id]=b.dataset.gdel.split(":");const x=(k==="g"?GS.G:GS.P).find(z=>z.id===id);if(!x)return;
     if(!confirm(`¿Eliminar ${k==="g"?(x.cat+(x.d?" · "+x.d:"")):"el pago de tarjeta"} de ${money(x.m)} (${fechaC(x.f)})?`))return;
+    if(k==="p"&&x.tc)x.tc.forEach(i=>{const z=(GS.TC||[]).find(q=>q.id===i);if(z)z.pg=Math.max(0,tcPagadas(z)-1)});
     if(k==="g")GS.G=GS.G.filter(z=>z.id!==id);else GS.P=GS.P.filter(z=>z.id!==id);gGuardar();gRender();toast("🗑 Eliminado");return}
   if(b.id==="gXls"){(async()=>{await cargarXLSX();const wb=XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Fecha","Tipo","Detalle","Pagó con","Monto"]].concat(gGs().map(g=>[g.f,g.cat,g.d,g.fp.startsWith("T:")?(gTar(g.fp.slice(2))||{}).n:g.fp,g.m])).concat(GS.P.map(p=>[p.f,"Pago de tarjeta",(gTar(p.t)||{}).n,p.fp,p.m]))),"Gastos");
