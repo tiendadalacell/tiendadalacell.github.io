@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"86"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"87"};</script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1089,7 +1089,10 @@ function aQuitarRep(){if(!AV)return 0;const vis=new Map(),n0=AV.L.length;const k
   const L=[];AV.L.forEach(v=>{const k=key(v);const i=vis.get(k);if(i===undefined){vis.set(k,L.length);L.push(v)}else{const o=L[i];if((v.web||v.ed)&&!(o.web||o.ed))L[i]=v;["tel","pv","fac","rev","gar","lim"].forEach(c=>{if(!L[i][c]&&v[c])L[i][c]=v[c]})}});
   AV.L=L;if(L.length!==n0)xGuardar();return n0-L.length}
 function xCelda(v,col){const[k,,t,o]=col,val=v?v[k]:"";const id=v?v.id:"nuevo";
-  if(t==="calc"){if(k==="dd")return`<td class="n xdd" data-xc="dd">${v?aDdTxt(aDias(v)):""}</td>`;if(k==="fl")return`<td data-xc="fl">${v?aFlTxt(aDias(v)):""}</td>`;if(k==="g")return`<td class="n xg" data-xc="${k}" style="color:${(+val||0)<0?"#C2361F":"#1E7F4E"}">${v?money(val):""}</td>`;
+  if(t==="calc"){if(k==="dd")return`<td class="n xdd" data-xc="dd">${v?aDdTxt(aDias(v)):""}</td>`;if(k==="fl")return`<td data-xc="fl">${v?aFlTxt(aDias(v)):""}</td>`;if(k==="g"){/* Ganancia negativa: el dueño escribe el monto de la ganancia. Si borra la casilla vuelve a la fórmula */
+      const fo=v?(+v.p||0)-(+v.c||0):0,man=v&&v.gman!=null&&v.gman!=="";
+      if(v&&(fo<0||man))return`<td class="n xg" data-xc="${k}"><input class="xc n" data-x="${v.id}" data-k="gman" type="number" step="1" inputmode="numeric" value="${man?esc(v.gman):""}" placeholder="${esc(money(fo))}" title="Escriba la ganancia. Si borra la casilla vuelve a Precio − Compra (${esc(money(fo))})" style="color:${(+val||0)<0?"#C2361F":"#1E7F4E"};font-weight:800"></td>`;
+      return`<td class="n xg" data-xc="${k}" style="color:${(+val||0)<0?"#C2361F":"#1E7F4E"}">${v?money(val):""}</td>`}
     if(k==="al2")return`<td data-xc="${k}">${val?`<span class="ist ${/VENC/i.test(val)?"ago":/MITAD/i.test(val)?"bajo":"ok"}">${esc(val)}</span>`:""}</td>`;
     return`<td data-xc="${k}">${val?fechaC(val)+(k==="gh"?(val>=aHoy()?" ✅":" ⛔"):""):""}</td>`}
   if(t==="sel"){const cur=String(val||"").toUpperCase().trim();return`<td><select class="xc" data-x="${id}" data-k="${k}">${o.map(x=>`<option ${x===cur?"selected":""} value="${x}">${x||(k==="lim"?"Contado":"Sin garantía")}</option>`).join("")}${cur&&!o.includes(cur)?`<option selected>${esc(cur)}</option>`:""}</select></td>`}
@@ -1104,7 +1107,7 @@ const aSumar=(f,t)=>{if(!f||!t)return"";const m=/(\d+)\s*(D[IÍ]A|SEMANA|MES|AÑ
   if(/D/.test(u[0]))d.setDate(d.getDate()+n);else if(/SEMANA/.test(u))d.setDate(d.getDate()+7*n);else if(/MES/.test(u))d.setMonth(d.getMonth()+n);else d.setFullYear(d.getFullYear()+n);return d.toISOString().slice(0,10)};
 const aHoy=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const aAlerta=(f,ft,saldo)=>{if(!ft)return saldo>0?"SIN FECHA":"";if(!(saldo>0)&&saldo!==undefined&&saldo!==null&&saldo!=="")return"PAGADO";const h=aHoy();if(h>ft)return"VENCIDO";if(f&&(Date.parse(h)-Date.parse(f))>=(Date.parse(ft)-Date.parse(f))/2)return"MITAD DEL TIEMPO";return"A TIEMPO"};
-const aCalc=v=>{/* deja las ventas como estaban antes de los cambios de ganancia negativa */if(v.p0!=null){v.p=+v.p0||0;if(v.lim&&v.s)v.s=v.p;delete v.p0}if(v.gm!=null)delete v.gm;v.g=(+v.p||0)-(+v.c||0);if(v.lim&&v.f&&!v.ft)v.ft=aSumar(v.f,v.lim);v.gh=v.gar?aSumar(v.f,v.gar):"";v.al2=v.ft?aAlerta(v.f,v.ft,v.s):(v.al||"");return v};
+const aCalc=v=>{/* deja las ventas como estaban antes de los cambios de ganancia negativa */if(v.p0!=null){v.p=+v.p0||0;if(v.lim&&v.s)v.s=v.p;delete v.p0}if(v.gm!=null)delete v.gm;v.g=(v.gman!=null&&v.gman!=="")?(+v.gman||0):(+v.p||0)-(+v.c||0);if(v.lim&&v.f&&!v.ft)v.ft=aSumar(v.f,v.lim);v.gh=v.gar?aSumar(v.f,v.gar):"";v.al2=v.ft?aAlerta(v.f,v.ft,v.s):(v.al||"");return v};
 function vCalc(){const c=+$("vC").value||0,p=+$("vP").value||0,g=p-c;$("vG").textContent=money(g);$("vG").style.color=g<0?"#C2361F":"#1E7F4E";$("vM").textContent=p?Math.round(g/p*100)+"% de margen":"";
   const f=$("vF").value,ft=aSumar(f,$("vLim").value);$("vFt").textContent=ft?fechaC(ft):"—";$("vAl").textContent=ft?aAlerta(f,ft,+$("vS").value||0):"";
   const gh=aSumar(f,$("vGar").value);$("vGh").textContent=gh?fechaC(gh):"—";$("vGe").textContent=gh?(gh>=aHoy()?"✅ Vigente":"⛔ Vencida"):""}
@@ -1286,7 +1289,9 @@ $("art").addEventListener("change",e=>{const t=e.target;
       if(xNuevo.cl&&xNuevo.a){const v=Object.assign({id:"w"+Date.now().toString(36),web:1,f:aHoy(),cl:"",tel:"",a:"",pv:"",fac:"",rev:"",c:0,p:0,s:0,lim:"",gar:"",ft:""},xNuevo);if(!v.rev){const o=AV.L.find(x=>x.rev&&aNorm(x.cl)===aNorm(v.cl));if(o)v.rev=o.rev}v.ft=aSumar(v.f,v.lim);aCalc(v);AV.L.unshift(v);xNuevo={};xGuardar();
         const sig=k;aRender();toast("➕ Venta agregada: "+v.a);const f=$("aTbl").querySelector(`tr[data-row="${v.id}"] [data-k="${sig==="a"?"c":"a"}"]`);if(f)f.focus()}
       return}
-    const v=AV.L.find(x=>x.id===t.dataset.x);if(!v)return;const pvAnt=v.pv;v[k]=val;
+    const v=AV.L.find(x=>x.id===t.dataset.x);if(!v)return;
+    if(k==="gman"){const tx=t.value.trim();if(tx==="")delete v.gman;else v.gman=Math.round(+tx||0);if(!v.web)v.ed=1;aCalc(v);xGuardar();aRender();return}
+    const pvAnt=v.pv;v[k]=val;
     if(k==="lim"){v.ft="";v.s=val?(+v.p||0):0}if(k==="p"&&v.lim&&v.s)v.s=+v.p||0;
     if(k==="pv"){const p=pvDe(val),pa=pvDe(pvAnt||"");if(p&&(p.tel||p.web)&&(!v.tel||(pa&&(v.tel===pa.tel||v.tel===pa.web)))){v.tel=p.tel||p.web;const i=t.closest("tr").querySelector('[data-k="tel"]');if(i)i.value=v.tel}}if(k==="f"||k==="lim")v.ft=aSumar(v.f,v.lim);if(!v.web)v.ed=1;xRecalc(t.closest("tr"),v);xGuardar();
     if(k==="pv"&&val&&!pvDe(val)){PV.push({n:val,tel:"",web:""});pvGuardar();vListas();toast("🏪 Proveedor nuevo guardado: "+val+" · póngale el número en 🏪 Proveedores")}
