@@ -1,10 +1,10 @@
 {
- "v": "2026-12-10T14:38:48.465Z",
- "notas": "Nuevo: 📣 Avisar clientes (tienda, chat y WhatsApp).",
+ "v": "2026-12-10T14:49:44.531Z",
+ "notas": "La Calculadora de precio y margen ahora está en el menú de arriba.",
  "paginas": {
   "acceder.html": "48",
-  "admin-clientes.html": "150",
-  "admin.html": "74",
+  "admin-clientes.html": "151",
+  "admin.html": "75",
   "app.html": "52",
   "aprobar.html": "20",
   "catalogo.html": "57",
