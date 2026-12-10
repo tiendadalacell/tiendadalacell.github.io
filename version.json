@@ -1,23 +1,23 @@
 {
- "v": "2026-12-10T17:11:16.318Z",
- "notas": "Préstamos más sencillo: un cliente por fila, filtros arriba y ✏️ Editar todo.",
- "paginas": {
-  "acceder.html": "49",
-  "admin-clientes.html": "162",
-  "admin.html": "76",
-  "app.html": "53",
-  "aprobar.html": "21",
-  "catalogo.html": "61",
-  "colaborador.html": "41",
-  "cuenta.html": "31",
-  "entrar.html": "41",
-  "index.html": "58",
-  "panel.html": "71",
-  "pedido.html": "36",
-  "equipo.html": "22",
-  "factura.html": "19",
-  "chat-clientes.html": "2",
-  "subadmin.html": "2",
-  "proveedores-app.html": "1"
- }
+  "v": "2026-12-10T18:22:28.000Z",
+  "notas": "Ficha de crédito nueva, clientes de cada cliente en su fila, buscador arreglado y avisos con Ver todos / Ocultar.",
+  "paginas": {
+    "acceder.html": "49",
+    "admin-clientes.html": "162",
+    "admin.html": "76",
+    "app.html": "53",
+    "aprobar.html": "21",
+    "catalogo.html": "61",
+    "colaborador.html": "41",
+    "cuenta.html": "31",
+    "entrar.html": "41",
+    "index.html": "58",
+    "panel.html": "71",
+    "pedido.html": "36",
+    "equipo.html": "22",
+    "factura.html": "19",
+    "chat-clientes.html": "2",
+    "subadmin.html": "2",
+    "proveedores-app.html": "1"
+  }
 }
