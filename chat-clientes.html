@@ -49,7 +49,7 @@ form.rs textarea:focus{border-color:#c084fc}
 <style>.modo-sub .top a[href^="admin-clientes"],.modo-sub #bArch,.modo-sub #bWordT,.modo-sub [data-pp],.modo-sub [data-men],.modo-sub .sol,.modo-sub #bpv,.modo-sub #bo,.modo-sub #bw{display:none!important}</style>
 </head>
 <body>
-<div class="top"><button type="button" class="btn topAtras" id="topAtras" title="Regresar">⬅ Atrás</button><h1>💬 Chat de clientes<small id="est">Conectando…</small></h1><a class="btn" href="admin-clientes.html#informe" title="Pedidos de los mensajeros (pide la clave del dueño)">🛵 Informe</a><button type="button" class="btn" id="bArch">📦 Archivo</button><button type="button" class="btn" id="bWordT" title="Registro en Word de todas las conversaciones">📄 Word</button><a class="btn" href="panel.html">⬅ Panel</a></div>
+<div class="top"><button type="button" class="btn topAtras" id="topAtras" title="Regresar">⬅ Atrás</button><h1>💬 Chat de clientes<small id="est">Conectando…</small></h1><a class="btn" href="admin-clientes.html#informe" title="Pedidos de los mensajeros (pide la clave del dueño)">🛵 Informe</a><button type="button" class="btn" id="bAvT" title="Mandar un mensaje a todos los clientes del chat">📣 Aviso a todos</button><button type="button" class="btn" id="bArch">📦 Archivo</button><button type="button" class="btn" id="bWordT" title="Registro en Word de todas las conversaciones">📄 Word</button><a class="btn" href="panel.html">⬅ Panel</a></div>
 <div id="app"></div>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -254,5 +254,33 @@ else{sb=supabase.createClient(CF.url,CF.key,{auth:{persistSession:true}});inicia
   setTimeout(()=>document.addEventListener("click",fuera,true),0)};
 })();</script>
 <script>document.getElementById("topAtras").onclick=function(){var at=document.getElementById("at");if(at&&at.offsetParent){at.click();return}var mismo=false;try{mismo=document.referrer&&new URL(document.referrer).origin===location.origin}catch(_){}if(mismo&&history.length>1)history.back();else location.href="panel.html"};</script>
+<script>/* © Bryan Hernández Chaves · 📣 Aviso a todos los clientes del chat (solo el dueño) */
+(function(){
+  var B="🆕 ¡Hola! En DALACELL STORE subimos productos nuevos: belleza, juguetes, ropa, hogar, muebles, relojes y más.\nVéalos aquí: https://tiendadalacell.github.io/catalogo.html\nCualquier consulta, con gusto le ayudamos por este medio. 💜";
+  function txt(){try{return localStorage.getItem("dalacell-aviso-texto")||B}catch(_){return B}}
+  function abrir(){
+    if(window.MODO_SUB){alert("Solo el dueño puede mandar avisos a todos.");return}
+    if(!sb||typeof convs!=="function"){alert("Espere a que cargue el chat.");return}
+    var L=convs();var bg=document.createElement("div");bg.id="avcBg";bg.style.cssText="position:fixed;inset:0;background:#0009;z-index:9999;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px";
+    bg.onclick=function(e){if(e.target===bg&&!bg.dataset.run)bg.remove()};
+    bg.innerHTML='<div class="arM" style="max-width:620px;width:100%"><div style="display:flex;gap:8px;align-items:center"><h2 style="flex:1;margin:0">📣 Aviso a todos</h2><button type="button" class="btn" id="avcX">✕</button></div>'+
+      '<p class="nota" style="margin:8px 0">Se manda como mensaje de la tienda a las <b>'+L.length+'</b> conversaciones del chat (no a las archivadas).</p>'+
+      '<textarea id="avcT" maxlength="1000" style="width:100%;min-height:130px;box-sizing:border-box;font:inherit;padding:10px;border-radius:12px"></textarea>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center"><button type="button" class="btn" id="avcE" style="font-weight:800">📣 Mandar a '+L.length+'</button><span id="avcM" class="nota"></span></div></div>';
+    document.body.appendChild(bg);var T=document.getElementById("avcT");T.value=txt();
+    document.getElementById("avcX").onclick=function(){if(!bg.dataset.run)bg.remove()};
+    document.getElementById("avcE").onclick=async function(){var t=T.value.trim();if(!t){alert("Escriba el mensaje.");return}
+      if(!confirm("¿Mandar este mensaje a las "+L.length+" conversaciones del chat?"))return;
+      try{localStorage.setItem("dalacell-aviso-texto",t)}catch(_){}
+      var b=this;b.disabled=true;bg.dataset.run="1";var ok=0,mal=0,M=document.getElementById("avcM");
+      for(var i=0;i<L.length;i++){M.textContent="Enviando "+(i+1)+" de "+L.length+"…";
+        var r=await sb.from("chat_tienda").insert({conv:L[i].conv,nombre:"DALACELL STORE",de:"tienda",texto:t.slice(0,1000)});if(r.error)mal++;else ok++;
+        await new Promise(function(z){setTimeout(z,250)})}
+      delete bg.dataset.run;M.textContent="✅ Enviado a "+ok+(mal?" · ❌ "+mal+" no se pudieron (revise el internet)":"");b.textContent="✅ Listo";try{await traer()}catch(_){}}
+  }
+  document.getElementById("bAvT").onclick=abrir;
+  if(location.hash==="#aviso"){var k=0,iv=setInterval(function(){k++;var ok=false;try{ok=!!(sb&&typeof convs==="function"&&MS.length)}catch(_){}if(ok||k>40){clearInterval(iv);if(ok)abrir()}},500)}
+})();
+</script>
 </body>
 </html>

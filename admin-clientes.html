@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"149"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"150"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1096,7 +1096,7 @@ try{if(localStorage.getItem("dalacell-ocpv"))document.body.classList.add("ocpv")
 function factLista(){const E=$("editor"),all=DB.clientes;let fac=0,cob=0,por=0,atr=0;all.forEach(c=>{const{t,p,s}=totals(c);fac+=t;cob+=p;por+=Math.max(0,s);if(fEstado(c)==="at")atr++});
   const q=fQ.toLowerCase();const fF=fVer?fFil:"todas";const l=all.filter(c=>{const e=fEstado(c);if(fF==="saldo"&&!(e==="pe"||e==="at"))return false;if(fF==="at"&&e!=="at")return false;if(fF==="pa"&&e!=="pa")return false;
     return!q||[c.n,c.nc,c.tel,c.code,fNum(c),fNfs(c)].join(" ").toLowerCase().includes(q)}).sort((a,b)=>totals(b).s-totals(a).s||String(a.n).localeCompare(String(b.n),"es"));
-  E.innerHTML=`<div class="fh"><h2 class="ptit" style="margin:0;flex:1">Facturación</h2><button class="btn ghost" type="button" data-fx="vapp">🛍️ Ventas por app</button><button class="btn ghost" type="button" data-fx="pprov">🏷️ Proveedores<span id="ppBd" style="margin-left:6px;background:#dc2626;color:#fff;border-radius:999px;padding:0 7px;font-size:.75rem" hidden></span></button><button class="btn ghost" type="button" data-fx="imp">📥 Importar</button><button class="btn ghost" type="button" data-fx="mas">⋯ Más</button><button class="btn main" type="button" data-fx="nueva">+ Nueva factura</button></div>
+  E.innerHTML=`<div class="fh"><h2 class="ptit" style="margin:0;flex:1">Facturación</h2><button class="btn ghost" type="button" data-fx="vapp">🛍️ Ventas por app</button><button class="btn ghost" type="button" data-fx="pprov">🏷️ Proveedores<span id="ppBd" style="margin-left:6px;background:#dc2626;color:#fff;border-radius:999px;padding:0 7px;font-size:.75rem" hidden></span></button><button class="btn ghost" type="button" data-fx="avisar">📣 Avisar clientes</button><button class="btn ghost" type="button" data-fx="imp">📥 Importar</button><button class="btn ghost" type="button" data-fx="mas">⋯ Más</button><button class="btn main" type="button" data-fx="nueva">+ Nueva factura</button></div>
    <div class="fk"><div><small>Facturado</small><b>${money(fac)}</b></div><div class="v"><small>Cobrado</small><b>${money(cob)}</b></div><div class="r"><small>Por cobrar</small><b>${money(por)}</b></div><div><small>Cuentas</small><b>${all.length} · ${atr} atrasada${atr===1?"":"s"}</b></div></div>
    <div class="ftb"><input id="fQ" type="search" placeholder="Buscar por cliente, teléfono, N° de factura o factura del proveedor" value="${esc(fQ)}" autocomplete="off"><div class="fchips">${[["saldo","Con saldo"],["at","Atrasadas"],["pa","Pagadas"],["todas","Todas"]].map(([k,v])=>`<button type="button" data-ff="${k}" aria-pressed="${fVer&&fFil===k}">${v}</button>`).join("")}</div></div>
    <div class="fwrap"><table class="ftbl"><thead><tr><th>N° factura</th><th>Cliente</th><th>Teléfono</th><th class="pvc">Fact. proveedor</th><th>Última fecha</th><th class="n">Total</th><th class="n">Abonado</th><th class="n">Saldo</th><th>Estado</th><th></th></tr></thead><tbody>
@@ -1105,7 +1105,7 @@ function factLista(){const E=$("editor"),all=DB.clientes;let fac=0,cob=0,por=0,a
   const qi=$("fQ");if(qi){qi.oninput=()=>{fQ=qi.value;fMax=100;const p=qi.selectionStart;factLista();const n=$("fQ");n.focus();n.setSelectionRange(p,p)}}}
 document.addEventListener("click",e=>{if(!$("layout")||$("layout").hidden||!$("editor").contains(e.target))return;
   const f=e.target.closest("[data-ff]");if(f){if(fVer&&fFil===f.dataset.ff)fVer=false;else{fFil=f.dataset.ff;fVer=true}fMax=100;factLista();return}
-  const x=e.target.closest("[data-fx]");if(x){const k=x.dataset.fx;if(k==="vapp"){try{window.__vaHoja()}catch(_){}}else if(k==="pprov"){try{window.__ppHoja()}catch(_){}}else if(k==="nueva")$("newC").click();else if(k==="imp")$("imp").click();else if(k==="mas")$("layout").classList.toggle("mas");else if(k==="masfilas"){fMax+=100;factLista()}return}
+  const x=e.target.closest("[data-fx]");if(x){const k=x.dataset.fx;if(k==="vapp"){try{window.__vaHoja()}catch(_){}}else if(k==="pprov"){try{window.__ppHoja()}catch(_){}}else if(k==="avisar"){try{window.__avHoja()}catch(_){alert("Recargue la página (Ctrl + Shift + R).")}}else if(k==="nueva")$("newC").click();else if(k==="imp")$("imp").click();else if(k==="mas")$("layout").classList.toggle("mas");else if(k==="masfilas"){fMax+=100;factLista()}return}
   const r=e.target.closest("[data-fid]");if(r){cur=DB.clientes.find(c=>c.id===r.dataset.fid);renderList();renderEditor();$("layout").classList.add("editing");window.scrollTo(0,0)}});
 document.addEventListener("click",e=>{const l=$("layout");if(l&&l.classList.contains("mas")&&!e.target.closest(".side")&&!e.target.closest('[data-fx="mas"]'))l.classList.remove("mas")});
 const NOMBRE_T=()=>(window.TIENDA&&TIENDA.nombre)||"DALACELL STORE";
@@ -4106,6 +4106,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
     try{sessionStorage.setItem("dlx-prov",JSON.stringify({n:p.n,tel:t,web:p.web||"",texto:txt,img,prod}))}catch(_){}};
 })();
 </script>
+<script src="avisar-clientes.js?v=1" defer></script>
 <script src="cli-avisos.js?v=4" defer></script>
 <script>/* © Bryan Hernández Chaves. Subadministradores en la nube: sube el resumen de saldos y aplica los abonos que ellos anotan */
 (function(){
