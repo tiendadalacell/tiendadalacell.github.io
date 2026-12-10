@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-10T22:51:20.000Z",
-  "notas": "El número de factura queda bloqueado; se cambia solo tocando ✏️.",
+  "v": "2026-12-10T23:34:49.000Z",
+  "notas": "Cargar Excel: sus correcciones ya no se pierden aunque el Excel cambie de orden.",
   "paginas": {
     "acceder.html": "50",
     "admin-clientes.html": "179",
-    "admin.html": "89",
+    "admin.html": "90",
     "app.html": "54",
     "aprobar.html": "22",
     "catalogo.html": "62",
