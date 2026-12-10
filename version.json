@@ -1,6 +1,6 @@
 {
- "v": "2026-12-09T17:10:00.000Z",
- "notas": "Colaboradores: la comisión por % se redondea siempre hacia arriba a los miles (₡28 200 → ₡29 000).",
+ "v": "2026-12-10T00:30:00.000Z",
+ "notas": "Nuevo en Panel → 📲 Apps: quién usa cada app, si tienen la versión nueva, errores, cambios sin subir y cuándo estuvieron sin internet.",
  "paginas": {
   "acceder.html": "48",
   "admin-clientes.html": "148",
@@ -12,7 +12,7 @@
   "cuenta.html": "29",
   "entrar.html": "40",
   "index.html": "56",
-  "panel.html": "69",
+  "panel.html": "70",
   "pedido.html": "35",
   "equipo.html": "21",
   "factura.html": "18",

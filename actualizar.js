@@ -28,4 +28,8 @@
   listo(function(){revisar();setInterval(function(){if(!document.hidden)revisar()},120000)});
   document.addEventListener("visibilitychange",function(){if(!document.hidden)revisar()});
   addEventListener("online",revisar);
+  /* 📱 En las apps instaladas: reporte para Panel → Apps (apps-monitor.js) */
+  try{var sa=/DalacellApp\//.test(navigator.userAgent);try{sa=sa||matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(_){}
+    if(sa&&!window.__dlxErrPre){var q=window.__dlxErrPre=[];addEventListener("error",function(e){if(!window.__dlxMon&&e instanceof ErrorEvent&&e.message&&q.length<10)q.push([e.message,String(e.filename||"").split("/").pop().split("?")[0]+":"+(e.lineno||0)])},true)}
+    if(sa&&!document.getElementById("dlxMonJs")){var s=document.createElement("script");s.id="dlxMonJs";s.src="apps-monitor.js?v=1";s.defer=true;(document.head||document.documentElement).appendChild(s)}}catch(_){}
 })();
