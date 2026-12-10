@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"90"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"91"};</script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1132,22 +1132,8 @@ $("aCargar").onclick=()=>$("aFile").click();
 $("aFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const b=$("aCargar"),lbl=b.textContent;b.disabled=true;b.textContent="Leyendo…";
   try{await cargarXLSX();const wb=XLSX.read(new Uint8Array(await f.arrayBuffer()),{type:"array",cellDates:true});const r=aLeer(wb);
     if(!r){toast("No encontré la lista de ventas (columnas Cliente y ARTICULO) en ese Excel.");return}
-    /* Las correcciones hechas en el programa se reconocen por la venta (cliente, artículo, fecha y montos), no por el número de fila: así no se pierden aunque el Excel cambie de orden */
-    const prev=AV?AV.L.filter(v=>v.web):[],eds=AV?AV.L.filter(v=>!v.web&&v.ed):[];
-    const kV=v=>[aNorm(v.cl),aNorm(v.a),v.f||"",Math.round(+v.c||0),Math.round(+v.p||0)].join("|"),kS=v=>[aNorm(v.cl),aNorm(v.a)].join("|");
-    const porK=new Map();eds.forEach(v=>{const k=v.ok||kV(v);if(!porK.has(k))porK.set(k,[]);porK.get(k).push(v)});
-    const usados=new Set();
-    let nuevas=r.L.map(v=>{const k=kV(v);v.ok=k;const q=porK.get(k);if(q&&q.length){const o=q.shift();usados.add(o);o.id=v.id;o.ok=k;return o}return v});
-    /* Si una venta corregida cambió de cliente/artículo/fecha/monto, se busca por cliente y artículo */
-    let sueltas=eds.filter(o=>!usados.has(o)),pegadas=0;
-    sueltas=sueltas.filter(o=>{const p=o.ok?o.ok.split("|"):null,ko=p?p[0]+"|"+p[1]:kS(o),f0=p?p[2]:(o.f||"");
-      const libre=n=>!usados.has(n)&&kS(n)===ko;let i=nuevas.findIndex(n=>libre(n)&&(n.f||"")===f0);
-      if(i<0){const c=nuevas.map((n,j)=>libre(n)?j:-1).filter(j=>j>=0);if(c.length===1)i=c[0]}
-      if(i<0)return true;const n=nuevas[i];o.id=n.id;o.ok=n.ok;nuevas[i]=o;usados.add(o);pegadas++;return false});
-    /* Las corregidas que ya no están en el Excel se quedan en la lista para no perderlas */
-    sueltas.forEach(o=>{o.web=1;o.id="w"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)});
-    AV={archivo:f.name,hoja:r.hoja,fecha:new Date().toISOString(),L:[...prev,...sueltas,...nuevas]};
-    if(sueltas.length)setTimeout(()=>toast(`📌 ${sueltas.length} venta${sueltas.length===1?"":"s"} que usted había corregido no está${sueltas.length===1?"":"n"} en este Excel: se dejaron en la lista para no perderlas`),5200);try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){toast("El Excel es muy grande para guardarlo en este aparato; igual lo puede usar ahora.")}
+    const prev=AV?AV.L.filter(v=>v.web):[];const ed=AV?new Map(AV.L.filter(v=>!v.web&&v.ed).map(v=>[v.id,v])):new Map();
+    AV={archivo:f.name,hoja:r.hoja,fecha:new Date().toISOString(),L:[...prev,...r.L.map(v=>ed.get(v.id)||v)]};try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){toast("El Excel es muy grande para guardarlo en este aparato; igual lo puede usar ahora.")}
     const np=pvLeerExcel(wb);pvTraer();const rep=aQuitarRep();if(rep)setTimeout(()=>toast(`🧹 Se quitaron ${rep} ventas repetidas`),2600);aSel.clear();aVista="ventas";aOrd={k:"f",d:-1};aRender();toast(`✅ ${r.L.length} ventas leídas de “${r.hoja}”${np?` y ${np} proveedores`:""}`)}
   catch(err){toast("No se pudo leer el Excel. Revise su internet e intente otra vez.")}finally{b.disabled=false;b.textContent=lbl}};
 function aFiltrar(){const d1=$("aD1").value,d2=$("aD2").value,q=aNorm($("aQ").value),mes=$("aMes").value,pv=$("aProv").value,oc=$("aOcul").checked;
