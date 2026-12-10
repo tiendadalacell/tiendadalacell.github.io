@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 5/12/2026, 8:35:11 p. m.
+// Archivo generado por admin.html — 10/12/2026, 8:33:30 a. m.
 window.TIENDA = {
  "nombre": "DALACELL STORE",
  "whatsapp": "50670477013",
@@ -9171,6 +9171,138 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/bb2714da88f528e1.jpg"
+   },
+   {
+    "id": "pmx6cecc189335a",
+    "n": "Consola Super Mini S-620 (620 juegos)",
+    "d": "620 juegos clásicos de 8 bits, 2 controles y salida AV a la tele.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/68ea4e9d3bdfc98a.jpg"
+   },
+   {
+    "id": "pmx6cecf555e700",
+    "n": "Tablet para niños Kidiby con kit de regalo",
+    "d": "Tablet Android con estuche protector y asa. Incluye cargador y kit: lápices, libreta, stickers, reloj y pulsera. Colores: celeste, amarillo y rosado.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7520e936a1614dcd.jpg"
+   },
+   {
+    "id": "pmx6ced21674b7b",
+    "n": "Consola GameStation 5 (200 juegos)",
+    "d": "200 juegos clásicos, 2 controles USB y conexión AV a la tele.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/109ef7d3d2fcbb13.jpg"
+   },
+   {
+    "id": "pmx6ced57fe886c",
+    "n": "Tablet Jiaenova Pad S26 Ultra",
+    "d": "Android 15, 4 GB de RAM, 64 GB, pantalla de 10.1\", 5G, cámaras de 13 y 30 MP, batería de 8 000 mAh. Incluye teclado, mouse, lápiz, estuche, cargador y vidrio templado.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7f7f65e640fe7cfe.jpg"
+   },
+   {
+    "id": "pmx6ced660895d3",
+    "n": "Proyector gamer 2 en 1 con 2 controles",
+    "d": "Proyector con control remoto y 2 controles inalámbricos para jugar.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a227436d3e9cb966.jpg"
+   },
+   {
+    "id": "pmx6ceec6953b91",
+    "n": "Audífono inalámbrico PRO090",
+    "d": "Diseño abierto que no tapa el oído, Bluetooth 6.0 y sonido HiFi. Estuche con pantalla. Incluye cargador y correa.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/10e7565963270520.jpg"
+   },
+   {
+    "id": "pdr0586d074ab9",
+    "n": "Tablet CCIT Tab 17 ProMax 16 GB / 1 TB con teclado",
+    "d": "Pantalla de 11\", 5G, doble SIM, Android 15. Incluye teclado, funda y lápiz.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e49149e3940f6812.jpg"
+   },
+   {
+    "id": "pdr0586d19b256",
+    "n": "Parlante inalámbrico ET-315",
+    "d": "20 W, Bluetooth 5.3, luz RGB. Negro, rojo, azul y morado.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/867bab721e860d8c.jpg"
+   },
+   {
+    "id": "pdr0586d1a987e",
+    "n": "Parlante Bombox 4 Mini RGB",
+    "d": "15 W, Bluetooth 5.4, luces RGB. Negro.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5179f5cbad005ff9.jpg"
+   },
+   {
+    "id": "pdr0586d1f92ce",
+    "n": "Aspiradora multifunción 4 en 1 12 V",
+    "d": "Aspira, infla, sopla e ilumina. Batería recargable.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1f1b88f739ceecb0.jpg"
+   },
+   {
+    "id": "pdr0586d25d9aa",
+    "n": "Audífonos inalámbricos tipo anillo V6",
+    "d": "Estuche con pantalla de carga. Morado y negro.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fdcff1460b0f42a4.jpg"
+   },
+   {
+    "id": "pdr0586d52b5a8",
+    "n": "Combo reloj inteligente, audífonos y consola SUP rosa",
+    "d": "Para niñas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/799d8e76c2a11130.jpg"
    }
   ]
  },
@@ -9299,6 +9431,61 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/8e1fe04bc0a7f986.jpg"
+   },
+   {
+    "id": "pmx6cedcc228fc8",
+    "n": "Limpiador de brochas de maquillaje",
+    "d": "Limpieza profunda y rápida. Recipiente transparente para varias brochas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/487e0a6ef18205cd.jpg"
+   },
+   {
+    "id": "pmx6cee069cc500",
+    "n": "Limpiador eléctrico de brochas (morado)",
+    "d": "Limpieza automática de varias brochas a la vez. Recargable por USB y portátil.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/af6de3c909eb4fcc.jpg"
+   },
+   {
+    "id": "pjl03a78eb8137",
+    "n": "Maletín de maquillaje Frozen",
+    "d": "Maletín con ruedas y set de maquillaje para niñas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ee9af48ab3b8bd77.jpg"
+   },
+   {
+    "id": "pjl03a78ec91ef",
+    "n": "Maletín de maquillaje Capibara",
+    "d": "Maletín plegable con ruedas y set de maquillaje para niñas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0baa704867dd8ff7.jpg"
+   },
+   {
+    "id": "pjl03a78ed5790",
+    "n": "Maletín de maquillaje Zootopia",
+    "d": "Maletín con ruedas y set de maquillaje para niñas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7eb6ed3360adf117.jpg"
    }
   ]
  },
@@ -9373,6 +9560,204 @@ window.CATALOGO = [
     "t": [],
     "ic": "chip",
     "img": "fotos/9f8a80765a1fef62.jpg"
+   },
+   {
+    "id": "pmx6cebfc39c7d0",
+    "n": "Bolso de mano con dije de cerezas",
+    "d": "Colores: negro, blanco, mostaza, rojo, café, rosado y celeste.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6bf58098a59b5181.jpg"
+   },
+   {
+    "id": "pdr0586d08e9c0",
+    "n": "Camisa polo de hombre",
+    "d": "Colores beige claro, azul, negro y beige oscuro. Tallas S, M, L y XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/05077f0e968e5896.jpg"
+   },
+   {
+    "id": "pdr0586d095b8d",
+    "n": "Camisa calada de hombre",
+    "d": "Colores blanco y negro. Tallas S, M, L y XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/99194fa64f88afc4.jpg"
+   },
+   {
+    "id": "pdr0586d0a2b7b",
+    "n": "Camisa de botones de hombre",
+    "d": "Colores negro, beige, blanco y blanco hueso. Tallas S, M, L y XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6a5465864b05125d.jpg"
+   },
+   {
+    "id": "pdr0586d0b195d",
+    "n": "Camisa de rayas de hombre (celeste, negro, beige)",
+    "d": "Manga corta. Tallas S, M, L y XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8039e89de583ebdd.jpg"
+   },
+   {
+    "id": "pdr0586d0c5ae5",
+    "n": "Camisa de rayas anchas de hombre",
+    "d": "Colores negro, beige y verde musgo. Tallas S, M, L y XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/449d962fa0086c01.jpg"
+   },
+   {
+    "id": "pdr0586d0d5461",
+    "n": "Camisa de rayas finas de hombre",
+    "d": "Colores café, beige y blanco. Tallas S, M, L y XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/23e980c732809910.jpg"
+   },
+   {
+    "id": "pdr0586d0e13be",
+    "n": "Camisa de rayas de hombre (verde, café, blanco, celeste)",
+    "d": "Manga corta. Tallas S, M, L y XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/47bb213815d587a4.jpg"
+   },
+   {
+    "id": "pdr0586d0fff95",
+    "n": "Camisa estampada de hombre",
+    "d": "Colores beige claro y negro. Tallas S, M, L y XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/897ee70b5e617df1.jpg"
+   },
+   {
+    "id": "pdr0586d1012ad",
+    "n": "Vestido largo de hombros descubiertos",
+    "d": "Talla única. Colores turquesa, rojo, morado, amarillo y beige.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ab2d511419c70deb.jpg"
+   },
+   {
+    "id": "pdr0586d11fa03",
+    "n": "Vestido de mujer manga corta",
+    "d": "Tallas S/M y L/XL. Colores rosado, verde, naranja, rojo y azul.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/843ffd27c65b5bbb.jpg"
+   },
+   {
+    "id": "pdr0586d173795",
+    "n": "Jeans de hombre Volcom azul",
+    "d": "Corte skinny.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ab2b087d44b972a6.jpg"
+   },
+   {
+    "id": "pdr0586d183e29",
+    "n": "Jeans de hombre Volcom negro",
+    "d": "Corte skinny.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/dd06fd83b8d4ef13.jpg"
+   },
+   {
+    "id": "pdr0586d1cecac",
+    "n": "Pijama animada de short dama y caballero",
+    "d": "Tela piel de durazno. Talla única (S a L).",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cb86c778bb873243.jpg"
+   },
+   {
+    "id": "pdr0586d1d969f",
+    "n": "Pijama animada de pantalón caballero",
+    "d": "Tela piel de durazno. Talla única (S a L).",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4316ada70d553b73.jpg"
+   },
+   {
+    "id": "pdr0586d29f7be",
+    "n": "Suéter navideño de mujer",
+    "d": "Tallas L y XL. Varios diseños.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/38fb00d9bd702ef2.jpg"
+   },
+   {
+    "id": "pdr0586d3ff2b0",
+    "n": "Set de bolsos FC341",
+    "d": "Bolso grande y bolso pequeño. Café, rosado, negro y blanco. 41 x 27 x 16 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cde72605c6b1f7f8.jpg"
+   },
+   {
+    "id": "pdr0586d416289",
+    "n": "Pantalón palazzo para dama",
+    "d": "Talla única. Rosado, negro, café, gris y azul.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/81ce3931218e6bf8.jpg"
    }
   ]
  },
@@ -9936,6 +10321,369 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/8217fedba0e09635.jpg"
+   },
+   {
+    "id": "pjl02bd8718515",
+    "n": "Catre plegable acolchado gris",
+    "d": "Silla-cama reclinable con colchón, almohada y bolsa lateral. Para la casa, la playa o camping.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/311ff3b3d920c321.jpg"
+   },
+   {
+    "id": "pjl02bd888dbd2",
+    "n": "Basurero con sensor automático 12 L blanco",
+    "d": "Se abre solo al acercar la mano. Usa 2 baterías AA. 28 x 23 x 20 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/eccc1d55d3bb74f9.jpg"
+   },
+   {
+    "id": "pjl02bd88b83d6",
+    "n": "Espejo LED redondo con botón táctil",
+    "d": "3 tonos de luz. Medidas de 60, 70 y 80 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ad077e87462790a1.jpg"
+   },
+   {
+    "id": "pmx6ced9593086b",
+    "n": "Cinta de luces LED RGB",
+    "d": "Con control remoto, adhesivo, conexión a 110 V y receptor compatible con Alexa.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6bd3899158cb517b.jpg"
+   },
+   {
+    "id": "pmx6cee3e382eb8",
+    "n": "Dispensador automático de jabón líquido",
+    "d": "Sensor sin contacto, 4 niveles de salida, recargable por USB, resistente al agua (IPX5). Capacidad de 400 ml.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4bfb0dd1fe9028d0.jpg"
+   },
+   {
+    "id": "pmx6cee7e15a2f0",
+    "n": "Repelente de moscas con aspas giratorias",
+    "d": "Sin químicos, silencioso y portátil. Para la casa, restaurante o campamento.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2c3477b49b5c811f.jpg"
+   },
+   {
+    "id": "pjl03a78ee22f2",
+    "n": "Organizador de maquillaje giratorio 360° grande",
+    "d": "Acrílico transparente. 35 cm de alto y 28 cm de diámetro.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9de9bd510329dfea.jpg"
+   },
+   {
+    "id": "pjl03a78eff48f",
+    "n": "Organizador de maquillaje giratorio 360° pequeño",
+    "d": "Acrílico transparente. 26 x 22 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3328099b1ce31dda.jpg"
+   },
+   {
+    "id": "pjl03a78f2e5c2",
+    "n": "Set de baño navideño Santa en trineo",
+    "d": "Cortina de baño y 3 alfombras.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/449a8a9367d71c60.jpg"
+   },
+   {
+    "id": "pjl03a78f34f26",
+    "n": "Set de baño navideño gnomo y árbol",
+    "d": "Cortina de baño y 3 alfombras.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/058c1bea3bf5c711.jpg"
+   },
+   {
+    "id": "pjl03a78f400f2",
+    "n": "Set de baño navideño Santa y reno azul",
+    "d": "Cortina de baño y 3 alfombras.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/40368f5a6039b36c.jpg"
+   },
+   {
+    "id": "pjl03a78f5ff85",
+    "n": "Set de baño navideño Merry Christmas rojo",
+    "d": "Cortina de baño y 3 alfombras.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f4fd62fbf73c619d.jpg"
+   },
+   {
+    "id": "pjl03a78f62945",
+    "n": "Set de baño navideño muñeco de nieve y Santa",
+    "d": "Cortina de baño y 3 alfombras.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/96b9d0bcb4afc7ee.jpg"
+   },
+   {
+    "id": "pjl03a78f7b547",
+    "n": "Set de baño navideño blanco y dorado",
+    "d": "Cortina de baño y 3 alfombras.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1a9e3aa898e3e282.jpg"
+   },
+   {
+    "id": "pjl03a78f84eeb",
+    "n": "Set de baño navideño reno rojo",
+    "d": "Cortina de baño y 3 alfombras.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/df3fb7ce4c4d2d32.jpg"
+   },
+   {
+    "id": "pjl03a78faad49",
+    "n": "Velas aromáticas Bath & Body Works de 3 mechas",
+    "d": "Varios aromas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/320b446f5ed946ab.jpg"
+   },
+   {
+    "id": "pjl03a78fecc80",
+    "n": "Lámpara de noche Hello Kitty roja",
+    "d": "Luz LED recargable por USB. 23 x 16 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ba0f63d6c280693a.jpg"
+   },
+   {
+    "id": "pjl03a78fffb9e",
+    "n": "Lámpara de noche Hello Kitty rosada",
+    "d": "Luz LED recargable por USB. 23 x 16 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/35e24d13e7bc20f6.jpg"
+   },
+   {
+    "id": "pjl03a79056b08",
+    "n": "Árbol de Navidad rosado delgado",
+    "d": "Árbol tipo lápiz para espacios pequeños.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f19cb2369279ebf8.jpg"
+   },
+   {
+    "id": "pjl03a790621df",
+    "n": "Árbol de Navidad rosado plegable",
+    "d": "Se abre y se cierra fácil.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c529838d8b3986ea.jpg"
+   },
+   {
+    "id": "pjl03a79071250",
+    "n": "Set de esferas navideñas rosadas y blancas",
+    "d": "Esferas variadas con estrella para el árbol.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/20abbec014f7f6c5.jpg"
+   },
+   {
+    "id": "pdr0586d12df8f",
+    "n": "Sartén para huevos 4 en 1 RAF",
+    "d": "Antiadherente, 19 cm. Para huevos, panqueques y arepas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/006e4abcf9cb711b.jpg"
+   },
+   {
+    "id": "pdr0586d132856",
+    "n": "Hervidor eléctrico de vidrio RAF 2 L",
+    "d": "800 W, con luz y base giratoria.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5dc708071471cb83.jpg"
+   },
+   {
+    "id": "pdr0586d148147",
+    "n": "Hervidor eléctrico de acero RAF 2 L",
+    "d": "800 W, acero inoxidable, base giratoria.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/322af0e0aa610126.jpg"
+   },
+   {
+    "id": "pdr0586d159671",
+    "n": "Olla eléctrica multifunción RAF 6 L",
+    "d": "1100 W, antiadherente, con tapa de vidrio.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b6663183d9d46deb.jpg"
+   },
+   {
+    "id": "pdr0586d16fc58",
+    "n": "Olla eléctrica multifunción RAF 7 L",
+    "d": "1350 W, antiadherente, con tapa de vidrio.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e18400b9873bff10.jpg"
+   },
+   {
+    "id": "pdr0586d1beb63",
+    "n": "Esquinero de baño 5 piezas",
+    "d": "Organizadores adhesivos para la ducha.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f0c1e4965664ab13.jpg"
+   },
+   {
+    "id": "pdr0586d202132",
+    "n": "Humidificador Waterflow con fuente",
+    "d": "Luz LED, conexión tipo C. 16 x 17 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/54685073080e9110.jpg"
+   },
+   {
+    "id": "pdr0586d21e388",
+    "n": "Lámpara humidificadora multifuncional",
+    "d": "Humidifica, ilumina y ayuda a repeler mosquitos.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/763c29b6715fd824.jpg"
+   },
+   {
+    "id": "pdr0586d22988d",
+    "n": "Olla arrocera eléctrica RAF 5 L",
+    "d": "700 W, panel digital y programación de 24 horas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f99a3cb6cf092d69.jpg"
+   },
+   {
+    "id": "pdr0586d238c79",
+    "n": "Procesador de alimentos RAF",
+    "d": "Vaso de vidrio.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4ff627db219930c2.jpg"
+   },
+   {
+    "id": "pdr0586d26a6ab",
+    "n": "Olla multicooker RAF",
+    "d": "Varias funciones con panel digital.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b7be684910b038cd.jpg"
+   },
+   {
+    "id": "pdr0586d286f4e",
+    "n": "Set de cuchillos de cocina 9 piezas",
+    "d": "Acero inoxidable con base giratoria. Blanco o negro.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0b1757b529a6308d.jpg"
    }
   ]
  },
@@ -10775,6 +11523,28 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/9b2a59de05962567.jpg"
+   },
+   {
+    "id": "pdr0586d50ccd2",
+    "n": "Botas altas Pecadinn",
+    "d": "Negras y café. Tallas 35 a 39.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6ce584f83ca36ec6.jpg"
+   },
+   {
+    "id": "pdr0586d516822",
+    "n": "Botas altas Pecadinn Katia-S97 negras",
+    "d": "Con hebilla. Tallas 35 a 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/835c36498cc618fa.jpg"
    }
   ]
  },
@@ -10856,6 +11626,380 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/b765a9c7c9a66f95.jpg"
+   },
+   {
+    "id": "pjl02bd873480d",
+    "n": "Muñeca bebé llorona con disfraz H-2882",
+    "d": "Llora, tiene música y repite lo que le dicen. Disfraces de Minnie, Mickey, unicornio, conejo y más.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/68ab73122418094d.jpg"
+   },
+   {
+    "id": "pjl02bd874e2f6",
+    "n": "Muñeca bebé llorona con disfraz H-2881",
+    "d": "Llora, tiene música y repite lo que le dicen. Disfraces de sirena, jirafa, unicornio, dinosaurio, mariquita y más.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c604a97befc14b7e.jpg"
+   },
+   {
+    "id": "pjl02bd87dcfd5",
+    "n": "Supermercado y cocina de juguete 2 en 1",
+    "d": "Caja registradora, canasta y alimentos. Se cierra como un camión maletín. 85 cm de alto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1b431def27d045b5.jpg"
+   },
+   {
+    "id": "pjl02bd88cee94",
+    "n": "Computadora educativa infantil",
+    "d": "Pantalla LED, abecedario, palabras en inglés, música y teclado de piano. Rosada y azul. Usa 3 baterías AA.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8c925e639fafb5ce.jpg"
+   },
+   {
+    "id": "pjl02bd88ea532",
+    "n": "Coche para muñecas rosado con flores",
+    "d": "Plegable, con capota y canasta.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3d4ef92eae868d4a.jpg"
+   },
+   {
+    "id": "pjl02bd88f0dfe",
+    "n": "Alas de mariposa con luz LED",
+    "d": "Luces de colores y correas ajustables. En caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0b2dd16fe284630d.jpg"
+   },
+   {
+    "id": "pjl02bd89043a8",
+    "n": "Alas de mariposa con luz y música",
+    "d": "Luces de colores y música. En caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/af4ec8809249577d.jpg"
+   },
+   {
+    "id": "pjl02bd8910476",
+    "n": "Patines ajustables de 4 ruedas con luz LED",
+    "d": "Ruedas con luz y talla ajustable. Rosado y verde.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4ba33e317a73df7a.jpg"
+   },
+   {
+    "id": "pjl02bd8928ced",
+    "n": "Patines en línea con luz LED",
+    "d": "Ruedas con luz y ajuste con velcro. Tallas XS, S y M. Verde, celeste y rosado.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d680bff2dee67a4a.jpg"
+   },
+   {
+    "id": "pjl02bd89fd950",
+    "n": "Cocina de juguete rosada 53 piezas",
+    "d": "Luces y sonidos, horno con puerta y grifo con agua. 69 cm de alto. Para 3 años o más.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/18b88f2e6433ac62.jpg"
+   },
+   {
+    "id": "pmx6cec4fe63d45",
+    "n": "Botella térmica Super Mario",
+    "d": "Con botón de apertura y seguro. Diseños: rojo, rosado y blanco.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/74a5cb2fda02827e.jpg"
+   },
+   {
+    "id": "pmx6cec944b5179",
+    "n": "Botella térmica Snoopy",
+    "d": "Con botón de apertura y seguro. 4 diseños: rosado, dorado, rosado con helado y verde.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4d351e7a2832d7a3.jpg"
+   },
+   {
+    "id": "pmx6ceefe494067",
+    "n": "Perro robot inteligente con control",
+    "d": "Control remoto, batería recargable, canasta y diferentes maniobras. Incluye cable de carga.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/aa9f0ff8fc740dfa.jpg"
+   },
+   {
+    "id": "pjl03a7901a33d",
+    "n": "Scooter infantil Spider-Man de 3 ruedas",
+    "d": "Altura ajustable. Para niños de 3 a 8 años.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f3137be2f11077ea.jpg"
+   },
+   {
+    "id": "pjl03a790387a4",
+    "n": "Tocador de belleza infantil con luz y sonido",
+    "d": "Espejo con luces, secador de juguete y accesorios. 76 cm de alto. Para 3 años o más.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/bc2f6d2a30b49982.jpg"
+   },
+   {
+    "id": "pjl03a7904d989",
+    "n": "Scooter infantil plegable de 3 ruedas",
+    "d": "Varios diseños y colores.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5b4a53206e540602.jpg"
+   },
+   {
+    "id": "pjl03a7908de8e",
+    "n": "Bacinica infantil búho",
+    "d": "Con tapa y asas. Rosada, azul y amarilla.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4c1468bf460f08d8.jpg"
+   },
+   {
+    "id": "pdr0586d242b79",
+    "n": "Patines de 4 ruedas ajustables",
+    "d": "Colores morado y rosado.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2875145cc856f794.jpg"
+   },
+   {
+    "id": "pdr0586d32ea2a",
+    "n": "Pizarra plegable para niños",
+    "d": "Giratoria, con tizas, borrador y plumas. Azul y rosada.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d7b2ab8f81b1aff9.jpg"
+   },
+   {
+    "id": "pdr0586d40673c",
+    "n": "Carro a control remoto todoterreno",
+    "d": "Rojo y blanco.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/464ee2f20ba774b7.jpg"
+   },
+   {
+    "id": "pdr0586d4237a0",
+    "n": "Muñeca bebé con ropita tejida",
+    "d": "Con gorrito y chupón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fea63bb26b14a075.jpg"
+   },
+   {
+    "id": "pdr0586d43378a",
+    "n": "Muñeca bebé con vestido y gorro",
+    "d": "Vestido verde o rosado.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7800dd21dcfe6dfe.jpg"
+   },
+   {
+    "id": "pdr0586d44195c",
+    "n": "Muñeca bebé con chaleco tejido",
+    "d": "Con gorrito tejido y falda de tul.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3e1ecc89b1f0cf6d.jpg"
+   },
+   {
+    "id": "pdr0586d452069",
+    "n": "Muñeca reborn con vestido café de tul",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c0bc288626aeec0b.jpg"
+   },
+   {
+    "id": "pdr0586d464dd0",
+    "n": "Muñeca reborn con vestido blanco de tul",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b00d7192f8c066d0.jpg"
+   },
+   {
+    "id": "pdr0586d47cf69",
+    "n": "Muñeca reborn con vestido rosado de tul",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/23faca9c4b5e6be5.jpg"
+   },
+   {
+    "id": "pdr0586d4833ed",
+    "n": "Muñeca reborn con abrigo beige y boina",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3645493f2b7f3d42.jpg"
+   },
+   {
+    "id": "pdr0586d49f9f5",
+    "n": "Muñeca reborn con traje café de orejitas",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c8b42f7a0309a816.jpg"
+   },
+   {
+    "id": "pdr0586d4a974f",
+    "n": "Muñeca reborn con abrigo rosado y boina",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5cf25904b178e246.jpg"
+   },
+   {
+    "id": "pdr0586d4b7edc",
+    "n": "Muñeca reborn con ropita amarilla tejida",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/23e76d953f7db4ae.jpg"
+   },
+   {
+    "id": "pdr0586d4c9c0d",
+    "n": "Muñeca reborn con vestido turquesa y capa",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e9df1e0fb2973aab.jpg"
+   },
+   {
+    "id": "pdr0586d4d5f86",
+    "n": "Muñeca reborn con abrigo café y gorro",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/57a15fc64b53488a.jpg"
+   },
+   {
+    "id": "pdr0586d4ee0ca",
+    "n": "Muñeca reborn con abrigo de peluche café",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c690e482f82c5871.jpg"
+   },
+   {
+    "id": "pdr0586d4f23ce",
+    "n": "Muñeca reborn con chaleco de peluche rosado",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e08f4e99521ab841.jpg"
    }
   ]
  },
@@ -10921,6 +12065,28 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip"
+   },
+   {
+    "id": "pdr0586d33ab56",
+    "n": "Bicicleta para niña con rodines",
+    "d": "Tallas 14, 16 y 18. Rosada.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/edaec26a18bf849d.jpg"
+   },
+   {
+    "id": "pdr0586d348f81",
+    "n": "Bicicleta para niño con rodines",
+    "d": "Tallas 14, 16 y 18. Azul, naranja y verde.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d692c7639b317b30.jpg"
    }
   ]
  },
@@ -11026,6 +12192,171 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip"
+   },
+   {
+    "id": "pjl02bd8801df7",
+    "n": "Sofá cama infantil Batman",
+    "d": "Sillón de felpa que se abre en cama (120 x 50 cm).",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/178289f382fe4df8.jpg"
+   },
+   {
+    "id": "pjl02bd88197f9",
+    "n": "Sofá cama infantil Minnie",
+    "d": "Sillón de felpa que se abre en cama (120 x 50 cm).",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/20e81a1070531ebd.jpg"
+   },
+   {
+    "id": "pjl02bd8821e1c",
+    "n": "Sofá cama infantil Mickey",
+    "d": "Sillón de felpa que se abre en cama (120 x 50 cm).",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/09196e854cedf11f.jpg"
+   },
+   {
+    "id": "pjl02bd883a67a",
+    "n": "Sofá cama infantil oso de fresa",
+    "d": "Sillón de felpa que se abre en cama (120 x 50 cm).",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5e4db9264a44d037.jpg"
+   },
+   {
+    "id": "pjl02bd884579c",
+    "n": "Sofá cama infantil Winnie Pooh",
+    "d": "Sillón de felpa que se abre en cama (120 x 50 cm).",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cd156df3c9fecc54.jpg"
+   },
+   {
+    "id": "pjl02bd8853e68",
+    "n": "Sofá cama infantil Pikachu",
+    "d": "Sillón de felpa que se abre en cama (120 x 50 cm).",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3779a107eb2b4cb0.jpg"
+   },
+   {
+    "id": "pjl02bd886506d",
+    "n": "Sofá cama infantil Stitch",
+    "d": "Sillón de felpa que se abre en cama (120 x 50 cm).",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0f7592a7eeeff63c.jpg"
+   },
+   {
+    "id": "pjl02bd887d76c",
+    "n": "Sofá cama infantil Spiderman",
+    "d": "Sillón de felpa que se abre en cama (120 x 50 cm).",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/bbca83d53221079b.jpg"
+   },
+   {
+    "id": "pjl03a78f001ef",
+    "n": "Tocador infantil blanco con espejo LED y banco",
+    "d": "Con repisas, gavetas y banco.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f48916c3a9f1169e.jpg"
+   },
+   {
+    "id": "pjl03a78f15a30",
+    "n": "Tocador infantil rosado con espejo",
+    "d": "Con repisa, gavetas y banco.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/583e824c189f1d95.jpg"
+   },
+   {
+    "id": "pjl03a78f90bda",
+    "n": "Tocador coqueta con luz LED SF2196",
+    "d": "Espejo LED táctil con 3 tonos de luz, 9 gavetas y banquito. 140 x 110 x 40 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b3926490448c8cef.jpg"
+   },
+   {
+    "id": "pjl03a78fc4d31",
+    "n": "Tocador coqueta con luz LED SF2202",
+    "d": "Espejo redondo LED táctil, 7 gavetas, repisas y banquito. 126 x 100 x 35 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/982e6927e579926e.jpg"
+   },
+   {
+    "id": "pjl03a78fdbddd",
+    "n": "Tocador coqueta con luz grande SF2198",
+    "d": "Espejo triple con luz LED, 9 gavetas, gaveta con llave y banco. 135 x 100 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e9a927a14c912d78.jpg"
+   },
+   {
+    "id": "pjl03a79021925",
+    "n": "Tocador coqueta negro y blanco con espejo LED",
+    "d": "Espejo LED táctil, gavetas, repisas y banquita.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6c822a2bf5ccdb69.jpg"
+   },
+   {
+    "id": "pjl03a79090621",
+    "n": "Mecedora acolchada gris",
+    "d": "Mecedora con cojín acolchado. Gris claro y gris oscuro.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/17ce3a7fd9a3ca8f.jpg"
    }
   ]
  },
@@ -11136,6 +12467,325 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/25e408e05302cef8.jpg"
+   },
+   {
+    "id": "pjl02bd872d148",
+    "n": "Irrigador bucal portátil 230 ml",
+    "d": "Recargable por USB, con 4 boquillas. Colores rosado, verde y beige.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/328bc8258354219a.jpg"
+   },
+   {
+    "id": "pjl02bd875d15c",
+    "n": "Cepillo moldeador de aire caliente 5 en 1 turquesa",
+    "d": "Seca, alisa, da volumen y riza. 5 cabezales y estuche.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2ccb00c0e0af0ed9.jpg"
+   },
+   {
+    "id": "pjl02bd8764c33",
+    "n": "Cepillo moldeador de aire caliente 7 en 1 rojo",
+    "d": "7 accesorios: cepillos, rizadores, alisador y concentrador. Con estuche.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5871bae9d3e024aa.jpg"
+   },
+   {
+    "id": "pjl02bd877b877",
+    "n": "Cepillo moldeador de aire caliente gris (estuche café)",
+    "d": "Cabezales intercambiables para secar, alisar y rizar. Con estuche.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e00a0462dd00afb5.jpg"
+   },
+   {
+    "id": "pjl02bd878a808",
+    "n": "Cepillo moldeador de aire caliente gris (estuche azul)",
+    "d": "Cabezales intercambiables para secar, alisar y rizar. Con estuche.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8db0f00680d5f151.jpg"
+   },
+   {
+    "id": "pjl02bd879183a",
+    "n": "Cepillo moldeador de aire caliente blanco",
+    "d": "Cabezales intercambiables para secar, alisar y rizar. Con estuche.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/29338af5285400cb.jpg"
+   },
+   {
+    "id": "pjl02bd87aa716",
+    "n": "Cepillo moldeador de aire caliente azul y dorado",
+    "d": "Cabezales intercambiables para secar, alisar y rizar. Con estuche.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fd37dc33011d8500.jpg"
+   },
+   {
+    "id": "pjl02bd87be109",
+    "n": "Cepillo secador y alisador gris y morado",
+    "d": "Seca y alisa en un solo paso. 3 temperaturas y cable giratorio.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0b6e777526d0fb84.jpg"
+   },
+   {
+    "id": "pjl02bd87cc117",
+    "n": "Cepillo secador y alisador gris y oro rosa",
+    "d": "Seca y alisa en un solo paso. 3 temperaturas y cable giratorio.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d7c3c54745da6bdb.jpg"
+   },
+   {
+    "id": "pjl02bd87eb48b",
+    "n": "Remington Shine Therapy 2 en 1: cepillo secador y plancha",
+    "d": "Con aguacate y macadamia. Placas de cerámica.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1fc91aa3c8c143a9.jpg"
+   },
+   {
+    "id": "pjl02bd87fe31b",
+    "n": "Plancha Remington Shine Therapy aguacate",
+    "d": "Placas de cerámica con aguacate y macadamia. Temperatura digital.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6486f17fc33d1c7a.jpg"
+   },
+   {
+    "id": "pjl02bd8897e5b",
+    "n": "Kit de belleza 3 en 1 azul: plancha, rizador y peine",
+    "d": "Titanio, hasta 450 °F. Alisa, riza y crea ondas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/012840e4aaf6d040.jpg"
+   },
+   {
+    "id": "pjl02bd88a2fb9",
+    "n": "Kit de belleza 3 en 1 rosado: plancha, rizador y peine",
+    "d": "Titanio, hasta 450 °F. Alisa, riza y crea ondas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/52b04a34fbb19d84.jpg"
+   },
+   {
+    "id": "pjl02bd88dc84f",
+    "n": "Secador de pelo rosado y gris con accesorios",
+    "d": "Incluye boquillas, difusor y peine.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2275db60d56264f9.jpg"
+   },
+   {
+    "id": "pjl02bd8939b4e",
+    "n": "Set Bioaqua caracol",
+    "d": "Rutina facial completa con extracto de caracol.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/10b6496d7661293c.jpg"
+   },
+   {
+    "id": "pjl02bd8942b98",
+    "n": "Set Bioaqua aloe vera 99%",
+    "d": "Rutina facial completa: hidrata y calma la piel.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9dc7de3220106202.jpg"
+   },
+   {
+    "id": "pjl02bd895afc8",
+    "n": "Set Bioaqua niacinamida",
+    "d": "Rutina facial completa: piel uniforme y radiante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/19a6fb34dfd423f7.jpg"
+   },
+   {
+    "id": "pjl02bd8969f84",
+    "n": "Set Bioaqua vitamina C y ácido hialurónico",
+    "d": "Rutina facial completa: piel firme y luminosa.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/580b6d1367ea5434.jpg"
+   },
+   {
+    "id": "pjl02bd8975d06",
+    "n": "Set Bioaqua vitamina C",
+    "d": "Rutina facial completa: luminosidad y menos manchas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3551b289ec1cb524.jpg"
+   },
+   {
+    "id": "pjl02bd898bb44",
+    "n": "Set Bioaqua aguacate",
+    "d": "Rutina facial completa: nutre e hidrata.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9dc98cc9ef7f427f.jpg"
+   },
+   {
+    "id": "pjl02bd89943a7",
+    "n": "Set Bioaqua ácido hialurónico",
+    "d": "Rutina facial completa: hidratación profunda.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/aa848069ff479744.jpg"
+   },
+   {
+    "id": "pjl02bd89ad156",
+    "n": "Set Bioaqua rosas y ácido hialurónico",
+    "d": "Rutina facial completa: piel suave e hidratada.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0098ad11ba20ac85.jpg"
+   },
+   {
+    "id": "pjl02bd89bbc19",
+    "n": "Set Bioaqua arroz",
+    "d": "Rutina facial completa: piel suave y uniforme.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a565cbe6bba9836c.jpg"
+   },
+   {
+    "id": "pjl02bd89c5ad7",
+    "n": "Set Bioaqua centella asiática",
+    "d": "Rutina facial completa: calma y repara la piel.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e1f08772f1effe5b.jpg"
+   },
+   {
+    "id": "pjl02bd89da9bb",
+    "n": "Set Bioaqua retinol",
+    "d": "Rutina facial completa: renueva y suaviza la piel.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e41016302ec5c7d7.jpg"
+   },
+   {
+    "id": "pjl02bd89e7981",
+    "n": "Set Bioaqua vitamina E y B5",
+    "d": "Rutina facial completa: piel hidratada y luminosa.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b99adad5e3e9eeae.jpg"
+   },
+   {
+    "id": "pmx6cebda1292a4",
+    "n": "Masajeador cervical",
+    "d": "Almohada de masaje para cuello y hombros. Diseño ergonómico y fácil de usar. Incluye caja original.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3d8e5317195a187a.jpg"
+   },
+   {
+    "id": "pjl03a79004cdf",
+    "n": "Crema aclaradora Carotone 3 en 1 300 ml",
+    "d": "Unifica el tono y reduce manchas. Con colágeno y protección solar.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/314a2dc6946aabe3.jpg"
+   },
+   {
+    "id": "pdr0586d1efdf8",
+    "n": "Kit de afeitado 2 en 1",
+    "d": "Cortadora de cabello y afeitadora eléctrica recargable.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/589fb05c4830f125.jpg"
    }
   ]
  },
@@ -11537,6 +13187,94 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/315cb3d16440f1df.jpg"
+   },
+   {
+    "id": "pdr0586d2adaf8",
+    "n": "Reloj inteligente infantil KR-918 Toy Story",
+    "d": "Mini 41 mm, con correas de repuesto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/18c3a5e5e41edb8e.jpg"
+   },
+   {
+    "id": "pdr0586d2b645b",
+    "n": "Reloj inteligente infantil KR-918 Stitch rosado",
+    "d": "Mini 41 mm, con correas de repuesto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ecddea08ead3e891.jpg"
+   },
+   {
+    "id": "pdr0586d2cf697",
+    "n": "Reloj inteligente infantil KR-918 Sonic",
+    "d": "Mini 41 mm, con correas de repuesto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d134385b29c94d02.jpg"
+   },
+   {
+    "id": "pdr0586d2d4adc",
+    "n": "Reloj inteligente infantil KR-918 Stitch azul",
+    "d": "Mini 41 mm, con correas de repuesto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/12aa3bf1dd8bd06b.jpg"
+   },
+   {
+    "id": "pdr0586d2e7591",
+    "n": "Reloj inteligente infantil KR-918 Spider-Man",
+    "d": "Mini 41 mm, con correas de repuesto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/61ed3d3fda9fb493.jpg"
+   },
+   {
+    "id": "pdr0586d2fe64b",
+    "n": "Reloj inteligente infantil KR-918 Minnie",
+    "d": "Mini 41 mm, con correas de repuesto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/046a734d26492efc.jpg"
+   },
+   {
+    "id": "pdr0586d30009e",
+    "n": "Reloj inteligente infantil KR-918 Superman",
+    "d": "Mini 41 mm, con correas de repuesto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d28deab8289f4175.jpg"
+   },
+   {
+    "id": "pdr0586d314fde",
+    "n": "Reloj inteligente infantil KR-918 Hello Kitty",
+    "d": "Mini 41 mm, con correas de repuesto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/72fce7267a96b258.jpg"
    }
   ]
  },
@@ -12717,6 +14455,17 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/86003c0772490bbf.jpg"
+   },
+   {
+    "id": "pjl03a78fbcd0d",
+    "n": "Medias navideñas Grinch",
+    "d": "Medias largas de Navidad, 4 diseños.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b62ec947183ca418.jpg"
    }
   ]
  },
@@ -13381,6 +15130,116 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/e714279895112094.jpg"
+   },
+   {
+    "id": "pdr0586d356f23",
+    "n": "Camiseta de niña estampado perrito",
+    "d": "Varios colores.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e228ef473b3ce2a4.jpg"
+   },
+   {
+    "id": "pdr0586d368363",
+    "n": "Camiseta de niño Volcom gris",
+    "d": "Estampado en la espalda.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/64277bb0a57db959.jpg"
+   },
+   {
+    "id": "pdr0586d373006",
+    "n": "Camiseta de niño Rip Curl gris",
+    "d": "Estampado en la espalda.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/08b55d8bb90aff8a.jpg"
+   },
+   {
+    "id": "pdr0586d38ce2e",
+    "n": "Camiseta de niño Volcom amarilla neón",
+    "d": "Estampado en la espalda.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6147724b9970c9e7.jpg"
+   },
+   {
+    "id": "pdr0586d39c151",
+    "n": "Camiseta de niño Billabong gris",
+    "d": "Estampado en la espalda.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9d0f109af98e0097.jpg"
+   },
+   {
+    "id": "pdr0586d3af704",
+    "n": "Camiseta de niño Billabong verde",
+    "d": "Estampado en la espalda.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ee70e1df320158fd.jpg"
+   },
+   {
+    "id": "pdr0586d3b5cc2",
+    "n": "Camiseta de niño Nike verde",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b2fefbcff15d8529.jpg"
+   },
+   {
+    "id": "pdr0586d3c4b70",
+    "n": "Camiseta de niño Fox verde",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5fd4583767b3fe62.jpg"
+   },
+   {
+    "id": "pdr0586d3dc2b9",
+    "n": "Camiseta de niño gris con logo rojo",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/bf86b76f2e656e38.jpg"
+   },
+   {
+    "id": "pdr0586d3e6245",
+    "n": "Camiseta de niño Tommy gris",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1aee938d46503308.jpg"
    }
   ]
  },
@@ -13507,6 +15366,17 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/c370cb7352067925.jpg"
+   },
+   {
+    "id": "pdr0586d27e141",
+    "n": "Conjunto liso de hombre camiseta y short",
+    "d": "Tela tulum. Beige, gris, rojo y verde. Tallas S, M, L y XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/21251e3dff9734dc.jpg"
    }
   ]
  },
@@ -14262,6 +16132,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-06T02:35:11.350Z";
+window.PRODUCTOS_ACT = "2026-12-10T14:33:30.678Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
