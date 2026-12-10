@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"159"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"160"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -505,7 +505,12 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .crow .sal{text-align:right}.crow .sal small{display:block;color:#667085;font-size:.78rem;font-weight:700}.crow .sal b{font:800 1.5rem var(--display,Poppins);white-space:nowrap}
 .crow .acc{display:flex;gap:8px;align-items:center;position:relative}.crow .acc>.btn{min-height:46px;padding:10px 14px;font-weight:800}
 .crow .rmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid #E4E7EC;border-radius:14px;box-shadow:0 18px 40px -12px rgba(16,24,40,.35);padding:8px;display:grid;gap:6px;min-width:220px}
-.crow .rmenu[hidden]{display:none}.crow .rmenu .btn{justify-content:flex-start;width:100%;text-align:left}
+.crow .rmenu[hidden]{display:none}
+.subs{display:grid;gap:8px;margin:-4px 0 6px 38px;padding-left:14px;border-left:3px dashed #E4E7EC}
+.clc.c2.crow.sub{padding:11px 14px;grid-template-columns:44px minmax(0,1fr) auto auto}.crow.sub .av{width:44px;height:44px;font-size:1rem;border-radius:12px}.crow.sub .nm b{font-size:1.02rem}.crow.sub .sal b{font-size:1.25rem}.crow.sub .acc>.btn{min-height:42px}
+.subtg{display:inline-block;margin-top:6px;margin-left:6px;border:1px solid #D0D5DD;background:#F9FAFB;color:#344054;border-radius:999px;padding:4px 11px;font:700 .8rem inherit;font-family:inherit;cursor:pointer}.subtg:hover{background:#F2F4F7}
+.subvac{margin:0;padding:6px 4px}
+@media (max-width:700px){.subs{margin-left:12px;padding-left:8px}.clc.c2.crow.sub{grid-template-columns:40px minmax(0,1fr)}.crow.sub .av{width:40px;height:40px}}.crow .rmenu .btn{justify-content:flex-start;width:100%;text-align:left}
 @media (max-width:700px){.clsum.clfil{grid-template-columns:repeat(2,1fr)}.clc.c2.crow{grid-template-columns:46px minmax(0,1fr);row-gap:8px}.crow .av{width:46px;height:46px;align-self:start}.crow .sal{grid-column:2;text-align:left;display:flex;gap:8px;align-items:baseline}.crow .acc{grid-column:1/-1}.crow .acc>.btn:first-child{flex:1}.crow .sal b{font-size:1.35rem}}
 .clc.c2{border:0;border-radius:20px;padding:0;gap:0;overflow:hidden;box-shadow:inset 0 4px 0 var(--k,#98A2B3),0 1px 2px rgba(16,24,40,.06),0 8px 24px -12px rgba(16,24,40,.18);transition:transform .2s,box-shadow .2s}
 .clc.c2:hover{transform:translateY(-3px);box-shadow:inset 0 4px 0 var(--k,#98A2B3),0 18px 34px -14px rgba(16,24,40,.28)}
@@ -2387,15 +2392,33 @@ function clRender(){
     const est=o.atr>0?`Atrasado ${money(o.atr)}${o.venc?" · "+o.venc+" vencido"+(o.venc===1?"":"s"):""}`:o.saldo<=0?(o.canc.length?"✅ Cancelado":"✓ Sin saldo"):pronto?`Paga ${dPr<=0?"hoy":dPr===1?"mañana":"el "+fLarga(o.nx.prox).slice(0,5)} · ${money(o.nx.montoProx)}`:o.nx?`Al día · próximo pago ${fLarga(o.nx.prox).slice(0,5)}`:"Al día";
     return`<div class="clc c2 crow ${col}" data-open="${o.c.id}" tabindex="0" role="button" aria-label="Ver fichas de ${esc(o.c.n)}">
     <div class="av">${esc(ini2(o.c.n))}</div>
-    <div class="nm"><b>${esc(o.c.n)}</b><small>${t?`${t.slice(0,4)}-${t.slice(4)}`:"Sin teléfono"} · ${o.ps.length} préstamo${o.ps.length===1?"":"s"}</small><span class="st ${col}">${est}</span>${viejo?`<small class="vj">🕰️ Más viejo: ${esc(ctaN(viejo))} · ${money(viejo.saldo)}${viejo.ini?" desde "+fLarga(viejo.ini).slice(0,5):""}</small>`:""}</div>
+    <div class="nm"><b>${esc(o.c.n)}</b><small>${t?`${t.slice(0,4)}-${t.slice(4)}`:"Sin teléfono"} · ${o.ps.length} préstamo${o.ps.length===1?"":"s"}</small><span class="st ${col}">${est}</span>${viejo?`<small class="vj">🕰️ Más viejo: ${esc(ctaN(viejo))} · ${money(viejo.saldo)}${viejo.ini?" desde "+fLarga(viejo.ini).slice(0,5):""}</small>`:""}${clSubN(o)>0?`<button type="button" class="subtg" data-subtg="${o.c.id}">${clSubOff.has(o.c.id)?`👥 Ver sus ${clSubN(o)} clientes ▾`:`👥 Sus clientes (${clSubN(o)}) · ocultar ▴`}</button>`:""}</div>
     <div class="sal"><small>Debe</small><b>${money(o.saldo)}</b></div>
     <div class="acc">${o.saldo>0?`<button class="btn main" data-cl="abonar" data-id="${o.c.id}">💵 Cobrar</button>`:""}${o.saldo>0&&t?`<a class="btn ok" target="_blank" rel="noopener" title="Mandar estado de cuenta por WhatsApp" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(o.c,o.ps))}">📲</a>`:""}<button class="btn ghost" data-cl="edit" data-id="${o.c.id}" title="Editar todo: cliente, préstamos y abonos">✏️ Editar</button><button type="button" class="btn ghost rmas" data-rmas="${o.c.id}" title="Más opciones">⋯</button>
       <div class="rmenu" hidden>${o.ps.some(x=>x.saldo<=0)?`<button class="btn ghost small" data-cl="retomar" data-id="${o.c.id}">🔁 Retomar préstamo</button>`:""}<button class="btn ghost small" data-cl="prest" data-id="${o.c.id}">➕ Nuevo préstamo</button>${o.saldo>0?`<button class="btn ghost small" data-cl="cancelar" data-id="${o.c.id}">✅ Marcar cancelado</button>`:o.canc.length?`<button class="btn ghost small" data-cl="reactivar" data-id="${o.c.id}">↩ Reactivar</button>`:""}<button type="button" class="btn ghost small cdel" data-cdel="${o.c.id}">🗑 Eliminar cliente</button></div></div>
-  </div>`}).join(""):(()=>{/* No tiene préstamos: si está en Facturación, ofrecer hacerle uno */
+  </div>${clSubs(o,q,en7,hoyI,ini2,t)}`}).join(""):(()=>{/* No tiene préstamos: si está en Facturación, ofrecer hacerle uno */
     const fac=q?(DB.clientes||[]).filter(c=>nrmQ([c.n,c.tel].join(" ")).includes(q)).slice(0,6):[];
     return`<div class="muted" style="padding:20px">No hay nadie en <b>préstamos</b> con «${esc($("prQ").value.trim())}».${fac.length?`<br><br>En <b>Facturación</b> sí está:<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${fac.map(c=>`<button type="button" class="btn ok small" data-prfac="${esc(c.n)}" data-tel="${esc(c.tel||"")}">➕ Préstamo a ${esc(c.n)}</button>`).join("")}</div>`:""}</div>`})();
   $("clList").querySelectorAll("[data-prfac]").forEach(b=>b.onclick=()=>{qaLimpiar();$("prAddBox").open=true;$("qaN").value=b.dataset.prfac;$("qaT").value=b.dataset.tel||"";qaPrev();try{qaYa()}catch(_){}$("prAddBox").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("qaP").focus(),300)});
 }
+// 👥 Clientes de un cliente (ej. ROSI/ESTER COCINA 2): cada uno sale en su propia fila, igual a los demás. Solo cambia cómo se ve.
+const clSubOff=new Set((()=>{try{return JSON.parse(localStorage.getItem("dlx-clsub-off")||"[]")}catch(_){return[]}})());
+const clSubNom=x=>String(x.p.n).includes("/")?String(x.p.n).split("/").slice(1).join("/").trim():"";
+const clSubL=o=>o.ps.filter(x=>x.saldo>0&&clSubNom(x));
+const clSubN=o=>{const l=clSubL(o);return l.length>=2||(l.length===1&&o.ps.length>1)?l.length:0};
+function clSubs(o,q,en7,hoyI,ini2,t){if(!clSubN(o)||clSubOff.has(o.c.id))return"";
+  const fx={atr:x=>x.atrasado>0,sem:x=>x.atrasado>0||(x.prox&&x.prox<=en7),ok:x=>!x.atrasado,todos:()=>true}[clFil]||(()=>true);
+  let l=clSubL(o).filter(fx);const qm=q&&l.filter(x=>nrmQ(x.p.n).includes(q));if(qm&&qm.length)l=qm;
+  l.sort((a,b)=>b.atrasado-a.atrasado||(a.prox||"9").localeCompare(b.prox||"9"));
+  return`<div class="subs">${l.map(x=>{const nn=clSubNom(x),d=x.prox?Math.round((dISO(x.prox)-dISO(hoyI))/864e5):null,pronto=!x.atrasado&&d!=null&&d<=3,col=x.atrasado?"r":pronto?"y":"g";
+    const ve=prCuotas(x).filter(c=>!c.pag&&c.ve).length;
+    const est=x.atrasado?`Atrasado ${money(x.atrasado)}${ve?" · "+ve+" vencida"+(ve===1?"":"s"):""}`:pronto?`Paga ${d<=0?"hoy":d===1?"mañana":"el "+fLarga(x.prox).slice(0,5)} · ${money(x.montoProx)}`:x.prox?`Al día · próximo pago ${fLarga(x.prox).slice(0,5)}`:"Al día";
+    return`<div class="clc c2 crow sub ${col}" data-open="${o.c.id}" data-sub="${esc(x.key)}" tabindex="0" role="button" aria-label="Ver ficha de ${esc(nn)}">
+      <div class="av">${esc(ini2(nn))}</div>
+      <div class="nm"><b>${esc(nn)}</b><small>👥 Cliente de ${esc(o.c.n)}${x.ini?" · desde "+fLarga(x.ini).slice(0,5):""}</small><span class="st ${col}">${est}</span></div>
+      <div class="sal"><small>Debe</small><b>${money(x.saldo)}</b></div>
+      <div class="acc"><button class="btn main" data-cl="abonar" data-id="${o.c.id}" data-k="${esc(x.key)}">💵 Cobrar</button>${t?`<a class="btn ok" target="_blank" rel="noopener" title="Mandar estado de cuenta por WhatsApp a ${esc(o.c.n)}" href="https://wa.me/506${t}?text=${encodeURIComponent(clEstado(o.c,[x]))}">📲</a>`:""}<button class="btn ghost" data-cl="verk" data-id="${o.c.id}" data-k="${esc(x.key)}">🗂️ Ficha</button></div>
+    </div>`}).join("")||`<p class="muted subvac">Ninguno de sus clientes entra en este filtro.</p>`}</div>`}
 let clFil="todos";
 const clSelK=new Map();
 function clPsRender(c){const ps=prestDe(c).map(prInfo),box=$("clPs");if(!ps.length){box.hidden=true;return}
@@ -2412,7 +2435,8 @@ $("clList").addEventListener("click",e=>{const sb=e.target.closest("[data-sel]")
     const n=prestDe(c).length;if(!confirm(`¿Eliminar a ${c.n} con ${n} préstamo${n===1?"":"s"} y todos sus pagos?\n\nEsto no se puede deshacer.`))return;
     clEliminar(c);clSelK.delete(c.id);clRender();try{prRender()}catch(_){}return}},true);
 $("clList").addEventListener("click",e=>{const m=e.target.closest(".clmas");if(!m)return;e.stopPropagation();const sub=m.previousElementSibling;const ab=sub.classList.toggle("corta");m.textContent=ab?`Ver los ${sub.children.length} préstamos ▾`:"Ver menos ▴"},true);
-$("clList").onclick=e=>{if(e.target.closest("a"))return;const rm=e.target.closest("[data-rmas]");if(rm){e.stopPropagation();const mn=rm.parentElement.querySelector(".rmenu");document.querySelectorAll("#clList .rmenu").forEach(x=>{if(x!==mn)x.hidden=true});mn.hidden=!mn.hidden;return}const b=e.target.closest("[data-cl]");const card=e.target.closest(".clc");if(!card)return;const c=prClientes().find(x=>x.id===(b?b.dataset.id:card.dataset.open));if(!c)return;const a=b?b.dataset.cl:"ver";
+$("clList").onclick=e=>{if(e.target.closest("a"))return;const tg=e.target.closest("[data-subtg]");if(tg){e.stopPropagation();const id=tg.dataset.subtg;clSubOff.has(id)?clSubOff.delete(id):clSubOff.add(id);try{localStorage.setItem("dlx-clsub-off",JSON.stringify([...clSubOff]))}catch(_){}clRender();return}
+  {const sc=e.target.closest(".crow.sub");if(sc&&!e.target.closest("[data-rmas]")){const c=prClientes().find(x=>x.id===sc.dataset.open);const bb=e.target.closest("[data-cl]");if(c){if(bb&&bb.dataset.cl==="abonar"){clFicha(c,sc.dataset.sub);return}clSel(c);fxAbrir(sc.dataset.sub);return}}}const rm=e.target.closest("[data-rmas]");if(rm){e.stopPropagation();const mn=rm.parentElement.querySelector(".rmenu");document.querySelectorAll("#clList .rmenu").forEach(x=>{if(x!==mn)x.hidden=true});mn.hidden=!mn.hidden;return}const b=e.target.closest("[data-cl]");const card=e.target.closest(".clc");if(!card)return;const c=prClientes().find(x=>x.id===(b?b.dataset.id:card.dataset.open));if(!c)return;const a=b?b.dataset.cl:"ver";
   if(a==="edit"){qaEditarCliente(c);return}
   if(a==="cancelar"){cancElegir(c,"cancelar",clSelK.get(c.id));return}
   if(a==="reactivar"){cancElegir(c,"reactivar");return}
