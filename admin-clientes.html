@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"170"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"171"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -552,7 +552,21 @@ div:has(> input:not(.nlock)) .nbtn{display:none}
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <link rel="stylesheet" href="tema-interno.css?v=2"><script src="supabase-config.js"></script>
 <script src="prov-wa.js?v=2"></script>
-</head>
+<style>/* Menú de arriba: botones con ícono, ordenados y que quepan todos (sin barra para deslizar) */
+nav.atabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px;max-width:none!important;width:100%;overflow:visible!important;padding:6px!important;border-radius:16px!important;background:var(--chip)}
+nav.atabs a{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:8px 4px!important;border-radius:12px!important;text-align:center;font:700 .78rem/1.1 var(--body,system-ui)!important;color:var(--muted);white-space:nowrap;text-decoration:none;transition:transform .16s ease,background .16s,box-shadow .16s,color .16s;-webkit-tap-highlight-color:transparent}
+nav.atabs a i{font-style:normal;font-size:1.4rem;line-height:1;transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+nav.atabs a span.tl{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+nav.atabs a:hover{background:var(--surface);color:var(--ink);transform:translateY(-2px);box-shadow:0 6px 16px -8px rgba(30,16,60,.35)}
+nav.atabs a:hover i{transform:scale(1.18) rotate(-6deg)}
+nav.atabs a:active{transform:scale(.95)}
+nav.atabs a[aria-current="page"]{background:linear-gradient(135deg,#7c3aed,#5b21b6)!important;color:#fff!important;box-shadow:0 8px 20px -8px rgba(124,58,237,.7)!important}
+nav.atabs a[aria-current="page"] i{transform:scale(1.1)}
+nav.atabs a .tnl{position:absolute;top:4px;left:6px;margin:0}nav.atabs a .bdg{position:absolute;top:4px;right:6px;margin:0;font-size:.68rem;min-width:18px;padding:1px 5px;box-shadow:0 0 0 2px var(--chip);animation:bdgPulso 2s infinite}
+@keyframes bdgPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@media (max-width:700px){nav.atabs{grid-template-columns:repeat(4,1fr)}nav.atabs a{min-height:54px;font-size:.72rem!important}nav.atabs a i{font-size:1.25rem}}
+@media (prefers-reduced-motion:reduce){nav.atabs a,nav.atabs a i,nav.atabs a .bdg{transition:none;animation:none}}
+</style></head>
 <body class="locked"><div id="dlxSplash" class="e2" style="position:fixed;inset:0;z-index:99999;background:#07040d;overflow:hidden;transition:opacity .6s ease;perspective:900px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><style>
 #dlxSplash .bl{position:absolute;border-radius:50%;filter:blur(60px);mix-blend-mode:screen;opacity:.85}
 #dlxSplash .b1{width:46vmax;height:46vmax;background:#7c3aed;left:5%;top:5%;animation:dlxM1 4s ease-in-out infinite alternate}
@@ -705,7 +719,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     </div>
    </div></div>
    <div class="wrap tabrow">
-    <nav class="atabs" aria-label="Secciones"><a href="panel.html">📊 Panel</a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda">🏠 Tienda</a><a href="admin.html">📦 Productos</a><a href="admin.html#inventario">🗃️ Inventario</a><a href="#clientes" id="tabCli" aria-current="page">🧾 Facturación</a><a href="#pagos" id="tabPag">💰 Pagos</a><a href="#negocio" id="tabNeg">📈 Negocio</a><a href="#calc" id="tabCalc" title="Calculadora de precio y margen">🏷️ Calculadora</a><a href="#cobros" id="tabCob">📒 Cobros</a><a href="#pedidos" id="tabPed">🛒 Pedidos</a><a href="chat-clientes.html">💬 Clientes</a><a href="#claves" id="tabClv">🔐 Claves</a></nav>
+    <nav class="atabs" aria-label="Secciones"><a href="panel.html"><i>📊</i><span class="tl">Panel</span></a><a href="index.html" target="_blank" rel="noopener" title="Abrir la página principal de la tienda"><i>🏠</i><span class="tl">Tienda</span></a><a href="admin.html"><i>📦</i><span class="tl">Productos</span></a><a href="admin.html#inventario"><i>🗃️</i><span class="tl">Inventario</span></a><a href="#clientes" id="tabCli" aria-current="page"><i>🧾</i><span class="tl">Facturación</span></a><a href="#pagos" id="tabPag"><i>💰</i><span class="tl">Pagos</span></a><a href="#negocio" id="tabNeg"><i>📈</i><span class="tl">Negocio</span></a><a href="#calc" id="tabCalc" title="Calculadora de precio y margen"><i>🏷️</i><span class="tl">Calculadora</span></a><a href="#cobros" id="tabCob"><i>📒</i><span class="tl">Cobros</span></a><a href="#pedidos" id="tabPed"><i>🛒</i><span class="tl">Pedidos</span></a><a href="chat-clientes.html"><i>💬</i><span class="tl">Clientes</span></a><a href="#claves" id="tabClv"><i>🔐</i><span class="tl">Claves</span></a></nav>
    </div>
    <div class="wrap actrow">
     <button class="btn act" id="atrBtn">📲 Atrasados</button>
@@ -2140,7 +2154,7 @@ function prAlertas(){
   const tab=$("tabCob");
   const cls=(DB&&DB.prest?prClientes():[]).map(c=>{const ps=prestDe(c).map(prInfo).filter(x=>x.saldo>0);const ven=ps.filter(x=>x.dias!=null&&x.dias<0),hoy=ps.filter(x=>x.dias===0);
     return{c,ps,ven,hoy,atr:ps.reduce((a,x)=>a+x.atrasado,0),hoyM:hoy.reduce((a,x)=>a+x.montoProx,0)}}).filter(o=>o.ven.length||o.hoy.length).sort((a,b)=>b.atr-a.atr);
-  if(tab){tab.innerHTML="📒 Cobros"+(cls.length?`<span class="bdg" title="Clientes con pagos vencidos o que vencen hoy">${cls.length}</span>`:"")}
+  if(tab){tab.innerHTML='<i>📒</i><span class="tl">Cobros</span>'+(cls.length?`<span class="bdg" title="Clientes con pagos vencidos o que vencen hoy">${cls.length}</span>`:"")}
   const ver=cls.length;w.hidden=!ver;if(!ver)return;let alMin=false;try{alMin=localStorage.getItem("dlx-al-min")==="1"}catch(_){}
   if(!alSel)alSel=new Set(cls.map(o=>o.c.id));
   const env=k=>(DB.prestEnv||{})["c:"+k];

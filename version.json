@@ -1,10 +1,10 @@
 {
   "v": "2026-12-10T18:34:54.000Z",
-  "notas": "Abre más rápido: la pantalla de inicio dura menos y el programa carga menos cosas al abrir.",
+  "notas": "Menú de arriba nuevo: botones con ícono, ordenados y caben todos.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "170",
-    "admin.html": "77",
+    "admin-clientes.html": "171",
+    "admin.html": "78",
     "app.html": "54",
     "aprobar.html": "22",
     "catalogo.html": "62",
