@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"177"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"178"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2056,8 +2056,8 @@ $("prFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f
     const prev=(DB.prest&&DB.prest.lista)||[],web=prev.filter(p=>p.src==="web"),xl=prev.filter(p=>p.src!=="web"),usados=new Set();let nuevos=0,act=0;
     const nm=x=>String(x||"").toUpperCase().replace(/\s+/g," ").trim();
     const busca=p=>{let o=xl.find(q=>q.fi===p.fi&&nm(q.n)===nm(p.n)&&!usados.has(q));if(!o)o=xl.find(q=>nm(q.n)===nm(p.n)&&!usados.has(q));if(o)usados.add(o);return o};
-    const hoyX=isoD(new Date());const lista=r.lista.map(p=>{const o=busca(p);if(r.sinDetalle){p.ab=[];const ya=o?(o.ab||[]).reduce((a,b)=>a+(+b.m||0),0):0;if(p.abT>ya)p.ab=[{f:hoyX,m:p.abT-ya,d:ya?"Diferencia según Excel":"Abonado según Excel"}]}delete p.abT;const wab=o?(o.ab||[]).filter(a=>(r.sinDetalle||a.w)&&!p.ab.some(b=>b.f===a.f&&+b.m===+a.m)):[];if(o)act++;else nuevos++;const extra={};if(o&&o.ini)extra.ini=o.ini;if(o&&o.ints&&o.ints.length)extra.ints=o.ints;if(o&&o.canc)extra.canc=o.canc;return Object.assign({},p,{ab:[...p.ab,...wab].sort((q,s2)=>String(q.f).localeCompare(String(s2.f))),nota:o&&o.nota||""},extra)});
-    const sobran=xl.filter(q=>!usados.has(q)&&(q.pr||q.in||(q.ab||[]).length)).map(q=>Object.assign({},q,{fi:null,src:"web"}));
+    const hoyX=isoD(new Date());const lista=r.lista.map(p=>{const o=busca(p);p._old=o?(+o.in||0):0;if(r.sinDetalle){p.ab=[];const ya=o?(o.ab||[]).reduce((a,b)=>a+(+b.m||0),0):0;if(p.abT>ya)p.ab=[{f:hoyX,m:p.abT-ya,d:ya?"Diferencia según Excel":"Abonado según Excel"}]}delete p.abT;const wab=o?(o.ab||[]).filter(a=>(r.sinDetalle||a.w)&&!p.ab.some(b=>b.f===a.f&&+b.m===+a.m)):[];if(o)act++;else nuevos++;const extra={};if(o&&o.ini)extra.ini=o.ini;if(o&&o.ints&&o.ints.length)extra.ints=o.ints;if(o&&o.canc)extra.canc=o.canc;return Object.assign({},p,{ab:[...p.ab,...wab].sort((q,s2)=>String(q.f).localeCompare(String(s2.f))),nota:o&&o.nota||""},extra)});
+    prIntRevisar(lista);const sobran=xl.filter(q=>!usados.has(q)&&(q.pr||q.in||(q.ab||[]).length)).map(q=>Object.assign({},q,{fi:null,src:"web"}));
     DB.prest={act:new Date().toISOString(),fuente:f.name,lista:[...lista,...web,...sobran]};await saveDraft();prRender();
     toast(`Excel leído: ${act} actualizados, ${nuevos} nuevos${web.length+sobran.length?`, ${web.length+sobran.length} que no están en el Excel se mantienen`:""}. Toca 💾 Guardar.`)}
   catch(err){toast("No se pudo leer el Excel. Revisa tu internet e inténtalo otra vez.")}};
@@ -2072,6 +2072,12 @@ function prPegaLeer(txt){
     lista.push({fi:j-h,n,pr:num(r[1]),in:num(r[2]),abT:num(r[4]),ini:iso(r[6]),mod:tx(r[7]),cu:Math.max(0,num(r[8])),tel:tx(r[11]),ab:[]})}
   return lista;
 }
+/* 🔒 Ningún interés se suma sin el permiso del dueño: si el Excel trae interés nuevo o más alto, pregunta antes */
+function prIntRevisar(lista){const d=lista.filter(r=>(+r.in||0)>(+r._old||0));
+  if(d.length){const tot=d.reduce((a,r)=>a+(+r.in||0)-(+r._old||0),0);
+    const ok=confirm(`⚠️ El Excel trae INTERÉS en ${d.length} préstamo${d.length===1?"":"s"} (${money(tot)} más en total):\n\n${d.slice(0,15).map(r=>`• ${r.n}: ${money(+r._old||0)} → ${money(+r.in||0)}`).join("\n")}${d.length>15?`\n… y ${d.length-15} más`:""}\n\n¿Autoriza sumar ese interés?\n\nAceptar = sí, sumarlo\nCancelar = dejar el interés como estaba`);
+    if(!ok)d.forEach(r=>{r.in=+r._old||0});}
+  lista.forEach(r=>{delete r._old});return lista}
 function prPegaAbrir(){
   $("prBody").innerHTML=`<p class="muted" style="margin:0">En el Excel, hoja <b>Agregar Clientes</b>: selecciona desde <b>“Clientes / Monto Préstamo…”</b> (la fila de títulos) hasta el último cliente, cópialo (Ctrl+C) y pégalo aquí.</p>
   <textarea id="prPegaT" style="min-height:200px;font-size:.8rem" placeholder="Pega aquí la tabla del Excel…"></textarea><p class="err" id="prPegaE" hidden></p>
@@ -2085,10 +2091,10 @@ function prPegaAbrir(){
     const prev=(DB.prest&&DB.prest.lista)||[],web=prev.filter(p=>p.src==="web"),xl=prev.filter(p=>p.src!=="web"),usados=new Set();
     const busca=p=>{let o=xl.find(q=>q.fi===p.fi&&nm(q.n)===nm(p.n)&&!usados.has(q));if(!o)o=xl.find(q=>nm(q.n)===nm(p.n)&&!usados.has(q));if(o)usados.add(o);return o};
     let nuevos=0,act=0;const hoy=isoD(new Date());
-    const lista=l.map(p=>{const o=busca(p);o?act++:nuevos++;let ab=o?(o.ab||[]).slice():[];
+    const lista=l.map(p=>{const o=busca(p);p._old=o?(+o.in||0):0;o?act++:nuevos++;let ab=o?(o.ab||[]).slice():[];
       if(!ab.length&&p.abT>0)ab=[{f:hoy,m:p.abT,d:"Abonado según Excel"}];
       const r=Object.assign({},p,{ab,nota:o&&o.nota||""});delete r.abT;if(o&&o.ints&&o.ints.length)r.ints=o.ints;if(o&&o.canc)r.canc=o.canc;return r});
-    const sobran=xl.filter(q=>!usados.has(q)&&(q.pr||q.in||(q.ab||[]).length)).map(q=>Object.assign({},q,{fi:null,src:"web"}));DB.prest={act:new Date().toISOString(),fuente:"Pegado del Excel",lista:[...lista,...web,...sobran]};await saveDraft();prCerrar();prRender();
+    prIntRevisar(lista);const sobran=xl.filter(q=>!usados.has(q)&&(q.pr||q.in||(q.ab||[]).length)).map(q=>Object.assign({},q,{fi:null,src:"web"}));DB.prest={act:new Date().toISOString(),fuente:"Pegado del Excel",lista:[...lista,...web,...sobran]};await saveDraft();prCerrar();prRender();
     toast(`Listo: ${act} actualizados, ${nuevos} nuevos${web.length+sobran.length?`, ${web.length+sobran.length} que no están en el Excel se mantienen`:""}. Toca 💾 Guardar.`)};
 }
 document.querySelectorAll(".prPegaBtn").forEach(b=>b.onclick=prPegaAbrir);
@@ -2109,6 +2115,7 @@ async function prXls(){
 
 // --- Préstamos: registrar, editar, abonos y avisos de vencidos
 const PR_MODS=["Diario","Semanal","Quincenal","Mensual","Bimestral","Trimestral","Semestral","Anual"];
+const prIntSi=(nom,viejo,nuevo,pr)=>nuevo<=viejo||confirm(`¿Autoriza cobrar ${money(nuevo)} de INTERÉS a ${nom}?${viejo?`\n(antes tenía ${money(viejo)})`:""}\n\nPrestado ${money(pr)} + interés ${money(nuevo)} = ${money(pr+nuevo)}\n\nAceptar = sí, cobrar el interés\nCancelar = no guardar`);
 const prLista=()=>{if(!DB.prest)DB.prest={act:new Date().toISOString(),fuente:"",lista:[]};return DB.prest.lista};
 const prNum=v=>Math.max(0,Math.round(+String(v??"").replace(/[^\d.]/g,"")||0));
 function prForm(p){
@@ -2137,6 +2144,7 @@ function prForm(p){
   $("pfM").onchange=prev;prev();
   $("prF").onsubmit=async e=>{e.preventDefault();const d=v(),er=m=>{$("pfErr").textContent=m;$("pfErr").hidden=!m};
     if(!d.n)return er("Escribe el nombre del cliente.");if(!(d.pr+d.in))return er("Escribe el monto prestado.");if(!d.ini)return er("Elige la fecha del préstamo.");
+    if(!prIntSi(cliBase(d.n),n?0:(+p.in||0),d.in,d.pr))return;
     if(n){const np={id:"w"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),src:"web",...d,ab:[],creado:isoD(new Date())};prLista().push(np);cliGuardar(cliBase(np.n),np.tel);saveDraft();toast("Préstamo guardado. Recuerda ⬆ Publicar cambios.");prFicha(prInfo(np))}
     else{d.ini=p.ini||prInfo(p).ini||d.ini;if(!(await prClave(`Para cambiar el préstamo de ${cliBase(p.n)} escriba su clave.`)))return;Object.assign(p,d);saveDraft();toast("Cambios guardados");prFicha(prInfo(p))}};
   if(!n)$("pfDel").onclick=e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Seguro? Toca otra vez";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="🗑 Borrar préstamo"}},3500);return}
@@ -2238,6 +2246,7 @@ $("prAdd").onsubmit=async e=>{e.preventDefault();const d=qa(),er=m=>{$("qaErr").
   if(qaCli&&!qaEdit){if(!UP($("qaN").value))return er("Escribe el nombre del cliente.");qaGuardarCliente($("qaN").value,d.tel);saveDraft();toast("Cliente actualizado");qaLimpiar();$("prAddBox").open=false;try{clRender();prRender()}catch(_){}return}
   if(qaEdit){if(!d.n)return er("Escribe el nombre del cliente.");if(!(d.pr+d.in))return er("Escribe el monto prestado.");if(!d.ini)return er("Elige la fecha del préstamo.");
     const p=qaEdit;d.ini=p.ini||d.ini;/* la fecha del préstamo no se cambia */
+    if(!prIntSi(cliBase(p.n),+p.in||0,d.in,d.pr))return;
     if(!(await prClave(`Para cambiar el préstamo de ${cliBase(p.n)} escriba su clave.`)))return;
     if(qaCli){const viejo=UP(qaCli.n);qaGuardarCliente($("qaN").value,d.tel);if(cliBase(d.n)===viejo&&UP($("qaN").value)!==viejo)d.n=UP($("qaN").value)+d.n.slice(viejo.length)}
     Object.assign(p,{n:d.n,tel:d.tel,pr:d.pr,in:d.in,ini:d.ini,mod:d.mod,cu:d.cu});cliGuardar(cliBase(p.n),p.tel);saveDraft();
@@ -2245,6 +2254,7 @@ $("prAdd").onsubmit=async e=>{e.preventDefault();const d=qa(),er=m=>{$("qaErr").
   if(!d.n)return er("Escribe el nombre del cliente.");const tot=d.pr+d.in;if(!tot)return er("Escribe el monto prestado.");if(!d.ini)return er("Elige la fecha del préstamo.");
   if(d.sal!=null&&d.sal>tot)return er("El saldo no puede ser mayor que el total ("+money(tot)+").");
   if(!d.in&&$("qaI").value===""&&!confirm("No escribió interés. ¿Guardar el préstamo SIN interés (solo "+money(d.pr)+")?")){$("qaI").focus();return}
+  if(!prIntSi(cliBase(d.n),0,d.in,d.pr))return;
   const ab=[];if(d.sal!=null&&tot-d.sal>0)ab.push({f:isoD(new Date()),m:tot-d.sal,w:1,d:"Pagos anteriores"});
   const np={id:"w"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),src:"web",n:d.n,tel:d.tel,pr:d.pr,in:d.in,ini:d.ini,mod:d.mod,cu:d.cu,nota:"",ab,creado:isoD(new Date())};
   prLista().push(np);const ncl=cliGuardar(cliBase(np.n),np.tel);saveDraft();qaLimpiar();$("prAddBox").open=false;if(ncl){fxCli=ncl.id;fxKey=null;fxAbrir(prInfo(np).key)}prVer="todos";document.querySelectorAll("#prVer button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==="todos"));$("prQ").value=np.n;prRender();
@@ -2524,9 +2534,9 @@ $("clList").onclick=e=>{if(e.target.closest("a"))return;const tg=e.target.closes
   if(a==="retomar"){/* 🔁 Retomar: préstamo nuevo desde hoy con los datos del último préstamo pagado */
     const ps=prestDe(c).map(prInfo).filter(x=>x.saldo<=0).sort((x,y)=>String(y.ini||y.p.ini||"").localeCompare(String(x.ini||x.p.ini||"")));const v=ps.find(x=>(+x.p.pr||0)>0)||ps[0];
     qaLimpiar();$("prAddBox").open=true;$("qaN").value=c.n;$("qaT").value=c.tel||v&&v.p.tel||"";
-    if(v&&(+v.p.pr||0)>0){$("qaP").value=+v.p.pr;$("qaI").value=+v.p.in||0;$("qaM").value=v.p.mod||"Semanal";$("qaC").value=+v.p.cu||1}
+    if(v&&(+v.p.pr||0)>0){$("qaP").value=+v.p.pr;$("qaI").value="";$("qaM").value=v.p.mod||"Semanal";$("qaC").value=+v.p.cu||1}
     qaPrev();qaYa();$("prAddBox").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("qaP").focus(),300);
-    toast(v&&(+v.p.pr||0)>0?`🔁 Préstamo nuevo para ${c.n} con los datos del anterior (${money(+v.p.pr)} + ${money(+v.p.in||0)}). Revise y toque Guardar.`:`🔁 El préstamo anterior de ${c.n} no tiene monto: escriba el monto nuevo y toque Guardar.`);return}
+    toast(v&&(+v.p.pr||0)>0?`🔁 Préstamo nuevo para ${c.n} con el monto del anterior (${money(+v.p.pr)}). El interés queda en blanco: escríbalo solo si lo va a cobrar.`:`🔁 El préstamo anterior de ${c.n} no tiene monto: escriba el monto nuevo y toque Guardar.`);return}
   if(a==="mover"){clMover(c);return}
   if(a==="prest"){qaLimpiar();$("prAddBox").open=true;$("qaN").value=c.n;$("qaT").value=c.tel||"";qaPrev();qaYa();$("prAddBox").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("qaD").focus(),300);return}
   if(b&&a==="abonar"){clFicha(c);return}
