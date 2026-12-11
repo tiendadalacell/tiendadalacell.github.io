@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-11T00:32:03.000Z",
-  "notas": "Gastos vuelve a su botón de siempre.",
+  "v": "2026-12-11T00:32:21.000Z",
+  "notas": "Menú: 💸 Gastos ahora está a la par de 💰 Pagos.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "181",
-    "admin.html": "98",
+    "admin-clientes.html": "182",
+    "admin.html": "99",
     "app.html": "54",
     "aprobar.html": "22",
     "catalogo.html": "62",
@@ -12,7 +12,7 @@
     "cuenta.html": "32",
     "entrar.html": "42",
     "index.html": "59",
-    "panel.html": "76",
+    "panel.html": "77",
     "pedido.html": "37",
     "equipo.html": "23",
     "factura.html": "20",
