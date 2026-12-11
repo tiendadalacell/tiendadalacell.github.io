@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-11T00:03:26.000Z",
-  "notas": "Movimientos: cada cuota de tasa cero sale mes a mes.",
+  "v": "2026-12-11T00:25:40.000Z",
+  "notas": "💸 Gastos y tarjetas ahora está dentro de 💰 Pagos.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "179",
-    "admin.html": "96",
+    "admin-clientes.html": "180",
+    "admin.html": "97",
     "app.html": "54",
     "aprobar.html": "22",
     "catalogo.html": "62",
@@ -12,7 +12,7 @@
     "cuenta.html": "32",
     "entrar.html": "42",
     "index.html": "59",
-    "panel.html": "74",
+    "panel.html": "75",
     "pedido.html": "37",
     "equipo.html": "23",
     "factura.html": "20",
