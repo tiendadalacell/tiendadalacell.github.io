@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-10T23:58:14.000Z",
-  "notas": "Tarjetas: al pagar se rebajan las cuotas de tasa cero.",
+  "v": "2026-12-11T00:03:26.000Z",
+  "notas": "Movimientos: cada cuota de tasa cero sale mes a mes.",
   "paginas": {
     "acceder.html": "50",
     "admin-clientes.html": "179",
-    "admin.html": "95",
+    "admin.html": "96",
     "app.html": "54",
     "aprobar.html": "22",
     "catalogo.html": "62",
