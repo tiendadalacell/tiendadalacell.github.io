@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 11/12/2026, 1:12:11 p. m.
+// Archivo generado por admin.html — 11/12/2026, 1:18:31 p. m.
 window.TIENDA = {
  "nombre": "DALACELL STORE",
  "whatsapp": "50670477013",
@@ -11,6 +11,196 @@ window.CATALOGO = [
  {
   "cat": "Tenis",
   "items": [
+   {
+    "id": "pmxjce8ymv40",
+    "n": "Tenis Retro",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymq1e",
+    "n": "Tenis Negras",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymr8b",
+    "n": "Amigo Tenis",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymdv1",
+    "n": "Tenis Para Jeferson",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymemh",
+    "n": "Tenis Apuntarle A La Cuenta",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymaud",
+    "n": "Tenis Vance",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymw3g",
+    "n": "Tenis Rosada",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ym6ht",
+    "n": "Zapatos Colombianos",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymzuu",
+    "n": "Tenis 41",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymt27",
+    "n": "Tenis 37",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymo6g",
+    "n": "Tenis 41 Iatfor",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ym1rp",
+    "n": "Tenis 37 Iatfor",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymhom",
+    "n": "Tenis/Javier",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymuia",
+    "n": "Tenis/Julio",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymqjf",
+    "n": "Tacos",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ym3g9",
+    "n": "Sandalias",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymec7",
+    "n": "Tenis Hijo",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymdge",
+    "n": "Botas Eliminar",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8yl6p4",
+    "n": "Tenis",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
    {
     "id": "t1",
     "n": "Tenis running negro con detalle plateado",
@@ -7732,149 +7922,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/d4660f40bec410f7.jpg"
-   },
-   {
-    "id": "pdr1a266841e8c2b7e",
-    "n": "Tenis Fila Runner 1293 rosado (dama)",
-    "d": "Tallas 36 a 41.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/aeb2f08dd774624a.jpg"
-   },
-   {
-    "id": "pdr1a266841e9da918",
-    "n": "Tenis Fila Runner 1293 negro (dama)",
-    "d": "Tallas 36 a 41.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/da4a9805e5d02fac.jpg"
-   },
-   {
-    "id": "pdr1a266841eaee93a",
-    "n": "Tenis New Balance Running blanco (dama)",
-    "d": "Ref. Run66266711. Tallas 36 a 41.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/f4cddb3a2d10b060.jpg"
-   },
-   {
-    "id": "pdr1a266841ec04b3a",
-    "n": "Tenis New Balance Running negro (dama)",
-    "d": "Ref. Run66266711. Tallas 36 a 41.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/163e2de87d9f441d.jpg"
-   },
-   {
-    "id": "pdr1a266841ed1cddb",
-    "n": "Tenis New Balance Running beige (dama)",
-    "d": "Ref. Run66266711. Tallas 36 a 41.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/c571a84004b4218e.jpg"
-   },
-   {
-    "id": "pdr1a266841ee4a091",
-    "n": "Tenis Adidas Running blanco y gris (dama)",
-    "d": "Ref. Run66266638. Tallas 36 a 41.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/d04a203e41492fc6.jpg"
-   },
-   {
-    "id": "pdr1a266841ef43916",
-    "n": "Tenis Adidas Running negro (dama)",
-    "d": "Ref. Run66266638. Tallas 36 a 41.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/ad7fa1b49678c380.jpg"
-   },
-   {
-    "id": "pdr1a266841f0661e8",
-    "n": "Tenis Adidas Running blanco y negro (dama)",
-    "d": "Ref. Run66266638. Tallas 36 a 41.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/ddb748a3b4f65511.jpg"
-   },
-   {
-    "id": "pdr1a266841f180422",
-    "n": "Tenis New Balance Running blanco (hombre)",
-    "d": "Ref. Run66266700. Tallas 40 a 45.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/9f5cc6b470f2f097.jpg"
-   },
-   {
-    "id": "pdr1a266841f2a92cb",
-    "n": "Tenis New Balance Running negro y beige (hombre)",
-    "d": "Ref. Run66266700. Tallas 40 a 45.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/8baad008743fbde2.jpg"
-   },
-   {
-    "id": "pdr1a266841f3e5a4a",
-    "n": "Tenis New Balance Running gris y azul (hombre)",
-    "d": "Ref. Run66266700. Tallas 40 a 45.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/0f86c793c54c7863.jpg"
-   },
-   {
-    "id": "pdr1a266841f50df19",
-    "n": "Tenis Puma Running café (hombre)",
-    "d": "Ref. Run66266722. Tallas 40 a 45.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/e6337355fc0ec1f2.jpg"
-   },
-   {
-    "id": "pdr1a266841f63da06",
-    "n": "Tenis Puma Running negro (hombre)",
-    "d": "Ref. Run66266722. Tallas 40 a 45.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/b166b89dd442a505.jpg"
    }
   ]
  },
@@ -7956,6 +8003,36 @@ window.CATALOGO = [
  {
   "cat": "Electrónica",
   "items": [
+   {
+    "id": "pmxjce8ymt4q",
+    "n": "Milton Pantalla 50d Xaomi Extremetech",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ym2kn",
+    "n": "Pantalla 65 Prts Xaomi Extremetech",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ym0p7",
+    "n": "Table Con Lapiz Y Mouse",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
    {
     "id": "pmx6ydjswaan",
     "n": "Pantalla Xaomi 65 Pulgadas",
@@ -9636,6 +9713,66 @@ window.CATALOGO = [
   "cat": "Ropa",
   "items": [
    {
+    "id": "pmxjce8ymgwa",
+    "n": "Conjunto Negro Buso",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymccs",
+    "n": "Conjunto Blanco Buso",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymnvl",
+    "n": "Conjunto Short",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8yml5w",
+    "n": "Pantalon Jeans",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8yms0k",
+    "n": "Pantalon Negro",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymvuw",
+    "n": "Pantalon Azul Volci¿on",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
     "id": "pmx6ydjswxnr",
     "n": "Boxer",
     "d": "",
@@ -10855,6 +10992,66 @@ window.CATALOGO = [
  {
   "cat": "Otros",
   "items": [
+   {
+    "id": "pmxjce8ymaqj",
+    "n": "Monitor Msi 274qpf",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymqir",
+    "n": "Exclava",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymioa",
+    "n": "Con Lapiz, Mouse",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymxr2",
+    "n": "De Ella",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ymkas",
+    "n": "De El",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxjce8ylyzl",
+    "n": "Anillo Graduacion",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
    {
     "id": "pmx6ydjswnua",
     "n": "Redmin Note 15 Pro 8/256 Walmart",
@@ -12165,83 +12362,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/e08f4e99521ab841.jpg"
-   },
-   {
-    "id": "pdr1a266841f7546bb",
-    "n": "Montable tipo mini cuadra de empuje con sombrilla",
-    "d": "Con barra para empujar y sombrilla. Luces y sonido con 3 baterías AA. Colores: rosado, rojo y azul.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/7378134590f865d8.jpg"
-   },
-   {
-    "id": "pdr1a266841f891009",
-    "n": "Cámara infantil unicornio con impresora térmica",
-    "d": "Imprime las fotos al instante. Incluye cable de carga y rollo de repuesto.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/54bd836b7c857c87.jpg"
-   },
-   {
-    "id": "pdr1a266841f990101",
-    "n": "Cámara instantánea con impresión térmica rosada",
-    "d": "Incluye rollos térmicos, plumones de colores y cable de carga.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/897ad75dd164e01c.jpg"
-   },
-   {
-    "id": "pdr1a266841fa85ed5",
-    "n": "Cámara instantánea con impresión térmica blanca",
-    "d": "Incluye rollos térmicos, plumones de colores y cable de carga.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/bb100cf8157480cf.jpg"
-   },
-   {
-    "id": "pdr1a266841fb8f183",
-    "n": "Cámara instantánea con impresión térmica roja",
-    "d": "Incluye rollos térmicos, plumones de colores y cable de carga.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/ae3578c7b3db2bd1.jpg"
-   },
-   {
-    "id": "pdr1a266841fc8f05c",
-    "n": "Set de boxeo infantil Power Win",
-    "d": "Saco de 88 cm de alto y 20 cm de ancho, con guantes.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/077c9054b705c806.jpg"
-   },
-   {
-    "id": "pdr1a266841fd838ac",
-    "n": "Carrito de compras de juguete con 29 piezas",
-    "d": "Incluye comida de juguete y bandeja. Carrito de 30 cm de alto. Para niños mayores de 3 años.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/b86fb8c55a970f4e.jpg"
    }
   ]
  },
@@ -14779,50 +14899,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/edaee3b656bd086d.jpg"
-   },
-   {
-    "id": "pdr1a266841e20e4cb",
-    "n": "Sandalia de tacón trenzada beige",
-    "d": "Calzado nicaragüense pegado y cocido. Tallas 39 y 40.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/a334692926ac9b25.jpg"
-   },
-   {
-    "id": "pdr1a266841e5664e0",
-    "n": "Sandalia de tacón para amarrar café",
-    "d": "Calzado nicaragüense pegado y cocido. Tallas 38 y 40.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/b2ee0470a63ae568.jpg"
-   },
-   {
-    "id": "pdr1a266841e6a51a0",
-    "n": "Sandalia de tacón trenzada roja",
-    "d": "Calzado nicaragüense pegado y cocido. Acabado en gamuza. Tallas 38 y 40.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/2276400362bdb743.jpg"
-   },
-   {
-    "id": "pdr1a266841e7bfed9",
-    "n": "Sandalia de tacón para amarrar negra",
-    "d": "Calzado nicaragüense pegado y cocido. Talla 39.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/760447ea3e754994.jpg"
    }
   ]
  },
@@ -16418,6 +16494,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-11T19:12:11.529Z";
+window.PRODUCTOS_ACT = "2026-12-11T19:18:31.940Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
