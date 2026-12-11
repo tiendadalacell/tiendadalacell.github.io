@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-11T00:25:40.000Z",
-  "notas": "💸 Gastos y tarjetas ahora está dentro de 💰 Pagos.",
+  "v": "2026-12-11T00:32:03.000Z",
+  "notas": "Gastos vuelve a su botón de siempre.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "180",
-    "admin.html": "97",
+    "admin-clientes.html": "181",
+    "admin.html": "98",
     "app.html": "54",
     "aprobar.html": "22",
     "catalogo.html": "62",
@@ -12,7 +12,7 @@
     "cuenta.html": "32",
     "entrar.html": "42",
     "index.html": "59",
-    "panel.html": "75",
+    "panel.html": "76",
     "pedido.html": "37",
     "equipo.html": "23",
     "factura.html": "20",

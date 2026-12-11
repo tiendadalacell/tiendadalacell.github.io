@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"180"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"181"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -768,8 +768,6 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     <div class="pver"><span>Ver:</span><div class="pchips" id="pVer" style="margin:0"><button data-v="todo" aria-pressed="true">Todo</button><button data-v="saldos">Saldos</button><button data-v="abonos">Solo abonos</button></div>
       <label class="pchk"><input type="checkbox" id="pSoloPer" checked> Solo cuentas que abonaron en el periodo</label></div>
     <div id="pRes"></div>
-    <h2 class="ptit" style="margin-top:26px">💸 Gastos y tarjetas</h2>
-    <iframe id="pGasF" title="Gastos y tarjetas" style="width:100%;border:0;min-height:600px;display:block;background:transparent" loading="lazy"></iframe>
   </div>
 
   <div class="atrbg" id="atrBg" hidden><div class="atrbox panel" role="dialog" aria-label="Clientes atrasados">
@@ -3399,13 +3397,10 @@ function vista(){
   $("tabPed").setAttribute("aria-current",ped?"page":"false");
   $("tabPag").setAttribute("aria-current",pag?"page":"false");$("tabCob").setAttribute("aria-current",cob?"page":"false");$("tabCli").setAttribute("aria-current",pag||neg||cob||ped||clv?"false":"page");if(neg)ngRender();
   if(ped)pdRender();
-  if(pag){if(!$("pDe").value&&!$("pA").value&&pR)pSetPreset(pR);else pRender();pGasCargar()}
+  if(pag){if(!$("pDe").value&&!$("pA").value&&pR)pSetPreset(pR);else pRender()}
   if(cob)prSetModo(cModo);else prCerrarClave();
 }
 window.addEventListener("hashchange",vista);
-/* 💸 Gastos y tarjetas dentro de Pagos (es la misma página de gastos de siempre, con los mismos datos) */
-function pGasCargar(){const f=$("pGasF");if(!f)return;if(!f.src)f.src="admin.html?solo=gastos#gastos";
-  if(!f._alto){f._alto=setInterval(()=>{try{if($("pagos").hidden)return;const d=f.contentDocument;if(!d||!d.body)return;const h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(h&&Math.abs(h-f.offsetHeight)>4)f.style.height=h+"px"}catch(_){}},700)}}
 
 // --- Pasar abonos de la página al Excel como filas nuevas en la hoja REBAJOS (no toca nada más)
 const JSZIP_URL="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
