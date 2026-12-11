@@ -713,10 +713,13 @@ const KEY="dalacell-admin-borrador";
 const clone=o=>JSON.parse(JSON.stringify(o));
 let T, C, cur=null; // cur = {c: índiceCategoría, i: índiceProducto}
 let actBase=window.PRODUCTOS_ACT?Date.parse(window.PRODUCTOS_ACT):0;
-async function actRemota(){let x=0;for(const f of["tienda-productos.js","tienda-borrador.js"]){try{const r=await fetch(f+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)continue;const t=await r.text();const m=t.match(/window\.PRODUCTOS_ACT = "([^"]+)"/)||t.match(/^window\.BORRADOR = \{"act":"([^"]+)"/m);if(m)x=Math.max(x,Date.parse(m[1]))}catch(_){}}return x}
+async function actRemota(){let x=0;for(const f of["tienda-productos.js","tienda-borrador.js"]){try{let t=null;try{if(window.GHPUB&&GHPUB.tok()&&GHPUB.leer)t=await GHPUB.leer(f)}catch(_){}if(t==null){const r=await fetch(f+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)continue;t=await r.text()}const m=t.match(/window\.PRODUCTOS_ACT = "([^"]+)"/)||t.match(/^window\.BORRADOR = \{"act":"([^"]+)"/m);if(m)x=Math.max(x,Date.parse(m[1]))}catch(_){}}return x}
 function conexion(e){const b=$("conx");if(!b)return;const tk=window.GHPUB&&GHPUB.tok();if(!e)e=!navigator.onLine?"off":!tk?"local":"ok";
   const M={ok:["🟢 Conectado · se guarda en internet","ok"],local:["🟡 Solo en este aparato · toque para conectar","warn"],off:["🔴 Sin internet · se guarda en este aparato","bad"],err:["🔴 No se pudo guardar · toque 💾 Guardar","bad"],otro:["🔄 Otro aparato guardó cambios · toque para traerlos","warn"]};
   b.textContent=M[e][0];b.className="conx "+M[e][1];b.dataset.e=e}
+function avisoTraer(){conexion("otro");$("status").textContent="⚠ No se guardó: hay productos nuevos en la tienda. Toque 🔄 Traer";
+  if(confirm("⚠ Hay productos nuevos en la tienda que esta página todavía no tiene.\n(Los subió otro aparato, un subadministrador o Claude.)\n\nNo se guardó ni se publicó nada, para no borrarlos.\n\nAceptar = 🔄 Traer los productos nuevos ahora\n(lo que cambió aquí y no se guardó se pierde)\n\nCancelar = quedarse aquí sin guardar")){try{localStorage.removeItem(KEY)}catch(_){}location.reload()}}
+async function remotoNuevo(){try{const rem=await actRemota();return !!(rem&&rem>actBase)}catch(_){return false}}
 async function revisarOtro(){if(document.hidden||!navigator.onLine){conexion();return}try{const rem=await actRemota();if(rem&&rem>actBase&&!gRun){conexion("otro")}else if($("conx").dataset.e!=="err")conexion()}catch(_){conexion()}}
 setTimeout(()=>{conexion();revisarOtro();setInterval(revisarOtro,60000)},800);
 addEventListener("online",()=>revisarOtro());addEventListener("offline",()=>conexion("off"));document.addEventListener("visibilitychange",revisarOtro);
@@ -922,7 +925,8 @@ function buildBorr(){return "// Borrador de productos (NO se ve en la tienda has
 function pubEstado(){const b=$("pubBtn");if(!b)return;const pend=Date.parse(window.PUB_ACT||0)<actBase;b.classList.toggle("pend",pend);b.textContent=pend?"🚀 Publicar en la tienda (hay cambios)":"🚀 Publicar en la tienda"}
 async function publicar(yaOk){if(!(window.GHPUB&&GHPUB.tok())){GHPUB.config();return}
   if(!yaOk&&!confirm("¿Publicar ahora? Los clientes verán todos los cambios en la tienda en 1 o 2 minutos."))return;
-  await guardarTienda(true,true);const b=$("pubBtn");b.disabled=true;b.textContent="Publicando…";
+  if(await remotoNuevo()){avisoTraer();return}
+  if(!await guardarTienda(true,true)){toast("No se publicó: primero tiene que quedar guardado.");return}const b=$("pubBtn");b.disabled=true;b.textContent="Publicando…";
   try{await fotosAArchivos();const n=C.reduce((a,c)=>a+c.items.length,0);await GHPUB.put("tienda-productos.js",buildFile(),`Productos publicados (${n})`);window.PUB_ACT=window.__actNuevo;actBase=Math.max(actBase,Date.parse(window.__actNuevo));
     $("status").textContent="🚀 Publicado en la tienda "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})+" · se ve en 1 o 2 minutos";toast("🚀 Publicado. En 1 o 2 minutos se ve en la tienda.");try{SEGU.avisar(`🚀 ${QUIEN()} publicó la tienda (${n} productos).`,"🚀 DALACELL STORE: tienda publicada")}catch(_){}}
   catch(e){toast(e.txt||"No se pudo publicar. Revise el internet.")}finally{b.disabled=false;pubEstado()}}
@@ -953,19 +957,18 @@ async function fotosAArchivos(){const L=C.flatMap(c=>c.items).filter(i=>typeof i
     i.img=p}
   try{save()}catch(_){}return n}
 async function guardarTienda(manual,sinAviso,conAviso){
-  if(!(window.GHPUB&&GHPUB.tok())){if(manual)$("download").click();return}
+  if(!(window.GHPUB&&GHPUB.tok())){if(manual)$("download").click();return false}
   const empty=C.flatMap(c=>c.items).filter(i=>!i.n.trim()||!i.p);
   const faltan=empty.length;
-  clearTimeout(gT);if(gRun){gAgain=true;return}
-  if(gLast===null&&window.TIENDA)gLast=cuerpoP(window.TIENDA,window.CATALOGO_TODO||window.CATALOGO||[]);const cuerpo=cuerpoP(T,C);if(cuerpo===gLast&&(!manual||sinAviso)){$("status").textContent="✓ Todo guardado";pubEstado();return}
+  clearTimeout(gT);if(gRun){gAgain=true;return false}
+  if(gLast===null&&window.TIENDA)gLast=cuerpoP(window.TIENDA,window.CATALOGO_TODO||window.CATALOGO||[]);const cuerpo=cuerpoP(T,C);if(cuerpo===gLast&&(!manual||sinAviso)){$("status").textContent="✓ Todo guardado";pubEstado();return true}
   // ¿Otro aparato guardó después de que abrimos? No pisarlo sin preguntar
-  try{const rem=await actRemota();if(rem&&rem>actBase){if(!manual){conexion("otro");$("status").textContent="⚠ Otro aparato guardó cambios: toque 🔄 Traer o 💾 Guardar";return}
-    if(!confirm("Otro aparato guardó productos después de que usted abrió esta página.\n\nAceptar = guardar lo de este aparato (reemplaza lo del otro)\nCancelar = no guardar"))return}}catch(_){}
+  if(await remotoNuevo()){if(manual)avisoTraer();else{conexion("otro");$("status").textContent="⚠ Hay productos nuevos en la tienda: toque 🔄 Traer"}return false}
   gRun=true;const b=$("ghPub");b.disabled=true;b.textContent="Guardando…";$("status").textContent="Guardando en la tienda…";
   try{await fotosAArchivos();const n=C.reduce((a,c)=>a+c.items.length,0);const resu=conAviso?diffResumen():"";await GHPUB.put("tienda-borrador.js",buildBorr(),`Productos guardados sin publicar (${n})`);if(conAviso)try{SEGU.avisar(`💾 ${QUIEN()} guardó cambios de productos.
 ${resu}`,"💾 DALACELL STORE: cambios guardados")}catch(_){}gLast=cuerpoP(T,C);actBase=Date.parse(window.__actNuevo);try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d){d.t=actBase+1;localStorage.setItem(KEY,JSON.stringify(d))}}catch(_){}conexion("ok");
-    $("status").textContent="✓ Guardado "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})+" · todavía NO se ve en la tienda (toque 🚀 Publicar)";pubEstado();if(manual&&!sinAviso)toast("💾 Guardado. Los clientes no lo ven hasta que toque 🚀 Publicar.")}
-  catch(e){conexion(navigator.onLine?"err":"off");$("status").textContent="⚠ No se guardó · toca 💾 Guardar";toast(e.txt||"No se pudo guardar. Revisa tu internet.")}
+    $("status").textContent="✓ Guardado "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})+" · todavía NO se ve en la tienda (toque 🚀 Publicar)";pubEstado();if(manual&&!sinAviso)toast("💾 Guardado. Los clientes no lo ven hasta que toque 🚀 Publicar.");return true}
+  catch(e){conexion(navigator.onLine?"err":"off");$("status").textContent="⚠ No se guardó · toca 💾 Guardar";toast(e.txt||"No se pudo guardar. Revisa tu internet.");return false}
   finally{gRun=false;b.disabled=false;b.textContent="💾 Guardar";if(gAgain){gAgain=false;programarP()}}}
 function programarP(){if(!(window.GHPUB&&GHPUB.tok())||!autoOnP())return;clearTimeout(gT);gT=setTimeout(()=>guardarTienda(false),4000);$("status").textContent="● Se guarda solo en unos segundos…"}
 setTimeout(pubEstado,500);
@@ -1734,7 +1737,8 @@ document.addEventListener("click",e=>{const a=e.target.closest(".atabs a[href]")
       $("ghRe").onclick=()=>publicar(p,text,msg,detalle);$("ghCfg").onclick=()=>config();$("ghX2").onclick=cerrar;return false}}
   async function putB64(p,b,msg){const t=tok();if(!t){const e=new Error("sin-token");e.txt="Primero conecta GitHub.";throw e}const s=await sha(p,t);if(s)return{ya:1};
     const r=await fetch(url(p),{method:"PUT",headers:{...H(t),Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:msg,content:b,branch:GH.branch})});if(r.ok||r.status===422)return{};throw err(r.status)}
-  window.GHPUB={tok,config,publicar,put,putB64,cerrar};
+  async function leer(p){const t=tok();if(!t)return null;const r=await fetch(url(p)+"?ref="+GH.branch+"&_="+Date.now(),{headers:{...H(t),Accept:"application/vnd.github.raw"},cache:"no-store"});if(!r.ok)return null;return r.text()}
+  window.GHPUB={tok,config,publicar,put,putB64,cerrar,leer};
 })();
 </script>
 
