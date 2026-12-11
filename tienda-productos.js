@@ -10684,6 +10684,28 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/0b1757b529a6308d.jpg"
+   },
+   {
+    "id": "pjl1a265731a173253",
+    "n": "Robot aspiradora (barredora automática)",
+    "d": "Barre solo, recargable por USB. Incluye cable, cepillo y paños.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/aa271441a80ec10f.jpg"
+   },
+   {
+    "id": "pjl1a265731a440a68",
+    "n": "Aspiradora inalámbrica 2 en 1 (de mano y escoba)",
+    "d": "Se usa de mano o con tubo largo. Trae boquillas para sillones, alfombras y rincones, y manguera flexible.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b85ced39add5d913.jpg"
    }
   ]
  },
@@ -16132,6 +16154,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-10T14:33:30.678Z";
+window.PRODUCTOS_ACT = "2026-12-11T14:14:00.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
