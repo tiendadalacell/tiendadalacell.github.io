@@ -10803,7 +10803,7 @@ window.CATALOGO = [
    {
     "id": "pjl02bd88b83d6",
     "n": "Espejo LED redondo con botón táctil",
-    "d": "3 tonos de luz. Medidas de 60, 70 y 80 cm. Medidas disponibles: 60, 70 y 80 cm.",
+    "d": "3 tonos de luz. Medidas de 60, 70 y 80 cm.",
     "p": 0,
     "t": [
      "nuevo"
