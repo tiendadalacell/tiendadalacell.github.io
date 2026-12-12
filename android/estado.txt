@@ -1,10 +1,10 @@
-OK 2026-12-10T16:08:37Z run 12
+OK 2026-12-12T13:42:17Z run 13
 huella 69:9D:EA:79:98:BB:B1:2C:CE:59:BB:13:89:96:AC:E8:E3:6F:AD:8D:1E:8E:19:B1:66:62:51:F4:4E:E5:F1:C4
 total 1404
-drwxr-xr-x  2 runner runner   4096 Dec 10 16:07 .
-drwxr-xr-x 10 runner runner   4096 Dec 10 16:08 ..
--rw-r--r--  1 runner runner 280226 Dec 10 16:08 DALACELL-Clientes.apk
--rw-r--r--  1 runner runner 285805 Dec 10 16:08 DALACELL-Equipo.apk
--rw-r--r--  1 runner runner 338196 Dec 10 16:08 DALACELL-Proveedores.apk
--rw-r--r--  1 runner runner 514668 Dec 10 16:08 DALACELL.apk
--rw-r--r--  1 runner runner     42 Dec 10 16:08 versiones.json
+drwxr-xr-x  2 runner runner   4096 Dec 12 13:41 .
+drwxr-xr-x 11 runner runner   4096 Dec 12 13:41 ..
+-rw-r--r--  1 runner runner 280214 Dec 12 13:42 DALACELL-Clientes.apk
+-rw-r--r--  1 runner runner 285811 Dec 12 13:42 DALACELL-Equipo.apk
+-rw-r--r--  1 runner runner 338190 Dec 12 13:42 DALACELL-Proveedores.apk
+-rw-r--r--  1 runner runner 514667 Dec 12 13:42 DALACELL.apk
+-rw-r--r--  1 runner runner     42 Dec 12 13:42 versiones.json
