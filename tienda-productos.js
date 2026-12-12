@@ -9676,7 +9676,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/43e60ce0d4da12ff.jpg"
+    "img": "fotos/43e60ce0d4da12ff.jpg",
+    "vid": "videos/652b7c82254c6103.mp4"
    }
   ]
  },
@@ -9870,7 +9871,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/9115ddea8cc02901.jpg"
+    "img": "fotos/9115ddea8cc02901.jpg",
+    "vid": "videos/fe4eb72dc72b93c3.mp4"
    },
    {
     "id": "pjl51a26a6f2ee401f51e",
@@ -10787,7 +10789,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/311ff3b3d920c321.jpg"
+    "img": "fotos/311ff3b3d920c321.jpg",
+    "vid": "videos/81ccce6fa045dde3.mp4"
    },
    {
     "id": "pjl02bd888dbd2",
@@ -10798,7 +10801,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/eccc1d55d3bb74f9.jpg"
+    "img": "fotos/eccc1d55d3bb74f9.jpg",
+    "vid": "videos/01232f7121ece741.mp4"
    },
    {
     "id": "pjl02bd88b83d6",
@@ -10809,7 +10813,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/ad077e87462790a1.jpg"
+    "img": "fotos/ad077e87462790a1.jpg",
+    "vid": "videos/798e2abf179790d9.mp4"
    },
    {
     "id": "pmx6ced9593086b",
@@ -12295,7 +12300,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/68ab73122418094d.jpg"
+    "img": "fotos/68ab73122418094d.jpg",
+    "vid": "videos/fc6ee9d7fa24f60d.mp4"
    },
    {
     "id": "pjl02bd874e2f6",
@@ -12306,7 +12312,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/c604a97befc14b7e.jpg"
+    "img": "fotos/c604a97befc14b7e.jpg",
+    "vid": "videos/fc6ee9d7fa24f60d.mp4"
    },
    {
     "id": "pjl02bd87dcfd5",
@@ -12328,7 +12335,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/8c925e639fafb5ce.jpg"
+    "img": "fotos/8c925e639fafb5ce.jpg",
+    "vid": "videos/c892ec141a338e98.mp4"
    },
    {
     "id": "pjl02bd88ea532",
@@ -12339,7 +12347,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/3d4ef92eae868d4a.jpg"
+    "img": "fotos/3d4ef92eae868d4a.jpg",
+    "vid": "videos/f7512d634a21f2c2.mp4"
    },
    {
     "id": "pjl02bd88f0dfe",
@@ -12515,7 +12524,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/fea63bb26b14a075.jpg"
+    "img": "fotos/fea63bb26b14a075.jpg",
+    "vid": "videos/8abf778bded61902.mp4"
    },
    {
     "id": "pdr0586d43378a",
@@ -12526,7 +12536,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/7800dd21dcfe6dfe.jpg"
+    "img": "fotos/7800dd21dcfe6dfe.jpg",
+    "vid": "videos/8abf778bded61902.mp4"
    },
    {
     "id": "pdr0586d44195c",
@@ -12537,7 +12548,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/3e1ecc89b1f0cf6d.jpg"
+    "img": "fotos/3e1ecc89b1f0cf6d.jpg",
+    "vid": "videos/8abf778bded61902.mp4"
    },
    {
     "id": "pdr0586d452069",
@@ -12548,7 +12560,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/c0bc288626aeec0b.jpg"
+    "img": "fotos/c0bc288626aeec0b.jpg",
+    "vid": "videos/8abf778bded61902.mp4"
    },
    {
     "id": "pdr0586d464dd0",
@@ -12559,7 +12572,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/b00d7192f8c066d0.jpg"
+    "img": "fotos/b00d7192f8c066d0.jpg",
+    "vid": "videos/8abf778bded61902.mp4"
    },
    {
     "id": "pdr0586d47cf69",
@@ -12570,7 +12584,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/23faca9c4b5e6be5.jpg"
+    "img": "fotos/23faca9c4b5e6be5.jpg",
+    "vid": "videos/8abf778bded61902.mp4"
    },
    {
     "id": "pdr0586d4833ed",
@@ -12581,7 +12596,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/3645493f2b7f3d42.jpg"
+    "img": "fotos/3645493f2b7f3d42.jpg",
+    "vid": "videos/8abf778bded61902.mp4"
    },
    {
     "id": "pdr0586d49f9f5",
@@ -12592,7 +12608,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/c8b42f7a0309a816.jpg"
+    "img": "fotos/c8b42f7a0309a816.jpg",
+    "vid": "videos/8abf778bded61902.mp4"
    },
    {
     "id": "pdr0586d4a974f",
@@ -12603,7 +12620,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/5cf25904b178e246.jpg"
+    "img": "fotos/5cf25904b178e246.jpg",
+    "vid": "videos/8abf778bded61902.mp4"
    },
    {
     "id": "pdr0586d4b7edc",
@@ -12614,7 +12632,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/23e76d953f7db4ae.jpg"
+    "img": "fotos/23e76d953f7db4ae.jpg",
+    "vid": "videos/8abf778bded61902.mp4"
    },
    {
     "id": "pdr0586d4c9c0d",
@@ -12625,7 +12644,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/e9df1e0fb2973aab.jpg"
+    "img": "fotos/e9df1e0fb2973aab.jpg",
+    "vid": "videos/8abf778bded61902.mp4"
    },
    {
     "id": "pdr0586d4d5f86",
@@ -12636,7 +12656,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/57a15fc64b53488a.jpg"
+    "img": "fotos/57a15fc64b53488a.jpg",
+    "vid": "videos/8abf778bded61902.mp4"
    },
    {
     "id": "pdr0586d4ee0ca",
@@ -12647,7 +12668,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/c690e482f82c5871.jpg"
+    "img": "fotos/c690e482f82c5871.jpg",
+    "vid": "videos/8abf778bded61902.mp4"
    },
    {
     "id": "pdr0586d4f23ce",
@@ -12658,7 +12680,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/e08f4e99521ab841.jpg"
+    "img": "fotos/e08f4e99521ab841.jpg",
+    "vid": "videos/8abf778bded61902.mp4"
    },
    {
     "id": "pdr1a266841f7546bb",
@@ -12669,7 +12692,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/7378134590f865d8.jpg"
+    "img": "fotos/7378134590f865d8.jpg",
+    "vid": "videos/d3087b55d700fb4e.mp4"
    },
    {
     "id": "pdr1a266841f891009",
@@ -13290,7 +13314,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/328bc8258354219a.jpg"
+    "img": "fotos/328bc8258354219a.jpg",
+    "vid": "videos/e7658f4338ec2d8c.mp4"
    },
    {
     "id": "pjl02bd875d15c",
@@ -13400,7 +13425,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/6486f17fc33d1c7a.jpg"
+    "img": "fotos/6486f17fc33d1c7a.jpg",
+    "vid": "videos/8562f5299fd4ed43.mp4"
    },
    {
     "id": "pjl02bd8897e5b",
@@ -13609,7 +13635,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/c3571aa38960ab1a.jpg"
+    "img": "fotos/c3571aa38960ab1a.jpg",
+    "vid": "videos/49237eb9c2ad9235.mp4"
    },
    {
     "id": "pjl41a26a6bfc3f10d2a8",
@@ -13620,7 +13647,8 @@ window.CATALOGO = [
      "nuevo"
     ],
     "ic": "chip",
-    "img": "fotos/b1b48317c008efd6.jpg"
+    "img": "fotos/b1b48317c008efd6.jpg",
+    "vid": "videos/49237eb9c2ad9235.mp4"
    },
    {
     "id": "pjl51a26a6f2ee4063a90",
@@ -17066,6 +17094,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-12T13:27:11.000Z";
+window.PRODUCTOS_ACT = "2026-12-12T13:30:05.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
