@@ -21,13 +21,20 @@
     if(!CFG.clientId)return chip("Drive: falta el permiso de Google","no");
     if(!ls("dalacell-drive-ok"))return chip("Toque para conectar Google Drive (copias cada 30 min)","no");
     chip(u?"Copia en Google Drive hace "+Math.max(0,Math.round((Date.now()-u)/60000))+" min · toque para copiar ahora":"Google Drive conectado","ok")}
-  function clic(){if(ls("dalacell-drive-ok")&&CFG.clientId){copia(true);return}if(!CFG.clientId){alert("Para las copias automáticas en Google Drive falta el permiso de Google (se hace una vez).\n\nPídale a Claude los pasos de \"Google Cloud\" y mándele el Client ID.");return}
-    pedirToken(true).then(function(){lset("dalacell-drive-ok","1");return copia(true)}).catch(function(e){var m=e&&e.message||String(e);
-      if(/popup_failed_to_open|popup_closed|bloque/i.test(m))alert("El navegador no dejó abrir la ventana de Google.\n\n1. Arriba a la derecha de la barra de dirección toque el ícono de ventana bloqueada y escoja «Permitir siempre ventanas emergentes de tiendadalacell.github.io».\n2. Vuelva a tocar 📁.");
+  function listoGIS(){return !!(window.google&&google.accounts&&google.accounts.oauth2)}
+  function bloqueada(e){var m=e&&e.message||String(e);return /popup_failed_to_open|popup_closed|bloque/i.test(m)}
+  function clic(){
+    /* La ventana de Google solo se abre en el mismo toque; si Google aún no cargó, se prepara y se pide tocar otra vez */
+    if(CFG.clientId&&!listoGIS()){cargarGIS().then(function(){if(!cliente&&listoGIS())prepararCliente()}).catch(function(){});alert("Un momento: se está preparando Google.\n\nToque 📁 otra vez en 2 segundos.");return}
+    if(ls("dalacell-drive-ok")&&CFG.clientId){copia(true,true);return}if(!CFG.clientId){alert("Para las copias automáticas en Google Drive falta el permiso de Google (se hace una vez).\n\nPídale a Claude los pasos de \"Google Cloud\" y mándele el Client ID.");return}
+    pedirToken(true,true).then(function(){lset("dalacell-drive-ok","1");return copia(true,true)}).catch(function(e){var m=e&&e.message||String(e);
+      if(bloqueada(e))alert("El navegador no dejó abrir la ventana de Google.\n\n1. Arriba a la derecha de la barra de dirección toque el ícono de ventana bloqueada y escoja «Permitir siempre ventanas emergentes de tiendadalacell.github.io».\n2. Vuelva a tocar 📁.");
       else alert("No se pudo conectar con Google Drive: "+m)})}
 
   function cargarGIS(){return window.google&&google.accounts&&google.accounts.oauth2?Promise.resolve():new Promise(function(ok,no){var s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=ok;s.onerror=function(){no(new Error("sin internet"))};document.head.appendChild(s)})}
-  function pedirToken(conVentana){if(tok&&tokHasta>Date.now()+60000)return Promise.resolve(tok);
+  function pedirToken(conVentana,desdeToque){if(tok&&tokHasta>Date.now()+60000)return Promise.resolve(tok);
+    /* Sin un toque del dueño nunca se abre la ventana de Google (el navegador la bloquearía) */
+    if(!desdeToque)return Promise.reject(new Error("toque"));
     var pide=function(){return new Promise(function(ok,no){espera={ok:ok,no:no};if(!cliente)prepararCliente();cliente.requestAccessToken({prompt:conVentana?"consent":""})})};
     if(window.google&&google.accounts&&google.accounts.oauth2)return pide(); /* ya cargado: se abre la ventana en el mismo toque */
     return cargarGIS().then(pide)}
@@ -52,14 +59,18 @@
       var viejos=(L.files||[]).slice(GUARDAR);for(var i=0;i<viejos.length;i++)await api("https://www.googleapis.com/drive/v3/files/"+viejos[i].id,{method:"DELETE"})}catch(_){}}
 
   var corriendo=false;
-  async function copia(aviso){if(corriendo||!CFG.clientId||!ls("dalacell-drive-ok"))return;corriendo=true;
-    try{await pedirToken(false);var id=await carpeta(),cuerpo=await armar();
+  async function copia(aviso,desdeToque){if(corriendo||!CFG.clientId||!ls("dalacell-drive-ok"))return;corriendo=true;
+    try{await pedirToken(false,desdeToque);var id=await carpeta(),cuerpo=await armar();
       var f=new Date().toLocaleString("sv-SE",{timeZone:"America/Costa_Rica"}).slice(0,16).replace(" ","-").replace(":","");
       var meta={name:"respaldo-auto-dalacell-"+f+".json",parents:[id],mimeType:"application/json"},b="dlx"+Date.now();
       var body="--"+b+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify(meta)+"\r\n--"+b+"\r\nContent-Type: application/json\r\n\r\n"+cuerpo+"\r\n--"+b+"--";
       await api("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body:body});
       lset("dalacell-drive-ult",String(Date.now()));pinta();limpiar(id);if(aviso)alert("📁 Listo: copia guardada en Google Drive, carpeta \""+CARPETA+"\".\nDesde ahora se hace sola cada 30 minutos mientras el programa esté abierto.")}
-    catch(e){chip("📁 Drive: toque para reconectar","no");tok=null}finally{corriendo=false}}
+    catch(e){var m=e&&e.message||String(e);
+      if(m==="toque")chip("📁 Toque aquí para seguir con las copias en Google Drive","no");
+      else{chip("📁 Drive: toque para reconectar","no");tok=null;
+        if(aviso)alert(bloqueada(e)?"El navegador no dejó abrir la ventana de Google.\n\n1. Arriba a la derecha de la barra de dirección toque el ícono de ventana bloqueada y escoja «Permitir siempre ventanas emergentes de tiendadalacell.github.io».\n2. Vuelva a tocar 📁.":"No se pudo copiar en Google Drive: "+m)}}
+    finally{corriendo=false}}
 
   function revisar(){var u=+ls("dalacell-drive-ult")||0;if(Date.now()-u>=CADA)copia(false)}
   /* Se carga Google desde antes, para que al tocar 📁 la ventana de permiso abra de una vez (si se carga al tocar, el navegador la bloquea) */
