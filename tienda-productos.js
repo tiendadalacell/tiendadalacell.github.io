@@ -205,7 +205,7 @@ window.CATALOGO = [
     "id": "t1",
     "n": "Tenis running negro con detalle plateado",
     "d": "Suela alta y cómoda para caminar o correr. Tallas 36 al 40.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -216,7 +216,7 @@ window.CATALOGO = [
     "id": "t2",
     "n": "Tenis running todo negro",
     "d": "Diseño limpio, todo negro. Tallas 40 al 43.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -227,7 +227,7 @@ window.CATALOGO = [
     "id": "t3",
     "n": "Tenis running blanco con plateado",
     "d": "Blancos con detalle plateado, livianos. Tallas 40 al 43.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -238,7 +238,7 @@ window.CATALOGO = [
     "id": "t4",
     "n": "Tenis retro negro",
     "d": "Estilo retro con suela gruesa y agujetas reflectivas. Tallas 36 al 40.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -249,7 +249,7 @@ window.CATALOGO = [
     "id": "t5",
     "n": "Tenis retro rosado",
     "d": "Rosado con detalles plateados. Talla 36.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -260,7 +260,7 @@ window.CATALOGO = [
     "id": "pmx6q6urnuj7",
     "n": "Tenis gris claro",
     "d": "Tallas 40 al 44.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -271,7 +271,7 @@ window.CATALOGO = [
     "id": "pmx6q6uvogut",
     "n": "Tenis blanco con detalles de colores",
     "d": "Tallas 36 al 44.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -282,7 +282,7 @@ window.CATALOGO = [
     "id": "pmx6q6uylywx",
     "n": "Tenis negro",
     "d": "Tallas 40 al 44.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -293,7 +293,7 @@ window.CATALOGO = [
     "id": "pmx6q6v2mwtd",
     "n": "Tenis azul marino con gris",
     "d": "Tallas 40 al 45.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -304,7 +304,7 @@ window.CATALOGO = [
     "id": "pmx6q6v6tryn",
     "n": "Tenis negro deportivo con rayas blancas",
     "d": "Tallas 36 al 44.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -315,7 +315,7 @@ window.CATALOGO = [
     "id": "pmx6q6vcubsf",
     "n": "Tenis negro deportivo",
     "d": "Tallas 40 al 44.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -326,7 +326,7 @@ window.CATALOGO = [
     "id": "pmx6q6vh3whj",
     "n": "Tenis negro con suela blanca",
     "d": "Tallas 36 al 39.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -337,7 +337,7 @@ window.CATALOGO = [
     "id": "pmx6q6vo29zt",
     "n": "Tenis blanco con azul",
     "d": "Tallas 36 al 44.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -348,7 +348,7 @@ window.CATALOGO = [
     "id": "pmx6q6vtudhc",
     "n": "Tenis blanco con azul marino",
     "d": "Tallas 40 al 44.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -359,7 +359,7 @@ window.CATALOGO = [
     "id": "pmx6q6vx261o",
     "n": "Tenis blanco",
     "d": "Tallas 36 al 40.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -370,7 +370,7 @@ window.CATALOGO = [
     "id": "pmx6q6w28r9y",
     "n": "Tenis blanco con rayas negras",
     "d": "Tallas 36 al 44.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -381,7 +381,7 @@ window.CATALOGO = [
     "id": "pmx6q6w6hzra",
     "n": "Tenis gris para correr",
     "d": "Tallas 40 al 44.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -392,7 +392,7 @@ window.CATALOGO = [
     "id": "pmx6q6wbxshb",
     "n": "Tenis café de montaña",
     "d": "Tallas 40 al 44.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -403,7 +403,7 @@ window.CATALOGO = [
     "id": "pmx6q6wf9ni8",
     "n": "Tenis verde olivo para niños",
     "d": "Tallas 24 al 29.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -414,7 +414,7 @@ window.CATALOGO = [
     "id": "pmxcd7adb626f2d",
     "n": "Tenis adulto 1",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -425,7 +425,7 @@ window.CATALOGO = [
     "id": "pmxcd7b01bebaa0",
     "n": "Tenis adulto 2",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -436,7 +436,7 @@ window.CATALOGO = [
     "id": "pmxcd7b26aeb926",
     "n": "Tenis adulto 3",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -447,7 +447,7 @@ window.CATALOGO = [
     "id": "pmxcd7b4e68955f",
     "n": "Tenis adulto 4",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -458,7 +458,7 @@ window.CATALOGO = [
     "id": "pmxcd7b77764b29",
     "n": "Tenis adulto 5",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -469,7 +469,7 @@ window.CATALOGO = [
     "id": "pmxcd7ba174339f",
     "n": "Tenis adulto 6",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -480,7 +480,7 @@ window.CATALOGO = [
     "id": "pmxcd7bca67fdd6",
     "n": "Tenis adulto 7",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -491,7 +491,7 @@ window.CATALOGO = [
     "id": "pmxcd7bf230bc7e",
     "n": "Tenis adulto 8",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -502,7 +502,7 @@ window.CATALOGO = [
     "id": "pmxcd7c1a17c3c4",
     "n": "Tenis adulto 9",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -513,7 +513,7 @@ window.CATALOGO = [
     "id": "pmxcd7c4337e47e",
     "n": "Tenis adulto 10",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -524,7 +524,7 @@ window.CATALOGO = [
     "id": "pmxcd7c6dcf52b3",
     "n": "Tenis adulto 11",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -535,7 +535,7 @@ window.CATALOGO = [
     "id": "pmxcd7c95ac1be2",
     "n": "Tenis adulto 12",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -546,7 +546,7 @@ window.CATALOGO = [
     "id": "pmxcd7cbf0e2642",
     "n": "Tenis adulto 13",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -557,7 +557,7 @@ window.CATALOGO = [
     "id": "pmxcd7ce96ab27b",
     "n": "Tenis adulto 14",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -568,7 +568,7 @@ window.CATALOGO = [
     "id": "pmxcd7d1432b151",
     "n": "Tenis adulto 15",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -579,7 +579,7 @@ window.CATALOGO = [
     "id": "pmxcd7d4074ec9b",
     "n": "Tenis adulto 16",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -590,7 +590,7 @@ window.CATALOGO = [
     "id": "pmxcd7d69b33d6e",
     "n": "Tenis adulto 17",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -601,7 +601,7 @@ window.CATALOGO = [
     "id": "pmxcd7d9321af7d",
     "n": "Tenis adulto 18",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -612,7 +612,7 @@ window.CATALOGO = [
     "id": "pmxcd7dbc8daeac",
     "n": "Tenis adulto 19",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -623,7 +623,7 @@ window.CATALOGO = [
     "id": "pmxcd7de47dd91a",
     "n": "Tenis adulto 20",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -634,7 +634,7 @@ window.CATALOGO = [
     "id": "pmxcd7e15a3ad9e",
     "n": "Tenis adulto 21",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -645,7 +645,7 @@ window.CATALOGO = [
     "id": "pmxcd7e3fd43402",
     "n": "Tenis adulto 22",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -656,7 +656,7 @@ window.CATALOGO = [
     "id": "pmxcd7e692b1469",
     "n": "Tenis adulto 23",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -667,7 +667,7 @@ window.CATALOGO = [
     "id": "pmxcd7e93930690",
     "n": "Tenis adulto 24",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -678,7 +678,7 @@ window.CATALOGO = [
     "id": "pmxcd7ec4b9f3e6",
     "n": "Tenis adulto 25",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -689,7 +689,7 @@ window.CATALOGO = [
     "id": "pmxcd7ee90e238e",
     "n": "Tenis adulto 26",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -700,7 +700,7 @@ window.CATALOGO = [
     "id": "pmxcd7f15cee723",
     "n": "Tenis adulto 27",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -711,7 +711,7 @@ window.CATALOGO = [
     "id": "pmxcd7f3f0e1620",
     "n": "Tenis adulto 28",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -722,7 +722,7 @@ window.CATALOGO = [
     "id": "pmxcd7f6b41a22d",
     "n": "Tenis adulto 29",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -733,7 +733,7 @@ window.CATALOGO = [
     "id": "pmxcd7f94c7fdb7",
     "n": "Tenis adulto 30",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -744,7 +744,7 @@ window.CATALOGO = [
     "id": "pmxcd7fc084e302",
     "n": "Tenis adulto 31",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -755,7 +755,7 @@ window.CATALOGO = [
     "id": "pmxcd7fec9496d6",
     "n": "Tenis adulto 32",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -766,7 +766,7 @@ window.CATALOGO = [
     "id": "pmxcd8018aa839c",
     "n": "Tenis adulto 33",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -777,7 +777,7 @@ window.CATALOGO = [
     "id": "pmxcd80433d7468",
     "n": "Tenis adulto 34",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -788,7 +788,7 @@ window.CATALOGO = [
     "id": "pmxcd806be4f6cb",
     "n": "Tenis adulto 35",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -799,7 +799,7 @@ window.CATALOGO = [
     "id": "pmxcd808f73bdd2",
     "n": "Tenis adulto 36",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -810,7 +810,7 @@ window.CATALOGO = [
     "id": "pmxcd80b3c100c2",
     "n": "Tenis adulto 37",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -821,7 +821,7 @@ window.CATALOGO = [
     "id": "pmxcd80d7932fa5",
     "n": "Tenis adulto 38",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -832,7 +832,7 @@ window.CATALOGO = [
     "id": "pmxcd80f968fefb",
     "n": "Tenis adulto 39",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -843,7 +843,7 @@ window.CATALOGO = [
     "id": "pmxcd811b08e996",
     "n": "Tenis adulto 40",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -854,7 +854,7 @@ window.CATALOGO = [
     "id": "pmxcd813ece763a",
     "n": "Tenis adulto 41",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -865,7 +865,7 @@ window.CATALOGO = [
     "id": "pmxcd8161a15ae0",
     "n": "Tenis adulto 42",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -876,7 +876,7 @@ window.CATALOGO = [
     "id": "pmxcd8182099e85",
     "n": "Tenis adulto 43",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -887,7 +887,7 @@ window.CATALOGO = [
     "id": "pmxcd81acec9d18",
     "n": "Tenis adulto 44",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -898,7 +898,7 @@ window.CATALOGO = [
     "id": "pmxcd81ce1903c0",
     "n": "Tenis adulto 45",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -909,7 +909,7 @@ window.CATALOGO = [
     "id": "pmxcd81f11992f8",
     "n": "Tenis adulto 46",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -920,7 +920,7 @@ window.CATALOGO = [
     "id": "pmxcd8214856885",
     "n": "Tenis adulto 47",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -931,7 +931,7 @@ window.CATALOGO = [
     "id": "pmxcd823960d80f",
     "n": "Tenis adulto 48",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -942,7 +942,7 @@ window.CATALOGO = [
     "id": "pmxcd825c2f4bdc",
     "n": "Tenis adulto 49",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -953,7 +953,7 @@ window.CATALOGO = [
     "id": "pmxcd827f59195b",
     "n": "Tenis adulto 50",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -964,7 +964,7 @@ window.CATALOGO = [
     "id": "pmxcd82a270c173",
     "n": "Tenis adulto 51",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -975,7 +975,7 @@ window.CATALOGO = [
     "id": "pmxcd82cb6b5af7",
     "n": "Tenis adulto 52",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -986,7 +986,7 @@ window.CATALOGO = [
     "id": "pmxcd82f4286a2a",
     "n": "Tenis adulto 53",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -997,7 +997,7 @@ window.CATALOGO = [
     "id": "pmxcd831cb7ef88",
     "n": "Tenis adulto 54",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1008,7 +1008,7 @@ window.CATALOGO = [
     "id": "pmxcd834599afcc",
     "n": "Tenis adulto 55",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1019,7 +1019,7 @@ window.CATALOGO = [
     "id": "pmxcd836ee3274e",
     "n": "Tenis adulto 56",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1030,7 +1030,7 @@ window.CATALOGO = [
     "id": "pmxcd839776736e",
     "n": "Tenis adulto 57",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1041,7 +1041,7 @@ window.CATALOGO = [
     "id": "pmxcd83cf703fbc",
     "n": "Tenis adulto 58",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1052,7 +1052,7 @@ window.CATALOGO = [
     "id": "pmxcd83f335dbe9",
     "n": "Tenis adulto 59",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1063,7 +1063,7 @@ window.CATALOGO = [
     "id": "pmxcd841c47884a",
     "n": "Tenis adulto 60",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1074,7 +1074,7 @@ window.CATALOGO = [
     "id": "pmxcd8445ce1702",
     "n": "Tenis adulto 61",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1085,7 +1085,7 @@ window.CATALOGO = [
     "id": "pmxcd84706248a1",
     "n": "Tenis adulto 62",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1096,7 +1096,7 @@ window.CATALOGO = [
     "id": "pmxcd849ac96c5c",
     "n": "Tenis adulto 63",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1107,7 +1107,7 @@ window.CATALOGO = [
     "id": "pmxcd84c5f0677a",
     "n": "Tenis adulto 64",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1118,7 +1118,7 @@ window.CATALOGO = [
     "id": "pmxcd84ed7adc35",
     "n": "Tenis adulto 65",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1129,7 +1129,7 @@ window.CATALOGO = [
     "id": "pmxcd851171512f",
     "n": "Tenis adulto 66",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1140,7 +1140,7 @@ window.CATALOGO = [
     "id": "pmxcd853b83b7e0",
     "n": "Tenis adulto 67",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1151,7 +1151,7 @@ window.CATALOGO = [
     "id": "pmxcd8563dfed93",
     "n": "Tenis adulto 68",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1162,7 +1162,7 @@ window.CATALOGO = [
     "id": "pmxcd85813f9020",
     "n": "Tenis adulto 69",
     "d": "Adulto. Tallas en la foto; también hay en otras tallas, consulte.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1173,7 +1173,7 @@ window.CATALOGO = [
     "id": "pmxcd85accb01b3",
     "n": "Tenis adulto 70",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1184,7 +1184,7 @@ window.CATALOGO = [
     "id": "pmxcd85d57c4efd",
     "n": "Tenis adulto 71",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1195,7 +1195,7 @@ window.CATALOGO = [
     "id": "pmxcd8601c96caf",
     "n": "Tenis adulto 72",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1206,7 +1206,7 @@ window.CATALOGO = [
     "id": "pmxcd862817fe94",
     "n": "Tenis adulto 73",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1217,7 +1217,7 @@ window.CATALOGO = [
     "id": "pmxcd865190e4f8",
     "n": "Tenis adulto 74",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1228,7 +1228,7 @@ window.CATALOGO = [
     "id": "pmxcd867c432ae4",
     "n": "Tenis adulto 75",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1239,7 +1239,7 @@ window.CATALOGO = [
     "id": "pmxcd86a8b89122",
     "n": "Tenis adulto 76",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1250,7 +1250,7 @@ window.CATALOGO = [
     "id": "pmxcd86d28c6302",
     "n": "Tenis adulto 77",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1261,7 +1261,7 @@ window.CATALOGO = [
     "id": "pmxcd86fde26dd5",
     "n": "Tenis adulto 78",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1272,7 +1272,7 @@ window.CATALOGO = [
     "id": "pmxcd8725293089",
     "n": "Tenis adulto 79",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1283,7 +1283,7 @@ window.CATALOGO = [
     "id": "pmxcd874d966347",
     "n": "Tenis adulto 80",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1294,7 +1294,7 @@ window.CATALOGO = [
     "id": "pmxcd8778e1cc41",
     "n": "Tenis adulto 81",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1305,7 +1305,7 @@ window.CATALOGO = [
     "id": "pmxcd87a07b4bad",
     "n": "Tenis adulto 82",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1316,7 +1316,7 @@ window.CATALOGO = [
     "id": "pmxcd87c8f2765a",
     "n": "Tenis adulto 83",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1327,7 +1327,7 @@ window.CATALOGO = [
     "id": "pmxcd87f0ffb93d",
     "n": "Tenis adulto 84",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1338,7 +1338,7 @@ window.CATALOGO = [
     "id": "pmxcd88176cb916",
     "n": "Tenis adulto 85",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1349,7 +1349,7 @@ window.CATALOGO = [
     "id": "pmxcd883dbd7b79",
     "n": "Tenis adulto 86",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1360,7 +1360,7 @@ window.CATALOGO = [
     "id": "pmxcd8866edb46f",
     "n": "Tenis adulto 87",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1371,7 +1371,7 @@ window.CATALOGO = [
     "id": "pmxcd888cd27e0e",
     "n": "Tenis adulto 88",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1382,7 +1382,7 @@ window.CATALOGO = [
     "id": "pmxcd88b55afe04",
     "n": "Tenis adulto 89",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1393,7 +1393,7 @@ window.CATALOGO = [
     "id": "pmxcd88e0f769bc",
     "n": "Tenis adulto 90",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1404,7 +1404,7 @@ window.CATALOGO = [
     "id": "pmxcd8908edc5f6",
     "n": "Tenis adulto 91",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1415,7 +1415,7 @@ window.CATALOGO = [
     "id": "pmxcd8930b33fd8",
     "n": "Tenis adulto 92",
     "d": "Adulto. Tallas en la foto; también hay en otras tallas, consulte.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1426,7 +1426,7 @@ window.CATALOGO = [
     "id": "pmxcd8958085d76",
     "n": "Tenis adulto 93",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1437,7 +1437,7 @@ window.CATALOGO = [
     "id": "pmxcd898164796e",
     "n": "Tenis adulto 94",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1448,7 +1448,7 @@ window.CATALOGO = [
     "id": "pmxcd89aa44a773",
     "n": "Tenis adulto 95",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1459,7 +1459,7 @@ window.CATALOGO = [
     "id": "pmxcd89d33a72f1",
     "n": "Tenis adulto 96",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1470,7 +1470,7 @@ window.CATALOGO = [
     "id": "pmxcd8a0518b830",
     "n": "Tenis adulto 97",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1481,7 +1481,7 @@ window.CATALOGO = [
     "id": "pmxcd8a341bb723",
     "n": "Tenis adulto 98",
     "d": "Adulto. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1492,7 +1492,7 @@ window.CATALOGO = [
     "id": "pmxcd9420c22d91",
     "n": "Tenis Gucci niños 1",
     "d": "Para niños. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1503,7 +1503,7 @@ window.CATALOGO = [
     "id": "pmxcd945098a1b6",
     "n": "Tenis Gucci niños 2",
     "d": "Para niños. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1514,7 +1514,7 @@ window.CATALOGO = [
     "id": "pmxcd947efbda47",
     "n": "Tenis Gucci niños 3",
     "d": "Para niños. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1525,7 +1525,7 @@ window.CATALOGO = [
     "id": "pmxcd94a651cf01",
     "n": "Tenis Gucci niños 4",
     "d": "Para niños. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1536,7 +1536,7 @@ window.CATALOGO = [
     "id": "pmxcd94b543527d",
     "n": "Tenis Gucci niños 5",
     "d": "Para niños. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1547,7 +1547,7 @@ window.CATALOGO = [
     "id": "pmxcd94e20a2a59",
     "n": "Tenis juvenil 1",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1558,7 +1558,7 @@ window.CATALOGO = [
     "id": "pmxcd950a7f518a",
     "n": "Tenis juvenil 2",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1569,7 +1569,7 @@ window.CATALOGO = [
     "id": "pmxcd952d7b13e5",
     "n": "Tenis juvenil 3",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1580,7 +1580,7 @@ window.CATALOGO = [
     "id": "pmxcd955931fd18",
     "n": "Tenis juvenil 4",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1591,7 +1591,7 @@ window.CATALOGO = [
     "id": "pmxcd95818c5bc4",
     "n": "Tenis juvenil 5",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1602,7 +1602,7 @@ window.CATALOGO = [
     "id": "pmxcd95a955d54f",
     "n": "Tenis juvenil 6",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1613,7 +1613,7 @@ window.CATALOGO = [
     "id": "pmxcd95cf5c90e9",
     "n": "Tenis juvenil 7",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1624,7 +1624,7 @@ window.CATALOGO = [
     "id": "pmxcd95f8927d41",
     "n": "Tenis juvenil 8",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1635,7 +1635,7 @@ window.CATALOGO = [
     "id": "pmxcd9624f7ebf1",
     "n": "Tenis juvenil 9",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1646,7 +1646,7 @@ window.CATALOGO = [
     "id": "pmxcd96511f0bfc",
     "n": "Tenis juvenil 10",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1657,7 +1657,7 @@ window.CATALOGO = [
     "id": "pmxcd967b97fa03",
     "n": "Tenis juvenil 11",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1668,7 +1668,7 @@ window.CATALOGO = [
     "id": "pmxcd96a6b920de",
     "n": "Tenis juvenil 12",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1679,7 +1679,7 @@ window.CATALOGO = [
     "id": "pmxcd96cf429794",
     "n": "Tenis juvenil 13",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1690,7 +1690,7 @@ window.CATALOGO = [
     "id": "pmxcd970ff9e432",
     "n": "Tenis juvenil 14",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1701,7 +1701,7 @@ window.CATALOGO = [
     "id": "pmxcd9750da9292",
     "n": "Tenis juvenil 15",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1712,7 +1712,7 @@ window.CATALOGO = [
     "id": "pmxcd97b8de4cee",
     "n": "Tenis juvenil 17",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1723,7 +1723,7 @@ window.CATALOGO = [
     "id": "pmxcd97f975a807",
     "n": "Tenis juvenil 18",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1734,7 +1734,7 @@ window.CATALOGO = [
     "id": "pmxcd98273c5ab4",
     "n": "Tenis juvenil 19",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1745,7 +1745,7 @@ window.CATALOGO = [
     "id": "pmxcd985cd07674",
     "n": "Tenis juvenil 20",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1756,7 +1756,7 @@ window.CATALOGO = [
     "id": "pmxcd9884c033ea",
     "n": "Tenis juvenil 21",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1767,7 +1767,7 @@ window.CATALOGO = [
     "id": "pmxcd98ad0a9549",
     "n": "Tenis juvenil 22",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1778,7 +1778,7 @@ window.CATALOGO = [
     "id": "pmxcd98d5655487",
     "n": "Tenis juvenil 23",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1789,7 +1789,7 @@ window.CATALOGO = [
     "id": "pmxcd98fc701ec0",
     "n": "Tenis juvenil 24",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1800,7 +1800,7 @@ window.CATALOGO = [
     "id": "pmxcd991c14e271",
     "n": "Tenis juvenil 25",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1811,7 +1811,7 @@ window.CATALOGO = [
     "id": "pmxcd994488676e",
     "n": "Tenis juvenil 26",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1822,7 +1822,7 @@ window.CATALOGO = [
     "id": "pmxcd996e8b458a",
     "n": "Tenis juvenil 27",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1833,7 +1833,7 @@ window.CATALOGO = [
     "id": "pmxcd9995f8d2e1",
     "n": "Tenis juvenil 28",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1844,7 +1844,7 @@ window.CATALOGO = [
     "id": "pmxcd99bd72fdc5",
     "n": "Tenis juvenil 29",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1855,7 +1855,7 @@ window.CATALOGO = [
     "id": "pmxcd99e6429508",
     "n": "Tenis juvenil 30",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1866,7 +1866,7 @@ window.CATALOGO = [
     "id": "pmxcd9a11162f3c",
     "n": "Tenis juvenil 31",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1877,7 +1877,7 @@ window.CATALOGO = [
     "id": "pmxcd9a3b904548",
     "n": "Tenis juvenil 32",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1888,7 +1888,7 @@ window.CATALOGO = [
     "id": "pmxcd9a665efb2e",
     "n": "Tenis juvenil 33",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1899,7 +1899,7 @@ window.CATALOGO = [
     "id": "pmxcd9a8e4c775e",
     "n": "Tenis juvenil 34",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1910,7 +1910,7 @@ window.CATALOGO = [
     "id": "pmxcd9abccb22ac",
     "n": "Tenis juvenil 35",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1921,7 +1921,7 @@ window.CATALOGO = [
     "id": "pmxcd9afc7525ad",
     "n": "Tenis juvenil 36",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1932,7 +1932,7 @@ window.CATALOGO = [
     "id": "pmxcd9b30c3e943",
     "n": "Tenis juvenil 37",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1943,7 +1943,7 @@ window.CATALOGO = [
     "id": "pmxcd9b5a37a847",
     "n": "Tenis juvenil 38",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1954,7 +1954,7 @@ window.CATALOGO = [
     "id": "pmxcd9b8370f146",
     "n": "Tenis juvenil 39",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1965,7 +1965,7 @@ window.CATALOGO = [
     "id": "pmxcd9baafd794a",
     "n": "Tenis juvenil 40",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1976,7 +1976,7 @@ window.CATALOGO = [
     "id": "pmxcd9bdb8590ad",
     "n": "Tenis juvenil 41",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1987,7 +1987,7 @@ window.CATALOGO = [
     "id": "pmxcd9c0904398c",
     "n": "Tenis juvenil 42",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -1998,7 +1998,7 @@ window.CATALOGO = [
     "id": "pmxcd9c34902ea7",
     "n": "Tenis juvenil 43",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2009,7 +2009,7 @@ window.CATALOGO = [
     "id": "pmxcd9c5f11f728",
     "n": "Tenis juvenil 44",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2020,7 +2020,7 @@ window.CATALOGO = [
     "id": "pmxcd9c8b983d3f",
     "n": "Tenis juvenil 45",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2031,7 +2031,7 @@ window.CATALOGO = [
     "id": "pmxcd9cb341fa04",
     "n": "Tenis juvenil 46",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2042,7 +2042,7 @@ window.CATALOGO = [
     "id": "pmxcd9cdc2b1408",
     "n": "Tenis juvenil 47",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2053,7 +2053,7 @@ window.CATALOGO = [
     "id": "pmxcd9d03e20f51",
     "n": "Tenis juvenil 48",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2064,7 +2064,7 @@ window.CATALOGO = [
     "id": "pmxcd9d2bb2a097",
     "n": "Tenis juvenil 49",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2075,7 +2075,7 @@ window.CATALOGO = [
     "id": "pmxcd9d81a88dab",
     "n": "Tenis juvenil 51",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2086,7 +2086,7 @@ window.CATALOGO = [
     "id": "pmxcd9daaf38f03",
     "n": "Tenis juvenil 52",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2097,7 +2097,7 @@ window.CATALOGO = [
     "id": "pmxcd9dd7d02043",
     "n": "Tenis juvenil 53",
     "d": "Juvenil. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2108,7 +2108,7 @@ window.CATALOGO = [
     "id": "pmxcd9e09f04873",
     "n": "Tenis Adidas juvenil y mujer 1",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2119,7 +2119,7 @@ window.CATALOGO = [
     "id": "pmxcd9e329c02e5",
     "n": "Tenis Adidas juvenil y mujer 2",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2130,7 +2130,7 @@ window.CATALOGO = [
     "id": "pmxcd9e5d16ab77",
     "n": "Tenis Adidas juvenil y mujer 3",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2141,7 +2141,7 @@ window.CATALOGO = [
     "id": "pmxcd9e8de7d574",
     "n": "Tenis Adidas juvenil y mujer 4",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2152,7 +2152,7 @@ window.CATALOGO = [
     "id": "pmxcd9ebaa2cc5d",
     "n": "Tenis Adidas juvenil y mujer 5",
     "d": "Juvenil y mujer. Tallas en la foto; también hay en otras tallas, consulte.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2163,7 +2163,7 @@ window.CATALOGO = [
     "id": "pmxcd9f049d8c12",
     "n": "Tenis Adidas juvenil y mujer 6",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2174,7 +2174,7 @@ window.CATALOGO = [
     "id": "pmxcd9f32c4216a",
     "n": "Tenis Asics juvenil y mujer 1",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2185,7 +2185,7 @@ window.CATALOGO = [
     "id": "pmxcd9f5f81b03b",
     "n": "Tenis Asics juvenil y mujer 2",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2196,7 +2196,7 @@ window.CATALOGO = [
     "id": "pmxcd9f9244471b",
     "n": "Tenis Asics juvenil y mujer 3",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2207,7 +2207,7 @@ window.CATALOGO = [
     "id": "pmxcd9fc06e8e2b",
     "n": "Tenis Dior juvenil y mujer 1",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2218,7 +2218,7 @@ window.CATALOGO = [
     "id": "pmxcd9fef1922ab",
     "n": "Tenis L.V juvenil y mujer 1",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2229,7 +2229,7 @@ window.CATALOGO = [
     "id": "pmxcda0175960c8",
     "n": "Tenis New balance juvenil y mujer 1",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2240,7 +2240,7 @@ window.CATALOGO = [
     "id": "pmxcda045a1e2f2",
     "n": "Tenis New balance juvenil y mujer 2",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2251,7 +2251,7 @@ window.CATALOGO = [
     "id": "pmxcda0774ad514",
     "n": "Tenis New balance juvenil y mujer 3",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2262,7 +2262,7 @@ window.CATALOGO = [
     "id": "pmxcda0a582e822",
     "n": "Tenis New balance juvenil y mujer 4",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2273,7 +2273,7 @@ window.CATALOGO = [
     "id": "pmxcda0df45e61c",
     "n": "Tenis New balance juvenil y mujer 5",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2284,7 +2284,7 @@ window.CATALOGO = [
     "id": "pmxcda112d69f44",
     "n": "Tenis New balance juvenil y mujer 6",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2295,7 +2295,7 @@ window.CATALOGO = [
     "id": "pmxcda145b1a9b3",
     "n": "Tenis New balance juvenil y mujer 7",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2306,7 +2306,7 @@ window.CATALOGO = [
     "id": "pmxcda1735b51b9",
     "n": "Tenis New balance juvenil y mujer 8",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2317,7 +2317,7 @@ window.CATALOGO = [
     "id": "pmxcda1a5a99957",
     "n": "Tenis New balance juvenil y mujer 9",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2328,7 +2328,7 @@ window.CATALOGO = [
     "id": "pmxcda1d6033465",
     "n": "Tenis New balance juvenil y mujer 10",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2339,7 +2339,7 @@ window.CATALOGO = [
     "id": "pmxcda208baa0ec",
     "n": "Tenis New balance juvenil y mujer 11",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2350,7 +2350,7 @@ window.CATALOGO = [
     "id": "pmxcda239ec6b82",
     "n": "Tenis New balance juvenil y mujer 12",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2361,7 +2361,7 @@ window.CATALOGO = [
     "id": "pmxcda26c327aab",
     "n": "Tenis New balance juvenil y mujer 13",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2372,7 +2372,7 @@ window.CATALOGO = [
     "id": "pmxcda2b198f3af",
     "n": "Tenis New balance juvenil y mujer 14",
     "d": "Juvenil y mujer. Tallas en la foto; también hay en otras tallas, consulte.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2383,7 +2383,7 @@ window.CATALOGO = [
     "id": "pmxcda2df1b8592",
     "n": "Tenis Nike juvenil y mujer 1",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2394,7 +2394,7 @@ window.CATALOGO = [
     "id": "pmxcda30f3687f3",
     "n": "Tenis Nike juvenil y mujer 2",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2405,7 +2405,7 @@ window.CATALOGO = [
     "id": "pmxcda33f709d90",
     "n": "Tenis Nike juvenil y mujer 3",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2416,7 +2416,7 @@ window.CATALOGO = [
     "id": "pmxcda36e9ff9d9",
     "n": "Tenis Nike juvenil y mujer 4",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2427,7 +2427,7 @@ window.CATALOGO = [
     "id": "pmxcda39ad62790",
     "n": "Tenis Nike juvenil y mujer 5",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2438,7 +2438,7 @@ window.CATALOGO = [
     "id": "pmxcda3cba20f62",
     "n": "Tenis Nike juvenil y mujer 6",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2449,7 +2449,7 @@ window.CATALOGO = [
     "id": "pmxcda3fc1232c5",
     "n": "Tenis Nike juvenil y mujer 7",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2460,7 +2460,7 @@ window.CATALOGO = [
     "id": "pmxcda42cd37a3f",
     "n": "Tenis Nike juvenil y mujer 8",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2471,7 +2471,7 @@ window.CATALOGO = [
     "id": "pmxcda4593c7c86",
     "n": "Tenis Nike juvenil y mujer 9",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2482,7 +2482,7 @@ window.CATALOGO = [
     "id": "pmxcda483e6f40b",
     "n": "Tenis Nike juvenil y mujer 10",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2493,7 +2493,7 @@ window.CATALOGO = [
     "id": "pmxcda4b2933076",
     "n": "Tenis Nike juvenil y mujer 11",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2504,7 +2504,7 @@ window.CATALOGO = [
     "id": "pmxcda4e0acdf75",
     "n": "Tenis Nike juvenil y mujer 12",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2515,7 +2515,7 @@ window.CATALOGO = [
     "id": "pmxcda50e4dd9d2",
     "n": "Tenis Nike juvenil y mujer 13",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2526,7 +2526,7 @@ window.CATALOGO = [
     "id": "pmxcda53cfbfd37",
     "n": "Tenis Nike juvenil y mujer 14",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2537,7 +2537,7 @@ window.CATALOGO = [
     "id": "pmxcda567adc1bd",
     "n": "Tenis Nike juvenil y mujer 15",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2548,7 +2548,7 @@ window.CATALOGO = [
     "id": "pmxcda591a31d01",
     "n": "Tenis Nike juvenil y mujer 16",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2559,7 +2559,7 @@ window.CATALOGO = [
     "id": "pmxcda5bdc1dd62",
     "n": "Tenis Nike juvenil y mujer 17",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2570,7 +2570,7 @@ window.CATALOGO = [
     "id": "pmxcda5e8dd1ee1",
     "n": "Tenis Nike juvenil y mujer 18",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2581,7 +2581,7 @@ window.CATALOGO = [
     "id": "pmxcda6185efe9b",
     "n": "Tenis Nike juvenil y mujer 19",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2592,7 +2592,7 @@ window.CATALOGO = [
     "id": "pmxcda648a50697",
     "n": "Tenis Nike juvenil y mujer 20",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2603,7 +2603,7 @@ window.CATALOGO = [
     "id": "pmxcda6745ede35",
     "n": "Tenis Nike juvenil y mujer 21",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2614,7 +2614,7 @@ window.CATALOGO = [
     "id": "pmxcda6a620a2b0",
     "n": "Tenis Nike juvenil y mujer 22",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2625,7 +2625,7 @@ window.CATALOGO = [
     "id": "pmxcda6d276104d",
     "n": "Tenis Nike juvenil y mujer 23",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2636,7 +2636,7 @@ window.CATALOGO = [
     "id": "pmxcda7010b6f60",
     "n": "Tenis Nike juvenil y mujer 24",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2647,7 +2647,7 @@ window.CATALOGO = [
     "id": "pmxcda7311b1e01",
     "n": "Tenis Nike juvenil y mujer 25",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2658,7 +2658,7 @@ window.CATALOGO = [
     "id": "pmxcda76019bf9d",
     "n": "Tenis Nike juvenil y mujer 26",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2669,7 +2669,7 @@ window.CATALOGO = [
     "id": "pmxcda789a64a68",
     "n": "Tenis Nike juvenil y mujer 27",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2680,7 +2680,7 @@ window.CATALOGO = [
     "id": "pmxcda7bac50ac4",
     "n": "Tenis Nike juvenil y mujer 28",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2691,7 +2691,7 @@ window.CATALOGO = [
     "id": "pmxcda7e9f91c02",
     "n": "Tenis Nike juvenil y mujer 29",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2702,7 +2702,7 @@ window.CATALOGO = [
     "id": "pmxcda81484270a",
     "n": "Tenis Nike juvenil y mujer 30",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2713,7 +2713,7 @@ window.CATALOGO = [
     "id": "pmxcda83d12eb1a",
     "n": "Tenis Nike juvenil y mujer 31",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2724,7 +2724,7 @@ window.CATALOGO = [
     "id": "pmxcda86502dd29",
     "n": "Tenis Nike juvenil y mujer 32",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2735,7 +2735,7 @@ window.CATALOGO = [
     "id": "pmxcda89657a1d4",
     "n": "Tenis Nike juvenil y mujer 33",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2746,7 +2746,7 @@ window.CATALOGO = [
     "id": "pmxcda8c1f90218",
     "n": "Tenis Nike juvenil y mujer 34",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2757,7 +2757,7 @@ window.CATALOGO = [
     "id": "pmxcda8eee66ff9",
     "n": "Tenis Nike juvenil y mujer 35",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2768,7 +2768,7 @@ window.CATALOGO = [
     "id": "pmxcda91e1fb6d2",
     "n": "Tenis Nike juvenil y mujer 36",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2779,7 +2779,7 @@ window.CATALOGO = [
     "id": "pmxcda94d6e26b3",
     "n": "Tenis Nike juvenil y mujer 37",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2790,7 +2790,7 @@ window.CATALOGO = [
     "id": "pmxcda9792c3986",
     "n": "Tenis Nike juvenil y mujer 38",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2801,7 +2801,7 @@ window.CATALOGO = [
     "id": "pmxcda9a459b3c5",
     "n": "Tenis Nike juvenil y mujer 39",
     "d": "Juvenil y mujer. Tallas en la foto; también hay en otras tallas, consulte.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2812,7 +2812,7 @@ window.CATALOGO = [
     "id": "pmxcda9d41d85d9",
     "n": "Tenis Nike juvenil y mujer 40",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2823,7 +2823,7 @@ window.CATALOGO = [
     "id": "pmxcdaa01d12881",
     "n": "Tenis Nike juvenil y mujer 41",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2834,7 +2834,7 @@ window.CATALOGO = [
     "id": "pmxcdaa2fa9ef22",
     "n": "Tenis Nike juvenil y mujer 42",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2845,7 +2845,7 @@ window.CATALOGO = [
     "id": "pmxcdaa5e670a90",
     "n": "Tenis Nike juvenil y mujer 43",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2856,7 +2856,7 @@ window.CATALOGO = [
     "id": "pmxcdaa8e901082",
     "n": "Tenis Nike juvenil y mujer 44",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2867,7 +2867,7 @@ window.CATALOGO = [
     "id": "pmxcdaabdcae0d5",
     "n": "Tenis Nike juvenil y mujer 45",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2878,7 +2878,7 @@ window.CATALOGO = [
     "id": "pmxcdaaea94a8b7",
     "n": "Tenis Nike juvenil y mujer 46",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2889,7 +2889,7 @@ window.CATALOGO = [
     "id": "pmxcdab17bb55f5",
     "n": "Tenis Nike juvenil y mujer 47",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2900,7 +2900,7 @@ window.CATALOGO = [
     "id": "pmxcdab44cc9de2",
     "n": "Tenis Nike juvenil y mujer 48",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2911,7 +2911,7 @@ window.CATALOGO = [
     "id": "pmxcdab6dbe69eb",
     "n": "Tenis Puma juvenil y mujer 1",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2922,7 +2922,7 @@ window.CATALOGO = [
     "id": "pmxcdab9e5b76e3",
     "n": "Tenis Puma juvenil y mujer 2",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2933,7 +2933,7 @@ window.CATALOGO = [
     "id": "pmxcdabd179dc57",
     "n": "Tenis Puma juvenil y mujer 3",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2944,7 +2944,7 @@ window.CATALOGO = [
     "id": "pmxcdac0375306f",
     "n": "Tenis Puma juvenil y mujer 4",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2955,7 +2955,7 @@ window.CATALOGO = [
     "id": "pmxcdac3384853b",
     "n": "Tenis Vans juvenil y mujer 1",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2966,7 +2966,7 @@ window.CATALOGO = [
     "id": "pmxcdac6246ebfa",
     "n": "Tenis Vans juvenil y mujer 2",
     "d": "Juvenil y mujer. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2977,7 +2977,7 @@ window.CATALOGO = [
     "id": "pmxcdaeb58f11f6",
     "n": "Tenis Nike 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2988,7 +2988,7 @@ window.CATALOGO = [
     "id": "pmxcdaee5a67086",
     "n": "Tenis Nike 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -2999,7 +2999,7 @@ window.CATALOGO = [
     "id": "pmxcdaf0e2245bb",
     "n": "Tenis Nike 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3010,7 +3010,7 @@ window.CATALOGO = [
     "id": "pmxcdaf3f3c078b",
     "n": "Tenis Nike 4",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3021,7 +3021,7 @@ window.CATALOGO = [
     "id": "pmxcdaf6b92b150",
     "n": "Tenis Nike 5",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3032,7 +3032,7 @@ window.CATALOGO = [
     "id": "pmxcdaf99bed758",
     "n": "Tenis Nike 6",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3043,7 +3043,7 @@ window.CATALOGO = [
     "id": "pmxcdafc7678bdd",
     "n": "Tenis Nike 7",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3054,7 +3054,7 @@ window.CATALOGO = [
     "id": "pmxcdaff79d3835",
     "n": "Tenis Nike 8",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3065,7 +3065,7 @@ window.CATALOGO = [
     "id": "pmxcdb0289b5f26",
     "n": "Tenis Nike 9",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3076,7 +3076,7 @@ window.CATALOGO = [
     "id": "pmxcdb05b2384c0",
     "n": "Tenis Nike 10",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3087,7 +3087,7 @@ window.CATALOGO = [
     "id": "pmxcdb08fc15739",
     "n": "Tenis Nike 11",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3098,7 +3098,7 @@ window.CATALOGO = [
     "id": "pmxcdb0c10d8982",
     "n": "Tenis Nike 12",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3109,7 +3109,7 @@ window.CATALOGO = [
     "id": "pmxcdb0f5575521",
     "n": "Tenis Nike 13",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3120,7 +3120,7 @@ window.CATALOGO = [
     "id": "pmxcdb1247299e4",
     "n": "Tenis Nike 14",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3131,7 +3131,7 @@ window.CATALOGO = [
     "id": "pmxcdb1577e88fb",
     "n": "Tenis Nike 15",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3142,7 +3142,7 @@ window.CATALOGO = [
     "id": "pmxcdb18ca3f47f",
     "n": "Tenis Nike 16",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3153,7 +3153,7 @@ window.CATALOGO = [
     "id": "pmxcdb1c2fa14bd",
     "n": "Tenis Nike 17",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3164,7 +3164,7 @@ window.CATALOGO = [
     "id": "pmxcdb1f73563f8",
     "n": "Tenis Nike 18",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3175,7 +3175,7 @@ window.CATALOGO = [
     "id": "pmxcdb22a349798",
     "n": "Tenis Nike 19",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3186,7 +3186,7 @@ window.CATALOGO = [
     "id": "pmxcdb25ae299b8",
     "n": "Tenis Nike 20",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3197,7 +3197,7 @@ window.CATALOGO = [
     "id": "pmxcdb2881f3b8e",
     "n": "Tenis Nike 21",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3208,7 +3208,7 @@ window.CATALOGO = [
     "id": "pmxcdb2b831189c",
     "n": "Tenis Nike 22",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3219,7 +3219,7 @@ window.CATALOGO = [
     "id": "pmxcdb2eaa21731",
     "n": "Tenis Nike 23",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3230,7 +3230,7 @@ window.CATALOGO = [
     "id": "pmxcdb31a88fa96",
     "n": "Tenis Nike 24",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3241,7 +3241,7 @@ window.CATALOGO = [
     "id": "pmxcdb34c8e2630",
     "n": "Tenis Nike 25",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3252,7 +3252,7 @@ window.CATALOGO = [
     "id": "pmxcdb37ccf5f72",
     "n": "Tenis Nike 26",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3263,7 +3263,7 @@ window.CATALOGO = [
     "id": "pmxcdb3ad77f738",
     "n": "Tenis Nike 27",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3274,7 +3274,7 @@ window.CATALOGO = [
     "id": "pmxcdb3e215953d",
     "n": "Tenis Nike 28",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3285,7 +3285,7 @@ window.CATALOGO = [
     "id": "pmxcdb4113f84f1",
     "n": "Tenis Nike 29",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3296,7 +3296,7 @@ window.CATALOGO = [
     "id": "pmxcdb443a8db84",
     "n": "Tenis Nike 30",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3307,7 +3307,7 @@ window.CATALOGO = [
     "id": "pmxcdb4750a7fec",
     "n": "Tenis Nike 31",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3318,7 +3318,7 @@ window.CATALOGO = [
     "id": "pmxcdb4a56c0295",
     "n": "Tenis Nike 32",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3329,7 +3329,7 @@ window.CATALOGO = [
     "id": "pmxcdb4d12b7895",
     "n": "Tenis Nike 33",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3340,7 +3340,7 @@ window.CATALOGO = [
     "id": "pmxcdb4fb4be65e",
     "n": "Tenis Nike 34",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3351,7 +3351,7 @@ window.CATALOGO = [
     "id": "pmxcdb5273b4d49",
     "n": "Tenis Nike 35",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3362,7 +3362,7 @@ window.CATALOGO = [
     "id": "pmxcdb550b96fbf",
     "n": "Tenis Nike 36",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3373,7 +3373,7 @@ window.CATALOGO = [
     "id": "pmxcdb57d01e3b7",
     "n": "Tenis Nike 37",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3384,7 +3384,7 @@ window.CATALOGO = [
     "id": "pmxcdb5a859775b",
     "n": "Tenis Nike 38",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3395,7 +3395,7 @@ window.CATALOGO = [
     "id": "pmxcdb5d35b5d10",
     "n": "Tenis Nike 39",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3406,7 +3406,7 @@ window.CATALOGO = [
     "id": "pmxcdb5fd5fff37",
     "n": "Tenis Nike 40",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3417,7 +3417,7 @@ window.CATALOGO = [
     "id": "pmxcdb6297d4d8b",
     "n": "Tenis Nike 41",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3428,7 +3428,7 @@ window.CATALOGO = [
     "id": "pmxcdb6536c3955",
     "n": "Tenis Nike 42",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3439,7 +3439,7 @@ window.CATALOGO = [
     "id": "pmxcdb67b6bed2d",
     "n": "Tenis Nike 43",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3450,7 +3450,7 @@ window.CATALOGO = [
     "id": "pmxcdb6a765171d",
     "n": "Tenis Nike 44",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3461,7 +3461,7 @@ window.CATALOGO = [
     "id": "pmxcdb6d1454ad2",
     "n": "Tenis Nike 45",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3472,7 +3472,7 @@ window.CATALOGO = [
     "id": "pmxcdb700c78611",
     "n": "Tenis Nike 46",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3483,7 +3483,7 @@ window.CATALOGO = [
     "id": "pmxcdb739e478e1",
     "n": "Tenis Nike 47",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3494,7 +3494,7 @@ window.CATALOGO = [
     "id": "pmxcdb76a283a8e",
     "n": "Tenis Nike 48",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3505,7 +3505,7 @@ window.CATALOGO = [
     "id": "pmxcdb79763b8a1",
     "n": "Tenis Nike 49",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3516,7 +3516,7 @@ window.CATALOGO = [
     "id": "pmxcdb7c9b5988c",
     "n": "Tenis Nike 50",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3527,7 +3527,7 @@ window.CATALOGO = [
     "id": "pmxcdb7fc4b1dc9",
     "n": "Tenis Nike 51",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3538,7 +3538,7 @@ window.CATALOGO = [
     "id": "pmxcdb82d3141be",
     "n": "Tenis Nike 52",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3549,7 +3549,7 @@ window.CATALOGO = [
     "id": "pmxcdb85de715a3",
     "n": "Tenis Nike 53",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3560,7 +3560,7 @@ window.CATALOGO = [
     "id": "pmxcdb88ed4ab08",
     "n": "Tenis Nike 54",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3571,7 +3571,7 @@ window.CATALOGO = [
     "id": "pmxcdb8ba99c1fe",
     "n": "Tenis Nike 55",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3582,7 +3582,7 @@ window.CATALOGO = [
     "id": "pmxcdb8e986ddbd",
     "n": "Tenis Nike 56",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3593,7 +3593,7 @@ window.CATALOGO = [
     "id": "pmxcdb91ce1997d",
     "n": "Tenis Nike 57",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3604,7 +3604,7 @@ window.CATALOGO = [
     "id": "pmxcdb94de0a0d9",
     "n": "Tenis Nike 58",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3615,7 +3615,7 @@ window.CATALOGO = [
     "id": "pmxcdb984b91766",
     "n": "Tenis Nike 59",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3626,7 +3626,7 @@ window.CATALOGO = [
     "id": "pmxcdb9bacfee61",
     "n": "Tenis Nike 60",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3637,7 +3637,7 @@ window.CATALOGO = [
     "id": "pmxcdba00f53776",
     "n": "Tenis Nike 61",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3648,7 +3648,7 @@ window.CATALOGO = [
     "id": "pmxcdba411989e9",
     "n": "Tenis Nike 62",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3659,7 +3659,7 @@ window.CATALOGO = [
     "id": "pmxcdba751308f0",
     "n": "Tenis Nike 63",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3670,7 +3670,7 @@ window.CATALOGO = [
     "id": "pmxcdbaa9c556e1",
     "n": "Tenis Nike 64",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3681,7 +3681,7 @@ window.CATALOGO = [
     "id": "pmxcdbad68b2e52",
     "n": "Tenis Nike 65",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3692,7 +3692,7 @@ window.CATALOGO = [
     "id": "pmxcdbb030a004a",
     "n": "Tenis Nike 66",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3703,7 +3703,7 @@ window.CATALOGO = [
     "id": "pmxcdbb5ac4af36",
     "n": "Tenis Nike 68",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3714,7 +3714,7 @@ window.CATALOGO = [
     "id": "pmxcdbb88b346ef",
     "n": "Tenis Nike 69",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3725,7 +3725,7 @@ window.CATALOGO = [
     "id": "pmxcdbbb931d9e1",
     "n": "Tenis Nike 70",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3736,7 +3736,7 @@ window.CATALOGO = [
     "id": "pmxcdbbe98865fd",
     "n": "Tenis Nike 71",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3747,7 +3747,7 @@ window.CATALOGO = [
     "id": "pmxcdbc1aca41c3",
     "n": "Tenis Nike 72",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3758,7 +3758,7 @@ window.CATALOGO = [
     "id": "pmxcdbc47eaab81",
     "n": "Tenis Nike 73",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3769,7 +3769,7 @@ window.CATALOGO = [
     "id": "pmxcdbc75846087",
     "n": "Tenis Nike 74",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3780,7 +3780,7 @@ window.CATALOGO = [
     "id": "pmxcdbca104591b",
     "n": "Tenis Nike 75",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3791,7 +3791,7 @@ window.CATALOGO = [
     "id": "pmxcdbcfd4a5fed",
     "n": "Tenis Nike 77",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3802,7 +3802,7 @@ window.CATALOGO = [
     "id": "pmxcdbd2e046364",
     "n": "Tenis Nike 78",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3813,7 +3813,7 @@ window.CATALOGO = [
     "id": "pmxcdbd5a0d6b12",
     "n": "Tenis Nike 79",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3824,7 +3824,7 @@ window.CATALOGO = [
     "id": "pmxcdbd8761fe90",
     "n": "Tenis Nike 80",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3835,7 +3835,7 @@ window.CATALOGO = [
     "id": "pmxcdbdb3e69367",
     "n": "Tenis Nike 81",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3846,7 +3846,7 @@ window.CATALOGO = [
     "id": "pmxcdbddc7fcd94",
     "n": "Tenis Nike 82",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3857,7 +3857,7 @@ window.CATALOGO = [
     "id": "pmxcdbe09e3acb5",
     "n": "Tenis Nike 83",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3868,7 +3868,7 @@ window.CATALOGO = [
     "id": "pmxcdbe3732d781",
     "n": "Tenis Nike 84",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3879,7 +3879,7 @@ window.CATALOGO = [
     "id": "pmxcdbe657940d5",
     "n": "Tenis Nike 85",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3890,7 +3890,7 @@ window.CATALOGO = [
     "id": "pmxcdbe973b14d6",
     "n": "Tenis Nike 86",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3901,7 +3901,7 @@ window.CATALOGO = [
     "id": "pmxcdbec632ddf3",
     "n": "Tenis Nike 87",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3912,7 +3912,7 @@ window.CATALOGO = [
     "id": "pmxcdbef21e548c",
     "n": "Tenis Nike 88",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3923,7 +3923,7 @@ window.CATALOGO = [
     "id": "pmxcdbf218540a4",
     "n": "Tenis Nike 89",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3934,7 +3934,7 @@ window.CATALOGO = [
     "id": "pmxcdbf4fe06d2e",
     "n": "Tenis Nike 90",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3945,7 +3945,7 @@ window.CATALOGO = [
     "id": "pmxcdbf7b33affa",
     "n": "Tenis Nike 91",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3956,7 +3956,7 @@ window.CATALOGO = [
     "id": "pmxcdbfcae4a134",
     "n": "Tenis Nike 92",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3967,7 +3967,7 @@ window.CATALOGO = [
     "id": "pmxcdc01d94aa7f",
     "n": "Tenis Nike 93",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3978,7 +3978,7 @@ window.CATALOGO = [
     "id": "pmxcdc06a39e830",
     "n": "Tenis Nike 94",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -3989,7 +3989,7 @@ window.CATALOGO = [
     "id": "pmxcdc096b4ee05",
     "n": "Tenis Jordan modelo 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4000,7 +4000,7 @@ window.CATALOGO = [
     "id": "pmxcdc0c3c3658e",
     "n": "Tenis Jordan modelo 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4011,7 +4011,7 @@ window.CATALOGO = [
     "id": "pmxcdc0ed341f60",
     "n": "Tenis Jordan modelo 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4022,7 +4022,7 @@ window.CATALOGO = [
     "id": "pmxcdc11ce37647",
     "n": "Tenis Jordan modelo 4",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4033,7 +4033,7 @@ window.CATALOGO = [
     "id": "pmxcdc1476c3969",
     "n": "Tenis Jordan modelo 5",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4044,7 +4044,7 @@ window.CATALOGO = [
     "id": "pmxcdc17512daef",
     "n": "Tenis Jordan modelo 6",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4055,7 +4055,7 @@ window.CATALOGO = [
     "id": "pmxcdc19f1dd739",
     "n": "Tenis Jordan modelo 7",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4066,7 +4066,7 @@ window.CATALOGO = [
     "id": "pmxcdc1ca694569",
     "n": "Tenis Jordan modelo 8",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4077,7 +4077,7 @@ window.CATALOGO = [
     "id": "pmxcdc1f8586972",
     "n": "Tenis Jordan modelo 9",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4088,7 +4088,7 @@ window.CATALOGO = [
     "id": "pmxcdc223336b87",
     "n": "Tenis Jordan modelo 10",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4099,7 +4099,7 @@ window.CATALOGO = [
     "id": "pmxcdc251683794",
     "n": "Tenis Jordan modelo 11",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4110,7 +4110,7 @@ window.CATALOGO = [
     "id": "pmxcdc27e1cd7dc",
     "n": "Tenis Jordan modelo 12",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4121,7 +4121,7 @@ window.CATALOGO = [
     "id": "pmxcdc2aa20f834",
     "n": "Tenis Jordan modelo 13",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4132,7 +4132,7 @@ window.CATALOGO = [
     "id": "pmxcdc2d3456564",
     "n": "Tenis Jordan modelo 14",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4143,7 +4143,7 @@ window.CATALOGO = [
     "id": "pmxcdc2f96446be",
     "n": "Tenis Jordan modelo 15",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4154,7 +4154,7 @@ window.CATALOGO = [
     "id": "pmxcdc320b805b7",
     "n": "Tenis Jordan modelo 16",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4165,7 +4165,7 @@ window.CATALOGO = [
     "id": "pmxcdc34ccd49bb",
     "n": "Tenis Jordan modelo 17",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4176,7 +4176,7 @@ window.CATALOGO = [
     "id": "pmxcdc37317b006",
     "n": "Tenis Jordan modelo 18",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4187,7 +4187,7 @@ window.CATALOGO = [
     "id": "pmxcdc39c49a432",
     "n": "Tenis Jordan modelo 19",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4198,7 +4198,7 @@ window.CATALOGO = [
     "id": "pmxcdc3c5053888",
     "n": "Tenis Jordan modelo 20",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4209,7 +4209,7 @@ window.CATALOGO = [
     "id": "pmxcdc3ee3382df",
     "n": "Tenis Jordan modelo 21",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4220,7 +4220,7 @@ window.CATALOGO = [
     "id": "pmxcdc414f90b6d",
     "n": "Tenis Jordan modelo 22",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4231,7 +4231,7 @@ window.CATALOGO = [
     "id": "pmxcdc439dc838b",
     "n": "Tenis juvenil modelo 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4242,7 +4242,7 @@ window.CATALOGO = [
     "id": "pmxcdc45f486fe8",
     "n": "Tenis juvenil modelo 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4253,7 +4253,7 @@ window.CATALOGO = [
     "id": "pmxcdc483432d94",
     "n": "Tenis juvenil modelo 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4264,7 +4264,7 @@ window.CATALOGO = [
     "id": "pmxcdc4a854ba02",
     "n": "Tenis juvenil modelo 4",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4275,7 +4275,7 @@ window.CATALOGO = [
     "id": "pmxcdc4cd52a0d6",
     "n": "Tenis juvenil modelo 5",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4286,7 +4286,7 @@ window.CATALOGO = [
     "id": "pmxcdc4f18e491a",
     "n": "Tenis juvenil modelo 6",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4297,7 +4297,7 @@ window.CATALOGO = [
     "id": "pmxcdc5169a07d4",
     "n": "Tenis juvenil modelo 7",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4308,7 +4308,7 @@ window.CATALOGO = [
     "id": "pmxcdc53db4e67c",
     "n": "Tenis juvenil modelo 8",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4319,7 +4319,7 @@ window.CATALOGO = [
     "id": "pmxcdc563d088b7",
     "n": "Tenis juvenil modelo 9",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4330,7 +4330,7 @@ window.CATALOGO = [
     "id": "pmxcdc58df32ef4",
     "n": "Tenis juvenil modelo 10",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4341,7 +4341,7 @@ window.CATALOGO = [
     "id": "pmxcdc5b4d2ac7c",
     "n": "Tenis juvenil modelo 11",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4352,7 +4352,7 @@ window.CATALOGO = [
     "id": "pmxcdc5dadb051b",
     "n": "Tenis juvenil modelo 12",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4363,7 +4363,7 @@ window.CATALOGO = [
     "id": "pmxcdc60716115c",
     "n": "Tenis juvenil modelo 13",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4374,7 +4374,7 @@ window.CATALOGO = [
     "id": "pmxcdc62c5ff93c",
     "n": "Tenis juvenil modelo 14",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4385,7 +4385,7 @@ window.CATALOGO = [
     "id": "pmxcdc653b565c5",
     "n": "Tenis juvenil modelo 15",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4396,7 +4396,7 @@ window.CATALOGO = [
     "id": "pmxcdc681b28351",
     "n": "Tenis juvenil modelo 16",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4407,7 +4407,7 @@ window.CATALOGO = [
     "id": "pmxcdc6ac03dc20",
     "n": "Tenis juvenil modelo 17",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4418,7 +4418,7 @@ window.CATALOGO = [
     "id": "pmxcdc6d4a0fc27",
     "n": "Tenis juvenil modelo 18",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4429,7 +4429,7 @@ window.CATALOGO = [
     "id": "pmxcdc70054e90c",
     "n": "Tenis juvenil modelo 19",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4440,7 +4440,7 @@ window.CATALOGO = [
     "id": "pmxcdc73753c525",
     "n": "Tenis juvenil modelo 20",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4451,7 +4451,7 @@ window.CATALOGO = [
     "id": "pmxcdc75fe8409f",
     "n": "Tenis juvenil modelo 21",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4462,7 +4462,7 @@ window.CATALOGO = [
     "id": "pmxcdc7847bc9ae",
     "n": "Tenis juvenil modelo 22",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4473,7 +4473,7 @@ window.CATALOGO = [
     "id": "pmxcdc7aca096cf",
     "n": "Tenis juvenil modelo 23",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4484,7 +4484,7 @@ window.CATALOGO = [
     "id": "pmxcdc7d85cf811",
     "n": "Tenis juvenil modelo 24",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4495,7 +4495,7 @@ window.CATALOGO = [
     "id": "pmxcdc804d16e9b",
     "n": "Tenis juvenil modelo 25",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4506,7 +4506,7 @@ window.CATALOGO = [
     "id": "pmxcdc82d40dd1d",
     "n": "Tenis juvenil modelo 26",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4517,7 +4517,7 @@ window.CATALOGO = [
     "id": "pmxcdc858a7ac4f",
     "n": "Tenis juvenil modelo 27",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4528,7 +4528,7 @@ window.CATALOGO = [
     "id": "pmxcdc88d764d62",
     "n": "Tenis juvenil modelo 28",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4539,7 +4539,7 @@ window.CATALOGO = [
     "id": "pmxcdc8c9af8ee3",
     "n": "Tenis juvenil modelo 29",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4550,7 +4550,7 @@ window.CATALOGO = [
     "id": "pmxcdc906f1528e",
     "n": "Tenis juvenil modelo 30",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4561,7 +4561,7 @@ window.CATALOGO = [
     "id": "pmxcdc94463dd1b",
     "n": "Tenis juvenil modelo 31",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4572,7 +4572,7 @@ window.CATALOGO = [
     "id": "pmxcdc9805d7961",
     "n": "Tenis juvenil modelo 32",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4583,7 +4583,7 @@ window.CATALOGO = [
     "id": "pmxcdc9ad00c1bf",
     "n": "Tenis juvenil modelo 33",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4594,7 +4594,7 @@ window.CATALOGO = [
     "id": "pmxcdc9d730b9e2",
     "n": "Tenis juvenil modelo 34",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4605,7 +4605,7 @@ window.CATALOGO = [
     "id": "pmxcdca051c3408",
     "n": "Tenis juvenil modelo 35",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4616,7 +4616,7 @@ window.CATALOGO = [
     "id": "pmxcdca36d5c7c1",
     "n": "Tenis juvenil modelo 36",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4627,7 +4627,7 @@ window.CATALOGO = [
     "id": "pmxcdca61434b12",
     "n": "Tenis juvenil modelo 37",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4638,7 +4638,7 @@ window.CATALOGO = [
     "id": "pmxcdca89c6b136",
     "n": "Tenis juvenil modelo 38",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4649,7 +4649,7 @@ window.CATALOGO = [
     "id": "pmxcdcab38adc71",
     "n": "Tenis juvenil modelo 39",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4660,7 +4660,7 @@ window.CATALOGO = [
     "id": "pmxcdcae0e8e3ba",
     "n": "Tenis juvenil modelo 40",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4671,7 +4671,7 @@ window.CATALOGO = [
     "id": "pmxcdcb06993bb4",
     "n": "Tenis juvenil modelo 41",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4682,7 +4682,7 @@ window.CATALOGO = [
     "id": "pmxcdcb2c1f0e69",
     "n": "Tenis juvenil modelo 42",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4693,7 +4693,7 @@ window.CATALOGO = [
     "id": "pmxcdcb539236af",
     "n": "Tenis juvenil modelo 43",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4704,7 +4704,7 @@ window.CATALOGO = [
     "id": "pmxcdcb7bb06288",
     "n": "Tenis Nike modelo 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4715,7 +4715,7 @@ window.CATALOGO = [
     "id": "pmxcdcba199c618",
     "n": "Tenis Nike modelo 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4726,7 +4726,7 @@ window.CATALOGO = [
     "id": "pmxcdcbcc2c8969",
     "n": "Tenis Nike modelo 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4737,7 +4737,7 @@ window.CATALOGO = [
     "id": "pmxcdcbf7239fb7",
     "n": "Tenis Nike modelo 4",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4748,7 +4748,7 @@ window.CATALOGO = [
     "id": "pmxcdcc2733a5bf",
     "n": "Tenis Nike modelo 5",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4759,7 +4759,7 @@ window.CATALOGO = [
     "id": "pmxcdcc55513220",
     "n": "Tenis Nike modelo 6",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4770,7 +4770,7 @@ window.CATALOGO = [
     "id": "pmxcdcc82b04cfb",
     "n": "Tenis Nike modelo 7",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4781,7 +4781,7 @@ window.CATALOGO = [
     "id": "pmxcdccacf9f334",
     "n": "Tenis Nike modelo 8",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4792,7 +4792,7 @@ window.CATALOGO = [
     "id": "pmxcdccd827e05b",
     "n": "Tenis Nike modelo 9",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4803,7 +4803,7 @@ window.CATALOGO = [
     "id": "pmxcdccff560624",
     "n": "Tenis Nike modelo 10",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4814,7 +4814,7 @@ window.CATALOGO = [
     "id": "pmxcdcd294781b8",
     "n": "Tenis Nike modelo 11",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4825,7 +4825,7 @@ window.CATALOGO = [
     "id": "pmxcdcd51409022",
     "n": "Tenis Nike modelo 12",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4836,7 +4836,7 @@ window.CATALOGO = [
     "id": "pmxcdcd77ad1a94",
     "n": "Tenis Nike modelo 13",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4847,7 +4847,7 @@ window.CATALOGO = [
     "id": "pmxcdcda033b3f4",
     "n": "Tenis Nike modelo 14",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4858,7 +4858,7 @@ window.CATALOGO = [
     "id": "pmxcdcdcb99f906",
     "n": "Tenis Nike modelo 15",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4869,7 +4869,7 @@ window.CATALOGO = [
     "id": "pmxcdcdf36827d2",
     "n": "Tenis Nike modelo 16",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4880,7 +4880,7 @@ window.CATALOGO = [
     "id": "pmxcdce2040e4fd",
     "n": "Tenis Nike modelo 17",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4891,7 +4891,7 @@ window.CATALOGO = [
     "id": "pmxcdce4b0bb503",
     "n": "Tenis Nike modelo 18",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4902,7 +4902,7 @@ window.CATALOGO = [
     "id": "pmxcdce73ae2c9a",
     "n": "Tenis Nike modelo 19",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4913,7 +4913,7 @@ window.CATALOGO = [
     "id": "pmxcdce9df2320c",
     "n": "Tenis Nike modelo 20",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4924,7 +4924,7 @@ window.CATALOGO = [
     "id": "pmxcdcec66ba67a",
     "n": "Tenis Nike modelo 21",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4935,7 +4935,7 @@ window.CATALOGO = [
     "id": "pmxcdcef520ac76",
     "n": "Tenis Nike modelo 22",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4946,7 +4946,7 @@ window.CATALOGO = [
     "id": "pmxcdcf223ff197",
     "n": "Tenis Nike modelo 23",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4957,7 +4957,7 @@ window.CATALOGO = [
     "id": "pmxcdcf4bb75a8e",
     "n": "Tenis Nike modelo 24",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4968,7 +4968,7 @@ window.CATALOGO = [
     "id": "pmxcdcf80003285",
     "n": "Tenis modelo 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4979,7 +4979,7 @@ window.CATALOGO = [
     "id": "pmxcdcfc58880a1",
     "n": "Tenis modelo 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -4990,7 +4990,7 @@ window.CATALOGO = [
     "id": "pmxcdd00873bfa3",
     "n": "Tenis modelo 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5001,7 +5001,7 @@ window.CATALOGO = [
     "id": "pmxcdd04db46596",
     "n": "Tenis modelo 4",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5012,7 +5012,7 @@ window.CATALOGO = [
     "id": "pmxcdd08d869acc",
     "n": "Tenis modelo 5",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5023,7 +5023,7 @@ window.CATALOGO = [
     "id": "pmxcdd0d1c46fba",
     "n": "Tenis modelo 6",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5034,7 +5034,7 @@ window.CATALOGO = [
     "id": "pmxcdd109ff918e",
     "n": "Tenis modelo 7",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5045,7 +5045,7 @@ window.CATALOGO = [
     "id": "pmxcdd1499f3b98",
     "n": "Tenis modelo 8",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5056,7 +5056,7 @@ window.CATALOGO = [
     "id": "pmxcdd1726774f9",
     "n": "Tenis modelo 9",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5067,7 +5067,7 @@ window.CATALOGO = [
     "id": "pmxcdd1b0a09ac6",
     "n": "Tenis modelo 10",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5078,7 +5078,7 @@ window.CATALOGO = [
     "id": "pmxcdd1ea63330e",
     "n": "Tenis modelo 11",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5089,7 +5089,7 @@ window.CATALOGO = [
     "id": "pmxcdd2274c727f",
     "n": "Tenis modelo 12",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5100,7 +5100,7 @@ window.CATALOGO = [
     "id": "pmxcdd257a62817",
     "n": "Tenis modelo 13",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5111,7 +5111,7 @@ window.CATALOGO = [
     "id": "pmxcdd2868275f0",
     "n": "Tenis modelo 14",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5122,7 +5122,7 @@ window.CATALOGO = [
     "id": "pmxcdd2b623af43",
     "n": "Tenis modelo 15",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5133,7 +5133,7 @@ window.CATALOGO = [
     "id": "pmxcdd2dd303fc4",
     "n": "Tenis modelo 16",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5144,7 +5144,7 @@ window.CATALOGO = [
     "id": "pmxcdd307e407e6",
     "n": "Tenis modelo 17",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5155,7 +5155,7 @@ window.CATALOGO = [
     "id": "pmxcdd3302ec97c",
     "n": "Tenis modelo 18",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5166,7 +5166,7 @@ window.CATALOGO = [
     "id": "pmxcdd35afb966a",
     "n": "Tenis modelo 19",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5177,7 +5177,7 @@ window.CATALOGO = [
     "id": "pmxcdd3883063b7",
     "n": "Tenis modelo 20",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5188,7 +5188,7 @@ window.CATALOGO = [
     "id": "pmxcdd3b3038707",
     "n": "Tenis modelo 21",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5199,7 +5199,7 @@ window.CATALOGO = [
     "id": "pmxcdd3de79278d",
     "n": "Tenis modelo 22",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5210,7 +5210,7 @@ window.CATALOGO = [
     "id": "pmxcdd409af95f0",
     "n": "Tenis modelo 23",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5221,7 +5221,7 @@ window.CATALOGO = [
     "id": "pmxcdd44a98c4af",
     "n": "Tenis modelo 24",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5232,7 +5232,7 @@ window.CATALOGO = [
     "id": "pmxcdd479d03ae3",
     "n": "Tenis modelo 25",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5243,7 +5243,7 @@ window.CATALOGO = [
     "id": "pmxcdd4afdda8c1",
     "n": "Tenis modelo 26",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5254,7 +5254,7 @@ window.CATALOGO = [
     "id": "pmxcdd4dbabc5d7",
     "n": "Tenis modelo 27",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5265,7 +5265,7 @@ window.CATALOGO = [
     "id": "pmxcdd50a48fa25",
     "n": "Tenis modelo 28",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5276,7 +5276,7 @@ window.CATALOGO = [
     "id": "pmxcdd5388f8cb7",
     "n": "Tenis modelo 29",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5287,7 +5287,7 @@ window.CATALOGO = [
     "id": "pmxcdd57533d4b2",
     "n": "Tenis modelo 30",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5298,7 +5298,7 @@ window.CATALOGO = [
     "id": "pmxcdd5a35ce975",
     "n": "Tenis modelo 31",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5309,7 +5309,7 @@ window.CATALOGO = [
     "id": "pmxcdd5cfdea367",
     "n": "Tenis modelo 32",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5320,7 +5320,7 @@ window.CATALOGO = [
     "id": "pmxcdd5fad6bd63",
     "n": "Tenis modelo 33",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5331,7 +5331,7 @@ window.CATALOGO = [
     "id": "pmxcdd62fccf70e",
     "n": "Tenis modelo 34",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5342,7 +5342,7 @@ window.CATALOGO = [
     "id": "pmxcdd65a67e661",
     "n": "Tenis modelo 35",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5353,7 +5353,7 @@ window.CATALOGO = [
     "id": "pmxcdd68b2ffa12",
     "n": "Tenis modelo 36",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5364,7 +5364,7 @@ window.CATALOGO = [
     "id": "pmxcdd6bd7e9c02",
     "n": "Tenis modelo 37",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5375,7 +5375,7 @@ window.CATALOGO = [
     "id": "pmxcdd6ef6a3b16",
     "n": "Tenis modelo 38",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5386,7 +5386,7 @@ window.CATALOGO = [
     "id": "pmxcdd71e149553",
     "n": "Tenis modelo 39",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5397,7 +5397,7 @@ window.CATALOGO = [
     "id": "pmxcdd7485ded5e",
     "n": "Tenis modelo 40",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5408,7 +5408,7 @@ window.CATALOGO = [
     "id": "pmxcdd771070c08",
     "n": "Tenis modelo 41",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5419,7 +5419,7 @@ window.CATALOGO = [
     "id": "pmxcdd79d94d339",
     "n": "Tenis modelo 42",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5430,7 +5430,7 @@ window.CATALOGO = [
     "id": "pmxcdd7c7584a1c",
     "n": "Tenis modelo 43",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5441,7 +5441,7 @@ window.CATALOGO = [
     "id": "pmxcdd7f2ff1e54",
     "n": "Tenis modelo 44",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5452,7 +5452,7 @@ window.CATALOGO = [
     "id": "pmxcdd821488d31",
     "n": "Tenis modelo 45",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5463,7 +5463,7 @@ window.CATALOGO = [
     "id": "pmxcdd856e1a35b",
     "n": "Tenis modelo 46",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5474,7 +5474,7 @@ window.CATALOGO = [
     "id": "pmxcdd88a52b3f2",
     "n": "Tenis modelo 47",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5485,7 +5485,7 @@ window.CATALOGO = [
     "id": "pmxcdd8bb931414",
     "n": "Tenis modelo 48",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5496,7 +5496,7 @@ window.CATALOGO = [
     "id": "pmxcdd8e4850163",
     "n": "Tenis modelo 49",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5507,7 +5507,7 @@ window.CATALOGO = [
     "id": "pmxcdd910b836f6",
     "n": "Tenis modelo 50",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5518,7 +5518,7 @@ window.CATALOGO = [
     "id": "pmxcdd93aed8bef",
     "n": "Tenis modelo 51",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5529,7 +5529,7 @@ window.CATALOGO = [
     "id": "pmxcdd96056f02f",
     "n": "Tenis modelo 52",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5540,7 +5540,7 @@ window.CATALOGO = [
     "id": "pmxcdd9869775c3",
     "n": "Tenis modelo 53",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5551,7 +5551,7 @@ window.CATALOGO = [
     "id": "pmxcdd9aed739be",
     "n": "Tenis modelo 54",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5562,7 +5562,7 @@ window.CATALOGO = [
     "id": "pmxcdd9d946a81b",
     "n": "Tenis modelo 55",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5573,7 +5573,7 @@ window.CATALOGO = [
     "id": "pmxcdda04c775bf",
     "n": "Tenis modelo 56",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5584,7 +5584,7 @@ window.CATALOGO = [
     "id": "pmxcdda2f475cf8",
     "n": "Tenis modelo 57",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5595,7 +5595,7 @@ window.CATALOGO = [
     "id": "pmxcdda5a6debd3",
     "n": "Tenis modelo 58",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5606,7 +5606,7 @@ window.CATALOGO = [
     "id": "pmxcdda8b40914f",
     "n": "Tenis modelo 59",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5617,7 +5617,7 @@ window.CATALOGO = [
     "id": "pmxcddab440b32e",
     "n": "Tenis modelo 60",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5628,7 +5628,7 @@ window.CATALOGO = [
     "id": "pmxcddadc05bce0",
     "n": "Tenis modelo 61",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5639,7 +5639,7 @@ window.CATALOGO = [
     "id": "pmxcddb0527e72b",
     "n": "Tenis modelo 62",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5650,7 +5650,7 @@ window.CATALOGO = [
     "id": "pmxcddb3375ba7f",
     "n": "Tenis modelo 63",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5661,7 +5661,7 @@ window.CATALOGO = [
     "id": "pmxcddb5e84fe69",
     "n": "Tenis modelo 64",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5672,7 +5672,7 @@ window.CATALOGO = [
     "id": "pmxcddb88a0ed21",
     "n": "Tenis modelo 65",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5683,7 +5683,7 @@ window.CATALOGO = [
     "id": "pmxcddbb42496fd",
     "n": "Tenis modelo 66",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5694,7 +5694,7 @@ window.CATALOGO = [
     "id": "pmxcddbdde354fc",
     "n": "Tenis modelo 67",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5705,7 +5705,7 @@ window.CATALOGO = [
     "id": "pmxcddc046729c9",
     "n": "Tenis modelo 68",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5716,7 +5716,7 @@ window.CATALOGO = [
     "id": "pmxcddc2f929a51",
     "n": "Tenis modelo 69",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5727,7 +5727,7 @@ window.CATALOGO = [
     "id": "pmxcddc5bf022ba",
     "n": "Tenis modelo 70",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5738,7 +5738,7 @@ window.CATALOGO = [
     "id": "pmxcddc86e23688",
     "n": "Tenis modelo 71",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5749,7 +5749,7 @@ window.CATALOGO = [
     "id": "pmxcddcae3b6073",
     "n": "Tenis modelo 72",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5760,7 +5760,7 @@ window.CATALOGO = [
     "id": "pmxcddcdabee583",
     "n": "Tenis modelo 73",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5771,7 +5771,7 @@ window.CATALOGO = [
     "id": "pmxcddd05d408ed",
     "n": "Tenis modelo 74",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5782,7 +5782,7 @@ window.CATALOGO = [
     "id": "pmxcddd33694dbf",
     "n": "Tenis modelo 75",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5793,7 +5793,7 @@ window.CATALOGO = [
     "id": "pmxcddd5f524537",
     "n": "Tenis modelo 76",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5804,7 +5804,7 @@ window.CATALOGO = [
     "id": "pmxcddd8cdcd6b5",
     "n": "Tenis modelo 77",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5815,7 +5815,7 @@ window.CATALOGO = [
     "id": "pmxcdddbb0c4a4a",
     "n": "Tenis modelo 78",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5826,7 +5826,7 @@ window.CATALOGO = [
     "id": "pmxcddde68200a8",
     "n": "Tenis modelo 79",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5837,7 +5837,7 @@ window.CATALOGO = [
     "id": "pmxcdde1366e267",
     "n": "Tenis modelo 80",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5848,7 +5848,7 @@ window.CATALOGO = [
     "id": "pmxcdde3cce181a",
     "n": "Tenis modelo 81",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5859,7 +5859,7 @@ window.CATALOGO = [
     "id": "pmxcdde66720e4a",
     "n": "Tenis modelo 82",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5870,7 +5870,7 @@ window.CATALOGO = [
     "id": "pmxcdde91006fee",
     "n": "Tenis modelo 83",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5881,7 +5881,7 @@ window.CATALOGO = [
     "id": "pmxcddee61e1532",
     "n": "Tenis modelo 85",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5892,7 +5892,7 @@ window.CATALOGO = [
     "id": "pmxcddf11bacbff",
     "n": "Tenis modelo 86",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5903,7 +5903,7 @@ window.CATALOGO = [
     "id": "pmxcddf3e880296",
     "n": "Tenis modelo 87",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5914,7 +5914,7 @@ window.CATALOGO = [
     "id": "pmxcddf6afb25a4",
     "n": "Tenis modelo 88",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5925,7 +5925,7 @@ window.CATALOGO = [
     "id": "pmxcddf96392e5c",
     "n": "Tenis modelo 89",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5936,7 +5936,7 @@ window.CATALOGO = [
     "id": "pmxcddfc4aabd2f",
     "n": "Tenis modelo 90",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5947,7 +5947,7 @@ window.CATALOGO = [
     "id": "pmxcddfedd9ee0d",
     "n": "Tenis modelo 91",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5958,7 +5958,7 @@ window.CATALOGO = [
     "id": "pmxcde01d4403f5",
     "n": "Tenis nuevo ingreso 1",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5969,7 +5969,7 @@ window.CATALOGO = [
     "id": "pmxcde04d4efdf6",
     "n": "Tenis nuevo ingreso 2",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5980,7 +5980,7 @@ window.CATALOGO = [
     "id": "pmxcde07bd56abd",
     "n": "Tenis nuevo ingreso 3",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -5991,7 +5991,7 @@ window.CATALOGO = [
     "id": "pmxcde0ad639902",
     "n": "Tenis nuevo ingreso 4",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6002,7 +6002,7 @@ window.CATALOGO = [
     "id": "pmxcde0de23c074",
     "n": "Tenis nuevo ingreso 5",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6013,7 +6013,7 @@ window.CATALOGO = [
     "id": "pmxcde10fe5acea",
     "n": "Tenis nuevo ingreso 6",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6024,7 +6024,7 @@ window.CATALOGO = [
     "id": "pmxcde13f4b35b9",
     "n": "Tenis nuevo ingreso 7",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6035,7 +6035,7 @@ window.CATALOGO = [
     "id": "pmxcde16bb8ce3a",
     "n": "Tenis nuevo ingreso 8",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6046,7 +6046,7 @@ window.CATALOGO = [
     "id": "pmxcde1962b7b67",
     "n": "Tenis nuevo ingreso 9",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6057,7 +6057,7 @@ window.CATALOGO = [
     "id": "pmxcde1cfdafc3e",
     "n": "Tenis nuevo ingreso 10",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6068,7 +6068,7 @@ window.CATALOGO = [
     "id": "pmxcde1ff18adaa",
     "n": "Tenis nuevo ingreso 11",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6079,7 +6079,7 @@ window.CATALOGO = [
     "id": "pmxcde232a708ab",
     "n": "Tenis nuevo ingreso 12",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6090,7 +6090,7 @@ window.CATALOGO = [
     "id": "pmxcde2628ed13d",
     "n": "Tenis nuevo ingreso 13",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6101,7 +6101,7 @@ window.CATALOGO = [
     "id": "pmxcde28faf0cc4",
     "n": "Tenis nuevo ingreso 14",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6112,7 +6112,7 @@ window.CATALOGO = [
     "id": "pmxcde2bceb3731",
     "n": "Tenis nuevo ingreso 15",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6123,7 +6123,7 @@ window.CATALOGO = [
     "id": "pmxcde2e90c5409",
     "n": "Tenis nuevo ingreso 16",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6134,7 +6134,7 @@ window.CATALOGO = [
     "id": "pmxcde3177e84ab",
     "n": "Tenis nuevo ingreso 17",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6145,7 +6145,7 @@ window.CATALOGO = [
     "id": "pmxcde345380716",
     "n": "Tenis nuevo ingreso 18",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6156,7 +6156,7 @@ window.CATALOGO = [
     "id": "pmxcde3730f7fc7",
     "n": "Tenis nuevo ingreso 19",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6167,7 +6167,7 @@ window.CATALOGO = [
     "id": "pmxcde3a1d5bdcd",
     "n": "Tenis nuevo ingreso 20",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6178,7 +6178,7 @@ window.CATALOGO = [
     "id": "pmxcde3d17d2a3e",
     "n": "Tenis nuevo ingreso 21",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6189,7 +6189,7 @@ window.CATALOGO = [
     "id": "pmxcde4004f8646",
     "n": "Tenis nuevo ingreso 22",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6200,7 +6200,7 @@ window.CATALOGO = [
     "id": "pmxcde42f48ad3c",
     "n": "Tenis nuevo ingreso 23",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6211,7 +6211,7 @@ window.CATALOGO = [
     "id": "pmxcde45f84ca54",
     "n": "Tenis nuevo ingreso 24",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6222,7 +6222,7 @@ window.CATALOGO = [
     "id": "pmxcde48b2af1f7",
     "n": "Tenis nuevo ingreso 25",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6233,7 +6233,7 @@ window.CATALOGO = [
     "id": "pmxcde4df5bdbd8",
     "n": "Tenis nuevo ingreso 26",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6244,7 +6244,7 @@ window.CATALOGO = [
     "id": "pmxcde5334dec75",
     "n": "Tenis nuevo ingreso 27",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6255,7 +6255,7 @@ window.CATALOGO = [
     "id": "pmxcde57f4993b8",
     "n": "Tenis nuevo ingreso 28",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6266,7 +6266,7 @@ window.CATALOGO = [
     "id": "pmxcde621018bd1",
     "n": "Tenis nuevo ingreso 30",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6277,7 +6277,7 @@ window.CATALOGO = [
     "id": "pmxcde68184eb2b",
     "n": "Tenis nuevo ingreso 31",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6288,7 +6288,7 @@ window.CATALOGO = [
     "id": "pmxcde72bb672fe",
     "n": "Tenis nuevo ingreso 33",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6299,7 +6299,7 @@ window.CATALOGO = [
     "id": "pmxcde77bf7c806",
     "n": "Tenis nuevo ingreso 34",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6310,7 +6310,7 @@ window.CATALOGO = [
     "id": "pmxcde82c47b22b",
     "n": "Tenis nuevo ingreso 36",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6321,7 +6321,7 @@ window.CATALOGO = [
     "id": "pmxcde8de4e4207",
     "n": "Tenis nuevo ingreso 38",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6332,7 +6332,7 @@ window.CATALOGO = [
     "id": "pmxcde9830749e3",
     "n": "Tenis nuevo ingreso 40",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6343,7 +6343,7 @@ window.CATALOGO = [
     "id": "pmxcde9daca5856",
     "n": "Tenis nuevo ingreso 41",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6354,7 +6354,7 @@ window.CATALOGO = [
     "id": "pmxcdea3728e4a5",
     "n": "Tenis nuevo ingreso 42",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6365,7 +6365,7 @@ window.CATALOGO = [
     "id": "pmxcdea8f1eb5ac",
     "n": "Tenis nuevo ingreso 43",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6376,7 +6376,7 @@ window.CATALOGO = [
     "id": "pmxcdeae78cf23f",
     "n": "Tenis nuevo ingreso 44",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6387,7 +6387,7 @@ window.CATALOGO = [
     "id": "pmxcdeb3c00f0ca",
     "n": "Tenis nuevo ingreso 45",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6398,7 +6398,7 @@ window.CATALOGO = [
     "id": "pmxcdeb8c47da28",
     "n": "Tenis nuevo ingreso 46",
     "d": "Recién llegados. Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6409,7 +6409,7 @@ window.CATALOGO = [
     "id": "pmxcdeea785674f",
     "n": "Tenis Adidas 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6420,7 +6420,7 @@ window.CATALOGO = [
     "id": "pmxcdeece9c6f8c",
     "n": "Tenis Adidas 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6431,7 +6431,7 @@ window.CATALOGO = [
     "id": "pmxcdeef4c5352e",
     "n": "Tenis Adidas 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6442,7 +6442,7 @@ window.CATALOGO = [
     "id": "pmxcdef1b06a99a",
     "n": "Tenis Adidas 4",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6453,7 +6453,7 @@ window.CATALOGO = [
     "id": "pmxcdef4285f902",
     "n": "Tenis Adidas 5",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6464,7 +6464,7 @@ window.CATALOGO = [
     "id": "pmxcdef6e0d9e7c",
     "n": "Tenis Adidas 6",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6475,7 +6475,7 @@ window.CATALOGO = [
     "id": "pmxcdef99b20756",
     "n": "Tenis Adidas 7",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6486,7 +6486,7 @@ window.CATALOGO = [
     "id": "pmxcdefc49e7804",
     "n": "Tenis Adidas 8",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6497,7 +6497,7 @@ window.CATALOGO = [
     "id": "pmxcdeff39fcc90",
     "n": "Tenis Adidas 9",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6508,7 +6508,7 @@ window.CATALOGO = [
     "id": "pmxcdf023524141",
     "n": "Tenis Adidas 10",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6519,7 +6519,7 @@ window.CATALOGO = [
     "id": "pmxcdf05357a774",
     "n": "Tenis Adidas 11",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6530,7 +6530,7 @@ window.CATALOGO = [
     "id": "pmxcdf083a928b9",
     "n": "Tenis Adidas 12",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6541,7 +6541,7 @@ window.CATALOGO = [
     "id": "pmxcdf0b04e6109",
     "n": "Tenis Adidas 13",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6552,7 +6552,7 @@ window.CATALOGO = [
     "id": "pmxcdf0dcb975c9",
     "n": "Tenis Adidas 14",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6563,7 +6563,7 @@ window.CATALOGO = [
     "id": "pmxcdf109444674",
     "n": "Tenis Adidas 15",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6574,7 +6574,7 @@ window.CATALOGO = [
     "id": "pmxcdf139fb2f45",
     "n": "Tenis Adidas 16",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6585,7 +6585,7 @@ window.CATALOGO = [
     "id": "pmxcdf1992e5017",
     "n": "Tenis Adidas 18",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6596,7 +6596,7 @@ window.CATALOGO = [
     "id": "pmxcdf1d5d66ade",
     "n": "Tenis Adidas 19",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6607,7 +6607,7 @@ window.CATALOGO = [
     "id": "pmxcdf2031be5c8",
     "n": "Tenis Adidas 20",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6618,7 +6618,7 @@ window.CATALOGO = [
     "id": "pmxcdf24bb69b94",
     "n": "Tenis Adidas 21",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6629,7 +6629,7 @@ window.CATALOGO = [
     "id": "pmxcdf297a8c818",
     "n": "Tenis Adidas 22",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6640,7 +6640,7 @@ window.CATALOGO = [
     "id": "pmxcdf2de667038",
     "n": "Tenis Adidas 23",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6651,7 +6651,7 @@ window.CATALOGO = [
     "id": "pmxcdf32a1f0906",
     "n": "Tenis Adidas 24",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6662,7 +6662,7 @@ window.CATALOGO = [
     "id": "pmxcdf3571c48fc",
     "n": "Tenis Amiri 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6673,7 +6673,7 @@ window.CATALOGO = [
     "id": "pmxcdf38604ceab",
     "n": "Tenis Amiri 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6684,7 +6684,7 @@ window.CATALOGO = [
     "id": "pmxcdf3b59df261",
     "n": "Tenis Amiri 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6695,7 +6695,7 @@ window.CATALOGO = [
     "id": "pmxcdf3e2c10d22",
     "n": "Tenis Asics 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6706,7 +6706,7 @@ window.CATALOGO = [
     "id": "pmxcdf40d6ee5e3",
     "n": "Tenis Asics 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6717,7 +6717,7 @@ window.CATALOGO = [
     "id": "pmxcdf439013a0a",
     "n": "Tenis Asics 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6728,7 +6728,7 @@ window.CATALOGO = [
     "id": "pmxcdf45d546b77",
     "n": "Tenis Bape 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6739,7 +6739,7 @@ window.CATALOGO = [
     "id": "pmxcdf48064c8d6",
     "n": "Tenis Bape 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6750,7 +6750,7 @@ window.CATALOGO = [
     "id": "pmxcdf4a74647da",
     "n": "Tenis Bape 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6761,7 +6761,7 @@ window.CATALOGO = [
     "id": "pmxcdf4d43ce109",
     "n": "Tenis Bape 4",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6772,7 +6772,7 @@ window.CATALOGO = [
     "id": "pmxcdf4fb095411",
     "n": "Tenis Converse 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6783,7 +6783,7 @@ window.CATALOGO = [
     "id": "pmxcdf521c2ab77",
     "n": "Tenis Converse 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6794,7 +6794,7 @@ window.CATALOGO = [
     "id": "pmxcdf54823bc27",
     "n": "Tenis Converse 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6805,7 +6805,7 @@ window.CATALOGO = [
     "id": "pmxcdf57108e747",
     "n": "Tenis Converse 4",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6816,7 +6816,7 @@ window.CATALOGO = [
     "id": "pmxcdf599889df6",
     "n": "Tenis Converse 5",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6827,7 +6827,7 @@ window.CATALOGO = [
     "id": "pmxcdf5c110bf37",
     "n": "Tenis Converse 6",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6838,7 +6838,7 @@ window.CATALOGO = [
     "id": "pmxcdf5e5cf7756",
     "n": "Tenis D&G 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6849,7 +6849,7 @@ window.CATALOGO = [
     "id": "pmxcdf608d5f915",
     "n": "Tenis D&G 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6860,7 +6860,7 @@ window.CATALOGO = [
     "id": "pmxcdf634cdce12",
     "n": "Tenis D&G 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6871,7 +6871,7 @@ window.CATALOGO = [
     "id": "pmxcdf65b55545f",
     "n": "Tenis DC shoes 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6882,7 +6882,7 @@ window.CATALOGO = [
     "id": "pmxcdf6832663d1",
     "n": "Tenis DC shoes 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6893,7 +6893,7 @@ window.CATALOGO = [
     "id": "pmxcdf69dfb2293",
     "n": "Tenis Dior 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6904,7 +6904,7 @@ window.CATALOGO = [
     "id": "pmxcdf6c66f60d3",
     "n": "Tenis Dior 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6915,7 +6915,7 @@ window.CATALOGO = [
     "id": "pmxcdf6ee79a533",
     "n": "Tenis Dior 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6926,7 +6926,7 @@ window.CATALOGO = [
     "id": "pmxcdf72bc2ec93",
     "n": "Tenis Dior 4",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6937,7 +6937,7 @@ window.CATALOGO = [
     "id": "pmxcdf77796aa39",
     "n": "Tenis Dior 5",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6948,7 +6948,7 @@ window.CATALOGO = [
     "id": "pmxcdf7c63509e2",
     "n": "Tenis Dior 6",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6959,7 +6959,7 @@ window.CATALOGO = [
     "id": "pmxcdf7f9de7811",
     "n": "Tenis Louis Vuitton 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6970,7 +6970,7 @@ window.CATALOGO = [
     "id": "pmxcdf810c55910",
     "n": "Tenis Louis Vuitton 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6981,7 +6981,7 @@ window.CATALOGO = [
     "id": "pmxcdf83ffc7426",
     "n": "Tenis Louis Vuitton 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -6992,7 +6992,7 @@ window.CATALOGO = [
     "id": "pmxcdf87335f2cc",
     "n": "Tenis Louis Vuitton 4",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7003,7 +7003,7 @@ window.CATALOGO = [
     "id": "pmxcdf89a0a9b84",
     "n": "Tenis New balance 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7014,7 +7014,7 @@ window.CATALOGO = [
     "id": "pmxcdf8c27e6611",
     "n": "Tenis New balance 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7025,7 +7025,7 @@ window.CATALOGO = [
     "id": "pmxcdf8eb31f77b",
     "n": "Tenis New balance 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7036,7 +7036,7 @@ window.CATALOGO = [
     "id": "pmxcdf910edd48a",
     "n": "Tenis New balance 4",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7047,7 +7047,7 @@ window.CATALOGO = [
     "id": "pmxcdf945b649ae",
     "n": "Tenis New balance 5",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7058,7 +7058,7 @@ window.CATALOGO = [
     "id": "pmxcdf985394b1e",
     "n": "Tenis New balance 6",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7069,7 +7069,7 @@ window.CATALOGO = [
     "id": "pmxcdf9c178c817",
     "n": "Tenis New balance 7",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7080,7 +7080,7 @@ window.CATALOGO = [
     "id": "pmxcdf9ec9ce2e4",
     "n": "Tenis New balance 8",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7091,7 +7091,7 @@ window.CATALOGO = [
     "id": "pmxcdfa17a14433",
     "n": "Tenis New balance 9",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7102,7 +7102,7 @@ window.CATALOGO = [
     "id": "pmxcdfa3f7de6e0",
     "n": "Tenis New balance 10",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7113,7 +7113,7 @@ window.CATALOGO = [
     "id": "pmxcdfa6a8da0e6",
     "n": "Tenis New balance 11",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7124,7 +7124,7 @@ window.CATALOGO = [
     "id": "pmxcdfa97f5da47",
     "n": "Tenis New balance 12",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7135,7 +7135,7 @@ window.CATALOGO = [
     "id": "pmxcdfac2534694",
     "n": "Tenis New balance 13",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7146,7 +7146,7 @@ window.CATALOGO = [
     "id": "pmxcdfaec729872",
     "n": "Tenis New balance 14",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7157,7 +7157,7 @@ window.CATALOGO = [
     "id": "pmxcdfb157e7965",
     "n": "Tenis New balance 15",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7168,7 +7168,7 @@ window.CATALOGO = [
     "id": "pmxcdfb3f790981",
     "n": "Tenis New balance 16",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7179,7 +7179,7 @@ window.CATALOGO = [
     "id": "pmxcdfb68a14b2d",
     "n": "Tenis New balance 17",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7190,7 +7190,7 @@ window.CATALOGO = [
     "id": "pmxcdfb920f6d5a",
     "n": "Tenis New balance 18",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7201,7 +7201,7 @@ window.CATALOGO = [
     "id": "pmxcdfbbf50ebdb",
     "n": "Tenis New balance 19",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7212,7 +7212,7 @@ window.CATALOGO = [
     "id": "pmxcdfbe93bca53",
     "n": "Tenis New balance 20",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7223,7 +7223,7 @@ window.CATALOGO = [
     "id": "pmxcdfc110c2ee0",
     "n": "Tenis New balance 21",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7234,7 +7234,7 @@ window.CATALOGO = [
     "id": "pmxcdfc3e4c4c5b",
     "n": "Tenis New balance 22",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7245,7 +7245,7 @@ window.CATALOGO = [
     "id": "pmxcdfc682fdca7",
     "n": "Tenis New balance 23",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7256,7 +7256,7 @@ window.CATALOGO = [
     "id": "pmxcdfca76d7a16",
     "n": "Tenis New balance 24",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7267,7 +7267,7 @@ window.CATALOGO = [
     "id": "pmxcdfcee99ed4f",
     "n": "Tenis New balance 25",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7278,7 +7278,7 @@ window.CATALOGO = [
     "id": "pmxcdfd31460757",
     "n": "Tenis New balance 26",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7289,7 +7289,7 @@ window.CATALOGO = [
     "id": "pmxcdfd6984d8e4",
     "n": "Tenis New balance 27",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7300,7 +7300,7 @@ window.CATALOGO = [
     "id": "pmxcdfda448b0c9",
     "n": "Tenis New balance 28",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7311,7 +7311,7 @@ window.CATALOGO = [
     "id": "pmxcdfdedfff092",
     "n": "Tenis New balance 29",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7322,7 +7322,7 @@ window.CATALOGO = [
     "id": "pmxcdfe396eb2cd",
     "n": "Tenis New balance 30",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7333,7 +7333,7 @@ window.CATALOGO = [
     "id": "pmxcdfe6bfca721",
     "n": "Tenis New balance 31",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7344,7 +7344,7 @@ window.CATALOGO = [
     "id": "pmxcdfe96872917",
     "n": "Tenis New balance 32",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7355,7 +7355,7 @@ window.CATALOGO = [
     "id": "pmxcdfec1e36d09",
     "n": "Tenis New balance 33",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7366,7 +7366,7 @@ window.CATALOGO = [
     "id": "pmxcdfef2683786",
     "n": "Tenis New balance 34",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7377,7 +7377,7 @@ window.CATALOGO = [
     "id": "pmxcdff2aa9b753",
     "n": "Tenis New balance 35",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7388,7 +7388,7 @@ window.CATALOGO = [
     "id": "pmxcdff6060a701",
     "n": "Tenis New balance 36",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7399,7 +7399,7 @@ window.CATALOGO = [
     "id": "pmxcdffbc5da248",
     "n": "Tenis Off White 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7410,7 +7410,7 @@ window.CATALOGO = [
     "id": "pmxcdffe8a37e34",
     "n": "Tenis Off White 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7421,7 +7421,7 @@ window.CATALOGO = [
     "id": "pmxce0014e735cf",
     "n": "Tenis Off White 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7432,7 +7432,7 @@ window.CATALOGO = [
     "id": "pmxce004dd239d1",
     "n": "Tenis On cloud 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7443,7 +7443,7 @@ window.CATALOGO = [
     "id": "pmxce00859cf1c7",
     "n": "Tenis On cloud 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7454,7 +7454,7 @@ window.CATALOGO = [
     "id": "pmxce00b517be37",
     "n": "Tenis On cloud 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7465,7 +7465,7 @@ window.CATALOGO = [
     "id": "pmxce00dc0c4b89",
     "n": "Tenis On cloud 4",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7476,7 +7476,7 @@ window.CATALOGO = [
     "id": "pmxce01059add58",
     "n": "Tenis On cloud 5",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7487,7 +7487,7 @@ window.CATALOGO = [
     "id": "pmxce012fea4f8f",
     "n": "Tenis On cloud 6",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7498,7 +7498,7 @@ window.CATALOGO = [
     "id": "pmxce0158b2b342",
     "n": "Tenis On cloud 7",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7509,7 +7509,7 @@ window.CATALOGO = [
     "id": "pmxce018126f954",
     "n": "Tenis On cloud 8",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7520,7 +7520,7 @@ window.CATALOGO = [
     "id": "pmxce01ab4b97fd",
     "n": "Tenis Puma 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7531,7 +7531,7 @@ window.CATALOGO = [
     "id": "pmxce01d483da27",
     "n": "Tenis Puma 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7542,7 +7542,7 @@ window.CATALOGO = [
     "id": "pmxce0201cf2b85",
     "n": "Tenis Puma 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7553,7 +7553,7 @@ window.CATALOGO = [
     "id": "pmxce02279f93a8",
     "n": "Tenis Puma 4",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7564,7 +7564,7 @@ window.CATALOGO = [
     "id": "pmxce024c825bc1",
     "n": "Tenis Puma 5",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7575,7 +7575,7 @@ window.CATALOGO = [
     "id": "pmxce02759848ba",
     "n": "Tenis Puma 6",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7586,7 +7586,7 @@ window.CATALOGO = [
     "id": "pmxce029fee4706",
     "n": "Tenis Puma 7",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7597,7 +7597,7 @@ window.CATALOGO = [
     "id": "pmxce02cb3a68f0",
     "n": "Tenis Puma 8",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7608,7 +7608,7 @@ window.CATALOGO = [
     "id": "pmxce02f552e8d7",
     "n": "Tenis Puma 9",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7619,7 +7619,7 @@ window.CATALOGO = [
     "id": "pmxce031d26c754",
     "n": "Tenis Puma 10",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7630,7 +7630,7 @@ window.CATALOGO = [
     "id": "pmxce0345ecf641",
     "n": "Tenis Puma 11",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7641,7 +7641,7 @@ window.CATALOGO = [
     "id": "pmxce03760b6770",
     "n": "Tenis Puma 12",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7652,7 +7652,7 @@ window.CATALOGO = [
     "id": "pmxce03a7406e89",
     "n": "Tenis Puma 13",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7663,7 +7663,7 @@ window.CATALOGO = [
     "id": "pmxce03d233b783",
     "n": "Tenis Puma 14",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7674,7 +7674,7 @@ window.CATALOGO = [
     "id": "pmxce03fead0e4c",
     "n": "Tenis Puma 15",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7685,7 +7685,7 @@ window.CATALOGO = [
     "id": "pmxce0428475866",
     "n": "Tenis Puma 16",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7696,7 +7696,7 @@ window.CATALOGO = [
     "id": "pmxce0456c930f4",
     "n": "Tenis Puma 17",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7707,7 +7707,7 @@ window.CATALOGO = [
     "id": "pmxce04838209b0",
     "n": "Tenis Puma 18",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7718,7 +7718,7 @@ window.CATALOGO = [
     "id": "pmxce04b17c26ee",
     "n": "Tenis Puma 19",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7729,7 +7729,7 @@ window.CATALOGO = [
     "id": "pmxce04dc078238",
     "n": "Tenis Puma 20",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7740,7 +7740,7 @@ window.CATALOGO = [
     "id": "pmxce050848a86c",
     "n": "Tenis Puma 21",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7751,7 +7751,7 @@ window.CATALOGO = [
     "id": "pmxce052e70bbfb",
     "n": "Tenis Reebok 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7762,7 +7762,7 @@ window.CATALOGO = [
     "id": "pmxce05565fed83",
     "n": "Tenis Reebok 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7773,7 +7773,7 @@ window.CATALOGO = [
     "id": "pmxce05841b83a2",
     "n": "Tenis Timberland 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7784,7 +7784,7 @@ window.CATALOGO = [
     "id": "pmxce05b3f1682d",
     "n": "Tenis Timberland 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7795,7 +7795,7 @@ window.CATALOGO = [
     "id": "pmxce05d894ecab",
     "n": "Tenis Vans 1",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7806,7 +7806,7 @@ window.CATALOGO = [
     "id": "pmxce05fd395baf",
     "n": "Tenis Vans 2",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7817,7 +7817,7 @@ window.CATALOGO = [
     "id": "pmxce06226fa46b",
     "n": "Tenis Vans 3",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7828,7 +7828,7 @@ window.CATALOGO = [
     "id": "pmxce064745116f",
     "n": "Tenis Vans 4",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7839,7 +7839,7 @@ window.CATALOGO = [
     "id": "pmxce066afa1259",
     "n": "Tenis Vans 5",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7850,7 +7850,7 @@ window.CATALOGO = [
     "id": "pmxce0691d8d2d2",
     "n": "Tenis Vans 6",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7861,7 +7861,7 @@ window.CATALOGO = [
     "id": "pmxce06b9c4da94",
     "n": "Tenis Vans 7",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7872,7 +7872,7 @@ window.CATALOGO = [
     "id": "pmxce06e506a7db",
     "n": "Tenis Vans 8",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7883,7 +7883,7 @@ window.CATALOGO = [
     "id": "pmxce070ea25050",
     "n": "Tenis Vans 9",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7894,7 +7894,7 @@ window.CATALOGO = [
     "id": "pmxce0737e5490c",
     "n": "Tenis Vans 10",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7905,7 +7905,7 @@ window.CATALOGO = [
     "id": "pmxce0761f081ef",
     "n": "Tenis Vans 11",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -7916,7 +7916,7 @@ window.CATALOGO = [
     "id": "pmxce07a7000fbc",
     "n": "Tenis Vans 12",
     "d": "Tallas en la foto.",
-    "p": 30000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
