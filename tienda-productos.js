@@ -9666,6 +9666,17 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/799d8e76c2a11130.jpg"
+   },
+   {
+    "id": "pjl51a26a6f2ee4100a81",
+    "n": "Consola de videojuegos inalámbrica con 2 controles",
+    "d": "Se conecta al televisor. Trae 2 controles inalámbricos 2.4G.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/43e60ce0d4da12ff.jpg"
    }
   ]
  },
@@ -9849,6 +9860,28 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/7eb6ed3360adf117.jpg"
+   },
+   {
+    "id": "pjl51a26a6f2ee4004de7",
+    "n": "Maletín de maquillaje infantil Stitch \"Love\"",
+    "d": "Maletín de aluminio con sombras, rubores, brillos labiales, aplicadores y espejo. Mide 26 × 19 × 10 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9115ddea8cc02901.jpg"
+   },
+   {
+    "id": "pjl51a26a6f2ee401f51e",
+    "n": "Maletín de maquillaje infantil Sirenita \"Hello Summer\"",
+    "d": "Maletín de aluminio con set de maquillaje para niñas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/13d519cd96f2ec33.jpg"
    }
   ]
  },
@@ -11129,6 +11162,28 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/b85ced39add5d913.jpg"
+   },
+   {
+    "id": "pjl51a26a6f2ee411ef8a",
+    "n": "Colcha infantil reversible JoJo Siwa unicornio",
+    "d": "Tamaño individual (163 × 218 cm), microfibra suave. Un lado celeste con unicornio y el otro rosado con estrellas. Viene en estuche con zipper.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/bd1ad1ec7c028d59.jpg"
+   },
+   {
+    "id": "pjl51a26a6f2ee412bccc",
+    "n": "Edredón infantil reversible Dog Man",
+    "d": "Tamaño individual, microfibra. Un lado con diseño Dog Man y el otro azul liso. Viene en estuche con zipper.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0def9a0b5007211f.jpg"
    }
   ]
  },
@@ -12703,6 +12758,17 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/ee05aae54ee818c1.jpg"
+   },
+   {
+    "id": "pjl51a26a6f2ee4096966",
+    "n": "Muñeca bebé con carrito plegable, biberón y bacinica",
+    "d": "Set completo: muñeca de 33 cm, carrito plegable, biberón y bacinica.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/28c33b9eb6fad140.jpg"
    }
   ]
  },
@@ -13060,6 +13126,50 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/17ce3a7fd9a3ca8f.jpg"
+   },
+   {
+    "id": "pjl51a26a6f2ee402397b",
+    "n": "Set de 2 puffs organizadores de pana blancos",
+    "d": "Baúles con tapa para guardar cosas y sentarse o apoyar los pies. Medidas: 40 × 40 cm y 30 × 30 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c5c490e8b46402ee.jpg"
+   },
+   {
+    "id": "pjl51a26a6f2ee4034b53",
+    "n": "Set de 2 puffs organizadores de pana verdes",
+    "d": "Baúles con tapa para guardar cosas y sentarse o apoyar los pies. Medidas: 40 × 40 cm y 30 × 30 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7b2200cd38536c22.jpg"
+   },
+   {
+    "id": "pjl51a26a6f2ee4041e40",
+    "n": "Set de 2 puffs organizadores de pana beige",
+    "d": "Baúles con tapa para guardar cosas y sentarse o apoyar los pies. Medidas: 40 × 40 cm y 30 × 30 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4d8b78a4233145b1.jpg"
+   },
+   {
+    "id": "pjl51a26a6f2ee405b166",
+    "n": "Set de 2 puffs organizadores de pana gris oscuro",
+    "d": "Baúles con tapa para guardar cosas y sentarse o apoyar los pies. Medidas: 40 × 40 cm y 30 × 30 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2702954a0f1226b9.jpg"
    }
   ]
  },
@@ -13511,6 +13621,61 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/b1b48317c008efd6.jpg"
+   },
+   {
+    "id": "pjl51a26a6f2ee4063a90",
+    "n": "Secadora de pelo profesional 5000 W negra y roja",
+    "d": "Aire frío, 2 temperaturas y 2 velocidades. Incluye 2 boquillas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/914c39a7c5418640.jpg"
+   },
+   {
+    "id": "pjl51a26a6f2ee407873c",
+    "n": "Secadora de pelo profesional RE-2017 5000 W",
+    "d": "Rejilla de cerámica, aire frío y botones independientes de temperatura y velocidad. Incluye 2 boquillas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cbfee3f8d0412434.jpg"
+   },
+   {
+    "id": "pjl51a26a6f2ee408b1f3",
+    "n": "Secadora de pelo iónica profesional RE-2019 5000 W",
+    "d": "Tecnología iónica para menos frizz, 3 temperaturas, 2 velocidades y aire frío. Incluye boquilla.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/13d1431546ce910e.jpg"
+   },
+   {
+    "id": "pjl51a26a6f2ee4131c87",
+    "n": "Tina eléctrica plegable para pies con masaje gris",
+    "d": "Calienta el agua, burbujas y rodillos masajeadores. Se pliega para guardarla.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cdda8ad32e5067d5.jpg"
+   },
+   {
+    "id": "pjl51a26a6f2ee41449bc",
+    "n": "Tina eléctrica plegable para pies con masaje rosada",
+    "d": "Calienta el agua, burbujas y rodillos masajeadores. Se pliega para guardarla.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cc860eb088ac49a3.jpg"
    }
   ]
  },
@@ -16901,6 +17066,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-12T13:23:11.000Z";
+window.PRODUCTOS_ACT = "2026-12-12T13:26:41.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
