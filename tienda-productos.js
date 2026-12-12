@@ -12050,6 +12050,105 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/835c36498cc618fa.jpg"
+   },
+   {
+    "id": "pjl41a26a6bfc3f007f7a",
+    "n": "Lentes de sol negros estilo Chanel",
+    "d": "Lentes rectangulares negros con detalle dorado en las patas. Incluyen estuche y caja. Protección UV.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c908e7209f313a72.jpg"
+   },
+   {
+    "id": "pjl41a26a6bfc3f0166c8",
+    "n": "Lentes de sol redondos estilo Versace",
+    "d": "Unisex, marco negro con detalle dorado en las patas. Incluyen estuche y caja. Protección UV.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/335c884f342bf6ca.jpg"
+   },
+   {
+    "id": "pjl41a26a6bfc3f02c8c1",
+    "n": "Lentes de sol negros estilo Saint Laurent",
+    "d": "Tipo ojo de gato, negros con logo dorado. Incluyen estuche y caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/03410ad8cc2d670f.jpg"
+   },
+   {
+    "id": "pjl41a26a6bfc3f03393b",
+    "n": "Lentes de sol negros estilo Prada",
+    "d": "Marco grueso cuadrado, negros. Incluyen estuche y caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b0ba1c1537a93439.jpg"
+   },
+   {
+    "id": "pjl41a26a6bfc3f04f330",
+    "n": "Lentes de sol blancos estilo Chanel con cadena dorada",
+    "d": "Cuadrados, marco blanco con cadena dorada en las patas. Incluyen estuche y caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d430748220facec6.jpg"
+   },
+   {
+    "id": "pjl41a26a6bfc3f051a4f",
+    "n": "Lentes de sol negros estilo Dolce & Gabbana",
+    "d": "Cuadrados, negros. Incluyen estuche y caja. Protección UV.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0b310dc58ad30a20.jpg"
+   },
+   {
+    "id": "pjl41a26a6bfc3f06c141",
+    "n": "Lentes de sol blancos estilo Chanel tipo gato",
+    "d": "Marco blanco tipo ojo de gato con letras doradas en las patas. Incluyen caja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/20f2360eab252ad1.jpg"
+   },
+   {
+    "id": "pjl41a26a6bfc3f077944",
+    "n": "Lentes de sol negros estilo Gucci (cód. 7007)",
+    "d": "Negros con detalle dorado en las patas. Incluyen estuche, caja y paño.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3c71d1fb7b80bd51.jpg"
+   },
+   {
+    "id": "pjl41a26a6bfc3f08cfad",
+    "n": "Lentes de sol negros estilo Chanel con corazón dorado",
+    "d": "Tipo ojo de gato, negros con corazón dorado en las patas. Incluyen estuche. Protección UV.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d4c685c7e3c9e214.jpg"
    }
   ]
  },
@@ -12582,6 +12681,28 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/b86fb8c55a970f4e.jpg"
+   },
+   {
+    "id": "pjl41a26a6bfc3f11ec0d",
+    "n": "Muñeca reborn con enterizo tejido y gorro de orejitas",
+    "d": "Enterizo tejido con camisa blanca y gorro con orejitas. Colores: amarillo, verde, gris, beige y rosado.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7743cb52753b0c22.jpg"
+   },
+   {
+    "id": "pjl41a26a6bfc3f12a414",
+    "n": "Muñeca reborn con vestido tejido, gorro y accesorios",
+    "d": "Con trenzas, chupón, pachita y pañal; tiene sonidos. 3 colores: verde, lila y café.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ee05aae54ee818c1.jpg"
    }
   ]
  },
@@ -13368,6 +13489,28 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/589fb05c4830f125.jpg"
+   },
+   {
+    "id": "pjl41a26a6bfc3f09f2e6",
+    "n": "Cepillo secador y moldeador Keratin 3D Pro 2000 W",
+    "d": "Seca, alisa y da volumen en un solo paso. Cerdas mixtas y potencia de 2000 W.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c3571aa38960ab1a.jpg"
+   },
+   {
+    "id": "pjl41a26a6bfc3f10d2a8",
+    "n": "Cepillo secador y moldeador Avocado 3D Power 2000 W",
+    "d": "Para cabello seco o húmedo. Revestimiento cerámico, ajuste de temperatura y diseño ovalado.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b1b48317c008efd6.jpg"
    }
   ]
  },
@@ -16758,6 +16901,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-11T19:20:36.147Z";
+window.PRODUCTOS_ACT = "2026-12-12T13:23:11.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
