@@ -1,0 +1,8 @@
+# Seguridad DALACELL: nunca subir llaves ni claves al sitio público
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+LEEME.txt
