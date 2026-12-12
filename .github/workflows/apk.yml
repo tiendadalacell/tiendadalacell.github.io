@@ -5,7 +5,7 @@ on:
     paths: ['android/app/**', 'android/*.gradle', '.github/workflows/apk.yml']
   workflow_dispatch:
   schedule:
-    - cron: '17 9 * * 1'   # mantiene viva la llave de firma
+    - cron: '17 9 * * 1,4'   # mantiene viva la llave de firma (lunes y jueves)
 permissions:
   contents: write
 concurrency: apk
@@ -19,13 +19,47 @@ jobs:
           path: ~/dlx-firma
           key: dalacell-firma-v1
       - name: Llave de firma
+        env:
+          HUELLA: "69:9D:EA:79:98:BB:B1:2C:CE:59:BB:13:89:96:AC:E8:E3:6F:AD:8D:1E:8E:19:B1:66:62:51:F4:4E:E5:F1:C4"
+          RESPALDO_B64: ${{ secrets.DLX_LLAVE_RESPALDO }}
+          RESPALDO_CLAVE: ${{ secrets.DLX_RESPALDO_CLAVE }}
         run: |
+          # CANDADO: nunca se crea una llave nueva. Si falta o no es la de siempre, se detiene todo.
           mkdir -p ~/dlx-firma
-          if [ ! -f ~/dlx-firma/dalacell.jks ]; then
-            P=$(openssl rand -hex 16); printf %s "$P" > ~/dlx-firma/pass
-            keytool -genkeypair -keystore ~/dlx-firma/dalacell.jks -alias dalacell -keyalg RSA -keysize 2048 \
-              -validity 10000 -storepass "$P" -keypass "$P" -dname "CN=Bryan Hernandez Chaves, O=DALACELL, C=CR"
+          if [ ! -f ~/dlx-firma/dalacell.jks ] && [ -n "$RESPALDO_B64" ] && [ -n "$RESPALDO_CLAVE" ]; then
+            echo "La llave no estaba en la memoria: se recupera de la copia fija."
+            printf %s "$RESPALDO_B64" | base64 -d > /tmp/r.enc
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:RESPALDO_CLAVE -in /tmp/r.enc | tar -xz -C ~/dlx-firma
+            rm -f /tmp/r.enc
           fi
+          if [ ! -f ~/dlx-firma/dalacell.jks ] || [ ! -f ~/dlx-firma/pass ]; then
+            echo "::error::Falta la llave de firma de DALACELL. No se crea una nueva: hay que recuperarla de la copia del dueño."
+            exit 1
+          fi
+          FP=$(keytool -list -v -keystore ~/dlx-firma/dalacell.jks -alias dalacell -storepass "$(cat ~/dlx-firma/pass)" | grep -m1 'SHA256:' | awk '{print $2}')
+          if [ "$FP" != "$HUELLA" ]; then
+            echo "::error::La llave de firma no es la de DALACELL (huella distinta). No se publica nada."
+            exit 1
+          fi
+          echo "Llave correcta."
+      - name: Copia cifrada de la llave para el dueño
+        id: copia
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          RESPALDO_CLAVE: ${{ secrets.DLX_RESPALDO_CLAVE }}
+        run: |
+          if [ -z "$RESPALDO_CLAVE" ]; then echo "Sin contraseña de respaldo: no se hace copia."; exit 0; fi
+          if [ ${#RESPALDO_CLAVE} -lt 14 ]; then echo "::warning::La contraseña de respaldo es muy corta (mínimo 14). No se hace copia."; exit 0; fi
+          mkdir -p /tmp/copia
+          tar -cz -C ~/dlx-firma dalacell.jks pass | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:RESPALDO_CLAVE -out /tmp/copia/DALACELL-llave-respaldo.enc
+          base64 -w0 /tmp/copia/DALACELL-llave-respaldo.enc > /tmp/copia/DALACELL-llave-respaldo.txt
+          echo "hay=1" >> "$GITHUB_OUTPUT"
+      - if: steps.copia.outputs.hay == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: DALACELL-llave-respaldo
+          path: /tmp/copia
+          retention-days: 3
       - if: github.event_name != 'schedule'
         uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
