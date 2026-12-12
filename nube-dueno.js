@@ -1,11 +1,11 @@
 // © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados.
 // ☁️ Nube del dueño: guarda en la base de datos (Supabase, solo el dueño la ve)
-// las ventas del Excel, los gastos y los proveedores. Así no se pierden y aparecen en cualquier aparato.
+// las ventas del Excel, los gastos, los proveedores y el permiso de GitHub (así no lo pide en cada aparato).
 (function(){
   var C=window.SUPA||{};if(!C.url||!C.key)return;
   var ADM=String(C.admin||"brianyzaack@gmail.com").toLowerCase();
   var REF=(/https:\/\/([^.]+)\./.exec(C.url)||[])[1],SKEY="sb-"+REF+"-auth-token";
-  var CLAVES=["dalacell-ventas-excel","dalacell-gastos","dalacell-proveedores","dalacell-revendedores"];
+  var CLAVES=["dalacell-ventas-excel","dalacell-gastos","dalacell-proveedores","dalacell-revendedores","dalacell-gh-token"];
   var ls={get:function(k){try{return localStorage.getItem(k)}catch(_){return null}},
           set:function(k,v){try{(window.__lsOrig||Storage.prototype.setItem).call(localStorage,k,v)}catch(_){}},
           del:function(k){try{localStorage.removeItem(k)}catch(_){}}};
