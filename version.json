@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-14T14:05:00.000Z",
-  "notas": "Pedidos: nuevo botón 🔎 ¿Quién lo tiene? — suba la foto del cliente y le dice qué proveedor la tiene.",
+  "v": "2026-12-14T14:30:00.000Z",
+  "notas": "716 productos nuevos de JAVIER (tenis, tacos, camisetas, bolsos, bultos, sueta, shorts, botas y más).",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "184",
+    "admin-clientes.html": "185",
     "admin.html": "100",
     "app.html": "55",
     "aprobar.html": "22",

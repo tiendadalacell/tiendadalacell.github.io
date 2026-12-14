@@ -121,7 +121,7 @@
       .then(function(d){ IDX = {}; var f = d && d.f || {}; Object.keys(f).forEach(function(k){ try { IDX[k] = deTexto(f[k]); } catch (_) {} }); return IDX; }); }
   function cargarLotes(){ if (LOTES) return Promise.resolve(LOTES);
     return fetch("lotes-fotos.json?_=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
-      .then(function(d){ LOTES = (d && d.lotes) || []; return LOTES; }); }
+      .then(function(d){ LOTES = ((d && d.lotes) || []).concat((d && d.tambien) || []); return LOTES; }); }
   function sha(t){ return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return x.toString(16).padStart(2, "0"); }).join(""); }); }
   function listaPVs(){ var H = root.__acH || {}; try { return H.fPVs ? H.fPVs() : []; } catch (_) { return []; } }
   /* Proveedores de un producto: primero lo que usted ligó (privado); si no, el lote de fotos en que vino */
