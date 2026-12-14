@@ -19956,6 +19956,149 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/85e0d33f674a6415.jpg"
+   },
+   {
+    "id": "pjv1a2751a60b3000",
+    "n": "Tenis para niños 125",
+    "d": "Para niños. Tallas en la foto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1a9b3f912e64a1a4.jpg"
+   },
+   {
+    "id": "pjv1a2751a60b3001",
+    "n": "Tenis para niños 126",
+    "d": "Para niños. Tallas en la foto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3f3ae285cd59238c.jpg"
+   },
+   {
+    "id": "pjv1a2751a60b3002",
+    "n": "Tenis para niños 127",
+    "d": "Para niños. Tallas en la foto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5b288dc3bddee5db.jpg"
+   },
+   {
+    "id": "pjv1a2751a60b3003",
+    "n": "Tenis para niños 128",
+    "d": "Para niños. Tallas en la foto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6c9905469ced3661.jpg"
+   },
+   {
+    "id": "pjv1a2751a60b3004",
+    "n": "Tenis para niños 129",
+    "d": "Para niños. Tallas en la foto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1d89429d960b55ae.jpg"
+   },
+   {
+    "id": "pjv1a2751a60b3005",
+    "n": "Tenis para niños 130",
+    "d": "Para niños. Tallas en la foto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a02fb937fd118fe0.jpg"
+   },
+   {
+    "id": "pjv1a2751a60b3006",
+    "n": "Tenis para niños 131",
+    "d": "Para niños. Tallas en la foto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/56017c396f7bba91.jpg"
+   },
+   {
+    "id": "pjv1a2751a60b3007",
+    "n": "Tenis para niños 132",
+    "d": "Para niños. Tallas en la foto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d18a5ae2d5331d79.jpg"
+   },
+   {
+    "id": "pjv1a2751a60b3008",
+    "n": "Tenis para niños 133",
+    "d": "Para niños. Tallas en la foto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/548debff9d962ae8.jpg"
+   },
+   {
+    "id": "pjv1a2751a60b3009",
+    "n": "Tenis para niños 134",
+    "d": "Para niños. Tallas en la foto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d58056dbd48ee557.jpg"
+   },
+   {
+    "id": "pjv1a2751a60b300a",
+    "n": "Tenis para niños 135",
+    "d": "Para niños. Tallas en la foto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c02187d4ea0a6a21.jpg"
+   },
+   {
+    "id": "pjv1a2751a60b300b",
+    "n": "Tenis para niños 136",
+    "d": "Para niños. Tallas en la foto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/84f34597653c439f.jpg"
+   },
+   {
+    "id": "pjv1a2751a60b300c",
+    "n": "Tenis para niños 137",
+    "d": "Para niños. Tallas en la foto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/079f7a4ece128f5d.jpg"
    }
   ]
  },
@@ -40340,6 +40483,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-14T14:51:36.000Z";
+window.PRODUCTOS_ACT = "2026-12-14T15:09:53.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
