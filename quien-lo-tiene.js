@@ -1,0 +1,222 @@
+/* DALACELL STORE · 🔎 ¿Quién lo tiene? — Suba la foto que le mandó el cliente y el programa busca en las fotos
+   de la tienda cuál producto es y qué proveedor (o proveedores) lo tienen. Solo para el dueño (Pedidos).
+   Compara "huellas" de cada foto (forma, detalles y colores). Las huellas de las fotos de la tienda están en
+   fotos-huellas.json; las fotos nuevas que todavía no tienen huella se calculan solas en este aparato.
+   © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados. */
+(function(root){
+  "use strict";
+  var MAXL = 512;            /* lado máximo con que se trabaja cada foto */
+  var EXACTO = 0.17;         /* hasta aquí: es la misma foto (aunque venga recortada o reenviada) */
+  var PARECIDO = 0.25;       /* hasta aquí: muy parecida (revisar) */
+
+  /* ---------- Huella de una foto (igual en el programa y al preparar fotos-huellas.json) ---------- */
+  function aRGB(px, w, h){ var o = new Float32Array(w * h * 3); for (var i = 0, j = 0; i < w * h; i++, j += 3){ o[j] = px[i * 4]; o[j + 1] = px[i * 4 + 1]; o[j + 2] = px[i * 4 + 2]; } return o; }
+  function reducir(src, w, h, ch, W, H){
+    var o = new Float32Array(W * H * ch), fx = w / W, fy = h / H;
+    for (var y = 0; y < H; y++){
+      var y0 = Math.floor(y * fy), y1 = Math.max(y0 + 1, Math.floor((y + 1) * fy)); if (y1 > h) y1 = h;
+      for (var x = 0; x < W; x++){
+        var x0 = Math.floor(x * fx), x1 = Math.max(x0 + 1, Math.floor((x + 1) * fx)); if (x1 > w) x1 = w;
+        var n = (y1 - y0) * (x1 - x0);
+        for (var c = 0; c < ch; c++){ var s = 0;
+          for (var yy = y0; yy < y1; yy++){ var b = (yy * w) * ch + c; for (var xx = x0; xx < x1; xx++) s += src[b + xx * ch]; }
+          o[(y * W + x) * ch + c] = s / n; }
+      }
+    }
+    return o;
+  }
+  function recorte(rgb, w, h, x, y, cw, chh){ var o = new Float32Array(cw * chh * 3);
+    for (var yy = 0; yy < chh; yy++) o.set(rgb.subarray(((y + yy) * w + x) * 3, ((y + yy) * w + x + cw) * 3), yy * cw * 3); return o; }
+  function gris(rgb, n){ var g = new Float32Array(n); for (var i = 0; i < n; i++) g[i] = 0.299 * rgb[i * 3] + 0.587 * rgb[i * 3 + 1] + 0.114 * rgb[i * 3 + 2]; return g; }
+  function desv(g, w, idx){ var s = 0, s2 = 0, n = idx.length; for (var k = 0; k < n; k++){ var v = g[idx[k]]; s += v; s2 += v * v; } var m = s / n; return Math.sqrt(Math.max(0, s2 / n - m * m)); }
+  /* Quita bordes lisos (negros o blancos) de capturas de pantalla */
+  function bordes(g, w, h){
+    var t = 0, b = h, l = 0, r = w, TOL = 12, k, idx;
+    var fila = function(y){ var a = new Array(w); for (k = 0; k < w; k++) a[k] = y * w + k; return a; };
+    var col = function(x){ var a = []; for (k = t; k < b; k++) a.push(k * w + x); return a; };
+    while (t < b - 10 && desv(g, w, fila(t)) < TOL) t++;
+    while (b > t + 10 && desv(g, w, fila(b - 1)) < TOL) b--;
+    while (l < r - 10 && desv(g, w, col(l)) < TOL) l++;
+    while (r > l + 10 && desv(g, w, col(r - 1)) < TOL) r--;
+    return { t: t, b: b, l: l, r: r };
+  }
+  var COS = (function(){ var c = []; for (var u = 0; u < 8; u++){ c[u] = []; for (var x = 0; x < 32; x++) c[u][x] = Math.cos(Math.PI * (2 * x + 1) * u / 64); } return c; })();
+  function pHash(g32){ var d = new Float32Array(64);
+    for (var v = 0; v < 8; v++) for (var u = 0; u < 8; u++){ var s = 0;
+      for (var y = 0; y < 32; y++){ var cy = COS[v][y], fy = y * 32; for (var x = 0; x < 32; x++) s += g32[fy + x] * COS[u][x] * cy; }
+      d[v * 8 + u] = s; }
+    var m = Array.prototype.slice.call(d, 1).sort(function(a, b){ return a - b; }), med = (m[31] + m[31]) / 2;
+    var bits = new Uint8Array(64); for (var i = 0; i < 64; i++) bits[i] = d[i] > med ? 1 : 0; return bits; }
+  function dHash(g98){ var bits = new Uint8Array(64), k = 0; for (var y = 0; y < 8; y++) for (var x = 0; x < 8; x++) bits[k++] = g98[y * 9 + x + 1] > g98[y * 9 + x] ? 1 : 0; return bits; }
+  function miniatura(g16){ var t = new Float32Array(256), m = 0, i; for (i = 0; i < 256; i++) m += g16[i]; m /= 256; var n = 0;
+    for (i = 0; i < 256; i++){ t[i] = g16[i] - m; n += t[i] * t[i]; } n = Math.sqrt(n) + 1e-6; for (i = 0; i < 256; i++) t[i] /= n; return t; }
+  function colores(rgb48){ var hst = new Float32Array(128), n = 48 * 48;
+    for (var i = 0; i < n; i++){ var R = rgb48[i * 3], G = rgb48[i * 3 + 1], B = rgb48[i * 3 + 2], mx = Math.max(R, G, B), mn = Math.min(R, G, B), d = mx - mn, hh = 0;
+      if (d > 0){ if (mx === R) hh = 60 * (G - B) / d; else if (mx === G) hh = 120 + 60 * (B - R) / d; else hh = 240 + 60 * (R - G) / d; if (hh < 0) hh += 360; }
+      var s = mx > 0 ? d / mx * 255 : 0, hb = Math.min(7, Math.floor(hh / 2 / 22.5)), sb = Math.min(3, Math.floor(s / 64)), vb = Math.min(3, Math.floor(mx / 64));
+      hst[hb * 16 + sb * 4 + vb]++; }
+    for (var j = 0; j < 128; j++) hst[j] /= n; return hst; }
+  function huellaDe(rgb, w, h){
+    var g = gris(rgb, w * h), B = bordes(g, w, h), cw = B.r - B.l, chh = B.b - B.t;
+    var c = recorte(rgb, w, h, B.l, B.t, cw, chh), gc = gris(c, cw * chh);
+    return { p: pHash(reducir(gc, cw, chh, 1, 32, 32)), d: dHash(reducir(gc, cw, chh, 1, 9, 8)), t: miniatura(reducir(gc, cw, chh, 1, 16, 16)), c: colores(reducir(c, cw, chh, 3, 48, 48)) };
+  }
+  /* De los píxeles (RGBA) de una foto a su huella; se achica primero a 512 px */
+  function preparar(px, w, h){ var rgb = aRGB(px, w, h), k = Math.max(w, h) / MAXL;
+    if (k > 1){ var W = Math.max(1, Math.round(w / k)), H = Math.max(1, Math.round(h / k)); rgb = reducir(rgb, w, h, 3, W, H); w = W; h = H; }
+    return { rgb: rgb, w: w, h: h }; }
+  function huellaFoto(px, w, h){ var P = preparar(px, w, h); return huellaDe(P.rgb, P.w, P.h); }
+  /* La foto del cliente se prueba entera y con varios recortes (por si viene con marco, hora o texto) */
+  function huellasConsulta(px, w, h){ var P = preparar(px, w, h), L = [huellaDe(P.rgb, P.w, P.h)];
+    [0.9, 0.8, 0.7, 0.6].forEach(function(f){ [[0.5, 0.5], [0.45, 0.5], [0.55, 0.5], [0.5, 0.45], [0.5, 0.55]].forEach(function(cc){
+      var hh = Math.max(12, Math.floor(P.h * f)), ww = Math.max(12, Math.floor(P.w * f)), y = Math.round(P.h * cc[0] - hh / 2), x = Math.round(P.w * cc[1] - ww / 2);
+      y = Math.max(0, Math.min(P.h - hh, y)); x = Math.max(0, Math.min(P.w - ww, x));
+      L.push(huellaDe(recorte(P.rgb, P.w, P.h, x, y, ww, hh), ww, hh)); }); });
+    return L; }
+
+  /* ---------- Guardar / leer huellas en texto ---------- */
+  function bitsHex(b){ var s = ""; for (var i = 0; i < 64; i += 4) s += (b[i] * 8 + b[i + 1] * 4 + b[i + 2] * 2 + b[i + 3]).toString(16); return s; }
+  function hexBits(s){ var b = new Uint8Array(64); for (var i = 0; i < 16; i++){ var v = parseInt(s[i], 16); b[i * 4] = v >> 3 & 1; b[i * 4 + 1] = v >> 2 & 1; b[i * 4 + 2] = v >> 1 & 1; b[i * 4 + 3] = v & 1; } return b; }
+  function b64(u8){ if (typeof Buffer !== "undefined") return Buffer.from(u8).toString("base64"); var s = ""; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
+  function deB64(s){ if (typeof Buffer !== "undefined") return new Uint8Array(Buffer.from(s, "base64")); var t = atob(s), u = new Uint8Array(t.length); for (var i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); return u; }
+  function aTexto(H){ var mt = 0, mc = 0, i; for (i = 0; i < 256; i++) mt = Math.max(mt, Math.abs(H.t[i])); for (i = 0; i < 128; i++) mc = Math.max(mc, H.c[i]);
+    var t = new Uint8Array(256), c = new Uint8Array(128);
+    for (i = 0; i < 256; i++) t[i] = (Math.round(H.t[i] / (mt || 1) * 127) + 256) & 255;
+    for (i = 0; i < 128; i++) c[i] = Math.round(H.c[i] / (mc || 1) * 255);
+    return bitsHex(H.p) + "|" + bitsHex(H.d) + "|" + b64(t) + "|" + b64(c); }
+  function deTexto(s){ var a = String(s).split("|"), tq = deB64(a[2]), cq = deB64(a[3]), t = new Float32Array(256), c = new Float32Array(128), n = 0, sc = 0, i;
+    for (i = 0; i < 256; i++){ t[i] = (tq[i] > 127 ? tq[i] - 256 : tq[i]); n += t[i] * t[i]; } n = Math.sqrt(n) || 1; for (i = 0; i < 256; i++) t[i] /= n;
+    for (i = 0; i < 128; i++){ c[i] = cq[i]; sc += c[i]; } sc = sc || 1; for (i = 0; i < 128; i++) c[i] /= sc;
+    return { p: hexBits(a[0]), d: hexBits(a[1]), t: t, c: c }; }
+
+  /* ---------- Comparar ---------- */
+  function ham(a, b){ var n = 0; for (var i = 0; i < 64; i++) if (a[i] !== b[i]) n++; return n; }
+  function distancia(Q, F){ var best = 9;
+    for (var k = 0; k < Q.length; k++){ var q = Q[k], dot = 0; for (var i = 0; i < 256; i++) dot += q.t[i] * F.t[i];
+      var s = ham(q.p, F.p) / 64 * 0.4 + ham(q.d, F.d) / 64 * 0.3 + (1 - dot) / 2 * 0.3; if (s < best) best = s; }
+    var cd = 0; for (var j = 0; j < 128; j++) cd += Math.abs(Q[0].c[j] - F.c[j]);
+    return best * 0.8 + cd / 2 * 0.2; }
+
+  var QLT = { huellaFoto: huellaFoto, huellasConsulta: huellasConsulta, aTexto: aTexto, deTexto: deTexto, distancia: distancia, EXACTO: EXACTO, PARECIDO: PARECIDO };
+  if (typeof module !== "undefined" && module.exports) { module.exports = QLT; return; }
+  root.DLX_QLT = QLT;
+
+  /* =================== Ventana "¿Quién lo tiene?" (solo en el programa) =================== */
+  var esc = function(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var IDX = null, EXTRA = null, EXP = {}, LOTES = null;
+  function pixeles(img, maxLado){ var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, k = Math.max(w, h) / (maxLado || 1600);
+    if (k > 1){ w = Math.round(w / k); h = Math.round(h / k); }
+    var cv = document.createElement("canvas"); cv.width = w; cv.height = h; var x = cv.getContext("2d", { willReadFrequently: true });
+    x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h); return { px: x.getImageData(0, 0, w, h).data, w: w, h: h }; }
+  function cargarImg(src){ return new Promise(function(ok, no){ var i = new Image(); i.onload = function(){ ok(i); }; i.onerror = function(){ no(new Error("foto")); }; i.src = src; }); }
+  function productos(){ var L = []; (root.CATALOGO_TODO || root.CATALOGO || []).forEach(function(c){ (c.items || []).forEach(function(i){ if (i.img && String(i.n || "").trim()) L.push({ id: i.id, n: i.n, cat: c.cat, img: i.img }); }); }); return L; }
+  function llave(p){ return /^data:/.test(p.img) ? "id:" + p.id : String(p.img).split("?")[0]; }
+  function leerExtra(){ if (EXTRA) return EXTRA; try { EXTRA = JSON.parse(localStorage.getItem("dalacell-huellas-extra") || "{}") || {}; } catch (_) { EXTRA = {}; } return EXTRA; }
+  function guardarExtra(){ try { localStorage.setItem("dalacell-huellas-extra", JSON.stringify(EXTRA || {})); } catch (_) {} }
+  function cargarIndice(){ if (IDX) return Promise.resolve(IDX);
+    return fetch("fotos-huellas.json?v=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : { f: {} }; }).catch(function(){ return { f: {} }; })
+      .then(function(d){ IDX = {}; var f = d && d.f || {}; Object.keys(f).forEach(function(k){ try { IDX[k] = deTexto(f[k]); } catch (_) {} }); return IDX; }); }
+  function cargarLotes(){ if (LOTES) return Promise.resolve(LOTES);
+    return fetch("lotes-fotos.json?_=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
+      .then(function(d){ LOTES = (d && d.lotes) || []; return LOTES; }); }
+  function sha(t){ return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return x.toString(16).padStart(2, "0"); }).join(""); }); }
+  function listaPVs(){ var H = root.__acH || {}; try { return H.fPVs ? H.fPVs() : []; } catch (_) { return []; } }
+  /* Proveedores de un producto: primero lo que usted ligó (privado); si no, el lote de fotos en que vino */
+  function proveedoresDe(id, porHuella){ var D = root.__acDB ? root.__acDB() : null, m = (D && D.prodProv) || {};
+    if (!D) { try { m = JSON.parse(localStorage.getItem("dalacell-prodprov") || "{}") || {}; } catch (_) { m = {}; } }
+    var r = m[id] || {}, L = [r.pv, r.pv2].filter(Boolean);
+    if (!L.length) (LOTES || []).forEach(function(l){ if (l.h && (l.ids || []).indexOf(id) >= 0 && porHuella[l.h]) L.push(porHuella[l.h]); });
+    var vis = {}; return L.filter(function(n){ var k = String(n).toUpperCase(); if (vis[k]) return false; vis[k] = 1; return true; }); }
+  /* Fotos de la tienda que todavía no tienen huella: se calculan aquí una vez y quedan guardadas */
+  function completar(P, aviso){ var E = leerExtra(), falta = P.filter(function(p){ var k = llave(p); return !IDX[k] && !E[k]; }), hechas = 0;
+    if (!falta.length) return Promise.resolve();
+    var una = function(i){ if (i >= falta.length) { guardarExtra(); return Promise.resolve(); }
+      aviso("Preparando fotos nuevas de la tienda… " + (i + 1) + " de " + falta.length);
+      return cargarImg(falta[i].img).then(function(im){ var q = pixeles(im, 1600); E[llave(falta[i])] = aTexto(huellaFoto(q.px, q.w, q.h)); hechas++; if (hechas % 20 === 0) guardarExtra(); })
+        .catch(function(){}).then(function(){ return una(i + 1); }); };
+    return una(0); }
+
+  var CSS = "#qltBg{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:12px;background:#000b}" +
+    "#qltBg .m{width:min(620px,100%);max-height:94vh;overflow:auto;background:#140a24;border:1px solid #7c3aed77;border-radius:20px;padding:16px;color:#f3e8ff;font-family:system-ui,sans-serif}" +
+    "#qltBg h2{margin:0;font-size:20px;flex:1}#qltBg .x{min-height:40px;border:0;border-radius:10px;background:#ffffff1f;color:#fff;padding:0 14px;cursor:pointer;font-size:16px}" +
+    "#qltBg .zona{margin-top:12px;border:2px dashed #a78bfa88;border-radius:16px;padding:18px;text-align:center;cursor:pointer;background:#ffffff08}#qltBg .zona.enc{border-color:#22c55e;background:#22c55e14}" +
+    "#qltBg .zona img{max-width:100%;max-height:220px;border-radius:12px;display:block;margin:0 auto 8px}#qltBg .zona b{font-size:16px}" +
+    "#qltBg label{display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:700;font-size:14px}#qltBg input[type=text]{flex:1;min-height:44px;border-radius:12px;border:1px solid #ffffff33;background:#0b0612;color:#fff;padding:0 12px;font:inherit}" +
+    "#qltBg .ms{min-height:20px;margin:10px 0 0;font-weight:700;color:#c4b5fd}#qltBg .res{display:grid;gap:10px;margin-top:10px}" +
+    "#qltBg .it{display:flex;gap:12px;padding:10px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1a}#qltBg .it.ex{border-color:#22c55e88;background:#22c55e12}" +
+    "#qltBg .it img{width:96px;height:96px;border-radius:12px;object-fit:cover;background:#fff;flex:none}#qltBg .it .tx{flex:1;min-width:0}" +
+    "#qltBg .tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px;margin-bottom:4px}#qltBg .tag.ok{background:#16a34a}#qltBg .tag.pa{background:#b45309}" +
+    "#qltBg .pv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}#qltBg .pv b{font-size:15px}#qltBg .pv button{min-height:40px;border:0;border-radius:11px;background:#16a34a;color:#fff;font:800 14px system-ui;padding:0 12px;cursor:pointer}" +
+    "#qltBg .no{padding:14px;border-radius:14px;background:#7f1d1d33;border:1px solid #f8717166;color:#fecaca}";
+
+  function abrir(){
+    if (!document.getElementById("qltCss")) { var st = document.createElement("style"); st.id = "qltCss"; st.textContent = CSS; document.head.appendChild(st); }
+    var viejo = document.getElementById("qltBg"); if (viejo) viejo.remove();
+    var bg = document.createElement("div"); bg.id = "qltBg";
+    bg.innerHTML = '<div class="m" role="dialog" aria-modal="true" aria-label="¿Quién lo tiene?"><div style="display:flex;align-items:center;gap:8px"><h2>🔎 ¿Quién lo tiene?</h2><button type="button" class="x" id="qltX">✕</button></div>' +
+      '<p style="margin:6px 0 0;color:#c4b5fd;font-size:14px">Suba la foto que le mandó el cliente y le digo qué proveedor la tiene. Solo usted ve esto.</p>' +
+      '<div class="zona" id="qltZ" tabindex="0"><div id="qltV"><b>📷 Toque para escoger la foto</b><br><small style="color:#a78bfa">También puede pegarla (Ctrl + V) o arrastrarla aquí</small></div></div>' +
+      '<input type="file" id="qltF" accept="image/*" hidden>' +
+      '<label>Talla o detalle <input type="text" id="qltT" placeholder="Ej.: 39, color negro (opcional)" autocomplete="off"></label>' +
+      '<p class="ms" id="qltM"></p><div class="res" id="qltR"></div></div>';
+    document.body.appendChild(bg);
+    var $ = function(i){ return document.getElementById(i); }, ultimo = [];
+    var cerrar = function(){ bg.remove(); document.removeEventListener("paste", pegar); };
+    $("qltX").onclick = cerrar; bg.onclick = function(e){ if (e.target === bg) cerrar(); };
+    $("qltZ").onclick = function(){ $("qltF").click(); };
+    $("qltZ").onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("qltF").click(); } };
+    $("qltF").onchange = function(){ var f = this.files && this.files[0]; if (f) buscar(f); this.value = ""; };
+    var pegar = function(e){ var it = (e.clipboardData && e.clipboardData.items) || []; for (var i = 0; i < it.length; i++) if (/^image\//.test(it[i].type)) { e.preventDefault(); buscar(it[i].getAsFile()); return; } };
+    document.addEventListener("paste", pegar);
+    $("qltZ").ondragover = function(e){ e.preventDefault(); }; $("qltZ").ondrop = function(e){ e.preventDefault(); var f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f && /^image\//.test(f.type)) buscar(f); };
+    $("qltT").oninput = function(){ if (ultimo.length) pintar(ultimo); };
+    var msg = function(t){ $("qltM").textContent = t; };
+
+    function buscar(archivo){
+      var url = URL.createObjectURL(archivo); $("qltZ").classList.remove("enc");
+      $("qltV").innerHTML = '<img src="' + url + '" alt="Foto del cliente"><small style="color:#a78bfa">Toque para cambiar la foto</small>'; $("qltR").innerHTML = ""; msg("Buscando…");
+      var P = productos();
+      if (!P.length) { msg("Todavía no cargan los productos de la tienda. Espere unos segundos y vuelva a intentar."); return; }
+      Promise.all([cargarIndice(), cargarLotes(), cargarImg(url)]).then(function(r){
+        var img = r[2];
+        return completar(P, msg).then(function(){
+          var porHuella = {}; return Promise.all(listaPVs().map(function(p){ return sha(String(p.n).toUpperCase()).then(function(h){ porHuella[h] = p.n; }); })).then(function(){
+            msg("Comparando con " + P.length + " fotos de la tienda…");
+            return new Promise(function(ok){ setTimeout(function(){
+              var q = pixeles(img, 1600), Q = huellasConsulta(q.px, q.w, q.h), E = leerExtra(), R = [];
+              P.forEach(function(p){ var k = llave(p), F = IDX[k] || (E[k] ? (EXP[k] || (EXP[k] = deTexto(E[k]))) : null); if (!F) return;
+                var d = distancia(Q, F); if (d <= PARECIDO) R.push({ p: p, d: d, pv: proveedoresDe(p.id, porHuella) }); });
+              R.sort(function(a, b){ return a.d - b.d; });
+              ok(R.slice(0, 6)); }, 30); });
+          });
+        });
+      }).then(function(R){ ultimo = R; pintar(R); URL.revokeObjectURL(url); })
+        .catch(function(e){ msg("No se pudo leer esa foto (" + (e && e.message || e) + "). Pruebe con otra."); });
+    }
+
+    function pintar(R){
+      if (!R.length) { $("qltZ").classList.remove("enc"); msg("");
+        $("qltR").innerHTML = '<div class="no"><b>No está en las fotos de su tienda.</b><br>Puede ser un producto que todavía no ha subido. Pregúntele a sus proveedores o mándeme la foto para agregarlo.</div>'; return; }
+      var ex = R[0].d <= EXACTO, todos = {}; R.forEach(function(x){ (ex ? x.d <= EXACTO : true) && x.pv.forEach(function(n){ todos[n] = 1; }); });
+      var nPv = Object.keys(todos);
+      $("qltZ").classList.toggle("enc", ex);
+      msg(ex ? (nPv.length > 1 ? "✅ Encontrado. Lo tienen " + nPv.length + " proveedores: " + nPv.join(" y ") + "." : nPv.length ? "✅ Encontrado. Lo tiene " + nPv[0] + "." : "✅ Encontrado, pero ese producto no tiene proveedor ligado.")
+        : "No encontré exactamente la misma foto. Estos se parecen; revise si es alguno:");
+      var talla = $("qltT").value.trim(), pvs = listaPVs();
+      $("qltR").innerHTML = R.map(function(x, i){
+        return '<div class="it' + (x.d <= EXACTO ? " ex" : "") + '"><img src="' + esc(x.p.img) + '" alt="" loading="lazy"><div class="tx">' +
+          '<span class="tag ' + (x.d <= EXACTO ? "ok\">✅ Es este" : "pa\">🤔 Parecido") + '</span><br><b>' + esc(x.p.n) + '</b><br><small style="color:#a78bfa">' + esc(x.p.cat) + "</small>" +
+          (x.pv.length ? x.pv.map(function(n){ var p = pvs.find(function(z){ return String(z.n).toUpperCase() === String(n).toUpperCase(); }) || { n: n };
+              return '<div class="pv"><b>🤝 ' + esc(n) + '</b><small style="color:#c4b5fd">' + esc(p.tel || p.web || "") + '</small><button type="button" data-i="' + i + '" data-pv="' + esc(n) + '">📲 Pedir' + (talla ? " (" + esc(talla) + ")" : "") + "</button></div>"; }).join("")
+            : '<div class="pv"><small style="color:#fde68a">⚠️ Sin proveedor ligado. Lígüelo en Productos → Proveedor de cada producto.</small></div>') +
+          "</div></div>"; }).join("");
+      $("qltR").querySelectorAll("[data-pv]").forEach(function(b){ b.onclick = function(){
+        var x = R[+b.dataset.i], n = b.dataset.pv, p = pvs.find(function(z){ return String(z.n).toUpperCase() === String(n).toUpperCase(); }) || {};
+        var t = $("qltT").value.trim(), texto = "Hola, ¿tiene este producto disponible?" + (t ? "\nTalla / detalle: " + t : "") + "\n" + x.p.n;
+        if (!p.tel && !p.web) { alert("Ese proveedor no tiene número ni página guardados."); return; }
+        if (root.DLX_PROV_WA) root.DLX_PROV_WA({ tel: p.tel, web: p.web, img: /^data:/.test(x.p.img) ? "" : x.p.img, texto: texto });
+        else window.open("https://wa.me/506" + String(p.tel || "").replace(/\D/g, "").slice(-8) + "?text=" + encodeURIComponent(texto), "_blank", "noopener"); }; });
+    }
+  }
+  root.DLX_QUIEN_LO_TIENE = abrir;
+})(typeof window !== "undefined" ? window : this);

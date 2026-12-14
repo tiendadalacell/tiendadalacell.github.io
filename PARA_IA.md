@@ -168,3 +168,9 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - Errores (`error`, `unhandledrejection` y `DLX_ERROR(msg, donde)`) se guardan en `localStorage["dalacell-mon-err"]` y se mandan con `rpc/app_error` (máx. 20/hora por aparato, se borran a los 45 días).
 - Tablas `apps_uso` y `apps_errores` (`APPS_MONITOR.sql`, también al final de `PEGAR_EN_SUPABASE.sql`): solo el dueño lee, edita el apodo o borra; los demás solo pueden llamar las dos funciones.
 - Pantalla: `panel-apps.js` dentro de la caja `#apkBox` del Panel (`panel.html#apps`). Compara la APK con `descargas/versiones.json` y la app web con `version.json`. Usa la sesión de nube del dueño (la misma de `nube-dueno.js`).
+
+## 🔎 ¿Quién lo tiene? (dic 2026)
+- Botón `#pdQlt` en **Pedidos** (`admin-clientes.html#pedidos`) → `quien-lo-tiene.js` (`DLX_QUIEN_LO_TIENE()`). El dueño sube/pega la foto del cliente y se compara con las fotos de la tienda; muestra producto(s) y proveedor(es) con botón 📲 Pedir (`DLX_PROV_WA`).
+- Proveedor de cada producto: `DB.prodProv[id].pv/pv2` (privado); si no hay, el lote de `lotes-fotos.json` (huella SHA-256 del nombre).
+- Huellas de las fotos: `fotos-huellas.json` (`{f:{"fotos/x.jpg":"phash|dhash|mini16|color"}}`), hechas con la MISMA función de `quien-lo-tiene.js` en Node (`module.exports`) + `jpeg-js`. **Al subir fotos nuevas, regenerar `fotos-huellas.json`**; si no, el programa las calcula solo en el aparato y las guarda en `localStorage["dalacell-huellas-extra"]`.
+- Umbrales: ≤0.17 "Es este", ≤0.25 "Parecido". Prueba con 150 fotos simuladas de WhatsApp: 146 en primer lugar.
