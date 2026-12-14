@@ -28239,7 +28239,7 @@ window.CATALOGO = [
     "id": "pic2kxlwej7d",
     "n": "Colonia inspirada en 1 Million",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28250,7 +28250,7 @@ window.CATALOGO = [
     "id": "picy7cpgunr2",
     "n": "Colonia inspirada en 1 Million (caja roja)",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28261,7 +28261,7 @@ window.CATALOGO = [
     "id": "picj6o9wxjak",
     "n": "Colonia inspirada en Good Girl",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28272,7 +28272,7 @@ window.CATALOGO = [
     "id": "picd02sju9fr",
     "n": "Colonia inspirada en 1 Million (plateado)",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28283,7 +28283,7 @@ window.CATALOGO = [
     "id": "picbx30r4zxb",
     "n": "Colonia inspirada en Good Girl Blush",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28294,7 +28294,7 @@ window.CATALOGO = [
     "id": "picp2uey3s8g",
     "n": "Colonia inspirada en Very Good Girl",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28305,7 +28305,7 @@ window.CATALOGO = [
     "id": "picqovgsjbct",
     "n": "Colonia inspirada en Toy Boy",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28316,7 +28316,7 @@ window.CATALOGO = [
     "id": "picpzmz42ho5",
     "n": "Colonia inspirada en Toy 2 Pearl",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28327,7 +28327,7 @@ window.CATALOGO = [
     "id": "picbtr5t436b",
     "n": "Colonia inspirada en Toy 2",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28338,7 +28338,7 @@ window.CATALOGO = [
     "id": "picf1dfl6nno",
     "n": "Colonia inspirada en Club de Nuit Intense Man",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28349,7 +28349,7 @@ window.CATALOGO = [
     "id": "picqmf6lqg4h",
     "n": "Colonia inspirada en Toy 2 Bubble Gum",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28360,7 +28360,7 @@ window.CATALOGO = [
     "id": "pic8cqk3ohfq",
     "n": "Colonia inspirada en 212 Heroes (rosado)",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28371,7 +28371,7 @@ window.CATALOGO = [
     "id": "picp3wqfcw38",
     "n": "Colonia inspirada en 212 Men Heroes",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28382,7 +28382,7 @@ window.CATALOGO = [
     "id": "picxw5wyivog",
     "n": "Colonia inspirada en Invictus (azul y dorado)",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28393,7 +28393,7 @@ window.CATALOGO = [
     "id": "pic4m4dg9kbl",
     "n": "Colonia inspirada en 212 VIP Men",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28404,7 +28404,7 @@ window.CATALOGO = [
     "id": "picjiurgt41n",
     "n": "Colonia inspirada en 212 Sexy Men",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28415,7 +28415,7 @@ window.CATALOGO = [
     "id": "pickrijzaph4",
     "n": "Colonia inspirada en 212 Men NYC",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28426,7 +28426,7 @@ window.CATALOGO = [
     "id": "picm3xloxhdu",
     "n": "Colonia inspirada en CH Men",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28437,7 +28437,7 @@ window.CATALOGO = [
     "id": "picy5moteqy5",
     "n": "Colonia inspirada en 212 VIP Black",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28448,7 +28448,7 @@ window.CATALOGO = [
     "id": "pic20dyhvnlc",
     "n": "Colonia inspirada en CH (rojo)",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28459,7 +28459,7 @@ window.CATALOGO = [
     "id": "picl1qrhezta",
     "n": "Colonia inspirada en Creed (blanco)",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28470,7 +28470,7 @@ window.CATALOGO = [
     "id": "picbfldfezie",
     "n": "Colonia inspirada en Fame",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28481,7 +28481,7 @@ window.CATALOGO = [
     "id": "pic75nl9bfkq",
     "n": "Colonia inspirada en Valentino Uomo Born in Roma",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28492,7 +28492,7 @@ window.CATALOGO = [
     "id": "picg06h9obib",
     "n": "Colonia inspirada en J'adore",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28503,7 +28503,7 @@ window.CATALOGO = [
     "id": "picmm5jklzse",
     "n": "Colonia inspirada en Lacoste L.12.12 Blanc",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28514,7 +28514,7 @@ window.CATALOGO = [
     "id": "picetwo2sbmn",
     "n": "Colonia inspirada en Valentino Donna Born in Roma",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28525,7 +28525,7 @@ window.CATALOGO = [
     "id": "picggw6a3z3i",
     "n": "Colonia inspirada en Versace (dorado)",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28536,7 +28536,7 @@ window.CATALOGO = [
     "id": "picp2xcytww9",
     "n": "Colonia inspirada en Versace Eros",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28547,7 +28547,7 @@ window.CATALOGO = [
     "id": "picdu4gafoma",
     "n": "Colonia inspirada en Chance Eau Tendre",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28558,7 +28558,7 @@ window.CATALOGO = [
     "id": "picdo0af6h2m",
     "n": "Colonia inspirada en Coco Mademoiselle",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28569,7 +28569,7 @@ window.CATALOGO = [
     "id": "picdrgqczuqq",
     "n": "Colonia inspirada en Baccarat Rouge 540 (rojo)",
     "d": "Unisex.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28580,7 +28580,7 @@ window.CATALOGO = [
     "id": "picn1kqzcys4",
     "n": "Colonia inspirada en Bright Crystal",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28591,7 +28591,7 @@ window.CATALOGO = [
     "id": "pic2txgxgyk0",
     "n": "Colonia inspirada en Miss Dior",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28602,7 +28602,7 @@ window.CATALOGO = [
     "id": "picnji37ilki",
     "n": "Colonia inspirada en Omnia",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28613,7 +28613,7 @@ window.CATALOGO = [
     "id": "pic2bypnystj",
     "n": "Colonia inspirada en Amber Rouge",
     "d": "Unisex.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28624,7 +28624,7 @@ window.CATALOGO = [
     "id": "pic8rpqwbzmc",
     "n": "Colonia inspirada en Bharara King",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28635,7 +28635,7 @@ window.CATALOGO = [
     "id": "pic0y24xrdb4",
     "n": "Colonia inspirada en Scandal Pour Homme",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28646,7 +28646,7 @@ window.CATALOGO = [
     "id": "picq3doec5n8",
     "n": "Colonia inspirada en Y",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28657,7 +28657,7 @@ window.CATALOGO = [
     "id": "pic33ri0l6v7",
     "n": "Colonia inspirada en Layton",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28668,7 +28668,7 @@ window.CATALOGO = [
     "id": "picpylqslb5f",
     "n": "Colonia inspirada en Fahrenheit",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28679,7 +28679,7 @@ window.CATALOGO = [
     "id": "pici5n0hvgo5",
     "n": "Colonia inspirada en Sauvage",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28690,7 +28690,7 @@ window.CATALOGO = [
     "id": "picu6leaf86r",
     "n": "Colonia inspirada en Le Male (azul)",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28701,7 +28701,7 @@ window.CATALOGO = [
     "id": "pichy82dnohb",
     "n": "Colonia inspirada en Le Male (dorado)",
     "d": "Para hombre.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28712,7 +28712,7 @@ window.CATALOGO = [
     "id": "picx8ym31uy0",
     "n": "Colonia inspirada en Xerjoff (turquesa)",
     "d": "Unisex.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28723,7 +28723,7 @@ window.CATALOGO = [
     "id": "picfp8u7btsa",
     "n": "Colonia inspirada en Olympéa",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28734,7 +28734,7 @@ window.CATALOGO = [
     "id": "pic4y9bp9z9n",
     "n": "Colonia inspirada en Thank U, Next",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28745,7 +28745,7 @@ window.CATALOGO = [
     "id": "picufoe9lzoe",
     "n": "Colonia inspirada en Scandal (mujer)",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28756,7 +28756,7 @@ window.CATALOGO = [
     "id": "picnc6cargew",
     "n": "Colonia inspirada en Yum Yum",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28767,7 +28767,7 @@ window.CATALOGO = [
     "id": "pict8y3wj7j4",
     "n": "Colonia inspirada en Bon Bon",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -28778,7 +28778,7 @@ window.CATALOGO = [
     "id": "picvidnsyrfj",
     "n": "Colonia inspirada en Cloud",
     "d": "Para mujer.",
-    "p": 25000,
+    "p": 0,
     "t": [
      "nuevo"
     ],
@@ -40483,6 +40483,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-14T15:09:53.000Z";
+window.PRODUCTOS_ACT = "2026-12-14T15:10:22.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
