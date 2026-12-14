@@ -72,6 +72,9 @@
       var hh = Math.max(12, Math.floor(P.h * f)), ww = Math.max(12, Math.floor(P.w * f)), y = Math.round(P.h * cc[0] - hh / 2), x = Math.round(P.w * cc[1] - ww / 2);
       y = Math.max(0, Math.min(P.h - hh, y)); x = Math.max(0, Math.min(P.w - ww, x));
       L.push(huellaDe(recorte(P.rgb, P.w, P.h, x, y, ww, hh), ww, hh)); }); });
+    /* sin la franja de arriba o de abajo (hora, nombre, texto del chat) */
+    [0.92, 0.85, 0.78].forEach(function(f){ var hh = Math.max(12, Math.floor(P.h * f));
+      L.push(huellaDe(recorte(P.rgb, P.w, P.h, 0, 0, P.w, hh), P.w, hh)); L.push(huellaDe(recorte(P.rgb, P.w, P.h, 0, P.h - hh, P.w, hh), P.w, hh)); });
     return L; }
 
   /* ---------- Guardar / leer huellas en texto ---------- */
@@ -91,11 +94,11 @@
 
   /* ---------- Comparar ---------- */
   function ham(a, b){ var n = 0; for (var i = 0; i < 64; i++) if (a[i] !== b[i]) n++; return n; }
+  /* Se queda con el recorte que mejor coincide (forma, detalles y colores juntos) */
   function distancia(Q, F){ var best = 9;
-    for (var k = 0; k < Q.length; k++){ var q = Q[k], dot = 0; for (var i = 0; i < 256; i++) dot += q.t[i] * F.t[i];
-      var s = ham(q.p, F.p) / 64 * 0.4 + ham(q.d, F.d) / 64 * 0.3 + (1 - dot) / 2 * 0.3; if (s < best) best = s; }
-    var cd = 0; for (var j = 0; j < 128; j++) cd += Math.abs(Q[0].c[j] - F.c[j]);
-    return best * 0.8 + cd / 2 * 0.2; }
+    for (var k = 0; k < Q.length; k++){ var q = Q[k], dot = 0, cd = 0, i; for (i = 0; i < 256; i++) dot += q.t[i] * F.t[i]; for (i = 0; i < 128; i++) cd += Math.abs(q.c[i] - F.c[i]);
+      var s = (ham(q.p, F.p) / 64 * 0.4 + ham(q.d, F.d) / 64 * 0.3 + (1 - dot) / 2 * 0.3) * 0.8 + cd / 2 * 0.2; if (s < best) best = s; }
+    return best; }
 
   var QLT = { huellaFoto: huellaFoto, huellasConsulta: huellasConsulta, aTexto: aTexto, deTexto: deTexto, distancia: distancia, EXACTO: EXACTO, PARECIDO: PARECIDO };
   if (typeof module !== "undefined" && module.exports) { module.exports = QLT; return; }
