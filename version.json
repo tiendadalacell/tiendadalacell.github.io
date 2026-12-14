@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-11T00:32:21.000Z",
-  "notas": "Menú: 💸 Gastos ahora está a la par de 💰 Pagos.",
+  "v": "2026-12-14T13:50:00.000Z",
+  "notas": "Pedidos: nuevo botón 🔎 ¿Quién lo tiene? — suba la foto del cliente y le dice qué proveedor la tiene.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "182",
+    "admin-clientes.html": "183",
     "admin.html": "100",
     "app.html": "55",
     "aprobar.html": "22",
