@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-14T13:50:00.000Z",
+  "v": "2026-12-14T14:05:00.000Z",
   "notas": "Pedidos: nuevo botón 🔎 ¿Quién lo tiene? — suba la foto del cliente y le dice qué proveedor la tiene.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "183",
+    "admin-clientes.html": "184",
     "admin.html": "100",
     "app.html": "55",
     "aprobar.html": "22",
