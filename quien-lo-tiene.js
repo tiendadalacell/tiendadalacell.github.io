@@ -40,6 +40,21 @@
     while (r > l + 10 && desv(g, w, col(r - 1)) < TOL) r--;
     return { t: t, b: b, l: l, r: r };
   }
+  /* Zona con contenido: quita franjas casi lisas aunque tengan un poco de texto (capturas de chat o estados) */
+  function zona(g, w, h){
+    var lisa = function(idx){ var v = idx.map(function(k){ return g[k]; }).sort(function(a, b){ return a - b; }), m = v[v.length >> 1], n = 0;
+      for (var i = 0; i < v.length; i++) if (Math.abs(v[i] - m) < 18) n++; return n / v.length >= 0.82; };
+    var t = 0, b = h, l = 0, r = w, k;
+    var fila = function(y){ var a = []; for (k = l; k < r; k += 2) a.push(y * w + k); return a; };
+    var col = function(x){ var a = []; for (k = t; k < b; k += 2) a.push(k * w + x); return a; };
+    for (var vuelta = 0; vuelta < 2; vuelta++){
+      while (t < b - 16 && lisa(fila(t))) t++;
+      while (b > t + 16 && lisa(fila(b - 1))) b--;
+      while (l < r - 16 && lisa(col(l))) l++;
+      while (r > l + 16 && lisa(col(r - 1))) r--;
+    }
+    return { t: t, b: b, l: l, r: r };
+  }
   var COS = (function(){ var c = []; for (var u = 0; u < 8; u++){ c[u] = []; for (var x = 0; x < 32; x++) c[u][x] = Math.cos(Math.PI * (2 * x + 1) * u / 64); } return c; })();
   function pHash(g32){ var d = new Float32Array(64);
     for (var v = 0; v < 8; v++) for (var u = 0; u < 8; u++){ var s = 0;
@@ -72,6 +87,13 @@
       var hh = Math.max(12, Math.floor(P.h * f)), ww = Math.max(12, Math.floor(P.w * f)), y = Math.round(P.h * cc[0] - hh / 2), x = Math.round(P.w * cc[1] - ww / 2);
       y = Math.max(0, Math.min(P.h - hh, y)); x = Math.max(0, Math.min(P.w - ww, x));
       L.push(huellaDe(recorte(P.rgb, P.w, P.h, x, y, ww, hh), ww, hh)); }); });
+    /* la foto dentro de una captura de pantalla (chat, estado, galería) */
+    var Z = zona(gris(P.rgb, P.w * P.h), P.w, P.h), zw = Z.r - Z.l, zh = Z.b - Z.t;
+    if (zw >= 40 && zh >= 40 && zw * zh < P.w * P.h * 0.85){
+      var zr = recorte(P.rgb, P.w, P.h, Z.l, Z.t, zw, zh); L.push(huellaDe(zr, zw, zh));
+      [0.92, 0.84].forEach(function(f){ var hh = Math.floor(zh * f), ww = Math.floor(zw * f);
+        L.push(huellaDe(recorte(zr, zw, zh, Math.floor((zw - ww) / 2), Math.floor((zh - hh) / 2), ww, hh), ww, hh));
+        L.push(huellaDe(recorte(zr, zw, zh, 0, 0, zw, hh), zw, hh)); L.push(huellaDe(recorte(zr, zw, zh, 0, zh - hh, zw, hh), zw, hh)); }); }
     /* sin la franja de arriba o de abajo (hora, nombre, texto del chat) */
     [0.92, 0.85, 0.78].forEach(function(f){ var hh = Math.max(12, Math.floor(P.h * f));
       L.push(huellaDe(recorte(P.rgb, P.w, P.h, 0, 0, P.w, hh), P.w, hh)); L.push(huellaDe(recorte(P.rgb, P.w, P.h, 0, P.h - hh, P.w, hh), P.w, hh)); });
@@ -112,12 +134,19 @@
     var cv = document.createElement("canvas"); cv.width = w; cv.height = h; var x = cv.getContext("2d", { willReadFrequently: true });
     x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h); return { px: x.getImageData(0, 0, w, h).data, w: w, h: h }; }
   function cargarImg(src){ return new Promise(function(ok, no){ var i = new Image(); i.onload = function(){ ok(i); }; i.onerror = function(){ no(new Error("foto")); }; i.src = src; }); }
-  function productos(){ var L = []; (root.CATALOGO_TODO || root.CATALOGO || []).forEach(function(c){ (c.items || []).forEach(function(i){ if (i.img && String(i.n || "").trim()) L.push({ id: i.id, n: i.n, cat: c.cat, img: i.img }); }); }); return L; }
+  /* Productos: lo más nuevo de la tienda (se pide fresco, no la copia guardada) + lo que ya cargó la página + el borrador */
+  var FRESCO = null;
+  function traerFresco(){ return fetch("tienda-productos.js?fresco=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.text() : ""; })
+    .then(function(t){ if (!t) return; var W = {}; new Function("window", t)(W); FRESCO = W.CATALOGO_TODO || W.CATALOGO || null; }).catch(function(){}); }
+  function productos(){ var L = [], vis = {};
+    [FRESCO, root.CATALOGO_TODO || root.CATALOGO, root.BORRADOR && root.BORRADOR.C].forEach(function(C){ (C || []).forEach(function(c){ (c.items || []).forEach(function(i){
+      if (i.img && String(i.n || "").trim() && !vis[i.id]) { vis[i.id] = 1; L.push({ id: i.id, n: i.n, cat: c.cat, img: i.img }); } }); }); });
+    return L; }
   function llave(p){ return /^data:/.test(p.img) ? "id:" + p.id : String(p.img).split("?")[0]; }
   function leerExtra(){ if (EXTRA) return EXTRA; try { EXTRA = JSON.parse(localStorage.getItem("dalacell-huellas-extra") || "{}") || {}; } catch (_) { EXTRA = {}; } return EXTRA; }
   function guardarExtra(){ try { localStorage.setItem("dalacell-huellas-extra", JSON.stringify(EXTRA || {})); } catch (_) {} }
   function cargarIndice(){ if (IDX) return Promise.resolve(IDX);
-    return fetch("fotos-huellas.json?v=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : { f: {} }; }).catch(function(){ return { f: {} }; })
+    return fetch("fotos-huellas.json?fresco=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : { f: {} }; }).catch(function(){ return { f: {} }; })
       .then(function(d){ IDX = {}; var f = d && d.f || {}; Object.keys(f).forEach(function(k){ try { IDX[k] = deTexto(f[k]); } catch (_) {} }); return IDX; }); }
   function cargarLotes(){ if (LOTES) return Promise.resolve(LOTES);
     return fetch("lotes-fotos.json?_=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
@@ -163,7 +192,7 @@
       '<label>Talla o detalle <input type="text" id="qltT" placeholder="Ej.: 39, color negro (opcional)" autocomplete="off"></label>' +
       '<p class="ms" id="qltM"></p><div class="res" id="qltR"></div></div>';
     document.body.appendChild(bg);
-    var $ = function(i){ return document.getElementById(i); }, ultimo = [];
+    var $ = function(i){ return document.getElementById(i); }, ultimo = [], buscadas = 0;
     var cerrar = function(){ bg.remove(); document.removeEventListener("paste", pegar); };
     $("qltX").onclick = cerrar; bg.onclick = function(e){ if (e.target === bg) cerrar(); };
     $("qltZ").onclick = function(){ $("qltF").click(); };
@@ -178,10 +207,10 @@
     function buscar(archivo){
       var url = URL.createObjectURL(archivo); $("qltZ").classList.remove("enc");
       $("qltV").innerHTML = '<img src="' + url + '" alt="Foto del cliente"><small style="color:#a78bfa">Toque para cambiar la foto</small>'; $("qltR").innerHTML = ""; msg("Buscando…");
-      var P = productos();
-      if (!P.length) { msg("Todavía no cargan los productos de la tienda. Espere unos segundos y vuelva a intentar."); return; }
-      Promise.all([cargarIndice(), cargarLotes(), cargarImg(url)]).then(function(r){
-        var img = r[2];
+      var P = [];
+      Promise.all([cargarIndice(), cargarLotes(), cargarImg(url), FRESCO ? null : traerFresco()]).then(function(r){
+        var img = r[2]; P = productos();
+        if (!P.length) throw new Error("todavía no cargan los productos de la tienda, espere unos segundos");
         return completar(P, msg).then(function(){
           var porHuella = {}; return Promise.all(listaPVs().map(function(p){ return sha(String(p.n).toUpperCase()).then(function(h){ porHuella[h] = p.n; }); })).then(function(){
             msg("Comparando con " + P.length + " fotos de la tienda…");
@@ -190,7 +219,7 @@
               P.forEach(function(p){ var k = llave(p), F = IDX[k] || (E[k] ? (EXP[k] || (EXP[k] = deTexto(E[k]))) : null); if (!F) return;
                 var d = distancia(Q, F); if (d <= PARECIDO) R.push({ p: p, d: d, pv: proveedoresDe(p.id, porHuella) }); });
               R.sort(function(a, b){ return a.d - b.d; });
-              ok(R.slice(0, 6)); }, 30); });
+              buscadas = P.length; ok(R.slice(0, 6)); }, 30); });
           });
         });
       }).then(function(R){ ultimo = R; pintar(R); URL.revokeObjectURL(url); })
@@ -199,7 +228,7 @@
 
     function pintar(R){
       if (!R.length) { $("qltZ").classList.remove("enc"); msg("");
-        $("qltR").innerHTML = '<div class="no"><b>No está en las fotos de su tienda.</b><br>Puede ser un producto que todavía no ha subido. Pregúntele a sus proveedores o mándeme la foto para agregarlo.</div>'; return; }
+        $("qltR").innerHTML = '<div class="no"><b>No encontré esa foto en su tienda</b> (busqué en ' + buscadas.toLocaleString("es-CR") + ' fotos).<br>Puede ser un producto que no ha subido, o una foto distinta del mismo producto (otra toma, otro ángulo). Pruebe con la foto tal como la mandó el proveedor.</div>'; return; }
       var ex = R[0].d <= EXACTO, todos = {}; R.forEach(function(x){ (ex ? x.d <= EXACTO : true) && x.pv.forEach(function(n){ todos[n] = 1; }); });
       var nPv = Object.keys(todos);
       $("qltZ").classList.toggle("enc", ex);
