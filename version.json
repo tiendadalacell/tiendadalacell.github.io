@@ -1,14 +1,14 @@
 {
-  "v": "2026-12-15T13:42:37.000Z",
-  "notas": "🛵 Mensajeros: ubicación del cliente con Google Maps y Waze, “Voy en camino” y “No se pudo entregar” con motivo, aviso al cliente por WhatsApp y 💵 Cierre del día por mensajero (Pedidos → 🛵 Mensajeros).",
+  "v": "2026-12-15T14:19:35.000Z",
+  "notas": "📡 Mensajero en vivo (como Uber): mientras va en camino, usted y el cliente lo ven en el mapa (Pedidos → 📡 Ver en el mapa en vivo). Antes, pegue RASTREO.sql en Supabase una vez.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "192",
+    "admin-clientes.html": "193",
     "admin.html": "103",
     "app.html": "55",
     "aprobar.html": "22",
     "catalogo.html": "63",
-    "colaborador.html": "44",
+    "colaborador.html": "45",
     "cuenta.html": "32",
     "entrar.html": "42",
     "index.html": "59",

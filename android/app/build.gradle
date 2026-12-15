@@ -23,14 +23,14 @@ android {
             applicationId "com.dalacell.clientes"
             resValue "string", "app_name", "Tienda en línea DALACELL"
             resValue "string", "launch_url", "https://tiendadalacell.github.io/index.html"
-            resValue "string", "permitidas", "index.html,catalogo.html,pedido.html,acceder.html,cuenta.html,factura.html,aviso-legal.html"
+            resValue "string", "permitidas", "index.html,catalogo.html,pedido.html,acceder.html,cuenta.html,factura.html,aviso-legal.html,sigue.html"
         }
         proveedores {
             dimension "app"
             applicationId "com.dalacell.proveedores"
             resValue "string", "app_name", "DALACELL STORE Proveedores"
             resValue "string", "launch_url", "https://tiendadalacell.github.io/proveedor.html"
-            resValue "string", "permitidas", "proveedor.html,index.html,catalogo.html,aviso-legal.html"
+            resValue "string", "permitidas", "proveedor.html,index.html,catalogo.html,aviso-legal.html,sigue.html"
         }
         equipo {
             dimension "app"
