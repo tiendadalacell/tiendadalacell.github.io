@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-15T01:20:00.000Z",
-  "notas": "🧾 Facturación: si abre «Cliente nuevo» y se devuelve sin escribir nada, esa factura vacía se borra sola y vuelve la lista de clientes.",
+  "v": "2026-12-15T01:40:00.000Z",
+  "notas": "📁 Copias en Google Drive: ya no se quedan en naranja. Cuando toca hacer la copia, se renueva el permiso de Google con su siguiente toque en el programa (puede ver una ventanita de Google abrir y cerrar sola).",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "187",
-    "admin.html": "100",
+    "admin-clientes.html": "188",
+    "admin.html": "101",
     "app.html": "55",
     "aprobar.html": "22",
     "catalogo.html": "62",
@@ -12,7 +12,7 @@
     "cuenta.html": "32",
     "entrar.html": "42",
     "index.html": "59",
-    "panel.html": "77",
+    "panel.html": "78",
     "pedido.html": "37",
     "equipo.html": "23",
     "factura.html": "20",
