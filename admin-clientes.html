@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"186"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"187"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1274,7 +1274,7 @@ function renderEditor(){
 
   $("ePvT").onclick=()=>{const o=document.body.classList.toggle("ocpv");try{localStorage.setItem("dalacell-ocpv",o?"1":"")}catch(_){}$("ePvT").textContent=o?"👁 Mostrar todo":"🙈 Ocultar al cliente"};
   $("eListo").onclick=()=>{toast("✅ Factura guardada");$("eBack").click()};
-  $("eBack").onclick=()=>{cur=null;fQ="";fVer=false;$("layout").classList.remove("editing");renderList();renderEditor();window.scrollTo(0,0)};
+  $("eBack").onclick=()=>{if(cur&&!String(cur.n||"").trim()&&!(cur.compras||[]).length&&!(cur.abonos||[]).length){const v=cur;DB.clientes=DB.clientes.filter(x=>x!==v);saveDraft()}cur=null;fQ="";fVer=false;$("layout").classList.remove("editing");renderList();renderEditor();window.scrollTo(0,0)};
   $("fWa").onclick=async()=>{let tel=String(c.tel||"").replace(/\D/g,"");if(tel.length===8)tel="506"+tel;
     if(!c.code){c.code=newCode();await saveDraft()}
     const w=window.open("about:blank","_blank");
@@ -2863,7 +2863,7 @@ function programarGuardado(){if(!(window.GHPUB&&GHPUB.tok())||!autoOn()||!DB)ret
 async function guardarNube(manual){
   if(!(window.GHPUB&&GHPUB.tok()))return;
   {const vac=c=>!String(c.n||"").trim();const antes=DB.clientes.length;DB.clientes=DB.clientes.filter(c=>!(vac(c)&&!(c.compras||[]).length&&!(c.abonos||[]).length));
-    let ren=0;DB.clientes.forEach(c=>{if(vac(c)){c.n="SIN NOMBRE "+(c.creado||today());ren++}});if(cur&&!DB.clientes.includes(cur))cur=null;
+    let ren=0;DB.clientes.forEach(c=>{if(vac(c)){c.n="SIN NOMBRE "+(c.creado||today());ren++}});if(cur&&!DB.clientes.includes(cur)){cur=null;try{$("layout").classList.remove("editing")}catch(_){}}
     if(antes!==DB.clientes.length||ren){await saveDraft0();try{renderList();renderEditor()}catch(_){}if(ren)toast(`Había ${ren} factura${ren===1?"":"s"} sin nombre: quedó como "SIN NOMBRE". Búsquela y póngale nombre.`)}}
   if(DB.clientes.some(c=>!c.n.trim())){setStatus("⚠ Hay un cliente sin nombre: no se guardó");if(manual)toast("Ponle nombre a todos los clientes antes de guardar");return}
   clearTimeout(gTimer);if(gCorriendo){gOtraVez=true;return}
