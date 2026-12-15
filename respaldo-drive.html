@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
+<title>Copias en Google Drive · DALACELL STORE</title><meta name="robots" content="noindex"><link rel="icon" href="favicon-v2-48.png">
+<style>
+body{margin:0;background:#0b0710;color:#EDE7FF;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:22px 16px 90px}h1{font-size:1.6rem;margin:.2em 0}.sub{color:#B9A9E6;margin:0 0 18px}
+ol{padding-left:0;list-style:none;counter-reset:p;margin:0}ol>li{counter-increment:p;background:#16101f;border:1px solid #2e2245;border-radius:16px;padding:14px 16px 14px 58px;margin:0 0 12px;position:relative}
+ol>li:before{content:counter(p);position:absolute;left:14px;top:13px;width:32px;height:32px;border-radius:50%;background:#7C3AED;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+b{color:#fff}a{color:#C4A1FF}.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:11px 16px;font:800 15px system-ui;background:#7C3AED;color:#fff;cursor:pointer;text-decoration:none;margin:6px 6px 0 0}.btn.g{background:#22c55e;color:#06210f}.btn.o{background:#2a2040;color:#EDE7FF}
+textarea{width:100%;box-sizing:border-box;height:150px;margin-top:8px;background:#0f0a17;color:#d9ccff;border:1px solid #3a2c58;border-radius:10px;font:12px/1.4 ui-monospace,Consolas,monospace;padding:10px}
+input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #3a2c58;background:#0f0a17;color:#fff;font-size:15px;margin-top:8px}
+.ok{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}.ok.si{display:block;background:#0f3a22;color:#bff5d3}.ok.no{display:block;background:#3a1010;color:#ffd0d0}
+small{color:#A898D6}
+</style></head><body><div class="w">
+<h1>📁 Copias en Google Drive</h1>
+<p class="sub">Se arregla una sola vez (unos 5 minutos). Después las copias se hacen <b>solas cada 30 minutos</b>, sin ventanas de Google, aunque la computadora esté apagada.</p>
+<ol>
+<li><b>Abra Google Apps Script</b> con la cuenta <b>brianyzaack@gmail.com</b>. Se abre un proyecto nuevo.<br><a class="btn" href="https://script.new" target="_blank" rel="noopener">Abrir script.new ↗</a></li>
+<li><b>Copie este código</b>. En el proyecto nuevo, borre todo lo que aparece y pegue el código.<br><button class="btn" id="cp" type="button">📋 Copiar código</button><textarea id="code" readonly>// © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados.
+// Copias automáticas de DALACELL STORE en Google Drive (carpeta &quot;DALACELL Respaldos&quot;).
+// Corre en la cuenta de Google del dueño: no pide permisos cada hora y sigue aunque la computadora esté apagada.
+
+var CARPETA = &quot;DALACELL Respaldos&quot;;
+var GUARDAR = 150; // cuántas copias se guardan (las más viejas se mandan a la papelera)
+var SITIO = &quot;https://tiendadalacell.github.io/&quot;;
+var ARCHIVOS = [&quot;clientes.js&quot;, &quot;tienda-productos.js&quot;, &quot;tienda-config.js&quot;, &quot;tienda-borrador.js&quot;, &quot;seguridad.js&quot;, &quot;supabase-config.js&quot;, &quot;version.json&quot;];
+
+// 1) Ejecute esta función UNA vez: deja programada la copia cada 30 minutos y hace la primera.
+function instalar() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger(&quot;copiaAutomatica&quot;).timeBased().everyMinutes(30).create();
+  copiaAutomatica();
+}
+
+// Copia cada 30 minutos de lo que está en línea (clientes, productos, configuración), aunque el programa esté cerrado.
+function copiaAutomatica() {
+  var d = { tipo: &quot;respaldo-auto-dalacell&quot;, v: 1, fecha: new Date().toISOString(), aparato: &quot;Google (automático)&quot;, local: {}, archivos: {} };
+  ARCHIVOS.forEach(function (a) {
+    try {
+      var r = UrlFetchApp.fetch(SITIO + a + &quot;?v=&quot; + Date.now(), { muteHttpExceptions: true });
+      if (r.getResponseCode() === 200) d.archivos[a] = r.getContentText();
+    } catch (e) {}
+  });
+  guardar(JSON.stringify(d), &quot;nube&quot;);
+}
+
+// El programa manda aquí su copia completa (incluye ventas, gastos y proveedores que solo están en la computadora).
+function doPost(e) {
+  try {
+    var t = e.postData.contents, d = JSON.parse(t);
+    if (!d || d.tipo !== &quot;respaldo-auto-dalacell&quot;) throw new Error(&quot;no es una copia de DALACELL&quot;);
+    guardar(t, &quot;programa&quot;);
+    return salida({ ok: true });
+  } catch (err) { return salida({ ok: false, error: String(err) }); }
+}
+function doGet() { return salida({ ok: true, dalacell: true }); }
+
+function carpeta() { var it = DriveApp.getFoldersByName(CARPETA); return it.hasNext() ? it.next() : DriveApp.createFolder(CARPETA); }
+function guardar(texto, origen) {
+  var c = carpeta(), f = Utilities.formatDate(new Date(), &quot;America/Costa_Rica&quot;, &quot;yyyy-MM-dd-HHmm&quot;);
+  c.createFile(&quot;respaldo-auto-dalacell-&quot; + f + &quot;-&quot; + origen + &quot;.json&quot;, texto, &quot;application/json&quot;);
+  var L = [], it = c.getFiles();
+  while (it.hasNext()) { var x = it.next(); if (x.getName().indexOf(&quot;respaldo-auto&quot;) === 0) L.push(x); }
+  L.sort(function (a, b) { return b.getDateCreated() - a.getDateCreated(); });
+  L.slice(GUARDAR).forEach(function (x) { x.setTrashed(true); });
+}
+function salida(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+</textarea></li>
+<li>Arriba, cambie el nombre <i>Proyecto sin título</i> por <b>DALACELL Respaldos</b> y toque el disquete 💾 <b>Guardar</b>.</li>
+<li>Arriba, en la lista de funciones, escoja <b>instalar</b> y toque <b>▶ Ejecutar</b>.<br>Google pide permiso: <b>Revisar permisos</b> → escoja su cuenta → si sale <i>“Google no verificó esta app”</i>, toque <b>Configuración avanzada</b> → <b>Ir a DALACELL Respaldos (no seguro)</b> → <b>Permitir</b>. <small>(Sale así porque la app es suya y no está publicada. Es segura.)</small></li>
+<li>Arriba a la derecha toque <b>Implementar</b> → <b>Nueva implementación</b> → en el engranaje ⚙ escoja <b>Aplicación web</b>.<br><b>Ejecutar como:</b> Yo · <b>Quién tiene acceso:</b> Cualquier persona → <b>Implementar</b>.</li>
+<li>Copie la <b>URL de la aplicación web</b> (termina en <b>/exec</b>), péguela aquí y toque <b>Guardar y probar</b>.<input id="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"><button class="btn g" id="gd" type="button">✅ Guardar y probar</button><div class="ok" id="res"></div><small>El enlace se guarda solo en esta computadora; no se publica.</small></li>
+</ol>
+<p><small>Si usa el programa en otra computadora o celular, abra esta misma página ahí y pegue el mismo enlace (paso 6).</small></p>
+<p><a class="btn o" href="panel.html">← Volver al programa</a></p>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+try{var u0=localStorage.getItem("dalacell-drive-script");if(u0)$("url").value=u0}catch(_){}
+$("cp").onclick=function(){var t=$("code");t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand("copy")}).then(function(){$("cp").textContent="✅ Copiado"})};
+$("gd").onclick=async function(){var u=$("url").value.trim(),r=$("res");r.className="ok";
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){r.className="ok no";r.textContent="Ese enlace no es el correcto. Tiene que empezar con https://script.google.com/macros/s/ y terminar en /exec";return}
+  $("gd").disabled=true;$("gd").textContent="Probando…";
+  try{var x=await fetch(u+"?prueba="+Date.now());var j=await x.json();if(!j.dalacell)throw new Error("respuesta rara");
+    localStorage.setItem("dalacell-drive-script",u);localStorage.removeItem("dalacell-drive-ult");
+    r.className="ok si";r.innerHTML="✅ <b>Listo.</b> Las copias en Google Drive quedan activadas. Vuelva al programa: el 📁 se pone verde con la primera copia.";}
+  catch(e){r.className="ok no";r.textContent="No respondió. Revise que en el paso 5 haya escogido «Quién tiene acceso: Cualquier persona» y que copió la URL de la aplicación web. ("+(e.message||e)+")"}
+  $("gd").disabled=false;$("gd").textContent="✅ Guardar y probar"};
+</script></body></html>
