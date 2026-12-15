@@ -20181,6 +20181,17 @@ window.CATALOGO = [
   "cat": "Electrónica",
   "items": [
    {
+    "id": "pinmxo3bdeq00",
+    "n": "Pantalla AITV VisionX 65\" 4K Smart TV 2026",
+    "d": "Pantalla LED de 65\" 4K Ultra HD con Android TV 15 y Dolby Audio. Modelo 2026.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/86004aea5107cc51.jpg"
+   },
+   {
     "id": "pwmmxo1js4r06",
     "n": "Pantalla Durabrand 65\" 4K Google TV",
     "d": "Smart TV LED 4K UHD de 65\" con Google TV: Netflix, YouTube, Google Cast y Asistente de Google. Dolby Audio, HDMI y modo de juego automático. 2 años de garantía.",
@@ -40703,6 +40714,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-15T01:46:57.000Z";
+window.PRODUCTOS_ACT = "2026-12-15T02:36:24.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
