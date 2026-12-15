@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"194"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"195"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3205,10 +3205,15 @@ async function pdVentana(o){const p=o.p||null;
   let d=$("menQ");if(!d){d=document.createElement("div");d.id="menQ";document.body.appendChild(d)}
   const mm=coLista().filter(c=>c.men),mo=coLista().filter(c=>!c.men),op=c=>`<option value="${esc(c.id)}"${o.men===c.id?" selected":""}>${esc(c.n)}</option>`;
   const fps=["SINPE","Efectivo","Transferencia","Tarjeta","Ya pagado"];
+  const cliM=new Map();(DB.clientes||[]).forEach(c=>{const t=tels8(c.tel)[0];const k=c.n+(t?" · "+t.slice(0,4)+"-"+t.slice(4):"");if(!cliM.has(k))cliM.set(k,c)});
+  const cliBus=v=>{if(cliM.has(v))return cliM.get(v);const q=pdNrm(String(v||"").split(" · ")[0]);if(!q)return null;const L=(DB.clientes||[]).filter(c=>pdNrm(c.n)===q);return L.length===1?L[0]:null};
+  let cliSel=(o.tel&&cuentasDe("",o.tel)[0])||cliBus(o.cli)||null;
+  if(cliSel){o.cli=cliSel.n;if(!o.tel)o.tel=cliSel.tel||""}
   d.style.cssText="position:fixed;inset:0;z-index:9500;background:#0009;display:grid;place-items:center;padding:12px";
   d.innerHTML=`<div style="width:min(520px,100%);max-height:94vh;overflow:auto;background:var(--card,#fff);color:inherit;border-radius:18px;padding:16px;box-shadow:0 20px 60px -20px #000c">
-    <h2 style="margin:0 0 4px">🛵 ${p?"Confirmar y enviar al mensajero":"Enviar al mensajero"}</h2><p class="muted" style="margin:0 0 10px">Cliente: <b>${esc(o.cli||"Cliente")}</b>${p?" · Pedido "+esc(p.num):""}</p>
+    <h2 style="margin:0 0 4px">🛵 ${p?"Confirmar y enviar al mensajero":"Enviar al mensajero"}</h2><p class="muted" style="margin:0 0 10px">${p?"Pedido "+esc(p.num):"Pedido nuevo"}</p>
     ${o.foto?`<img src="${o.foto}" alt="Foto del pedido" title="Toque para ver más grande" onclick="this.style.maxHeight=this.style.maxHeight==='80vh'?'260px':'80vh'" style="width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#fff;cursor:zoom-in">`:""}
+    <label style="display:block;margin-top:10px;font-weight:800">Cliente<input id="mqC" list="mqCL" value="${esc(o.cli||"")}" placeholder="Escriba el nombre y tóquelo en la lista" autocomplete="off" style="width:100%;min-height:42px;margin-top:4px"></label><datalist id="mqCL">${[...cliM.keys()].map(k=>`<option value="${esc(k)}">`).join("")}</datalist><small id="mqCI" class="muted" style="display:block;margin-top:4px">${cliSel?"✅ Cliente de la lista: se trajeron su nombre y teléfono.":"Si el cliente ya está en la lista, escríbalo y tóquelo: se llena solo el teléfono."}</small>
     <label style="display:block;margin-top:10px;font-weight:800">Mensajero<select id="mqM" style="width:100%;min-height:44px;margin-top:4px">${mm.length?`<optgroup label="🛵 Mensajeros">${mm.map(op).join("")}</optgroup>`:""}${mo.length?`<optgroup label="👥 Colaboradores">${mo.map(op).join("")}</optgroup>`:""}${coLista().length?"":'<option value="">No hay mensajeros: agréguelos en Accesos</option>'}</select></label><small class="muted" style="display:block;margin-top:4px">Puede escoger cualquier mensajero o colaborador. Para agregar otro mensajero: Accesos → 🛵 Mensajeros.</small>
     <label style="display:block;margin-top:10px;font-weight:800">Mensaje (lo puede editar)<textarea id="mqD" style="width:100%;min-height:120px;margin-top:4px">${esc(o.msg||"")}</textarea></label>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px"><label style="font-weight:800">Teléfono del cliente<input id="mqT" inputmode="tel" value="${esc(o.tel||"")}" placeholder="8888 8888" style="width:100%;min-height:42px"></label><label style="font-weight:800">Forma de pago<select id="mqF" style="width:100%;min-height:42px">${fps.map(f=>`<option${f===o.fp?" selected":""}>${f}</option>`).join("")}</select></label></div>
@@ -3217,6 +3222,7 @@ async function pdVentana(o){const p=o.p||null;
     <p id="mqE" style="color:#c2410c;font-weight:700" hidden></p>
     <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap"><button type="button" class="btn ghost" id="mqX">Cancelar</button><button type="button" class="btn main" id="mqOk">📤 Enviar al mensajero</button></div></div>`;
   const volver=()=>{d.remove();if(o.alChat)location.href="chat-clientes.html"};
+  $("mqC").oninput=()=>{const c=cliBus($("mqC").value);cliSel=c;if(c){$("mqC").value=c.n;const t=tels8(c.tel)[0];$("mqT").value=t?t.slice(0,4)+" "+t.slice(4):(c.tel||"");$("mqCI").textContent="✅ Cliente de la lista: se trajeron su nombre y teléfono."}else $("mqCI").textContent="Si el cliente ya está en la lista, escríbalo y tóquelo: se llena solo el teléfono."};
   $("mqX").onclick=volver;
   $("mqOk").onclick=async()=>{const er=m=>{$("mqE").textContent=m;$("mqE").hidden=!m};er("");
     const c=coLista().find(x=>x.id===$("mqM").value);if(!c)return er("Escoja el mensajero.");if(!coTok())return er("Primero conecte GitHub con 💾 Guardar (la llave de la tienda).");
@@ -3224,8 +3230,10 @@ async function pdVentana(o){const p=o.p||null;
     const b=$("mqOk");b.disabled=true;b.textContent="Enviando…";
     const tel2=$("mqT").value.trim(),fpP=$("mqF").value,monto=Math.max(0,Math.round(+$("mqMo").value||0)),dir=$("mqDi").value.trim(),ubiR=$("mqU").value.trim(),ubi=ubiNorm(ubiR);if(ubiR&&!ubi){b.disabled=false;b.textContent="📤 Enviar al mensajero";return er("La ubicación tiene que ser un enlace de mapa o coordenadas.")}
     const dd=txt+"\n💳 Pago: "+fpP+(tel2?"\n📱 Tel.: "+tel2:"");
-    let q=p;if(q)Object.assign(q,{tel:tel2,d:dd,foto:o.foto||q.foto||"",monto,dir,ubi,men:c.id,fpP,conf:new Date().toISOString()});
-    else{q={id:"pd"+Date.now().toString(36),num:pdNumNuevo(),f:isoD(new Date()),n:o.cli||"Cliente",tel:tel2,code:"",d:dd,foto:o.foto||"",est:"pendiente",monto,dir,ubi,men:c.id,fpP,items:o.items||[],env:o.env||0,conf:new Date().toISOString()};DB.pedidos=[q,...(DB.pedidos||[])]}
+    const cliN=$("mqC").value.trim()||o.cli||"Cliente";
+    let q=p;if(q)Object.assign(q,{n:cliN,tel:tel2,d:dd,foto:o.foto||q.foto||"",monto,dir,ubi,men:c.id,fpP,conf:new Date().toISOString()});
+    else{q={id:"pd"+Date.now().toString(36),num:pdNumNuevo(),f:isoD(new Date()),n:cliN,tel:tel2,code:"",d:dd,foto:o.foto||"",est:"pendiente",monto,dir,ubi,men:c.id,fpP,items:o.items||[],env:o.env||0,conf:new Date().toISOString()};DB.pedidos=[q,...(DB.pedidos||[])]}
+    if(cliSel){q.cta=cliSel.id;if(cliSel.code&&!q.code)q.code=cliSel.code}
     saveDraft();const ok=await pdEnviarLista(q,c);if(ok)pdLog(p?"📤 Envió (confirmado) al mensajero":"📤 Envió al mensajero",q,"a "+c.n+" · cobrar "+money(q.monto)+" · "+fpP);
     if(ok&&o.coRef)q.coRef=o.coRef;if(ok&&o.alEnviar)try{await o.alEnviar(q,c)}catch(_){}
     if(!ok){b.disabled=false;b.textContent="📤 Enviar al mensajero";return er("No se pudo enviar. Revise el internet e intente otra vez.")}

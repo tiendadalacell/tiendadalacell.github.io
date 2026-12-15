@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-15T14:50:00.000Z",
-  "notas": "🛵 Entregas de los mensajeros: ahora salen arriba los 🆕 Pedidos sin mensajero (de la tienda y de colaboradores como Rosi) con el botón 🛵 Asignar. En los pedidos de colaboradores también hay 🛵 Enviar al mensajero.",
+  "v": "2026-12-15T14:55:00.000Z",
+  "notas": "🛵 Enviar al mensajero: si el cliente ya está en la lista, escríbalo en Cliente y tóquelo; se llenan solos su nombre y teléfono.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "194",
+    "admin-clientes.html": "195",
     "admin.html": "103",
     "app.html": "55",
     "aprobar.html": "22",
