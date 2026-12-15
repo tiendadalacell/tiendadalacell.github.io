@@ -7,7 +7,11 @@
   function luegoHasta(){try{return +sessionStorage.getItem(K)||0}catch(_){return 0}}
   function ver(){return fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
   function nueva(j){var w=j.paginas&&P?j.paginas[P]:null;if(w&&String(w)!==V)return String(w);if(V0===null){V0=j.v||"";return null}if(j.v&&j.v!==V0)return String(w||j.v);return null}
-  function ir(w){var u=new URL(location.href);u.searchParams.set("v",w||Date.now().toString(36));location.replace(u.pathname+u.search+u.hash)}
+  /* Recarga de verdad: si la dirección queda igual (por ejemplo con #Tenis) se usa reload, y si en 4 s no recargó, se fuerza. */
+  function ir(w){try{sessionStorage.setItem("dlx-act-int",String(w||""))}catch(_){}
+    var u=new URL(location.href);u.searchParams.set("v",w||Date.now().toString(36));var nu=u.pathname+u.search+u.hash;
+    setTimeout(function(){location.reload()},4000);
+    if(nu===location.pathname+location.search+location.hash)location.reload();else location.replace(nu)}
   function mostrar(w,notas){if(abierto||document.getElementById("dlxAct"))return;abierto=true;
     var d=document.createElement("div");d.id="dlxAct";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","dlxActT");
     d.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(11,7,16,.55);display:flex;align-items:center;justify-content:center;padding:16px;font:500 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
@@ -23,7 +27,9 @@
     d.querySelector("#dlxActA").onclick=function(){this.disabled=true;this.textContent="Actualizando…";ir(w)};
     d.querySelector("#dlxActL").onclick=function(){try{sessionStorage.setItem(K,String(Date.now()+20*60000))}catch(_){}d.remove();abierto=false};
     setTimeout(function(){try{d.querySelector("#dlxActA").focus()}catch(_){}},50)}
-  function revisar(){if(Date.now()<luegoHasta())return;ver().then(function(j){if(!j)return;var w=nueva(j);if(w)mostrar(w,j.notas)})}
+  /* Si ya se actualizó a ese número y la página sigue igual, no se vuelve a preguntar en esta visita (así no se queda pegado). */
+  function yaIntento(w){try{return sessionStorage.getItem("dlx-act-int")===String(w)}catch(_){return false}}
+  function revisar(){if(Date.now()<luegoHasta())return;ver().then(function(j){if(!j)return;var w=nueva(j);if(w&&!yaIntento(w))mostrar(w,j.notas)})}
   function listo(fn){if(document.body)fn();else document.addEventListener("DOMContentLoaded",fn)}
   listo(function(){revisar();setInterval(function(){if(!document.hidden)revisar()},120000)});
   document.addEventListener("visibilitychange",function(){if(!document.hidden)revisar()});
