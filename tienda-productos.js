@@ -20181,6 +20181,17 @@ window.CATALOGO = [
   "cat": "Electrónica",
   "items": [
    {
+    "id": "pjymxo5m8hf07",
+    "n": "Tablet infantil Nodizz Npad702 de 7\"",
+    "d": "Android 15, pantalla de 7\", cámaras de 2 MP, Wi-Fi, Bluetooth y batería de 3200 mAh. Con funda de silicón con agarradera y soporte. Colores azul, rosado y morado.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c6d5c4144bc7d832.jpg"
+   },
+   {
     "id": "pinmxo3bdeq00",
     "n": "Pantalla AITV VisionX 65\" 4K Smart TV 2026",
     "d": "Pantalla LED de 65\" 4K Ultra HD con Android TV 15 y Dolby Audio. Modelo 2026.",
@@ -23697,6 +23708,50 @@ window.CATALOGO = [
   "cat": "Hogar",
   "items": [
    {
+    "id": "pjymxo5m8hf02",
+    "n": "Alfombra decorativa diseño panda",
+    "d": "Alfombra suave de microfibra con base antideslizante, para cuarto, sala o estudio.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1d8afe0c79c950e0.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf03",
+    "n": "Alfombra decorativa diseño gatito",
+    "d": "Alfombra suave de microfibra con base antideslizante, para cuarto, sala o estudio. Mide 60 × 90 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4031027b736c6b7e.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf04",
+    "n": "Alfombra decorativa diseño koala",
+    "d": "Alfombra suave de microfibra con base antideslizante, para cuarto, sala o estudio.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c9429ea93fea8bab.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf05",
+    "n": "Alfombra decorativa diseño perrito",
+    "d": "Alfombra suave de microfibra con base antideslizante, para cuarto, sala o estudio.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3a688b06fb3c54ce.jpg"
+   },
+   {
     "id": "pwmmxo1js4r0j",
     "n": "Cafetera Black+Decker 12 tazas CM0915BK-LA",
     "d": "Cafetera negra de 12 tazas con tecnología Vortex para más sabor, café más caliente, pausa para servir y plato que mantiene caliente. 2 años de garantía.",
@@ -26483,6 +26538,270 @@ window.CATALOGO = [
   "cat": "Bebés y juguetes",
   "items": [
    {
+    "id": "pjymxo5m8hf08",
+    "n": "Set de arte de 145 piezas en maletín",
+    "d": "Lápices de color, marcadores, acuarelas, crayones, pinceles y más, en maletín de aluminio. Varios diseños.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/046701deaf57ccfd.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf09",
+    "n": "Patines con luz LED, casco, protecciones y bolso",
+    "d": "Patines de 4 ruedas ajustables con luces, casco, rodilleras, coderas y bolso. Tallas S (31-34), M (35-38) y L (39-42). Colores morado, rosado y azul.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7b9e43bc44693bd9.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0a",
+    "n": "Tocador de princesa infantil con banquito",
+    "d": "Incluye banquito, secador de juguete, varita con luz, espejo de mano, peine, aretes, pulseras y más. Mide 73 cm de alto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c0350022f73e6593.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0b",
+    "n": "Bacinica infantil rana",
+    "d": "Bacinica para enseñar al bebé a ir al baño. Fácil de limpiar, trae cepillo. Varios colores.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5831e579982f7a23.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0c",
+    "n": "Cocina de juguete rosada con horno y accesorios",
+    "d": "Cocina infantil con horno, hervidor, utensilios y comida de juguete. Mide 87 cm de alto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e33caf0651680419.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0d",
+    "n": "Carpa castillo para niños",
+    "d": "Casita de tela plegable, fácil de armar. Mide 105 × 135 cm. Colores rosado y azul.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f1b1a77b877ea63f.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0e",
+    "n": "Bloques para armar Bob Esponja",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/736d950dcb2f7fdc.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0f",
+    "n": "Bloques para armar Patricio",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0193f2ef3c1b1b26.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0g",
+    "n": "Bloques para armar Don Cangrejo",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c881e8b8cad076ef.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0h",
+    "n": "Bloques para armar Bugs Bunny",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d984ac11cd0a9b40.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0i",
+    "n": "Bloques para armar Lola Bunny",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/175e222a594df3a3.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0j",
+    "n": "Bloques para armar Silvestre",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fedbae2bb6f48e0c.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0k",
+    "n": "Bloques para armar Sam Bigotes",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d9b519c9c7916153.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0l",
+    "n": "Bloques para armar Hello Kitty moño rojo",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b2d4921aa4448f7f.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0m",
+    "n": "Bloques para armar Hello Kitty rosada",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b6e4b3d96c09039b.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0n",
+    "n": "Bloques para armar Mario Bros",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3b01c21c9cc999b0.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0o",
+    "n": "Bloques para armar Bart Simpson",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/095ef75fe2896340.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0p",
+    "n": "Bloques para armar Jessie",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e46ea29990882eaa.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0q",
+    "n": "Bloques para armar Buzz Lightyear",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8f5641c61709cfc6.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0r",
+    "n": "Bloques para armar Rex",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d5ea968a80bffdc6.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0s",
+    "n": "Bloques para armar Cell",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e45ede1a9a7c68c9.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0t",
+    "n": "Bloques para armar Majin Buu",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/59cbc480b135b1da.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0u",
+    "n": "Bloques para armar Krilin",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/eeb18c4fc5302d58.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf0v",
+    "n": "Bloques para armar Odie",
+    "d": "Figura de mini bloques para armar, más de 1400 piezas. Para 14 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/876a7d07ad271720.jpg"
+   },
+   {
     "id": "pmx6ydjsvrfi",
     "n": "Coche",
     "d": "",
@@ -27467,6 +27786,28 @@ window.CATALOGO = [
  {
   "cat": "Belleza",
   "items": [
+   {
+    "id": "pjymxo5m8hf00",
+    "n": "Depiladora IPL de luz pulsada",
+    "d": "Depiladora para usar en casa. Incluye lentes protectores, rasuradora y cargador. Mide 12.5 × 8.3 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c4c1e2f4864e1602.jpg"
+   },
+   {
+    "id": "pjymxo5m8hf01",
+    "n": "Espejo de maquillaje plegable con luz LED y gaveta",
+    "d": "Espejo de tres hojas con luz táctil y gaveta para guardar el maquillaje. Color rosado.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4e0f4053e8275cf5.jpg"
+   },
    {
     "id": "pmx6ydjsw42o",
     "n": "Perfume Hombre 2",
@@ -39168,6 +39509,17 @@ window.CATALOGO = [
   "cat": "Bolsos",
   "items": [
    {
+    "id": "pjymxo5m8hf06",
+    "n": "Bolso tote de tela Snoopy y Hello Kitty",
+    "d": "Bolso de tela con asas largas. Diseños de Snoopy, Peanuts y Hello Kitty.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c70be261e8947833.jpg"
+   },
+   {
     "id": "pjv1a274f3d1270c1",
     "n": "Bolso 1",
     "d": "",
@@ -40714,6 +41066,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-15T02:36:24.000Z";
+window.PRODUCTOS_ACT = "2026-12-15T03:40:50.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
