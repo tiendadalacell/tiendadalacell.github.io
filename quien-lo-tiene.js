@@ -251,4 +251,12 @@
     }
   }
   root.DLX_QUIEN_LO_TIENE = abrir;
+  /* Sin tener que abrirlo: con internet, cada 30 min (y al abrir el programa) baja solo lo más nuevo
+     (productos, huellas de las fotos y proveedores) y queda guardado para usarlo sin internet */
+  function precargar(){ if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    var t = Date.now(), ok = function(r){ if (!r.ok) throw 0; return r; };
+    Promise.all([fetch("tienda-productos.js?fresco=" + t, { cache: "no-store" }).then(ok), fetch("fotos-huellas.json?fresco=" + t, { cache: "no-store" }).then(ok), fetch("lotes-fotos.json?fresco=" + t, { cache: "no-store" }).then(ok)])
+      .then(function(){ IDX = null; LOTES = null; traerFresco(); }).catch(function(){}); }
+  setTimeout(precargar, 20000); setInterval(precargar, 30 * 60000);
+  try { root.addEventListener("online", function(){ setTimeout(precargar, 5000); }); } catch (_) {}
 })(typeof window !== "undefined" ? window : this);

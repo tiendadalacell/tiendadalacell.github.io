@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-15T02:25:00.000Z",
-  "notas": "🏪 Proveedores nuevos: EXTREME TECH y TIENDAMIA.",
+  "v": "2026-12-15T02:45:00.000Z",
+  "notas": "🔎 ¿Quién lo tiene?: ya no hay que abrirlo con internet antes; el programa baja solo los productos nuevos cada 30 minutos para buscar sin internet.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "190",
+    "admin-clientes.html": "191",
     "admin.html": "103",
     "app.html": "55",
     "aprobar.html": "22",
