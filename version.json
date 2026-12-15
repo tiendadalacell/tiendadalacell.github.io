@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-15T14:55:00.000Z",
-  "notas": "🛵 Enviar al mensajero: si el cliente ya está en la lista, escríbalo en Cliente y tóquelo; se llenan solos su nombre y teléfono.",
+  "v": "2026-12-15T15:00:00.000Z",
+  "notas": "🔍 Búsqueda por foto: toque la foto de un producto encontrado y se ve en grande.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "195",
+    "admin-clientes.html": "196",
     "admin.html": "103",
     "app.html": "55",
     "aprobar.html": "22",

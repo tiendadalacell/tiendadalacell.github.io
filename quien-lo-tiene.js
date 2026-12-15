@@ -176,7 +176,8 @@
     "#qltBg label{display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:700;font-size:14px}#qltBg input[type=text]{flex:1;min-height:44px;border-radius:12px;border:1px solid #ffffff33;background:#0b0612;color:#fff;padding:0 12px;font:inherit}" +
     "#qltBg .ms{min-height:20px;margin:10px 0 0;font-weight:700;color:#c4b5fd}#qltBg .res{display:grid;gap:10px;margin-top:10px}" +
     "#qltBg .it{display:flex;gap:12px;padding:10px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1a}#qltBg .it.ex{border-color:#22c55e88;background:#22c55e12}" +
-    "#qltBg .it img{width:96px;height:96px;border-radius:12px;object-fit:cover;background:#fff;flex:none}#qltBg .it .tx{flex:1;min-width:0}" +
+    "#qltBg .it img{width:96px;height:96px;border-radius:12px;object-fit:cover;background:#fff;flex:none;cursor:zoom-in}" +
+    "#qltZoom{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;background:#000e;cursor:zoom-out}#qltZoom img{max-width:100%;max-height:80vh;border-radius:14px;background:#fff;object-fit:contain}#qltZoom b{color:#fff;font:700 1.1rem system-ui;text-align:center}#qltZoom small{color:#c4b5fd}#qltBg .it .tx{flex:1;min-width:0}" +
     "#qltBg .tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px;margin-bottom:4px}#qltBg .tag.ok{background:#16a34a}#qltBg .tag.pa{background:#b45309}" +
     "#qltBg .pv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}#qltBg .pv b{font-size:15px}#qltBg .pv button{min-height:40px;border:0;border-radius:11px;background:#16a34a;color:#fff;font:800 14px system-ui;padding:0 12px;cursor:pointer}" +
     "#qltBg .no{padding:14px;border-radius:14px;background:#7f1d1d33;border:1px solid #f8717166;color:#fecaca}";
@@ -242,6 +243,10 @@
               return '<div class="pv"><b>🤝 ' + esc(n) + '</b><small style="color:#c4b5fd">' + esc(p.tel || p.web || "") + '</small><button type="button" data-i="' + i + '" data-pv="' + esc(n) + '">📲 Pedir' + (talla ? " (" + esc(talla) + ")" : "") + "</button></div>"; }).join("")
             : '<div class="pv"><small style="color:#fde68a">⚠️ Sin proveedor ligado. Lígüelo en Productos → Proveedor de cada producto.</small></div>') +
           "</div></div>"; }).join("");
+      $("qltR").querySelectorAll(".it > img").forEach(function(im, i){ im.title = "Toque para verla grande"; im.onclick = function(){
+        var x = R[i], z = document.getElementById("qltZoom"); if (z) z.remove(); z = document.createElement("div"); z.id = "qltZoom";
+        z.innerHTML = '<img src="' + esc(x.p.img) + '" alt="' + esc(x.p.n) + '"><b>' + esc(x.p.n) + '</b><small>Toque en cualquier parte para cerrar</small>';
+        z.onclick = function(){ z.remove(); }; document.body.appendChild(z); }; });
       $("qltR").querySelectorAll("[data-pv]").forEach(function(b){ b.onclick = function(){
         var x = R[+b.dataset.i], n = b.dataset.pv, p = pvs.find(function(z){ return String(z.n).toUpperCase() === String(n).toUpperCase(); }) || {};
         var t = $("qltT").value.trim(), texto = "Hola, ¿tiene este producto disponible?" + (t ? "\nTalla / detalle: " + t : "") + "\n" + x.p.n;
