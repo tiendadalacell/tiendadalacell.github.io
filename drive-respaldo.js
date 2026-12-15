@@ -58,7 +58,11 @@
   async function limpiar(id){try{var L=await api("https://www.googleapis.com/drive/v3/files?q="+encodeURIComponent("'"+id+"' in parents and trashed=false and name contains 'respaldo-auto'")+"&orderBy=createdTime desc&pageSize=1000&fields=files(id)");
       var viejos=(L.files||[]).slice(GUARDAR);for(var i=0;i<viejos.length;i++)await api("https://www.googleapis.com/drive/v3/files/"+viejos[i].id,{method:"DELETE"})}catch(_){}}
 
-  var corriendo=false;
+  var corriendo=false,porToque=false;
+  /* El permiso de Google dura 1 hora y el navegador solo deja renovarlo con un toque del dueño.
+     Por eso, si toca copiar y no hay permiso, se renueva en silencio con el siguiente toque en cualquier parte del programa. */
+  document.addEventListener("click",function(e){if(!porToque||corriendo||!ls("dalacell-drive-ok")||!listoGIS())return;
+    if(e.target&&e.target.closest&&e.target.closest("#driveChip"))return;if(!cliente)prepararCliente();porToque=false;copia(false,true)},true);
   async function copia(aviso,desdeToque){if(corriendo||!CFG.clientId||!ls("dalacell-drive-ok"))return;corriendo=true;
     try{await pedirToken(false,desdeToque);var id=await carpeta(),cuerpo=await armar();
       var f=new Date().toLocaleString("sv-SE",{timeZone:"America/Costa_Rica"}).slice(0,16).replace(" ","-").replace(":","");
@@ -67,7 +71,7 @@
       await api("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body:body});
       lset("dalacell-drive-ult",String(Date.now()));pinta();limpiar(id);if(aviso)alert("📁 Listo: copia guardada en Google Drive, carpeta \""+CARPETA+"\".\nDesde ahora se hace sola cada 30 minutos mientras el programa esté abierto.")}
     catch(e){var m=e&&e.message||String(e);
-      if(m==="toque")chip("📁 Toque aquí para seguir con las copias en Google Drive","no");
+      if(m==="toque"){porToque=true;chip("📁 La copia se hace sola en su próximo toque en el programa (o toque aquí)","no")}
       else{chip("📁 Drive: toque para reconectar","no");tok=null;
         if(aviso)alert(bloqueada(e)?"El navegador no dejó abrir la ventana de Google.\n\n1. Arriba a la derecha de la barra de dirección toque el ícono de ventana bloqueada y escoja «Permitir siempre ventanas emergentes de tiendadalacell.github.io».\n2. Vuelva a tocar 📁.":"No se pudo copiar en Google Drive: "+m)}}
     finally{corriendo=false}}
