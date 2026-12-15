@@ -87,6 +87,7 @@ h2 small{font:500 .75rem var(--body);color:var(--muted);text-transform:uppercase
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:520px){.two{grid-template-columns:1fr}}
 label{font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px}
+.ubiw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.ubib{border:1.5px dashed var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:9px 12px;font:600 .9rem inherit;cursor:pointer}.ubib small{opacity:.7;font-weight:500}#ubiS{font-size:.88rem;font-weight:600}#ubiS button{border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;opacity:.8}
 .field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
 .totals{display:flex;flex-direction:column;gap:4px;font-variant-numeric:tabular-nums}
 .totals div{display:flex;justify-content:space-between;color:var(--muted)}
@@ -298,7 +299,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
       <div class="field"><label for="tel">Tu teléfono (WhatsApp)</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 8888 8888"></div>
     </div>
     <div class="field"><label for="pay">Forma de pago</label><select id="pay"><option value="">— Escoja —</option><option>SINPE</option><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option></select></div>
-    <div class="field" id="addrBox" hidden><label for="addr">Dirección de entrega</label><input id="addr" placeholder="Calle, número, colonia, ciudad"></div>
+    <div class="field" id="addrBox" hidden><label for="addr">Dirección de entrega</label><input id="addr" placeholder="Calle, número, colonia, ciudad"><div class="ubiw"><button type="button" class="ubib" id="ubiB">📍 Enviar mi ubicación <small>(opcional, ayuda al mensajero)</small></button><span id="ubiS" hidden></span></div></div>
     <div class="field"><label for="rec">¿Quién se lo recomendó? <small style="font-weight:500;opacity:.75">(opcional)</small></label><input id="rec" maxlength="40" autocomplete="off" placeholder="Escriba el nombre, ej. David"></div>
     <div class="field"><label for="notes">Comentarios</label><textarea id="notes" rows="2" placeholder="Color, modelo de tu celular, horario para recibir…"></textarea></div>
     <div class="totals">
@@ -402,6 +403,16 @@ function lines(){
 function open(){lines();$("scrim").hidden=$("drawer").hidden=false;$("close").focus()}
 function close(){$("scrim").hidden=$("drawer").hidden=true}
 function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2400)}
+/* 📍 Ubicación para la entrega: solo si el cliente toca el botón y da permiso. Se manda una vez, con el pedido. */
+window.__UBI="";
+function ubiPintar(){const s=$("ubiS"),b=$("ubiB");if(!s||!b)return;if(window.__UBI){s.hidden=false;s.innerHTML='✅ Ubicación agregada · <a target="_blank" rel="noopener" href="https://maps.google.com/?q='+window.__UBI+'">ver</a> · <button type="button" id="ubiX">quitar</button>';b.hidden=true}else{s.hidden=true;s.innerHTML="";b.hidden=false}}
+document.addEventListener("click",e=>{if(e.target.closest("#ubiX")){window.__UBI="";ubiPintar();return}
+  const b=e.target.closest("#ubiB");if(!b)return;
+  if(!navigator.geolocation){toast("Este celular no permite mandar la ubicación. Escriba la dirección.");return}
+  const t=b.innerHTML;b.disabled=true;b.textContent="📍 Buscando su ubicación…";
+  navigator.geolocation.getCurrentPosition(p=>{window.__UBI=p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6);b.disabled=false;b.innerHTML=t;ubiPintar();toast("📍 Ubicación agregada al pedido")},
+    er=>{b.disabled=false;b.innerHTML=t;toast(er&&er.code===1?"No dio permiso para la ubicación. Puede escribir la dirección.":"No se pudo saber la ubicación. Revise que el GPS esté encendido.")},
+    {enableHighAccuracy:true,timeout:20000,maximumAge:60000})});
 function ticket(){
   const T=totals(), v=id=>$(id).value.trim();
   let s=`Hola, quiero hacer un pedido en ${TIENDA.nombre}:\n\n`;
@@ -411,6 +422,7 @@ function ticket(){
   if(v("tel")) s+=`\nWhatsApp: ${v("tel")}`;
   s+=`\nEntrega: ${mode}`;
   if(mode==="Envío a domicilio"&&v("addr")) s+=`\nDirección: ${v("addr")}`;
+  if(mode==="Envío a domicilio"&&window.__UBI) s+=`\nUbicación: https://maps.google.com/?q=${window.__UBI}`;
   if(v("pay")) s+=`\nPago: ${v("pay")}`;
   if(v("rec")) s+=`\nRecomendado por: ${v("rec")}`;
   if(v("notes")) s+=`\nComentarios: ${v("notes")}`;
@@ -450,9 +462,9 @@ $("wa").addEventListener("click",e=>{const w=$("wa");if(!w.dataset.chat)return;e
   if(mode==="Envío a domicilio"&&!$("addr").value.trim()){toast("Escriba la dirección de entrega");$("addr").focus();return}
   w.style.pointerEvents="none";w.textContent="Enviando…";
   const ref=(__editRef||("r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)));
-  window.__pedActual={ref,f:new Date().toISOString(),nom,tel:$("tel").value.trim(),fp:$("pay").value,ent:mode,dir:mode==="Envío a domicilio"?$("addr").value.trim():"",nota:$("notes").value.trim(),
+  window.__pedActual={ref,f:new Date().toISOString(),nom,tel:$("tel").value.trim(),fp:$("pay").value,ent:mode,dir:mode==="Envío a domicilio"?$("addr").value.trim():"",ubi:mode==="Envío a domicilio"&&window.__UBI||"",nota:$("notes").value.trim(),
     items:Object.entries(cart).filter(([id])=>byId[id]).map(([id,q])=>({id,n:byId[id].n,q,p:byId[id].p,img:byId[id].img||""})),env:mode==="Recoger en tienda"?0:totals().ship,tot:totals().total,mod:!!__editRef};
-  DLX_CANAL.enviarChat((__editRef?"✏️ PEDIDO MODIFICADO (reemplaza el anterior)\n":"")+$("ticket").textContent+"\n[[DLX:"+JSON.stringify({t:"carrito",ref,rep:__editRef||undefined,items:Object.entries(cart).filter(([id])=>byId[id]).map(([id,q])=>({id,n:byId[id].n,q,p:byId[id].p})),env:mode==="Recoger en tienda"?0:totals().ship,ent:mode,tot:totals().total,tel:$("tel").value.trim(),fp:$("pay").value,dir:mode==="Envío a domicilio"?$("addr").value.trim():"",rec:$("rec").value.trim()||undefined})+"]]",nom).then(()=>{w.dataset.ya="1";w.textContent="✅ Enviado";const ped=__pedActual;__pedActual=null;misGuardar(ped);
+  DLX_CANAL.enviarChat((__editRef?"✏️ PEDIDO MODIFICADO (reemplaza el anterior)\n":"")+$("ticket").textContent+"\n[[DLX:"+JSON.stringify({t:"carrito",ref,rep:__editRef||undefined,items:Object.entries(cart).filter(([id])=>byId[id]).map(([id,q])=>({id,n:byId[id].n,q,p:byId[id].p})),env:mode==="Recoger en tienda"?0:totals().ship,ent:mode,tot:totals().total,tel:$("tel").value.trim(),fp:$("pay").value,dir:mode==="Envío a domicilio"?$("addr").value.trim():"",ubi:mode==="Envío a domicilio"&&window.__UBI||undefined,rec:$("rec").value.trim()||undefined})+"]]",nom).then(()=>{w.dataset.ya="1";w.textContent="✅ Enviado";const ped=__pedActual;__pedActual=null;misGuardar(ped);window.__UBI="";try{ubiPintar()}catch(_){}
     cart={};save();render();bar();lines();$("ticketBox").hidden=true;close();confirmar(ped)})
     .catch(()=>{w.textContent="💬 Enviar al chat de la tienda";toast("No se pudo enviar. Revise el internet")}).finally(()=>{w.style.pointerEvents=""})});
 /* 📦 Mis pedidos: el cliente ve lo que mandó, lo puede modificar o eliminar (le llega a la tienda) */
@@ -480,7 +492,7 @@ function misVer(){const l=misLeer();
   $("misC").onclick=()=>d.remove();
   d.onclick=e=>{if(e.target===d){d.remove();return}const m=e.target.closest("[data-mmod]"),x=e.target.closest("[data-mdel]");
     if(m){const p=misLeer().find(y=>y.ref===m.dataset.mmod);if(!p)return;cart={};p.items.forEach(i=>{if(byId[i.id])cart[i.id]=i.q});save();render();bar();
-      $("who").value=p.nom||"";$("tel").value=p.tel||"";$("pay").value=p.fp||"";$("notes").value=p.nota||"";if(p.dir)$("addr").value=p.dir;
+      $("who").value=p.nom||"";$("tel").value=p.tel||"";$("pay").value=p.fp||"";$("notes").value=p.nota||"";if(p.dir)$("addr").value=p.dir;window.__UBI=p.ubi||"";try{ubiPintar()}catch(_){}
       mode=p.ent||"Recoger en tienda";document.querySelectorAll("#mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));$("addrBox").hidden=mode!=="Envío a domicilio";
       __editRef=p.ref;d.remove();lines();open();toast("✏️ Cambie lo que necesite y toque Generar pedido para actualizarlo");return}
     if(x){if(!x.dataset.ok){x.dataset.ok=1;x.textContent="¿Seguro? Toque otra vez";return}const p=misLeer().find(y=>y.ref===x.dataset.mdel);if(!p)return;x.disabled=true;x.textContent="Eliminando…";
