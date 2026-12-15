@@ -20181,6 +20181,72 @@ window.CATALOGO = [
   "cat": "Electrónica",
   "items": [
    {
+    "id": "pwmmxo1js4r06",
+    "n": "Pantalla Durabrand 65\" 4K Google TV",
+    "d": "Smart TV LED 4K UHD de 65\" con Google TV: Netflix, YouTube, Google Cast y Asistente de Google. Dolby Audio, HDMI y modo de juego automático. 2 años de garantía.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2e5cd1b6ef0f11d2.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r05",
+    "n": "Pantalla Xiaomi TV A Pro 55\" Google TV",
+    "d": "Smart TV Xiaomi A Pro de 55\" con Google TV: Netflix, YouTube y Prime Video. HDR10+, MEMC, Game Boost 120 Hz, Google Cast, Apple AirPlay y control por voz «Hey Google».",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d9bcd0621112d44c.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r04",
+    "n": "Pantalla RCA Roku TV 40\" QLED Full HD",
+    "d": "Smart TV QLED Full HD de 40\" (102 cm) con Roku: Netflix, Disney+, Apple TV, HBO Max, ViX y más. Dolby Audio, HDMI. Compatible con Apple AirPlay, Apple Home y Google Home.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/db95b40c8d935920.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r03",
+    "n": "Pantalla Samsung Crystal UHD 55\" U8000H",
+    "d": "Smart TV Samsung Crystal UHD 4K de 55\" (138 cm), modelo U8000H.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9522662a8cc7d1ad.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r02",
+    "n": "Pantalla RCA Roku TV 32\" QLED HD",
+    "d": "Smart TV QLED HD de 32\" (81 cm) con Roku: todas las apps de TV (Netflix, Disney+, Apple TV, HBO Max, ViX). Compatible con Apple AirPlay, Apple Home y Google Home.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2ece662049a9ff77.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r01",
+    "n": "Pantalla Hotline Roku TV 32\" QLED",
+    "d": "Smart TV QLED de 32\" con Roku: Netflix, Disney+, Apple TV, HBO Max, ViX y más. Funciona con Apple AirPlay, Apple Home y Google Home. Control remoto fácil y app móvil gratis.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/74dfe19643efb5b4.jpg"
+   },
+   {
     "id": "pmxjce8ymt4q",
     "n": "Milton Pantalla 50d Xaomi Extremetech",
     "d": "",
@@ -23619,6 +23685,160 @@ window.CATALOGO = [
  {
   "cat": "Hogar",
   "items": [
+   {
+    "id": "pwmmxo1js4r0j",
+    "n": "Cafetera Black+Decker 12 tazas CM0915BK-LA",
+    "d": "Cafetera negra de 12 tazas con tecnología Vortex para más sabor, café más caliente, pausa para servir y plato que mantiene caliente. 2 años de garantía.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/168882654cd6a747.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r0i",
+    "n": "Arrocera Hamilton Beach 20 tazas con vaporera",
+    "d": "Arrocera 2 en 1 de 20 tazas: cocina arroz y al vapor al mismo tiempo, con tapa de vidrio. Ideal para toda la familia.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a5da4843f8e77ec1.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r0h",
+    "n": "Hervidor eléctrico Black+Decker 1.7 L acero inoxidable",
+    "d": "Hervidor inalámbrico de acero inoxidable de 1.7 litros, 1500 W, base giratoria de 360°, filtro removible y apagado automático. 2 años de garantía.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8470d5acab577960.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r0g",
+    "n": "Hervidor eléctrico Black+Decker 1.7 L blanco",
+    "d": "Hervidor inalámbrico de 1.7 litros, 1500 W: hierve agua en minutos para té, chocolate, avena y más. Boquilla antigoteo y apagado automático. 2 años de garantía.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/bea0556c8f580259.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r0f",
+    "n": "Arrocera multiusos Black+Decker 20 tazas",
+    "d": "Arrocera de 20 tazas (1.8 L) con tapa de vidrio, color negro.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6900ed294d02c992.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r0e",
+    "n": "Arrocera Oster 3 en 1 de 10 tazas",
+    "d": "Sofríe, luego cocina arroz y al vapor al mismo tiempo. Capacidad de 10 tazas (1.8 L), recubrimiento antiadherente Oster DiamondForce.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fa9a33e09037faf0.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r0d",
+    "n": "Olla de presión eléctrica Frigidaire 5 L",
+    "d": "Olla a presión eléctrica de 5 litros para toda la familia: silenciosa, con 9 dispositivos de seguridad, temporizador de perilla y función mantener caliente.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/40fbd6960ad8b6da.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r0c",
+    "n": "Olla de presión eléctrica Black+Decker 5.7 L",
+    "d": "Cocción rápida con 7 funciones de presión y 4 sin presión (arroz, frijoles, carne, sopa, vapor, dorar, cocción lenta). 9 funciones de seguridad, olla antiadherente, panel digital. 2 años de garantía.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7bcf729ce9045f3f.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r0b",
+    "n": "Multiolla Oster Turbo 5.7 L",
+    "d": "Olla eléctrica multifunción de 5.7 litros que cocina más rápido, con panel digital y recubrimiento antiadherente Oster DiamondForce, fácil de limpiar.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/99f8d3eff44615af.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r0a",
+    "n": "Microondas Oster 0.9 pies³ (25 L) OGBM2502",
+    "d": "Horno de microondas negro de 25 litros con manija. 11 niveles de potencia, función de descongelar, 6 menús automáticos y fácil de limpiar. 1 año de garantía.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8ce36ede0c53d5cf.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r09",
+    "n": "Microondas Mainstays 30 L Inverter",
+    "d": "Horno de microondas de 30 litros con función Inverter, 1000 W, 5 niveles de potencia, descongelado por peso y tiempo, plato giratorio de vidrio y luz interior. 1 año de garantía.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7b2671364a34d581.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r08",
+    "n": "Microondas Hamilton Beach 0.7 pies³ acero inoxidable",
+    "d": "Horno de microondas digital de 0.7 pies cúbicos, acabado inox. 6 programas de cocina automática, 10 niveles de potencia y descongelado por peso o rápido.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1513f23b841ca109.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r07",
+    "n": "Microondas Hamilton Beach 1.1 pies³ acero inoxidable",
+    "d": "Horno de microondas digital de 1.1 pies cúbicos, acabado en acero inoxidable. 6 programas de cocina automática, descongelado por tiempo o peso y bloqueo para niños.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f78067f6e64e7590.jpg"
+   },
+   {
+    "id": "pwmmxo1js4r00",
+    "n": "Cafetera térmica Black+Decker 12 tazas CM2046S-LA",
+    "d": "Jarra térmica de acero inoxidable de 4 capas sellada al vacío: mantiene el café caliente por horas. Tecnología Vortex, reloj digital, preparación programable y modo robusto. 2 años de garantía.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f4d423ad99af381a.jpg"
+   },
    {
     "id": "pmx6ydjswggz",
     "n": "Cocina/ Ester",
@@ -40483,6 +40703,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-14T15:10:22.000Z";
+window.PRODUCTOS_ACT = "2026-12-15T01:46:57.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
