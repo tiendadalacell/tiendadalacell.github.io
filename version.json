@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-14T15:15:00.000Z",
-  "notas": "🔎 ¿Quién lo tiene?: siempre busca en los productos más nuevos y reconoce capturas de pantalla del chat y de estados.",
+  "v": "2026-12-15T01:20:00.000Z",
+  "notas": "🧾 Facturación: si abre «Cliente nuevo» y se devuelve sin escribir nada, esa factura vacía se borra sola y vuelve la lista de clientes.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "186",
+    "admin-clientes.html": "187",
     "admin.html": "100",
     "app.html": "55",
     "aprobar.html": "22",
