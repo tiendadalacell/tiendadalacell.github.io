@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-15T14:19:35.000Z",
-  "notas": "📡 Mensajero en vivo (como Uber): mientras va en camino, usted y el cliente lo ven en el mapa (Pedidos → 📡 Ver en el mapa en vivo). Antes, pegue RASTREO.sql en Supabase una vez.",
+  "v": "2026-12-15T14:50:00.000Z",
+  "notas": "🛵 Entregas de los mensajeros: ahora salen arriba los 🆕 Pedidos sin mensajero (de la tienda y de colaboradores como Rosi) con el botón 🛵 Asignar. En los pedidos de colaboradores también hay 🛵 Enviar al mensajero.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "193",
+    "admin-clientes.html": "194",
     "admin.html": "103",
     "app.html": "55",
     "aprobar.html": "22",
