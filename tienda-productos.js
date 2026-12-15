@@ -23733,6 +23733,17 @@ window.CATALOGO = [
   "cat": "Hogar",
   "items": [
    {
+    "id": "pjzmxosrp4400",
+    "n": "Lonchera eléctrica",
+    "d": "Calienta la comida en el trabajo o la casa. Con divisiones, cuchara y asas para llevar. Colores rojo, celeste, verde y anaranjado.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f615824ee3df6882.jpg"
+   },
+   {
     "id": "pjymxo5m8hf02",
     "n": "Alfombra decorativa diseño panda",
     "d": "Alfombra suave de microfibra con base antideslizante, para cuarto, sala o estudio.",
@@ -41146,6 +41157,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-15T03:48:39.000Z";
+window.PRODUCTOS_ACT = "2026-12-15T14:28:56.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
