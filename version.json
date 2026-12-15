@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-15T01:40:00.000Z",
-  "notas": "📁 Copias en Google Drive: ya no se quedan en naranja. Cuando toca hacer la copia, se renueva el permiso de Google con su siguiente toque en el programa (puede ver una ventanita de Google abrir y cerrar sola).",
+  "v": "2026-12-15T02:00:00.000Z",
+  "notas": "📁 Copias en Google Drive: nueva forma, sin ventanas de Google. Se activa una sola vez en tiendadalacell.github.io/respaldo-drive.html y quedan solas cada 30 minutos.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "188",
-    "admin.html": "101",
+    "admin-clientes.html": "189",
+    "admin.html": "102",
     "app.html": "55",
     "aprobar.html": "22",
     "catalogo.html": "62",
@@ -12,7 +12,7 @@
     "cuenta.html": "32",
     "entrar.html": "42",
     "index.html": "59",
-    "panel.html": "78",
+    "panel.html": "79",
     "pedido.html": "37",
     "equipo.html": "23",
     "factura.html": "20",
