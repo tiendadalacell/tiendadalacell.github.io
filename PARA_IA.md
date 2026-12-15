@@ -175,3 +175,11 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - Huellas de las fotos: `fotos-huellas.json` (`{f:{"fotos/x.jpg":"phash|dhash|mini16|color"}}`), hechas con la MISMA función de `quien-lo-tiene.js` en Node (`module.exports`) + `jpeg-js`. **Al subir fotos nuevas, regenerar `fotos-huellas.json`**; si no, el programa las calcula solo en el aparato y las guarda en `localStorage["dalacell-huellas-extra"]`.
 - Busca en `tienda-productos.js?fresco=` (el `sw.js` no aplica el límite de 3 s a `?fresco`) + `CATALOGO_TODO` + `BORRADOR.C`. Para capturas de pantalla usa `zona()` (quita franjas casi lisas).
 - Umbrales: ≤0.17 "Es este", ≤0.25 "Parecido". Prueba con 150 fotos simuladas de WhatsApp: 147 en primer lugar (recortes centrados y sin franja de arriba/abajo).
+
+## 🛵 Entregas con mensajero (dic 2026)
+- Pedido: `p.ubi` = "lat,lng" o enlace de mapa (`ubiNorm`/`ubiLinks` en admin-clientes.html). Viene de la tienda (botón 📍 de catalogo.html, tag `ubi`) o lo pega el dueño. Va al mensajero en el item `entrega.ubi`.
+- Estados del mensajero en su item: `asignado` → `aceptado` → `camino` (`fc`) → `entregado` / `noent` (`fn`, `mot`). Reenviar un `noent` lo vuelve `asignado`. `pdSyncEnt` copia a `p.ment`.
+- Cierre del día: `pdCieDatos`, tarifa por envío en `c.tar` (DB.colabs), cierres en `DB.cierres`.
+- 📡 En vivo (como Uber): al tocar "Voy en camino" (con permiso del mensajero) se crean `it.trk` (id público) y `it.trkk` (clave). Ubicación en Supabase `rastreo` (RASTREO.sql, también al final de PEGAR_EN_SUPABASE.sql) con `rpc/rastreo_poner` (clave) y `rpc/rastreo_ver` (id). Mapa público: `sigue.html#<trk>` (Leaflet + OpenStreetMap). Se apaga con `est:"fin"` al entregar / no entregar.
+- App web: `watchPosition` + wakeLock, cada 12 s, solo con la pantalla abierta. APK: `DalacellApp.rastreoIniciar(id,k,url,key,extra)` → servicio `Rastreo.java` (primer plano, notificación fija, cada 10 s, se apaga a las 4 h). La APK también da permiso de ubicación a la WebView (botón 📍 de la tienda).
+- Al subir cambios de páginas: subir el número en `version.json` **y** en `window.__PV` de la página (si no, el aviso de actualización se repite).

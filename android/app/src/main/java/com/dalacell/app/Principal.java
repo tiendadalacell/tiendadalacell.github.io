@@ -1,5 +1,6 @@
 package com.dalacell.app;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.DownloadManager;
@@ -9,6 +10,7 @@ import android.content.IntentFilter;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -22,6 +24,7 @@ import android.util.Base64;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.CookieManager;
+import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
 import android.webkit.URLUtil;
 import android.webkit.ValueCallback;
@@ -51,6 +54,48 @@ public class Principal extends Activity {
     private WebView web;
     private final List<WebView> ventanas = new ArrayList<>();
     private ValueCallback<Uri[]> esperaArchivo;
+
+    /* 📍 Ubicación: para el botón "Enviar mi ubicación" de la tienda y para la entrega en vivo del mensajero. */
+    private static final int PERM_UBI = 52;
+    private GeolocationPermissions.Callback geoCb;
+    private String geoOrigen;
+    private Intent pendRastreo;
+    private boolean ubiNegada = false;
+
+    private boolean tieneUbi() {
+        if (Build.VERSION.SDK_INT < 23) return true;
+        return checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+            || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void pedirUbi(boolean conAviso) {
+        if (Build.VERSION.SDK_INT < 23) return;
+        List<String> l = new ArrayList<>();
+        l.add(Manifest.permission.ACCESS_FINE_LOCATION);
+        l.add(Manifest.permission.ACCESS_COARSE_LOCATION);
+        if (conAviso && Build.VERSION.SDK_INT >= 33) l.add(Manifest.permission.POST_NOTIFICATIONS);
+        requestPermissions(l.toArray(new String[0]), PERM_UBI);
+    }
+
+    private void iniciarServicio(Intent i) {
+        try {
+            if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
+        } catch (Exception e) { aviso("No se pudo compartir la ubicación"); }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int req, String[] p, int[] r) {
+        super.onRequestPermissionsResult(req, p, r);
+        if (req != PERM_UBI) return;
+        boolean ok = tieneUbi();
+        if (!ok) ubiNegada = true;
+        if (geoCb != null) { geoCb.invoke(geoOrigen, ok, false); geoCb = null; }
+        if (pendRastreo != null) {
+            if (ok) iniciarServicio(pendRastreo);
+            else aviso("Sin permiso de ubicación: el cliente no lo va a ver en el mapa");
+            pendRastreo = null;
+        }
+    }
 
     /** Código que se mete en cada página: descargas de archivos e impresión. */
     private static final String JS =
@@ -284,6 +329,17 @@ public class Principal extends Activity {
         }
 
         @Override
+        public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
+            Uri u = Uri.parse(origin);
+            if (!SITIO.equalsIgnoreCase(u.getHost())) { cb.invoke(origin, false, false); return; }
+            if (tieneUbi()) { cb.invoke(origin, true, false); return; }
+            if (geoCb != null) geoCb.invoke(geoOrigen, false, false);
+            geoCb = cb;
+            geoOrigen = origin;
+            pedirUbi(false);
+        }
+
+        @Override
         public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
             if (esperaArchivo != null) esperaArchivo.onReceiveValue(null);
             esperaArchivo = cb;
@@ -386,6 +442,30 @@ public class Principal extends Activity {
 
         @JavascriptInterface
         public void aviso(String t) { runOnUiThread(() -> Principal.this.aviso(t)); }
+
+        /** 🛵 Entrega en vivo: empieza a mandar la ubicación (también con la pantalla apagada). */
+        @JavascriptInterface
+        public void rastreoIniciar(String id, String k, String url, String key, String extra) {
+            final Intent i = new Intent(Principal.this, Rastreo.class).setAction(Rastreo.INICIAR)
+                .putExtra("id", id).putExtra("k", k).putExtra("url", url).putExtra("key", key).putExtra("extra", extra);
+            runOnUiThread(() -> {
+                if (!esNuestro(Uri.parse(String.valueOf(w.getUrl())))) return;
+                if (tieneUbi()) { iniciarServicio(i); return; }
+                if (ubiNegada || pendRastreo != null) return;
+                pendRastreo = i;
+                pedirUbi(true);
+            });
+        }
+
+        /** Se apaga al entregar o al marcar que no se pudo entregar. */
+        @JavascriptInterface
+        public void rastreoDetener(String id) {
+            final Intent i = new Intent(Principal.this, Rastreo.class).setAction(Rastreo.DETENER).putExtra("id", id);
+            runOnUiThread(() -> {
+                if (!tieneUbi()) return;
+                try { startService(i); } catch (Exception ignored) { }
+            });
+        }
 
         @JavascriptInterface
         public void imprimir() {
