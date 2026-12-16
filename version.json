@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-16T15:12:00.000Z",
-  "notas": "📱 Barra de abajo tipo app en la tienda (Atrás, Inicio, Catálogo, Carrito y Chat) y pedidos más ordenados en la administración.",
+  "v": "2026-12-16T16:06:00.000Z",
+  "notas": "🔎 Buscador general (cliente, teléfono o pedido), menú corto con «Más», y Facturación en tarjetas con semáforo de saldos en el celular.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "198",
+    "admin-clientes.html": "199",
     "admin.html": "103",
     "app.html": "55",
     "aprobar.html": "22",
@@ -12,7 +12,7 @@
     "cuenta.html": "32",
     "entrar.html": "42",
     "index.html": "61",
-    "panel.html": "81",
+    "panel.html": "82",
     "pedido.html": "37",
     "equipo.html": "23",
     "factura.html": "20",
