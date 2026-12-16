@@ -552,7 +552,7 @@ div:has(> input:not(.nlock)) .nbtn{display:none}
 </style>
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><meta name="theme-color" content="#7C3AED"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL STORE"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
-<link rel="stylesheet" href="tema-interno.css?v=2"><link rel="stylesheet" href="tema-admin.css?v=7"><script src="admin-mejoras.js?v=5" defer></script><script src="supabase-config.js"></script>
+<link rel="stylesheet" href="tema-interno.css?v=2"><link rel="stylesheet" href="tema-admin.css?v=8"><script src="admin-mejoras.js?v=6" defer></script><script src="supabase-config.js"></script>
 <script src="prov-wa.js?v=2"></script><script src="quien-lo-tiene.js?v=6" defer></script>
 <style>/* Menú de arriba: botones con ícono, ordenados y que quepan todos (sin barra para deslizar) */
 nav.atabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px;max-width:none!important;width:100%;overflow:visible!important;padding:6px!important;border-radius:16px!important;background:var(--chip)}
@@ -1995,8 +1995,8 @@ window.__prHoyDatos=function(){if(!DB||!DB.prest||!prOk())return null;
   let cob=0,nab=0,sin=0,efe=0;all.forEach(x=>(x.p.ab||[]).forEach(a=>{if(a.f!==hoy||/según Excel|Pagos anteriores/i.test(a.d||""))return;cob+=+a.m||0;nab++;if(/sinpe/i.test(a.fp||""))sin+=+a.m||0;else if(/efect/i.test(a.fp||""))efe+=+a.m||0}));
   const nue=all.filter(x=>(x.p.creado||x.p.ini)===hoy&&(+x.p.pr||0)>0),toca=all.filter(x=>x.saldo>0&&x.dias===0),man=all.filter(x=>x.saldo>0&&x.dias===1),atr=all.filter(x=>x.saldo>0&&x.dias!=null&&x.dias<0);
   return{cob,nab,sin,efe,pres:S(nue,x=>+x.p.pr||0),nNue:nue.length,toca:toca.length,tocaM:S(toca,x=>x.montoProx),man:man.length,atr:atr.length,atrM:S(atr,x=>x.atrasado||x.montoProx)}};
-window.__prAlAbrir=function(){window.__prAlAb=true;prAlertas();const w=$("prAlertWrap");if(w&&!w.hidden)w.scrollIntoView({block:"start",behavior:"smooth"})};
-window.__prIr=function(v){if(v==="avisar"){window.__prAlAbrir();return}if(v==="abonar"){const b=document.querySelector('#prVista [data-v="abonar"]');if(b)b.click();return}
+window.__prAlAbrir=function(k){k=k||"todos";if(window.__prAlAb===k){window.__prAlAb=false;prAlertas();try{window.__dlxResumen()}catch(_){}return}window.__prAlAb=k;alSel=null;prAlertas();try{window.__dlxResumen()}catch(_){}const w=$("prAlertWrap");if(w&&!w.hidden)w.scrollIntoView({block:"start",behavior:"smooth"})};
+window.__prIr=function(v){if(/^avisar/.test(v)){window.__prAlAbrir(v.split("-")[1]);return}if(v==="abonar"){const b=document.querySelector('#prVista [data-v="abonar"]');if(b)b.click();return}
   const L=document.querySelector('#prVista [data-v="lista"]');if(L&&L.getAttribute("aria-pressed")!=="true")L.click();
   setTimeout(()=>{const b=document.querySelector('#prVer [data-v="'+v+'"]');if(b)b.click();const t=$("prRes");if(t)t.scrollIntoView({block:"center",behavior:"smooth"})},120)};
 let prVis=[];
@@ -2184,25 +2184,25 @@ let alSel=null;
 function prAlertas(){
   const w=$("prAlertWrap");if(!w)return;
   const tab=$("tabCob");
-  const cls=(DB&&DB.prest?prClientes():[]).map(c=>{const ps=prestDe(c).map(prInfo).filter(x=>x.saldo>0);const ven=ps.filter(x=>x.dias!=null&&x.dias<0),hoy=ps.filter(x=>x.dias===0);
+  let cls=(DB&&DB.prest?prClientes():[]).map(c=>{const ps=prestDe(c).map(prInfo).filter(x=>x.saldo>0);const ven=ps.filter(x=>x.dias!=null&&x.dias<0),hoy=ps.filter(x=>x.dias===0);
     return{c,ps,ven,hoy,atr:ps.reduce((a,x)=>a+x.atrasado,0),hoyM:hoy.reduce((a,x)=>a+x.montoProx,0)}}).filter(o=>o.ven.length||o.hoy.length).sort((a,b)=>b.atr-a.atr);
   if(tab){tab.innerHTML='<i>📒</i><span class="tl">Cobros</span>'+(cls.length?`<span class="bdg" title="Clientes con pagos vencidos o que vencen hoy">${cls.length}</span>`:"")}
-  const ver=cls.length;w.hidden=!ver||!window.__prAlAb;if(!ver||!window.__prAlAb)return;let alMin=false;
+  if(window.__prAlAb==="hoy")cls=cls.filter(o=>o.hoy.length).map(o=>Object.assign({},o,{ps:o.hoy,ven:[],atr:0}));else if(window.__prAlAb==="ven")cls=cls.filter(o=>o.ven.length).map(o=>Object.assign({},o,{ps:o.ven,hoy:[],hoyM:0})).sort((a,b)=>b.atr-a.atr);const ver=cls.length;w.hidden=!ver||!window.__prAlAb;if(!ver||!window.__prAlAb)return;let alMin=false;
   if(!alSel)alSel=new Set(cls.map(o=>o.c.id));
   const env=k=>(DB.prestEnv||{})["c:"+k];
   const tot=cls.reduce((a,o)=>a+o.atr,0),totH=cls.reduce((a,o)=>a+o.hoyM,0);
   const alTg=`<button type="button" class="btn ghost small altg" id="prAlTg">✕ Cerrar</button>`;
-  if(alMin){$("prAlert").innerHTML=`<span style="font-size:1.5rem">🔔</span><div class="t"><b>${cls.length} cliente${cls.length===1?"":"s"} con pagos pendientes · Atrasado ${money(tot)}${totH?` · Vence hoy ${money(totH)}`:""}</b></div>${alTg}`;$("prAlert").classList.add("min");
+  if(alMin){$("prAlert").innerHTML=`<span style="font-size:1.5rem">🔔</span><div class="t"><b>${cls.length} cliente${cls.length===1?"":"s"} con pagos pendientes${tot?" · Atrasado "+money(tot):""}${totH?" · Vence hoy "+money(totH):""}</b></div>${alTg}`;$("prAlert").classList.add("min");
     $("prAlTg").onclick=()=>{try{localStorage.setItem("dlx-al-min","0")}catch(_){}prAlertas()};return}
   $("prAlert").classList.remove("min");
-  const alSub=o=>{const l=o.ps.filter(x=>(x.dias!=null&&x.dias<=0)&&String(x.p.n).includes("/"));if(l.length<2&&!(l.length&&o.ps.length>1))return"";
+  const alSub=o=>{const l=o.ps.filter(x=>(x.dias!=null&&x.dias<=0)&&String(x.p.n).includes("/"));if(!l.length||(!window.__prAlAb||window.__prAlAb==="todos")&&l.length<2&&o.ps.length<2)return"";
     return`<span class="alsub">${l.sort((a,b)=>b.atrasado-a.atrasado).map(x=>`<i class="${x.dias<0?"r":"y"}">${esc(String(x.p.n).split("/").slice(1).join("/").trim())} · ${x.dias<0?money(x.atrasado):"hoy "+money(x.montoProx)}</i>`).join("")}</span>`};
-  $("prAlert").innerHTML=`<span style="font-size:1.5rem">🔔</span><div class="t"><b>${cls.length} cliente${cls.length===1?"":"s"} con pagos pendientes · Atrasado ${money(tot)}${totH?` · Vence hoy ${money(totH)}`:""}</b>
+  $("prAlert").innerHTML=`<span style="font-size:1.5rem">🔔</span><div class="t"><b>${cls.length} cliente${cls.length===1?"":"s"} con pagos pendientes${tot?" · Atrasado "+money(tot):""}${totH?" · Vence hoy "+money(totH):""}</b>
     <div class="alr">${cls.map(o=>{const t=tels8(o.c.tel)[0],e=env(o.c.id);return`<label><input type="checkbox" data-al="${o.c.id}" ${alSel.has(o.c.id)?"checked":""} ${t?"":"disabled"}><span><b>${esc(o.c.n)}</b><small>${o.ven.length?`🔴 ${o.ven.length} vencido${o.ven.length===1?"":"s"}`:""}${o.ven.length&&o.hoy.length?" · ":""}${o.hoy.length?"🟡 vence hoy":""}${t?"":" · sin teléfono"}${e?` · <span class="env">✓ avisado ${e===isoD(new Date())?"hoy":fLarga(e).slice(0,5)}</span>`:""}</small>${alSub(o)}</span><b class="m">${o.atr?"Atrasado "+money(o.atr):""}${o.atr&&o.hoyM?"<br>":""}${o.hoyM?`<span style="color:var(--warn)">Hoy ${money(o.hoyM)}</span>`:""}</b></label>`}).join("")}</div></div>
     <div class="acts"><button class="btn ok small" id="prAlGo">📲 Avisar a los marcados</button><button class="btn ghost small" id="prAlAll">Marcar todos</button><button class="btn ghost small" id="prAlNone">Ninguno</button><span style="margin-left:auto"></span>${alTg}</div>`;
   const upd=()=>{const n=cls.filter(o=>alSel.has(o.c.id)&&tels8(o.c.tel)[0]).length;$("prAlGo").textContent=n?`📲 Avisar a ${n} marcado${n===1?"":"s"}`:"📲 Avisar a los marcados";$("prAlGo").disabled=!n};upd();
   w.querySelectorAll("[data-al]").forEach(cb=>cb.onchange=()=>{cb.checked?alSel.add(cb.dataset.al):alSel.delete(cb.dataset.al);upd()});
-  $("prAlTg").onclick=()=>{window.__prAlAb=false;prAlertas()};$("prAlAll").onclick=()=>{cls.forEach(o=>alSel.add(o.c.id));prAlertas()};$("prAlNone").onclick=()=>{alSel.clear();prAlertas()};
+  $("prAlTg").onclick=()=>{window.__prAlAb=false;prAlertas();try{window.__dlxResumen()}catch(_){}};$("prAlAll").onclick=()=>{cls.forEach(o=>alSel.add(o.c.id));prAlertas()};$("prAlNone").onclick=()=>{alSel.clear();prAlertas()};
   $("prAlGo").onclick=()=>{const l=cls.filter(o=>alSel.has(o.c.id)&&tels8(o.c.tel)[0]);if(l.length)alCola(l)};
 }
 function alMsg(o){const nom=tCase(String(o.c.n).split(/\s+/)[0]);let t=`Hola ${nom} 👋, te saludamos de DALACELL STORE.\n`;
