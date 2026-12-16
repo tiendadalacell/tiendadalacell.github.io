@@ -79,3 +79,65 @@ html .btn{transition:transform .08s ease!important}
 html .panel{border-radius:20px!important}
 html .ptit{font-size:1.6rem!important}
 html .pd .acts .btn{white-space:nowrap;font-size:.9rem!important}
+
+/* Ronda 3: tarjetas, semáforo, menú corto y buscador general */
+@media(max-width:720px){
+  /* Facturación: cada cliente en una tarjeta */
+  html .ftbl:not(.fcmp){min-width:0!important;border-collapse:separate!important;border-spacing:0 10px!important}
+  html .ftbl:not(.fcmp) thead{display:none}
+  html .fwrap:has(.ftbl:not(.fcmp)){overflow:visible!important;border:0!important;background:none!important;box-shadow:none!important}
+  html .ftbl:not(.fcmp) tbody tr[data-fid]{display:grid;grid-template-columns:1fr auto;grid-template-areas:"cli est" "num tel" "tot sal" "ab sal";
+    background:var(--surface,#fff);border:1px solid var(--line,#E5E7EB);border-left:5px solid #CBD5E1;border-radius:16px;padding:12px 14px;margin-bottom:10px;gap:2px 10px;box-shadow:0 8px 20px -16px rgba(23,10,60,.5)}
+  html .ftbl:not(.fcmp) tbody tr[data-fid] td{padding:0!important;border:0!important;background:none!important}
+  html .ftbl:not(.fcmp) td:nth-child(1){grid-area:num;font-size:.78rem;color:var(--muted)}
+  html .ftbl:not(.fcmp) td:nth-child(2){grid-area:cli;font-size:1.05rem}
+  html .ftbl:not(.fcmp) td:nth-child(3){grid-area:tel;font-size:.82rem;color:var(--muted);text-align:right}
+  html .ftbl:not(.fcmp) td:nth-child(4),html .ftbl:not(.fcmp) td:nth-child(5),html .ftbl:not(.fcmp) td:nth-child(10){display:none}
+  html .ftbl:not(.fcmp) td:nth-child(6){grid-area:tot;font-size:.82rem;color:var(--muted);text-align:left!important}
+  html .ftbl:not(.fcmp) td:nth-child(6)::before{content:"Total "}
+  html .ftbl:not(.fcmp) td:nth-child(7){grid-area:ab;font-size:.82rem;color:var(--muted);text-align:left!important}
+  html .ftbl:not(.fcmp) td:nth-child(7)::before{content:"Abonado "}
+  html .ftbl:not(.fcmp) td:nth-child(8){grid-area:sal;align-self:end;font-size:1.35rem;text-align:right}
+  html .ftbl:not(.fcmp) td:nth-child(8)::before{content:"Saldo";display:block;font-size:.7rem;color:var(--muted);font-weight:600}
+  html .ftbl:not(.fcmp) td:nth-child(9){grid-area:est;text-align:right}
+  html .ftbl:not(.fcmp) tbody tr:not([data-fid]){display:block;background:var(--surface,#fff);border-radius:16px}
+}
+/* Semáforo: color al lado según el estado */
+html .ftbl tbody tr[data-fid]:has(.fe.at){border-left-color:#DC2626!important}
+html .ftbl tbody tr[data-fid]:has(.fe.pe){border-left-color:#F59E0B!important}
+html .ftbl tbody tr[data-fid]:has(.fe.pa){border-left-color:#16A34A!important}
+html .ftbl tbody tr[data-fid]:has(.fe.at) td:nth-child(8) b{color:#DC2626}
+html .ftbl tbody tr[data-fid]:has(.fe.pe) td:nth-child(8) b{color:#B45309}
+html .ftbl tbody tr[data-fid]:has(.fe.pa) td:nth-child(8) b{color:#16A34A}
+html .fe.at::before{content:"🔴 "}html .fe.pe::before{content:"🟡 "}html .fe.pa::before{content:"🟢 "}
+/* Lista de clientes del lado: saldo en color */
+html .row .v:not(.zero){color:#B45309!important;font-weight:800}
+html .row .v.zero{color:#16A34A!important;font-weight:700}
+
+/* Menú corto en el celular: 5 secciones y "Más" */
+@media(max-width:720px){
+  html .atabs.corto a.ext{display:none!important}
+  html .atabs.corto.abierto a.ext{display:flex!important}
+  html .atabs .masbtn{display:flex!important}
+}
+html .atabs .masbtn{display:none;all:unset;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px;background:rgba(255,255,255,.55);padding:9px 4px;font:600 .78rem var(--body,Inter);color:var(--muted)}
+html .atabs .masbtn i{font-style:normal;font-size:1.25rem}
+
+/* Buscador general */
+html #gbBtn{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px 16px;border-radius:14px;
+  background:rgba(255,255,255,.92);border:1px solid rgba(124,58,237,.25);color:#6B7280;font:500 .95rem var(--body,Inter);box-shadow:0 8px 22px -16px rgba(23,10,60,.6)}
+html #gbBtn b{margin-left:auto;font:700 .72rem var(--body,Inter);color:#7C3AED;background:#F3E8FF;border-radius:8px;padding:3px 8px}
+html #gbBg{position:fixed;inset:0;z-index:99990;background:rgba(10,4,24,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:calc(14px + env(safe-area-inset-top,0px)) 12px 12px}
+html #gbBox{width:min(640px,100%);max-height:88vh;display:flex;flex-direction:column;background:#fff;color:#141A24;border-radius:20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.7);overflow:hidden}
+html #gbBox header{display:flex;gap:8px;align-items:center;padding:12px;border-bottom:1px solid #EEF1F5}
+html #gbQ{flex:1;min-width:0;border:0!important;outline:0!important;font:500 1.05rem var(--body,Inter);padding:8px 6px;background:transparent}
+html #gbX{all:unset;cursor:pointer;padding:8px 12px;border-radius:10px;background:#F3F4F6;font-weight:700;font-size:.85rem}
+html #gbR{overflow:auto;padding:6px 10px 14px}
+html #gbR h6{margin:12px 6px 6px;font:800 .72rem var(--body,Inter);text-transform:uppercase;letter-spacing:.06em;color:#7C3AED}
+html #gbR button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:10px 10px;border-radius:12px}
+html #gbR button:hover,html #gbR button:focus{background:#F5F3FF}
+html #gbR button i{font-style:normal;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#F3E8FF;flex:none}
+html #gbR button span{flex:1;min-width:0}html #gbR button span b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html #gbR button span small{color:#6B7280}
+html #gbR button em{font-style:normal;font-weight:800;white-space:nowrap}
+html #gbR .vacio{color:#6B7280;text-align:center;padding:26px 10px}
