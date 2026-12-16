@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><script src="prueba.js?v=1"></script><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"catalogo.html",V:"65"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"catalogo.html",V:"66"};</script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL STORE</title>
@@ -295,8 +295,8 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
       <button data-m="Envío a domicilio" aria-pressed="false">Envío a domicilio</button>
     </div>
     <div class="two">
-      <div class="field"><label for="who">Tu nombre</label><input id="who" placeholder="Ej. Ana López"></div>
-      <div class="field"><label for="tel">Tu teléfono (WhatsApp)</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 8888 8888"></div>
+      <div class="field"><label for="who">Tu nombre <small style="color:#f472b6">*</small></label><input id="who" placeholder="Ej. Ana López"></div>
+      <div class="field"><label for="tel">Tu teléfono (WhatsApp) <small style="color:#f472b6">*</small></label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 8888 8888"></div>
     </div>
     <div class="field"><label for="pay">Forma de pago</label><select id="pay"><option value="">— Escoja —</option><option>SINPE</option><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option></select></div>
     <div class="field" id="addrBox" hidden><label for="addr">Dirección de entrega</label><input id="addr" placeholder="Calle, número, colonia, ciudad"><div class="ubiw"><button type="button" class="ubib" id="ubiB">📍 Enviar mi ubicación <small>(opcional, ayuda al mensajero)</small></button><span id="ubiS" hidden></span></div></div>
@@ -451,7 +451,7 @@ const telOk=()=>String($("tel").value).replace(/\D/g,"").length>=8;
 (function(){const r=$("rec");if(!r)return;let v="";try{v=new URL(location.href).searchParams.get("de")||""}catch(_){}
   try{if(v)localStorage.setItem("dlx-rec",v.slice(0,40));v=v||localStorage.getItem("dlx-rec")||""}catch(_){}if(v)r.value=v;
   r.addEventListener("change",()=>{try{localStorage.setItem("dlx-rec",r.value.trim().slice(0,40))}catch(_){}})})();
-$("confirm").onclick=()=>{if(!telOk()){toast("Escriba su teléfono (WhatsApp) para poder contactarlo");$("tel").focus();return}if(mode==="Envío a domicilio"&&!$("addr").value.trim()){toast("Escriba la dirección de entrega");$("addr").focus();return}const s=ticket();$("ticket").textContent=s;const w=$("wa"),chat=window.DLX_CANAL&&DLX_CANAL.destino==="chat";delete w.dataset.ya;
+$("confirm").onclick=()=>{if(!$("who").value.trim()){toast("Escriba su nombre para saber quién hace el pedido");$("who").focus();return}if(!telOk()){toast("Escriba su teléfono (WhatsApp) para poder contactarlo");$("tel").focus();return}if(mode==="Envío a domicilio"&&!$("addr").value.trim()){toast("Escriba la dirección de entrega");$("addr").focus();return}const s=ticket();$("ticket").textContent=s;const w=$("wa"),chat=window.DLX_CANAL&&DLX_CANAL.destino==="chat";delete w.dataset.ya;
   if(chat){w.removeAttribute("href");w.removeAttribute("target");w.dataset.chat="1";w.textContent="💬 Enviar al chat de la tienda";$("waNota").innerHTML="El pedido llega al <b>chat de la tienda</b> y le respondemos ahí mismo."}
   else{delete w.dataset.chat;w.target="_blank";w.href=`https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent(s)}`;w.textContent="Enviar por WhatsApp";$("waNota").innerHTML='Si WhatsApp no se abre, copia el pedido y mándalo al <b style="user-select:all">'+escC(TIENDA.telefonoVisible||("+"+TIENDA.whatsapp))+'</b>.'}
   $("ticketBox").hidden=false;$("ticket").scrollIntoView({behavior:"smooth",block:"center"})};
@@ -522,7 +522,7 @@ document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();
 if(navigator.share){try{navigator.share=function(){return Promise.reject(new Error("Compartir requiere permiso del dueño"))}}catch(_){}}})()</script>
 <script src="atras.js" defer></script>
 <script src="canal.js?v=4"></script>
-<script src="mascota.js?v=26" defer></script>
+<script src="mascota.js?v=27" defer></script>
 <script src="icono-vivo.js" defer></script>
 <div id="qModal" hidden role="dialog" aria-modal="true" aria-labelledby="qT"><div class="qb" id="qB"></div></div>
 <script>
