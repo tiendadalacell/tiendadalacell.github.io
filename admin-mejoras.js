@@ -83,19 +83,19 @@
         ent = P.filter(function(p){ return p.ment && p.ment.est === "entregado" && String(p.ment.fe || "").slice(0, 10) === h; }).length;
     var fecha = new Date(h + "T12:00:00").toLocaleDateString("es-CR", { weekday: "long", day: "numeric", month: "long" });
     var pr = null; try { var cb = $("cobros"), cp = $("cPrest"); if (cb && !cb.hidden && cp && !cp.hidden && window.__prHoyDatos) pr = window.__prHoyDatos(); } catch (_) {}
-    var cerrado = false; try { cerrado = sessionStorage.getItem("dlx-rd-cerrado") === h; } catch (_) {}
+    var kc = pr ? "dlx-rd-cerrado-pr" : "dlx-rd-cerrado2", cerrado = !pr; try { var gv = localStorage.getItem(kc); if (gv === "1") cerrado = true; else if (gv === "0") cerrado = false; } catch (_) {}
     box.className = cerrado ? "min" : "";
     box.innerHTML = '<div class="rdh"><b>📅 ' + (pr ? "Préstamos hoy, " : "Hoy, ") + esc(fecha) + '</b><button type="button" id="rdT">' + (cerrado ? "Ver ▾" : "Ocultar ▴") + "</button></div>" +
       '<div class="rdg">' + (pr ?
       '<a href="#" data-pr="abonar" class="ok"><small>💵 Cobrado hoy</small><b>' + money(pr.cob) + "</b><em>" + pr.nab + " abono" + (pr.nab === 1 ? "" : "s") + (pr.sin || pr.efe ? " · SINPE " + money(pr.sin) + " · Efectivo " + money(pr.efe) : "") + "</em></a>" +
       '<a href="#" data-pr="todos"><small>🤝 Prestado hoy</small><b>' + money(pr.pres) + "</b><em>" + pr.nNue + " préstamo" + (pr.nNue === 1 ? "" : "s") + " nuevo" + (pr.nNue === 1 ? "" : "s") + "</em></a>" +
-      '<a href="#" data-pr="vyp"' + (pr.toca ? ' class="hot"' : "") + '><small>⏰ Les toca pagar hoy</small><b>' + pr.toca + "</b><em>" + (pr.toca ? money(pr.tocaM) + " · " : "") + "mañana " + pr.man + "</em></a>" +
-      '<a href="#" data-pr="ven"' + (pr.atr ? ' class="mal"' : "") + '><small>🔴 Préstamos atrasados</small><b>' + pr.atr + "</b><em>" + money(pr.atrM) + " vencido</em></a></div>" :
+      '<a href="#" data-pr="avisar"' + (pr.toca ? ' class="hot"' : "") + '><small>⏰ Les toca pagar hoy</small><b>' + pr.toca + "</b><em>" + (pr.toca ? money(pr.tocaM) + " · 📲 toque para avisar" : "mañana " + pr.man) + "</em></a>" +
+      '<a href="#" data-pr="avisar"' + (pr.atr ? ' class="mal"' : "") + '><small>🔴 Préstamos atrasados</small><b>' + pr.atr + "</b><em>" + money(pr.atrM) + (pr.atr ? " · 📲 toque para avisar" : " vencido") + "</em></a></div>" :
       '<a href="#pagos" class="ok"><small>💵 Cobrado hoy</small><b>' + money(cob) + "</b><em>" + nab + " abono" + (nab === 1 ? "" : "s") + (sinp || efe ? " · SINPE " + money(sinp) + " · Efectivo " + money(efe) : "") + "</em></a>" +
       '<a href="#" data-rd="fac"><small>🧾 Vendido hoy</small><b>' + money(ven) + "</b><em>en facturas</em></a>" +
       '<a href="#pedidos"' + (pen ? ' class="hot"' : "") + '><small>🛒 Pedidos pendientes</small><b>' + pen + "</b><em>" + (cam ? "🛵 " + cam + " en camino" : "ninguno en camino") + (ent ? " · ✅ " + ent + " entregado" + (ent === 1 ? "" : "s") + " hoy" : "") + "</em></a>" +
       '<a href="#" data-rd="atr"' + (atr ? ' class="mal"' : "") + '><small>🔴 Cuentas atrasadas</small><b>' + atr + "</b><em>más de 30 días sin abonar</em></a></div>");
-    $("rdT").onclick = function(){ var c = !box.classList.contains("min"); box.classList.toggle("min", c); this.textContent = c ? "Ver ▾" : "Ocultar ▴"; try { sessionStorage.setItem("dlx-rd-cerrado", c ? h : ""); } catch (_) {} };
+    $("rdT").onclick = function(){ var c = !box.classList.contains("min"); box.classList.toggle("min", c); this.textContent = c ? "Ver ▾" : "Ocultar ▴"; try { localStorage.setItem(kc, c ? "1" : "0"); } catch (_) {} };
     box.querySelectorAll("[data-pr]").forEach(function(a){ a.onclick = function(e){ e.preventDefault(); try { window.__prIr(a.dataset.pr); } catch (_) {} }; });
     box.querySelectorAll("[data-rd]").forEach(function(a){ a.onclick = function(e){ e.preventDefault(); irFacturas(a.dataset.rd === "atr" ? "at" : ""); }; });
   }
