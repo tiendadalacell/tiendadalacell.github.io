@@ -28355,6 +28355,446 @@ window.CATALOGO = [
   "cat": "Relojes",
   "items": [
    {
+    "id": "pmxq6mwqzi8d",
+    "n": "Set de 2 relojes cuadrados plateado y negro",
+    "d": "Modelo 7284L. Pareja de relojes cuadrados con esfera calada, en caja de regalo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b25ab885c108ca15.jpg"
+   },
+   {
+    "id": "pmxq6mwr2jlx",
+    "n": "Set de 2 relojes cuadrados dorado rosado, esfera azul",
+    "d": "Modelo 7284L. Pareja de relojes cuadrados con esfera calada, en caja de regalo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0015ada37e2bd971.jpg"
+   },
+   {
+    "id": "pmxq6mwr4fr7",
+    "n": "Reloj de dama plateado, esfera rosada con piedras",
+    "d": "Modelo 9088. Reloj de acero con bisel de piedras.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fd7bda800d33d4de.jpg"
+   },
+   {
+    "id": "pmxq6mwr7c9l",
+    "n": "Reloj de dama dorado, esfera blanca con piedras",
+    "d": "Modelo 9088. Reloj de acero con bisel de piedras.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/84b1e02a54791ff3.jpg"
+   },
+   {
+    "id": "pmxq6mwravd4",
+    "n": "Reloj de dama dorado, esfera azul con piedras",
+    "d": "Modelo 9088. Reloj de acero con bisel de piedras.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0892ba79fceaea0b.jpg"
+   },
+   {
+    "id": "pmxq6mwrc2du",
+    "n": "Reloj de dama dorado, esfera dorada con piedras",
+    "d": "Modelo 9088. Reloj de acero con bisel de piedras.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8dadc01805da5e56.jpg"
+   },
+   {
+    "id": "pmxq6mwrf1g9",
+    "n": "Reloj de dama plateado, esfera blanca con piedras",
+    "d": "Modelo 30850. Reloj de acero con piedras.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/bee1b46094f70015.jpg"
+   },
+   {
+    "id": "pmxq6mwrhxuz",
+    "n": "Reloj de dama dorado, esfera dorada con piedras",
+    "d": "Modelo 30850. Reloj de acero con piedras.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ad23d018fbfe6f84.jpg"
+   },
+   {
+    "id": "pmxq6mwrk8wi",
+    "n": "Reloj de dama cuadrado dorado, esfera blanca",
+    "d": "Modelo 88405. Reloj de acero, caja cuadrada.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/89d97a26e0026c65.jpg"
+   },
+   {
+    "id": "pmxq6mwrnarg",
+    "n": "Reloj de dama cuadrado plateado, esfera blanca",
+    "d": "Modelo 88405. Reloj de acero, caja cuadrada.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/570aeac785d3f23a.jpg"
+   },
+   {
+    "id": "pmxq6mwrpeav",
+    "n": "Reloj de dama dorado, esfera blanca",
+    "d": "Modelo 719. Reloj de acero.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2c35516b7295241e.jpg"
+   },
+   {
+    "id": "pmxq6mwrsez4",
+    "n": "Reloj de dama dorado, esfera blanca",
+    "d": "Modelo 9099. Reloj de acero.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/bcca6594785a4fe6.jpg"
+   },
+   {
+    "id": "pmxq6mwrupea",
+    "n": "Reloj de dama plateado, esfera rosada clara",
+    "d": "Modelo 9099. Reloj de acero.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/521d12ed30c6e63b.jpg"
+   },
+   {
+    "id": "pmxq6mwrx9rt",
+    "n": "Reloj de dama dorado, esfera negra con piedras",
+    "d": "Modelo 9099. Reloj de acero.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4d1228a60a3c8b90.jpg"
+   },
+   {
+    "id": "pmxq6mws0soo",
+    "n": "Reloj de dama plateado, esfera celeste",
+    "d": "Modelo 9099. Reloj de acero.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5434572cf83bb533.jpg"
+   },
+   {
+    "id": "pmxq6mws284k",
+    "n": "Reloj plateado, esfera azul verdosa",
+    "d": "Modelo 8439. Reloj de acero.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/19ee84211855b90d.jpg"
+   },
+   {
+    "id": "pmxq6mws5qjr",
+    "n": "Reloj bicolor plateado y dorado, esfera verde",
+    "d": "Modelo 8439. Reloj de acero.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3503a65b64f8bbbf.jpg"
+   },
+   {
+    "id": "pmxq6mws7dun",
+    "n": "Reloj bicolor plateado y dorado, esfera blanca",
+    "d": "Modelo 8439. Reloj de acero.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/77dca0625aaa81be.jpg"
+   },
+   {
+    "id": "pmxq6mwsawxx",
+    "n": "Reloj deportivo negro, correa rosada",
+    "d": "Modelo 729. Caja tipo tonel con esfera calada y correa de silicón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/729ebd786007fae6.jpg"
+   },
+   {
+    "id": "pmxq6mwsdewu",
+    "n": "Reloj deportivo negro, correa negra",
+    "d": "Modelo 729. Caja tipo tonel con esfera calada y correa de silicón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4e074bff88795fc3.jpg"
+   },
+   {
+    "id": "pmxq6mwsg9du",
+    "n": "Reloj deportivo negro, correa roja",
+    "d": "Modelo 729. Caja tipo tonel con esfera calada y correa de silicón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c1ff16d9575035a2.jpg"
+   },
+   {
+    "id": "pmxq6mwsiofk",
+    "n": "Reloj deportivo negro, correa azul",
+    "d": "Modelo 729. Caja tipo tonel con esfera calada y correa de silicón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1162c4e594f7fe4b.jpg"
+   },
+   {
+    "id": "pmxq6mwslr1x",
+    "n": "Reloj deportivo negro, correa gris",
+    "d": "Modelo D26. Caja tipo tonel con esfera calada y correa de silicón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/08f0b1a671e599f8.jpg"
+   },
+   {
+    "id": "pmxq6mwsnhkz",
+    "n": "Reloj deportivo negro, correa negra",
+    "d": "Modelo D26. Caja tipo tonel con esfera calada y correa de silicón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/24a8dbfd0c17a0ab.jpg"
+   },
+   {
+    "id": "pmxq6mwsqkam",
+    "n": "Reloj deportivo azul diseño carbono, correa negra",
+    "d": "Modelo D26. Caja tipo tonel con esfera calada y correa de silicón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d258ab33b1894a35.jpg"
+   },
+   {
+    "id": "pmxq6mwstu3e",
+    "n": "Reloj deportivo negro, correa beige",
+    "d": "Modelo D26. Caja tipo tonel con esfera calada y correa de silicón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7207015bc85bcc56.jpg"
+   },
+   {
+    "id": "pmxq6mwsv35f",
+    "n": "Reloj deportivo negro, correa verde",
+    "d": "Modelo D26. Caja tipo tonel con esfera calada y correa de silicón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fea7060a8a45bc9b.jpg"
+   },
+   {
+    "id": "pmxq6mwsy792",
+    "n": "Reloj deportivo negro diseño carbono, correa negra",
+    "d": "Modelo D26. Caja tipo tonel con esfera calada y correa de silicón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7749ab75c3e6736b.jpg"
+   },
+   {
+    "id": "pmxq6mwt06lq",
+    "n": "Reloj cronógrafo bicolor, esfera azul",
+    "d": "Modelo S5045. Reloj de acero tipo cronógrafo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c234930ee6db8120.jpg"
+   },
+   {
+    "id": "pmxq6mwt3fhv",
+    "n": "Reloj cronógrafo plateado, esfera blanca y rosada",
+    "d": "Modelo S5045. Reloj de acero tipo cronógrafo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c7222daa728f31cf.jpg"
+   },
+   {
+    "id": "pmxq6mwt5bmz",
+    "n": "Reloj cronógrafo negro, esfera rosada",
+    "d": "Modelo SRAQ. Reloj tipo cronógrafo con correa de silicón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8ada8b19480a7cf4.jpg"
+   },
+   {
+    "id": "pmxq6mwt8n34",
+    "n": "Reloj cronógrafo negro, esfera azul",
+    "d": "Modelo SRAQ. Reloj tipo cronógrafo con correa de silicón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/db6a15fd19c378b9.jpg"
+   },
+   {
+    "id": "pmxq6mwtbhak",
+    "n": "Reloj cronógrafo negro, esfera amarilla",
+    "d": "Modelo SRAQ. Reloj tipo cronógrafo con correa de silicón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d2daacbb33575403.jpg"
+   },
+   {
+    "id": "pmxq6mwtemgr",
+    "n": "Reloj cronógrafo negro, esfera negra",
+    "d": "Modelo SRAQ. Reloj tipo cronógrafo con correa de silicón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ad0cc61fce48f6e0.jpg"
+   },
+   {
+    "id": "pmxq6mwth02g",
+    "n": "Reloj cronógrafo, esfera blanca y correa negra",
+    "d": "Modelo SRAQ. Reloj tipo cronógrafo con correa de silicón.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/caf7f24302d7eab5.jpg"
+   },
+   {
+    "id": "pmxq6mwtj1l2",
+    "n": "Reloj cronógrafo con correa de cuero gris",
+    "d": "Modelo 8346. Reloj tipo cronógrafo con correa de cuero.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2bf11e964344835c.jpg"
+   },
+   {
+    "id": "pmxq6mwtm1du",
+    "n": "Reloj plateado, esfera calada plateada",
+    "d": "Modelo 5065. Reloj de acero con esfera calada, en caja de regalo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/068f11fd265f6834.jpg"
+   },
+   {
+    "id": "pmxq6mwtpwky",
+    "n": "Reloj plateado, esfera calada azul",
+    "d": "Modelo S5065. Reloj de acero con esfera calada, en caja de regalo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/618725a566c607a5.jpg"
+   },
+   {
+    "id": "pmxq6mwtr7rn",
+    "n": "Reloj cuadrado plateado, esfera calada azul",
+    "d": "Modelo S031. Reloj de acero, caja cuadrada con esfera calada, en caja de regalo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/63aef562f0fb0b58.jpg"
+   },
+   {
+    "id": "pmxq6mwtumaj",
+    "n": "Reloj cuadrado plateado, esfera calada gris",
+    "d": "Modelo S031. Reloj de acero, caja cuadrada con esfera calada, en caja de regalo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/307becb84282d5f2.jpg"
+   },
+   {
     "id": "pic43cpk95zh",
     "n": "Reloj plateado, bisel azul y negro, esfera blanca",
     "d": "Reloj de acero.",
@@ -41157,6 +41597,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-15T14:28:56.000Z";
+window.PRODUCTOS_ACT = "2026-12-16T13:44:54.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
