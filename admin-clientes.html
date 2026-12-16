@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"199"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"200"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -408,6 +408,7 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .pd .acts{display:flex;gap:6px;flex-wrap:wrap}
 .pd .acts .btn{flex:1 1 auto}
 .pd .meta{font-size:.8rem;color:var(--muted)}
+.pdcall{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.pdcall .btn{text-decoration:none;flex:1 1 auto;justify-content:center;text-align:center}
 .pest{display:inline-block;font-size:.76rem;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
 .pest.pendiente{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}.pest.entregado{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}.pest.completado{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
 .pdfoto{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pdfoto img{max-height:120px;border-radius:10px}
@@ -551,7 +552,7 @@ div:has(> input:not(.nlock)) .nbtn{display:none}
 </style>
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><meta name="theme-color" content="#7C3AED"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL STORE"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
-<link rel="stylesheet" href="tema-interno.css?v=2"><link rel="stylesheet" href="tema-admin.css?v=3"><script src="admin-mejoras.js?v=1" defer></script><script src="supabase-config.js"></script>
+<link rel="stylesheet" href="tema-interno.css?v=2"><link rel="stylesheet" href="tema-admin.css?v=4"><script src="admin-mejoras.js?v=2" defer></script><script src="supabase-config.js"></script>
 <script src="prov-wa.js?v=2"></script><script src="quien-lo-tiene.js?v=6" defer></script>
 <style>/* Menú de arriba: botones con ícono, ordenados y que quepan todos (sin barra para deslizar) */
 nav.atabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px;max-width:none!important;width:100%;overflow:visible!important;padding:6px!important;border-radius:16px!important;background:var(--chip)}
@@ -787,7 +788,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   </div>
 
   <div class="wrap pagos" id="pedidos" hidden>
-    <div class="ctop"><h2 class="ptit">Pedidos</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn main" id="pdInfB" type="button">🛵 Entregas (informe)</button><button class="btn ghost" id="pdChats" type="button" onclick="window.__dlxChatAbrir&&window.__dlxChatAbrir()">💬 Chats</button><button class="btn main" id="pdQlt" type="button" title="Suba la foto que le mandó el cliente y vea qué proveedor la tiene" onclick="window.DLX_QUIEN_LO_TIENE?DLX_QUIEN_LO_TIENE():alert('Un momento, todavía está cargando. Toque otra vez.')">🔎 ¿Quién lo tiene?</button><button class="btn main" id="pdNew">+ Registrar pedido</button></div></div>
+    <div class="ctop"><h2 class="ptit">Pedidos</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn main" id="pdInfB" type="button">🛵 Entregas (informe)</button><button class="btn ok" id="pdLlamB" type="button">📞 Llamar mensajero</button><button class="btn ghost" id="pdChats" type="button" onclick="window.__dlxChatAbrir&&window.__dlxChatAbrir()">💬 Chats</button><button class="btn main" id="pdQlt" type="button" title="Suba la foto que le mandó el cliente y vea qué proveedor la tiene" onclick="window.DLX_QUIEN_LO_TIENE?DLX_QUIEN_LO_TIENE():alert('Un momento, todavía está cargando. Toque otra vez.')">🔎 ¿Quién lo tiene?</button><button class="btn main" id="pdNew">+ Registrar pedido</button></div></div>
     <div class="pk" id="pdK"></div>
     <div class="panel cf" style="grid-template-columns:1fr 1.4fr">
       <div><label for="pdQ">Buscar</label><input id="pdQ" type="search" placeholder="Nombre, teléfono, número de pedido o producto" autocomplete="off"></div>
@@ -2968,11 +2969,13 @@ function pdAvisoTxt(p){const m=p.ment;if(!m||p.est!=="pendiente"||m.est==="entre
   if(m.est==="noent")return`Hola ${nm}, pasamos a entregar tu pedido ${p.num} de DALACELL STORE pero no se pudo entregar${m.mot?" ("+m.mot+")":""}. ¿A qué hora y dónde te lo podemos llevar?`;
   if(m.est==="camino")return`Hola ${nm}, tu pedido ${p.num} de DALACELL STORE ya va en camino 🛵${mn?" con nuestro mensajero "+mn:""}. Te contactará al llegar.${pago}${m.trk?"\n📍 Míralo llegar en vivo: "+SITE+"/sigue.html#"+m.trk:""}`;
   return`Hola ${nm}, tu pedido ${p.num} de DALACELL STORE ya está listo y te lo lleva${mn?" nuestro mensajero "+mn:" nuestro mensajero"}. Te avisamos cuando vaya en camino.${pago}`}
+/* 📞 Llamar o escribir al mensajero desde el pedido */
+function pdLlamar(c){const t=c&&tels8(c.tel)[0];if(!t)return"";return`<span class="pdcall"><a class="btn ok small" href="tel:+506${t}">📞 Llamar</a><a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/506${t}">💬 WhatsApp</a></span>`}
 function pdMenHTML(p){if(!p.men)return"";const c=coLista().find(x=>x.id===p.men),m=p.ment,n=(c?c.n:"mensajero borrado")+(p.nE?" · 🧾 Entrega N.º "+p.nE:"");
-  if(!m)return`<div class="pdmen">🛵 Mensajero: <b>${esc(n)}</b> · todavía no se le ha enviado</div>`;
+  if(!m)return`<div class="pdmen">🛵 Mensajero: <b>${esc(n)}</b> · todavía no se le ha enviado${pdLlamar(c)}</div>`;
   if(m.est!=="entregado"){const e=m.est==="camino"?`🛵 <b>va en camino</b>${m.fc?" desde "+coFH(m.fc):""}${m.trk?` · <a class="btn ok small" style="margin-top:6px" target="_blank" rel="noopener" href="${SITE}/sigue.html#${esc(m.trk)}">📡 Ver en el mapa en vivo</a>`:""}`:m.est==="noent"?`<b style="color:#C2361F">❌ No se pudo entregar</b>${m.fn?" "+coFH(m.fn):""}${m.mot?"<br>Motivo: <b>"+esc(m.mot)+"</b>":""}<br><small>Avísele al cliente y, cuando quede la nueva hora, toque ✏️ Modificar y reenviar.</small>`:m.est==="aceptado"?`👍 lo aceptó${m.fa?" "+coFH(m.fa):""} · todavía no sale`:"🕓 todavía no sale";
-    return`<div class="pdmen${m.est==="noent"?" no":""}">🛵 <b>${esc(n)}</b> · 📤 enviado ${coFH(m.fs)} · ${e}${pdChatHTML(p,n)}</div>`}
-  return`<div class="pdmen ok">🛵 <b>${esc(n)}</b> · ✅ entregado ${coFH(m.fe)}<br>${FPI[m.fp]||""} Pagó <b>${esc(m.fp||"")}</b>${m.fp!=="Ya pagado"?` · cobró <b>${money(m.cob)}</b>`:""}${m.nota?`<br>📝 ${esc(m.nota)}`:""}${p.abAp?`<br>💵 Pasado a la cuenta de <b>${esc(p.abAp.n)}</b>`:""}${(m.fotos||[]).length?`<div class="cofotos">${m.fotos.map(f=>`<img alt="Foto de la entrega" data-zoom="1" data-cof="${esc(m.cid)}|${esc(f)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`).join("")}</div>`:""}${pdChatHTML(p,n)}</div>`}
+    return`<div class="pdmen${m.est==="noent"?" no":""}">🛵 <b>${esc(n)}</b> · 📤 enviado ${coFH(m.fs)} · ${e}${pdLlamar(c)}${pdChatHTML(p,n)}</div>`}
+  return`<div class="pdmen ok">🛵 <b>${esc(n)}</b> · ✅ entregado ${coFH(m.fe)}${pdLlamar(c)}<br>${FPI[m.fp]||""} Pagó <b>${esc(m.fp||"")}</b>${m.fp!=="Ya pagado"?` · cobró <b>${money(m.cob)}</b>`:""}${m.nota?`<br>📝 ${esc(m.nota)}`:""}${p.abAp?`<br>💵 Pasado a la cuenta de <b>${esc(p.abAp.n)}</b>`:""}${(m.fotos||[]).length?`<div class="cofotos">${m.fotos.map(f=>`<img alt="Foto de la entrega" data-zoom="1" data-cof="${esc(m.cid)}|${esc(f)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`).join("")}</div>`:""}${pdChatHTML(p,n)}</div>`}
 function pdMenBtns(p){let h="";if(p.origen==="tienda"||(p.items&&p.items.length))h+=`<button class="btn ghost small" data-pe="${p.id}" data-a="factura">🧾 Factura</button>`;
   if(p.est==="pendiente"&&(!p.ment||p.ment.est!=="entregado"))h+=`<button class="btn main small" data-pe="${p.id}" data-a="confirmar">${p.ment?"✏️ Modificar y reenviar":"✅ Confirmar y enviar al mensajero"}</button>`;if(p.men&&(!p.ment||p.ment.est!=="entregado"))h+=`<button class="btn ok small" data-pe="${p.id}" data-a="mensajero">${p.ment?"📲 Avisar por WhatsApp":"🛵 Enviar al mensajero"}</button>`;
   if(p.ment&&p.ment.est==="entregado"&&p.ment.fp!=="Ya pagado"&&p.ment.cob>0&&!p.abAp)h+=`<button class="btn main small" data-pe="${p.id}" data-a="abono">💵 Pasar ${money(p.ment.cob)} a la cuenta</button>`;return h}
@@ -3174,6 +3177,14 @@ function pdEditarInf(p){const m=p.ment||{},e=m.est==="entregado",fps=["SINPE","E
     if(c&&coTok())try{await COLAB.cambiar(c.id,await coKey(c),coTok(),x=>{const it=x.items.find(y=>y.id==="e-"+p.id);if(!it)return;Object.assign(it,{cn:p.n,tel:p.tel,d:p.d,monto:p.monto,dir:p.dir,u:new Date().toISOString()});if(e)Object.assign(it,{fp:p.ment.fp,cob:p.ment.cob,nota:p.ment.nota})},"Pedido editado por el dueño")}catch(_){}
     pdLog("✏️ Editó el pedido",p,($("ieW").value.trim()?$("ieW").value.trim()+" · ":"")+"antes: "+antes.replace(/[{}"]/g,"").replace(/,/g,", "));saveDraft();try{await guardarNube(true)}catch(_){}try{pdRender()}catch(_){}toast("✅ Pedido "+p.num+" actualizado");pdInforme(true)}}
 $("pdInfB").onclick=()=>pdInforme();
+/* 📞 Lista de mensajeros para llamarlos o escribirles (con lo que llevan ahora) */
+$("pdLlamB").onclick=()=>{let d=$("llmQ");if(d)d.remove();d=document.createElement("div");d.id="llmQ";document.body.appendChild(d);
+  d.style.cssText="position:fixed;inset:0;z-index:9500;background:#0009;display:grid;place-items:center;padding:12px";
+  const ms=coLista().filter(c=>c.men||(DB.pedidos||[]).some(p=>p.men===c.id)),lleva=c=>(DB.pedidos||[]).filter(p=>p.men===c.id&&p.ment&&p.ment.est!=="entregado");
+  d.innerHTML=`<div style="width:min(480px,100%);max-height:90vh;overflow:auto;background:var(--card,#fff);color:inherit;border-radius:18px;padding:16px;box-shadow:0 20px 60px -20px #000c">
+    <div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;flex:1">📞 Llamar mensajero</h2><button type="button" class="btn small" id="llmX">✕ Cerrar</button></div>
+    ${ms.length?ms.map(c=>{const l=lleva(c),cam=l.filter(p=>p.ment.est==="camino").length,t=tels8(c.tel)[0];return`<div class="pdmen" style="margin-top:10px"><b>🛵 ${esc(c.n)}</b>${t?` · ${t.slice(0,4)}-${t.slice(4)}`:""}<br><small class="muted">${l.length?`Lleva ${l.length} pedido${l.length===1?"":"s"}${cam?` · ${cam} en camino`:""}: ${l.map(p=>esc(p.num)).join(", ")}`:"Sin pedidos pendientes"}</small>${t?pdLlamar(c):'<br><small style="color:#C2361F">No tiene teléfono guardado: agréguelo en Accesos → 🛵 Mensajeros.</small>'}</div>`}).join(""):'<p class="muted">Todavía no hay mensajeros. Agréguelos en Accesos → 🛵 Mensajeros.</p>'}</div>`;
+  d.onclick=e=>{if(e.target===d)d.remove()};$("llmX").onclick=()=>d.remove()};
 (function esperaInf(k){if(DB&&DB.clientes){if(location.hash==="#informe")setTimeout(()=>{location.hash="#pedidos";pdInforme()},600);return}if((k||0)<480)setTimeout(()=>esperaInf((k||0)+1),500)})();
 /* ===== 🧾 Pedidos de la tienda (carrito) → Pedidos con factura → confirmar → mensajero ===== */
 const pdCat=()=>{const m={};(window.CATALOGO_TODO||window.CATALOGO||[]).forEach(c=>(c.items||[]).forEach(i=>{m[i.id]=i}));return m};

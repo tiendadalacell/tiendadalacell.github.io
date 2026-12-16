@@ -141,3 +141,40 @@ html #gbR button span{flex:1;min-width:0}html #gbR button span b{display:block;w
 html #gbR button span small{color:#6B7280}
 html #gbR button em{font-style:normal;font-weight:800;white-space:nowrap}
 html #gbR .vacio{color:#6B7280;text-align:center;padding:26px 10px}
+
+/* Ronda 4: resumen del día, botón +, ventanas desde abajo, Deshacer, llamar mensajero */
+html #rdBox{background:linear-gradient(135deg,rgba(124,58,237,.14),rgba(255,255,255,.92) 40%);border:1px solid rgba(124,58,237,.22);border-radius:18px;padding:12px;margin:0 0 10px;box-shadow:0 10px 26px -18px rgba(23,10,60,.6);color:#141A24}
+html #rdBox .rdh{display:flex;align-items:center;gap:8px;margin:0 2px 8px}
+html #rdBox .rdh b{flex:1;font:800 .98rem var(--display,Inter);text-transform:none}
+html #rdBox .rdh button{all:unset;cursor:pointer;font:700 .78rem var(--body,Inter);color:#6D28D9;padding:4px 8px;border-radius:8px;background:#F3E8FF}
+html #rdBox.min .rdg{display:none}html #rdBox.min .rdh{margin-bottom:0}
+html #rdBox .rdg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:720px){html #rdBox .rdg{grid-template-columns:1fr 1fr}}
+html #rdBox .rdg a{display:flex;flex-direction:column;gap:1px;text-decoration:none;color:inherit;background:#fff;border:1px solid #ECE9F5;border-radius:14px;padding:10px 12px;min-width:0}
+html #rdBox .rdg small{font-size:.74rem;color:#6B7280;font-weight:600}
+html #rdBox .rdg b{font:800 1.3rem var(--display,Inter);letter-spacing:-.02em}
+html #rdBox .rdg em{font-style:normal;font-size:.7rem;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html #rdBox .rdg a.ok b{color:#15803D}html #rdBox .rdg a.hot b{color:#6D28D9}html #rdBox .rdg a.mal b{color:#DC2626}
+/* Botón + */
+html #fabW{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9989;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+html #fabB{all:unset;cursor:pointer;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:300 2.2rem/1 Inter,system-ui;color:#fff;background:linear-gradient(135deg,#8B5CF6,#6D28D9);box-shadow:0 14px 30px -10px rgba(109,40,217,.9);transition:transform .2s}
+html #fabB.on{transform:rotate(45deg)}
+html #fabM{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+html #fabM[hidden]{display:none}
+html #fabM button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;background:#fff;color:#141A24;border-radius:999px;padding:10px 16px 10px 12px;font:700 .92rem var(--body,Inter);box-shadow:0 10px 24px -12px rgba(0,0,0,.6);border:1px solid #ECE9F5}
+html #fabM button span{white-space:nowrap}
+/* Ventanas que suben desde abajo (celular) */
+@media(max-width:720px){
+  html .modal{left:0!important;right:0!important;top:auto!important;bottom:0!important;transform:none!important;width:100%!important;max-height:88vh!important;border-radius:22px 22px 0 0!important;padding:26px 16px calc(18px + env(safe-area-inset-bottom,0px))!important;animation:dlxSube .22s ease-out}
+  html .modal::before{content:"";position:absolute;top:9px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:3px;background:#D1D5DB}
+  html #menQ,html #infM,html #llmQ{place-items:end center!important;padding:0!important}
+  html #menQ>div,html #infM>div,html #llmQ>div{width:100%!important;max-height:90vh!important;border-radius:22px 22px 0 0!important;animation:dlxSube .22s ease-out;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+}
+@keyframes dlxSube{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+/* Aviso Deshacer */
+html #dlxUndo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:99995;display:flex;align-items:center;gap:14px;background:#141A24;color:#fff;border-radius:16px;padding:12px 12px 12px 18px;font:600 .95rem var(--body,Inter);box-shadow:0 18px 40px -12px rgba(0,0,0,.7);overflow:hidden;white-space:nowrap}
+html #dlxUndo button{all:unset;cursor:pointer;background:#FBBF24;color:#141A24;font-weight:800;border-radius:10px;padding:8px 12px}
+html #dlxUndo i{position:absolute;left:0;bottom:0;height:3px;background:#FBBF24;animation:dlxBarra 12s linear forwards}
+@keyframes dlxBarra{from{width:100%}to{width:0}}
+html body:has(.modal:not([hidden])) #fabW,html body:has(#menQ) #fabW,html body:has(#infM) #fabW,html body:has(#llmQ) #fabW,html body:has(#gbBg) #fabW{display:none!important}
+@media(max-width:720px){html body:is(:has(.modal:not([hidden])),:has(#menQ),:has(#infM),:has(#llmQ)) :is(#dlxAtras,#nubeChip,#driveChip){display:none!important}}
