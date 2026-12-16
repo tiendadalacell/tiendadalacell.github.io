@@ -143,7 +143,7 @@ html #gbR button em{font-style:normal;font-weight:800;white-space:nowrap}
 html #gbR .vacio{color:#6B7280;text-align:center;padding:26px 10px}
 
 /* Ronda 4: resumen del día, botón +, ventanas desde abajo, Deshacer, llamar mensajero */
-html #rdBox{background:linear-gradient(135deg,rgba(124,58,237,.14),rgba(255,255,255,.92) 40%);border:1px solid rgba(124,58,237,.22);border-radius:18px;padding:12px;margin:0 0 10px;box-shadow:0 10px 26px -18px rgba(23,10,60,.6);color:#141A24}
+html #rdBox{flex:1 1 100%;width:100%;box-sizing:border-box;background:linear-gradient(135deg,rgba(124,58,237,.14),rgba(255,255,255,.92) 40%);border:1px solid rgba(124,58,237,.22);border-radius:18px;padding:12px;margin:0 0 10px;box-shadow:0 10px 26px -18px rgba(23,10,60,.6);color:#141A24}
 html #rdBox .rdh{display:flex;align-items:center;gap:8px;margin:0 2px 8px}
 html #rdBox .rdh b{flex:1;font:800 .98rem var(--display,Inter);text-transform:none}
 html #rdBox .rdh button{all:unset;cursor:pointer;font:700 .78rem var(--body,Inter);color:#6D28D9;padding:4px 8px;border-radius:8px;background:#F3E8FF}
@@ -168,7 +168,7 @@ html #prHoy .rdg small{font-size:.74rem;color:#6B7280;font-weight:600}
 html #prHoy .rdg b{font:800 1.3rem var(--display,Inter);letter-spacing:-.02em}
 html #prHoy .rdg em{font-style:normal;font-size:.7rem;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html #prHoy .rdg a.ok b{color:#15803D}html #prHoy .rdg a.hot b{color:#6D28D9}html #prHoy .rdg a.mal b{color:#DC2626}
-html #prHoy .rdg{grid-template-columns:repeat(5,1fr)}@media(max-width:900px){html #prHoy .rdg{grid-template-columns:1fr 1fr}html #prHoy .rdg a:last-child{grid-column:span 2}}html #prHoy:empty{display:none}
+html #prHoy:empty{display:none}
 /* Botón + */
 html #fabW{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9989;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 html #fabB{all:unset;cursor:pointer;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:300 2.2rem/1 Inter,system-ui;color:#fff;background:linear-gradient(135deg,#8B5CF6,#6D28D9);box-shadow:0 14px 30px -10px rgba(109,40,217,.9);transition:transform .2s}

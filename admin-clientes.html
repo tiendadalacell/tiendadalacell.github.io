@@ -552,7 +552,7 @@ div:has(> input:not(.nlock)) .nbtn{display:none}
 </style>
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><meta name="theme-color" content="#7C3AED"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL STORE"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
-<link rel="stylesheet" href="tema-interno.css?v=2"><link rel="stylesheet" href="tema-admin.css?v=5"><script src="admin-mejoras.js?v=2" defer></script><script src="supabase-config.js"></script>
+<link rel="stylesheet" href="tema-interno.css?v=2"><link rel="stylesheet" href="tema-admin.css?v=7"><script src="admin-mejoras.js?v=3" defer></script><script src="supabase-config.js"></script>
 <script src="prov-wa.js?v=2"></script><script src="quien-lo-tiene.js?v=6" defer></script>
 <style>/* Menú de arriba: botones con ícono, ordenados y que quepan todos (sin barra para deslizar) */
 nav.atabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px;max-width:none!important;width:100%;overflow:visible!important;padding:6px!important;border-radius:16px!important;background:var(--chip)}
@@ -826,7 +826,6 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
         <div class="btns"><button class="btn main" id="prGo">Cargar</button><button type="button" class="btn ghost prXlsBtn">📊 Elegir el Excel COBROS</button><button type="button" class="btn ok prNuevo">➕ Registrar un préstamo aquí</button></div>
       </form>
       <div id="prMain" hidden>
-        <div id="prHoy"></div>
         <div class="prbar" hidden><span class="muted" id="prAct"></span><div class="btns prbtns" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ok prNuevo">➕ Nuevo préstamo</button><button type="button" class="btn ghost prMasB" onclick="this.parentElement.classList.toggle('abierto')" title="Más: nuevo cliente, traer o pegar del Excel">⋯ Más</button><button type="button" class="btn ghost small prXlsBtn">📊 Traer del Excel</button><button type="button" class="btn ghost small prPegaBtn">📋 Pegar del Excel</button></div></div>
         <div class="prtop"><input id="prQ" type="search" placeholder="🔍 Buscar cliente, cuenta o teléfono…" autocomplete="off" aria-label="Buscar en préstamos">
           <div class="pchips" id="prVista" role="group" aria-label="Sección" hidden><button data-v="lista" aria-pressed="true">📋 Préstamos</button><button data-v="abonar" aria-pressed="false">💵 Abonar</button><button data-v="clientes" aria-pressed="false">👤 Clientes</button><button data-v="ficha" aria-pressed="false">🗂️ Fichas</button></div></div>
@@ -1990,31 +1989,20 @@ $("prDias").onchange=()=>{try{localStorage.setItem("dalacell-prest-dias",$("prDi
 try{$("prTpl").value=localStorage.getItem(PR_TPLK)||PR_TPL_DEF}catch(_){$("prTpl").value=PR_TPL_DEF}
 $("prTpl").oninput=e=>{try{localStorage.setItem(PR_TPLK,e.target.value)}catch(_){}};
 $("prTplReset").onclick=()=>{$("prTpl").value=PR_TPL_DEF;try{localStorage.removeItem(PR_TPLK)}catch(_){}toast("Mensaje original")};
-/* 📅 Préstamos: resumen de hoy (solo lee, no cambia nada) */
-function prHoyRender(){const box=$("prHoy");if(!box||!DB||!DB.prest)return;
-  const hoy=isoD(new Date()),all=DB.prest.lista.map(prInfo),S=(l,f)=>l.reduce((a,x)=>a+f(x),0),nom=p=>cliBase(p.n)||p.n||"";
+/* 📅 Préstamos: datos para el cuadro "Hoy" de arriba (solo lee, no cambia nada; solo con la clave puesta) */
+window.__prHoyDatos=function(){if(!DB||!DB.prest||!prOk())return null;
+  const hoy=isoD(new Date()),all=DB.prest.lista.map(prInfo),S=(l,f)=>l.reduce((a,x)=>a+f(x),0);
   let cob=0,nab=0,sin=0,efe=0;all.forEach(x=>(x.p.ab||[]).forEach(a=>{if(a.f!==hoy||/según Excel|Pagos anteriores/i.test(a.d||""))return;cob+=+a.m||0;nab++;if(/sinpe/i.test(a.fp||""))sin+=+a.m||0;else if(/efect/i.test(a.fp||""))efe+=+a.m||0}));
   const nue=all.filter(x=>(x.p.creado||x.p.ini)===hoy&&(+x.p.pr||0)>0),toca=all.filter(x=>x.saldo>0&&x.dias===0),man=all.filter(x=>x.saldo>0&&x.dias===1),atr=all.filter(x=>x.saldo>0&&x.dias!=null&&x.dias<0);
-  const can=all.filter(x=>x.p.canc&&x.p.canc.f).sort((a,b)=>String(b.p.canc.f).localeCompare(String(a.p.canc.f))),canH=can.filter(x=>x.p.canc.f===hoy),ult=can[0];
-  const fecha=new Date(hoy+"T12:00:00").toLocaleDateString("es-CR",{weekday:"long",day:"numeric",month:"long"});
-  let cerr=false;try{cerr=sessionStorage.getItem("dlx-prh-cerrado")===hoy}catch(_){}
-  box.className=cerr?"min":"";
-  box.innerHTML=`<div class="rdh"><b>📅 Hoy en préstamos, ${esc(fecha)}</b><button type="button" id="prhT">${cerr?"Ver ▾":"Ocultar ▴"}</button></div><div class="rdg">
-  <a href="#" data-h="abonar" class="ok"><small>💵 Cobrado hoy</small><b>${money(cob)}</b><em>${nab} abono${nab===1?"":"s"}${sin||efe?" · SINPE "+money(sin)+" · Efectivo "+money(efe):""}</em></a>
-  <a href="#" data-h="todos"><small>🤝 Prestado hoy</small><b>${money(S(nue,x=>+x.p.pr||0))}</b><em>${nue.length} préstamo${nue.length===1?"":"s"} nuevo${nue.length===1?"":"s"}</em></a>
-  <a href="#" data-h="vyp"${toca.length?' class="hot"':""}><small>⏰ Les toca pagar hoy</small><b>${toca.length}</b><em>${toca.length?money(S(toca,x=>x.montoProx))+" · ":""}mañana ${man.length}</em></a>
-  <a href="#" data-h="ven"${atr.length?' class="mal"':""}><small>🔴 Préstamos atrasados</small><b>${atr.length}</b><em>${money(S(atr,x=>x.atrasado||x.montoProx))} vencido</em></a>
-  <a href="#" data-h="pag"><small>✅ Cancelados hoy</small><b>${canH.length}</b><em>${ult?"Último: "+esc(nom(ult.p))+" ("+fLarga(ult.p.canc.f).slice(0,5)+")":"ninguno todavía"}</em></a></div>`;
-  $("prhT").onclick=function(){const c=!box.classList.contains("min");box.classList.toggle("min",c);this.textContent=c?"Ver ▾":"Ocultar ▴";try{sessionStorage.setItem("dlx-prh-cerrado",c?hoy:"")}catch(_){}};
-  box.querySelectorAll("[data-h]").forEach(a=>a.onclick=e=>{e.preventDefault();const v=a.dataset.h;
-    if(v==="abonar"){const b=document.querySelector('#prVista [data-v="abonar"]');if(b)b.click();return}
-    const L=document.querySelector('#prVista [data-v="lista"]');if(L&&L.getAttribute("aria-pressed")!=="true")L.click();
-    setTimeout(()=>{const b=document.querySelector('#prVer [data-v="'+v+'"]');if(b)b.click();const t=$("prRes");if(t)t.scrollIntoView({block:"center",behavior:"smooth"})},120)})}
+  return{cob,nab,sin,efe,pres:S(nue,x=>+x.p.pr||0),nNue:nue.length,toca:toca.length,tocaM:S(toca,x=>x.montoProx),man:man.length,atr:atr.length,atrM:S(atr,x=>x.atrasado||x.montoProx)}};
+window.__prIr=function(v){if(v==="abonar"){const b=document.querySelector('#prVista [data-v="abonar"]');if(b)b.click();return}
+  const L=document.querySelector('#prVista [data-v="lista"]');if(L&&L.getAttribute("aria-pressed")!=="true")L.click();
+  setTimeout(()=>{const b=document.querySelector('#prVer [data-v="'+v+'"]');if(b)b.click();const t=$("prRes");if(t)t.scrollIntoView({block:"center",behavior:"smooth"})},120)};
 let prVis=[];
 function prRender(){
   try{rarosRender()}catch(_){}
   if(!DB)return;if($("cobros").hidden||cModo!=="prest"){prAlertas();return}
-  if(!DB.prest)DB.prest={act:new Date().toISOString(),fuente:"",lista:[]};$("prPend").hidden=DB.prest.lista.length>0||hecho(PPRE);$("prMain").hidden=false;prAlertas();if(!$("qaF").value)qaPrev(),$("qaF").value=isoD(new Date()),qaPrev();$("qaNs").innerHTML=prClientes().map(c=>c.n).sort().map(x=>`<option value="${esc(x)}">`).join("");if(!$("abF").value)$("abF").value=isoD(new Date());try{prHoyRender()}catch(_){}$("prVLista").hidden=prVista!=="lista";$("prVAbonar").hidden=prVista!=="abonar";$("prVCli").hidden=prVista!=="clientes";$("prVFicha").hidden=prVista!=="ficha";if(prVista==="ficha"){fxRender();return}document.querySelectorAll("#prVista button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===prVista));if(prVista==="abonar"){abRender();pgRender();return}if(prVista==="clientes"){clRender();fxCliRender();return}
+  if(!DB.prest)DB.prest={act:new Date().toISOString(),fuente:"",lista:[]};$("prPend").hidden=DB.prest.lista.length>0||hecho(PPRE);$("prMain").hidden=false;prAlertas();if(!$("qaF").value)qaPrev(),$("qaF").value=isoD(new Date()),qaPrev();$("qaNs").innerHTML=prClientes().map(c=>c.n).sort().map(x=>`<option value="${esc(x)}">`).join("");if(!$("abF").value)$("abF").value=isoD(new Date());try{window.__dlxResumen&&window.__dlxResumen()}catch(_){}$("prVLista").hidden=prVista!=="lista";$("prVAbonar").hidden=prVista!=="abonar";$("prVCli").hidden=prVista!=="clientes";$("prVFicha").hidden=prVista!=="ficha";if(prVista==="ficha"){fxRender();return}document.querySelectorAll("#prVista button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===prVista));if(prVista==="abonar"){abRender();pgRender();return}if(prVista==="clientes"){clRender();fxCliRender();return}
   const av=Math.max(0,parseInt($("prDias").value)||0),q=nrmQ($("prQ").value);
   const all=DB.prest.lista.map(prInfo);
   const S=(l,f)=>l.reduce((a,x)=>a+f(x),0),cnt=k=>all.filter(x=>x.e===k);
