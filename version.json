@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-16T14:50:00.000Z",
-  "notas": "🛍️ Tienda más moderna: mismos colores, tarjetas del mismo alto, fotos más grandes y botones flotantes más pequeños.",
+  "v": "2026-12-16T15:00:00.000Z",
+  "notas": "🧾 Administración más moderna: menú en cuadritos, Herramientas y Guardar lado a lado, filtros en una fila y botones flotantes más pequeños.",
   "paginas": {
     "acceder.html": "50",
-    "admin-clientes.html": "196",
+    "admin-clientes.html": "197",
     "admin.html": "103",
     "app.html": "55",
     "aprobar.html": "22",
@@ -12,7 +12,7 @@
     "cuenta.html": "32",
     "entrar.html": "42",
     "index.html": "60",
-    "panel.html": "79",
+    "panel.html": "80",
     "pedido.html": "37",
     "equipo.html": "23",
     "factura.html": "20",
