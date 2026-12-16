@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-16T16:20:00.000Z",
-  "notas": "🙋 El muñeco y el chat de la tienda ahora piden el nombre y el WhatsApp del cliente antes de mandar el pedido o la consulta. En el carrito, el nombre también es obligatorio.",
+  "v": "2026-12-16T16:30:00.000Z",
+  "notas": "📅 Resumen del día, botón ➕, ventanas que suben desde abajo, ↩ Deshacer al borrar y 📞 Llamar al mensajero desde Pedidos.",
   "paginas": {
     "acceder.html": "51",
-    "admin-clientes.html": "199",
+    "admin-clientes.html": "200",
     "admin.html": "103",
     "app.html": "55",
     "aprobar.html": "22",
@@ -12,7 +12,7 @@
     "cuenta.html": "32",
     "entrar.html": "42",
     "index.html": "62",
-    "panel.html": "82",
+    "panel.html": "83",
     "pedido.html": "38",
     "equipo.html": "23",
     "factura.html": "20",

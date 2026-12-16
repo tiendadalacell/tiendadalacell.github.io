@@ -1,4 +1,4 @@
-/* © 2026 DALACELL STORE — Mejoras de la administración: buscador general y menú corto en el celular.
+/* © 2026 DALACELL STORE — Mejoras de la administración: buscador general, menú corto, resumen del día, botón «+» y Deshacer al borrar.
    Solo lee los datos para buscar; no guarda ni cambia nada. */
 (function(){
   if (window.__dlxAdmM) return; window.__dlxAdmM = 1;
@@ -66,6 +66,85 @@
     b.onclick = abrir; nav.parentNode.insertBefore(b, nav);
   }
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") cerrar(); if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); abrir(); } });
-  function iniciar(){ botonBuscar(); menuCorto(); }
+
+  /* ---------- Resumen del día ---------- */
+  var hoyISO = function(){ var d = new Date(Date.now() - 6 * 36e5); return d.toISOString().slice(0, 10); }; /* hora de Costa Rica */
+  function diasDesde(f){ return f ? Math.floor((Date.parse(hoyISO()) - Date.parse(f)) / 864e5) : 0; }
+  function resumen(){
+    var DB = window.__acDB && window.__acDB(), nav = document.querySelector(".atabs"); if (!DB || !nav) return;
+    var box = $("rdBox"); if (!box) { box = document.createElement("div"); box.id = "rdBox"; nav.parentNode.insertBefore(box, nav); }
+    var h = hoyISO(), cob = 0, nab = 0, ven = 0, atr = 0, sinp = 0, efe = 0;
+    (DB.clientes || []).forEach(function(c){ var s = saldo(c);
+      (c.abonos || []).forEach(function(a){ if (a.f === h) { cob += +a.m || 0; nab++; if (/sinpe/i.test(a.fp || "")) sinp += +a.m || 0; else if (/efect/i.test(a.fp || "")) efe += +a.m || 0; } });
+      (c.compras || []).forEach(function(x){ if (x.f === h) ven += (+x.c || 1) * (+x.p || 0); });
+      if (s > 0) { var u = (c.abonos || []).concat(c.compras || []).map(function(x){ return x.f; }).filter(Boolean).sort().pop(); if (u && diasDesde(u) > 30) atr++; } });
+    var P = DB.pedidos || [], pen = P.filter(function(p){ return p.est === "pendiente"; }).length,
+        cam = P.filter(function(p){ return p.ment && p.ment.est === "camino"; }).length,
+        ent = P.filter(function(p){ return p.ment && p.ment.est === "entregado" && String(p.ment.fe || "").slice(0, 10) === h; }).length;
+    var fecha = new Date(h + "T12:00:00").toLocaleDateString("es-CR", { weekday: "long", day: "numeric", month: "long" });
+    var cerrado = false; try { cerrado = sessionStorage.getItem("dlx-rd-cerrado") === h; } catch (_) {}
+    box.className = cerrado ? "min" : "";
+    box.innerHTML = '<div class="rdh"><b>📅 Hoy, ' + esc(fecha) + '</b><button type="button" id="rdT">' + (cerrado ? "Ver ▾" : "Ocultar ▴") + "</button></div>" +
+      '<div class="rdg">' +
+      '<a href="#pagos" class="ok"><small>💵 Cobrado hoy</small><b>' + money(cob) + "</b><em>" + nab + " abono" + (nab === 1 ? "" : "s") + (sinp || efe ? " · SINPE " + money(sinp) + " · Efectivo " + money(efe) : "") + "</em></a>" +
+      '<a href="#" data-rd="fac"><small>🧾 Vendido hoy</small><b>' + money(ven) + "</b><em>en facturas</em></a>" +
+      '<a href="#pedidos"' + (pen ? ' class="hot"' : "") + '><small>🛒 Pedidos pendientes</small><b>' + pen + "</b><em>" + (cam ? "🛵 " + cam + " en camino" : "ninguno en camino") + (ent ? " · ✅ " + ent + " entregado" + (ent === 1 ? "" : "s") + " hoy" : "") + "</em></a>" +
+      '<a href="#" data-rd="atr"' + (atr ? ' class="mal"' : "") + '><small>🔴 Cuentas atrasadas</small><b>' + atr + "</b><em>más de 30 días sin abonar</em></a></div>";
+    $("rdT").onclick = function(){ var c = !box.classList.contains("min"); box.classList.toggle("min", c); this.textContent = c ? "Ver ▾" : "Ocultar ▴"; try { sessionStorage.setItem("dlx-rd-cerrado", c ? h : ""); } catch (_) {} };
+    box.querySelectorAll("[data-rd]").forEach(function(a){ a.onclick = function(e){ e.preventDefault(); irFacturas(a.dataset.rd === "atr" ? "at" : ""); }; });
+  }
+  function irFacturas(fil){
+    try { window.__acH.setCur(null); } catch (_) {}
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    try { window.__acVista(); window.__acH.renderList(); window.__acH.renderEditor(); var l = $("layout"); if (l) l.classList.remove("editing"); } catch (_) {}
+    if (fil) setTimeout(function(){ var b = document.querySelector('[data-ff="' + fil + '"]'); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); var t = document.querySelector(".ftbl"); if (t) t.scrollIntoView({ block: "start" }); }, 150);
+  }
+
+  /* ---------- Botón "+" ---------- */
+  function fab(){
+    if ($("fabB")) return;
+    var w = document.createElement("div"); w.id = "fabW";
+    w.innerHTML = '<div id="fabM" hidden><button type="button" data-f="fac">🧾 <span>Nueva factura</span></button><button type="button" data-f="abo">💵 <span>Registrar abono</span></button>' +
+      '<button type="button" data-f="ped">🛒 <span>Registrar pedido</span></button><button type="button" data-f="men">🛵 <span>Entregas de mensajeros</span></button><button type="button" data-f="bus">🔎 <span>Buscar</span></button></div>' +
+      '<button type="button" id="fabB" aria-label="Agregar">+</button>';
+    document.body.appendChild(w);
+    var M = $("fabM"), B = $("fabB"), tog = function(v){ M.hidden = !v; B.classList.toggle("on", v); };
+    B.onclick = function(){ tog(M.hidden); };
+    document.addEventListener("click", function(e){ if (!M.hidden && !e.target.closest("#fabW")) tog(false); });
+    M.onclick = function(e){ var b = e.target.closest("[data-f]"); if (!b) return; tog(false); var k = b.dataset.f;
+      if (k === "fac") { irFacturas(""); setTimeout(function(){ var n = $("newC"); if (n) n.click(); }, 200); }
+      else if (k === "abo") { abrir(); setTimeout(function(){ var r = $("gbR"); if (r) r.innerHTML = '<p class="vacio">💵 Escriba el nombre o teléfono del cliente para abrir su cuenta y anotar el abono.</p>'; }, 60); }
+      else if (k === "ped") { location.hash = "#pedidos"; setTimeout(function(){ var n = $("pdNew"); if (n) n.click(); }, 300); }
+      else if (k === "men") { location.hash = "#pedidos"; setTimeout(function(){ var n = $("pdInfB"); if (n) n.click(); }, 300); }
+      else if (k === "bus") abrir(); };
+  }
+
+  /* ---------- Deshacer al borrar ---------- */
+  var snap = null, snapT = 0, vigila = 0;
+  function tamano(DB){ var n = 0; (DB.clientes || []).forEach(function(c){ n += 1 + (c.compras || []).length + (c.abonos || []).length; }); n += (DB.pedidos || []).length; ((DB.prest && DB.prest.lista) || []).forEach(function(p){ n += 1 + (p.ab || []).length; }); (DB.gastos || []).forEach(function(){ n++; }); return n; }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button,a"); if (!b || b.closest("#dlxUndo")) return;
+    var t = (b.textContent || "") + " " + (b.title || "") + " " + (b.getAttribute("aria-label") || "") + " " + (b.dataset.a || "") + " " + (b.dataset.coa || "");
+    if (!/🗑|borrar|eliminar|quitar/i.test(t)) return;
+    var DB = window.__acDB && window.__acDB(); if (!DB) return;
+    try { if (!snap || Date.now() - snapT > 4000) { snap = JSON.stringify(DB); snapT = Date.now(); } } catch (_) { return; }
+    var antes = tamano(DB), ini = Date.now(); clearInterval(vigila);
+    vigila = setInterval(function(){ var D = window.__acDB && window.__acDB(); if (!D) return;
+      if (tamano(D) < antes) { clearInterval(vigila); ofrecer(snap); snap = null; }
+      else if (Date.now() - ini > 90000) { clearInterval(vigila); snap = null; } }, 700);
+  }, true);
+  function ofrecer(s){
+    var u = $("dlxUndo"); if (u) u.remove(); u = document.createElement("div"); u.id = "dlxUndo";
+    u.innerHTML = '<span>🗑 Se borró.</span><button type="button">↩ Deshacer</button><i></i>'; document.body.appendChild(u);
+    var fin = setTimeout(function(){ u.remove(); }, 12000);
+    u.querySelector("button").onclick = function(){ clearTimeout(fin);
+      try { var DB = window.__acDB(), o = JSON.parse(s); Object.keys(DB).forEach(function(k){ delete DB[k]; }); Object.keys(o).forEach(function(k){ DB[k] = o[k]; });
+        var H = window.__acH; try { H.setCur(null); } catch (_) {} H.saveDraft(); try { window.__acVista(); H.renderList(); H.renderEditor(); } catch (_) {} try { H.guardarNube(true); } catch (_) {}
+        u.innerHTML = "<span>✅ Listo, se recuperó.</span>"; setTimeout(function(){ u.remove(); }, 2500);
+      } catch (_) { u.innerHTML = "<span>No se pudo deshacer. Use 🛟 Recuperar en Herramientas.</span>"; setTimeout(function(){ u.remove(); }, 4000); } };
+  }
+  function iniciar(){ botonBuscar(); menuCorto(); fab();
+    var t = setInterval(function(){ if (window.__acDB && window.__acDB()) { clearInterval(t); resumen(); } }, 800);
+    setInterval(function(){ if (!document.hidden) resumen(); }, 30000); window.addEventListener("hashchange", function(){ setTimeout(resumen, 100); }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
 })();
