@@ -154,7 +154,7 @@ html #rdBox .rdg a{display:flex;flex-direction:column;gap:1px;text-decoration:no
 html #rdBox .rdg small{font-size:.74rem;color:#6B7280;font-weight:600}
 html #rdBox .rdg b{font:800 1.3rem var(--display,Inter);letter-spacing:-.02em}
 html #rdBox .rdg em{font-style:normal;font-size:.7rem;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html #rdBox .rdg a.ok b{color:#15803D}html #rdBox .rdg a.hot b{color:#6D28D9}html #rdBox .rdg a.mal b{color:#DC2626}
+html #rdBox .rdg a.on{border-color:#7C3AED;box-shadow:0 0 0 2px rgba(124,58,237,.35)}html #rdBox .rdg a.ok b{color:#15803D}html #rdBox .rdg a.hot b{color:#6D28D9}html #rdBox .rdg a.mal b{color:#DC2626}
 /* Préstamos: resumen de hoy */
 html #prHoy{background:linear-gradient(135deg,#EDE4FF,#FFFFFF 45%);border:1px solid rgba(124,58,237,.22);border-radius:18px;padding:12px;margin:0 0 10px;box-shadow:0 10px 26px -18px rgba(23,10,60,.6);color:#141A24}
 html #prHoy .rdh{display:flex;align-items:center;gap:8px;margin:0 2px 8px}
