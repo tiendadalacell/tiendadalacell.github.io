@@ -4571,6 +4571,80 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
 
 
 <script>window.GUARDADO_CLARO={status:"status",row:".actrow",despues:".bar",guardar:"publish",despuesConectar:function(){try{guardarNube(true)}catch(_){}}}</script><script src="guardado-claro.js?v=1"></script>
+<!-- ☰ Menú lateral (dic 2026): el buscador, la barra "Hoy", los botones de secciones y el estado de guardado viven en un panel que sale de la izquierda
+     al tocar "☰ Menú" (se cierra tocando afuera, con ✕, deslizando a la izquierda o con Esc). El cuadro "Préstamos hoy" sigue a la vista en Préstamos
+     y el aviso rojo de error de guardado siempre se ve. Solo cambia cómo se ve; no toca los datos. -->
+<style>
+#mnBtn{flex:none;position:relative;gap:8px;font-weight:800}
+#mnBtn .hb{display:inline-grid;gap:3px;width:18px}#mnBtn .hb i{display:block;height:2.5px;border-radius:2px;background:currentColor}
+#mnBtn .hb i:nth-child(2){width:70%}
+#mnBtn .nb{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#dc2626;color:#fff;font:800 .72rem/20px system-ui;text-align:center;box-shadow:0 0 0 2px #fff}
+#mnBtn .nd{position:absolute;top:-4px;left:-4px;width:12px;height:12px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 2px #fff}
+.actrow .gpill:not([data-e=bad]):not([data-e=off]){display:none!important}
+#mnBg{position:fixed;inset:0;z-index:9990;background:rgba(8,4,16,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+#mnDr{position:fixed;top:0;left:0;bottom:0;z-index:9991;width:min(400px,90vw);background:linear-gradient(180deg,#140a24,#09050f 60%);color:#f3e8ff;border-right:1px solid rgba(168,85,247,.35);box-shadow:20px 0 60px rgba(0,0,0,.6);transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;overscroll-behavior:contain}
+body.mnOn #mnBg{opacity:1;pointer-events:auto}body.mnOn #mnDr{transform:none}body.mnOn{overflow:hidden}
+#mnDr header{display:flex;align-items:center;gap:12px;padding:18px 18px 12px}
+#mnDr header .lg{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#a855f7,#6d28d9);display:grid;place-items:center;font:900 1.2rem system-ui;color:#fff;box-shadow:0 0 18px rgba(168,85,247,.55)}
+#mnDr header small{display:block;font:700 .68rem system-ui;letter-spacing:.12em;color:#c4b5fd;text-transform:uppercase}#mnDr header b{font:800 1.1rem system-ui}
+#mnX{margin-left:auto;width:42px;height:42px;border-radius:13px;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.12);color:#fff;font-size:1.1rem;cursor:pointer}
+#mnIn{flex:1;overflow-y:auto;padding:4px 16px 16px;display:flex;flex-direction:column;gap:12px}
+#mnDr .tabrow{display:flex;flex-direction:column;gap:12px;padding:0!important;margin:0!important;max-width:none!important;width:auto!important}
+#mnDr #gbBtn{width:100%;margin:0!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(168,85,247,.4)!important;color:#e9d5ff!important;border-radius:14px!important;min-height:50px}
+#mnDr #gbBtn span{color:#d8b4fe!important}
+#mnDr #rdBox{margin:0!important}
+#mnDr h6{margin:4px 2px -4px;font:800 .7rem system-ui;letter-spacing:.12em;color:#a78bfa;text-transform:uppercase}
+#mnDr .atabs{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;background:transparent!important;padding:0!important;max-width:none!important}
+#mnDr .atabs a,#mnDr .atabs a.ext{display:flex!important;min-height:76px;background:rgba(255,255,255,.05)!important;border:1px solid rgba(168,85,247,.22);color:#ede9fe!important;border-radius:16px!important}
+#mnDr .atabs a .tl{color:#ede9fe!important;font-size:.8rem}
+#mnDr .atabs a i{font-size:1.6rem}
+#mnDr .atabs a:hover{background:rgba(168,85,247,.18)!important;transform:translateY(-2px)}
+#mnDr .atabs a[aria-current="page"]{background:linear-gradient(135deg,#a855f7,#6d28d9)!important;border-color:transparent;box-shadow:0 0 22px rgba(168,85,247,.55)!important}
+#mnDr .atabs .masbtn{display:none!important}
+#mnDr .atabs a .bdg{box-shadow:0 0 0 2px #140a24}
+#mnEst{margin:0 16px 16px;padding:12px 14px;border-radius:14px;font:700 .9rem system-ui;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+#mnEst[data-e=ok]{color:#86efac;border-color:rgba(34,197,94,.35)}#mnEst[data-e=pend]{color:#fcd34d;border-color:rgba(245,158,11,.4)}#mnEst[data-e=saving]{color:#d8b4fe}
+#mnEst[data-e=bad],#mnEst[data-e=off]{color:#fca5a5;border-color:rgba(239,68,68,.45)}
+#mnEst i{font-style:normal}
+.mnPrW{margin-top:12px}
+@media(max-width:700px){#mnBtn{flex:1;justify-content:center}}
+@media(prefers-reduced-motion:reduce){#mnDr,#mnBg{transition:none}}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var row=document.querySelector(".actrow"),tr=document.querySelector(".tabrow"),bar=document.querySelector(".bar");if(!row||!tr||!bar)return;
+  // Botón ☰ Menú
+  var b=document.createElement("button");b.type="button";b.className="btn act";b.id="mnBtn";b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","mnDr");
+  b.innerHTML='<span class="hb" aria-hidden="true"><i></i><i></i><i></i></span>Menú';row.insertBefore(b,row.firstChild);
+  // Panel lateral
+  var bg=document.createElement("div");bg.id="mnBg";
+  var dr=document.createElement("aside");dr.id="mnDr";dr.setAttribute("aria-label","Menú");dr.setAttribute("aria-hidden","true");
+  dr.innerHTML='<header><span class="lg">D</span><div><small>DALACELL STORE</small><b>Menú</b></div><button type="button" id="mnX" aria-label="Cerrar menú">✕</button></header><div id="mnIn"></div><div id="mnEst" data-e="pend"></div>';
+  document.body.appendChild(bg);document.body.appendChild(dr);
+  $("mnIn").appendChild(tr);
+  var nav=tr.querySelector(".atabs"),h=document.createElement("h6");h.textContent="Secciones";tr.insertBefore(h,nav);
+  function pon(on){document.body.classList.toggle("mnOn",on);b.setAttribute("aria-expanded",String(on));dr.setAttribute("aria-hidden",String(!on));
+    if(on){est();setTimeout(function(){var a=nav.querySelector('[aria-current="page"]')||$("mnX");try{a.focus({preventScroll:true})}catch(_){}},320)}}
+  b.onclick=function(){pon(true)};$("mnX").onclick=function(){pon(false);b.focus()};bg.onclick=function(){pon(false)};
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.body.classList.contains("mnOn"))pon(false)});
+  tr.addEventListener("click",function(e){if(e.target.closest(".atabs a")||e.target.closest("#gbBtn")||e.target.closest("#rdBox a"))setTimeout(function(){pon(false)},0)});
+  var x0=null;dr.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+  dr.addEventListener("touchend",function(e){if(x0!==null&&e.changedTouches[0].clientX-x0<-70)pon(false);x0=null},{passive:true});
+  // Estado de guardado y avisos en el botón
+  function est(){var p=row.querySelector(".gpill"),e=$("mnEst");if(p){e.dataset.e=p.dataset.e||"pend";e.innerHTML=p.innerHTML}
+    var n=0;nav.querySelectorAll(".bdg").forEach(function(x){n+=parseInt(x.textContent,10)||0});
+    var nb=b.querySelector(".nb");if(n){if(!nb){nb=document.createElement("span");nb.className="nb";b.appendChild(nb)}nb.textContent=n>99?"99+":n}else if(nb)nb.remove();
+    var nd=b.querySelector(".nd"),pend=p&&p.dataset.e==="pend";if(pend&&!nd){nd=document.createElement("span");nd.className="nd";nd.title="Hay cambios por subir";b.appendChild(nd)}else if(!pend&&nd)nd.remove()}
+  // "Préstamos hoy" queda a la vista en la página, no dentro del menú
+  var prW=document.createElement("div");prW.className="wrap mnPrW";bar.appendChild(prW);
+  function pr(){var r=$("rdBox");if(!r){var g0=$("gbBtn");if(g0&&g0.parentNode===tr&&tr.firstChild!==g0)tr.insertBefore(g0,tr.firstChild);return}var esPr=/Préstamos hoy/.test(r.textContent);
+    if(esPr&&r.parentNode!==prW)prW.appendChild(r);else if(!esPr&&r.parentNode!==tr)tr.insertBefore(r,h);prW.hidden=!esPr;
+    var g=$("gbBtn");if(g&&g.parentNode===tr&&tr.firstChild!==g)tr.insertBefore(g,tr.firstChild);
+    if(!esPr&&r.nextSibling!==h)tr.insertBefore(r,h)}
+  setInterval(function(){pr();est()},700);window.addEventListener("hashchange",function(){setTimeout(pr,150)});pr();est();
+})();
+</script>
 </body>
 </html>
 
