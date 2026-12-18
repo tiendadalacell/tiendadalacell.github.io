@@ -1670,6 +1670,248 @@ window.CATALOGO = [
   "cat": "Tenis de dama",
   "items": [
    {
+    "id": "pabmxr253f4101",
+    "n": "Tenis Nike M2K Tekno blanco (NK290-3)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2131d1ab7dd506e6.jpg"
+   },
+   {
+    "id": "pabmxr253f4102",
+    "n": "Tenis Nike M2K Tekno blanco y beige (NK290-2)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1d1f834b561349b7.jpg"
+   },
+   {
+    "id": "pabmxr253f4104",
+    "n": "Tenis Nike Air Force 1 Mid blanco (N602A-3)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/792a9afd5bc4d495.jpg"
+   },
+   {
+    "id": "pabmxr253f4105",
+    "n": "Tenis Nike M2K Tekno blanco y celeste (NK290-4)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4cb89c15e707002d.jpg"
+   },
+   {
+    "id": "pabmxr253f4107",
+    "n": "Tenis Vans Knu Skool negro (VA767-1)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/91403c4c00b71678.jpg"
+   },
+   {
+    "id": "pabmxr253f4109",
+    "n": "Tenis Vans Knu Skool gris y celeste (VA767-3)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/32a33d00f09eb9e6.jpg"
+   },
+   {
+    "id": "pabmxr253f410a",
+    "n": "Tenis Vans Knu Skool blanco (VA767-4)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a69398c26f058785.jpg"
+   },
+   {
+    "id": "pabmxr253f410b",
+    "n": "Tenis Vans Knu Skool negro y blanco (VA767-2)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f0364eb331f31030.jpg"
+   },
+   {
+    "id": "pabmxr253f410e",
+    "n": "Tenis New Balance blanco (NBV5-4)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c8bb93eb72c70917.jpg"
+   },
+   {
+    "id": "pabmxr253f410g",
+    "n": "Tenis New Balance negro (NBV5-6)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7df88cfd34e8fdeb.jpg"
+   },
+   {
+    "id": "pabmxr253f410h",
+    "n": "Tenis New Balance negro y blanco (NBV5-5)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1ea2a8bf565d430d.jpg"
+   },
+   {
+    "id": "pabmxr253f410m",
+    "n": "Tenis New Balance 2002R beige (NB2002-6)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e50bffaa1ee7af9a.jpg"
+   },
+   {
+    "id": "pabmxr253f410n",
+    "n": "Tenis New Balance 2002R negro (NB2002-7)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/41292ec0ebb99c8d.jpg"
+   },
+   {
+    "id": "pabmxr253f410o",
+    "n": "Tenis New Balance 2002R blanco (NB2002-8)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/48c712ca1bc73882.jpg"
+   },
+   {
+    "id": "pabmxr253f410v",
+    "n": "Tenis Nike Air Max DN blanco (DN2-4)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/510685d402126e09.jpg"
+   },
+   {
+    "id": "pabmxr253f410w",
+    "n": "Tenis Nike Air Max DN gris oscuro (DN2-5)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/afd75f2dd0083c4f.jpg"
+   },
+   {
+    "id": "pabmxr253f410y",
+    "n": "Tenis New Balance 1000 blanco (NB100-6)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0ea91b565b8e6fab.jpg"
+   },
+   {
+    "id": "pabmxr253f410z",
+    "n": "Tenis New Balance 1000 negro (NB100-7)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/95e8ae6c55f75d73.jpg"
+   },
+   {
+    "id": "pabmxr253f4113",
+    "n": "Tenis Puma negro (PM720-1)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/433151aae3c3958c.jpg"
+   },
+   {
+    "id": "pabmxr253f4114",
+    "n": "Tenis Adidas Campus negro (AD190-6)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b2158b83d8ae08ae.jpg"
+   },
+   {
+    "id": "pabmxr253f4115",
+    "n": "Tenis Puma blanco (PM720-2)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3cce080e77681c2e.jpg"
+   },
+   {
+    "id": "pabmxr253f4116",
+    "n": "Tenis Adidas Campus negro total (AD190-4)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/05ab8066432927cf.jpg"
+   },
+   {
     "id": "t1",
     "n": "Tenis running negro con detalle plateado",
     "d": "Suela alta y cómoda para caminar o correr. Tallas 36 al 40.",
@@ -6767,6 +7009,226 @@ window.CATALOGO = [
  {
   "cat": "Tenis de hombre",
   "items": [
+   {
+    "id": "pabmxr253f4100",
+    "n": "Tenis Nike Air Force 1 blanco (N601-3)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d6d985a74c2d01c4.jpg"
+   },
+   {
+    "id": "pabmxr253f4103",
+    "n": "Tenis Nike M2K Tekno blanco y negro (NK290-1)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fec0238b0cd5a358.jpg"
+   },
+   {
+    "id": "pabmxr253f4106",
+    "n": "Tenis Nike Air Force 1 Mid blanco (N602A-2)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ee125e0be37b217b.jpg"
+   },
+   {
+    "id": "pabmxr253f4108",
+    "n": "Tenis Nike Air Force 1 Mid negro (N602A-1)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/eee08cec00535a5c.jpg"
+   },
+   {
+    "id": "pabmxr253f410c",
+    "n": "Tenis New Balance blanco (NBV5-2)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9beca5f6f5f37aa3.jpg"
+   },
+   {
+    "id": "pabmxr253f410d",
+    "n": "Tenis New Balance negro (NBV5-3)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6c8f3e555b17ea42.jpg"
+   },
+   {
+    "id": "pabmxr253f410f",
+    "n": "Tenis New Balance negro y blanco (NBV5-1)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c00caac3d98b70e5.jpg"
+   },
+   {
+    "id": "pabmxr253f410i",
+    "n": "Tenis New Balance 2002R gris claro (NB2002-2)",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/36193efdcbb228fa.jpg"
+   },
+   {
+    "id": "pabmxr253f410j",
+    "n": "Tenis New Balance 2002R blanco (NB2002-5)",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2fc2e70a41723d67.jpg"
+   },
+   {
+    "id": "pabmxr253f410k",
+    "n": "Tenis New Balance 2002R gris (NB2002-3)",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c42001a494343100.jpg"
+   },
+   {
+    "id": "pabmxr253f410l",
+    "n": "Tenis New Balance 2002R negro (NB2002-4)",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/83ffc7dfbe5f769f.jpg"
+   },
+   {
+    "id": "pabmxr253f410p",
+    "n": "Tenis New Balance 2002R negro y gris (NB2002-1)",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8e4c552fdeb1a5aa.jpg"
+   },
+   {
+    "id": "pabmxr253f410q",
+    "n": "Tenis Nike Air Max Plus TN blanco (TN250-2)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ac8ff8abb817f9ba.jpg"
+   },
+   {
+    "id": "pabmxr253f410r",
+    "n": "Tenis Nike Air Max Plus TN negro y rojo (TN250-3)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/009ee7770ef3ddf8.jpg"
+   },
+   {
+    "id": "pabmxr253f410s",
+    "n": "Tenis Nike Air Max DN blanco (DN2-2)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e61513087c91810e.jpg"
+   },
+   {
+    "id": "pabmxr253f410t",
+    "n": "Tenis Nike Air Max DN gris oscuro (DN2-1)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fe6eecf61bc64315.jpg"
+   },
+   {
+    "id": "pabmxr253f410u",
+    "n": "Tenis Nike Air Max Plus TN negro (TN250-1)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/bf0d667b79f4da30.jpg"
+   },
+   {
+    "id": "pabmxr253f410x",
+    "n": "Tenis Nike Air Max DN gris y rojo (DN2-3)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/81bff1207ea1afc9.jpg"
+   },
+   {
+    "id": "pabmxr253f4117",
+    "n": "Tenis Adidas Campus negro total (AD190-1)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/657cd99a121cb4d7.jpg"
+   },
+   {
+    "id": "pabmxr253f4118",
+    "n": "Tenis Adidas Campus negro (AD190-3)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/141900d2deaef653.jpg"
+   },
    {
     "id": "t2",
     "n": "Tenis running todo negro",
@@ -22331,6 +22793,116 @@ window.CATALOGO = [
  {
   "cat": "Ropa de hombre",
   "items": [
+   {
+    "id": "pabmxr253f4110",
+    "n": "Jacket Blackout negra (WB24424)",
+    "d": "Impermeable y cortaviento, con gorro ajustable. Tallas S, M, L y XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/df44cecd447e3e99.jpg"
+   },
+   {
+    "id": "pabmxr253f4111",
+    "n": "Jacket Blackout vino (WB24425)",
+    "d": "Impermeable y cortaviento, con gorro ajustable. Tallas S, M, L y XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/67d36453cbaaf203.jpg"
+   },
+   {
+    "id": "pabmxr253f4112",
+    "n": "Jacket Blackout gris (WB24426)",
+    "d": "Impermeable y cortaviento, con gorro ajustable. Tallas S, M, L y XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/805ddae4a238648e.jpg"
+   },
+   {
+    "id": "pabmxr253f4119",
+    "n": "Jeans Psycho Sixteen azul oscuro",
+    "d": "Tallas 30 al 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3877e5918aaf9894.jpg"
+   },
+   {
+    "id": "pabmxr253f411a",
+    "n": "Jeans Psycho Sixteen azul claro rasgado (PB5399)",
+    "d": "Corte regular. Tallas 30 al 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2cf36eb2af1da36a.jpg"
+   },
+   {
+    "id": "pabmxr253f411b",
+    "n": "Jeans Psycho Sixteen negro (PB5416)",
+    "d": "Corte regular. Tallas 30 al 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/52db5c9386eac889.jpg"
+   },
+   {
+    "id": "pabmxr253f411c",
+    "n": "Jeans Psycho Sixteen gris (PB5425)",
+    "d": "Tallas 30 al 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c1c48c4756aafa36.jpg"
+   },
+   {
+    "id": "pabmxr253f411d",
+    "n": "Jeans Psycho Sixteen azul oscuro (PB5366)",
+    "d": "Corte recto. Tallas 30 al 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/726fe43659d7b351.jpg"
+   },
+   {
+    "id": "pabmxr253f411f",
+    "n": "Jeans Psycho Sixteen azul (PB5360)",
+    "d": "Corte recto. Tallas 30 al 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f5a6ce5df7f184ce.jpg"
+   },
+   {
+    "id": "pabmxr253f411h",
+    "n": "Jacket Blackout beige y negra",
+    "d": "Impermeable y cortaviento, con gorro y cintura ajustables. Tallas S a la XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/855d70cf0de9aee8.jpg"
+   },
    {
     "id": "pdr0586d08e9c0",
     "n": "Camisa polo de hombre",
@@ -38674,6 +39246,28 @@ window.CATALOGO = [
   "cat": "Pantalonetas de hombre",
   "items": [
    {
+    "id": "pabmxr253f411e",
+    "n": "Short jeans Psycho Sixteen azul claro (PBS3100)",
+    "d": "Tallas 30 al 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3f52d3ce0d4d3390.jpg"
+   },
+   {
+    "id": "pabmxr253f411g",
+    "n": "Short jeans Psycho Sixteen negro (PBS3096)",
+    "d": "Corte regular. Tallas 30 al 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/833054adaa703eec.jpg"
+   },
+   {
     "id": "piczytp8phtu",
     "n": "Pantaloneta jeans azul rota",
     "d": "Tallas: 30, 32, 34, 36, 38.",
@@ -41597,6 +42191,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-16T13:44:54.000Z";
+window.PRODUCTOS_ACT = "2026-12-18T14:12:17.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
