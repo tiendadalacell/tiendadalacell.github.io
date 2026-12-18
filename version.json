@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-16T16:30:00.000Z",
-  "notas": "📅 Resumen del día, botón ➕, ventanas que suben desde abajo, ↩ Deshacer al borrar y 📞 Llamar al mensajero desde Pedidos.",
+  "v": "2026-12-18T14:21:03.000Z",
+  "notas": "☰ Menú lateral moderno en el Panel y en Clientes y saldos, y cuadros del Panel en negro con morado neón.",
   "paginas": {
     "acceder.html": "51",
-    "admin-clientes.html": "200",
+    "admin-clientes.html": "201",
     "admin.html": "103",
     "app.html": "55",
     "aprobar.html": "22",
@@ -12,7 +12,7 @@
     "cuenta.html": "32",
     "entrar.html": "42",
     "index.html": "62",
-    "panel.html": "83",
+    "panel.html": "84",
     "pedido.html": "38",
     "equipo.html": "23",
     "factura.html": "20",
