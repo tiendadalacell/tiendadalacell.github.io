@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"panel.html",V:"83"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"panel.html",V:"84"};</script><script src="actualizar.js" defer></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Panel · DALACELL STORE</title>
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><meta name="theme-color" content="#3B0F8C"><link rel="manifest" href="manifest.webmanifest">
@@ -677,5 +677,71 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&ir(a.getAttribute("href")))e.preventDefault()});
  addEventListener("hashchange",function(){ir(location.hash)});ir(location.hash);
 })();</script>
+<!-- ✨ Panel moderno (dic 2026): las secciones de arriba pasan a un menú lateral (☰ Menú, igual que en Clientes y saldos)
+     y los cuadros del Panel quedan oscuros con morado neón. Solo cambia cómo se ve; no toca los datos. -->
+<style>
+/* Botón ☰ Menú */
+#pmBar{display:flex;align-items:center;gap:10px;margin:16px 0 6px}
+#pmBtn{display:inline-flex;align-items:center;gap:10px;position:relative;min-height:46px;padding:0 18px 0 14px;border-radius:14px;border:1px solid rgba(168,85,247,.45);background:linear-gradient(135deg,#1c1030,#120a1f);color:#f3e8ff;font:800 .98rem Inter,system-ui;cursor:pointer;box-shadow:0 0 0 0 rgba(168,85,247,.4),0 8px 22px -10px rgba(168,85,247,.7);transition:transform .15s,box-shadow .2s}
+#pmBtn:hover{transform:translateY(-1px);box-shadow:0 0 18px rgba(168,85,247,.45)}
+#pmBtn .hbx{display:inline-grid;gap:3px;width:18px}#pmBtn .hbx i{display:block;height:2.5px;border-radius:2px;background:#d8b4fe}#pmBtn .hbx i:nth-child(2){width:70%}
+#pmBtn .nb{position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#dc2626;color:#fff;font:800 .74rem/22px Inter,system-ui;text-align:center;box-shadow:0 0 0 2px #0b0712}
+#pmBar .ub{color:#a78bfa;font:600 .88rem Inter,system-ui}
+/* Panel lateral */
+#pmBg{position:fixed;inset:0;z-index:9990;background:rgba(8,4,16,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+#pmDr{position:fixed;top:0;left:0;bottom:0;z-index:9991;width:min(380px,88vw);background:linear-gradient(180deg,#140a24,#09050f 60%);color:#f3e8ff;border-right:1px solid rgba(168,85,247,.35);box-shadow:20px 0 60px rgba(0,0,0,.6);transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column}
+body.pmOn #pmBg{opacity:1;pointer-events:auto}body.pmOn #pmDr{transform:none}body.pmOn{overflow:hidden}
+#pmDr header{display:flex;align-items:center;gap:12px;padding:18px 18px 12px}
+#pmDr header .lg{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#a855f7,#6d28d9);display:grid;place-items:center;font:900 1.2rem system-ui;color:#fff;box-shadow:0 0 18px rgba(168,85,247,.55)}
+#pmDr header small{display:block;font:700 .68rem system-ui;letter-spacing:.12em;color:#c4b5fd;text-transform:uppercase}#pmDr header b{font:800 1.1rem system-ui}
+#pmX{margin-left:auto;width:42px;height:42px;border-radius:13px;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.12);color:#fff;font-size:1.1rem;cursor:pointer}
+#pmIn{flex:1;overflow-y:auto;padding:4px 16px 20px}
+#pmIn h6{margin:6px 2px 10px;font:800 .7rem system-ui;letter-spacing:.12em;color:#a78bfa;text-transform:uppercase}
+#pmDr .ptabs{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;background:transparent!important;padding:0!important;margin:0!important;overflow:visible!important;border-radius:0!important;box-shadow:none!important}
+#pmDr .ptabs a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:78px;padding:8px 4px!important;border-radius:16px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(168,85,247,.22);color:#ede9fe!important;font:700 .8rem Inter,system-ui!important;text-align:center;white-space:normal!important;position:relative;box-shadow:none!important}
+#pmDr .ptabs a .em{font-size:1.6rem;line-height:1}
+#pmDr .ptabs a:hover{background:rgba(168,85,247,.18)!important;transform:translateY(-2px)}
+#pmDr .ptabs a[aria-current="page"]{background:linear-gradient(135deg,#a855f7,#6d28d9)!important;border-color:transparent;color:#fff!important;box-shadow:0 0 22px rgba(168,85,247,.55)!important}
+#pmDr .ptabs a i#ptCob,#pmDr .ptabs a>b{position:absolute;top:5px;right:6px;margin:0}
+/* Cuadros oscuros con morado neón */
+html main h2{display:flex;align-items:center;gap:10px}
+html main h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(168,85,247,.55),transparent)}
+html .tile{background:linear-gradient(160deg,#1b1029,#0f0918)!important;border:1px solid rgba(168,85,247,.28)!important;color:#f5f3ff!important;border-radius:20px!important;box-shadow:0 10px 30px -18px rgba(0,0,0,.9)!important;overflow:visible}
+html .tile:before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 80% at 0 0,rgba(168,85,247,.16),transparent 60%);pointer-events:none}
+html .tile:hover{transform:translateY(-3px)!important;border-color:rgba(192,132,252,.75)!important;box-shadow:0 0 0 1px rgba(168,85,247,.35),0 14px 34px -12px rgba(168,85,247,.55)!important}
+html .tile i{background:linear-gradient(135deg,#a855f7,#6d28d9)!important;box-shadow:0 0 16px rgba(168,85,247,.45)!important;border-radius:14px!important}
+html .tile b{color:#fff!important}html .tile small{color:#c4b5fd!important}
+html .tile .fl{color:#a78bfa!important}
+html .tile.abierto{border-color:#a855f7!important;box-shadow:0 0 0 3px rgba(168,85,247,.3)!important}
+html .tile .bd{background:linear-gradient(135deg,#ef4444,#dc2626)!important;box-shadow:0 0 0 2px #0b0712,0 4px 12px rgba(239,68,68,.45)!important}
+@media(max-width:600px){#pmBtn{flex:1;justify-content:center}#pmBar .ub{display:none}}
+@media(prefers-reduced-motion:reduce){#pmDr,#pmBg{transition:none}}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var nav=document.querySelector("main .ptabs");if(!nav)return;
+  // Emoji de cada sección en su propio renglón (para el menú en cuadros)
+  function emo(){[].forEach.call(nav.querySelectorAll("a"),function(a){if(a.querySelector(".em"))return;var n=a.firstChild;if(n&&n.nodeType===3){var m=/^(\S+)\s+(.*)$/.exec(n.nodeValue);if(m){var e=document.createElement("span");e.className="em";e.textContent=m[1];a.insertBefore(e,n);n.nodeValue=m[2]}}})}emo();
+  var bar=document.createElement("div");bar.id="pmBar";
+  bar.innerHTML='<button type="button" id="pmBtn" aria-expanded="false" aria-controls="pmDr"><span class="hbx" aria-hidden="true"><i></i><i></i><i></i></span>Menú</button><span class="ub">Todas las secciones del programa</span>';
+  nav.parentNode.insertBefore(bar,nav);
+  var bg=document.createElement("div");bg.id="pmBg";
+  var dr=document.createElement("aside");dr.id="pmDr";dr.setAttribute("aria-label","Menú");dr.setAttribute("aria-hidden","true");
+  dr.innerHTML='<header><span class="lg">D</span><div><small>DALACELL STORE</small><b>Menú</b></div><button type="button" id="pmX" aria-label="Cerrar menú">✕</button></header><div id="pmIn"><h6>Secciones</h6></div>';
+  document.body.appendChild(bg);document.body.appendChild(dr);$("pmIn").appendChild(nav);
+  var b=$("pmBtn");
+  function pon(on){document.body.classList.toggle("pmOn",on);b.setAttribute("aria-expanded",String(on));dr.setAttribute("aria-hidden",String(!on))}
+  b.onclick=function(){pon(true)};$("pmX").onclick=function(){pon(false);b.focus()};bg.onclick=function(){pon(false)};
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.body.classList.contains("pmOn"))pon(false)});
+  nav.addEventListener("click",function(){setTimeout(function(){pon(false)},0)});
+  var x0=null;dr.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+  dr.addEventListener("touchend",function(e){if(x0!==null&&e.changedTouches[0].clientX-x0<-70)pon(false);x0=null},{passive:true});
+  // Número rojo de Cobros también en el botón
+  function nb(){var n=0,s=b.querySelector(".nb");[].forEach.call(nav.querySelectorAll("#ptCob,a>b"),function(x){if(!x.hidden)n+=parseInt(x.textContent,10)||0});
+    if(n){if(!s){s=document.createElement("span");s.className="nb";b.appendChild(s)}s.textContent=n>99?"99+":n}else if(s)s.remove()}
+  nb();setInterval(function(){nb();emo()},1500);
+})();
+</script>
 </body>
 </html>
