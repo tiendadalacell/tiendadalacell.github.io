@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><script src="prueba.js?v=1"></script><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"catalogo.html",V:"66"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"catalogo.html",V:"66"};</script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL STORE</title>
@@ -335,7 +335,7 @@ if(/[?&]borrador=1/.test(location.search)){document.write('<script src="tienda-b
 const TIENDA = window.TIENDA, CATALOGO = window.CATALOGO;
 const ALL=CATALOGO.flatMap(c=>c.items.map(i=>({...i,cat:c.cat})));
 const byId=Object.fromEntries(ALL.map(i=>[i.id,i]));
-setTimeout(()=>{Object.keys(cart).forEach(id=>{if(!byId[id]||!(+byId[id].p>0)||!(cart[id]>0))delete cart[id]});save();try{render()}catch(_){}bar()},0);
+setTimeout(()=>{if(window.DLX_VOLVER)DLX_VOLVER.llaves(cart);Object.keys(cart).forEach(id=>{if(!byId[id]||!(+byId[id].p>0)||!(cart[id]>0))delete cart[id]});save();try{render()}catch(_){}bar()},0);
 const money=v=>TIENDA.moneda+v.toLocaleString("en-US",{maximumFractionDigits:0});
 let cart={}, cat="Todo", onlySale=false, onlyShip=false, sort="", mode="Recoger en tienda";
 try{cart=JSON.parse(localStorage.getItem("dalacell-cart")||"{}")||{}}catch(e){}
