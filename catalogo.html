@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><script src="prueba.js?v=1"></script><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"catalogo.html",V:"66"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"catalogo.html",V:"66"};</script><script src="id-nuevo.js?v=1"></script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL STORE</title>
@@ -491,7 +491,7 @@ function misVer(){const l=misLeer();
     <button type="button" class="primary" id="misC" style="width:100%">Cerrar</button>`);
   $("misC").onclick=()=>d.remove();
   d.onclick=e=>{if(e.target===d){d.remove();return}const m=e.target.closest("[data-mmod]"),x=e.target.closest("[data-mdel]");
-    if(m){const p=misLeer().find(y=>y.ref===m.dataset.mmod);if(!p)return;cart={};p.items.forEach(i=>{if(byId[i.id])cart[i.id]=i.q});save();render();bar();
+    if(m){const p=misLeer().find(y=>y.ref===m.dataset.mmod);if(!p)return;cart={};p.items.forEach(i=>{const k=window.DLX_NID?DLX_NID.nid(i.id):i.id;if(byId[k])cart[k]=i.q});save();render();bar();
       $("who").value=p.nom||"";$("tel").value=p.tel||"";$("pay").value=p.fp||"";$("notes").value=p.nota||"";if(p.dir)$("addr").value=p.dir;window.__UBI=p.ubi||"";try{ubiPintar()}catch(_){}
       mode=p.ent||"Recoger en tienda";document.querySelectorAll("#mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));$("addrBox").hidden=mode!=="Envío a domicilio";
       __editRef=p.ref;d.remove();lines();open();toast("✏️ Cambie lo que necesite y toque Generar pedido para actualizarlo");return}
