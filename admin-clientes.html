@@ -1161,7 +1161,7 @@ $("newC").onclick=()=>{const c={id:"c"+Date.now().toString(36)+b64(rnd(3)).repla
 
 // --- 🧾 Facturación: lista tipo factura, proveedor y garantía por artículo
 const PV_BASE=[];
-const fPVs=()=>{let l=[];try{l=JSON.parse(localStorage.getItem("dalacell-proveedores")||"[]")||[]}catch(_){}const m=new Map();l.forEach(p=>{if(p&&p.n)m.set(String(p.n).toUpperCase(),p)});PV_BASE.forEach(([n,t])=>{if(!m.has(n))m.set(n,{n,tel:/^\d/.test(String(t).replace(/^PAGINA\s*/i,""))?t:"",web:/www\./i.test(t)?t.replace(/^PAGINA\s*/i,""):""})});return[...m.values()].sort((a,b)=>a.n.localeCompare(b.n,"es"))};
+const fPVs=()=>{let l=[];try{l=JSON.parse(localStorage.getItem("dalacell-proveedores")||"[]")||[]}catch(_){}const m=new Map();l.forEach(p=>{if(p&&p.n)m.set(String(p.n).toUpperCase(),p)});PV_BASE.forEach(([n,t])=>{if(!m.has(n))m.set(n,{n,tel:/^\d/.test(String(t).replace(/^PAGINA\s*/i,""))?t:"",web:/www\./i.test(t)?t.replace(/^PAGINA\s*/i,""):""})});const R=[...m.values()].sort((a,b)=>a.n.localeCompare(b.n,"es"));/* privado: la lista completa queda guardada en este aparato y en su nube */if(R.length>l.length){try{localStorage.setItem("dalacell-proveedores",JSON.stringify(R))}catch(_){}}return R};
 const fPvTel=n=>{const p=fPVs().find(x=>x.n.toUpperCase()===String(n||"").toUpperCase());return p?(p.tel||p.web||""):""};
 const GAR=[[0,"Sin garantía"],[8,"8 días"],[15,"15 días"],[30,"1 mes"],[90,"3 meses"],[180,"6 meses"],[365,"1 año"]];
 const garNom=g=>(GAR.find(x=>x[0]===+g)||[0,(+g?g+" días":"Sin garantía")])[1];

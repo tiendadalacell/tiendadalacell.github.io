@@ -1,7 +1,7 @@
 // DALACELL STORE: permite instalar la app y usarla sin internet.
 // Con internet siempre trae la versión más nueva y guarda una copia.
 // Sin internet abre la última copia guardada, para seguir trabajando.
-const VERSION = "2026-12-14-fresco-77";
+const VERSION = "2026-12-19-rapido-78";
 const CACHE = "dalacell-offline-v1";
 const AFUERA = /^https:\/\/(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 const BASE=["acceder.html", "admin-clientes.html", "admin.html", "app.html", "aprobar.html", "atras.js", "fac-lock.js", "calc-precio.js", "art-calc.js", "actualizar.js", "apps-monitor.js", "aviso-tienda.js", "avisar-clientes.js", "panel-apps.js", "guardado-claro.js", "nube-dueno.js", "subadmin.html", "aviso-legal.html", "catalogo.html","chat-clientes.html", "chat-flotante.js", "clientes.js", "colaborador.html", "cuenta.html", "entrar.html", "equipo.html", "factura.html", "iconos.js", "index.html", "menu-tienda.js","mascota.js","reparacion.js","canal.js","prueba.js","prov-wa.js","cli-avisos.js","proveedores-base.js","prov-pedido.js","proveedor.html","proveedores-app.html","prueba-cliente.html","icono-vivo.js", "panel.html", "pedido.html", "permiso.html", "seg-comun.js", "seguridad.js", "supabase-config.js", "tema-interno.css", "tema-morado.css", "tienda-borrador.js", "tienda-productos.js", "manifest.webmanifest", "manifest-equipo.webmanifest", "version.json", "icono-v2-192.png", "icono-v2-512.png", "favicon-v2-48.png", "apple-touch-icon-v2.png", "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"];
@@ -21,7 +21,8 @@ self.addEventListener("fetch",e=>{
   if(propio&&u.pathname.endsWith("/sw.js"))return;
   const pagina=r.mode==="navigate";
   const key=propio?new Request(u.origin+u.pathname):r;
-  const red=()=>(propio?fetch(r.url,{cache:"no-store",credentials:"same-origin",redirect:"follow"}):fetch(r)).then(res=>{
+  /* Rápido: pregunta al servidor si el archivo cambió (sin bajarlo entero si no cambió) */
+  const red=()=>(propio?fetch(u.origin+u.pathname,{cache:"no-cache",credentials:"same-origin",redirect:"follow"}):fetch(r)).then(res=>{
     if(res&&(res.ok||res.type==="opaque")){const cl=res.clone();e.waitUntil(caches.open(CACHE).then(c=>c.put(key,cl)).catch(()=>{}))}
     return res});
   const nueva0=()=>red();
@@ -31,6 +32,8 @@ self.addEventListener("fetch",e=>{
     const fijo=!propio||FIJO.test(u.pathname);
     /* ?fresco=…: se espera lo nuevo del internet (sin el límite de 3 s); si no hay internet, lo guardado */
     if(propio&&u.searchParams.has("fresco")){try{return await nueva0()}catch(_){if(hit)return hit;return Response.error()}}
+    /* Las fotos de productos (fotos/xxxx.jpg) nunca cambian: salen de lo guardado sin volver a bajarlas */
+    if(hit&&propio&&/\/fotos\//.test(u.pathname))return hit;
     if(hit&&fijo){e.waitUntil(red().catch(()=>{}));return hit}
     const nueva=red();
     try{
