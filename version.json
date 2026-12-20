@@ -1,13 +1,13 @@
 {
-  "v": "2026-12-20T01:55:00.000Z",
-  "notas": "Los códigos de producto volvieron a ser los de siempre.",
+  "v": "2026-12-20T07:50:00.000Z",
+  "notas": "⚡ El catálogo abre más rápido: los productos van saliendo de 40 en 40 mientras baja.",
   "paginas": {
     "acceder.html": "52",
     "admin-clientes.html": "202",
     "admin.html": "105",
     "app.html": "55",
     "aprobar.html": "23",
-    "catalogo.html": "68",
+    "catalogo.html": "69",
     "colaborador.html": "46",
     "cuenta.html": "33",
     "entrar.html": "43",

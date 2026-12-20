@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><script src="prueba.js?v=1"></script><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"catalogo.html",V:"68"};</script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"catalogo.html",V:"69"};</script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL STORE</title>
@@ -371,19 +371,31 @@ function card(i){
 function render(){
   const nq=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   const q=nq($("q").value.trim()),qs=q.split(/\s+/).filter(Boolean).map(w=>w.length>4?w.replace(/(es|s)$/,""):w); let html="";
+  PLAN=[];PI=0;PJ=0;
   for(const c of CATALOGO){
     if(cat!=="Todo"&&c.cat!==cat&&!q) continue;
     let items=c.items.filter(i=>(!onlySale||i.t.includes("oferta"))&&(!onlyShip||i.t.includes("gratis"))&&(!q||(t=>qs.every(w=>t.includes(w)))(nq(i.n+" "+i.d+" "+c.cat))));
     if(sort) items=[...items].sort((a,b)=>sort==="asc"?a.p-b.p:b.p-a.p);
     if(!items.length) continue;
-    html+=`<section class="cat"><h2>${c.cat}<small>${items.length} productos</small></h2><div class="grid">${items.map(card).join("")}</div></section>`;
+    PLAN.push({cat:c.cat,items});html+=" ";
   }
   const vacia=cat!=="Todo"&&!q&&!onlySale&&!onlyShip&&!(CATALOGO.find(c=>c.cat===cat)||{items:[]}).items.length;
-  $("list").innerHTML=html||(vacia
+  $("list").innerHTML=html?"":(vacia
     ?`<p class="empty"><b>${cat}</b>: muy pronto tendremos productos aquí.<br><a href="https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent("Hola DALACELL STORE, ¿qué tienen en "+cat+"?")}" target="_blank" rel="noopener">Pregúntanos por WhatsApp qué tenemos en ${cat} →</a></p>`
     :`<p class="empty">No encontramos productos con esa búsqueda. Pregúntanos por WhatsApp, quizá lo tenemos.</p>`);
+  if(html)mas();
   bar();
 }
+/* Rápido: los productos se ponen de 40 en 40 mientras el cliente baja (antes se ponían todos de una vez) */
+let PLAN=[],PI=0,PJ=0,OBS=null;
+function mas(){const L=$("list");if(!L)return;let n=0;const viejo=L.querySelector(".dlx-mas");if(viejo)viejo.remove();
+  while(PI<PLAN.length&&n<40){const g=PLAN[PI];let grid;
+    if(PJ===0){const sec=document.createElement("section");sec.className="cat";sec.innerHTML=`<h2>${g.cat}<small>${g.items.length} productos</small></h2><div class="grid"></div>`;L.appendChild(sec);grid=sec.querySelector(".grid")}
+    else grid=L.lastElementChild.querySelector(".grid");
+    const parte=g.items.slice(PJ,PJ+(40-n));grid.insertAdjacentHTML("beforeend",parte.map(card).join(""));n+=parte.length;PJ+=parte.length;
+    if(PJ>=g.items.length){PI++;PJ=0}}
+  if(PI<PLAN.length){const d=document.createElement("div");d.className="dlx-mas";d.style.cssText="height:1px";L.appendChild(d);
+    if("IntersectionObserver" in window){if(!OBS)OBS=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))mas()},{rootMargin:"1200px 0px"});OBS.disconnect();OBS.observe(d)}else mas()}}
 function totals(){
   const ids=Object.keys(cart).filter(id=>byId[id]);
   const s=ids.reduce((a,id)=>a+byId[id].p*cart[id],0);
