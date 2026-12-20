@@ -1,4 +1,5 @@
 /* DALACELL STORE · Lista de proveedores (la misma de Facturación) + los que usted agregó en este aparato. © 2026 DALACELL STORE. */
+/* La lista de proveedores ya no va en la página pública: sale de su nube privada (se baja al entrar con su clave). */
 window.PV_BASE = [];
 window.DLX_PVS = function(){
   var l = []; try { l = JSON.parse(localStorage.getItem("dalacell-proveedores") || "[]") || []; } catch (_) {}

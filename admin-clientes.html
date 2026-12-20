@@ -1160,7 +1160,7 @@ $("q").oninput=$("fil").onchange=renderList;
 $("newC").onclick=()=>{const c={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n:"",nc:"",tel:"",code:newCode(),nota:"",compras:[],abonos:[],creado:today()};DB.clientes.push(c);cur=c;saveDraft();renderList();renderEditor();$("layout").classList.add("editing");window.scrollTo(0,0);setTimeout(()=>$("eN")&&$("eN").focus(),30)};
 
 // --- 🧾 Facturación: lista tipo factura, proveedor y garantía por artículo
-const PV_BASE=[];
+const PV_BASE=[];/* privado: la lista sale de su nube */
 const fPVs=()=>{let l=[];try{l=JSON.parse(localStorage.getItem("dalacell-proveedores")||"[]")||[]}catch(_){}const m=new Map();l.forEach(p=>{if(p&&p.n)m.set(String(p.n).toUpperCase(),p)});PV_BASE.forEach(([n,t])=>{if(!m.has(n))m.set(n,{n,tel:/^\d/.test(String(t).replace(/^PAGINA\s*/i,""))?t:"",web:/www\./i.test(t)?t.replace(/^PAGINA\s*/i,""):""})});const R=[...m.values()].sort((a,b)=>a.n.localeCompare(b.n,"es"));/* privado: la lista completa queda guardada en este aparato y en su nube */if(R.length>l.length){try{localStorage.setItem("dalacell-proveedores",JSON.stringify(R))}catch(_){}}return R};
 const fPvTel=n=>{const p=fPVs().find(x=>x.n.toUpperCase()===String(n||"").toUpperCase());return p?(p.tel||p.web||""):""};
 const GAR=[[0,"Sin garantía"],[8,"8 días"],[15,"15 días"],[30,"1 mes"],[90,"3 meses"],[180,"6 meses"],[365,"1 año"]];
@@ -4430,13 +4430,13 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
     g("ppLn").onclick=()=>{box.hidden=true};
     g("ppLb").onclick=async()=>{const v=g("ppLs").value;if(!v||v==="__nuevo"){alert("Escoja el proveedor.");return}const D=__acDB();r.ids.forEach(id=>{PP()[id]=Object.assign({},PP()[id],{pv:v})});D.lotesOk=(D.lotesOk||[]).concat([r.l.id]);
       g("ppLb").disabled=true;g("ppLb").textContent="Guardando…";try{await saveDraft();await guardarNube(true)}catch(_){}badge();toast(`✅ ${r.ids.length} productos ligados a ${v}`);__ppHoja()}};
-  /* Ligar solo: los lotes de fotos que ya dijeron de qué proveedor son (un proveedor, un proveedor, un proveedor…) se ligan solos al abrir */
+  /* Ligar solo: los lotes de fotos que ya dijeron de qué proveedor son se ligan solos al abrir */
   async function autoLigar(){const D=__acDB();if(!D||!LOTES.length)return;const ok=D.lotesOk||[],m=PP(),pvs=fPVs();let n=0;
     for(const l of LOTES){if(!l.h)continue;let pv="";for(const p of pvs){if(await huella(String(p.n).toUpperCase())===l.h){pv=p.n;break}}if(!pv)continue;
       l.ids.forEach(id=>{if(!(m[id]&&m[id].pv)){m[id]=Object.assign({},m[id],{pv});n++}});if(!ok.includes(l.id))ok.push(l.id)}
-    /* Correcciones: productos que se ligaron al proveedor equivocado (ej. tenis que no son de un proveedor) */
+    /* Correcciones: productos que se ligaron al proveedor equivocado */
     for(const q of QUITAR){for(const id of q.ids||[]){const t=m[id];if(t&&t.pv&&await huella(String(t.pv).toUpperCase())===q.h){delete t.pv;n++}}}
-    /* Segundo proveedor: productos que también vende otro proveedor (ej. maletines de un proveedor que también tiene un proveedor) */
+    /* Segundo proveedor: productos que también vende otro proveedor */
     for(const q of TAMBIEN){if(!q.h)continue;let pv2="";for(const p of pvs){if(await huella(String(p.n).toUpperCase())===q.h){pv2=p.n;break}}if(!pv2)continue;
       for(const id of q.ids||[]){const t=m[id]||{};if(String(t.pv||"").toUpperCase()===pv2.toUpperCase()||String(t.pv2||"").toUpperCase()===pv2.toUpperCase())continue;
         if(!t.pv)m[id]=Object.assign({},t,{pv:pv2});else if(!t.pv2)m[id]=Object.assign({},t,{pv2});else continue;n++}}

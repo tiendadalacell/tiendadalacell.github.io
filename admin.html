@@ -1095,7 +1095,7 @@ function pvLeerExcel(wb){for(const sn of wb.SheetNames){const rows=XLSX.utils.sh
   for(let h=0;h<Math.min(rows.length,30);h++){const H=(rows[h]||[]).map(aNorm);const ni=H.findIndex(x=>x==="PUNTO DE VENTA"),ti=H.findIndex(x=>/TEL[EÉ]FONO/.test(x)&&/P[AÁ]GINA|WEB/.test(x));if(ni<0||ti<0)continue;
     let n=0;for(let k=h+1;k<rows.length;k++){const x=rows[k]||[];const nom=String(x[ni]||"").trim();if(!nom){if(n>3)break;continue}const d=pvParse(x[ti]);const ya=pvDe(nom);if(ya){if(!ya.tel&&d.tel)ya.tel=d.tel;if(!ya.web&&d.web)ya.web=d.web}else PV.push({n:nom,tel:d.tel,web:d.web});n++}
     pvGuardar();return n}}return 0}
-const PV_BASE=[];
+const PV_BASE=[];/* privado: la lista sale de su nube */
 // llena número / página de cada proveedor: lista del Excel + teléfonos de las ventas
 function pvAuto(){let cambio=0;const pon=(n,txt)=>{const d=pvParse(txt);if(!n||(!d.tel&&!d.web))return;let p=pvDe(n);if(!p){p={n:n.trim(),tel:"",web:""};PV.push(p);cambio=1}
     if(!p.tel&&d.tel){p.tel=d.tel;cambio=1}if(!p.web&&d.web){p.web=d.web;cambio=1}};
