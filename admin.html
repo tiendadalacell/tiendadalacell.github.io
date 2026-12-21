@@ -267,6 +267,13 @@ body:not(.locked) .gate{display:none}
 .gper{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.gper label{font-size:.75rem;font-weight:800;color:var(--muted);display:flex;flex-direction:column;gap:3px}.gper input{padding:8px;border:1px solid var(--line);border-radius:10px}
 .ak .neg b{color:#C2361F}.ak .gcatk{grid-column:1/-1}.ak .gcatk em{display:inline-block;font-style:normal;margin:6px 8px 0 0;padding:4px 10px;border-radius:999px;background:#F3F5F8;font-size:.85rem}.ak .gcatk em b{display:inline;font-size:.85rem}
 .gsub{margin:18px 0 10px;font:800 1.1rem var(--display)}
+.gcrt{margin:14px 0;padding:16px}.gcrt h3{margin:0 0 2px}.gcrt>small{color:var(--muted);display:block;margin-bottom:10px}
+.gcrtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.gcrtabs button{border:1px solid var(--line);background:var(--surface);color:inherit;border-radius:999px;padding:6px 12px;font:700 .85rem var(--body);cursor:pointer}.gcrtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.gcr{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}.gcr>summary{cursor:pointer;list-style:none;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}.gcr>summary::-webkit-details-marker{display:none}
+.gcr.ab{border:2px solid var(--accent)}.gcr .c1{font-weight:800}.gcr .c2{font-size:.8rem;color:var(--muted)}.gcr .c3{text-align:right;font-weight:800}.gcr .c4{text-align:right;font-size:.78rem;font-weight:700}
+.gcr .ok{color:#1E7F4E}.gcr .mal{color:#C2361F}.gcr .pen{color:#B45309}
+.gcrb{padding:4px 12px 12px;border-top:1px solid var(--line)}.gcrb table{width:100%;border-collapse:collapse;font-size:.85rem}.gcrb td{padding:5px 4px;border-bottom:1px dashed var(--line)}.gcrb td.n{text-align:right;white-space:nowrap}
+.gcrr{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:8px 0}.gcrr div{background:var(--bg,rgba(0,0,0,.03));border-radius:10px;padding:6px 8px}.gcrr span{display:block;font-size:.72rem;color:var(--muted)}.gcrr b{font-size:.95rem}
 .tcero{margin:14px 0;padding:16px}.tch{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.tch small{color:var(--muted)}
 .tcf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
 .tcf label{display:block;font-size:.72rem;font-weight:800;color:var(--muted);margin:0 0 3px;text-transform:uppercase}.tcf input,.tcf select{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;font-size:.95rem;background:var(--surface)}
@@ -634,6 +641,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     <div class="gcaja" id="gCaja"></div>
     <h3 class="gsub">💳 Mis tarjetas</h3>
     <div class="gcards" id="gCards"></div>
+    <div id="gCortes"></div>
     <section class="panel tcero" id="tcBox">
       <div class="tch"><h3 style="margin:0">🟢 Tasa cero</h3><small>Compras a 0% de interés en cuotas. El monto completo se suma a lo que debe la tarjeta. En cada <b>día de corte</b> (⚙️) la cuota sale como gasto en Movimientos.</small></div>
       <form id="tcF" class="tcf" autocomplete="off">
@@ -1366,7 +1374,7 @@ function gSaldoT(t){const c=GS.G.filter(g=>g.fp==="T:"+t.id).reduce((a,g)=>a+(+g
 function gProxPago(t){const h=aHoy(),y=+h.slice(0,4),m=+h.slice(5,7),dia=Math.min(+t.pago||1,28),p=n=>String(n).padStart(2,"0");const f=`${y}-${p(m)}-${p(dia)}`;
   if(h<=f)return f;const pagoMes=GS.P.some(x=>x.t===t.id&&x.f>=`${y}-${p(m)}-01`);if(!pagoMes)return f;const n=new Date(y,m,dia);return`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(dia)}`}
 function gVencTarjeta(t){if(!/^\d{2}\/\d{2}$/.test(t.venc||""))return null;const[mm,aa]=t.venc.split("/").map(Number);const fin=new Date(2000+aa,mm,0);return fin.toISOString().slice(0,10)}
-function gAvisosLista(){const h=aHoy(),out=[];GS.T.forEach(t=>{const s=gSaldoT(t);if(s>0){const f=gProxPago(t),d=aDiasEntre(h,f);if(d<=5)out.push({t:"pago",msg:`💳 <b>${esc(t.n)}</b>: pague ${money(s)} — ${d<0?`venció hace ${-d} días`:d===0?"<b>vence HOY</b>":`vence en ${d} días`} (${fechaC(f)})`,urg:d<=1})}
+function gAvisosLista(){const h=aHoy(),out=[];GS.T.forEach(t=>{const s=gSaldoT(t),ul=gCortes(t)[1];if(ul){if(ul.falta>0){const d=aDiasEntre(h,ul.pago);if(d<=5)out.push({t:"pago",msg:`💳 <b>${esc(t.n)}</b>: pague ${money(ul.falta)} del corte del ${fechaC(ul.k)} — ${d<0?`venció hace ${-d} días`:d===0?"<b>vence HOY</b>":`vence en ${d} días`} (${fechaC(ul.pago)})`,urg:d<=1})}}else if(s>0){const f=gProxPago(t),d=aDiasEntre(h,f);if(d<=5)out.push({t:"pago",msg:`💳 <b>${esc(t.n)}</b>: pague ${money(s)} — ${d<0?`venció hace ${-d} días`:d===0?"<b>vence HOY</b>":`vence en ${d} días`} (${fechaC(f)})`,urg:d<=1})}
   const v=gVencTarjeta(t);if(v){const d=aDiasEntre(h,v);if(d<=45)out.push({t:"venc",msg:`🪪 La tarjeta <b>${esc(t.n)}</b> ${d<0?"ya se venció":`se vence en ${d} días`} (${t.venc}). Pida la nueva.`,urg:d<=7})}});return out}
 function gAvisoGlobal(){const l=gAvisosLista();let b=$("gAvisoTop");if(!l.length){if(b)b.remove();const tg=$("tabGas");if(tg)tg.dataset.n="";return}
   const tg=$("tabGas");if(tg)tg.dataset.n=l.length;
@@ -1396,9 +1404,9 @@ async function gRender(){
   $("gCards").innerHTML=GS.T.map(t=>{const s=gSaldoT(t),f=gProxPago(t),d=aDiasEntre(aHoy(),f),mes=gGs().filter(g=>g.fp==="T:"+t.id&&gEnRango(g.f)).reduce((a,g)=>a+(+g.m||0),0);
     const tc=GS.G.filter(g=>g.fp==="T:"+t.id).reduce((a,g)=>a+(+g.m||0),0),tz=tcTotT(t),tp=GS.P.filter(x=>x.t===t.id).reduce((a,x)=>a+(+x.m||0),0);
     return`<div class="gcard ${t.est||"otra"}"><div class="gchip"></div><div class="gcn">${esc(t.n)}</div><div class="gcs"><small>Debe (todas las fechas)</small><b>${money(Math.max(0,s))}</b></div><div class="gcx">Compras ${money(tc)}${tz?` + Tasa cero ${money(tz)}`:""} − Pagos ${money(tp)}</div>${tcLineaTarjeta(t)}
-      <div class="gcf"><span>Compras del período: <b>${money(mes)}</b></span><span>${s>0?`Pagar antes del <b>${fechaC(f)}</b> · ${d<0?"VENCIDA":d===0?"HOY":d+" días"}`:"Al día ✅"}</span></div>
+      <div class="gcf">${(()=>{const K=gCortes(t),ab=K[0],ul=K[1];if(!ul)return"";const dd=aDiasEntre(aHoy(),ul.pago);return`<span>🧾 Corte abierto (cierra ${fechaC(ab.k)}): <b>${money(ab.compras)}</b></span><span>Último corte ${fechaC(ul.k)}: ${ul.falta>0?`pagar <b>${money(ul.falta)}</b> · ${dd<0?`<b>⚠️ VENCIÓ el ${fechaC(ul.pago)}</b>`:`antes del <b>${fechaC(ul.pago)}</b> · ${dd===0?"HOY":dd+" días"}`}`:"✅ pagado"}</span>`})()}${gCortes(t)[1]?"":`<span>${s>0?`Pagar antes del <b>${fechaC(f)}</b> · ${d<0?"VENCIDA":d===0?"HOY":d+" días"}`:"Al día ✅"}</span>`}</div>
       <details class="gcfg"><summary>⚙️</summary><label>Nombre <input data-tc="n" data-t="${t.id}" value="${esc(t.n)}"></label><label>Día de pago <input type="number" min="1" max="28" data-tc="pago" data-t="${t.id}" value="${+t.pago||""}"></label><label>Día de corte <input type="number" min="1" max="28" data-tc="corte" data-t="${t.id}" value="${+t.corte||""}" title="Ese día se le cobra a la tarjeta la cuota de las compras a tasa cero"></label><label>Vence (MM/AA) <input data-tc="venc" data-t="${t.id}" placeholder="08/28" value="${esc(t.venc||"")}"></label><label>Límite ₡ <input type="number" data-tc="lim" data-t="${t.id}" value="${+t.lim||""}"></label>${t.lim?`<small>Disponible: ${money(t.lim-Math.max(0,s))}</small>`:""}<button type="button" class="btn act small" data-tdel="${t.id}">🗑 Quitar tarjeta</button></details></div>`}).join("")+`<button type="button" class="gcard gnew" id="gTNew"><b>➕</b><span>Agregar otra tarjeta</span></button>`;
-  tcRender();
+  tcRender();gCortesRender();
   // números del período
   const G=gGs().filter(g=>gEnRango(g.f)),P=GS.P.filter(p=>gEnRango(p.f));
   const V=(AV?AV.L:[]).filter(v=>gEnRango(v.f)),gan=V.reduce((a,v)=>a+(+v.g||0),0),compras=V.reduce((a,v)=>a+(+v.c||0),0);
@@ -1452,6 +1460,31 @@ function gTabla(){const q=aNorm($("gQ").value),fil=$("gFil").value;
     <td class="xdc"><button type="button" class="xdel" data-gdel="${id}" title="Eliminar" aria-label="Eliminar">${XDEL}</button></td></tr>`}).join("")||'<tr><td colspan="6" class="inote">No hay gastos en estas fechas.</td></tr>'}
     ${gPie(L)}</tbody>`;
   $("gFuera").hidden=!fuera;if(fuera)$("gFuera").innerHTML=`👀 Hay <b>${fuera}</b> movimientos de otras fechas que no se ven aquí. <button type="button" class="btn act small" data-gper="todo">Ver todos</button>`}
+// ===== 🧾 Cortes de tarjeta: en cada día de corte se cierra el estado de cuenta y el corte nuevo empieza en ₡0. No se borra nada: las compras, pagos y cortes viejos quedan guardados =====
+const gP2=n=>String(n).padStart(2,"0");
+const gDiaC=t=>Math.max(1,Math.min(28,+t.corte||28));
+const gMasDia=(f,n)=>{const d=new Date(f+"T12:00");d.setDate(d.getDate()+n);return d.getFullYear()+"-"+gP2(d.getMonth()+1)+"-"+gP2(d.getDate())};
+function gCorteDe(t,f){const c=gDiaC(t);let y=+f.slice(0,4),m=+f.slice(5,7);if(+f.slice(8,10)>c){m++;if(m>12){m=1;y++}}return`${y}-${gP2(m)}-${gP2(c)}`}
+function gCorteAnt(t,C){let y=+C.slice(0,4),m=+C.slice(5,7)-1;if(m<1){m=12;y--}return`${y}-${gP2(m)}-${gP2(gDiaC(t))}`}
+function gPagoDe(t,C){const pd=Math.max(1,Math.min(28,+t.pago||15));let y=+C.slice(0,4),m=+C.slice(5,7);if(pd<=gDiaC(t)){m++;if(m>12){m=1;y++}}return`${y}-${gP2(m)}-${gP2(pd)}`}
+/* Lista de cortes de una tarjeta, del más nuevo (el abierto) al más viejo */
+function gCortes(t){const fp="T:"+t.id,h=aHoy(),C=gGs().filter(g=>g.fp===fp&&g.f&&g.f<=h),P=GS.P.filter(p=>p.t===t.id&&p.f&&p.f<=h);
+  const abierto=gCorteDe(t,h),fs=[...C.map(g=>g.f),...P.map(p=>p.f)].sort(),ini=fs.length?gCorteDe(t,fs[0]):abierto,L=[];let saldo=0,n=0;
+  for(let k=ini;k<=abierto&&n<600;k=gCorteDe(t,gMasDia(k,1)),n++){const de=gMasDia(gCorteAnt(t,k),1),cm=C.filter(g=>g.f>=de&&g.f<=k),pg=P.filter(p=>p.f>=de&&p.f<=k);
+    const compras=cm.reduce((a,g)=>a+(+g.m||0),0),pagos=pg.reduce((a,p)=>a+(+p.m||0),0),ant=saldo;saldo=ant+compras-pagos;L.push({k,de,cm,pg,compras,pagos,ant,saldo,pago:gPagoDe(t,k),ab:k===abierto})}
+  L.forEach((c,i)=>{const sig=L[i+1];const despues=sig?sig.pagos:0;c.pagadoDespues=despues;c.falta=c.ab?0:Math.max(0,c.saldo-despues)});
+  return L.reverse()}
+let gCrT="";
+function gCortesRender(){const box=$("gCortes");if(!box)return;if(!GS.T.length){box.innerHTML="";return}
+  if(!GS.T.some(t=>t.id===gCrT))gCrT=GS.T[0].id;const t=gTar(gCrT),K=gCortes(t),h=aHoy();
+  const fila=(f,d,m,cl)=>`<tr><td>${fechaC(f)}</td><td>${d}</td><td class="n ${cl||""}">${m}</td></tr>`;
+  box.innerHTML=`<section class="panel gcrt"><h3>🧾 Cortes de las tarjetas</h3><small>En cada día de corte la tarjeta cierra su estado de cuenta y el corte nuevo empieza en ₡0. Todo lo anterior queda guardado aquí abajo.</small>
+    <div class="gcrtabs">${GS.T.map(x=>`<button type="button" data-gcrt="${x.id}" aria-pressed="${x.id===gCrT}">💳 ${esc(x.n)} · corte día ${gDiaC(x)}</button>`).join("")}</div>
+    ${K.map(c=>{const est=c.ab?`<span class="pen">abierto · cierra en ${aDiasEntre(h,c.k)} día${aDiasEntre(h,c.k)===1?"":"s"}</span>`:c.saldo<=0?`<span class="ok">✅ sin saldo</span>`:c.falta<=0?`<span class="ok">✅ pagado</span>`:K.indexOf(c)>1?`<span class="c2">↪ ${money(c.falta)} pasó al corte siguiente</span>`:`<span class="${c.pago<h?"mal":"pen"}">${c.pago<h?"⚠️ venció":"⏳"} falta ${money(c.falta)} · pagar antes del ${fechaC(c.pago)}</span>`;
+      return`<details class="gcr${c.ab?" ab":""}"${c.ab?" open":""}><summary><span><span class="c1">${c.ab?"🟣 Corte abierto":"Corte del "+fechaC(c.k)}</span><br><span class="c2">del ${fechaC(c.de)} al ${fechaC(c.k)} · ${c.cm.length} compra${c.cm.length===1?"":"s"}${c.pg.length?` · ${c.pg.length} pago${c.pg.length===1?"":"s"}`:""}</span></span><span><span class="c3">${money(c.compras)}</span><br><span class="c4">${est}</span></span></summary>
+      <div class="gcrb"><div class="gcrr"><div><span>Venía de antes</span><b>${money(c.ant)}</b></div><div><span>+ Compras del corte</span><b>${money(c.compras)}</b></div><div><span>− Pagos del corte</span><b>${money(c.pagos)}</b></div><div><span>${c.ab?"Debe hasta hoy":"Saldo al corte"}</span><b>${money(Math.max(0,c.saldo))}</b></div>${c.ab?"":`<div><span>Pagado después del corte</span><b>${money(c.pagadoDespues)}</b></div>`}</div>
+      <table><tbody>${c.cm.slice().sort((a,b)=>a.f.localeCompare(b.f)).map(g=>fila(g.f,`${g.tc===1?"🟢":gIco(g.cat)} ${esc(g.d||g.cat)}`,money(g.m))).join("")}${c.pg.slice().sort((a,b)=>a.f.localeCompare(b.f)).map(p=>fila(p.f,`✅ Pago (${esc(p.fp||"")})`,"− "+money(p.m),"ok")).join("")||""}${!c.cm.length&&!c.pg.length?'<tr><td colspan="3" class="inote">Sin movimientos en este corte.</td></tr>':""}</tbody></table>
+      <button type="button" class="btn act small" style="margin-top:8px" data-gcrng="${c.de}|${c.k}">📒 Ver estas fechas en Movimientos</button></div></details>`}).join("")}</section>`}
 // ===== 🟢 Tasa cero: compras a 0% en 3, 6, 9, 12… meses (se guarda aparte, no cambia el saldo de las tarjetas) =====
 const TC_PL=[3,6,9,12,18,24];let tcPl=3;
 const tcLista=()=>{if(!GS.TC)GS.TC=[];return GS.TC};
@@ -1515,6 +1548,8 @@ $("gas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   if(b.dataset.gper){const h=aHoy(),y=+h.slice(0,4),m=+h.slice(5,7),p=n=>String(n).padStart(2,"0");let a,z=h;
     if(b.dataset.gper==="todo"){a="2000-01-01";z="2099-12-31"}else if(b.dataset.gper==="hoy")a=h;else if(b.dataset.gper==="mes"){a=h.slice(0,8)+"01";z=h.slice(0,8)+p(new Date(y,m,0).getDate())}else if(b.dataset.gper==="anio")a=y+"-01-01";else{const d=new Date(y,m-2,1),f=new Date(y,m-1,0);a=`${d.getFullYear()}-${p(d.getMonth()+1)}-01`;z=`${f.getFullYear()}-${p(f.getMonth()+1)}-${p(f.getDate())}`}
     $("gD1").value=a;$("gD2").value=z;gRender();return}
+  if(b.dataset.gcrt){gCrT=b.dataset.gcrt;gCortesRender();return}
+  if(b.dataset.gcrng){const[a,z]=b.dataset.gcrng.split("|");$("gD1").value=a;$("gD2").value=z;gRender();setTimeout(()=>{try{$("gTbl").scrollIntoView({behavior:"smooth",block:"start"})}catch(_){}},60);return}
   if(b.id==="gTNew"){const n=prompt("Nombre de la tarjeta (ej. BAC, Gollo, Mastercard):");if(!n||!n.trim())return;GS.T.push({id:gId(),n:n.trim(),est:"otra",pago:15,corte:28,lim:0,venc:""});gGuardar();gRender();toast("💳 Tarjeta agregada. Toque ⚙️ para poner el día de pago.");return}
   if(b.dataset.tdel){const t=gTar(b.dataset.tdel);if(!t)return;if(!confirm(`¿Quitar la tarjeta ${t.n}? Sus gastos quedan guardados.`))return;GS.T=GS.T.filter(x=>x!==t);gGuardar();gRender();return}
   if(b.dataset.gdel){const[k,id]=b.dataset.gdel.split(":");const x=(k==="g"?GS.G:GS.P).find(z=>z.id===id);if(!x)return;
