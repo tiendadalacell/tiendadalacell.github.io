@@ -1,0 +1,36 @@
+{
+  "name": "pedidos-dalacell",
+  "productName": "Pedidos DALACELL",
+  "version": "1.0.0",
+  "description": "Pedidos DALACELL: recordar y dar listo los pedidos",
+  "author": "Bryan Hernández Chaves",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.dalacell.pedidos",
+    "productName": "Pedidos DALACELL",
+    "copyright": "© 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados.",
+    "files": ["main.js", "preload.js", "app/**", "build/icon.png"],
+    "directories": { "buildResources": "build", "output": "dist" },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.ico" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Pedidos DALACELL",
+      "uninstallDisplayName": "Pedidos DALACELL",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "language": "3082",
+      "artifactName": "Pedidos-DALACELL-Instalar.exe"
+    }
+  }
+}
