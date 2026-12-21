@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"105"};</script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"106"};</script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -600,7 +600,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
         <div class="af2"><label>Hasta</label><input id="aD2" type="date"></div>
         <div class="af2"><label>Mes</label><select id="aMes"><option value="">Todos los meses</option></select></div>
         <div class="af2"><label>🏪 Proveedor</label><select id="aProv"><option value="">Todos los proveedores</option></select></div>
-        <button type="button" class="btn act small" id="aLimp" style="align-self:flex-end">✖ Limpiar</button><button type="button" class="btn act small" id="aNewPv" style="align-self:flex-end">➕ Proveedor</button><button type="button" class="btn main small" id="aTodos" style="align-self:flex-end" title="Pasa todos los artículos del Excel a Productos, sin precio">📦 Todos a Productos</button><button type="button" class="btn act small" id="aRep" style="align-self:flex-end" title="Borra las ventas repetidas (mismo cliente, artículo, fecha y montos)">🧹 Quitar repetidas</button>
+        <button type="button" class="btn act small" id="aLimp" style="align-self:flex-end">✖ Limpiar</button><button type="button" class="btn act small" id="aNewPv" style="align-self:flex-end">➕ Proveedor</button><button type="button" class="btn main small" id="aTodos" style="align-self:flex-end" title="Pasa todos los artículos del Excel a Productos, sin precio">📦 Todos a Productos</button><button type="button" class="btn act small" id="aRep" style="align-self:flex-end" title="Borra las ventas repetidas (mismo cliente, artículo, fecha y montos)">🧹 Quitar repetidas</button><button type="button" class="btn act small" id="aRec" style="align-self:flex-end" title="Vuelve a poner ventas borradas, desde un respaldo">♻️ Recuperar ventas</button><input type="file" id="aRecF" accept=".json,application/json" hidden>
         <label class="achk"><input type="checkbox" id="aOcul" checked> Ocultar préstamos y favores</label>
         <label class="achk" id="aNoCatL"><input type="checkbox" id="aNoCat"> Solo los que no están en el catálogo</label>
       </div>
@@ -1125,7 +1125,8 @@ const aDdTxt=v=>v.dd==null?"":v.dd<=0?(v.dd===0?"Hoy":"—"):v.dd<31?v.dd+" día
 const aFlTxt=v=>{if(!v.ft)return"";if(!((+v.s||0)>0))return'<span class="ist ok">Pagado</span>';if(v.id)return aFlTxt0(v)+` <button type="button" class="xpag" data-pag="${v.id}" title="Marcar como pagado">✔ Pagó</button>`;return aFlTxt0(v)};
 const aFlTxt0=v=>{const n=v.fl;return n<0?`<span class="ist ago">Vencido hace ${-n} d</span>`:n===0?'<span class="ist bajo">Vence hoy</span>':n<=7?`<span class="ist bajo">Faltan ${n} d</span>`:`<span class="ist ok">Faltan ${n} d</span>`};
 // ---- quitar repetidas
-function aQuitarRep(){if(!AV)return 0;const vis=new Map(),n0=AV.L.length;const key=v=>[aNorm(v.cl),aNorm(v.a),v.f||"",+v.c||0,+v.p||0,+v.s||0].join("|");
+function aRepLista(){if(!AV)return[];const vis=new Set(),R=[];AV.L.forEach(v=>{const k=[aNorm(v.cl),aNorm(v.a),v.f||"",+v.c||0,+v.p||0,+v.s||0].join("|");if(vis.has(k))R.push(v);else vis.add(k)});return R}
+function aQuitarRep(){if(!AV)return 0;try{const ids=new Set(AV.L.map(v=>v.id)),antes=AV.L.slice();setTimeout(()=>{const q=antes.filter(v=>!AV.L.some(z=>z.id===v.id));if(q.length){let G=[];try{G=JSON.parse(localStorage.getItem("dalacell-ventas-quitadas")||"[]")}catch(_){}localStorage.setItem("dalacell-ventas-quitadas",JSON.stringify(G.concat(q).slice(-300)))}},0)}catch(_){}const vis=new Map(),n0=AV.L.length;const key=v=>[aNorm(v.cl),aNorm(v.a),v.f||"",+v.c||0,+v.p||0,+v.s||0].join("|");
   const L=[];AV.L.forEach(v=>{const k=key(v);const i=vis.get(k);if(i===undefined){vis.set(k,L.length);L.push(v)}else{const o=L[i];if((v.web||v.ed)&&!(o.web||o.ed))L[i]=v;["tel","pv","fac","rev","gar","lim"].forEach(c=>{if(!L[i][c]&&v[c])L[i][c]=v[c]})}});
   AV.L=L;if(L.length!==n0)xGuardar();return n0-L.length}
 function xCelda(v,col){const[k,,t,o]=col,val=v?v[k]:"";const id=v?v.id:"nuevo";
@@ -1266,6 +1267,18 @@ function aNubeTxt(){const e=$("aNube");if(!e)return;const N=window.NUBE_DUENO,d=
   e.innerHTML="<b>☁️ Revisando la nube…</b>"}
 addEventListener("nube-dueno",aNubeTxt);
 document.addEventListener("click",e=>{if(e.target.id!=="aNubeB")return;const N=window.NUBE_DUENO,d=N.estado();if(d.falta)N.entrar();else N.sync(true)});
+/* ♻️ Recuperar ventas borradas: desde las quitadas en este aparato o desde un respaldo (.json de Google Drive) */
+function aRecAgregar(L,origen){if(!AV)AV={archivo:"(ventas agregadas aquí)",hoja:"",fecha:new Date().toISOString(),L:[]};const ids=new Set(AV.L.map(v=>v.id)),F=(L||[]).filter(v=>v&&v.id&&!ids.has(v.id));
+  if(!F.length){toast("✅ No falta ninguna venta: todas ya están");return}
+  if(!confirm(`Encontré ${F.length} venta${F.length===1?"":"s"} que ya no están (${origen}):\n\n${F.slice(0,20).map(v=>`• ${v.cl} · ${v.a} · ${v.f?fechaC(v.f):"sin fecha"} · ${money(v.p)}`).join("\n")}${F.length>20?"\n…":""}\n\n¿Volver a ponerlas?`))return;
+  AV.L=AV.L.concat(F);xGuardar();try{let G=JSON.parse(localStorage.getItem("dalacell-ventas-quitadas")||"[]");const r=new Set(F.map(v=>v.id));localStorage.setItem("dalacell-ventas-quitadas",JSON.stringify(G.filter(v=>!r.has(v.id))))}catch(_){}
+  AV.L.forEach(v=>{try{aCalc(v)}catch(_){}});aRender();toast(`♻️ Se recuperaron ${F.length} venta${F.length===1?"":"s"}`)}
+document.addEventListener("click",e=>{if(e.target.id!=="aRec")return;let G=[];try{G=JSON.parse(localStorage.getItem("dalacell-ventas-quitadas")||"[]")}catch(_){}const ids=new Set((AV?AV.L:[]).map(v=>v.id));G=G.filter(v=>!ids.has(v.id));
+  if(G.length&&confirm(`Hay ${G.length} venta${G.length===1?"":"s"} quitada${G.length===1?"":"s"} con 🧹 en este aparato. ¿Recuperarlas?\n\n(Cancelar = buscar en un respaldo de Google Drive)`)){aRecAgregar(G,"quitadas en este aparato");return}
+  $("aRecF").value="";$("aRecF").click()});
+document.addEventListener("change",async e=>{if(e.target.id!=="aRecF")return;const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());let L=null;
+  if(d&&d.local&&d.local["dalacell-ventas-excel"]){const x=JSON.parse(d.local["dalacell-ventas-excel"]);L=x&&x.L}else if(d&&Array.isArray(d.L))L=d.L;else if(Array.isArray(d))L=d;
+  if(!L)return toast("Ese archivo no tiene ventas de DALACELL");aRecAgregar(L,"en "+f.name)}catch(_){toast("No se pudo leer ese archivo")}});
 function aRender(){
   if(!$("vF").value)$("vF").value=aHoy();
   if(!AV){$("aBody").hidden=false;$("aXls").hidden=true;$("aK").innerHTML="";$("aTbl").innerHTML='<tbody><tr><td class="inote">Cargue su Excel o agregue la primera venta con el formulario de arriba.</td></tr></tbody>';return}
@@ -1305,7 +1318,7 @@ $("art").addEventListener("click",e=>{const t=e.target.closest("button")||e.targ
   if(t.id==="aNewPv"){aVista="provs";aRender();setTimeout(()=>{const i=$("aTbl").querySelector('[data-pn="nuevo"]');if(i){i.scrollIntoView({block:"center"});i.focus()}},50);return}
   if(t.id==="aTodos"){const enc=aEnCat();let n=0;aArts(AV.L.filter(v=>!aNoProd(v.a))).forEach(a=>{if(enc.has(a.k)||!a.n.trim())return;aAgregar(a.k,aCatDe(a.n),a.n.trim(),0);enc.set(a.k,1);n++});
     if(!n)return toast("✅ Todos los artículos ya están en Productos");save();renderList();aRender();toast(`📦 ${n} artículos agregados a Productos sin precio (salen “Consultar precio”). Toque 💾 Guardar.`);return}
-  if(t.id==="aRep"){const n=aQuitarRep();aRender();toast(n?`🧹 Se quitaron ${n} ventas repetidas`:"✅ No hay ventas repetidas");return}
+  if(t.id==="aRep"){const R=aRepLista();if(!R.length){toast("✅ No hay ventas repetidas");return}if(!confirm(`Estas ${R.length} ventas se ven repetidas (mismo cliente, artículo, fecha y montos):\n\n${R.slice(0,15).map(v=>`• ${v.cl} · ${v.a} · ${v.f?fechaC(v.f):"sin fecha"} · ${money(v.p)}`).join("\n")}${R.length>15?"\n…":""}\n\nSi el cliente de verdad compró dos iguales, toque Cancelar.\n¿Quitarlas?`))return;const n=aQuitarRep();aRender();toast(n?`🧹 Se quitaron ${n} ventas repetidas`:"✅ No hay ventas repetidas");return}
   if(t.id==="aLimp"){["aQ","aD1","aD2"].forEach(k=>$(k).value="");$("aMes").value="";$("aProv").value="";aRender();return}
   if(t.dataset.ved){vEditar(t.dataset.ved);return}
   if(t.dataset.vdel){if(!t.dataset.armed){t.dataset.armed=1;t.classList.add("arm");t.textContent="¿Eliminar?";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.classList.remove("arm");t.innerHTML=XDEL}},3000);return}AV.L=AV.L.filter(v=>v.id!==t.dataset.vdel);try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){}aRender();toast("Venta borrada");return}

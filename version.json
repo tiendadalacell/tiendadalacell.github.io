@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-20T07:50:00.000Z",
-  "notas": "⚡ El catálogo abre más rápido: los productos van saliendo de 40 en 40 mientras baja.",
+  "v": "2026-12-21T14:05:00.000Z",
+  "notas": "♻️ Artículos y ventas: botón Recuperar ventas, y 🧹 Quitar repetidas ahora pregunta antes. 🧾 Gastos: cortes por tarjeta.",
   "paginas": {
     "acceder.html": "52",
     "admin-clientes.html": "202",
-    "admin.html": "105",
+    "admin.html": "106",
     "app.html": "55",
     "aprobar.html": "23",
     "catalogo.html": "69",
