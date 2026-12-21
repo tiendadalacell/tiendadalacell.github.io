@@ -46,7 +46,7 @@ header small{color:var(--mut)}
  <div class="stats">
   <button class="stat r" data-v="atrasados" aria-pressed="false"><b id="nAtr">0</b><span>Atrasados</span></button>
   <button class="stat p" data-v="hoy" aria-pressed="true"><b id="nHoy">0</b><span>Para hoy</span></button>
-  <button class="stat g" data-v="listos" aria-pressed="false"><b id="nList">0</b><span>Listos hoy</span></button>
+  <button class="stat g" data-v="listos" aria-pressed="false"><b id="nList">0</b><span>Entregados hoy</span></button>
  </div>
 </div>
 </header>
@@ -66,9 +66,10 @@ header small{color:var(--mut)}
 <main class="wrap">
  <div class="bar">
   <button class="tab" data-v="hoy" aria-pressed="true">Hoy</button>
-  <button class="tab" data-v="pendientes" aria-pressed="false">Todos pendientes</button>
+  <button class="tab" data-v="recoger" aria-pressed="false">Por recoger</button>
+  <button class="tab" data-v="entregar" aria-pressed="false">Por entregar</button>
   <button class="tab" data-v="atrasados" aria-pressed="false">Atrasados</button>
-  <button class="tab" data-v="listos" aria-pressed="false">Listos</button>
+  <button class="tab" data-v="listos" aria-pressed="false">Entregados</button>
   <input id="buscar" type="search" placeholder="Buscar cliente, producto o proveedor">
  </div>
  <p id="estado">Cargando pedidos…</p>
@@ -84,9 +85,21 @@ header small{color:var(--mut)}
 .ped.ok h3{text-decoration:line-through}
 .meta{color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0}
 .cuando{font-weight:600;color:var(--pur2)}.atr .cuando{color:var(--red)}
-.monto{font-family:Outfit;font-size:20px;font-weight:700}
+.monto{font-size:18px;font-weight:700;color:var(--ink)}
 .nota{font-size:14px;margin:4px 0 0;color:#ddd0f0}
 .acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tar{display:grid;gap:8px;margin:10px 0 2px}
+.t{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#0f0a16;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 12px;min-height:52px;font-weight:400}
+.t .c{flex:none;width:30px;height:30px;border-radius:8px;border:2px solid var(--pur2);display:grid;place-items:center;font-weight:800;font-size:18px;color:#06210f}
+.t b{display:block;font-weight:600}.t small{color:var(--mut);font-size:13px}
+.t.hecho{border-color:#1d5c3b}.t.hecho .c{background:var(--ok);border-color:var(--ok)}.t.hecho b{text-decoration:line-through;color:var(--mut)}
+.t.tarde{border-color:var(--red);background:#2a0f18}.t.tarde small{color:#ff8da0;font-weight:600}
+.est{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:middle;font-family:Inter,sans-serif}
+.e1{background:#3a2160;color:var(--pur2)}.e2{background:#3b2f10;color:#ffcf5c}.e3{background:#0f3b25;color:var(--ok)}
+fieldset.tareas{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:10px;margin:0}
+fieldset.tareas legend{color:var(--pur2);font-weight:600;padding:0 6px}
+label.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px}
+form label.chk input{width:22px;height:22px;min-height:0;accent-color:var(--pur)}
 .acc button,.acc a{min-height:40px;font-size:14px;border-radius:10px;display:inline-flex;align-items:center;padding:0 12px;text-decoration:none;font-weight:600}
 .bListo{background:var(--ok);color:#06210f}
 .bDes{background:#2e2240;color:var(--ink)}
@@ -129,7 +142,12 @@ form input,form select,form textarea{background:#0f0a16;border:1px solid var(--l
     <label>Proveedor<input id="fProv" list="provs" placeholder="Escribir o elegir"></label>
    </div>
    <datalist id="provs"></datalist>
-   <label>Recordarme el<input id="fCuando" type="datetime-local" required></label>
+   <fieldset class="tareas">
+    <legend>Tareas del pedido</legend>
+    <label class="chk"><input id="fHayRec" type="checkbox" checked> Hay que recogerlo donde el proveedor</label>
+    <label id="lRec">Recoger el<input id="fRec" type="datetime-local"></label>
+    <label>Entregar al cliente el<input id="fEnt" type="datetime-local" required></label>
+   </fieldset>
    <label>Nota<textarea id="fNota" rows="2" placeholder="Talla, color, dirección…"></textarea></label>
    <label>Foto del producto<input id="fFoto" type="file" accept="image/*"></label>
    <img id="prev" alt="Vista previa de la foto">
@@ -157,13 +175,14 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:
 
 <script>
 {
-/* Pedidos DALACELL — app aparte. Los pedidos se guardan solo en este celular (localStorage + fotos en IndexedDB).
+/* Pedidos DALACELL — cada pedido tiene dos tareas: Recoger donde el proveedor y Entregar al cliente.
+   Los pedidos se guardan solo en este aparato (localStorage + fotos en IndexedDB).
    © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados. */
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const APP=window.DalacellApp&&typeof DalacellApp.recordar==='function'?DalacellApp:null;
 const CLAVE='dlx_pedidos_v1';
-let ped=[],vista='hoy',editId=null,fotoBlob=null,fotoQuitar=false,borrarId=null;
+let ped=[],vista='hoy',editId=null,fotoBlob=null,borrarId=null;
 const avisados=new Set(),urls={};
 
 const pad=n=>String(n).padStart(2,'0');
@@ -174,8 +193,28 @@ const fmtFecha=s=>{if(!s)return'';const d=new Date(s);const h=hoyStr(),f=s.slice
  const dia=f===h?'Hoy':f===aLocal(man).slice(0,10)?'Mañana':d.toLocaleDateString('es-CR',{weekday:'short',day:'numeric',month:'short'});
  return dia+' '+d.toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'});};
 const colones=n=>n?'₡'+Number(n).toLocaleString('es-CR'):'';
-const atrasado=p=>!p.listo&&p.cuando&&new Date(p.cuando)<new Date();
 const telLimpio=t=>String(t||'').replace(/\D/g,'');
+
+/* ---- tareas ---- */
+// Pedidos viejos (de antes de las tareas) se pasan al formato nuevo sin perder nada.
+function arreglar(p){
+ if(!p.ent){p.ent={cuando:p.cuando||'',hecho:!!p.listo,en:p.listoEn||''};p.rec={hay:false,cuando:'',hecho:false,en:''};if(APP)try{APP.cancelar(p.id)}catch(e){}}
+ if(!p.rec)p.rec={hay:false,cuando:'',hecho:false,en:''};
+ p.listo=!!p.ent.hecho;p.listoEn=p.ent.en||'';
+ return p;
+}
+const tareas=p=>[...(p.rec.hay?[['rec',p.rec]]:[]),['ent',p.ent]];
+const pendientes=p=>tareas(p).filter(([,t])=>!t.hecho);
+const tarde=t=>!t.hecho&&t.cuando&&new Date(t.cuando)<new Date();
+const atrasado=p=>pendientes(p).some(([,t])=>tarde(t));
+const proxima=p=>{const l=pendientes(p).map(([,t])=>t.cuando).filter(Boolean).sort();return l[0]||'9999'};
+const porRecoger=p=>p.rec.hay&&!p.rec.hecho&&!p.ent.hecho;
+const porEntregar=p=>!p.ent.hecho&&!porRecoger(p);
+function estado(p){
+ if(p.ent.hecho)return'<span class="est e3">Entregado</span>';
+ if(porRecoger(p))return'<span class="est e1">Por recoger</span>';
+ return'<span class="est e2">'+(p.rec.hay?'Recogido · por entregar':'Por entregar')+'</span>';
+}
 
 /* ---- fotos en IndexedDB ---- */
 let idbP=null;
@@ -187,66 +226,81 @@ async function fotoDel(id){try{const d=await idb();d.transaction('f','readwrite'
 async function fotoUrl(id){if(urls[id])return urls[id];const b=await fotoGet(id);if(!b)return'';return urls[id]=URL.createObjectURL(b);}
 
 /* ---- guardar ---- */
-function cargar(){try{ped=JSON.parse(localStorage.getItem(CLAVE)||'[]')}catch(e){ped=[]}}
-function grabar(){try{localStorage.setItem(CLAVE,JSON.stringify(ped));return true}catch(e){$('estado').textContent='⚠️ El celular no dejó guardar. Haga una copia de respaldo.';return false}}
+function cargar(){try{ped=JSON.parse(localStorage.getItem(CLAVE)||'[]')}catch(e){ped=[]}ped=ped.map(arreglar);}
+function grabar(){try{localStorage.setItem(CLAVE,JSON.stringify(ped));return true}catch(e){$('estado').textContent='⚠️ No se pudo guardar. Haga una copia de respaldo.';return false}}
 
-/* ---- avisos del celular ---- */
-function programar(p){
+/* ---- avisos (uno por tarea) ---- */
+function avisoTarea(p,k,t){
+ const id=p.id+'_'+k;
  if(!APP)return;
- try{APP.cancelar(p.id)}catch(e){}
- if(p.listo||!p.cuando)return;
- const t=new Date(p.cuando).getTime();if(!(t>Date.now()))return;
- try{APP.recordar(p.id,String(t),'⏰ Pedido: '+p.producto,p.cliente+(p.monto?' · '+colones(p.monto):'')+(p.proveedor?' · '+p.proveedor:''));}catch(e){}
+ try{APP.cancelar(id)}catch(e){}
+ if(t.hecho||!t.cuando||(k==='rec'&&!p.rec.hay))return;
+ const ms=new Date(t.cuando).getTime();if(!(ms>Date.now()))return;
+ const ti=k==='rec'?'📦 Recoger: '+p.producto:'🛵 Entregar: '+p.producto;
+ const tx=k==='rec'?'Donde '+(p.proveedor||'el proveedor')+' · para '+p.cliente:'A '+p.cliente+(p.wa?' ('+p.wa+')':'')+(p.monto?' · '+colones(p.monto):'');
+ try{APP.recordar(id,String(ms),ti,tx)}catch(e){}
 }
-function cancelar(id){if(APP)try{APP.cancelar(id)}catch(e){}}
+function programar(p){avisoTarea(p,'rec',p.rec);avisoTarea(p,'ent',p.ent);}
+function cancelarTodo(id){if(APP)['_rec','_ent',''].forEach(x=>{try{APP.cancelar(id+x)}catch(e){}});}
 
 function filtrar(){
  const q=$('buscar').value.trim().toLowerCase();const h=hoyStr();
  let l=ped.filter(p=>{
-  if(vista==='hoy')return !p.listo&&(p.cuando?.slice(0,10)<=h);
-  if(vista==='pendientes')return !p.listo;
+  if(vista==='hoy')return pendientes(p).some(([,t])=>t.cuando&&t.cuando.slice(0,10)<=h)||(!p.ent.hecho&&!p.ent.cuando);
+  if(vista==='recoger')return porRecoger(p);
+  if(vista==='entregar')return porEntregar(p);
   if(vista==='atrasados')return atrasado(p);
-  if(vista==='listos')return p.listo;});
+  if(vista==='listos')return p.ent.hecho;});
  if(q)l=l.filter(p=>[p.cliente,p.producto,p.proveedor,p.nota].join(' ').toLowerCase().includes(q));
- l.sort((a,b)=>vista==='listos'?String(b.listoEn).localeCompare(String(a.listoEn)):String(a.cuando).localeCompare(String(b.cuando)));
+ l.sort((a,b)=>vista==='listos'?String(b.ent.en).localeCompare(String(a.ent.en)):proxima(a).localeCompare(proxima(b)));
  return l;
+}
+
+function filaTarea(p,k,t){
+ const txt=k==='rec'?'Recoger donde '+(p.proveedor||'el proveedor'):'Entregar a '+p.cliente;
+ const sub=t.hecho?(k==='rec'?'Recogido ':'Entregado ')+fmtFecha(t.en):(tarde(t)?'Atrasado · ':'')+(t.cuando?fmtFecha(t.cuando):'Sin hora');
+ return '<button class="t'+(t.hecho?' hecho':tarde(t)?' tarde':'')+'" data-a="t" data-k="'+k+'" data-id="'+esc(p.id)+'" aria-pressed="'+!!t.hecho+'"><span class="c">'+(t.hecho?'✓':'')+'</span><span><b>'+esc(txt)+'</b><small>'+esc(sub)+'</small></span></button>';
 }
 
 function pintar(){
  const h=hoyStr();
  $('nAtr').textContent=ped.filter(atrasado).length;
- $('nHoy').textContent=ped.filter(p=>!p.listo&&p.cuando?.slice(0,10)===h).length;
- $('nList').textContent=ped.filter(p=>p.listo&&String(p.listoEn).slice(0,10)===h).length;
+ $('nHoy').textContent=ped.filter(p=>pendientes(p).some(([,t])=>t.cuando&&t.cuando.slice(0,10)===h)).length;
+ $('nList').textContent=ped.filter(p=>p.ent.hecho&&String(p.ent.en).slice(0,10)===h).length;
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===vista));
  $('provs').innerHTML=[...new Set(ped.map(p=>p.proveedor).filter(Boolean))].sort().map(x=>'<option value="'+esc(x)+'">').join('');
  const l=filtrar();
- if(!l.length){$('lista').innerHTML='<div class="vacio">'+(vista==='listos'?'Todavía no hay pedidos listos.':vista==='atrasados'?'Nada atrasado. ¡Bien!':'No hay pedidos pendientes aquí. Toque “+ Nuevo pedido”.')+'</div>';return;}
+ if(!l.length){$('lista').innerHTML='<div class="vacio">'+({listos:'Todavía no hay pedidos entregados.',atrasados:'Nada atrasado. ¡Bien!',recoger:'No hay nada por recoger.',entregar:'No hay nada por entregar.'}[vista]||'No hay pedidos pendientes aquí. Toque “+ Nuevo pedido”.')+'</div>';return;}
  $('lista').innerHTML=l.map(p=>{
-  const cls=p.listo?'ok':atrasado(p)?'atr':'';
+  const cls=p.ent.hecho?'ok':atrasado(p)?'atr':'';
   const foto=p.foto?'<img data-f="'+esc(p.id)+'" alt="Foto de '+esc(p.producto)+'">':'<div class="sin">Sin foto</div>';
   const tel=telLimpio(p.wa);const wa=tel?'https://wa.me/'+(tel.length===8?'506'+tel:tel):'';
-  return '<article class="ped '+cls+'">'+foto+'<div><h3>'+esc(p.producto)+'</h3>'+
-  '<div class="meta"><span>👤 '+esc(p.cliente)+(p.wa?' · '+esc(p.wa):'')+'</span>'+(p.proveedor?'<span>Proveedor: '+esc(p.proveedor)+'</span>':'')+'</div>'+
-  '<div class="meta"><span class="cuando">'+(p.listo?'Listo: '+esc(fmtFecha(p.listoEn)):(atrasado(p)?'Atrasado · ':'⏰ ')+esc(fmtFecha(p.cuando)))+'</span><span class="monto">'+esc(colones(p.monto))+'</span></div>'+
+  return '<article class="ped '+cls+'">'+foto+'<div><h3>'+esc(p.producto)+estado(p)+'</h3>'+
+  '<div class="meta"><span>👤 '+esc(p.cliente)+(p.wa?' · '+esc(p.wa):'')+'</span>'+(p.proveedor?'<span>Proveedor: '+esc(p.proveedor)+'</span>':'')+'<span class="monto">'+esc(colones(p.monto))+'</span></div>'+
   (p.nota?'<p class="nota">'+esc(p.nota)+'</p>':'')+
-  '<div class="acc">'+(p.listo?'<button class="bDes" data-a="des" data-id="'+esc(p.id)+'">Volver a pendiente</button>':'<button class="bListo" data-a="listo" data-id="'+esc(p.id)+'">✓ Listo</button>')+
-  (wa?'<a class="bWa" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a>':'')+
+  '<div class="tar">'+tareas(p).map(([k,t])=>filaTarea(p,k,t)).join('')+'</div>'+
+  '<div class="acc">'+(wa?'<a class="bWa" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a>':'')+
   '<button class="bSec" data-a="edit" data-id="'+esc(p.id)+'">Editar</button><button class="bDel" data-a="del" data-id="'+esc(p.id)+'">Borrar</button></div></div></article>';}).join('');
  document.querySelectorAll('img[data-f]').forEach(async im=>{const u=await fotoUrl(im.dataset.f);if(u)im.src=u;});
 }
 
 async function guardar(p){
+ arreglar(p);
  const i=ped.findIndex(x=>x.id===p.id);if(i>=0)ped[i]=p;else ped.push(p);
  grabar();programar(p);pintar();
 }
 
 /* ---- formulario ---- */
+function verRec(){$('lRec').style.display=$('fHayRec').checked?'':'none';}
+$('fHayRec').addEventListener('change',verRec);
 async function abrir(p){
- editId=p?.id||null;fotoBlob=null;fotoQuitar=false;$('form').reset();$('prev').style.display='none';
+ editId=p?.id||null;fotoBlob=null;$('form').reset();$('prev').style.display='none';
  $('fTit').textContent=p?'Editar pedido':'Nuevo pedido';
- if(p){$('fCli').value=p.cliente||'';$('fWa').value=p.wa||'';$('fProd').value=p.producto||'';$('fMonto').value=p.monto||'';$('fProv').value=p.proveedor||'';$('fCuando').value=p.cuando||'';$('fNota').value=p.nota||'';
+ if(p){$('fCli').value=p.cliente||'';$('fWa').value=p.wa||'';$('fProd').value=p.producto||'';$('fMonto').value=p.monto||'';$('fProv').value=p.proveedor||'';$('fNota').value=p.nota||'';
+  $('fHayRec').checked=!!p.rec.hay;$('fRec').value=p.rec.cuando||'';$('fEnt').value=p.ent.cuando||'';
   if(p.foto){const u=await fotoUrl(p.id);if(u){$('prev').src=u;$('prev').style.display='block';}}}
- else{const d=new Date();d.setHours(d.getHours()+1,0,0,0);$('fCuando').value=aLocal(d);}
+ else{const d=new Date();d.setHours(d.getHours()+1,0,0,0);$('fRec').value=aLocal(d);d.setHours(d.getHours()+3);$('fEnt').value=aLocal(d);$('fHayRec').checked=true;}
+ verRec();
  $('capa').classList.add('on');
 }
 const cerrar=()=>$('capa').classList.remove('on');
@@ -265,15 +319,20 @@ $('fFoto').addEventListener('change',async e=>{
 $('form').addEventListener('submit',async e=>{
  e.preventDefault();const b=$('fGuardar');b.disabled=true;b.textContent='Guardando…';
  try{
-  const viejo=ped.find(p=>p.id===editId)||{};
+  const v=ped.find(p=>p.id===editId);
+  const viejo=v?JSON.parse(JSON.stringify(v)):{rec:{hecho:false,en:''},ent:{hecho:false,en:''}};
   const p={...viejo,id:editId||('p'+Date.now()+Math.random().toString(36).slice(2,6)),
    cliente:$('fCli').value.trim(),wa:$('fWa').value.trim(),producto:$('fProd').value.trim(),
    monto:Number(String($('fMonto').value).replace(/\D/g,''))||0,proveedor:$('fProv').value.trim().toUpperCase(),
-   cuando:$('fCuando').value,nota:$('fNota').value.trim(),listo:!!viejo.listo,listoEn:viejo.listoEn||'',creado:viejo.creado||aLocal(new Date())};
+   nota:$('fNota').value.trim(),creado:viejo.creado||aLocal(new Date()),
+   rec:{hay:$('fHayRec').checked,cuando:$('fHayRec').checked?$('fRec').value:'',hecho:!!viejo.rec.hecho,en:viejo.rec.en||''},
+   ent:{cuando:$('fEnt').value,hecho:!!viejo.ent.hecho,en:viejo.ent.en||''}};
+  delete p.cuando;
   if(fotoBlob){await fotoDel(p.id);await fotoPut(p.id,fotoBlob);p.foto=1;}
   avisados.delete(p.id);
   await guardar(p);cerrar();
-  if(APP&&!p.listo&&new Date(p.cuando)>new Date())try{APP.aviso('⏰ Le aviso '+fmtFecha(p.cuando))}catch(x){}
+  const sig=pendientes(p).map(([,t])=>t.cuando).filter(x=>x&&new Date(x)>new Date()).sort()[0];
+  if(APP&&sig)try{APP.aviso('⏰ Le aviso '+fmtFecha(sig))}catch(x){}
  }catch(err){$('estado').textContent='No se pudo guardar: '+(err?.message||err);}
  b.disabled=false;b.textContent='Guardar pedido';
 });
@@ -285,24 +344,28 @@ $('lista').addEventListener('click',async e=>{
  const z=e.target.closest('img[data-f]');
  if(z&&z.src){$('zoom').innerHTML='';const im=document.createElement('img');im.src=z.src;im.alt='';$('zoom').append(im);$('zoom').classList.add('on');return;}
  const b=e.target.closest('[data-a]');if(!b)return;
- const p=ped.find(x=>x.id===b.dataset.id);if(!p)return;
- if(b.dataset.a==='listo')await guardar({...p,listo:true,listoEn:aLocal(new Date())});
- if(b.dataset.a==='des')await guardar({...p,listo:false,listoEn:''});
- if(b.dataset.a==='edit')abrir(p);
+ const v=ped.find(x=>x.id===b.dataset.id);if(!v)return;
+ const p=JSON.parse(JSON.stringify(v));
+ if(b.dataset.a==='t'){
+  const t=p[b.dataset.k];t.hecho=!t.hecho;t.en=t.hecho?aLocal(new Date()):'';
+  // Si se entrega sin haber marcado el recogido, se da por recogido también.
+  if(b.dataset.k==='ent'&&t.hecho&&p.rec.hay&&!p.rec.hecho){p.rec.hecho=true;p.rec.en=t.en;}
+  await guardar(p);
+ }
+ if(b.dataset.a==='edit')abrir(v);
  if(b.dataset.a==='del'){borrarId=p.id;$('confTxt').textContent=p.producto+' – '+p.cliente;$('conf').classList.add('on');}
 });
 $('cNo').onclick=()=>$('conf').classList.remove('on');
-$('cSi').onclick=async()=>{$('conf').classList.remove('on');ped=ped.filter(p=>p.id!==borrarId);grabar();cancelar(borrarId);await fotoDel(borrarId);pintar();};
+$('cSi').onclick=async()=>{$('conf').classList.remove('on');ped=ped.filter(p=>p.id!==borrarId);grabar();cancelarTodo(borrarId);await fotoDel(borrarId);pintar();};
 $('zoom').onclick=()=>$('zoom').classList.remove('on');
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{vista=b.dataset.v;pintar();});
 $('buscar').addEventListener('input',pintar);
 
 /* ---- aviso dentro de la app abierta ---- */
 function revisar(){
- const venc=ped.filter(p=>atrasado(p)&&!avisados.has(p.id));
- if(venc.length){venc.forEach(p=>avisados.add(p.id));
-  $('avisoTxt').textContent='⏰ Toca: '+venc.map(p=>p.producto+' ('+p.cliente+')').join(', ');
-  $('aviso').style.display='block';}
+ const venc=[];
+ ped.forEach(p=>tareas(p).forEach(([k,t])=>{const id=p.id+'_'+k+t.cuando;if(tarde(t)&&!avisados.has(id)){avisados.add(id);venc.push((k==='rec'?'Recoger ':'Entregar ')+p.producto+' ('+p.cliente+')');}}));
+ if(venc.length){$('avisoTxt').textContent='⏰ Toca: '+venc.join(', ');$('aviso').style.display='block';}
  pintar();
 }
 $('avisoOk').onclick=()=>{$('aviso').style.display='none';vista='atrasados';pintar();};
@@ -313,7 +376,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)revisar();
 const aB64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b);});
 $('bResp').onclick=async()=>{
  const fotos={};for(const p of ped)if(p.foto){const b=await fotoGet(p.id);if(b)fotos[p.id]=await aB64(b);}
- const blob=new Blob([JSON.stringify({app:'pedidos-dalacell',v:1,fecha:aLocal(new Date()),pedidos:ped,fotos})],{type:'application/json'});
+ const blob=new Blob([JSON.stringify({app:'pedidos-dalacell',v:2,fecha:aLocal(new Date()),pedidos:ped,fotos})],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Pedidos DALACELL '+hoyStr()+'.json';document.body.append(a);a.click();a.remove();
 };
 $('fResp').addEventListener('change',async e=>{
@@ -322,18 +385,19 @@ $('fResp').addEventListener('change',async e=>{
   const ids=new Set(ped.map(p=>p.id));let n=0;
   for(const p of d.pedidos){if(!p||!p.id||ids.has(p.id))continue;
    if(d.fotos&&d.fotos[p.id]){const r=await fetch(d.fotos[p.id]);await fotoPut(p.id,await r.blob());p.foto=1;}else p.foto=0;
-   ped.push(p);programar(p);n++;}
+   arreglar(p);ped.push(p);programar(p);n++;}
   grabar();pintar();$('estado').textContent='✅ Se recuperaron '+n+' pedidos de la copia.';
  }catch(err){$('estado').textContent='Ese archivo no es una copia de Pedidos DALACELL.';}
  e.target.value='';
 });
 
 /* ---- arranque ---- */
-cargar();
+cargar();grabar();
 $('estado').textContent=APP?'Guardado en este aparato · le aviso a la hora aunque la app esté cerrada':'Guardado en este aparato. Los avisos con la app cerrada funcionan en la app o el programa Pedidos DALACELL.';
 ped.forEach(programar);
 pintar();revisar();
 }
 </script>
+
 </body>
 </html>
