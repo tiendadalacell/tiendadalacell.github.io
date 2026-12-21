@@ -6,7 +6,8 @@
   if (!m) return;
   var pkg = m[1], tengo = +(m[2] || 0);
   var APK = { "com.dalacell.tienda": "DALACELL.apk", "com.dalacell.clientes": "DALACELL-Clientes.apk",
-              "com.dalacell.proveedores": "DALACELL-Proveedores.apk", "com.dalacell.equipo": "DALACELL-Equipo.apk" };
+              "com.dalacell.proveedores": "DALACELL-Proveedores.apk", "com.dalacell.equipo": "DALACELL-Equipo.apk",
+              "com.dalacell.pedidos": "DALACELL-Pedidos.apk" };
   var archivo = APK[pkg]; if (!archivo) return;
   try { if (sessionStorage.getItem("dlx-apk-luego")) return; } catch (_) {}
   fetch("descargas/versiones.json?_=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.json(); }).then(function(v){

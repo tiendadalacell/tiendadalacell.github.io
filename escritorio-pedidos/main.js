@@ -1,7 +1,8 @@
 // Pedidos DALACELL (Windows): queda junto al reloj y avisa a la hora de cada pedido,
 // aunque la ventana esté cerrada. Arranca solo al prender la computadora.
 // © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados.
-const { app, BrowserWindow, Tray, Menu, Notification, ipcMain, shell, nativeImage } = require('electron');
+const { app, BrowserWindow, Tray, Menu, Notification, ipcMain, shell, nativeImage, dialog, net } = require('electron');
+const { spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 
@@ -76,6 +77,37 @@ function crear(oculto) {
   win.on('closed', () => { win = null; });
 }
 
+/* ---- Actualización: avisa cuando hay versión nueva y la instala sola ---- */
+const INFO = 'https://tiendadalacell.github.io/descargas/escritorio-pedidos.json';
+let buscando = false, yaPregunto = 0;
+const miVersion = () => Number(String(app.getVersion()).split('.').pop()) || 0;
+async function buscarActualizacion(manual) {
+  if (buscando) return; buscando = true;
+  try {
+    const r = await net.fetch(INFO + '?_=' + Date.now(), { cache: 'no-store' });
+    const v = await r.json();
+    if (!v || !v.v || !v.url || !/^https:\/\/github\.com\/tiendadalacell\//.test(v.url)) throw 0;
+    if (v.v <= miVersion()) { if (manual) dialog.showMessageBox({ type: 'info', title: NOMBRE, message: 'Ya tiene la versión más nueva.', buttons: ['Aceptar'] }); return; }
+    if (!manual && yaPregunto === v.v) return;
+    yaPregunto = v.v;
+    const { response } = await dialog.showMessageBox(win && win.isVisible() ? win : null, {
+      type: 'info', title: NOMBRE, message: '📲 Hay una versión nueva de ' + NOMBRE,
+      detail: 'Toque Actualizar: se baja, se instala y se vuelve a abrir solo. No se pierde ningún pedido.',
+      buttons: ['Actualizar', 'Luego'], defaultId: 0, cancelId: 1
+    });
+    if (response !== 0) return;
+    if (tray) tray.setToolTip(NOMBRE + ' · bajando la actualización…');
+    const d = await net.fetch(v.url);
+    if (!d.ok) throw new Error('descarga');
+    const destino = path.join(app.getPath('temp'), 'Pedidos-DALACELL-Instalar-' + v.v + '.exe');
+    fs.writeFileSync(destino, Buffer.from(await d.arrayBuffer()));
+    spawn(destino, ['/S', '--force-run'], { detached: true, stdio: 'ignore' }).unref();
+    saliendo = true; app.quit();
+  } catch (e) {
+    if (manual) dialog.showMessageBox({ type: 'warning', title: NOMBRE, message: 'No se pudo buscar la actualización. Revise el internet.', buttons: ['Aceptar'] });
+  } finally { buscando = false; if (tray) tray.setToolTip(NOMBRE); }
+}
+
 ipcMain.on('recordar', (e, id, cuando, ti, tx) => {
   const t = Number(cuando); if (!id || !(t > 0)) return;
   recs[id] = { t, ti, tx }; grabar(); programar(id);
@@ -92,11 +124,14 @@ app.whenReady().then(() => {
   tray.setToolTip(NOMBRE);
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: 'Abrir ' + NOMBRE, click: mostrar },
+    { label: 'Buscar actualización', click: () => buscarActualizacion(true) },
     { type: 'separator' },
     { label: 'Salir (ya no avisa)', click: () => { saliendo = true; app.quit(); } }
   ]));
   tray.on('click', mostrar);
   crear(process.argv.includes('--oculto'));
+  setTimeout(() => buscarActualizacion(false), 8000);
+  setInterval(() => buscarActualizacion(false), 3 * 3600 * 1000);
 });
 
 app.on('before-quit', () => { saliendo = true; });
