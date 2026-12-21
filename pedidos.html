@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedidos DALACELL STORE</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0710">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0710;--card:#17101f;--line:#2e2240;--ink:#f3ecff;--mut:#b6a6cc;--pur:#a43cff;--pur2:#c77dff;--red:#ff3b5c;--ok:#36d399}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:600}
+:focus-visible{outline:3px solid var(--pur2);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(180deg,#24103a,var(--bg));border-bottom:1px solid var(--line);padding:22px 0 18px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logo{display:flex;gap:12px;align-items:center}
+.ring{width:46px;height:46px;border-radius:50%;border:4px solid var(--pur);box-shadow:0 0 18px var(--pur);display:grid;place-items:center;font-family:Outfit;font-weight:800;color:var(--pur2)}
+header h1{font-size:30px}
+header small{color:var(--mut)}
+.nuevo{background:var(--pur);color:#fff;box-shadow:0 0 16px #a43cff88;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;color:var(--ink)}
+.stat b{display:block;font-family:Outfit;font-size:34px;line-height:1}
+.stat span{color:var(--mut);font-size:14px}
+.stat.r b{color:var(--red)}.stat.p b{color:var(--pur2)}.stat.g b{color:var(--ok)}
+.stat[aria-pressed=true]{border-color:var(--pur);box-shadow:0 0 0 1px var(--pur)}
+</style>
+<header>
+<div class="wrap">
+ <div class="top">
+  <div class="logo"><div class="ring">D</div><div><h1>Pedidos</h1><small>DALACELL STORE</small></div></div>
+  <button class="nuevo" id="btnNuevo">+ Nuevo pedido</button>
+ </div>
+ <div class="stats">
+  <button class="stat r" data-v="atrasados" aria-pressed="false"><b id="nAtr">0</b><span>Atrasados</span></button>
+  <button class="stat p" data-v="hoy" aria-pressed="true"><b id="nHoy">0</b><span>Para hoy</span></button>
+  <button class="stat g" data-v="listos" aria-pressed="false"><b id="nList">0</b><span>Listos hoy</span></button>
+ </div>
+</div>
+</header>
+
+<style>
+#aviso{display:none;position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:12px 0;font-weight:600}
+#aviso .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#aviso button{background:#fff;color:var(--red)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px}
+.tab{background:var(--card);color:var(--mut);border:1px solid var(--line)}
+.tab[aria-pressed=true]{background:var(--pur);color:#fff;border-color:var(--pur)}
+#buscar{flex:1 1 180px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:0 12px;min-height:44px}
+#estado{color:var(--mut);font-size:13px;margin:0 0 8px}
+</style>
+<div id="aviso" role="alert"><div class="wrap"><span id="avisoTxt"></span><button id="avisoOk">Entendido</button></div></div>
+
+<main class="wrap">
+ <div class="bar">
+  <button class="tab" data-v="hoy" aria-pressed="true">Hoy</button>
+  <button class="tab" data-v="pendientes" aria-pressed="false">Todos pendientes</button>
+  <button class="tab" data-v="atrasados" aria-pressed="false">Atrasados</button>
+  <button class="tab" data-v="listos" aria-pressed="false">Listos</button>
+  <input id="buscar" type="search" placeholder="Buscar cliente, producto o proveedor">
+ </div>
+ <p id="estado">Cargando pedidos…</p>
+
+<style>
+#lista{display:grid;gap:12px;padding-bottom:30px}
+.ped{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--pur);border-radius:16px;padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}
+.ped.atr{border-left-color:var(--red);background:#2a0f18}
+.ped.ok{border-left-color:var(--ok);opacity:.75}
+.ped img{width:84px;height:84px;object-fit:cover;border-radius:12px;background:#000;cursor:zoom-in}
+.ped .sin{width:84px;height:84px;border-radius:12px;background:#22172f;display:grid;place-items:center;color:var(--mut);font-size:12px;text-align:center}
+.ped h3{font-size:20px}
+.ped.ok h3{text-decoration:line-through}
+.meta{color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0}
+.cuando{font-weight:600;color:var(--pur2)}.atr .cuando{color:var(--red)}
+.monto{font-family:Outfit;font-size:20px;font-weight:700}
+.nota{font-size:14px;margin:4px 0 0;color:#ddd0f0}
+.acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acc button,.acc a{min-height:40px;font-size:14px;border-radius:10px;display:inline-flex;align-items:center;padding:0 12px;text-decoration:none;font-weight:600}
+.bListo{background:var(--ok);color:#06210f}
+.bDes{background:#2e2240;color:var(--ink)}
+.bSec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.bWa{background:#1f8f4e;color:#fff}
+.bDel{background:transparent;color:var(--red);border:1px solid #5a1d2a}
+.vacio{text-align:center;color:var(--mut);padding:40px 10px;border:1px dashed var(--line);border-radius:16px}
+@media(max-width:480px){.ped{grid-template-columns:minmax(0,1fr)}.ped img{width:100%;height:180px}.ped .sin{display:none}}
+</style>
+ <div id="lista"></div>
+</main>
+
+<style>
+.capa{position:fixed;inset:0;background:#000b;display:none;z-index:10;overflow:auto;padding:20px 12px}
+.capa.on{display:block}
+.caja{max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--pur);border-radius:18px;padding:18px;box-shadow:0 0 30px #a43cff55}
+.caja h2{font-size:26px;margin-bottom:12px}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:480px){.dos{grid-template-columns:minmax(0,1fr)}}
+form input,form select,form textarea{background:#0f0a16;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px;min-height:44px;width:100%}
+#prev{max-width:140px;border-radius:12px;display:none}
+.fin{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.guardar{background:var(--pur);color:#fff}
+.cancelar{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#zoom img{display:block;max-width:100%;max-height:85vh;margin:0 auto;border-radius:14px}
+</style>
+<div class="capa" id="capa">
+ <div class="caja">
+  <h2 id="fTit">Nuevo pedido</h2>
+  <form id="form">
+   <div class="dos">
+    <label>Cliente<input id="fCli" required placeholder="Nombre del cliente"></label>
+    <label>WhatsApp<input id="fWa" inputmode="tel" placeholder="8888-8888"></label>
+   </div>
+   <label>Producto<input id="fProd" required placeholder="Qué pidió"></label>
+   <div class="dos">
+    <label>Monto (₡)<input id="fMonto" inputmode="numeric" placeholder="0"></label>
+    <label>Proveedor<input id="fProv" list="provs" placeholder="Escribir o elegir"></label>
+   </div>
+   <datalist id="provs"></datalist>
+   <label>Recordarme el<input id="fCuando" type="datetime-local" required></label>
+   <label>Nota<textarea id="fNota" rows="2" placeholder="Talla, color, dirección…"></textarea></label>
+   <label>Foto del producto<input id="fFoto" type="file" accept="image/*"></label>
+   <img id="prev" alt="Vista previa de la foto">
+   <div class="fin">
+    <button type="button" class="cancelar" id="fCancel">Cancelar</button>
+    <button type="submit" class="guardar" id="fGuardar">Guardar pedido</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<div class="capa" id="conf"><div class="caja"><h2>¿Borrar este pedido?</h2><p id="confTxt"></p><div class="fin"><button class="cancelar" id="cNo">No</button><button class="bDel" id="cSi">Sí, borrar</button></div></div></div>
+<div class="capa" id="zoom"></div>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:18px 0 28px;text-align:center}
+</style>
+<style>
+.resp{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.resp button,.resp label{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;font-weight:600;font-size:14px;cursor:pointer}
+.resp input{display:none}
+</style>
+<footer><div class="wrap"><div class="resp"><button id="bResp">Guardar copia de respaldo</button><label>Recuperar copia<input id="fResp" type="file" accept=".json,application/json"></label></div>© 2026 Bryan Hernández Chaves · DALACELL STORE · Todos los derechos reservados</div></footer>
+
+
+<script>
+{
+/* Pedidos DALACELL — app aparte. Los pedidos se guardan solo en este celular (localStorage + fotos en IndexedDB).
+   © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados. */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const APP=window.DalacellApp&&typeof DalacellApp.recordar==='function'?DalacellApp:null;
+const CLAVE='dlx_pedidos_v1';
+let ped=[],vista='hoy',editId=null,fotoBlob=null,fotoQuitar=false,borrarId=null;
+const avisados=new Set(),urls={};
+
+const pad=n=>String(n).padStart(2,'0');
+const aLocal=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+const hoyStr=()=>aLocal(new Date()).slice(0,10);
+const fmtFecha=s=>{if(!s)return'';const d=new Date(s);const h=hoyStr(),f=s.slice(0,10);
+ const man=new Date();man.setDate(man.getDate()+1);
+ const dia=f===h?'Hoy':f===aLocal(man).slice(0,10)?'Mañana':d.toLocaleDateString('es-CR',{weekday:'short',day:'numeric',month:'short'});
+ return dia+' '+d.toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'});};
+const colones=n=>n?'₡'+Number(n).toLocaleString('es-CR'):'';
+const atrasado=p=>!p.listo&&p.cuando&&new Date(p.cuando)<new Date();
+const telLimpio=t=>String(t||'').replace(/\D/g,'');
+
+/* ---- fotos en IndexedDB ---- */
+let idbP=null;
+function idb(){if(idbP)return idbP;idbP=new Promise((ok,mal)=>{try{const r=indexedDB.open('dlx_pedidos_fotos',1);
+ r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>mal(r.error);}catch(e){mal(e)}});return idbP;}
+async function fotoPut(id,blob){const d=await idb();return new Promise((ok,mal)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(blob,id);t.oncomplete=ok;t.onerror=()=>mal(t.error);});}
+async function fotoGet(id){try{const d=await idb();return await new Promise(ok=>{const r=d.transaction('f').objectStore('f').get(id);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null);});}catch(e){return null}}
+async function fotoDel(id){try{const d=await idb();d.transaction('f','readwrite').objectStore('f').delete(id);}catch(e){}if(urls[id]){URL.revokeObjectURL(urls[id]);delete urls[id];}}
+async function fotoUrl(id){if(urls[id])return urls[id];const b=await fotoGet(id);if(!b)return'';return urls[id]=URL.createObjectURL(b);}
+
+/* ---- guardar ---- */
+function cargar(){try{ped=JSON.parse(localStorage.getItem(CLAVE)||'[]')}catch(e){ped=[]}}
+function grabar(){try{localStorage.setItem(CLAVE,JSON.stringify(ped));return true}catch(e){$('estado').textContent='⚠️ El celular no dejó guardar. Haga una copia de respaldo.';return false}}
+
+/* ---- avisos del celular ---- */
+function programar(p){
+ if(!APP)return;
+ try{APP.cancelar(p.id)}catch(e){}
+ if(p.listo||!p.cuando)return;
+ const t=new Date(p.cuando).getTime();if(!(t>Date.now()))return;
+ try{APP.recordar(p.id,String(t),'⏰ Pedido: '+p.producto,p.cliente+(p.monto?' · '+colones(p.monto):'')+(p.proveedor?' · '+p.proveedor:''));}catch(e){}
+}
+function cancelar(id){if(APP)try{APP.cancelar(id)}catch(e){}}
+
+function filtrar(){
+ const q=$('buscar').value.trim().toLowerCase();const h=hoyStr();
+ let l=ped.filter(p=>{
+  if(vista==='hoy')return !p.listo&&(p.cuando?.slice(0,10)<=h);
+  if(vista==='pendientes')return !p.listo;
+  if(vista==='atrasados')return atrasado(p);
+  if(vista==='listos')return p.listo;});
+ if(q)l=l.filter(p=>[p.cliente,p.producto,p.proveedor,p.nota].join(' ').toLowerCase().includes(q));
+ l.sort((a,b)=>vista==='listos'?String(b.listoEn).localeCompare(String(a.listoEn)):String(a.cuando).localeCompare(String(b.cuando)));
+ return l;
+}
+
+function pintar(){
+ const h=hoyStr();
+ $('nAtr').textContent=ped.filter(atrasado).length;
+ $('nHoy').textContent=ped.filter(p=>!p.listo&&p.cuando?.slice(0,10)===h).length;
+ $('nList').textContent=ped.filter(p=>p.listo&&String(p.listoEn).slice(0,10)===h).length;
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===vista));
+ $('provs').innerHTML=[...new Set(ped.map(p=>p.proveedor).filter(Boolean))].sort().map(x=>'<option value="'+esc(x)+'">').join('');
+ const l=filtrar();
+ if(!l.length){$('lista').innerHTML='<div class="vacio">'+(vista==='listos'?'Todavía no hay pedidos listos.':vista==='atrasados'?'Nada atrasado. ¡Bien!':'No hay pedidos pendientes aquí. Toque “+ Nuevo pedido”.')+'</div>';return;}
+ $('lista').innerHTML=l.map(p=>{
+  const cls=p.listo?'ok':atrasado(p)?'atr':'';
+  const foto=p.foto?'<img data-f="'+esc(p.id)+'" alt="Foto de '+esc(p.producto)+'">':'<div class="sin">Sin foto</div>';
+  const tel=telLimpio(p.wa);const wa=tel?'https://wa.me/'+(tel.length===8?'506'+tel:tel):'';
+  return '<article class="ped '+cls+'">'+foto+'<div><h3>'+esc(p.producto)+'</h3>'+
+  '<div class="meta"><span>👤 '+esc(p.cliente)+(p.wa?' · '+esc(p.wa):'')+'</span>'+(p.proveedor?'<span>Proveedor: '+esc(p.proveedor)+'</span>':'')+'</div>'+
+  '<div class="meta"><span class="cuando">'+(p.listo?'Listo: '+esc(fmtFecha(p.listoEn)):(atrasado(p)?'Atrasado · ':'⏰ ')+esc(fmtFecha(p.cuando)))+'</span><span class="monto">'+esc(colones(p.monto))+'</span></div>'+
+  (p.nota?'<p class="nota">'+esc(p.nota)+'</p>':'')+
+  '<div class="acc">'+(p.listo?'<button class="bDes" data-a="des" data-id="'+esc(p.id)+'">Volver a pendiente</button>':'<button class="bListo" data-a="listo" data-id="'+esc(p.id)+'">✓ Listo</button>')+
+  (wa?'<a class="bWa" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a>':'')+
+  '<button class="bSec" data-a="edit" data-id="'+esc(p.id)+'">Editar</button><button class="bDel" data-a="del" data-id="'+esc(p.id)+'">Borrar</button></div></div></article>';}).join('');
+ document.querySelectorAll('img[data-f]').forEach(async im=>{const u=await fotoUrl(im.dataset.f);if(u)im.src=u;});
+}
+
+async function guardar(p){
+ const i=ped.findIndex(x=>x.id===p.id);if(i>=0)ped[i]=p;else ped.push(p);
+ grabar();programar(p);pintar();
+}
+
+/* ---- formulario ---- */
+async function abrir(p){
+ editId=p?.id||null;fotoBlob=null;fotoQuitar=false;$('form').reset();$('prev').style.display='none';
+ $('fTit').textContent=p?'Editar pedido':'Nuevo pedido';
+ if(p){$('fCli').value=p.cliente||'';$('fWa').value=p.wa||'';$('fProd').value=p.producto||'';$('fMonto').value=p.monto||'';$('fProv').value=p.proveedor||'';$('fCuando').value=p.cuando||'';$('fNota').value=p.nota||'';
+  if(p.foto){const u=await fotoUrl(p.id);if(u){$('prev').src=u;$('prev').style.display='block';}}}
+ else{const d=new Date();d.setHours(d.getHours()+1,0,0,0);$('fCuando').value=aLocal(d);}
+ $('capa').classList.add('on');
+}
+const cerrar=()=>$('capa').classList.remove('on');
+
+async function achicar(file){
+ const img=await createImageBitmap(file);const k=Math.min(1,900/Math.max(img.width,img.height));
+ const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ return new Promise(r=>c.toBlob(r,'image/jpeg',.78));
+}
+$('fFoto').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{fotoBlob=await achicar(f);}catch(err){fotoBlob=f;}
+ $('prev').src=URL.createObjectURL(fotoBlob);$('prev').style.display='block';
+});
+$('form').addEventListener('submit',async e=>{
+ e.preventDefault();const b=$('fGuardar');b.disabled=true;b.textContent='Guardando…';
+ try{
+  const viejo=ped.find(p=>p.id===editId)||{};
+  const p={...viejo,id:editId||('p'+Date.now()+Math.random().toString(36).slice(2,6)),
+   cliente:$('fCli').value.trim(),wa:$('fWa').value.trim(),producto:$('fProd').value.trim(),
+   monto:Number(String($('fMonto').value).replace(/\D/g,''))||0,proveedor:$('fProv').value.trim().toUpperCase(),
+   cuando:$('fCuando').value,nota:$('fNota').value.trim(),listo:!!viejo.listo,listoEn:viejo.listoEn||'',creado:viejo.creado||aLocal(new Date())};
+  if(fotoBlob){await fotoDel(p.id);await fotoPut(p.id,fotoBlob);p.foto=1;}
+  avisados.delete(p.id);
+  await guardar(p);cerrar();
+  if(APP&&!p.listo&&new Date(p.cuando)>new Date())try{APP.aviso('⏰ Le aviso '+fmtFecha(p.cuando))}catch(x){}
+ }catch(err){$('estado').textContent='No se pudo guardar: '+(err?.message||err);}
+ b.disabled=false;b.textContent='Guardar pedido';
+});
+$('btnNuevo').onclick=()=>abrir();
+$('fCancel').onclick=cerrar;
+
+/* ---- acciones ---- */
+$('lista').addEventListener('click',async e=>{
+ const z=e.target.closest('img[data-f]');
+ if(z&&z.src){$('zoom').innerHTML='';const im=document.createElement('img');im.src=z.src;im.alt='';$('zoom').append(im);$('zoom').classList.add('on');return;}
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const p=ped.find(x=>x.id===b.dataset.id);if(!p)return;
+ if(b.dataset.a==='listo')await guardar({...p,listo:true,listoEn:aLocal(new Date())});
+ if(b.dataset.a==='des')await guardar({...p,listo:false,listoEn:''});
+ if(b.dataset.a==='edit')abrir(p);
+ if(b.dataset.a==='del'){borrarId=p.id;$('confTxt').textContent=p.producto+' – '+p.cliente;$('conf').classList.add('on');}
+});
+$('cNo').onclick=()=>$('conf').classList.remove('on');
+$('cSi').onclick=async()=>{$('conf').classList.remove('on');ped=ped.filter(p=>p.id!==borrarId);grabar();cancelar(borrarId);await fotoDel(borrarId);pintar();};
+$('zoom').onclick=()=>$('zoom').classList.remove('on');
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{vista=b.dataset.v;pintar();});
+$('buscar').addEventListener('input',pintar);
+
+/* ---- aviso dentro de la app abierta ---- */
+function revisar(){
+ const venc=ped.filter(p=>atrasado(p)&&!avisados.has(p.id));
+ if(venc.length){venc.forEach(p=>avisados.add(p.id));
+  $('avisoTxt').textContent='⏰ Toca: '+venc.map(p=>p.producto+' ('+p.cliente+')').join(', ');
+  $('aviso').style.display='block';}
+ pintar();
+}
+$('avisoOk').onclick=()=>{$('aviso').style.display='none';vista='atrasados';pintar();};
+setInterval(revisar,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)revisar();});
+
+/* ---- copia de respaldo ---- */
+const aB64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b);});
+$('bResp').onclick=async()=>{
+ const fotos={};for(const p of ped)if(p.foto){const b=await fotoGet(p.id);if(b)fotos[p.id]=await aB64(b);}
+ const blob=new Blob([JSON.stringify({app:'pedidos-dalacell',v:1,fecha:aLocal(new Date()),pedidos:ped,fotos})],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Pedidos DALACELL '+hoyStr()+'.json';document.body.append(a);a.click();a.remove();
+};
+$('fResp').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const d=JSON.parse(await f.text());if(d.app!=='pedidos-dalacell'||!Array.isArray(d.pedidos))throw 0;
+  const ids=new Set(ped.map(p=>p.id));let n=0;
+  for(const p of d.pedidos){if(!p||!p.id||ids.has(p.id))continue;
+   if(d.fotos&&d.fotos[p.id]){const r=await fetch(d.fotos[p.id]);await fotoPut(p.id,await r.blob());p.foto=1;}else p.foto=0;
+   ped.push(p);programar(p);n++;}
+  grabar();pintar();$('estado').textContent='✅ Se recuperaron '+n+' pedidos de la copia.';
+ }catch(err){$('estado').textContent='Ese archivo no es una copia de Pedidos DALACELL.';}
+ e.target.value='';
+});
+
+/* ---- arranque ---- */
+cargar();
+$('estado').textContent=APP?'Guardado en este celular · le aviso a la hora aunque la app esté cerrada':'Guardado en este aparato. Los avisos con la app cerrada funcionan en la app Pedidos DALACELL.';
+ped.forEach(programar);
+pintar();revisar();
+}
+</script>
+</body>
+</html>

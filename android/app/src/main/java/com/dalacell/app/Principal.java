@@ -61,6 +61,7 @@ public class Principal extends Activity {
     private String geoOrigen;
     private Intent pendRastreo;
     private boolean ubiNegada = false;
+    private boolean pidioAvisos = false;
 
     private boolean tieneUbi() {
         if (Build.VERSION.SDK_INT < 23) return true;
@@ -442,6 +443,33 @@ public class Principal extends Activity {
 
         @JavascriptInterface
         public void aviso(String t) { runOnUiThread(() -> Principal.this.aviso(t)); }
+
+        /** ⏰ Pedidos: aviso en el celular a la hora del pedido, aunque la app esté cerrada. */
+        @JavascriptInterface
+        public void recordar(String id, String cuando, String titulo, String texto) {
+            if (id == null || id.isEmpty()) return;
+            long t;
+            try { t = Long.parseLong(cuando); } catch (Exception e) { return; }
+            final long hora = t;
+            runOnUiThread(() -> {
+                if (!esNuestro(Uri.parse(String.valueOf(w.getUrl())))) return;
+                Recordatorio.programar(Principal.this, id, hora, titulo, texto);
+                if (Build.VERSION.SDK_INT >= 33 && !pidioAvisos
+                        && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    pidioAvisos = true;
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 53);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void cancelar(String id) {
+            if (id == null || id.isEmpty()) return;
+            runOnUiThread(() -> {
+                if (!esNuestro(Uri.parse(String.valueOf(w.getUrl())))) return;
+                Recordatorio.cancelar(Principal.this, id);
+            });
+        }
 
         /** 🛵 Entrega en vivo: empieza a mandar la ubicación (también con la pantalla apagada). */
         @JavascriptInterface
