@@ -39,7 +39,7 @@
   function est(){return{falta:falta,malo:malo,ok:!falta&&!malo&&/Guardado/.test(estado),estado:estado}}
 
   // 1) traer de la nube lo que falta o es más nuevo
-  async function traer(){var L=await api("/rest/v1/nube_dueno?select=clave,valor,act");var cambio=false;
+  async function traer(){var L=await api("/rest/v1/nube_dueno?select=clave,valor,act&clave=in.("+CLAVES.map(encodeURIComponent).join(",")+")");var cambio=false;
     (L||[]).forEach(function(x){if(CLAVES.indexOf(x.clave)<0||x.valor==null)return;var loc=ls.get(x.clave),hl=huella(loc),hr=huella(x.valor);
       var ultLocal=+ls.get("dalacell-nube-t:"+x.clave)||0,tRem=Date.parse(x.act)||0;
       if(hl===hr){subido[x.clave]=hr;return}

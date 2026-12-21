@@ -59,7 +59,10 @@ header small{color:var(--mut)}
 .tab{background:var(--card);color:var(--mut);border:1px solid var(--line)}
 .tab[aria-pressed=true]{background:var(--pur);color:#fff;border-color:var(--pur)}
 #buscar{flex:1 1 180px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:0 12px;min-height:44px}
-#estado{color:var(--mut);font-size:13px;margin:0 0 8px}
+#estado{color:var(--mut);font-size:13px;margin:0}
+.nubeBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 10px}
+#bNube{background:var(--pur);color:#fff;min-height:40px;font-size:14px}
+#bNube.ok{background:transparent;color:var(--mut);border:1px solid var(--line)}
 </style>
 <div id="aviso" role="alert"><div class="wrap"><span id="avisoTxt"></span><button id="avisoOk">Entendido</button></div></div>
 
@@ -73,7 +76,7 @@ header small{color:var(--mut)}
   <button class="tab" data-v="registro" aria-pressed="false">📋 Registro</button>
   <input id="buscar" type="search" placeholder="Buscar cliente, producto o proveedor">
  </div>
- <p id="estado">Cargando pedidos…</p>
+ <div class="nubeBar"><p id="estado">Cargando pedidos…</p><button id="bNube" type="button" hidden>☁️ Entrar a la nube</button></div>
 
 <style>
 #lista{display:grid;gap:12px;padding-bottom:30px}
@@ -195,6 +198,12 @@ form input,form select,form textarea{background:#0f0a16;border:1px solid var(--l
 
 <div class="capa" id="conf"><div class="caja"><h2>¿Borrar este pedido?</h2><p id="confTxt"></p><div class="fin"><button class="cancelar" id="cNo">No</button><button class="bDel" id="cSi">Sí, borrar</button></div></div></div>
 <div class="capa" id="zoom"></div>
+<div class="capa" id="login"><div class="caja"><h2>☁️ Entrar a la nube</h2>
+ <p style="color:var(--mut);margin:0 0 12px">Una sola vez en este aparato. Es la misma cuenta de dueño de DALACELL (Mi cuenta). Así los pedidos salen iguales en el celular y en la compu.</p>
+ <form id="fLogin"><label>Correo<input id="lCorreo" type="email" autocomplete="username"></label>
+ <label>Contraseña<input id="lClave" type="password" autocomplete="current-password" placeholder="Contraseña de Mi cuenta"></label>
+ <p id="lErr" style="color:var(--red);font-weight:600;margin:0" hidden></p>
+ <div class="fin"><button type="button" class="cancelar" id="lNo">Después</button><button class="guardar" id="lSi">Entrar</button></div></form></div></div>
 
 <style>
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:18px 0 28px;text-align:center}
@@ -395,9 +404,9 @@ function pintarRegistro(){
 }
 
 async function guardar(p){
- arreglar(p);
+ arreglar(p);p.upd=Date.now();
  const i=ped.findIndex(x=>x.id===p.id);if(i>=0)ped[i]=p;else ped.push(p);
- grabar();programar(p);pintar();
+ grabar();programar(p);pintar();nubePronto();
 }
 
 /* ---- formulario ---- */
@@ -467,7 +476,7 @@ $('form').addEventListener('submit',async e=>{
    proveedor:$('fProv').value.trim().toUpperCase(),nota:$('fNota').value.trim(),creado:viejo.creado||aLocal(new Date()),
    rec:{hay:$('fHayRec').checked,cuando:$('fHayRec').checked?$('fRec').value:'',hecho:!!viejo.rec.hecho,en:viejo.rec.en||''},clientes};
   if(v)cancelarTodo(v);
-  if(fotoBlob){await fotoDel(p.id);await fotoPut(p.id,fotoBlob);p.foto=1;}
+  if(fotoBlob){await fotoDel(p.id);await fotoPut(p.id,fotoBlob);p.foto=1;p.fotoV=Date.now();}
   await guardar(p);cerrar();
   const sig=pendientes(p).map(([,t])=>t.cuando).filter(x=>x&&new Date(x)>new Date()).sort()[0];
   if(APP&&sig)try{APP.aviso('⏰ Le aviso '+fmtFecha(sig))}catch(x){}
@@ -498,7 +507,7 @@ $('lista').addEventListener('click',async e=>{
  if(b.dataset.a==='del'){borrarId=p.id;$('confTxt').textContent=titulo(p)+' – '+p.clientes.map(c=>c.cliente).join(', ');$('conf').classList.add('on');}
 });
 $('cNo').onclick=()=>$('conf').classList.remove('on');
-$('cSi').onclick=async()=>{$('conf').classList.remove('on');cancelarTodo(ped.find(p=>p.id===borrarId));ped=ped.filter(p=>p.id!==borrarId);grabar();await fotoDel(borrarId);pintar();};
+$('cSi').onclick=async()=>{$('conf').classList.remove('on');cancelarTodo(ped.find(p=>p.id===borrarId));ped=ped.filter(p=>p.id!==borrarId);grabar();marcarBorrado(borrarId);await fotoDel(borrarId);pintar();nubePronto();};
 $('zoom').onclick=()=>$('zoom').classList.remove('on');
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{vista=b.dataset.v;regPed=null;pintar();});
 $('buscar').addEventListener('input',pintar);
@@ -527,17 +536,132 @@ $('fResp').addEventListener('change',async e=>{
   const ids=new Set(ped.map(p=>p.id));let n=0;
   for(const p of d.pedidos){if(!p||!p.id||ids.has(p.id))continue;
    if(d.fotos&&d.fotos[p.id]){const r=await fetch(d.fotos[p.id]);await fotoPut(p.id,await r.blob());p.foto=1;}else p.foto=0;
-   arreglar(p);ped.push(p);programar(p);n++;}
-  grabar();pintar();$('estado').textContent='✅ Se recuperaron '+n+' pedidos de la copia.';
+   arreglar(p);p.upd=Date.now();if(p.foto)p.fotoV=Date.now();ped.push(p);programar(p);n++;}
+  grabar();pintar();nubePronto();$('estado').textContent='✅ Se recuperaron '+n+' pedidos de la copia.';
  }catch(err){$('estado').textContent='Ese archivo no es una copia de Pedidos DALACELL.';}
  e.target.value='';
 });
 
 /* ---- arranque ---- */
-cargar();grabar();
-$('estado').textContent=APP?'Guardado en este aparato · le aviso a la hora aunque la app esté cerrada':'Guardado en este aparato. Los avisos con la app cerrada funcionan en la app o el programa Pedidos DALACELL.';
+/* ---- ☁️ Nube: los mismos pedidos en el celular y en la compu ----
+   Se guardan en la nube privada del dueño (tabla nube_dueno: solo la cuenta del dueño la puede leer o cambiar).
+   Cada pedido es una fila "pedido:<id>" y su foto una fila "pfoto:<id>". Gana el cambio más nuevo. */
+const NUBE={url:'https://kerqjontlqwzfjljfenv.supabase.co',key:'sb_publishable_MeFKcXxdnC792YfsMZgDjA_HxLoD7NS',adm:'brianyzaack@gmail.com'};
+const SKEY='sb-kerqjontlqwzfjljfenv-auth-token';
+const lsJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
+const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let subido=lsJ('dlx_ped_subido',{}),fotoSub=lsJ('dlx_ped_fotosub',{}),fotoTengo=lsJ('dlx_ped_fototengo',{}),borrados=lsJ('dlx_ped_borrados',{});
+let nubeCorre=false,nubeOtra=false,nubeT=null,nubeEstado='';
+function marcarBorrado(id){borrados[id]=Date.now();lsS('dlx_ped_borrados',borrados);}
+function sesion(){return lsJ(SKEY,null);}
+async function nubeToken(){
+ let s=sesion();if(!s||!s.access_token)return null;
+ if(String((s.user||{}).email||'').toLowerCase()!==NUBE.adm)return null;
+ if(s.expires_at&&s.expires_at*1000<Date.now()+60000){
+  if(!s.refresh_token)return null;
+  const r=await fetch(NUBE.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:NUBE.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});
+  if(!r.ok){if(r.status===400||r.status===401)try{localStorage.removeItem(SKEY)}catch(e){}return null;}
+  const n=await r.json();n.expires_at=n.expires_at||Math.floor(Date.now()/1000)+(n.expires_in||3600);lsS(SKEY,n);s=n;}
+ return s.access_token;
+}
+async function nubeApi(path,opt){
+ const t=await nubeToken();if(!t){const e=new Error('sesion');e.ses=1;throw e;}
+ opt=opt||{};
+ const r=await fetch(NUBE.url+path,{...opt,headers:{apikey:NUBE.key,Authorization:'Bearer '+t,'Content-Type':'application/json',...(opt.headers||{})}});
+ if(!r.ok){const e=new Error(await r.text());e.st=r.status;throw e;}
+ return r.status===204?null:r.json().catch(()=>null);
+}
+function nubePinta(txt,entrar){
+ nubeEstado=txt;$('estado').textContent=txt;
+ const b=$('bNube');b.hidden=false;b.className=entrar?'':'ok';b.textContent=entrar?'☁️ Entrar a la nube':'☁️ Actualizar ahora';
+}
+const blobB64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b);});
+function b64Blob(d){const [h,x]=String(d).split(',');const m=(/data:([^;]+)/.exec(h)||[])[1]||'image/jpeg';const bin=atob(x||'');const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m});}
+
+async function sincronizar(manual){
+ if(nubeCorre){nubeOtra=true;return;}nubeCorre=true;
+ try{
+  if(!(await nubeToken())){nubePinta('Guardado solo en este aparato. Entre a la nube para verlos iguales en el celular y la compu.',true);return;}
+  nubePinta('☁️ Actualizando con la nube…');
+  // 1) traer lo de la nube
+  const filas=await nubeApi('/rest/v1/nube_dueno?select=clave,valor&clave=like.pedido:*')||[];
+  let cambio=false;const fotosTraer=[];
+  for(const f of filas){
+   const id=f.clave.slice(7);let r;try{r=JSON.parse(f.valor)}catch(e){continue}
+   if(!r)continue;
+   const i=ped.findIndex(x=>x.id===id),loc=i>=0?ped[i]:null;
+   if(r.borrado){
+    if(loc&&(loc.upd||0)<=r.upd){cancelarTodo(loc);ped.splice(i,1);await fotoDel(id);cambio=true;}
+    subido[id]=r.upd;continue;}
+   if(borrados[id]&&borrados[id]>=(r.upd||0))continue;
+   if(!loc||(loc.upd||0)<(r.upd||0)){
+    r.id=id;arreglar(r);if(i>=0)ped[i]=r;else ped.push(r);programar(r);cambio=true;subido[id]=r.upd;
+    if(r.foto&&r.fotoV&&fotoTengo[id]!==r.fotoV)fotosTraer.push(r);}
+   else if((loc.upd||0)===(r.upd||0))subido[id]=r.upd;
+  }
+  for(const r of fotosTraer){
+   try{const x=await nubeApi('/rest/v1/nube_dueno?select=valor&clave=eq.'+encodeURIComponent('pfoto:'+r.id));
+    if(x&&x[0]&&x[0].valor){await fotoDel(r.id);await fotoPut(r.id,b64Blob(x[0].valor));fotoTengo[r.id]=r.fotoV;fotoSub[r.id]=r.fotoV;cambio=true;}}catch(e){}}
+  // 2) subir lo que cambió aquí
+  const filasSub=[];const ahora=new Date().toISOString();
+  for(const p of ped){
+   if(!p.upd){p.upd=1;}
+   if(subido[p.id]!==p.upd){const c={...p};delete c.id;filasSub.push({clave:'pedido:'+p.id,valor:JSON.stringify(c),act:ahora,_id:p.id,_u:p.upd});}
+  }
+  for(const [id,u] of Object.entries(borrados)){filasSub.push({clave:'pedido:'+id,valor:JSON.stringify({borrado:true,upd:u}),act:ahora,_id:id,_u:u,_b:1});}
+  if(filasSub.length){
+   await nubeApi('/rest/v1/nube_dueno',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(filasSub.map(x=>({clave:x.clave,valor:x.valor,act:x.act})))});
+   filasSub.forEach(x=>{subido[x._id]=x._u;if(x._b)delete borrados[x._id];});
+  }
+  // fotos nuevas de este aparato
+  for(const p of ped){
+   if(p.foto&&p.fotoV&&fotoSub[p.id]!==p.fotoV){
+    const b=await fotoGet(p.id);if(!b)continue;
+    await nubeApi('/rest/v1/nube_dueno',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{clave:'pfoto:'+p.id,valor:await blobB64(b),act:new Date().toISOString()}])});
+    fotoSub[p.id]=p.fotoV;fotoTengo[p.id]=p.fotoV;}
+  }
+  lsS('dlx_ped_subido',subido);lsS('dlx_ped_fotosub',fotoSub);lsS('dlx_ped_fototengo',fotoTengo);lsS('dlx_ped_borrados',borrados);
+  if(cambio){grabar();pintar();}
+  const h=new Date().toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'});
+  nubePinta('☁️ Igual en el celular y la compu · actualizado '+h+(APP?' · le aviso a la hora aunque la app esté cerrada':''));
+ }catch(e){
+  const m=String(e&&e.message||'');
+  if(e.ses||e.st===401||/jwt|token/i.test(m)){try{localStorage.removeItem(SKEY)}catch(x){}nubePinta('Guardado solo en este aparato. Entre a la nube para verlos iguales en el celular y la compu.',true);}
+  else if(e instanceof TypeError||/fetch|network|load failed/i.test(m))nubePinta(navigator.onLine===false?'⚠️ Sin internet: se guarda aquí y se sube al volver.':'⚠️ No se pudo conectar a la nube. Se intenta de nuevo solo.');
+  else nubePinta('⚠️ La nube dio un error. Se intenta de nuevo solo.');
+ }finally{nubeCorre=false;if(nubeOtra){nubeOtra=false;setTimeout(sincronizar,500);}}
+}
+function nubePronto(){clearTimeout(nubeT);nubeT=setTimeout(sincronizar,1200);}
+
+/* entrar (una vez por aparato) */
+$('bNube').onclick=()=>{if(sesion()&&$('bNube').className==='ok'){sincronizar(true);return;}
+ $('lCorreo').value=NUBE.adm;$('lClave').value='';$('lErr').hidden=true;$('login').classList.add('on');setTimeout(()=>$('lClave').focus(),50);};
+$('lNo').onclick=()=>$('login').classList.remove('on');
+$('fLogin').addEventListener('submit',async e=>{
+ e.preventDefault();const b=$('lSi');b.disabled=true;b.textContent='Entrando…';$('lErr').hidden=true;
+ try{
+  const r=await fetch(NUBE.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:NUBE.key,'Content-Type':'application/json'},body:JSON.stringify({email:$('lCorreo').value.trim(),password:$('lClave').value})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.access_token)throw new Error('mal');
+  if(String((j.user||{}).email||'').toLowerCase()!==NUBE.adm){$('lErr').textContent='Esa no es la cuenta del dueño.';$('lErr').hidden=false;return;}
+  j.expires_at=j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600);lsS(SKEY,j);
+  $('lClave').value='';$('login').classList.remove('on');sincronizar(true);
+ }catch(x){$('lErr').textContent=x.message==='mal'?'Correo o contraseña incorrectos.':'No se pudo conectar. Revise el internet.';$('lErr').hidden=false;}
+ finally{b.disabled=false;b.textContent='Entrar';}
+});
+setInterval(()=>{if(!document.hidden)sincronizar();},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sincronizar();});
+addEventListener('online',()=>sincronizar());
+
+/* ---- arranque ---- */
+cargar();
+ped.forEach(p=>{if(p.foto&&!p.fotoV){p.fotoV=1;fotoTengo[p.id]=1;}});lsS('dlx_ped_fototengo',fotoTengo);
+grabar();
+$('estado').textContent=APP?'Guardado en este aparato · le aviso a la hora aunque la app esté cerrada':'Guardado en este aparato.';
 ped.forEach(programar);
 pintar();revisar();
+sincronizar();
+
 }
 </script>
 
