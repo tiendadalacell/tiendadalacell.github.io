@@ -100,6 +100,16 @@ header small{color:var(--mut)}
 .cli .dat strong{color:var(--ink);font-size:15px}
 .cli .dat a{color:#5ee08f;font-weight:600;text-decoration:none;padding:6px 0}
 .tot{color:var(--mut);font-size:14px}
+.avProv{background:#3b2f10;color:#ffcf5c;border-radius:10px;padding:8px 10px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.avProv button{min-height:38px;font-size:13px;background:#ffcf5c;color:#2a1d00;padding:0 12px}
+.grp{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--pur);border-radius:16px;padding:14px;display:grid;gap:10px}
+.grp.atr{border-left-color:var(--red);background:#2a0f18}
+.grp h3{font-size:22px}
+.grp .sub{color:var(--mut);font-size:14px}
+.grp ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.grp li{display:grid;gap:4px}
+.grp li .q{font-size:14px;color:var(--mut);padding-left:4px}
+.bTodo{background:var(--ok);color:#06210f;width:100%;font-size:16px}
 .tres{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr);gap:10px}
 @media(max-width:480px){.tres{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tres label:first-child{grid-column:1/-1}}
 .reg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px}
@@ -218,6 +228,11 @@ const fmtFecha=s=>{if(!s)return'';const d=new Date(s);const h=hoyStr(),f=s.slice
  return dia+' '+d.toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'});};
 const colones=n=>n?'₡'+Number(n).toLocaleString('es-CR'):'';
 const telLimpio=t=>String(t||'').replace(/\D/g,'');
+const PROVS='dlx_pedidos_provs';
+function provsConocidos(){let l=[];try{l=JSON.parse(localStorage.getItem(PROVS)||'[]')}catch(e){}
+ return new Set([...l,...ped.map(p=>p.proveedor)].map(x=>String(x||'').trim().toUpperCase()).filter(Boolean));}
+function aprenderProv(n){n=String(n||'').trim().toUpperCase();if(!n)return;try{const l=JSON.parse(localStorage.getItem(PROVS)||'[]');if(!l.includes(n)){l.push(n);localStorage.setItem(PROVS,JSON.stringify(l));}}catch(e){}}
+const esProv=n=>{n=String(n||'').trim().toUpperCase();return !!n&&provsConocidos().has(n);};
 const nuevoK=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 
 /* ---- formato del pedido ---- */
@@ -297,8 +312,8 @@ function filtrar(){
  return l;
 }
 
-function filaTarea(p,k,t,c){
- const txt=k==='rec'?'Recoger donde '+(p.proveedor||'el proveedor'):'Entregar a '+c.cliente;
+function filaTarea(p,k,t,c,etq){
+ const txt=etq||(k==='rec'?'Recoger donde '+(p.proveedor||'el proveedor'):'Entregar a '+c.cliente);
  const sub=t.hecho?(k==='rec'?'Recogido ':'Entregado ')+fmtFecha(t.en):(tarde(t)?'Atrasado · ':'')+(t.cuando?fmtFecha(t.cuando):'Sin hora');
  return '<button type="button" class="t'+(t.hecho?' hecho':tarde(t)?' tarde':'')+'" data-a="t" data-k="'+k+'" data-c="'+esc(c?c.k:'')+'" data-id="'+esc(p.id)+'" aria-pressed="'+!!t.hecho+'"><span class="c">'+(t.hecho?'✓':'')+'</span><span><b>'+esc(txt)+'</b><small>'+esc(sub)+'</small></span></button>';
 }
@@ -315,6 +330,7 @@ function pintar(){
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===vista));
  $('provs').innerHTML=[...new Set(ped.map(p=>p.proveedor).filter(Boolean))].sort().map(x=>'<option value="'+esc(x)+'">').join('');
  if(vista==='registro'){pintarRegistro();return;}
+ if(vista==='recoger'){pintarRecoger();return;}
  const l=filtrar();
  if(!l.length){$('lista').innerHTML='<div class="vacio">'+({listos:'Todavía no hay pedidos entregados.',atrasados:'Nada atrasado. ¡Bien!',recoger:'No hay nada por recoger.',entregar:'No hay nada por entregar.'}[vista]||'No hay pedidos pendientes aquí. Toque “+ Nuevo pedido”.')+'</div>';return;}
  $('lista').innerHTML=l.map(p=>{
@@ -329,6 +345,22 @@ function pintar(){
   (vista==='recoger'?'<p class="tot">'+(p.clientes.length>1?'Para: ':'Para ')+esc(p.clientes.map(c=>c.cliente).join(', '))+'</p>':clis.map(c=>filaCliente(p,c)).join(''))+'</div>'+
   '<div class="acc"><button class="bSec" data-a="reg" data-id="'+esc(p.id)+'">📋 Registro</button><button class="bSec" data-a="edit" data-id="'+esc(p.id)+'">Editar / agregar cliente</button><button class="bDel" data-a="del" data-id="'+esc(p.id)+'">Borrar</button></div></div></article>';}).join('');
  document.querySelectorAll('img[data-f]').forEach(async im=>{const u=await fotoUrl(im.dataset.f);if(u)im.src=u;});
+}
+
+/* ---- Por recoger: una tarjeta por proveedor ---- */
+function pintarRecoger(){
+ const q=$('buscar').value.trim().toLowerCase();
+ let l=ped.filter(porRecoger);
+ if(q)l=l.filter(p=>[p.proveedor,p.nota,...p.clientes.flatMap(c=>[c.cliente,c.producto])].join(' ').toLowerCase().includes(q));
+ if(!l.length){$('lista').innerHTML='<div class="vacio">No hay nada por recoger.</div>';return;}
+ const g={};l.forEach(p=>{const k=(p.proveedor||'').toUpperCase();(g[k]=g[k]||[]).push(p);});
+ const grupos=Object.entries(g).map(([k,ps])=>({k,ps:ps.sort((a,b)=>String(a.rec.cuando||'9999').localeCompare(String(b.rec.cuando||'9999'))),
+  hora:ps.map(p=>p.rec.cuando).filter(Boolean).sort()[0]||'',tarde:ps.some(p=>tarde(p.rec)),pares:ps.reduce((a,p)=>a+nPares(p),0)}))
+  .sort((a,b)=>(a.hora||'9999').localeCompare(b.hora||'9999'));
+ $('lista').innerHTML=grupos.map(G=>'<section class="grp'+(G.tarde?' atr':'')+'"><h3>📦 Recoger donde '+esc(G.k||'(sin proveedor)')+'</h3>'+
+  '<div class="sub">'+G.pares+' par'+(G.pares>1?'es':'')+' · '+G.ps.length+' pedido'+(G.ps.length>1?'s':'')+(G.hora?' · '+(G.tarde?'Atrasado · ':'')+esc(fmtFecha(G.hora)):'')+'</div>'+
+  '<ul>'+G.ps.map(p=>'<li>'+filaTarea(p,'rec',p.rec,null,titulo(p))+'<span class="q">Para: '+esc(p.clientes.map(c=>c.cliente+(c.pares>1?' ('+c.pares+')':'')+(c.producto&&p.clientes.length>1?' – '+c.producto:'')).join(', '))+'</span></li>').join('')+'</ul>'+
+  (G.ps.length>1?'<button class="bTodo" data-a="recTodo" data-prov="'+esc(G.k)+'">✓ Recogí todo donde '+esc(G.k||'este proveedor')+'</button>':'')+'</section>').join('');
 }
 
 /* ---- Registro: de quién es cada par ---- */
@@ -376,9 +408,15 @@ function bloqueCli(c){
  d.innerHTML='<div class="cab"><span class="num"></span><button type="button" class="quitar">Quitar</button></div>'+
  '<div class="dos"><label>Cliente<input class="xCli" required placeholder="Nombre del cliente"></label><label>WhatsApp<input class="xWa" inputmode="tel" placeholder="8888-8888"></label></div>'+
  '<div class="tres"><label>Producto<input class="xProd" placeholder="Ej. Tenis Nike talla 40"></label><label>Pares<input class="xCant" inputmode="numeric" placeholder="1"></label><label>Monto (₡)<input class="xMonto" inputmode="numeric" placeholder="0"></label></div>'+
- '<label>Entregar el<input class="xEnt" type="datetime-local"></label>';
+ '<div class="avProv" hidden></div><label>Entregar el<input class="xEnt" type="datetime-local"></label>';
  d.querySelector('.xCli').value=c.cliente||'';d.querySelector('.xWa').value=c.wa||'';d.querySelector('.xProd').value=c.producto||'';
  d.querySelector('.xMonto').value=c.monto||'';d.querySelector('.xCant').value=c.pares>1?c.pares:'';d.querySelector('.xEnt').value=c.ent.cuando||'';
+const xc=d.querySelector('.xCli'),av=d.querySelector('.avProv');
+ const revisarCli=()=>{const n=xc.value.trim();if(!esProv(n)){av.hidden=true;return;}
+  av.hidden=false;av.innerHTML='';const t=document.createElement('span');t.textContent='⚠️ '+n.toUpperCase()+' es proveedor, no cliente.';
+  const bt=document.createElement('button');bt.type='button';bt.textContent='Ponerlo como proveedor';
+  bt.onclick=()=>{$('fProv').value=n.toUpperCase();xc.value='';av.hidden=true;xc.placeholder='¿Para quién es?';xc.focus();};av.append(t,bt);};
+ xc.addEventListener('input',revisarCli);revisarCli();
  d.querySelector('.quitar').onclick=()=>{if($('fClis').children.length>1){d.remove();numerar();}};
  $('fClis').append(d);numerar();return d;
 }
@@ -389,7 +427,7 @@ $('fMasCli').onclick=()=>{
  d.querySelector('.xCli').focus();
 };
 async function abrir(p){
- editId=p?.id||null;fotoBlob=null;$('form').reset();$('prev').style.display='none';$('fClis').innerHTML='';
+ editId=p?.id||null;fotoBlob=null;$('form').reset();$('form').dataset.ok='';if($('fMsg'))$('fMsg').textContent='';$('prev').style.display='none';$('fClis').innerHTML='';
  $('fTit').textContent=p?'Editar pedido':'Nuevo pedido';
  if(p){$('fProv').value=p.proveedor||'';$('fNota').value=p.nota||'';
   $('fHayRec').checked=!!p.rec.hay;$('fRec').value=p.rec.cuando||'';
@@ -422,6 +460,9 @@ $('form').addEventListener('submit',async e=>{
    producto:d.querySelector('.xProd').value.trim(),pares:Math.max(1,parseInt(d.querySelector('.xCant').value,10)||1),monto:Number(String(d.querySelector('.xMonto').value).replace(/\D/g,''))||0,
    ent:{cuando:d.querySelector('.xEnt').value,hecho:!!d.dataset.hecho,en:d.dataset.en||''}})).filter(c=>c.cliente);
   if(!clientes.length)throw new Error('Ponga al menos un cliente');
+  const malos=clientes.filter(c=>esProv(c.cliente)).map(c=>c.cliente.toUpperCase());
+  if(malos.length&&$('form').dataset.ok!=='1'){$('form').dataset.ok='1';alertaForm('⚠️ '+malos.join(', ')+' es proveedor. Toque “Ponerlo como proveedor” arriba, o toque Guardar otra vez si de verdad es el cliente.');b.disabled=false;b.textContent='Guardar pedido';return;}
+  aprenderProv($('fProv').value);
   const p={...viejo,id:editId||('p'+Date.now()+Math.random().toString(36).slice(2,6)),
    proveedor:$('fProv').value.trim().toUpperCase(),nota:$('fNota').value.trim(),creado:viejo.creado||aLocal(new Date()),
    rec:{hay:$('fHayRec').checked,cuando:$('fHayRec').checked?$('fRec').value:'',hecho:!!viejo.rec.hecho,en:viejo.rec.en||''},clientes};
@@ -442,6 +483,9 @@ $('lista').addEventListener('click',async e=>{
  const z=e.target.closest('img[data-f]');
  if(z&&z.src){$('zoom').innerHTML='';const im=document.createElement('img');im.src=z.src;im.alt='';$('zoom').append(im);$('zoom').classList.add('on');return;}
  const b=e.target.closest('[data-a]');if(!b)return;
+ if(b.dataset.a==='recTodo'){const en=aLocal(new Date());
+  for(const v of ped.filter(p=>porRecoger(p)&&(p.proveedor||'').toUpperCase()===b.dataset.prov)){const p=JSON.parse(JSON.stringify(v));p.rec.hecho=true;p.rec.en=en;await guardar(p);}
+  return;}
  const v=ped.find(x=>x.id===b.dataset.id);if(!v)return;
  const p=JSON.parse(JSON.stringify(v));
  if(b.dataset.a==='t'){
