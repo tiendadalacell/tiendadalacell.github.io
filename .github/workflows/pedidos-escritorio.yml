@@ -35,6 +35,8 @@ jobs:
           echo "OK $(date -u +%FT%TZ) run $GITHUB_RUN_NUMBER $(stat -c %s "$f") bytes" > escritorio-pedidos/estado.txt
           mkdir -p descargas
           printf '{"v":%s,"url":"https://github.com/tiendadalacell/tiendadalacell.github.io/releases/download/pedidos-escritorio/Pedidos-DALACELL-Instalar.exe","fecha":"%s"}\n' "$GITHUB_RUN_NUMBER" "$(date -u +%FT%TZ)" > descargas/escritorio-pedidos.json
+          git checkout -- escritorio-pedidos/package.json 2>/dev/null || true
+          rm -f escritorio-pedidos/package-lock.json
           git config user.name "DALACELL APK"; git config user.email "actions@users.noreply.github.com"
           git add escritorio-pedidos/estado.txt descargas/escritorio-pedidos.json && git commit -m "Programa Pedidos listo [skip ci]" && git pull --rebase -q && git push
       - name: Guardar error
@@ -42,5 +44,7 @@ jobs:
         shell: bash
         run: |
           { echo "FALLO $(date -u +%FT%TZ) run $GITHUB_RUN_NUMBER"; tail -c 15000 escritorio-log.txt 2>/dev/null; } > escritorio-pedidos/estado.txt
+          git checkout -- escritorio-pedidos/package.json 2>/dev/null || true
+          rm -f escritorio-pedidos/package-lock.json
           git config user.name "DALACELL APK"; git config user.email "actions@users.noreply.github.com"
           git add escritorio-pedidos/estado.txt && git commit -m "Programa Pedidos fallo [skip ci]" && git pull --rebase -q && git push
