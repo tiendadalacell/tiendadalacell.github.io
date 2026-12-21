@@ -89,6 +89,17 @@ header small{color:var(--mut)}
 .nota{font-size:14px;margin:4px 0 0;color:#ddd0f0}
 .acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .tar{display:grid;gap:8px;margin:10px 0 2px}
+.clis{display:grid;gap:12px}
+.cliF{border:1px dashed var(--line);border-radius:12px;padding:10px;display:grid;gap:10px;background:#120c1a}
+.cliF .cab{display:flex;justify-content:space-between;align-items:center;color:var(--pur2);font-weight:600;font-size:14px}
+.cliF .quitar{min-height:36px;padding:0 10px;font-size:13px;background:transparent;color:var(--red);border:1px solid #5a1d2a}
+.masCli{background:transparent;color:var(--pur2);border:1px dashed var(--pur);width:100%}
+.cli{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px}
+.cli .dat{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;color:var(--mut)}
+.cli .dat strong{color:var(--ink);font-size:15px}
+.cli .dat a{color:#5ee08f;font-weight:600;text-decoration:none;padding:6px 0}
+.tot{color:var(--mut);font-size:14px}
+
 .t{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#0f0a16;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 12px;min-height:52px;font-weight:400}
 .t .c{flex:none;width:30px;height:30px;border-radius:8px;border:2px solid var(--pur2);display:grid;place-items:center;font-weight:800;font-size:18px;color:#06210f}
 .t b{display:block;font-weight:600}.t small{color:var(--mut);font-size:13px}
@@ -132,23 +143,19 @@ form input,form select,form textarea{background:#0f0a16;border:1px solid var(--l
  <div class="caja">
   <h2 id="fTit">Nuevo pedido</h2>
   <form id="form">
-   <div class="dos">
-    <label>Cliente<input id="fCli" required placeholder="Nombre del cliente"></label>
-    <label>WhatsApp<input id="fWa" inputmode="tel" placeholder="8888-8888"></label>
-   </div>
-   <label>Producto<input id="fProd" required placeholder="Qué pidió"></label>
-   <div class="dos">
-    <label>Monto (₡)<input id="fMonto" inputmode="numeric" placeholder="0"></label>
-    <label>Proveedor<input id="fProv" list="provs" placeholder="Escribir o elegir"></label>
-   </div>
+   <label>Proveedor<input id="fProv" list="provs" placeholder="Escribir o elegir (ej. JAVIER)"></label>
    <datalist id="provs"></datalist>
    <fieldset class="tareas">
-    <legend>Tareas del pedido</legend>
+    <legend>📦 Recoger</legend>
     <label class="chk"><input id="fHayRec" type="checkbox" checked> Hay que recogerlo donde el proveedor</label>
     <label id="lRec">Recoger el<input id="fRec" type="datetime-local"></label>
-    <label>Entregar al cliente el<input id="fEnt" type="datetime-local" required></label>
    </fieldset>
-   <label>Nota<textarea id="fNota" rows="2" placeholder="Talla, color, dirección…"></textarea></label>
+   <fieldset class="tareas">
+    <legend>🛵 Clientes y entregas</legend>
+    <div id="fClis" class="clis"></div>
+    <button type="button" class="masCli" id="fMasCli">+ Agregar cliente</button>
+   </fieldset>
+   <label>Nota<textarea id="fNota" rows="2" placeholder="Dirección, colores, detalles…"></textarea></label>
    <label>Foto del producto<input id="fFoto" type="file" accept="image/*"></label>
    <img id="prev" alt="Vista previa de la foto">
    <div class="fin">
@@ -175,7 +182,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:
 
 <script>
 {
-/* Pedidos DALACELL — cada pedido tiene dos tareas: Recoger donde el proveedor y Entregar al cliente.
+/* Pedidos DALACELL — un pedido es un proveedor (Recoger) con uno o varios clientes (Entregar a cada uno).
    Los pedidos se guardan solo en este aparato (localStorage + fotos en IndexedDB).
    © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados. */
 const $=i=>document.getElementById(i);
@@ -194,25 +201,35 @@ const fmtFecha=s=>{if(!s)return'';const d=new Date(s);const h=hoyStr(),f=s.slice
  return dia+' '+d.toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'});};
 const colones=n=>n?'₡'+Number(n).toLocaleString('es-CR'):'';
 const telLimpio=t=>String(t||'').replace(/\D/g,'');
+const nuevoK=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 
-/* ---- tareas ---- */
-// Pedidos viejos (de antes de las tareas) se pasan al formato nuevo sin perder nada.
+/* ---- formato del pedido ---- */
+// Pedidos de antes (un solo cliente) se pasan al formato nuevo sin perder nada.
 function arreglar(p){
- if(!p.ent){p.ent={cuando:p.cuando||'',hecho:!!p.listo,en:p.listoEn||''};p.rec={hay:false,cuando:'',hecho:false,en:''};if(APP)try{APP.cancelar(p.id)}catch(e){}}
+ if(!Array.isArray(p.clientes)){
+  const ent=p.ent||{cuando:p.cuando||'',hecho:!!p.listo,en:p.listoEn||''};
+  p.clientes=[{k:'c1',cliente:p.cliente||'',wa:p.wa||'',producto:p.producto||'',monto:p.monto||0,ent:{cuando:ent.cuando||'',hecho:!!ent.hecho,en:ent.en||''}}];
+  if(APP)['','_ent'].forEach(x=>{try{APP.cancelar(p.id+x)}catch(e){}});
+  ['cliente','wa','producto','monto','ent','cuando','listo','listoEn'].forEach(x=>delete p[x]);
+ }
  if(!p.rec)p.rec={hay:false,cuando:'',hecho:false,en:''};
- p.listo=!!p.ent.hecho;p.listoEn=p.ent.en||'';
+ p.clientes.forEach(c=>{if(!c.k)c.k=nuevoK();if(!c.ent)c.ent={cuando:'',hecho:false,en:''};});
  return p;
 }
-const tareas=p=>[...(p.rec.hay?[['rec',p.rec]]:[]),['ent',p.ent]];
+const titulo=p=>p.clientes.length>1?(p.proveedor?'Pedido de '+p.proveedor:'Pedido')+' · '+p.clientes.length+' clientes':(p.clientes[0]?.producto||'Pedido');
+const total=p=>p.clientes.reduce((a,c)=>a+(Number(c.monto)||0),0);
+const tareas=p=>[...(p.rec.hay?[['rec',p.rec,null]]:[]),...p.clientes.map(c=>['ent',c.ent,c])];
 const pendientes=p=>tareas(p).filter(([,t])=>!t.hecho);
 const tarde=t=>!t.hecho&&t.cuando&&new Date(t.cuando)<new Date();
 const atrasado=p=>pendientes(p).some(([,t])=>tarde(t));
 const proxima=p=>{const l=pendientes(p).map(([,t])=>t.cuando).filter(Boolean).sort();return l[0]||'9999'};
 const porRecoger=p=>p.rec.hay&&!p.rec.hecho;
-const porEntregar=p=>!p.ent.hecho;
+const porEntregar=p=>p.clientes.some(c=>!c.ent.hecho);
+const todoEntregado=p=>p.clientes.every(c=>c.ent.hecho);
 function estado(p){
  const r=!p.rec.hay?'':p.rec.hecho?'<span class="est e3">Recogido</span>':'<span class="est e1">Por recoger</span>';
- const e=p.ent.hecho?'<span class="est e3">Entregado</span>':'<span class="est e2">Por entregar</span>';
+ const n=p.clientes.length,h=p.clientes.filter(c=>c.ent.hecho).length;
+ const e=h===n?'<span class="est e3">Entregado'+(n>1?'s':'')+'</span>':'<span class="est e2">'+(n>1?'Entregados '+h+' de '+n:'Por entregar')+'</span>';
  return r+e;
 }
 
@@ -229,59 +246,67 @@ async function fotoUrl(id){if(urls[id])return urls[id];const b=await fotoGet(id)
 function cargar(){try{ped=JSON.parse(localStorage.getItem(CLAVE)||'[]')}catch(e){ped=[]}ped=ped.map(arreglar);}
 function grabar(){try{localStorage.setItem(CLAVE,JSON.stringify(ped));return true}catch(e){$('estado').textContent='⚠️ No se pudo guardar. Haga una copia de respaldo.';return false}}
 
-/* ---- avisos (uno por tarea) ---- */
-function avisoTarea(p,k,t){
- const id=p.id+'_'+k;
+/* ---- avisos: uno para recoger y uno por cada cliente ---- */
+function recordar(id,t,ti,tx){
  if(!APP)return;
  try{APP.cancelar(id)}catch(e){}
- if(t.hecho||!t.cuando||(k==='rec'&&!p.rec.hay))return;
+ if(!t||t.hecho||!t.cuando)return;
  const ms=new Date(t.cuando).getTime();if(!(ms>Date.now()))return;
- const ti=k==='rec'?'📦 Recoger: '+p.producto:'🛵 Entregar: '+p.producto;
- const tx=k==='rec'?'Donde '+(p.proveedor||'el proveedor')+' · para '+p.cliente:'A '+p.cliente+(p.wa?' ('+p.wa+')':'')+(p.monto?' · '+colones(p.monto):'');
  try{APP.recordar(id,String(ms),ti,tx)}catch(e){}
 }
-function programar(p){avisoTarea(p,'rec',p.rec);avisoTarea(p,'ent',p.ent);}
-function cancelarTodo(id){if(APP)['_rec','_ent',''].forEach(x=>{try{APP.cancelar(id+x)}catch(e){}});}
+function programar(p){
+ if(!APP)return;
+ if(p.rec.hay){const n=p.clientes.length;recordar(p.id+'_rec',p.rec,'📦 Recoger donde '+(p.proveedor||'el proveedor'),n>1?n+' clientes: '+p.clientes.map(c=>c.cliente).join(', '):(p.clientes[0]?.producto||'')+' · para '+(p.clientes[0]?.cliente||''));}
+ else try{APP.cancelar(p.id+'_rec')}catch(e){}
+ p.clientes.forEach(c=>recordar(p.id+'_ent_'+c.k,c.ent,'🛵 Entregar a '+c.cliente,(c.producto||'')+(c.wa?' · '+c.wa:'')+(c.monto?' · '+colones(c.monto):'')));
+}
+function cancelarTodo(p){if(!APP||!p)return;[p.id,p.id+'_rec',p.id+'_ent',...p.clientes.map(c=>p.id+'_ent_'+c.k)].forEach(x=>{try{APP.cancelar(x)}catch(e){}});}
 
 function filtrar(){
  const q=$('buscar').value.trim().toLowerCase();const h=hoyStr();
  let l=ped.filter(p=>{
-  if(vista==='hoy')return pendientes(p).some(([,t])=>t.cuando&&t.cuando.slice(0,10)<=h)||(!p.ent.hecho&&!p.ent.cuando);
+  if(vista==='hoy')return pendientes(p).some(([,t])=>!t.cuando||t.cuando.slice(0,10)<=h);
   if(vista==='recoger')return porRecoger(p);
   if(vista==='entregar')return porEntregar(p);
   if(vista==='atrasados')return atrasado(p);
-  if(vista==='listos')return p.ent.hecho;});
- if(q)l=l.filter(p=>[p.cliente,p.producto,p.proveedor,p.nota].join(' ').toLowerCase().includes(q));
- const clave=p=>vista==='recoger'?(p.rec.cuando||'9999'):vista==='entregar'?(p.ent.cuando||'9999'):proxima(p);
- l.sort((a,b)=>vista==='listos'?String(b.ent.en).localeCompare(String(a.ent.en)):clave(a).localeCompare(clave(b)));
+  if(vista==='listos')return todoEntregado(p);});
+ if(q)l=l.filter(p=>[p.proveedor,p.nota,...p.clientes.flatMap(c=>[c.cliente,c.producto,c.wa])].join(' ').toLowerCase().includes(q));
+ const ultimaEnt=p=>p.clientes.map(c=>c.ent.en||'').sort().pop()||'';
+ const prox=p=>{if(vista==='recoger')return p.rec.cuando||'9999';if(vista==='entregar')return p.clientes.filter(c=>!c.ent.hecho).map(c=>c.ent.cuando||'9999').sort()[0]||'9999';return proxima(p)};
+ l.sort((a,b)=>vista==='listos'?ultimaEnt(b).localeCompare(ultimaEnt(a)):prox(a).localeCompare(prox(b)));
  return l;
 }
 
-function filaTarea(p,k,t){
- const txt=k==='rec'?'Recoger donde '+(p.proveedor||'el proveedor'):'Entregar a '+p.cliente;
+function filaTarea(p,k,t,c){
+ const txt=k==='rec'?'Recoger donde '+(p.proveedor||'el proveedor'):'Entregar a '+c.cliente;
  const sub=t.hecho?(k==='rec'?'Recogido ':'Entregado ')+fmtFecha(t.en):(tarde(t)?'Atrasado · ':'')+(t.cuando?fmtFecha(t.cuando):'Sin hora');
- return '<button class="t'+(t.hecho?' hecho':tarde(t)?' tarde':'')+'" data-a="t" data-k="'+k+'" data-id="'+esc(p.id)+'" aria-pressed="'+!!t.hecho+'"><span class="c">'+(t.hecho?'✓':'')+'</span><span><b>'+esc(txt)+'</b><small>'+esc(sub)+'</small></span></button>';
+ return '<button type="button" class="t'+(t.hecho?' hecho':tarde(t)?' tarde':'')+'" data-a="t" data-k="'+k+'" data-c="'+esc(c?c.k:'')+'" data-id="'+esc(p.id)+'" aria-pressed="'+!!t.hecho+'"><span class="c">'+(t.hecho?'✓':'')+'</span><span><b>'+esc(txt)+'</b><small>'+esc(sub)+'</small></span></button>';
+}
+function filaCliente(p,c){
+ const tel=telLimpio(c.wa);const wa=tel?'https://wa.me/'+(tel.length===8?'506'+tel:tel):'';
+ return '<div class="cli"><div class="dat"><strong>👤 '+esc(c.cliente)+'</strong>'+(c.producto&&p.clientes.length>1?'<span>'+esc(c.producto)+'</span>':'')+(c.monto&&p.clientes.length>1?'<span>'+esc(colones(c.monto))+'</span>':'')+(wa?'<a href="'+wa+'" target="_blank" rel="noopener">WhatsApp '+esc(c.wa)+'</a>':'')+'</div>'+filaTarea(p,'ent',c.ent,c)+'</div>';
 }
 
 function pintar(){
  const h=hoyStr();
  $('nAtr').textContent=ped.filter(atrasado).length;
  $('nHoy').textContent=ped.filter(p=>pendientes(p).some(([,t])=>t.cuando&&t.cuando.slice(0,10)===h)).length;
- $('nList').textContent=ped.filter(p=>p.ent.hecho&&String(p.ent.en).slice(0,10)===h).length;
+ $('nList').textContent=ped.reduce((a,p)=>a+p.clientes.filter(c=>c.ent.hecho&&String(c.ent.en).slice(0,10)===h).length,0);
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===vista));
  $('provs').innerHTML=[...new Set(ped.map(p=>p.proveedor).filter(Boolean))].sort().map(x=>'<option value="'+esc(x)+'">').join('');
  const l=filtrar();
  if(!l.length){$('lista').innerHTML='<div class="vacio">'+({listos:'Todavía no hay pedidos entregados.',atrasados:'Nada atrasado. ¡Bien!',recoger:'No hay nada por recoger.',entregar:'No hay nada por entregar.'}[vista]||'No hay pedidos pendientes aquí. Toque “+ Nuevo pedido”.')+'</div>';return;}
  $('lista').innerHTML=l.map(p=>{
   const cls=!pendientes(p).length?'ok':atrasado(p)?'atr':'';
-  const foto=p.foto?'<img data-f="'+esc(p.id)+'" alt="Foto de '+esc(p.producto)+'">':'<div class="sin">Sin foto</div>';
-  const tel=telLimpio(p.wa);const wa=tel?'https://wa.me/'+(tel.length===8?'506'+tel:tel):'';
-  return '<article class="ped '+cls+'">'+foto+'<div><h3>'+esc(p.producto)+estado(p)+'</h3>'+
-  '<div class="meta"><span>👤 '+esc(p.cliente)+(p.wa?' · '+esc(p.wa):'')+'</span>'+(p.proveedor?'<span>Proveedor: '+esc(p.proveedor)+'</span>':'')+'<span class="monto">'+esc(colones(p.monto))+'</span></div>'+
+  const foto=p.foto?'<img data-f="'+esc(p.id)+'" alt="Foto de '+esc(titulo(p))+'">':'<div class="sin">Sin foto</div>';
+  const clis=vista==='entregar'?p.clientes.filter(c=>!c.ent.hecho):p.clientes;
+  const tot=total(p);
+  return '<article class="ped '+cls+'">'+foto+'<div><h3>'+esc(titulo(p))+estado(p)+'</h3>'+
+  '<div class="meta">'+(p.proveedor?'<span>Proveedor: '+esc(p.proveedor)+'</span>':'')+(tot?'<span class="monto">'+(p.clientes.length>1?'Total ':'')+esc(colones(tot))+'</span>':'')+'</div>'+
   (p.nota?'<p class="nota">'+esc(p.nota)+'</p>':'')+
-  '<div class="tar">'+tareas(p).filter(([k])=>vista==='recoger'?k==='rec':vista==='entregar'?k==='ent':true).map(([k,t])=>filaTarea(p,k,t)).join('')+'</div>'+
-  '<div class="acc">'+(wa?'<a class="bWa" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a>':'')+
-  '<button class="bSec" data-a="edit" data-id="'+esc(p.id)+'">Editar</button><button class="bDel" data-a="del" data-id="'+esc(p.id)+'">Borrar</button></div></div></article>';}).join('');
+  '<div class="tar">'+(p.rec.hay&&vista!=='entregar'?filaTarea(p,'rec',p.rec,null):'')+
+  (vista==='recoger'?'<p class="tot">'+(p.clientes.length>1?'Para: ':'Para ')+esc(p.clientes.map(c=>c.cliente).join(', '))+'</p>':clis.map(c=>filaCliente(p,c)).join(''))+'</div>'+
+  '<div class="acc"><button class="bSec" data-a="edit" data-id="'+esc(p.id)+'">Editar / agregar cliente</button><button class="bDel" data-a="del" data-id="'+esc(p.id)+'">Borrar</button></div></div></article>';}).join('');
  document.querySelectorAll('img[data-f]').forEach(async im=>{const u=await fotoUrl(im.dataset.f);if(u)im.src=u;});
 }
 
@@ -294,13 +319,32 @@ async function guardar(p){
 /* ---- formulario ---- */
 function verRec(){$('lRec').style.display=$('fHayRec').checked?'':'none';}
 $('fHayRec').addEventListener('change',verRec);
+function bloqueCli(c){
+ const d=document.createElement('div');d.className='cliF';d.dataset.k=c.k;d.dataset.hecho=c.ent.hecho?'1':'';d.dataset.en=c.ent.en||'';
+ d.innerHTML='<div class="cab"><span class="num"></span><button type="button" class="quitar">Quitar</button></div>'+
+ '<div class="dos"><label>Cliente<input class="xCli" required placeholder="Nombre del cliente"></label><label>WhatsApp<input class="xWa" inputmode="tel" placeholder="8888-8888"></label></div>'+
+ '<div class="dos"><label>Producto<input class="xProd" placeholder="Ej. Tenis Nike talla 40"></label><label>Monto (₡)<input class="xMonto" inputmode="numeric" placeholder="0"></label></div>'+
+ '<label>Entregar el<input class="xEnt" type="datetime-local"></label>';
+ d.querySelector('.xCli').value=c.cliente||'';d.querySelector('.xWa').value=c.wa||'';d.querySelector('.xProd').value=c.producto||'';
+ d.querySelector('.xMonto').value=c.monto||'';d.querySelector('.xEnt').value=c.ent.cuando||'';
+ d.querySelector('.quitar').onclick=()=>{if($('fClis').children.length>1){d.remove();numerar();}};
+ $('fClis').append(d);numerar();return d;
+}
+function numerar(){const b=[...$('fClis').children];b.forEach((d,i)=>{d.querySelector('.num').textContent='Cliente '+(i+1);d.querySelector('.quitar').style.visibility=b.length>1?'visible':'hidden';});}
+$('fMasCli').onclick=()=>{
+ const b=[...$('fClis').children],u=b[b.length-1];
+ const d=bloqueCli({k:nuevoK(),ent:{cuando:u?u.querySelector('.xEnt').value:'',hecho:false,en:''}});
+ d.querySelector('.xCli').focus();
+};
 async function abrir(p){
- editId=p?.id||null;fotoBlob=null;$('form').reset();$('prev').style.display='none';
+ editId=p?.id||null;fotoBlob=null;$('form').reset();$('prev').style.display='none';$('fClis').innerHTML='';
  $('fTit').textContent=p?'Editar pedido':'Nuevo pedido';
- if(p){$('fCli').value=p.cliente||'';$('fWa').value=p.wa||'';$('fProd').value=p.producto||'';$('fMonto').value=p.monto||'';$('fProv').value=p.proveedor||'';$('fNota').value=p.nota||'';
-  $('fHayRec').checked=!!p.rec.hay;$('fRec').value=p.rec.cuando||'';$('fEnt').value=p.ent.cuando||'';
+ if(p){$('fProv').value=p.proveedor||'';$('fNota').value=p.nota||'';
+  $('fHayRec').checked=!!p.rec.hay;$('fRec').value=p.rec.cuando||'';
+  p.clientes.forEach(c=>bloqueCli(c));
   if(p.foto){const u=await fotoUrl(p.id);if(u){$('prev').src=u;$('prev').style.display='block';}}}
- else{const d=new Date();d.setHours(d.getHours()+1,0,0,0);$('fRec').value=aLocal(d);d.setHours(d.getHours()+3);$('fEnt').value=aLocal(d);$('fHayRec').checked=true;}
+ else{const d=new Date();d.setHours(d.getHours()+1,0,0,0);$('fRec').value=aLocal(d);d.setHours(d.getHours()+3);$('fHayRec').checked=true;
+  bloqueCli({k:nuevoK(),ent:{cuando:aLocal(d),hecho:false,en:''}});}
  verRec();
  $('capa').classList.add('on');
 }
@@ -321,22 +365,23 @@ $('form').addEventListener('submit',async e=>{
  e.preventDefault();const b=$('fGuardar');b.disabled=true;b.textContent='Guardando…';
  try{
   const v=ped.find(p=>p.id===editId);
-  const viejo=v?JSON.parse(JSON.stringify(v)):{rec:{hecho:false,en:''},ent:{hecho:false,en:''}};
+  const viejo=v?JSON.parse(JSON.stringify(v)):{rec:{hecho:false,en:''}};
+  const clientes=[...$('fClis').children].map(d=>({k:d.dataset.k,cliente:d.querySelector('.xCli').value.trim(),wa:d.querySelector('.xWa').value.trim(),
+   producto:d.querySelector('.xProd').value.trim(),monto:Number(String(d.querySelector('.xMonto').value).replace(/\D/g,''))||0,
+   ent:{cuando:d.querySelector('.xEnt').value,hecho:!!d.dataset.hecho,en:d.dataset.en||''}})).filter(c=>c.cliente);
+  if(!clientes.length)throw new Error('Ponga al menos un cliente');
   const p={...viejo,id:editId||('p'+Date.now()+Math.random().toString(36).slice(2,6)),
-   cliente:$('fCli').value.trim(),wa:$('fWa').value.trim(),producto:$('fProd').value.trim(),
-   monto:Number(String($('fMonto').value).replace(/\D/g,''))||0,proveedor:$('fProv').value.trim().toUpperCase(),
-   nota:$('fNota').value.trim(),creado:viejo.creado||aLocal(new Date()),
-   rec:{hay:$('fHayRec').checked,cuando:$('fHayRec').checked?$('fRec').value:'',hecho:!!viejo.rec.hecho,en:viejo.rec.en||''},
-   ent:{cuando:$('fEnt').value,hecho:!!viejo.ent.hecho,en:viejo.ent.en||''}};
-  delete p.cuando;
+   proveedor:$('fProv').value.trim().toUpperCase(),nota:$('fNota').value.trim(),creado:viejo.creado||aLocal(new Date()),
+   rec:{hay:$('fHayRec').checked,cuando:$('fHayRec').checked?$('fRec').value:'',hecho:!!viejo.rec.hecho,en:viejo.rec.en||''},clientes};
+  if(v)cancelarTodo(v);
   if(fotoBlob){await fotoDel(p.id);await fotoPut(p.id,fotoBlob);p.foto=1;}
-  avisados.delete(p.id);
   await guardar(p);cerrar();
   const sig=pendientes(p).map(([,t])=>t.cuando).filter(x=>x&&new Date(x)>new Date()).sort()[0];
   if(APP&&sig)try{APP.aviso('⏰ Le aviso '+fmtFecha(sig))}catch(x){}
- }catch(err){$('estado').textContent='No se pudo guardar: '+(err?.message||err);}
+ }catch(err){$('estado').textContent='No se pudo guardar: '+(err?.message||err);alertaForm(err?.message||'No se pudo guardar');}
  b.disabled=false;b.textContent='Guardar pedido';
 });
+function alertaForm(t){let m=$('fMsg');if(!m){m=document.createElement('p');m.id='fMsg';m.style.cssText='color:var(--red);font-weight:600;margin:0';$('form').querySelector('.fin').before(m);}m.textContent=t;}
 $('btnNuevo').onclick=()=>abrir();
 $('fCancel').onclick=cerrar;
 
@@ -348,14 +393,15 @@ $('lista').addEventListener('click',async e=>{
  const v=ped.find(x=>x.id===b.dataset.id);if(!v)return;
  const p=JSON.parse(JSON.stringify(v));
  if(b.dataset.a==='t'){
-  const t=p[b.dataset.k];t.hecho=!t.hecho;t.en=t.hecho?aLocal(new Date()):'';
+  const t=b.dataset.k==='rec'?p.rec:(p.clientes.find(c=>c.k===b.dataset.c)||{}).ent;if(!t)return;
+  t.hecho=!t.hecho;t.en=t.hecho?aLocal(new Date()):'';
   await guardar(p);
  }
  if(b.dataset.a==='edit')abrir(v);
- if(b.dataset.a==='del'){borrarId=p.id;$('confTxt').textContent=p.producto+' – '+p.cliente;$('conf').classList.add('on');}
+ if(b.dataset.a==='del'){borrarId=p.id;$('confTxt').textContent=titulo(p)+' – '+p.clientes.map(c=>c.cliente).join(', ');$('conf').classList.add('on');}
 });
 $('cNo').onclick=()=>$('conf').classList.remove('on');
-$('cSi').onclick=async()=>{$('conf').classList.remove('on');ped=ped.filter(p=>p.id!==borrarId);grabar();cancelarTodo(borrarId);await fotoDel(borrarId);pintar();};
+$('cSi').onclick=async()=>{$('conf').classList.remove('on');cancelarTodo(ped.find(p=>p.id===borrarId));ped=ped.filter(p=>p.id!==borrarId);grabar();await fotoDel(borrarId);pintar();};
 $('zoom').onclick=()=>$('zoom').classList.remove('on');
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{vista=b.dataset.v;pintar();});
 $('buscar').addEventListener('input',pintar);
@@ -363,7 +409,7 @@ $('buscar').addEventListener('input',pintar);
 /* ---- aviso dentro de la app abierta ---- */
 function revisar(){
  const venc=[];
- ped.forEach(p=>tareas(p).forEach(([k,t])=>{const id=p.id+'_'+k+t.cuando;if(tarde(t)&&!avisados.has(id)){avisados.add(id);venc.push((k==='rec'?'Recoger ':'Entregar ')+p.producto+' ('+p.cliente+')');}}));
+ ped.forEach(p=>tareas(p).forEach(([k,t,c])=>{const id=p.id+'_'+k+(c?c.k:'')+t.cuando;if(tarde(t)&&!avisados.has(id)){avisados.add(id);venc.push(k==='rec'?'Recoger donde '+(p.proveedor||'el proveedor'):'Entregar a '+c.cliente);}}));
  if(venc.length){$('avisoTxt').textContent='⏰ Toca: '+venc.join(', ');$('aviso').style.display='block';}
  pintar();
 }
@@ -375,7 +421,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)revisar();
 const aB64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b);});
 $('bResp').onclick=async()=>{
  const fotos={};for(const p of ped)if(p.foto){const b=await fotoGet(p.id);if(b)fotos[p.id]=await aB64(b);}
- const blob=new Blob([JSON.stringify({app:'pedidos-dalacell',v:2,fecha:aLocal(new Date()),pedidos:ped,fotos})],{type:'application/json'});
+ const blob=new Blob([JSON.stringify({app:'pedidos-dalacell',v:3,fecha:aLocal(new Date()),pedidos:ped,fotos})],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Pedidos DALACELL '+hoyStr()+'.json';document.body.append(a);a.click();a.remove();
 };
 $('fResp').addEventListener('change',async e=>{
@@ -397,6 +443,7 @@ ped.forEach(programar);
 pintar();revisar();
 }
 </script>
+
 
 </body>
 </html>
