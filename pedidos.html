@@ -23,17 +23,17 @@ button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px
 <body>
 
 <style>
-header{background:linear-gradient(180deg,#24103a,var(--bg));border-bottom:1px solid var(--line);padding:22px 0 18px}
+header{background:linear-gradient(180deg,#24103a,var(--bg));border-bottom:1px solid var(--line);padding:14px 0 12px}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .logo{display:flex;gap:12px;align-items:center}
-.ring{width:46px;height:46px;border-radius:50%;border:4px solid var(--pur);box-shadow:0 0 18px var(--pur);display:grid;place-items:center;font-family:Outfit;font-weight:800;color:var(--pur2)}
-header h1{font-size:30px}
+.ring{width:42px;height:42px;border-radius:50%;border:4px solid var(--pur);box-shadow:0 0 18px var(--pur);display:grid;place-items:center;font-family:Outfit;font-weight:800;color:var(--pur2)}
+header h1{font-size:26px}
 header small{color:var(--mut)}
 .nuevo{background:var(--pur);color:#fff;box-shadow:0 0 16px #a43cff88;font-size:17px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;color:var(--ink)}
-.stat b{display:block;font-family:Outfit;font-size:34px;line-height:1}
-.stat span{color:var(--mut);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;text-align:left;color:var(--ink)}
+.stat b{display:block;font-family:Outfit;font-size:28px;line-height:1}
+.stat span{color:var(--mut);font-size:12px;white-space:nowrap}
 .stat.r b{color:var(--red)}.stat.p b{color:var(--pur2)}.stat.g b{color:var(--ok)}
 .stat[aria-pressed=true]{border-color:var(--pur);box-shadow:0 0 0 1px var(--pur)}
 </style>
@@ -55,25 +55,36 @@ header small{color:var(--mut)}
 #aviso{display:none;position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:12px 0;font-weight:600}
 #aviso .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 #aviso button{background:#fff;color:var(--red)}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px}
-.tab{background:var(--card);color:var(--mut);border:1px solid var(--line)}
-.tab[aria-pressed=true]{background:var(--pur);color:#fff;border-color:var(--pur)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 10px}
+main{padding-bottom:20px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#120b1bf7;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.nav button{position:relative;background:transparent;color:var(--mut);padding:4px 2px;min-height:54px;font-size:13px;display:grid;justify-items:center;align-content:center;gap:1px;line-height:1.2}
+.nav button i{font-style:normal;font-size:21px;line-height:1.15}
+.nav button[aria-pressed=true]{background:#2c1548;color:#fff}
+.nav em{position:absolute;top:2px;left:calc(50% + 8px);font-style:normal;font-size:12px;font-weight:700;min-width:20px;padding:1px 5px;border-radius:99px;background:var(--pur);color:#fff;text-align:center}
+.nav em:empty{display:none}
+.nubeBar.falta{flex-wrap:wrap;background:#2c1548;border:1px solid var(--pur);border-radius:14px;padding:12px}
+.nubeBar.falta #estado{color:var(--ink);font-size:15px;flex:1 1 200px}
+.nubeBar.falta #bNube{min-height:46px;font-size:16px;flex:1 1 180px}
+.resumen{color:var(--mut);font-size:15px;margin:0}.resumen b{color:var(--ink)}
+#desh{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:7;max-width:520px;margin:0 auto;background:#f3ecff;color:#1a1026;border-radius:14px;padding:8px 8px 8px 16px;display:none;align-items:center;justify-content:space-between;gap:10px;font-weight:600;box-shadow:0 8px 30px #000a}
+#desh.on{display:flex}
+#desh button{background:#5b1a99;color:#fff}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.ops button{background:#0f0a16;color:var(--ink);border:1px solid var(--line);min-height:52px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;padding:0 12px;font-size:14px;border-radius:99px;background:#0f0a16;color:var(--pur2);border:1px solid var(--line)}
 #buscar{flex:1 1 180px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:0 12px;min-height:44px}
 #estado{color:var(--mut);font-size:13px;margin:0}
-.nubeBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 10px}
+.nubeBar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:0 0 10px}
 #bNube{background:var(--pur);color:#fff;min-height:40px;font-size:14px}
-#bNube.ok{background:transparent;color:var(--mut);border:1px solid var(--line)}
+#bNube.ok{font-size:20px;padding:0;width:44px;flex:none;background:transparent;color:var(--mut);border:1px solid var(--line)}
 </style>
 <div id="aviso" role="alert"><div class="wrap"><span id="avisoTxt"></span><button id="avisoOk">Entendido</button></div></div>
 
 <main class="wrap">
  <div class="bar">
-  <button class="tab" data-v="hoy" aria-pressed="true">Hoy</button>
-  <button class="tab" data-v="recoger" aria-pressed="false">Por recoger</button>
-  <button class="tab" data-v="entregar" aria-pressed="false">Por entregar</button>
-  <button class="tab" data-v="atrasados" aria-pressed="false">Atrasados</button>
-  <button class="tab" data-v="listos" aria-pressed="false">Entregados</button>
-  <button class="tab" data-v="registro" aria-pressed="false">📋 Registro</button>
   <input id="buscar" type="search" placeholder="Buscar cliente, producto o proveedor">
  </div>
  <div class="nubeBar"><p id="estado">Cargando pedidos…</p><button id="bNube" type="button" hidden>☁️ Entrar a la nube</button></div>
@@ -101,9 +112,10 @@ header small{color:var(--mut)}
 .cli{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px}
 .cli .dat{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;color:var(--mut)}
 .cli .dat strong{color:var(--ink);font-size:15px}
-.cli .dat a{color:#5ee08f;font-weight:600;text-decoration:none;padding:6px 0}
+.cli .dat a{background:#1f8f4e;color:#fff;font-weight:600;text-decoration:none;padding:9px 12px;border-radius:10px}
 .tot{color:var(--mut);font-size:14px}
 .avProv{background:#3b2f10;color:#ffcf5c;border-radius:10px;padding:8px 10px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.avProv[hidden]{display:none}
 .avProv button{min-height:38px;font-size:13px;background:#ffcf5c;color:#2a1d00;padding:0 12px}
 .grp{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--pur);border-radius:16px;padding:14px;display:grid;gap:10px}
 .grp.atr{border-left-color:var(--red);background:#2a0f18}
@@ -135,7 +147,7 @@ header small{color:var(--mut)}
 .t b{display:block;font-weight:600}.t small{color:var(--mut);font-size:13px}
 .t.hecho{border-color:#1d5c3b}.t.hecho .c{background:var(--ok);border-color:var(--ok)}.t.hecho b{text-decoration:line-through;color:var(--mut)}
 .t.tarde{border-color:var(--red);background:#2a0f18}.t.tarde small{color:#ff8da0;font-weight:600}
-.est{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;margin:2px 0 2px 8px;vertical-align:middle;font-family:Inter,sans-serif}
+.est{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;margin:4px 6px 2px 0;vertical-align:middle;font-family:Inter,sans-serif}
 .e1{background:#3a2160;color:var(--pur2)}.e2{background:#3b2f10;color:#ffcf5c}.e3{background:#0f3b25;color:var(--ok)}
 fieldset.tareas{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:10px;margin:0}
 fieldset.tareas legend{color:var(--pur2);font-weight:600;padding:0 6px}
@@ -148,7 +160,11 @@ form label.chk input{width:22px;height:22px;min-height:0;accent-color:var(--pur)
 .bWa{background:#1f8f4e;color:#fff}
 .bDel{background:transparent;color:var(--red);border:1px solid #5a1d2a}
 .vacio{text-align:center;color:var(--mut);padding:40px 10px;border:1px dashed var(--line);border-radius:16px}
-@media(max-width:480px){.ped{grid-template-columns:minmax(0,1fr)}.ped img{width:100%;height:180px}.ped .sin{display:none}}
+.ped .cuerpo{grid-column:1/-1}
+.filaT{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.filaT .bHora{background:#0f0a16;border:1px solid var(--line);color:var(--ink);padding:0 10px;min-height:52px;font-size:13px}
+.grp li .filaT{margin:0}
+@media(max-width:480px){.ped{padding:12px;gap:10px 12px}.ped img{width:72px;height:72px}.ped.nof{grid-template-columns:minmax(0,1fr)}.ped .sin{display:none}.ped h3{font-size:19px}}
 </style>
  <div id="lista"></div>
 </main>
@@ -173,12 +189,12 @@ form input,form select,form textarea{background:#0f0a16;border:1px solid var(--l
  <div class="caja">
   <h2 id="fTit">Nuevo pedido</h2>
   <form id="form">
-   <label>Proveedor<input id="fProv" list="provs" placeholder="Escribir o elegir (ej. JAVIER)"></label>
+   <label>Proveedor<input id="fProv" list="provs" placeholder="Escribir o elegir el proveedor"></label>
    <datalist id="provs"></datalist>
    <fieldset class="tareas">
     <legend>📦 Recoger</legend>
     <label class="chk"><input id="fHayRec" type="checkbox" checked> Hay que recogerlo donde el proveedor</label>
-    <label id="lRec">Recoger el<input id="fRec" type="datetime-local"></label>
+    <label id="lRec">Recoger el<input id="fRec" type="datetime-local"></label><div class="chips" id="fRecCh"></div>
    </fieldset>
    <fieldset class="tareas">
     <legend>🛵 Clientes y entregas</legend>
@@ -189,6 +205,7 @@ form input,form select,form textarea{background:#0f0a16;border:1px solid var(--l
    <label>Foto del producto<input id="fFoto" type="file" accept="image/*"></label>
    <img id="prev" alt="Vista previa de la foto">
    <div class="fin">
+    <button type="button" class="bDel" id="fBorrar" style="margin-right:auto">Borrar</button>
     <button type="button" class="cancelar" id="fCancel">Cancelar</button>
     <button type="submit" class="guardar" id="fGuardar">Guardar pedido</button>
    </div>
@@ -206,13 +223,24 @@ form input,form select,form textarea{background:#0f0a16;border:1px solid var(--l
  <div class="fin"><button type="button" class="cancelar" id="lNo">Después</button><button class="guardar" id="lSi">Entrar</button></div></form></div></div>
 
 <style>
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:18px 0 28px;text-align:center}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:18px 0 calc(96px + env(safe-area-inset-bottom));text-align:center}
 </style>
 <style>
 .resp{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
 .resp button,.resp label{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;font-weight:600;font-size:14px;cursor:pointer}
 .resp input{display:none}
 </style>
+<nav class="nav" aria-label="Secciones"><div>
+ <button data-v="hoy" aria-pressed="true"><i>⏰</i>Hoy<em id="bHoy"></em></button>
+ <button data-v="recoger" aria-pressed="false"><i>📦</i>Recoger<em id="bRec"></em></button>
+ <button data-v="entregar" aria-pressed="false"><i>🛵</i>Entregar<em id="bEnt"></em></button>
+ <button data-v="registro" aria-pressed="false"><i>📋</i>Registro</button>
+</div></nav>
+<div id="desh" role="status"><span id="deshTxt"></span><button type="button" id="deshSi">Deshacer</button></div>
+<div class="capa" id="hora"><div class="caja"><h2>¿Para cuándo?</h2><p id="horaTxt" style="margin:0;color:var(--mut)"></p><div class="ops" id="horaOps"></div>
+ <label>Otra fecha y hora<input id="horaOtra" type="datetime-local" style="background:#0f0a16;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px;min-height:44px;width:100%"></label>
+ <div class="fin" style="margin-top:14px"><button type="button" class="cancelar" id="horaNo">Cancelar</button><button type="button" class="guardar" id="horaSi">Cambiar</button></div></div></div>
+<div class="capa" id="salir"><div class="caja"><h2>¿Salir sin guardar?</h2><p>Lo que escribió en este pedido se pierde.</p><div class="fin"><button type="button" class="cancelar" id="sNo">Seguir escribiendo</button><button type="button" class="bDel" id="sSi">Salir sin guardar</button></div></div></div>
 <footer><div class="wrap"><div class="resp"><button id="bResp">Guardar copia de respaldo</button><label>Recuperar copia<input id="fResp" type="file" accept=".json,application/json"></label></div>© 2026 Bryan Hernández Chaves · DALACELL STORE · Todos los derechos reservados</div></footer>
 
 
@@ -242,6 +270,41 @@ function provsConocidos(){let l=[];try{l=JSON.parse(localStorage.getItem(PROVS)|
  return new Set([...l,...ped.map(p=>p.proveedor)].map(x=>String(x||'').trim().toUpperCase()).filter(Boolean));}
 function aprenderProv(n){n=String(n||'').trim().toUpperCase();if(!n)return;try{const l=JSON.parse(localStorage.getItem(PROVS)||'[]');if(!l.includes(n)){l.push(n);localStorage.setItem(PROVS,JSON.stringify(l));}}catch(e){}}
 const esProv=n=>{n=String(n||'').trim().toUpperCase();return !!n&&provsConocidos().has(n);};
+/* ---- ventanas: el botón Atrás del celular cierra la ventana, no la app ---- */
+let sucio=false;
+const abiertas=()=>[...document.querySelectorAll('.capa.on')];
+function verCapa(id){$(id).classList.add('on');$(id).scrollTop=0;if(!(history.state&&history.state.capa))history.pushState({capa:1},'');}
+function quitarCapa(...ids){ids.forEach(i=>$(i).classList.remove('on'));if(!abiertas().length&&history.state&&history.state.capa)history.back();}
+if(history.state&&history.state.capa)history.replaceState(null,'');
+addEventListener('popstate',()=>{const l=abiertas();if(!l.length)return;
+ const deArriba=l[l.length-1].id;
+ if(deArriba==='capa'&&sucio){history.pushState({capa:1},'');$('salir').classList.add('on');return;}
+ $(deArriba).classList.remove('on');if(abiertas().length)history.pushState({capa:1},'');});
+
+/* ---- horas rápidas (la tienda abre de lunes a sábado, 8 a. m. a 4 p. m.) ---- */
+function horasRapidas(){
+ const a=new Date(),l=[];const en=(d,h)=>{const x=new Date(a);x.setDate(x.getDate()+d);x.setHours(h,0,0,0);return x;};
+ const u=new Date(a.getTime()+3600000);u.setSeconds(0,0);l.push(['En 1 hora',u]);
+ if(a.getDay()!==0)for(const h of [10,13,15]){const x=en(0,h);if(x-a>3600000){l.push(['Hoy '+(h>12?h-12:h)+(h>11?' p. m.':' a. m.'),x]);break;}}
+ let d=1;if(en(1,9).getDay()===0)d=2;const n=d===1?'Mañana':'Lunes';
+ l.push([n+' 9 a. m.',en(d,9)],[n+' 2 p. m.',en(d,14)]);return l.map(([t,x])=>[t,aLocal(x)]);
+}
+function chips(caja,campo){caja.innerHTML='';horasRapidas().forEach(([t,v])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{campo.value=v;sucio=true;};caja.append(b);});}
+
+/* ---- deshacer: por si marcó uno sin querer ---- */
+let deshT=null,deshL=[];
+function ofrecerDeshacer(txt,viejos){deshL=viejos;$('deshTxt').textContent=txt;$('desh').classList.add('on');clearTimeout(deshT);deshT=setTimeout(()=>$('desh').classList.remove('on'),7000);}
+
+/* ---- mensaje de WhatsApp ya escrito (usted lo revisa y lo envía) ---- */
+function mensajeWa(p,c){
+ const que=c.producto?': '+c.producto+(c.pares>1?' ('+c.pares+' pares)':''):'';
+ const hola='Hola '+c.cliente+', le escribimos de DALACELL STORE. ';
+ if(c.ent.hecho)return hola+'¡Muchas gracias por su compra!';
+ if(porRecoger(p))return hola+'Su pedido está en proceso'+que+'. Apenas lo tengamos le avisamos.';
+ return hola+'Ya tenemos su pedido'+que+(c.monto?'. Monto: '+colones(c.monto):'')+'. ¿A qué hora se lo podemos entregar?';
+}
+let pintado='';
+function poner(h){if(h===pintado)return false;pintado=h;$('lista').innerHTML=h;return true;}
 const nuevoK=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 
 /* ---- formato del pedido ---- */
@@ -324,35 +387,40 @@ function filtrar(){
 function filaTarea(p,k,t,c,etq){
  const txt=etq||(k==='rec'?'Recoger donde '+(p.proveedor||'el proveedor'):'Entregar a '+c.cliente);
  const sub=t.hecho?(k==='rec'?'Recogido ':'Entregado ')+fmtFecha(t.en):(tarde(t)?'Atrasado · ':'')+(t.cuando?fmtFecha(t.cuando):'Sin hora');
- return '<button type="button" class="t'+(t.hecho?' hecho':tarde(t)?' tarde':'')+'" data-a="t" data-k="'+k+'" data-c="'+esc(c?c.k:'')+'" data-id="'+esc(p.id)+'" aria-pressed="'+!!t.hecho+'"><span class="c">'+(t.hecho?'✓':'')+'</span><span><b>'+esc(txt)+'</b><small>'+esc(sub)+'</small></span></button>';
+ const bot='<button type="button" class="t'+(t.hecho?' hecho':tarde(t)?' tarde':'')+'" data-a="t" data-k="'+k+'" data-c="'+esc(c?c.k:'')+'" data-id="'+esc(p.id)+'" aria-pressed="'+!!t.hecho+'"><span class="c">'+(t.hecho?'✓':'')+'</span><span><b>'+esc(txt)+'</b><small>'+esc(sub)+'</small></span></button>';
+ return t.hecho?bot:'<div class="filaT">'+bot+'<button type="button" class="bHora" data-a="hora" data-k="'+k+'" data-c="'+esc(c?c.k:'')+'" data-id="'+esc(p.id)+'" aria-label="Cambiar la hora: '+esc(txt)+'">📅 Hora</button></div>';
 }
 function filaCliente(p,c){
  const tel=telLimpio(c.wa);const wa=tel?'https://wa.me/'+(tel.length===8?'506'+tel:tel):'';
- return '<div class="cli"><div class="dat"><strong>👤 '+esc(c.cliente)+'</strong>'+(c.producto&&p.clientes.length>1?'<span>'+esc(c.producto)+'</span>':'')+(c.pares>1?'<span>'+c.pares+' pares</span>':'')+(c.monto&&p.clientes.length>1?'<span>'+esc(colones(c.monto))+'</span>':'')+(wa?'<a href="'+wa+'" target="_blank" rel="noopener">WhatsApp '+esc(c.wa)+'</a>':'')+'</div>'+filaTarea(p,'ent',c.ent,c)+'</div>';
+ return '<div class="cli"><div class="dat"><strong>👤 '+esc(c.cliente)+'</strong>'+(c.producto&&p.clientes.length>1?'<span>'+esc(c.producto)+'</span>':'')+(c.pares>1?'<span>'+c.pares+' pares</span>':'')+(c.monto&&p.clientes.length>1?'<span>'+esc(colones(c.monto))+'</span>':'')+(wa?'<a href="'+wa+'?text='+encodeURIComponent(mensajeWa(p,c))+'" target="_blank" rel="noopener">💬 WhatsApp '+esc(c.wa)+'</a>':'')+'</div>'+filaTarea(p,'ent',c.ent,c)+'</div>';
 }
 
 function pintar(){
  const h=hoyStr();
  $('nAtr').textContent=ped.filter(atrasado).length;
- $('nHoy').textContent=ped.filter(p=>pendientes(p).some(([,t])=>t.cuando&&t.cuando.slice(0,10)===h)).length;
+ const nh=ped.filter(p=>pendientes(p).some(([,t])=>!t.cuando||t.cuando.slice(0,10)<=h)).length;
+ $('nHoy').textContent=nh;$('bHoy').textContent=nh||'';$('bRec').textContent=ped.filter(porRecoger).length||'';$('bEnt').textContent=ped.filter(porEntregar).length||'';
  $('nList').textContent=ped.reduce((a,p)=>a+p.clientes.filter(c=>c.ent.hecho&&String(c.ent.en).slice(0,10)===h).length,0);
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===vista));
  $('provs').innerHTML=[...new Set(ped.map(p=>p.proveedor).filter(Boolean))].sort().map(x=>'<option value="'+esc(x)+'">').join('');
  if(vista==='registro'){pintarRegistro();return;}
  if(vista==='recoger'){pintarRecoger();return;}
  const l=filtrar();
- if(!l.length){$('lista').innerHTML='<div class="vacio">'+({listos:'Todavía no hay pedidos entregados.',atrasados:'Nada atrasado. ¡Bien!',recoger:'No hay nada por recoger.',entregar:'No hay nada por entregar.'}[vista]||'No hay pedidos pendientes aquí. Toque “+ Nuevo pedido”.')+'</div>';return;}
- $('lista').innerHTML=l.map(p=>{
+ if(!l.length){poner('<div class="vacio">'+({listos:'Todavía no hay pedidos entregados.',atrasados:'Nada atrasado. ¡Bien!',recoger:'No hay nada por recoger.',entregar:'No hay nada por entregar.'}[vista]||'No hay pedidos pendientes aquí. Toque “+ Nuevo pedido”.')+'</div>');return;}
+ const falta=vista==='entregar'?l.flatMap(p=>p.clientes.filter(c=>!c.ent.hecho)):[],suma=falta.reduce((a,c)=>a+(Number(c.monto)||0),0);
+ const cab=falta.length?'<p class="resumen"><b>'+falta.length+'</b> entrega'+(falta.length>1?'s':'')+' por hacer'+(suma?' · suman <b>'+esc(colones(suma))+'</b>':'')+'</p>':'';
+ const cambio=poner(cab+l.map(p=>{
   const cls=!pendientes(p).length?'ok':atrasado(p)?'atr':'';
-  const foto=p.foto?'<img data-f="'+esc(p.id)+'" alt="Foto de '+esc(titulo(p))+'">':'<div class="sin">Sin foto</div>';
+  const foto=p.foto?'<img data-f="'+esc(p.id)+'" data-fv="'+(p.fotoV||'')+'" alt="Foto de '+esc(titulo(p))+'">':'<div class="sin">Sin foto</div>';
   const clis=vista==='entregar'?p.clientes.filter(c=>!c.ent.hecho):p.clientes;
   const tot=total(p);
-  return '<article class="ped '+cls+'">'+foto+'<div><h3>'+esc(titulo(p))+estado(p)+'</h3>'+
+  return '<article class="ped '+cls+(p.foto?'':' nof')+'">'+foto+'<div><h3>'+esc(titulo(p))+'</h3><div>'+estado(p)+'</div>'+
   '<div class="meta">'+(p.proveedor?'<span>Proveedor: '+esc(p.proveedor)+'</span>':'')+(tot?'<span class="monto">'+(p.clientes.length>1?'Total ':'')+esc(colones(tot))+'</span>':'')+'</div>'+
-  (p.nota?'<p class="nota">'+esc(p.nota)+'</p>':'')+
+  (p.nota?'<p class="nota">'+esc(p.nota)+'</p>':'')+'</div><div class="cuerpo">'+
   '<div class="tar">'+(p.rec.hay&&vista!=='entregar'?filaTarea(p,'rec',p.rec,null):'')+
   (vista==='recoger'?'<p class="tot">'+(p.clientes.length>1?'Para: ':'Para ')+esc(p.clientes.map(c=>c.cliente).join(', '))+'</p>':clis.map(c=>filaCliente(p,c)).join(''))+'</div>'+
-  '<div class="acc"><button class="bSec" data-a="reg" data-id="'+esc(p.id)+'">📋 Registro</button><button class="bSec" data-a="edit" data-id="'+esc(p.id)+'">Editar / agregar cliente</button><button class="bDel" data-a="del" data-id="'+esc(p.id)+'">Borrar</button></div></div></article>';}).join('');
+  '<div class="acc"><button class="bSec" data-a="reg" data-id="'+esc(p.id)+'">📋 Registro</button><button class="bSec" data-a="edit" data-id="'+esc(p.id)+'">Editar / agregar cliente</button></div></div></article>';}).join(''));
+ if(!cambio)return;
  document.querySelectorAll('img[data-f]').forEach(async im=>{const u=await fotoUrl(im.dataset.f);if(u)im.src=u;});
 }
 
@@ -361,15 +429,15 @@ function pintarRecoger(){
  const q=$('buscar').value.trim().toLowerCase();
  let l=ped.filter(porRecoger);
  if(q)l=l.filter(p=>[p.proveedor,p.nota,...p.clientes.flatMap(c=>[c.cliente,c.producto])].join(' ').toLowerCase().includes(q));
- if(!l.length){$('lista').innerHTML='<div class="vacio">No hay nada por recoger.</div>';return;}
+ if(!l.length){poner('<div class="vacio">No hay nada por recoger.</div>');return;}
  const g={};l.forEach(p=>{const k=(p.proveedor||'').toUpperCase();(g[k]=g[k]||[]).push(p);});
  const grupos=Object.entries(g).map(([k,ps])=>({k,ps:ps.sort((a,b)=>String(a.rec.cuando||'9999').localeCompare(String(b.rec.cuando||'9999'))),
   hora:ps.map(p=>p.rec.cuando).filter(Boolean).sort()[0]||'',tarde:ps.some(p=>tarde(p.rec)),pares:ps.reduce((a,p)=>a+nPares(p),0)}))
   .sort((a,b)=>(a.hora||'9999').localeCompare(b.hora||'9999'));
- $('lista').innerHTML=grupos.map(G=>'<section class="grp'+(G.tarde?' atr':'')+'"><h3>📦 Recoger donde '+esc(G.k||'(sin proveedor)')+'</h3>'+
+ poner(grupos.map(G=>'<section class="grp'+(G.tarde?' atr':'')+'"><h3>📦 Recoger donde '+esc(G.k||'(sin proveedor)')+'</h3>'+
   '<div class="sub">'+G.pares+' par'+(G.pares>1?'es':'')+' · '+G.ps.length+' pedido'+(G.ps.length>1?'s':'')+(G.hora?' · '+(G.tarde?'Atrasado · ':'')+esc(fmtFecha(G.hora)):'')+'</div>'+
   '<ul>'+G.ps.map(p=>'<li>'+filaTarea(p,'rec',p.rec,null,titulo(p))+'<span class="q">Para: '+esc(p.clientes.map(c=>c.cliente+(c.pares>1?' ('+c.pares+')':'')+(c.producto&&p.clientes.length>1?' – '+c.producto:'')).join(', '))+'</span></li>').join('')+'</ul>'+
-  (G.ps.length>1?'<button class="bTodo" data-a="recTodo" data-prov="'+esc(G.k)+'">✓ Recogí todo donde '+esc(G.k||'este proveedor')+'</button>':'')+'</section>').join('');
+  (G.ps.length>1?'<button class="bTodo" data-a="recTodo" data-prov="'+esc(G.k)+'">✓ Recogí todo donde '+esc(G.k||'este proveedor')+'</button>':'')+'</section>').join(''));
 }
 
 /* ---- Registro: de quién es cada par ---- */
@@ -391,12 +459,12 @@ function pintarRegistro(){
  const tit=p0?'Registro: '+titulo(p0):'Registro de todos los pares';
  const pa=filas.reduce((a,{c})=>a+c.pares,0),en=filas.filter(({c})=>c.ent.hecho).reduce((a,{c})=>a+c.pares,0),tot=filas.reduce((a,{c})=>a+(Number(c.monto)||0),0);
  const txt=textoRegistro(filas,tit);
- $('lista').innerHTML='<section class="reg"><div class="regTop"><h3>'+esc(tit)+'</h3>'+(p0?'<button class="bSec" data-r="todos">Ver todos</button>':'')+'</div>'+
+ poner('<section class="reg"><div class="regTop"><h3>'+esc(tit)+'</h3>'+(p0?'<button class="bSec" data-r="todos">Ver todos</button>':'')+'</div>'+
  '<div class="regSum"><span><b>'+pa+'</b>pares</span><span><b>'+en+'</b>entregados</span><span><b>'+(pa-en)+'</b>faltan</span>'+(tot?'<span><b>'+esc(colones(tot))+'</b>total</span>':'')+'</div>'+
  (filas.length?'<table><thead><tr><th>#</th><th>Cliente</th><th>Tenis / producto</th><th>Pares</th><th>Monto</th>'+(p0?'':'<th>Proveedor</th>')+'<th>Estado</th></tr></thead><tbody>'+
  filas.map(({p,c},i)=>'<tr><td data-l="#">'+(i+1)+'</td><td data-l="Cliente">'+esc(c.cliente)+(c.wa?'<br><small>'+esc(c.wa)+'</small>':'')+'</td><td data-l="Producto">'+esc(c.producto||'—')+'</td><td data-l="Pares">'+c.pares+'</td><td data-l="Monto">'+esc(colones(c.monto)||'—')+'</td>'+(p0?'':'<td data-l="Proveedor">'+esc(p.proveedor||'—')+'</td>')+
  '<td data-l="Estado" class="'+(c.ent.hecho?'si':'no')+'">'+(c.ent.hecho?'✅ Entregado '+esc(fmtFecha(c.ent.en)):'⏳ Pendiente')+'</td></tr>').join('')+'</tbody></table>':'<div class="vacio">Todavía no hay pares registrados.</div>')+
- '<div class="regBtn"><button class="bCop" data-r="copiar">Copiar registro</button><a class="bWa" href="https://wa.me/?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">Enviar por WhatsApp</a></div></section>';
+ '<div class="regBtn"><button class="bCop" data-r="copiar">Copiar registro</button><a class="bWa" href="https://wa.me/?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">Enviar por WhatsApp</a></div></section>');
  $('lista').querySelector('[data-r=copiar]').onclick=async e=>{const b=e.currentTarget;
   try{await navigator.clipboard.writeText(txt)}catch(x){const t=document.createElement('textarea');t.value=txt;document.body.append(t);t.select();try{document.execCommand('copy')}catch(y){}t.remove();}
   b.textContent='✅ Copiado';setTimeout(()=>b.textContent='Copiar registro',2000);};
@@ -410,14 +478,15 @@ async function guardar(p){
 }
 
 /* ---- formulario ---- */
-function verRec(){$('lRec').style.display=$('fHayRec').checked?'':'none';}
+function verRec(){$('lRec').style.display=$('fRecCh').style.display=$('fHayRec').checked?'':'none';}
+$('form').addEventListener('input',()=>{sucio=true;});
 $('fHayRec').addEventListener('change',verRec);
 function bloqueCli(c){
  const d=document.createElement('div');d.className='cliF';d.dataset.k=c.k;d.dataset.hecho=c.ent.hecho?'1':'';d.dataset.en=c.ent.en||'';
  d.innerHTML='<div class="cab"><span class="num"></span><button type="button" class="quitar">Quitar</button></div>'+
  '<div class="dos"><label>Cliente<input class="xCli" required placeholder="Nombre del cliente"></label><label>WhatsApp<input class="xWa" inputmode="tel" placeholder="8888-8888"></label></div>'+
  '<div class="tres"><label>Producto<input class="xProd" placeholder="Ej. Tenis Nike talla 40"></label><label>Pares<input class="xCant" inputmode="numeric" placeholder="1"></label><label>Monto (₡)<input class="xMonto" inputmode="numeric" placeholder="0"></label></div>'+
- '<div class="avProv" hidden></div><label>Entregar el<input class="xEnt" type="datetime-local"></label>';
+ '<div class="avProv" hidden></div><label>Entregar el<input class="xEnt" type="datetime-local"></label><div class="chips"></div>';
  d.querySelector('.xCli').value=c.cliente||'';d.querySelector('.xWa').value=c.wa||'';d.querySelector('.xProd').value=c.producto||'';
  d.querySelector('.xMonto').value=c.monto||'';d.querySelector('.xCant').value=c.pares>1?c.pares:'';d.querySelector('.xEnt').value=c.ent.cuando||'';
 const xc=d.querySelector('.xCli'),av=d.querySelector('.avProv');
@@ -426,6 +495,7 @@ const xc=d.querySelector('.xCli'),av=d.querySelector('.avProv');
   const bt=document.createElement('button');bt.type='button';bt.textContent='Ponerlo como proveedor';
   bt.onclick=()=>{$('fProv').value=n.toUpperCase();xc.value='';av.hidden=true;xc.placeholder='¿Para quién es?';xc.focus();};av.append(t,bt);};
  xc.addEventListener('input',revisarCli);revisarCli();
+ chips(d.querySelector('.chips'),d.querySelector('.xEnt'));
  d.querySelector('.quitar').onclick=()=>{if($('fClis').children.length>1){d.remove();numerar();}};
  $('fClis').append(d);numerar();return d;
 }
@@ -444,10 +514,10 @@ async function abrir(p){
   if(p.foto){const u=await fotoUrl(p.id);if(u){$('prev').src=u;$('prev').style.display='block';}}}
  else{const d=new Date();d.setHours(d.getHours()+1,0,0,0);$('fRec').value=aLocal(d);d.setHours(d.getHours()+3);$('fHayRec').checked=true;
   bloqueCli({k:nuevoK(),ent:{cuando:aLocal(d),hecho:false,en:''}});}
- verRec();
- $('capa').classList.add('on');
+ verRec();chips($('fRecCh'),$('fRec'));$('fBorrar').hidden=!p;$('fBorrar').style.display=p?'':'none';
+ sucio=false;verCapa('capa');
 }
-const cerrar=()=>$('capa').classList.remove('on');
+const cerrar=()=>{sucio=false;quitarCapa('capa');};
 
 async function achicar(file){
  const img=await createImageBitmap(file);const k=Math.min(1,900/Math.max(img.width,img.height));
@@ -486,30 +556,48 @@ $('form').addEventListener('submit',async e=>{
 function alertaForm(t){let m=$('fMsg');if(!m){m=document.createElement('p');m.id='fMsg';m.style.cssText='color:var(--red);font-weight:600;margin:0';$('form').querySelector('.fin').before(m);}m.textContent=t;}
 $('btnNuevo').onclick=()=>abrir();
 $('fCancel').onclick=cerrar;
+$('sNo').onclick=()=>quitarCapa('salir');
+$('sSi').onclick=()=>{sucio=false;quitarCapa('salir','capa');};
+$('fBorrar').onclick=()=>{const p=ped.find(x=>x.id===editId);if(!p)return;borrarId=p.id;$('confTxt').textContent=titulo(p)+' – '+p.clientes.map(c=>c.cliente).join(', ');verCapa('conf');};
+
+/* ---- cambiar la hora de una tarea ---- */
+let horaDe=null;
+function cambiarHora(v){if(!horaDe||!v)return;const x=ped.find(q=>q.id===horaDe.id);quitarCapa('hora');if(!x)return;
+ const viejo=JSON.parse(JSON.stringify(x)),p=JSON.parse(JSON.stringify(x));
+ const t=horaDe.k==='rec'?p.rec:(p.clientes.find(c=>c.k===horaDe.c)||{}).ent;if(!t)return;
+ t.cuando=v;guardar(p);ofrecerDeshacer('📅 Quedó para '+fmtFecha(v),[viejo]);}
+$('horaNo').onclick=()=>quitarCapa('hora');
+$('horaSi').onclick=()=>cambiarHora($('horaOtra').value);
+$('deshSi').onclick=async()=>{$('desh').classList.remove('on');const l=deshL;deshL=[];for(const v of l)if(ped.some(p=>p.id===v.id))await guardar(v);};
 
 /* ---- acciones ---- */
 $('lista').addEventListener('click',async e=>{
  const z=e.target.closest('img[data-f]');
- if(z&&z.src){$('zoom').innerHTML='';const im=document.createElement('img');im.src=z.src;im.alt='';$('zoom').append(im);$('zoom').classList.add('on');return;}
+ if(z&&z.src){$('zoom').innerHTML='';const im=document.createElement('img');im.src=z.src;im.alt='';$('zoom').append(im);verCapa('zoom');return;}
  const b=e.target.closest('[data-a]');if(!b)return;
- if(b.dataset.a==='recTodo'){const en=aLocal(new Date());
-  for(const v of ped.filter(p=>porRecoger(p)&&(p.proveedor||'').toUpperCase()===b.dataset.prov)){const p=JSON.parse(JSON.stringify(v));p.rec.hecho=true;p.rec.en=en;await guardar(p);}
-  return;}
+ if(b.dataset.a==='recTodo'){const en=aLocal(new Date()),viejos=[];
+  for(const v of ped.filter(p=>porRecoger(p)&&(p.proveedor||'').toUpperCase()===b.dataset.prov)){const p=JSON.parse(JSON.stringify(v));viejos.push(JSON.parse(JSON.stringify(v)));p.rec.hecho=true;p.rec.en=en;await guardar(p);}
+  ofrecerDeshacer('📦 Recogido todo donde '+(b.dataset.prov||'el proveedor'),viejos);return;}
  const v=ped.find(x=>x.id===b.dataset.id);if(!v)return;
  const p=JSON.parse(JSON.stringify(v));
  if(b.dataset.a==='t'){
   const t=b.dataset.k==='rec'?p.rec:(p.clientes.find(c=>c.k===b.dataset.c)||{}).ent;if(!t)return;
   t.hecho=!t.hecho;t.en=t.hecho?aLocal(new Date()):'';
-  await guardar(p);
+  const viejo=JSON.parse(JSON.stringify(v));await guardar(p);
+  const c=p.clientes.find(c=>c.k===b.dataset.c);
+  if(t.hecho)ofrecerDeshacer(b.dataset.k==='rec'?'📦 Recogido':'🛵 Entregado a '+(c?c.cliente:''),[viejo]);else $('desh').classList.remove('on');
  }
+ if(b.dataset.a==='hora'){const c=p.clientes.find(c=>c.k===b.dataset.c),t=b.dataset.k==='rec'?p.rec:(c||{}).ent;if(!t)return;
+  horaDe={id:p.id,k:b.dataset.k,c:b.dataset.c};$('horaTxt').textContent=b.dataset.k==='rec'?'📦 Recoger donde '+(p.proveedor||'el proveedor'):'🛵 Entregar a '+c.cliente;
+  $('horaOtra').value=t.cuando||'';$('horaOps').innerHTML='';
+  horasRapidas().forEach(([n,v])=>{const o=document.createElement('button');o.type='button';o.textContent=n;o.onclick=()=>cambiarHora(v);$('horaOps').append(o);});verCapa('hora');}
  if(b.dataset.a==='edit')abrir(v);
  if(b.dataset.a==='reg'){regPed=v.id;vista='registro';pintar();scrollTo({top:$('lista').offsetTop-80});}
- if(b.dataset.a==='del'){borrarId=p.id;$('confTxt').textContent=titulo(p)+' – '+p.clientes.map(c=>c.cliente).join(', ');$('conf').classList.add('on');}
 });
-$('cNo').onclick=()=>$('conf').classList.remove('on');
-$('cSi').onclick=async()=>{$('conf').classList.remove('on');cancelarTodo(ped.find(p=>p.id===borrarId));ped=ped.filter(p=>p.id!==borrarId);grabar();marcarBorrado(borrarId);await fotoDel(borrarId);pintar();nubePronto();};
-$('zoom').onclick=()=>$('zoom').classList.remove('on');
-document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{vista=b.dataset.v;regPed=null;pintar();});
+$('cNo').onclick=()=>quitarCapa('conf');
+$('cSi').onclick=async()=>{sucio=false;$('desh').classList.remove('on');quitarCapa('conf','capa');cancelarTodo(ped.find(p=>p.id===borrarId));ped=ped.filter(p=>p.id!==borrarId);grabar();marcarBorrado(borrarId);await fotoDel(borrarId);pintar();nubePronto();};
+$('zoom').onclick=()=>quitarCapa('zoom');
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{vista=b.dataset.v;regPed=null;pintar();scrollTo({top:0});});
 $('buscar').addEventListener('input',pintar);
 
 /* ---- aviso dentro de la app abierta ---- */
@@ -573,7 +661,8 @@ async function nubeApi(path,opt){
 }
 function nubePinta(txt,entrar){
  nubeEstado=txt;$('estado').textContent=txt;
- const b=$('bNube');b.hidden=false;b.className=entrar?'':'ok';b.textContent=entrar?'☁️ Entrar a la nube':'☁️ Actualizar ahora';
+ document.querySelector('.nubeBar').classList.toggle('falta',!!entrar);
+ const b=$('bNube');b.hidden=false;b.className=entrar?'':'ok';b.textContent=entrar?'☁️ Entrar a la nube':'↻';b.setAttribute('aria-label',entrar?'Entrar a la nube':'Actualizar ahora');
 }
 const blobB64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b);});
 function b64Blob(d){const [h,x]=String(d).split(',');const m=(/data:([^;]+)/.exec(h)||[])[1]||'image/jpeg';const bin=atob(x||'');const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m});}
@@ -623,7 +712,7 @@ async function sincronizar(manual){
   lsS('dlx_ped_subido',subido);lsS('dlx_ped_fotosub',fotoSub);lsS('dlx_ped_fototengo',fotoTengo);lsS('dlx_ped_borrados',borrados);
   if(cambio){grabar();pintar();}
   const h=new Date().toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'});
-  nubePinta('☁️ Igual en el celular y la compu · actualizado '+h+(APP?' · le aviso a la hora aunque la app esté cerrada':''));
+  nubePinta('☁️ Igual en el celular y la compu · '+h);
  }catch(e){
   const m=String(e&&e.message||'');
   if(e.ses||e.st===401||/jwt|token/i.test(m)){try{localStorage.removeItem(SKEY)}catch(x){}nubePinta('Guardado solo en este aparato. Entre a la nube para verlos iguales en el celular y la compu.',true);}
@@ -635,8 +724,8 @@ function nubePronto(){clearTimeout(nubeT);nubeT=setTimeout(sincronizar,1200);}
 
 /* entrar (una vez por aparato) */
 $('bNube').onclick=()=>{if(sesion()&&$('bNube').className==='ok'){sincronizar(true);return;}
- $('lCorreo').value=NUBE.adm;$('lClave').value='';$('lErr').hidden=true;$('login').classList.add('on');setTimeout(()=>$('lClave').focus(),50);};
-$('lNo').onclick=()=>$('login').classList.remove('on');
+ $('lCorreo').value=NUBE.adm;$('lClave').value='';$('lErr').hidden=true;verCapa('login');setTimeout(()=>$('lClave').focus(),50);};
+$('lNo').onclick=()=>quitarCapa('login');
 $('fLogin').addEventListener('submit',async e=>{
  e.preventDefault();const b=$('lSi');b.disabled=true;b.textContent='Entrando…';$('lErr').hidden=true;
  try{
@@ -645,7 +734,7 @@ $('fLogin').addEventListener('submit',async e=>{
   if(!r.ok||!j.access_token)throw new Error('mal');
   if(String((j.user||{}).email||'').toLowerCase()!==NUBE.adm){$('lErr').textContent='Esa no es la cuenta del dueño.';$('lErr').hidden=false;return;}
   j.expires_at=j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600);lsS(SKEY,j);
-  $('lClave').value='';$('login').classList.remove('on');sincronizar(true);
+  $('lClave').value='';quitarCapa('login');sincronizar(true);
  }catch(x){$('lErr').textContent=x.message==='mal'?'Correo o contraseña incorrectos.':'No se pudo conectar. Revise el internet.';$('lErr').hidden=false;}
  finally{b.disabled=false;b.textContent='Entrar';}
 });
@@ -661,6 +750,8 @@ $('estado').textContent=APP?'Guardado en este aparato · le aviso a la hora aunq
 ped.forEach(programar);
 pintar();revisar();
 sincronizar();
+// Copia de la app en el celular: abre aunque no haya internet.
+if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('pedidos-sw.js',{scope:'/pedidos.html'}).catch(()=>{});
 
 }
 </script>
