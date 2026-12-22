@@ -183,3 +183,8 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - 📡 En vivo (como Uber): al tocar "Voy en camino" (con permiso del mensajero) se crean `it.trk` (id público) y `it.trkk` (clave). Ubicación en Supabase `rastreo` (RASTREO.sql, también al final de PEGAR_EN_SUPABASE.sql) con `rpc/rastreo_poner` (clave) y `rpc/rastreo_ver` (id). Mapa público: `sigue.html#<trk>` (Leaflet + OpenStreetMap). Se apaga con `est:"fin"` al entregar / no entregar.
 - App web: `watchPosition` + wakeLock, cada 12 s, solo con la pantalla abierta. APK: `DalacellApp.rastreoIniciar(id,k,url,key,extra)` → servicio `Rastreo.java` (primer plano, notificación fija, cada 10 s, se apaga a las 4 h). La APK también da permiso de ubicación a la WebView (botón 📍 de la tienda).
 - Al subir cambios de páginas: subir el número en `version.json` **y** en `window.__PV` de la página (si no, el aviso de actualización se repite).
+
+## 👟 Buscador de tallas de tenis (dic 2026)
+- `catalogo.html` (`#tll`, `TG`, `tallasDe`): Hombre = "Tenis de hombre" + "Tenis"; Mujer = "Tenis de dama" + "Tenis"; Niños = "Tenis de niños". Sale en Todo y en las categorías de tenis.
+- La talla se toma de la descripción si trae números ("Tallas 36 al 40."); si dice "Tallas en la foto", de `tallas.js` (`"36-41,44":"primeros 8 del nombre de la foto …"`), leído de las fotos con OCR (`rapidocr-onnxruntime`) y revisado a ojo.
+- **Al subir tenis nuevos:** ponga los números en la descripción ("Tallas 40 al 44." o "Tallas 40, 41 y 43."). Si no, agregue la foto a `tallas.js`, o ese par no sale en el buscador.

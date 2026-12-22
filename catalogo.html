@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><script src="prueba.js?v=1"></script><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"catalogo.html",V:"69"};</script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"catalogo.html",V:"70"};</script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL STORE</title>
@@ -43,6 +43,16 @@ h1 span{color:var(--accent)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .filters{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center}
 .toggle{border:1px solid var(--line);background:transparent;color:var(--muted);padding:5px 10px;border-radius:8px;font:500 .8rem var(--body);cursor:pointer}
+.tll{border:1px solid var(--line);border-radius:18px;padding:14px;margin:14px 0 4px;background:var(--chip)}
+.tll h2{margin:0;font-size:1.15rem}.tll p{margin:2px 0 10px;color:var(--muted);font-size:.85rem}
+.tll .tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tll button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;font:700 .95rem var(--body);min-height:46px;cursor:pointer;padding:4px 8px}
+.tll button[aria-pressed="true"]{background:linear-gradient(135deg,#7c3aed,#a43cff);border-color:#c77dff;color:#fff}
+.tll .tt{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin-top:10px}
+.tll .tt button{font-size:1.15rem;line-height:1.1}.tll .tt small{display:block;font:500 .68rem var(--body);opacity:.75}
+.tll .tq{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-weight:700}
+.tll .tq button{min-height:40px;font-size:.85rem;flex:none}
+.tsi{display:block;margin:2px 0 4px;font-weight:700;font-size:.85rem;color:#5ee08f}
 .toggle[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--chip)}
 select{padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 .8rem var(--body);margin-left:auto}
 section.cat{padding-top:24px}
@@ -280,6 +290,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   </div>
 </div>
 
+<div class="wrap"><section class="tll" id="tll" aria-label="Buscar tenis por talla" hidden></section></div>
 <main class="wrap" id="list"></main>
 </div></div>
 
@@ -329,6 +340,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
 <script>/* Vista previa del borrador (solo el dueño, con ?borrador=1): muestra lo NO publicado */
 if(/[?&]borrador=1/.test(location.search)){document.write('<script src="tienda-borrador.js?v='+Date.now()+'"><\/script>');document.write('<script>(function(){var B=window.BORRADOR;if(!B||!B.C)return;window.CATALOGO_TODO=B.C;window.CATALOGO=B.C.map(function(c){return Object.assign({},c,{items:(c.items||[]).filter(function(i){return String(i.n||"").trim()})})}).filter(function(c){return c.items.length});window.DLX_VISTA_BORRADOR=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.style.cssText="position:sticky;top:0;z-index:9999;background:#f59e0b;color:#111;font:700 14px system-ui;padding:8px 12px;text-align:center";d.innerHTML="👁️ VISTA PREVIA DEL BORRADOR — los clientes NO ven esto hasta que toqués Publicar en Productos";document.body.prepend(d)})})()<\/script>')}
 </script>
+<script src="tallas.js?v=1"></script>
 <script>document.write('<script src="menu-tienda.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 // Los productos y datos de la tienda están en productos.js (edítalos con admin.html)
@@ -343,9 +355,30 @@ const save=()=>{try{localStorage.setItem("dalacell-cart",JSON.stringify(cart))}c
 const $=id=>document.getElementById(id);
 try{const c=new URLSearchParams(location.search).get("cat")||decodeURIComponent(location.hash.slice(1));if(CATALOGO.some(x=>x.cat===c))cat=c}catch(e){}
 /* Si ya está en el catálogo y escoge otra categoría desde el menú de arriba */
-addEventListener("hashchange",()=>{let c="";try{c=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!CATALOGO.some(x=>x.cat===c))return;cat=c;chips();render();const l=$("list");if(l)setTimeout(()=>l.scrollIntoView({behavior:"smooth",block:"start"}),60)});
+addEventListener("hashchange",()=>{let c="";try{c=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!CATALOGO.some(x=>x.cat===c))return;cat=c;tG="";tT=0;chips();render();const l=$("list");if(l)setTimeout(()=>l.scrollIntoView({behavior:"smooth",block:"start"}),60)});
 try{const qq=new URLSearchParams(location.search).get("q");if(qq)setTimeout(()=>{$("q").value=qq;render()},0)}catch(e){}
 
+/* ---- 👟 Buscador de tallas de tenis: hombre, mujer y niños ----
+   La talla sale de la descripción ("Tallas 36 al 40.") o, si dice "Tallas en la foto", de tallas.js. "Tenis" son los que hay para hombre y mujer. */
+const TG={hombre:{n:"Hombre",e:"👨",c:["Tenis de hombre","Tenis"]},mujer:{n:"Mujer",e:"👩",c:["Tenis de dama","Tenis"]},ninos:{n:"Niños",e:"🧒",c:["Tenis de niños"]}};
+let tG="",tT=0;const TF={},TC={};
+for(const k in window.DLX_TALLAS||{})for(const h of DLX_TALLAS[k].split(" "))TF[h]=k;
+function tallasDe(i){if(TC[i.id])return TC[i.id];let k="";const m=/Tallas?\s+(\d\d[^.]*)/i.exec(i.d||"");
+  if(m)k=m[1].replace(/\s*\b(al?|hasta)\b\s*/gi,"-").replace(/\s*y\s*/g,",");else{const f=/fotos\/(\w{8})/.exec(i.img||"");k=f&&TF[f[1]]||""}
+  const l=[];for(const x of k.matchAll(/(\d\d)(?:-(\d\d))?/g))for(let n=+x[1];n<=+(x[2]||x[1]);n++)l.push(n);
+  return TC[i.id]=l}
+function tallasTxt(i){const l=tallasDe(i),o=[];l.forEach(n=>{const u=o[o.length-1];if(u&&n===u[1]+1)u[1]=n;else o.push([n,n])});return o.map(([a,b])=>a===b?a:b===a+1?a+", "+b:a+" al "+b).join(", ")}
+const tItems=g=>CATALOGO.filter(c=>TG[g].c.includes(c.cat)).flatMap(c=>c.items);
+function tallas(){const el=$("tll");if(!el)return;
+  if(!(cat==="Todo"||/^Tenis/.test(cat)||tG)||!CATALOGO.some(c=>/^Tenis/.test(c.cat))){el.hidden=true;return}
+  el.hidden=false;let h='<h2>👟 Busque sus tenis por talla</h2><p>Escoja para quién son y toque la talla.</p><div class="tg">'+Object.entries(TG).map(([k,g])=>`<button type="button" data-tg="${k}" aria-pressed="${k===tG}">${g.e} ${g.n}</button>`).join("")+"</div>";
+  if(tG){const n={};tItems(tG).forEach(i=>tallasDe(i).forEach(t=>n[t]=(n[t]||0)+1));
+    h+='<div class="tt">'+Object.keys(n).map(t=>`<button type="button" data-tt="${t}" aria-pressed="${+t===tT}" aria-label="Talla ${t}, ${n[t]} estilos">${t}<small>${n[t]} estilo${n[t]>1?"s":""}</small></button>`).join("")+"</div>"
+      +(tT?`<div class="tq"><span>${n[tT]||0} estilos de ${TG[tG].n.toLowerCase()} en talla ${tT}</span><button type="button" data-tx="1">✕ Quitar</button></div>`:"")}
+  el.innerHTML=h}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tg],[data-tt],[data-tx]");if(!b)return;
+  if(b.dataset.tx){tG="";tT=0}else if(b.dataset.tg){tG=b.dataset.tg;tT=0;cat="Todo";$("q").value="";chips()}else tT=+b.dataset.tt===tT?0:+b.dataset.tt;
+  render();if(tT)$("tll").querySelector(".tq").scrollIntoView({behavior:"smooth",block:"center"})});
 function chips(){$("chips").innerHTML=["Todo",...CATALOGO.map(c=>c.cat)].map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");lado()}
 const ICOc=[[/zapater/i,"🗄️"],[/teni|zapat|calzad/i,"👟"],[/escritor|mueble|silla/i,"🪑"],[/maquill|belleza/i,"💄"],[/electr|audio|c[aá]mara/i,"🎧"],[/lavador|l[ií]nea blanca|hogar/i,"🧺"],[/ropa|conjunt/i,"👕"],[/celular/i,"📱"],[/pantall|tv/i,"📺"],[/reloj/i,"⌚"]];
 const icoC=n=>{for(const[r,e]of ICOc)if(r.test(n))return e;return n==="Todo"?"🛍️":"🏷️"};
@@ -363,18 +396,18 @@ function ctl(id){const q=cart[id]||0;
 function card(i){
   const flag=i.t.includes("oferta")&&i.a?`<span class="flag">-${Math.round((1-i.p/i.a)*100)}%</span>`:i.t.includes("nuevo")?`<span class="flag new">Nuevo</span>`:"";
   return `<article class="prod" data-pid="${i.id}"><div class="pic">${i.vid?`<button type="button" class="vidb" data-vid="${i.vid}" aria-label="Ver video">▶ Video</button>`:""}${flag}${i.img?`<img src="${i.img}" alt="${i.n}" loading="lazy">`:svg(i.ic)}</div>
-    <div class="name">${i.n}</div><p class="desc">${i.d}</p>
+    <div class="name">${i.n}</div>${tT?`<span class="tsi">✅ Talla ${tT}</span>`:""}<p class="desc">${window.DLX_TALLAS&&/Tallas en la foto/.test(i.d)&&tallasTxt(i)?i.d.replace("Tallas en la foto","Tallas: "+tallasTxt(i)):i.d}</p>
     ${i.t.includes("gratis")?`<span class="ship">Envío gratis</span>`:""}
     <div class="pr"><span class="price${i.p?"":" np"}">${i.p?money(i.p):"Consultar precio"}</span>${i.a?`<span class="old">${money(i.a)}</span>`:""}</div>
     ${i.p&&window.DLX_APPCLI?`<button type="button" class="quiero" data-quiero="${i.id}">🛒 Lo quiero a mi cuenta</button>`:""}
-    ${i.p?`<div id="c-${i.id}">${ctl(i.id)}</div>`:`<a class="waq" data-consulta="${i.id}" target="_blank" rel="noopener" href="https://wa.me/${String(TIENDA.whatsapp||"50670477013").replace(/\D/g,"")}?text=${encodeURIComponent("Hola, ¿qué precio tiene "+i.n+"?")}">💬 Consultar precio</a>`}</article>`}
+    ${i.p?`<div id="c-${i.id}">${ctl(i.id)}</div>`:`<a class="waq" data-consulta="${i.id}" target="_blank" rel="noopener" href="https://wa.me/${String(TIENDA.whatsapp||"50670477013").replace(/\D/g,"")}?text=${encodeURIComponent("Hola, ¿qué precio tiene "+i.n+(tT?" en talla "+tT:"")+"?")}">💬 Consultar precio</a>`}</article>`}
 function render(){
   const nq=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   const q=nq($("q").value.trim()),qs=q.split(/\s+/).filter(Boolean).map(w=>w.length>4?w.replace(/(es|s)$/,""):w); let html="";
   PLAN=[];PI=0;PJ=0;
   for(const c of CATALOGO){
-    if(cat!=="Todo"&&c.cat!==cat&&!q) continue;
-    let items=c.items.filter(i=>(!onlySale||i.t.includes("oferta"))&&(!onlyShip||i.t.includes("gratis"))&&(!q||(t=>qs.every(w=>t.includes(w)))(nq(i.n+" "+i.d+" "+c.cat))));
+    if(tG?!TG[tG].c.includes(c.cat):cat!=="Todo"&&c.cat!==cat&&!q) continue;
+    let items=c.items.filter(i=>(!tT||tallasDe(i).includes(tT))&&(!onlySale||i.t.includes("oferta"))&&(!onlyShip||i.t.includes("gratis"))&&(!q||(t=>qs.every(w=>t.includes(w)))(nq(i.n+" "+i.d+" "+c.cat))));
     if(sort) items=[...items].sort((a,b)=>sort==="asc"?a.p-b.p:b.p-a.p);
     if(!items.length) continue;
     PLAN.push({cat:c.cat,items});html+=" ";
@@ -383,8 +416,9 @@ function render(){
   $("list").innerHTML=html?"":(vacia
     ?`<p class="empty"><b>${cat}</b>: muy pronto tendremos productos aquí.<br><a href="https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent("Hola DALACELL STORE, ¿qué tienen en "+cat+"?")}" target="_blank" rel="noopener">Pregúntanos por WhatsApp qué tenemos en ${cat} →</a></p>`
     :`<p class="empty">No encontramos productos con esa búsqueda. Pregúntanos por WhatsApp, quizá lo tenemos.</p>`);
+  if(tG)PLAN.sort((a,b)=>TG[tG].c.indexOf(a.cat)-TG[tG].c.indexOf(b.cat));
   if(html)mas();
-  bar();
+  tallas();bar();
 }
 /* Rápido: los productos se ponen de 40 en 40 mientras el cliente baja (antes se ponían todos de una vez) */
 let PLAN=[],PI=0,PJ=0,OBS=null;
@@ -444,7 +478,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.del){delete cart[b.dataset.del];save();const el=$("c-"+b.dataset.del);if(el)el.innerHTML=ctl(b.dataset.del);bar();lines();return}
   if(b.dataset.inc){change(b.dataset.inc,1);if(b.classList.contains("add")){const i=byId[b.dataset.inc];toast("🛒 Agregado: "+(i?i.n:""))}}
   else if(b.dataset.dec) change(b.dataset.dec,-1);
-  else if(b.dataset.c){cat=b.dataset.c;$("q").value="";try{const u=new URL(location.href);if(u.searchParams.has("q")){u.searchParams.delete("q");history.replaceState(null,"",u)}}catch(_){}chips();render();window.scrollTo({top:0})}
+  else if(b.dataset.c){cat=b.dataset.c;tG="";tT=0;$("q").value="";try{const u=new URL(location.href);if(u.searchParams.has("q")){u.searchParams.delete("q");history.replaceState(null,"",u)}}catch(_){}chips();render();window.scrollTo({top:0})}
   else if(b.dataset.m){mode=b.dataset.m;document.querySelectorAll("#mode button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("addrBox").hidden=mode!=="Envío a domicilio";lines()}
 });
 $("q").addEventListener("input",render);
@@ -567,7 +601,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-consulta]");if(!a)return;
   if(!(window.DLX_CANAL&&DLX_CANAL.destino==="chat"&&window.DLX_CHAT&&DLX_CHAT.preguntar))return;
   var id=a.dataset.consulta,it=null;(window.CATALOGO_TODO||window.CATALOGO||[]).forEach(function(c){(c.items||[]).forEach(function(i){if(String(i.id)===String(id))it=i})});if(!it)return;
-  e.preventDefault();e.stopImmediatePropagation();var dm=document.getElementById("detM");if(dm&&!dm.hidden){dm.hidden=true;document.documentElement.style.overflow=""}DLX_CHAT.preguntar("💬 Hola, ¿qué precio tiene "+it.n+"?\n[[DLX:"+JSON.stringify({t:"precio",id:it.id,n:it.n})+"]]")},true);
+  e.preventDefault();e.stopImmediatePropagation();var dm=document.getElementById("detM");if(dm&&!dm.hidden){dm.hidden=true;document.documentElement.style.overflow=""}DLX_CHAT.preguntar("💬 Hola, ¿qué precio tiene "+it.n+(typeof tT!=="undefined"&&tT?" en talla "+tT:"")+"?\n[[DLX:"+JSON.stringify({t:"precio",id:it.id,n:it.n})+"]]")},true);
 </script>
 <div id="vidM" hidden><button type="button" aria-label="Cerrar">✕</button><video controls playsinline preload="metadata"></video></div>
 <script>(function(){var M=document.getElementById("vidM"),V=M.querySelector("video");function cerrar(){V.pause();V.removeAttribute("src");V.load();M.hidden=true}
@@ -592,7 +626,7 @@ function ver(id){
   var r=prod(id);if(!r)return false;var i=r.i,wa=String((window.TIENDA&&TIENDA.whatsapp)||"50670477013").replace(/\D/g,"");
   B.innerHTML='<button type="button" class="dx" aria-label="Cerrar">✕</button>'+(i.img?'<img class="dimg" src="'+esc(i.img)+'" alt="'+esc(i.n)+'">':"")+'<div class="db"><small style="color:#a78bfa">'+esc(r.c)+'</small><h3>'+esc(i.n)+'</h3>'+(i.d?'<p>'+esc(i.d)+'</p>':"")+
     '<div class="dp">'+(i.p?din(i.p)+(i.a?'<s>'+din(i.a)+'</s>':""):"Consultar precio")+'</div><div class="da">'+
-    (i.p?'<button type="button" class="add" data-inc="'+esc(i.id)+'">🛒 Agregar al carrito</button>':'<a data-consulta="'+esc(i.id)+'" href="https://wa.me/'+wa+'?text='+encodeURIComponent("Hola, ¿qué precio tiene "+i.n+"?")+'" target="_blank" rel="noopener">💬 Consultar precio</a>')+
+    (i.p?'<button type="button" class="add" data-inc="'+esc(i.id)+'">🛒 Agregar al carrito</button>':'<a data-consulta="'+esc(i.id)+'" href="https://wa.me/'+wa+'?text='+encodeURIComponent("Hola, ¿qué precio tiene "+i.n+(typeof tT!=="undefined"&&tT?" en talla "+tT:"")+"?")+'" target="_blank" rel="noopener">💬 Consultar precio</a>')+
     (i.p&&window.DLX_APPCLI?'<button type="button" class="quiero" data-quiero="'+esc(i.id)+'" style="background:linear-gradient(135deg,#7c3aed,#ff5a36)">🛒 Lo quiero a mi cuenta</button>':"")+
     (i.vid?'<button type="button" data-vid="'+esc(i.vid)+'" style="background:#ffffff1f">▶ Ver video</button>':"")+'</div></div>';
   M.hidden=false;document.documentElement.style.overflow="hidden";return true}
