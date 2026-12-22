@@ -51,12 +51,19 @@
     await api("/rest/v1/nube_dueno",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(rows.map(function(r){return{clave:r.clave,valor:r.valor,act:r.act}}))});
     rows.forEach(function(r){subido[r.clave]=r._h;ls.set("dalacell-nube-t:"+r.clave,String(Date.parse(r.act)))});guardarHuellas();return rows.length}
 
+  // 3) a qué proveedor va cada producto (sale de Clientes y saldos): se sube para que el chat lo tenga en cualquier aparato
+  async function subirProv(){var D=null;try{D=window.__acDB&&window.__acDB()}catch(_){}var m=D&&D.prodProv;if(!m||!Object.keys(m).length)return;
+    var k="dalacell-prodprov",h=huella(JSON.stringify(m));if(subido[k]===h)return;
+    var L=await api("/rest/v1/nube_dueno?select=valor&clave=eq."+k),r={};try{r=JSON.parse(((L||[])[0]||{}).valor||"{}")||{}}catch(_){}
+    await api("/rest/v1/nube_dueno",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify([{clave:k,valor:JSON.stringify(Object.assign(r,m)),act:new Date().toISOString()}])});
+    subido[k]=h;guardarHuellas()}
+
   var corriendo=false;
   async function sync(aviso){if(corriendo)return;corriendo=true;
     try{if(!(await token())){falta=true;pinta();return}falta=false;malo=false;
       var cambio=await traer();
       if(cambio){var k="dalacell-nube-recarga";try{if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload();return}}catch(_){}}
-      var n=await subir();estado="☁️ Guardado en la nube";pinta();
+      var n=await subir();await subirProv();estado="☁️ Guardado en la nube";pinta();
       if(aviso)alert(n?"☁️ Listo: se guardaron "+n+" cosas en la nube.":"☁️ Todo ya estaba guardado en la nube.")}
     catch(e){var m=String(e&&e.message||"");ultErr=m;
       if(e instanceof TypeError||/Failed to fetch|NetworkError|Load failed/i.test(m)){estado=navigator.onLine===false?"⚠️ Sin internet: se guarda al volver":"⚠️ No se pudo conectar a la nube"}

@@ -3,7 +3,7 @@
   "notas": "♻️ Artículos y ventas: botón Recuperar ventas, y 🧹 Quitar repetidas ahora pregunta antes. 🧾 Gastos: cortes por tarjeta.",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "202",
+    "admin-clientes.html": "203",
     "admin.html": "106",
     "app.html": "55",
     "aprobar.html": "23",
@@ -16,8 +16,8 @@
     "pedido.html": "39",
     "equipo.html": "24",
     "factura.html": "21",
-    "chat-clientes.html": "3",
+    "chat-clientes.html": "4",
     "subadmin.html": "2",
-    "proveedores-app.html": "2"
+    "proveedores-app.html": "3"
   }
 }

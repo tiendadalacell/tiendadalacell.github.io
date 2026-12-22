@@ -5,6 +5,19 @@
   var esc = function(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   function prods(){ var L = []; (window.CATALOGO_TODO || window.CATALOGO || []).forEach(function(c){ (c.items || []).forEach(function(i){ if (String(i.n || "").trim()) L.push({ id: i.id, n: i.n, img: i.img || "", cat: c.cat, d: i.d || "" }); }); }); return L; }
   function mapa(){ try { return JSON.parse(localStorage.getItem("dalacell-prodprov") || "{}") || {}; } catch (_) { return {}; } }
+  /* Si a este aparato le falta el dato: 1) lo trae de la nube privada del dueño; 2) si el producto no está ligado,
+     usa el proveedor de las demás fotos de su mismo grupo (cada grupo de fotos es de un solo proveedor). */
+  function traerNube(sb){ if (!sb) return Promise.resolve(false);
+    return Promise.resolve(sb.from("nube_dueno").select("clave,valor").in("clave", ["dalacell-prodprov", "dalacell-proveedores"])).then(function(r){ var hubo = false;
+      ((r && r.data) || []).forEach(function(x){ try { var v = JSON.parse(x.valor || "null"); if (!v) return;
+        if (x.clave === "dalacell-prodprov") { var a = mapa(), j = Object.assign({}, v, a); if (Object.keys(j).length > Object.keys(a).length) { localStorage.setItem("dalacell-prodprov", JSON.stringify(j)); hubo = true; } }
+        else if (Array.isArray(v) && v.length) { var l = JSON.parse(localStorage.getItem("dalacell-proveedores") || "[]") || []; if (!l.length) { localStorage.setItem("dalacell-proveedores", JSON.stringify(v)); hubo = true; } } } catch (_) {} });
+      return hubo; }).catch(function(){ return false; }); }
+  var LOTES = null;
+  function lotes(){ return LOTES || (LOTES = fetch("lotes-fotos.json").then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){ return (d && d.lotes) || []; }).catch(function(){ LOTES = null; return []; })); }
+  function delGrupo(L, M, id){ for (var i = 0; i < L.length; i++) { if ((L[i].ids || []).indexOf(id) < 0) continue; var c = {}, t = 0, mejor = "";
+      L[i].ids.forEach(function(x){ var p = M[x] && M[x].pv; if (!p) return; t++; c[p] = (c[p] || 0) + 1; if (!mejor || c[p] > c[mejor]) mejor = p; });
+      if (mejor && c[mejor] / t >= 0.9) return mejor; } return ""; }
   function pv(n){ return (window.DLX_PVS ? DLX_PVS() : []).find(function(p){ return p.n.toUpperCase() === String(n || "").toUpperCase(); }) || null; }
   /* Búsqueda sin tildes, por palabras, en nombre, categoría y descripción */
   function nrm(t){ return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\[\[dlx:[\s\S]*?\]\]/g, " ").replace(/[^a-z0-9ñ]+/g, " ").trim(); }
@@ -67,7 +80,12 @@
           if (r.error) { A.disabled = false; A.textContent = "📦 A su app de proveedor"; alert("No se pudo enviar: " + (/relation|does not exist/i.test(r.error.message) ? "falta correr el código de proveedores en Supabase." : r.error.message)); return; }
           A.textContent = "✅ Enviado a su app"; document.getElementById("ppM").textContent = "✅ " + a.nombre + " ya lo ve en su app. Le avisamos cuando responda."; }); };
     }
+    var poner = function(){ var e = document.getElementById("ppP"); if (!e || !sel || e.value || (M[sel.id] && M[sel.id].pv)) return;
+      lotes().then(function(L){ var e2 = document.getElementById("ppP"); if (!e2 || !sel || e2.value) return; var p = delGrupo(L, M, sel.id); if (p) { e2.innerHTML = opts(p); e2.onchange(); } }); };
+    var pintar0 = pintar; pintar = function(){ pintar0(); poner(); };
     pintar();
+    traerNube(sb).then(function(hubo){ if (!hubo || !document.body.contains(bg)) return; M = mapa(); var e = document.getElementById("ppP"); if (!e || e.value) return;
+      e.innerHTML = opts(sel && M[sel.id] ? M[sel.id].pv : (ini.pv || "")); e.onchange(); poner(); });
     if (sb) sb.from("proveedores_app").select("codigo,nombre,activo").then(function(r){ apps = (r && r.data) || []; if (document.getElementById("ppP")) { var v = document.getElementById("ppP").value; document.getElementById("ppP").innerHTML = opts(v); document.getElementById("ppP").onchange(); } });
   };
 })();
