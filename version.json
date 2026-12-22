@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-21T14:05:00.000Z",
-  "notas": "♻️ Artículos y ventas: botón Recuperar ventas, y 🧹 Quitar repetidas ahora pregunta antes. 🧾 Gastos: cortes por tarjeta.",
+  "v": "2026-12-22T12:45:00.000Z",
+  "notas": "☁️ Botón Actualizar ahora arriba en el Panel, Clientes y saldos y Productos.",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "203",
-    "admin.html": "106",
+    "admin-clientes.html": "204",
+    "admin.html": "107",
     "app.html": "55",
     "aprobar.html": "23",
     "catalogo.html": "69",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "43",
     "index.html": "63",
-    "panel.html": "86",
+    "panel.html": "87",
     "pedido.html": "39",
     "equipo.html": "24",
     "factura.html": "21",
