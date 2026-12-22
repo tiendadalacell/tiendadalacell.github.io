@@ -35058,6 +35058,17 @@ window.CATALOGO = [
   "cat": "Camisetas de hombre",
   "items": [
    {
+    "id": "pmxc29025588fb3",
+    "n": "Camiseta texturizada de hombre",
+    "d": "Tallas S a XL. Colores: verde, azul, blanco, gris, negro y beige.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f16a4f52562132a5.jpg"
+   },
+   {
     "id": "picwzj1cftve",
     "n": "Camiseta NYC tie-dye gris",
     "d": "Tallas: M.",
@@ -37608,6 +37619,83 @@ window.CATALOGO = [
  {
   "cat": "Conjuntos",
   "items": [
+   {
+    "id": "pmx170116ef9c4f",
+    "n": "Conjunto camiseta y short texturizado beige",
+    "d": "Para hombre. Tallas S, M, L y XL. Colores: beige, verde, gris, azul, blanco y negro.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1b4f30d7d7a4fd20.jpg"
+   },
+   {
+    "id": "pmx822c6463e20b",
+    "n": "Conjunto camiseta y short texturizado azul",
+    "d": "Para hombre. Tallas S a XL. Colores: azul, verde, blanco, gris, negro y beige.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1b2ac16e9970ca07.jpg"
+   },
+   {
+    "id": "pmx669271d65e1b",
+    "n": "Conjunto camiseta y short en zigzag verde",
+    "d": "Para hombre. Tallas S a XL. Colores: verde, gris oscuro, gris claro, negro, beige, azul y blanco.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/28b170d0c82067d6.jpg"
+   },
+   {
+    "id": "pmx22e3fdcac977",
+    "n": "Conjunto camiseta y short en relieve gris",
+    "d": "Para hombre. Tallas S a XL. Colores: gris, negro, beige, azul, verde y blanco.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/06c0ccbe27d39b07.jpg"
+   },
+   {
+    "id": "pmx9e5890aa662a",
+    "n": "Conjunto casual camiseta y short acolchado blanco",
+    "d": "Para hombre. Tallas S a XL. Colores: blanco, azul, verde, beige, negro y gris.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f9f89697a8a12c2d.jpg"
+   },
+   {
+    "id": "pmx11f6ff2b580f",
+    "n": "Conjunto camiseta y short en relieve negro",
+    "d": "Para hombre. Tallas S a XL. Colores: negro, azul, beige, verde, blanco y gris.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e7aabd99a17dd567.jpg"
+   },
+   {
+    "id": "pmx23e143d43694",
+    "n": "Conjunto camiseta y short con grecas beige",
+    "d": "Para hombre. Tallas S a XL. Colores: beige, blanco, gris, azul y verde.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e4a4e6f7bc0ffed9.jpg"
+   },
    {
     "id": "picg8mjujqv6",
     "n": "Conjunto camiseta y jogger con franjas",
@@ -42191,6 +42279,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-20T02:05:00.000Z";
+window.PRODUCTOS_ACT = "2026-12-22T14:19:47.533Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
