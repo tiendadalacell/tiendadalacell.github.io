@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"204"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"205"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1197,6 +1197,22 @@ function factTexto(c){const{t,p,s}=totals(c),hoy=fdate(today());const ls=c.compr
   ls.forEach(x=>{const q=+x.c||1,gi=garInfo(x);m+=`• ${fdate(x.f)} ${x.d}${q>1?" ×"+q:""} — ${money(q*(+x.p||0))}\n`});
   if(c.abonos.length){m+=`\n*Abonos*\n`;c.abonos.slice().sort((a,b)=>String(a.f).localeCompare(String(b.f))).forEach(x=>{m+=`• ${fdate(x.f)} ${money(x.m)}${x.fp?" ("+x.fp+")":""}\n`})}
   m+=`\nTotal: ${money(t)}\nAbonado: ${money(p)}\n*Saldo: ${money(Math.max(0,s))}*\n\nGracias por su compra.`;return m}
+/* 💳 Cuánto paga el cliente: cuota acordada (c.cuo={m,per}) y lo que ha pagado en cada quincena, mes o semana */
+const CUO_P={Quincenal:"quincena",Mensual:"mes",Semanal:"semana"};let cuoVer="Quincenal";
+function cuoDe(f,per){const y=f.slice(0,4),m=f.slice(5,7),d=+f.slice(8,10),u=new Date(+y,+m,0).getDate();if(per==="Mensual")return[`${y}-${m}-01`,`${y}-${m}-${u}`];
+  if(per==="Semanal"){const a=new Date(+y,+m-1,d),l=new Date(+y,+m-1,d-((a.getDay()+6)%7));return[isoD(l),isoD(new Date(l.getFullYear(),l.getMonth(),l.getDate()+6))]}
+  return d<=15?[`${y}-${m}-01`,`${y}-${m}-15`]:[`${y}-${m}-16`,`${y}-${m}-${u}`]}
+function cuoTxt(c,s){const q=c.cuo&&+c.cuo.m>0?c.cuo:null;if(!q)return"";const n=s>0?Math.ceil(s/q.m):0;return`Paga <b>${money(q.m)}</b> por ${CUO_P[q.per]}${n?` · le ${n===1?"falta 1 pago":`faltan ${n} pagos`}`:""}`}
+function cuoTabla(c){const per=cuoVer,h=today(),m=new Map();let sf=0;(c.abonos||[]).forEach(x=>{const f=String(x.f||"").slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(f)){sf+=+x.m||0;return}const r=cuoDe(f,per);const o=m.get(r[0])||{r,m:0,n:0};o.m+=+x.m||0;o.n++;m.set(r[0],o)});
+  const q=c.cuo&&+c.cuo.m>0&&c.cuo.per===per?+c.cuo.m:0,ini=(c.compras||[]).map(x=>String(x.f||"").slice(0,10)).filter(f=>/^\d{4}-/.test(f)).sort()[0];
+  if(q&&ini&&totals(c).s>0){let r=cuoDe(h,per);for(let i=0;i<12&&r[1]>=ini;i++){if(!m.has(r[0]))m.set(r[0],{r,m:0,n:0});const d=dISO(r[0]);d.setDate(d.getDate()-1);r=cuoDe(isoD(d),per)}}
+  const L=[...m.values()].sort((a,b)=>b.r[0].localeCompare(a.r[0])).slice(0,12);if(!L.length)return`<div class="none">${sf?`Hay ${money(sf)} en abonos sin fecha.`:"Todavía no ha pagado nada."}</div>`;
+  return`<style>.lines .lncu{display:grid!important;grid-template-columns:200px minmax(0,1fr) auto!important;gap:4px 12px}@media(max-width:640px){.lines .lncu{grid-template-columns:minmax(0,1fr) auto!important}.lines .lncu .d{grid-column:1/-1}}</style><div class="lines">${L.map(o=>{const act=o.r[1]>=h,e=!q?"":o.m>=q?'<span style="color:var(--ok);font-weight:700">✅ Completo</span>':act?`<span class="muted" style="display:inline">⏳ Falta ${money(q-o.m)}</span>`:`<span style="color:var(--sale);font-weight:700">${o.m?"Faltó":"No pagó"} ${money(q-o.m)}</span>`;return`<div class="ln lncu"><span class="d">${fdate(o.r[0])} al ${fdate(o.r[1])}</span><span>${o.n?`${o.n} abono${o.n===1?"":"s"}${e?" · ":""}`:""}${e}</span><span class="p pay">${money(o.m)}</span></div>`}).join("")}${sf?`<div class="ln"><span class="d">Sin fecha</span><span></span><span class="p pay">${money(sf)}</span></div>`:""}</div>`}
+function cuoHTML(c,s){const q=c.cuo||{};return`<div id="cuoBox"><h3>💳 Cuánto paga</h3>
+    <div class="add ab" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div><label for="cuP">Paga por</label><select id="cuP" class="fsel" style="width:100%;min-height:44px">${Object.keys(CUO_P).map(p=>`<option value="${p}" ${(q.per||"Quincenal")===p?"selected":""}>${CUO_P[p][0].toUpperCase()+CUO_P[p].slice(1)}</option>`).join("")}</select></div><div><label for="cuM">Cuánto paga (${MON})</label><input id="cuM" type="number" min="0" step="1" inputmode="numeric" value="${q.m||""}" placeholder="Ej. 10000"></div><button class="btn ok" type="button" id="cuG">Guardar cuota</button></div>
+    ${cuoTxt(c,s)?`<p style="margin:10px 0 0;font-size:1.05rem">${cuoTxt(c,s)}</p>`:""}
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 6px"><b style="flex:1;min-width:150px">Cuánto ha pagado por</b><div class="pchips" id="cuV" style="margin:0">${Object.keys(CUO_P).map(p=>`<button type="button" data-cuv="${p}" aria-pressed="${p===cuoVer}">${CUO_P[p][0].toUpperCase()+CUO_P[p].slice(1)}</button>`).join("")}</div></div>
+    <div id="cuT">${cuoTabla(c)}</div></div>`}
 function factImprimir(c){const{t,p,s}=totals(c);const w=window.open("","_blank");if(!w){toast("Permita ventanas emergentes para imprimir");return}
   const ls=c.compras.slice().sort((a,b)=>String(a.f).localeCompare(String(b.f))),ab=c.abonos.slice().sort((a,b)=>String(a.f).localeCompare(String(b.f)));
   const gtxt=x=>{const i=garInfo(x);return i?(i.ok?`${garNom(i.g)} · hasta ${i.fin}`:`Vencida (${i.fin})`):"—"};
@@ -1206,6 +1222,7 @@ function factImprimir(c){const{t,p,s}=totals(c);const w=window.open("","_blank")
    <h3>Artículos</h3><table><tr><th>Fecha</th><th>Descripción</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Total</th></tr>${ls.map(x=>{const q=+x.c||1;return`<tr><td>${fdate(x.f)}</td><td>${esc(x.d)}</td><td class="n">${q}</td><td class="n">${money(x.p)}</td><td class="n">${money(q*(+x.p||0))}</td></tr>`}).join("")}</table>
    ${ab.length?`<h3>Abonos</h3><table><tr><th>Fecha</th><th>Forma de pago</th><th class="n">Monto</th></tr>${ab.map(x=>`<tr><td>${fdate(x.f)}</td><td>${esc(x.fp||"—")}</td><td class="n">${money(x.m)}</td></tr>`).join("")}</table>`:""}
    <div class="tot"><div><span>Total facturado</span><b>${money(t)}</b></div><div><span>Abonado</span><b>− ${money(p)}</b></div><div class="s"><span>Saldo</span><span>${money(Math.max(0,s))}</span></div></div>
+   ${cuoTxt(c,s)&&s>0?`<p style="text-align:right">${cuoTxt(c,s)}</p>`:""}
    <p class="pie">Gracias por su compra · © ${new Date().getFullYear()} Bryan Hernández Chaves · DALACELL STORE</p><script>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.close()}
 
 // --- Editor
@@ -1246,6 +1263,7 @@ function renderEditor(){
     <div class="kpi"><span>Abonado</span><b>${money(p)}</b></div>
     <div class="kpi big ${s<=0?"zero":""}"><span>${s<0?"Saldo a favor":"Saldo pendiente"}</span><b>${s<=0&&s>-1?"Al día":money(Math.abs(s))}</b></div>
   </div>
+  ${cuoHTML(c,s)}
   <div>
     <h3>Productos comprados <small>${c.compras.length||""}</small></h3>
     <div class="fwrap"><table class="ftbl fcmp"><thead><tr><th>Fecha</th><th>Descripción</th><th class="pvc">Proveedor</th><th class="pvc">Fact. proveedor</th><th class="pvc">Garantía</th><th class="pvc n">Costo c/u 🔒</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Total</th><th></th></tr></thead><tbody>${compras.length?compras.map(({x,i})=>{const q=+x.c||1;return`<tr><td>${fdate(x.f)}</td><td><input class="cd" data-ci="${i}" value="${esc(x.d)}" aria-label="Descripción que ve el cliente">${x.ni?`<span class="priv">🔒 ${esc(x.ni)}</span>`:""}</td><td class="pvc"><select class="fsel" data-cpv="${i}"><option value="">—</option>${fPVs().map(p=>`<option ${String(x.pv||"").toUpperCase()===p.n.toUpperCase()?"selected":""}>${esc(p.n)}</option>`).join("")}${x.pv&&!fPVs().some(p=>p.n.toUpperCase()===String(x.pv).toUpperCase())?`<option selected>${esc(x.pv)}</option>`:""}</select>${x.pv&&fPvTel(x.pv)?`<small class="fsm mono">${esc(fPvTel(x.pv))}</small>`:""}</td><td class="pvc"><input class="fsel fnf" data-cnf="${i}" value="${esc(x.nf||"")}" placeholder="Ej. 000123" aria-label="Número de factura del proveedor"></td><td class="pvc"><select class="fsel" data-cg="${i}">${GAR.map(([v,n])=>`<option value="${v}" ${(+x.g||0)===v?"selected":""}>${n}</option>`).join("")}</select>${garInfo(x)?garHTML(x):""}</td><td class="pvc n"><input class="fsel fco" type="number" min="0" inputmode="numeric" data-cco="${i}" value="${x.co!=null&&x.co!==""?esc(x.co):""}" placeholder="—" aria-label="Costo por unidad (solo usted lo ve)">${x.co!=null&&x.co!==""&&+x.p?`<small class="fsm ${(+x.p-(+x.co))>=0?"g":"r"}">Gana ${money(q*((+x.p||0)-(+x.co||0)))}</small>`:""}</td><td class="n">${q}</td><td class="n">${money(x.p)}</td><td class="n"><b>${money(q*(+x.p||0))}</b></td><td><button class="x" data-del="compras" data-i="${i}" aria-label="Borrar compra">×</button></td></tr>`}).join(""):`<tr><td colspan="10" class="none">Sin compras todavía.</td></tr>`}</tbody></table></div>
@@ -1286,6 +1304,8 @@ function renderEditor(){
     const txt=`Hola ${(c.n||"").split(" ")[0]}, le saluda ${NOMBRE_T()}.\nAquí puede ver su factura ${num}:\n${url}\n\n${s>0?"Saldo pendiente: "+money(s):"Su cuenta está al día. ¡Gracias!"}`;
     const wu="https://wa.me/"+tel+"?text="+encodeURIComponent(txt);if(w)w.location.href=wu;else location.href=wu};
   $("fPdf").onclick=()=>factImprimir(c);
+  $("cuG").onclick=()=>{const m=Math.round(+$("cuM").value||0);if(m>0){c.cuo={m,per:$("cuP").value};cuoVer=c.cuo.per}else delete c.cuo;saveDraft();renderEditor();toast(m>0?"✅ Cuota guardada":"Cuota quitada")};
+  $("cuV").onclick=e=>{const b=e.target.closest("[data-cuv]");if(!b)return;cuoVer=b.dataset.cuv;$("cuV").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("cuT").innerHTML=cuoTabla(c)};
   E.querySelectorAll("[data-cnf]").forEach(s=>s.onchange=()=>{const x=c.compras[+s.dataset.cnf],v=s.value.trim();if(v)x.nf=v;else delete x.nf;saveDraft();toast("N° de factura guardado")});
   E.querySelectorAll("[data-cpv]").forEach(s=>s.onchange=()=>{const x=c.compras[+s.dataset.cpv];if(s.value)x.pv=s.value;else delete x.pv;saveDraft();renderEditor();toast("Proveedor guardado")});
   E.querySelectorAll("[data-cco]").forEach(s=>s.onchange=()=>{const x=c.compras[+s.dataset.cco],v=s.value.trim();if(v!==""&&+v>=0)x.co=Math.round(+v);else delete x.co;saveDraft();renderEditor();toast("Costo guardado (solo usted lo ve)")});
@@ -1338,11 +1358,11 @@ async function armarClientes(prog){
     for(const lista of grupos.values()){
       i++;
       const k=await clientKey(lista[0].code,DB.sal);
-      const acc=lista.map(c=>({fn:fNum(c),t:(c.compras[0]&&c.compras[0].d&&c.compras[0].d!=="Compra"&&c.compras.length===1)?c.compras[0].d:"",nota:c.nota||"",compras:c.compras.map(x=>({f:x.f,d:x.d,c:x.c,p:x.p})),abonos:c.abonos.map(x=>({f:x.f,m:x.m,d:x.d}))}));
+      const acc=lista.map(c=>({fn:fNum(c),t:(c.compras[0]&&c.compras[0].d&&c.compras[0].d!=="Compra"&&c.compras.length===1)?c.compras[0].d:"",nota:c.nota||"",cuo:c.cuo&&+c.cuo.m>0?{m:+c.cuo.m,per:c.cuo.per}:undefined,compras:c.compras.map(x=>({f:x.f,d:x.d,c:x.c,p:x.p})),abonos:c.abonos.map(x=>({f:x.f,m:x.m,d:x.d}))}));
       const nombre=((lista.find(c=>String(c.nc||"").trim())||{}).nc)||"";
       const telsG=lista.map(c=>c.tel).filter(Boolean).join(" / ");
       const ped=(DB.pedidos||[]).filter(p=>(p.code&&norm(p.code)===norm(lista[0].code))||(p.tel&&telsG&&mismoTel(telsG,p.tel))).map(p=>({num:p.num,f:p.f,d:p.d,est:p.est,fe:p.fe||"",fc:p.fc||""}));
-      const pay=lista.length===1?{n:nombre,fn:acc[0].fn,nota:acc[0].nota,compras:acc[0].compras,abonos:acc[0].abonos,act}:{n:nombre,cuentas:acc,act};if(ped.length)pay.ped=ped;
+      const pay=lista.length===1?{n:nombre,fn:acc[0].fn,nota:acc[0].nota,cuo:acc[0].cuo,compras:acc[0].compras,abonos:acc[0].abonos,act}:{n:nombre,cuentas:acc,act};if(ped.length)pay.ped=ped;
       const t1=tels8(telsG)[0];if(t1)pay.tel=t1.slice(0,4)+"-"+t1.slice(4);
       cuentas[k.id]=await aesEnc(k.key,pay);
     }
@@ -2826,7 +2846,9 @@ function juntarDB(B,L,R){B=B||{clientes:[]};
   const porId=(b,l,r,id,fn)=>{const Bm=new Map((b||[]).map(x=>[id(x),x])),Lm=new Map((l||[]).map(x=>[id(x),x])),Rm=new Map((r||[]).map(x=>[id(x),x]));const out=[];
     (l||[]).forEach(x=>{const k=id(x);if(Rm.has(k))out.push(fn(Bm.get(k),x,Rm.get(k)));else if(!Bm.has(k))out.push(x)});
     (r||[]).forEach(x=>{const k=id(x);if(!Lm.has(k)&&!Bm.has(k))out.push(x)});return out};
-  const M=campos(B,L,R,["clientes","prest","pedidos","prestCli"]);
+  const M=campos(B,L,R,["clientes","prest","pedidos","prestCli","emp","empPag"]);
+  if(L.emp||R.emp)M.emp=porId(B.emp,L.emp,R.emp,x=>x.id,(b,l,r)=>campos(b,l,r,[]));
+  if(L.empPag||R.empPag){const v=new Set();M.empPag=porId(B.empPag,L.empPag,R.empPag,x=>x.id,(b,l,r)=>campos(b,l,r,[])).filter(x=>{const k=x.eid+x.de+x.a;if(v.has(k))return false;v.add(k);return true})}
   M.clientes=porId(B.clientes,L.clientes,R.clientes,c=>c.id,(b,l,r)=>{const o=campos(b,l,r,["compras","abonos"]);o.compras=lista(b&&b.compras,l.compras,r.compras,kC);o.abonos=lista(b&&b.abonos,l.abonos,r.abonos,kA);return o});
   M.pedidos=porId(B.pedidos,L.pedidos,R.pedidos,x=>x.id,(b,l,r)=>campos(b,l,r,[]));
   M.prestCli=porId(B.prestCli,L.prestCli,R.prestCli,x=>x.id,(b,l,r)=>campos(b,l,r,[]));
@@ -4518,7 +4540,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
   (function esperar(n){if(listo()){cargar();setTimeout(function(){window.__subSync()},4000);setInterval(function(){if(!document.hidden)cargar()},90000);return}if(n<120)setTimeout(function(){esperar(n+1)},500)})(0);
   addEventListener("hashchange",function(){if(location.hash==="#cobros")cargar()});
 })();</script>
-<script src="nube-dueno.js?v=7"></script><script src="actualizar-ahora.js?v=1" defer></script>
+<script src="nube-dueno.js?v=7"></script><script src="actualizar-ahora.js?v=1" defer></script><script src="planilla.js?v=1" defer></script>
 <script>document.write('<script src="drive-config.js?v='+Date.now()+'"><\/script>')</script><script src="drive-respaldo.js?v=7"></script>
 <!-- ✨ Mejoras de apariencia (dic 2026): estado de guardado claro, aviso cuando no se sube a internet, menú Herramientas y botones legibles. Solo cambia cómo se ve; no toca los datos. -->
 <style>

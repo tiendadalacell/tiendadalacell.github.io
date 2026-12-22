@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-22T13:15:00.000Z",
-  "notas": "🏷️ Productos: botón nuevo Precios por grupo, para poner un precio a varios productos a la vez.",
+  "v": "2026-12-22T14:00:00.000Z",
+  "notas": "📈 Panel: Cómo va el negocio. 👷 Planilla de empleados. 💳 Factura: Cuánto paga el cliente por quincena o mes.",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "204",
+    "admin-clientes.html": "205",
     "admin.html": "108",
     "app.html": "55",
     "aprobar.html": "23",
@@ -12,10 +12,10 @@
     "cuenta.html": "33",
     "entrar.html": "43",
     "index.html": "63",
-    "panel.html": "87",
+    "panel.html": "88",
     "pedido.html": "39",
     "equipo.html": "24",
-    "factura.html": "21",
+    "factura.html": "22",
     "chat-clientes.html": "6",
     "subadmin.html": "2",
     "proveedores-app.html": "5"

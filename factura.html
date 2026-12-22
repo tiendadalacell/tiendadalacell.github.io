@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"factura.html",V:"21"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"factura.html",V:"22"};</script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -192,6 +192,7 @@ function hoja(c,a,num){
    </tbody></table></div>
    ${A.length?`<div class="sec"><h2>Abonos</h2><table><thead><tr><th>Fecha</th><th>Detalle</th><th class="n">Monto</th></tr></thead><tbody>${A.map(x=>`<tr><td>${fd(x.f)}</td><td>${esc(x.d||"Abono")}</td><td class="n ab"><b>− ${money(x.m)}</b></td></tr>`).join("")}</tbody></table></div>`:""}
    <div class="tot"><div><span>Total</span><b>${money(tot)}</b></div><div><span>Abonado</span><b class="ab">− ${money(pag)}</b></div><div class="s"><span>${sal<0?"Saldo a favor":"Saldo pendiente"}</span><span>${sal<=0&&sal>-1?"Al día ✅":money(Math.abs(sal))}</span></div></div>
+   ${a.cuo&&+a.cuo.m>0&&sal>0?`<div class="nota">💳 Paga <b>${money(a.cuo.m)}</b> por ${({Quincenal:"quincena",Mensual:"mes",Semanal:"semana"})[a.cuo.per]||"quincena"}</div>`:""}
    ${a.nota?`<div class="nota">💬 ${esc(a.nota)}</div>`:""}
    <div class="pie">¡Gracias por su compra! Puede abonar por SINPE o en efectivo.</div>
   </div>`;
@@ -203,7 +204,7 @@ async function ini(){
   if(!D||!D.cuentas)return msg("La factura todavía no está lista. Intente en unos minutos.");
   let c=null;try{c=await abrir(code)}catch(_){}
   if(!c)return msg('Esta factura todavía no está disponible. Intente en unos minutos o escríbanos.<div class="acc"><a class="btn g" href="https://wa.me/'+WA+'">💬 Escribir a la tienda</a></div>');
-  const accs=Array.isArray(c.cuentas)&&c.cuentas.length?c.cuentas:[{fn:c.fn,nota:c.nota,compras:c.compras,abonos:c.abonos}];
+  const accs=Array.isArray(c.cuentas)&&c.cuentas.length?c.cuentas:[{fn:c.fn,nota:c.nota,cuo:c.cuo,compras:c.compras,abonos:c.abonos}];
   let sel=accs.filter(a=>fn&&a.fn===fn);if(!sel.length)sel=accs;
   out.innerHTML=sel.map(a=>hoja(c,a,a.fn)).join('<div style="height:18px"></div>')+
    `<div class="acc"><button class="btn" type="button" id="pdf">🖨️ Descargar / Imprimir</button><a class="btn g" href="https://wa.me/${WA}?text=${encodeURIComponent("Hola DALACELL STORE, tengo una consulta sobre mi factura "+(sel[0].fn||"")+" ("+(c.n||"")+")")}">💬 Consultar por WhatsApp</a></div>`;
