@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"factura.html",V:"22"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"factura.html",V:"23"};</script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -38,6 +38,7 @@ td{padding:9px 6px;border-bottom:1px solid #F2EEFB;vertical-align:top}.n{text-al
 .spin{width:30px;height:30px;border-radius:50%;border:3px solid rgba(192,132,252,.3);border-top-color:#C084FC;animation:g 1s linear infinite;margin:0 auto 10px}@keyframes g{to{transform:rotate(360deg)}}
 .otra{margin-top:14px}
 .legal{text-align:center;font-size:.75rem;color:#8F82B8;margin-top:22px}.legal a{color:inherit}
+.tda{display:flex;gap:14px;align-items:center;margin:0 22px 16px;padding:12px 14px;border-radius:14px;background:linear-gradient(120deg,#3B0F8C,#7C3AED);color:#fff;text-decoration:none;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}.tda img{width:76px;height:76px;border-radius:8px;background:#fff;flex:none}.tda b{display:block;font:700 1.05rem Poppins}.tda span{font-size:.85rem;opacity:.95}.tda i{display:inline-block;margin-top:6px;padding:5px 14px;border-radius:999px;background:#fff;color:#3B0F8C;font:700 .85rem Poppins}
 @media (max-width:560px){.cli{grid-template-columns:1fr}.cab .r{text-align:left}.hide-s{display:none}}
 @media print{body{background:#fff!important;padding:0}.top,.acc,.legal,.dlx-atras,#dlxAtras{display:none!important}.hoja{box-shadow:none;border-radius:0}.cab{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
@@ -194,6 +195,7 @@ function hoja(c,a,num){
    <div class="tot"><div><span>Total</span><b>${money(tot)}</b></div><div><span>Abonado</span><b class="ab">− ${money(pag)}</b></div><div class="s"><span>${sal<0?"Saldo a favor":"Saldo pendiente"}</span><span>${sal<=0&&sal>-1?"Al día ✅":money(Math.abs(sal))}</span></div></div>
    ${a.cuo&&+a.cuo.m>0&&sal>0?`<div class="nota">💳 Paga <b>${money(a.cuo.m)}</b> por ${({Quincenal:"quincena",Mensual:"mes",Semanal:"semana"})[a.cuo.per]||"quincena"}</div>`:""}
    ${a.nota?`<div class="nota">💬 ${esc(a.nota)}</div>`:""}
+   <a class="tda" href="catalogo.html"><img src="qr-tienda.svg" alt=""><div><b>Visite nuestra tienda en línea</b><span>tiendadalacell.github.io</span><br><i>🛍️ Tienda ➜</i></div></a>
    <div class="pie">¡Gracias por su compra! Puede abonar por SINPE o en efectivo.</div>
   </div>`;
 }
@@ -207,7 +209,7 @@ async function ini(){
   const accs=Array.isArray(c.cuentas)&&c.cuentas.length?c.cuentas:[{fn:c.fn,nota:c.nota,cuo:c.cuo,compras:c.compras,abonos:c.abonos}];
   let sel=accs.filter(a=>fn&&a.fn===fn);if(!sel.length)sel=accs;
   out.innerHTML=sel.map(a=>hoja(c,a,a.fn)).join('<div style="height:18px"></div>')+
-   `<div class="acc"><button class="btn" type="button" id="pdf">🖨️ Descargar / Imprimir</button><a class="btn g" href="https://wa.me/${WA}?text=${encodeURIComponent("Hola DALACELL STORE, tengo una consulta sobre mi factura "+(sel[0].fn||"")+" ("+(c.n||"")+")")}">💬 Consultar por WhatsApp</a></div>`;
+   `<div class="acc"><button class="btn" type="button" id="pdf">🖨️ Descargar / Imprimir</button><a class="btn" href="catalogo.html">🛍️ Tienda</a><a class="btn g" href="https://wa.me/${WA}?text=${encodeURIComponent("Hola DALACELL STORE, tengo una consulta sobre mi factura "+(sel[0].fn||"")+" ("+(c.n||"")+")")}">💬 Consultar por WhatsApp</a></div>`;
   $("pdf").onclick=()=>window.print();
   document.title="Factura "+(sel[0].fn||"")+" · DALACELL STORE";
 }

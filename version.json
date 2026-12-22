@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-22T14:40:00.000Z",
-  "notas": "👕 8 productos nuevos: camiseta y conjuntos texturizados de hombre.",
+  "v": "2026-12-22T14:55:00.000Z",
+  "notas": "🛍️ Facturas y recibos con botón Tienda: llevan al cliente a la tienda en línea.",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "205",
+    "admin-clientes.html": "206",
     "admin.html": "108",
     "app.html": "55",
     "aprobar.html": "23",
@@ -15,7 +15,7 @@
     "panel.html": "88",
     "pedido.html": "39",
     "equipo.html": "24",
-    "factura.html": "22",
+    "factura.html": "23",
     "chat-clientes.html": "6",
     "subadmin.html": "2",
     "proveedores-app.html": "5"
