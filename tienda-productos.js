@@ -20668,6 +20668,39 @@ window.CATALOGO = [
   "cat": "Electrónica",
   "items": [
    {
+    "id": "pjl61a2a07875f49a4cfe",
+    "n": "Audífonos inalámbricos infantiles Stitch AH-6011",
+    "d": "De diadema, con peluche. Azul y rosado.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cab3826121319d2c.jpg"
+   },
+   {
+    "id": "pjl61a2a07875f4a8c279",
+    "n": "Audífonos inalámbricos infantiles Kuromi AH-601Y1",
+    "d": "De diadema, con peluche. Bluetooth 5.3 y micrófono. Negro y morado.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d7247ec7403443f1.jpg"
+   },
+   {
+    "id": "pjl61a2a07875f4842c52",
+    "n": "Audífonos inalámbricos infantiles Spider-Man AH-601E1",
+    "d": "De diadema, con figura de Spider-Man. Negro con rojo y rojo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/031bc0e5dabf80d7.jpg"
+   },
+   {
     "id": "pmxxayhx9xp2",
     "n": "Pantalla Pantalla 65 Rca 4k Smart 2026",
     "d": "",
@@ -22369,6 +22402,50 @@ window.CATALOGO = [
  {
   "cat": "Maquillaje",
   "items": [
+   {
+    "id": "pjl61a2a07875f42d17b5",
+    "n": "Maletín de maquillaje Frozen lila grande con ruedas",
+    "d": "Maletín grande con manigueta y ruedas, y set de maquillaje para niñas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9d0caa9e12ee0509.jpg"
+   },
+   {
+    "id": "pjl61a2a07875f4fb46fd",
+    "n": "Maletín de maquillaje infantil Beauty rosado",
+    "d": "Trae sombras, rubores, labiales, brillos, esmaltes, brochas, lima y calcomanías para uñas. Cerrado mide 16 x 15 x 10 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9f28994664016df3.jpg"
+   },
+   {
+    "id": "pjl61a2a07875f4b30c48",
+    "n": "Maletín de maquillaje infantil Unicornio \"Stay Cool\"",
+    "d": "Maletín de aluminio con set de maquillaje para niñas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/874a3ff8b2c94c94.jpg"
+   },
+   {
+    "id": "pjl61a2a07875f45dea59",
+    "n": "Maletín de maquillaje infantil Elsa \"Darling Just Believe\"",
+    "d": "Maletín de aluminio con set de maquillaje para niñas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/19b7bce8fcba9ab9.jpg"
+   },
    {
     "id": "pmx6qoqau058",
     "n": "Maletín de maquillaje Unicornio",
@@ -24374,6 +24451,28 @@ window.CATALOGO = [
  {
   "cat": "Hogar",
   "items": [
+   {
+    "id": "pjl61a2a07875f4912014",
+    "n": "Toldo plegable tipo carpa azul",
+    "d": "Estructura reforzada, altura ajustable y tela impermeable. Se pliega y trae bolso.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c2ac74987f80a2ee.jpg"
+   },
+   {
+    "id": "pjl61a2a07875f411da3c",
+    "n": "Toldo plegable tipo carpa verde",
+    "d": "Estructura reforzada, altura ajustable y tela impermeable. Se pliega y trae bolso.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1412d8fca467bb5d.jpg"
+   },
    {
     "id": "pjzmxosrp4400",
     "n": "Lonchera eléctrica",
@@ -27276,6 +27375,28 @@ window.CATALOGO = [
   "cat": "Bebés y juguetes",
   "items": [
    {
+    "id": "pjl61a2a07875f4dff0c0",
+    "n": "Bloques para armar Mecha 2 en 1 robot y carro C5237",
+    "d": "441 piezas. Se arma como robot o como carro. Para 6 años en adelante.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/912f8fb4baf2cc34.jpg"
+   },
+   {
+    "id": "pjl61a2a07875f4208b81",
+    "n": "Scooter infantil Spider-Man rojo DMX de 3 ruedas",
+    "d": "Altura ajustable de 70 a 80 cm. Mide 56 cm de largo y 24 cm de ancho. Para niños de 3 a 8 años.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/67c57c6ec72d95ec.jpg"
+   },
+   {
     "id": "pjymxo5m8hf08",
     "n": "Set de arte de 145 piezas en maletín",
     "d": "Lápices de color, marcadores, acuarelas, crayones, pinceles y más, en maletín de aluminio. Varios diseños.",
@@ -28534,6 +28655,17 @@ window.CATALOGO = [
  {
   "cat": "Belleza",
   "items": [
+   {
+    "id": "pjl61a2a07875f4ea644d",
+    "n": "Masajeador de cuello y hombros con manos",
+    "d": "Manos que amasan, con correas para sujetarlo. Portátil, con cable USB.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e9282f08d0a506a7.jpg"
+   },
    {
     "id": "pjymxo5m8hf00",
     "n": "Depiladora IPL de luz pulsada",
@@ -40862,6 +40994,17 @@ window.CATALOGO = [
   "cat": "Bolsos",
   "items": [
    {
+    "id": "pjl61a2a07875f4196ce3",
+    "n": "Bolso cruzado celeste estilo Bimba y Lola",
+    "d": "Bolso de tela con zippers dorados y faja ancha ajustable con letras.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5111645be152e2da.jpg"
+   },
+   {
     "id": "pjymxo5m8hf06",
     "n": "Bolso tote de tela Snoopy y Hello Kitty",
     "d": "Bolso de tela con asas largas. Diseños de Snoopy, Peanuts y Hello Kitty.",
@@ -42419,6 +42562,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-23T01:08:55.052Z";
+window.PRODUCTOS_ACT = "2026-12-23T01:16:18.804Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
