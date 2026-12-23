@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-23T13:57:16.000Z",
-  "notas": "📊 Panel nuevo orden: cuadro «Hoy» arriba, lo que más usa de primero, el número rojo de Cobros cuenta solo los atrasados y Precios por grupo se abre directo.",
+  "v": "2026-12-23T13:59:56.000Z",
+  "notas": "📦 355 productos nuevos en la tienda. Al ligar fotos nuevas, los productos que ya vende otro proveedor quedan de los dos.",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "207",
+    "admin-clientes.html": "208",
     "admin.html": "112",
     "app.html": "55",
     "aprobar.html": "23",

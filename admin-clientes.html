@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"207"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"208"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -4441,11 +4441,11 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
   async function lotePendiente(){const D=__acDB();if(!D)return null;const ok=D.lotesOk||[];const m=D.prodProv||{};
     for(const l of LOTES){if(ok.includes(l.id))continue;const ids=l.ids.filter(id=>!(m[id]&&m[id].pv));if(!ids.length)continue;let sug="";if(l.h)for(const p of fPVs()){if(await huella(p.n.toUpperCase())===l.h){sug=p.n;break}}return{l,ids,sug}}return null}
   window.__ppLote=async function(){const box=g("ppLote");if(!box)return;const r=await lotePendiente();if(!r){box.hidden=true;return}
-    box.hidden=false;box.innerHTML=`<b>📦 Fotos nuevas (${r.ids.length}) sin proveedor.</b> ¿De qué proveedor son?<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><select id="ppLs" style="flex:1;min-width:180px">${opts(r.sug)}</select><button type="button" class="btn main" id="ppLb">✅ Ligar las ${r.ids.length}</button><button type="button" class="btn ghost" id="ppLn">Ahora no</button></div>`;
+    box.hidden=false;box.innerHTML=`<b>📦 Fotos nuevas (${r.ids.length}) sin proveedor.</b> ¿De qué proveedor son?${(r.l.tb||[]).length?`<br><small>También se le agregan ${r.l.tb.length} productos que ya vende otro proveedor (quedan de los dos).</small>`:""}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><select id="ppLs" style="flex:1;min-width:180px">${opts(r.sug)}</select><button type="button" class="btn main" id="ppLb">✅ Ligar las ${r.ids.length}</button><button type="button" class="btn ghost" id="ppLn">Ahora no</button></div>`;
     g("ppLs").onchange=e=>{if(e.target.value==="__nuevo"){const v=nuevoProv();e.target.innerHTML=opts(v)}};
     g("ppLn").onclick=()=>{box.hidden=true};
-    g("ppLb").onclick=async()=>{const v=g("ppLs").value;if(!v||v==="__nuevo"){alert("Escoja el proveedor.");return}const D=__acDB();r.ids.forEach(id=>{PP()[id]=Object.assign({},PP()[id],{pv:v})});D.lotesOk=(D.lotesOk||[]).concat([r.l.id]);
-      g("ppLb").disabled=true;g("ppLb").textContent="Guardando…";try{await saveDraft();await guardarNube(true)}catch(_){}badge();toast(`✅ ${r.ids.length} productos ligados a ${v}`);__ppHoja()}};
+    g("ppLb").onclick=async()=>{const v=g("ppLs").value;if(!v||v==="__nuevo"){alert("Escoja el proveedor.");return}const D=__acDB();r.ids.forEach(id=>{PP()[id]=Object.assign({},PP()[id],{pv:v})});let dos=0;(r.l.tb||[]).forEach(id=>{const t=PP()[id]||{},V=v.toUpperCase();if([t.pv,t.pv2].some(x=>String(x||"").toUpperCase()===V))return;if(!t.pv)PP()[id]=Object.assign({},t,{pv:v});else if(!t.pv2)PP()[id]=Object.assign({},t,{pv2:v});else return;dos++});D.lotesOk=(D.lotesOk||[]).concat([r.l.id]);
+      g("ppLb").disabled=true;g("ppLb").textContent="Guardando…";try{await saveDraft();await guardarNube(true)}catch(_){}badge();toast(`✅ ${r.ids.length} productos ligados a ${v}${dos?` y ${dos} agregados a los que ya tenían otro proveedor`:""}`);__ppHoja()}};
   /* Ligar solo: los lotes de fotos que ya dijeron de qué proveedor son se ligan solos al abrir */
   async function autoLigar(){const D=__acDB();if(!D||!LOTES.length)return;const ok=D.lotesOk||[],m=PP(),pvs=fPVs();let n=0;
     for(const l of LOTES){if(!l.h)continue;let pv="";for(const p of pvs){if(await huella(String(p.n).toUpperCase())===l.h){pv=p.n;break}}if(!pv)continue;
