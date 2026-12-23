@@ -188,3 +188,6 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - `catalogo.html` (`#tll`, `TG`, `tallasDe`): Hombre = "Tenis de hombre" + "Tenis"; Mujer = "Tenis de dama" + "Tenis"; Niños = "Tenis de niños". Sale en Todo y en las categorías de tenis.
 - La talla se toma de la descripción si trae números ("Tallas 36 al 40."); si dice "Tallas en la foto", de `tallas.js` (`"36-41,44":"primeros 8 del nombre de la foto …"`), leído de las fotos con OCR (`rapidocr-onnxruntime`) y revisado a ojo.
 - **Al subir tenis nuevos:** ponga los números en la descripción ("Tallas 40 al 44." o "Tallas 40, 41 y 43."). Si no, agregue la foto a `tallas.js`, o ese par no sale en el buscador.
+
+## 🧮 Calculadora flotante del Panel (dic 2026)
+- `calc-flotante.js` (solo `panel.html`): ícono `#cfB` sobre el chat, abre/oculta `#cfP` sin bloquear la página. Se mueve por el título. Recuerda en `localStorage["dalacell-calc-panel"]`. Los márgenes son los mismos de `calc-precio.js` y `MG_CAT` (cámbielos en los tres).

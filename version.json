@@ -1,6 +1,6 @@
 {
-  "v": "2026-12-22T23:55:00.000Z",
-  "notas": "👟 Catálogo: buscador de tenis por talla para hombre, mujer y niños.",
+  "v": "2026-12-23T00:20:00.000Z",
+  "notas": "🧮 Panel: calculadora de márgenes con ícono fijo, se abre y se oculta sin salir de la página.",
   "paginas": {
     "acceder.html": "52",
     "admin-clientes.html": "206",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "43",
     "index.html": "63",
-    "panel.html": "88",
+    "panel.html": "89",
     "pedido.html": "39",
     "equipo.html": "24",
     "factura.html": "23",
