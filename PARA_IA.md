@@ -198,6 +198,6 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - Redes: enlaces en `DLX_REDES` de `index.html`; la que queda vacía no sale.
 
 ## Panel: nuevo orden (23/12/2026)
-- Arriba va el cuadro **Hoy** (`hoyDatos`/`hoyPinta` en `panel.html`): mismas cuentas que `prInfo` y `__prHoyDatos` de `admin-clientes.html`; si cambia una, cambie la otra. Los montos salen tapados hasta tocar 👁.
+- El dueño **no quiere** el cuadro "Hoy" en el Panel (se quitó el 23/12/2026). `hoyDatos` solo alimenta el número rojo de atrasados; mismas cuentas que `prInfo` de `admin-clientes.html`.
 - Los cuadros que se abren (portada, destino de pedidos, apps, seguridad) se agregan solos a `#ajT` (Ajustes). "Cómo va el negocio" entra en `#dinT`.
 - `admin.html#precios` abre 🏷️ Precios por grupo. El número rojo de Cobros cuenta solo préstamos atrasados.

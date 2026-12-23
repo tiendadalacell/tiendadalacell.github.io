@@ -1,6 +1,6 @@
 {
-  "v": "2026-12-23T13:59:56.000Z",
-  "notas": "📦 355 productos nuevos en la tienda. Al ligar fotos nuevas, los productos que ya vende otro proveedor quedan de los dos.",
+  "v": "2026-12-23T14:07:00.000Z",
+  "notas": "📊 Panel: se quitó el cuadro «Hoy».",
   "paginas": {
     "acceder.html": "52",
     "admin-clientes.html": "208",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "43",
     "index.html": "64",
-    "panel.html": "92",
+    "panel.html": "93",
     "pedido.html": "39",
     "equipo.html": "24",
     "factura.html": "23",
