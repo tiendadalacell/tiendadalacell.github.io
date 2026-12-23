@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"109"};</script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"110"};</script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1169,7 +1169,7 @@ $("aF").onsubmit=e=>{e.preventDefault();$("vS").value=$("vLim").value?($("vP").v
   const v={id:vEdit||("w"+Date.now().toString(36)),web:1,f:$("vF").value,cl:$("vCl").value.trim(),tel:$("vTel").value.trim(),a:$("vA").value.trim(),pv:$("vPv").value.trim(),fac:$("vFac").value.trim(),rev:$("vRev").value.trim(),c:+$("vC").value||0,p:+$("vP").value||0,s:+$("vS").value||0,lim:$("vLim").value,gar:$("vGar").value,nota:$("vN").value.trim(),ft:""};
   v.ft=aSumar(v.f,v.lim);aCalc(v);
   if(vEdit){const i=AV.L.findIndex(x=>x.id===vEdit);if(i>=0){const was=AV.L[i];AV.L[i]=Object.assign({},was,v,{web:was.web,ed:!was.web?1:undefined})}}else AV.L.unshift(v);
-  try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){}toast(vEdit?"✏️ Venta actualizada":"➕ Venta agregada: "+v.a+" · ganancia "+money(v.g));vLimpiar();aVista="ventas";aOrd={k:"f",d:-1};aRender()};
+  const av=aMostrar(vEdit?AV.L.find(x=>x.id===vEdit)||v:v);try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){}toast((vEdit?"✏️ Venta actualizada":"➕ Venta agregada: "+v.a+" · ganancia "+money(v.g))+av);vLimpiar();aVista="ventas";aOrd={k:"f",d:-1};aRender()};
 function vEditar(id){const v=AV.L.find(x=>x.id===id);if(!v)return;$("aFormBox").open=true;vEdit=id;
   $("vF").value=v.f||aHoy();$("vCl").value=v.cl||"";$("vTel").value=v.tel||"";$("vA").value=v.a||"";$("vPv").value=v.pv||"";$("vFac").value=v.fac||"";$("vRev").value=v.rev||"";$("vC").value=v.c||"";$("vP").value=v.p||"";$("vS").value=v.s||"";
   $("vLim").value=[...$("vLim").options].some(o=>o.value===String(v.lim||"").toUpperCase().trim())?String(v.lim||"").toUpperCase().trim():"";$("vGar").value=v.gar||"";$("vN").value=v.nota||"";
@@ -1188,9 +1188,14 @@ function aArts(L){const g=new Map();L.forEach(v=>{const k=aNorm(v.a);let o=g.get
     o.veces++;o.gan+=v.g;if(!o.f||v.f>=o.f){o.f=v.f;if(v.c)o.c=v.c;if(v.p)o.p=v.p;if(v.pv)o.pv=v.pv}else{if(!o.c&&v.c)o.c=v.c;if(!o.p&&v.p)o.p=v.p;if(!o.pv&&v.pv)o.pv=v.pv}});return[...g.values()]}
 function aOrdenar(l,num){const{k,d}=aOrd;return l.sort((a,b)=>{const x=a[k],y=b[k];return(typeof x==="number"?x-y:String(x||"").localeCompare(String(y||""),"es"))*d})}
 const aTh=(k,t,n)=>`<th class="${n?"n ":""}ord" data-ord="${k}">${t}${aOrd.k===k?(aOrd.d>0?" ▲":" ▼"):""}</th>`;
-const AFK="dalacell-ventas-filtros";
-function aFilGuardar(){try{localStorage.setItem(AFK,JSON.stringify({q:$("aQ").value,d1:$("aD1").value,d2:$("aD2").value,mes:$("aMes").value,pv:$("aProv").value,vista:aVista}))}catch(_){}}
-(function(){try{const f=JSON.parse(localStorage.getItem(AFK)||"null");if(!f)return;$("aQ").value=f.q||"";$("aD1").value=f.d1||"";$("aD2").value=f.d2||"";if(f.vista)aVista=f.vista;window._aFilMes=f.mes;window._aFilPv=f.pv}catch(_){}})();
+const AFK="dalacell-ventas-filtros";let aHastaHoy=false;
+function aFilGuardar(){try{localStorage.setItem(AFK,JSON.stringify({q:$("aQ").value,d1:$("aD1").value,d2:$("aD2").value,mes:$("aMes").value,pv:$("aProv").value,vista:aVista,hoy:aHastaHoy?1:0}))}catch(_){}}
+// "Hasta" puesto en el día de hoy avanza solo cada día; una fecha vieja escogida a propósito se respeta
+// lo recién agregado siempre se ve: abre las fechas y quita los otros filtros que lo esconden
+function aMostrar(v){if(aFiltrar().includes(v))return"";const f=v.f||"";if($("aD2").value&&f>$("aD2").value){$("aD2").value=f;aHastaHoy=f===aHoy()}if($("aD1").value&&f<$("aD1").value)$("aD1").value=f;
+  if($("aMes").value&&f.slice(0,7)!==$("aMes").value)$("aMes").value="";if($("aProv").value&&v.pv!==$("aProv").value)$("aProv").value="";if($("aQ").value&&!aFiltrar().includes(v))$("aQ").value="";
+  return aFiltrar().includes(v)?"":" · está guardada, pero no se ve por “Ocultar préstamos y favores”"}
+(function(){try{const f=JSON.parse(localStorage.getItem(AFK)||"null");if(!f)return;$("aQ").value=f.q||"";$("aD1").value=f.d1||"";$("aD2").value=f.d2||"";aHastaHoy=!!f.hoy||(f.hoy===undefined&&!!f.d2&&f.d2<=aHoy()&&aDiasEntre(f.d2,aHoy())<=2);if(f.vista)aVista=f.vista;window._aFilMes=f.mes;window._aFilPv=f.pv}catch(_){}})();
 // ===== 🤝 Revendedores: sus clientes, comisión sobre la ganancia y pagos =====
 const RK="dalacell-revendedores";
 let RV=[];const rvLoad=()=>{try{RV=JSON.parse(localStorage.getItem(RK)||"[]")||[]}catch(_){RV=[]}return RV};rvLoad();
@@ -1287,6 +1292,7 @@ document.addEventListener("change",async e=>{if(e.target.id!=="aRecF")return;con
 function aRender(){
   if(!$("vF").value)$("vF").value=aHoy();
   if(!AV){$("aBody").hidden=false;$("aXls").hidden=true;$("aK").innerHTML="";$("aTbl").innerHTML='<tbody><tr><td class="inote">Cargue su Excel o agregue la primera venta con el formulario de arriba.</td></tr></tbody>';return}
+  if(aHastaHoy&&$("aD2").value&&$("aD2").value<aHoy())$("aD2").value=aHoy();
   AV.L.forEach((v,k)=>{if(!v.id)v.id="x"+k;aCalc(v)});pvAuto();pvTraer();vListas();
   $("aBody").hidden=false;$("aXls").hidden=false;
   $("aInfo").innerHTML=`📄 <b>${esc(AV.archivo)}</b> · hoja “${esc(AV.hoja)}” · ${AV.L.length} ventas · leído ${new Date(AV.fecha).toLocaleString("es-CR")}. <span id="aNube"></span>`;aNubeTxt();
@@ -1345,7 +1351,7 @@ $("art").addEventListener("change",e=>{const t=e.target;
       if(false&&k==="cl"&&!xNuevo.tel){const u=AV.L.find(x=>aNorm(x.cl)===aNorm(val)&&x.tel);if(u){xNuevo.tel=u.tel;const i=t.closest("tr").querySelector('[data-k="tel"]');if(i)i.value=u.tel}}
       if(k==="a"){const u=[...AV.L].reverse().find(x=>aNorm(x.a)===aNorm(val));if(u){const tr=t.closest("tr");[["c",u.c],["p",u.p],["pv",u.pv]].forEach(([kk,vv])=>{if(!xNuevo[kk]&&vv){xNuevo[kk]=vv;const i=tr.querySelector(`[data-k="${kk}"]`);if(i)i.value=vv}})}}
       if(xNuevo.cl&&xNuevo.a){const v=Object.assign({id:"w"+Date.now().toString(36),web:1,f:aHoy(),cl:"",tel:"",a:"",pv:"",fac:"",rev:"",c:0,p:0,s:0,lim:"",gar:"",ft:""},xNuevo);if(!v.rev){const o=AV.L.find(x=>x.rev&&aNorm(x.cl)===aNorm(v.cl));if(o)v.rev=o.rev}v.ft=aSumar(v.f,v.lim);aCalc(v);AV.L.unshift(v);xNuevo={};xGuardar();
-        const sig=k;aRender();toast("➕ Venta agregada: "+v.a);const f=$("aTbl").querySelector(`tr[data-row="${v.id}"] [data-k="${sig==="a"?"c":"a"}"]`);if(f)f.focus()}
+        const sig=k,av=aMostrar(v);aRender();toast("➕ Venta agregada: "+v.a+av);const f=$("aTbl").querySelector(`tr[data-row="${v.id}"] [data-k="${sig==="a"?"c":"a"}"]`);if(f)f.focus()}
       return}
     const v=AV.L.find(x=>x.id===t.dataset.x);if(!v)return;
     if(k==="gman"){const tx=t.value.trim();if(tx==="")delete v.gman;else v.gman=Math.round(+tx||0);if(!v.web)v.ed=1;aCalc(v);xGuardar();aRender();return}
@@ -1360,7 +1366,7 @@ $("art").addEventListener("change",e=>{const t=e.target;
   if(t.id==="aAll"){$("aTbl").querySelectorAll("[data-asel]").forEach(x=>{x.checked=t.checked;t.checked?aSel.add(x.dataset.asel):aSel.delete(x.dataset.asel)});aBulkUpd();return}
   if(t.dataset.vsel!==undefined){t.checked?vSel.add(t.dataset.vsel):vSel.delete(t.dataset.vsel);t.closest("tr").classList.toggle("marc",t.checked);aBulkUpd();return}
   if(t.id==="vAll"){$("aTbl").querySelectorAll("[data-vsel]").forEach(x=>{x.checked=t.checked;t.checked?vSel.add(x.dataset.vsel):vSel.delete(x.dataset.vsel);x.closest("tr").classList.toggle("marc",t.checked)});aBulkUpd();return}
-  if(["aMes","aProv","aOcul","aNoCat","aD1","aD2"].includes(t.id))aRender()});
+  if(["aMes","aProv","aOcul","aNoCat","aD1","aD2"].includes(t.id)){if(t.id==="aD2")aHastaHoy=t.value===aHoy();aRender()}});
 $("aTbl").addEventListener("keydown",e=>{const t=e.target;if(e.key!=="Enter"||!t.matches(".xc"))return;e.preventDefault();t.blur();t.dispatchEvent(new Event("change",{bubbles:true}));
   const td=t.closest("td"),tr=td.parentNode,ci=[...tr.children].indexOf(td);let n=tr.nextElementSibling;while(n&&!n.children[ci]?.querySelector(".xc"))n=n.nextElementSibling;const f=n&&n.children[ci].querySelector(".xc");if(f){f.focus();f.select&&f.select()}});
 $("aQ").addEventListener("input",()=>{clearTimeout($("aQ")._t);$("aQ")._t=setTimeout(aRender,150)});

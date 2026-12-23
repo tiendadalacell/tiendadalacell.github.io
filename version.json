@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-23T01:10:00.000Z",
-  "notas": "🧮 La calculadora nueva (Por precio y Por pagos) ya sale en Clientes, Productos y Panel.",
+  "v": "2026-12-23T01:35:00.000Z",
+  "notas": "🧾 Artículos y ventas: lo que agrega sale de una vez en la lista, aunque tenga un filtro puesto.",
   "paginas": {
     "acceder.html": "52",
     "admin-clientes.html": "207",
-    "admin.html": "109",
+    "admin.html": "110",
     "app.html": "55",
     "aprobar.html": "23",
     "catalogo.html": "70",
