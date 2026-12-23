@@ -1,4 +1,4 @@
-// Archivo generado por admin.html — 11/12/2026, 1:18:31 p. m.
+// Archivo generado por admin.html — 22/12/2026, 7:08:55 p. m.
 window.TIENDA = {
  "nombre": "DALACELL STORE",
  "whatsapp": "50670477013",
@@ -11,6 +11,16 @@ window.CATALOGO = [
  {
   "cat": "Tenis",
   "items": [
+   {
+    "id": "pmxxayhx9099",
+    "n": "Tenis/Javier",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
    {
     "id": "pmxjce8ymv40",
     "n": "Tenis Retro",
@@ -20658,6 +20668,36 @@ window.CATALOGO = [
   "cat": "Electrónica",
   "items": [
    {
+    "id": "pmxxayhx9xp2",
+    "n": "Pantalla Pantalla 65 Rca 4k Smart 2026",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxxayhx9lpx",
+    "n": "Firestv",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxxayhx9g48",
+    "n": "Celular Redmin 17",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
     "id": "pjymxo5m8hf07",
     "n": "Tablet infantil Nodizz Npad702 de 7\"",
     "d": "Android 15, pantalla de 7\", cámaras de 2 MP, Wi-Fi, Bluetooth y batería de 3200 mAh. Con funda de silicón con agarradera y soporte. Colores azul, rosado y morado.",
@@ -22489,6 +22529,36 @@ window.CATALOGO = [
  {
   "cat": "Ropa",
   "items": [
+   {
+    "id": "pmxzdcd66b7p",
+    "n": "Conjuntos 5",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxxayhx97of",
+    "n": "Short",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxxayhx9wcb",
+    "n": "Pantalon",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
    {
     "id": "pmxjce8ymgwa",
     "n": "Conjunto Negro Buso",
@@ -25983,6 +26053,66 @@ window.CATALOGO = [
   "cat": "Otros",
   "items": [
    {
+    "id": "pmxzdcd66yfc",
+    "n": "Shores 2",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxxc0tlqh0s",
+    "n": "Nintendo",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxxayhxaswe",
+    "n": "Redmin Note 15 Pro 8/256 Walmart",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxxayhx9wc6",
+    "n": "Bulto",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxxayhx9454",
+    "n": "Lonchera Electrica",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
+    "id": "pmxxayhx91cv",
+    "n": "Cadena",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
+   {
     "id": "pmxjce8ymaqj",
     "n": "Monitor Msi 274qpf",
     "d": "",
@@ -28080,6 +28210,16 @@ window.CATALOGO = [
  {
   "cat": "Muebles",
   "items": [
+   {
+    "id": "pmxxayhx9ktp",
+    "n": "Mueble July",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip"
+   },
    {
     "id": "pmx6ydjsw63t",
     "n": "Ropero",
@@ -42279,6 +42419,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-22T14:19:47.533Z";
+window.PRODUCTOS_ACT = "2026-12-23T01:08:55.052Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
