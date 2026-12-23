@@ -1769,6 +1769,162 @@ window.CATALOGO = [
     "ic": "chip",
     "img": "fotos/11016c426a3e6b4c.jpg",
     "f": "2026-12-23"
+   },
+   {
+    "id": "pn82d04c23811a0",
+    "n": "Tenis Puma 46",
+    "d": "Tallas 36 al 43.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0f562837fd83e3b3.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8340121c56c7e",
+    "n": "Tenis New Balance 108",
+    "d": "Tallas 36 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c41c47353cf77109.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8da562ae490fc",
+    "n": "Tenis Converse 7",
+    "d": "Tallas 36 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/30f62eb4ba2b0c62.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn896db9a3e82f5",
+    "n": "Tenis Nike 363",
+    "d": "Tallas 36 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/21a74b80a69042ac.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8d723d26718b4",
+    "n": "Tenis Vans 13",
+    "d": "Tallas 36 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/34da743cb62bcd7c.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn89a261fbad2b5",
+    "n": "Tenis Nike 372",
+    "d": "Tallas 36 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b9c19d39dbc723a7.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn85fb5a75466f6",
+    "n": "Tenis New Balance 115",
+    "d": "Tallas 36 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/459b48c5c92e3dde.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn86c1d557b4f31",
+    "n": "Tenis New Balance 117",
+    "d": "Tallas 36 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4ad8c8ccdb4c35c3.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn85c2e623f7608",
+    "n": "Tenis Hoka 3",
+    "d": "Tallas 36 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/66d21ed44357ea02.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn80cd2765d18bf",
+    "n": "Tenis Hoka 4",
+    "d": "Tallas 36 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9b9607d85ef40276.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn80f668d2b6c06",
+    "n": "Tenis On 2",
+    "d": "Tallas 36, 37, 40 y 43.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4407599289aa0e6a.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8b968ac2706df",
+    "n": "Tenis On 4",
+    "d": "Tallas 36 al 38 y 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/631e890c74045b16.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn808fe57a18861",
+    "n": "Tenis On 5",
+    "d": "Tallas 36, 37 y 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/58711fd610cf6f92.jpg",
+    "f": "2026-12-23"
    }
   ]
  },
@@ -7442,6 +7598,534 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/c6fc9d304ca09cb8.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn82dbb6cb779b7",
+    "n": "Tenis retro 32",
+    "d": "Tallas 36 y 37.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c4f44597ba896998.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn833dc8b882d51",
+    "n": "Tenis retro 33",
+    "d": "Tallas 36 al 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/da73cd416bd44d75.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8f4d200299676",
+    "n": "Tenis Puma 49",
+    "d": "Tallas 36 al 39.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9f10dce62b38c05b.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn825c52a6c2566",
+    "n": "Tenis Puma 51",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fe669ff5e3674ab4.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn89b586fbe5d01",
+    "n": "Tenis Adidas 26",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/47e0c25404e66107.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8a4aeb1d8e69e",
+    "n": "Tenis Adidas 27",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4f366f6a21293200.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8972515598790",
+    "n": "Tenis Adidas 28",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7e8f162687a67fd7.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8601167382ba0",
+    "n": "Tenis Adidas 29",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f85468e432cfd723.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn85b9d4c3a0141",
+    "n": "Tenis Adidas 30",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/88410423ea559ae0.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn85c47bbca570b",
+    "n": "Tenis Adidas 31",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d5e0c5a588af8472.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn85e9f3e9dc7e2",
+    "n": "Tenis Adidas 32",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/08de6d128df1f0e1.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn883c657e8deb5",
+    "n": "Tenis Adidas 33",
+    "d": "Tallas 36 al 39.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/838a09bc0e327706.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8f9268f79ff51",
+    "n": "Tenis Adidas 34",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e7d1f9b1d5a4fe93.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn84b8df1bfd38f",
+    "n": "Tenis Adidas 35",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c6bafd4993b627a5.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8650877086932",
+    "n": "Tenis Nike 358",
+    "d": "Tallas 36 al 39.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2d2beeb38e81005b.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8111111fa6719",
+    "n": "Tenis Nike 359",
+    "d": "Tallas 36 al 39.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/bdf5e1e67578a1a8.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8dfd9605ebe32",
+    "n": "Tenis Adidas 38",
+    "d": "Tallas 36 al 39.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/dc737144bdab43f6.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn803de4c8afdf9",
+    "n": "Tenis Adidas 40",
+    "d": "Tallas 36 al 39.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e0005bc67828c7b4.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8cc769d3a92cd",
+    "n": "Tenis Adidas 41",
+    "d": "Tallas 36 al 39.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c4feeb2628254a44.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn855f254623df0",
+    "n": "Tenis Adidas 42",
+    "d": "Tallas 36 al 41.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/03f27bd74362d3ff.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8b18fb42e655f",
+    "n": "Tenis Nike 370",
+    "d": "Tallas 36 al 39.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/190e1a0fd1566372.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8199059624c0b",
+    "n": "Tenis New Balance 116",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/11b838929df9abf0.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8c3d71bc3bdbc",
+    "n": "Tenis New Balance 118",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2665df065566f4b8.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn80df74e6b2101",
+    "n": "Tenis New Balance 119",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2bcf3b7f08e8b02d.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8ba2a201da349",
+    "n": "Tenis New Balance 120",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fbecab84a2ce2005.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn80f1b9c4b4db9",
+    "n": "Tenis Nike 373",
+    "d": "Tallas 36 al 39.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/91d00b6b62b74fb5.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn85985748ae0d6",
+    "n": "Tenis Hoka 1",
+    "d": "Tallas 36 al 39.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c8101c2ee43aef73.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8ed55950204ca",
+    "n": "Tenis Hoka 2",
+    "d": "Tallas 36 al 39.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/095c30ae2fd65b88.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8b964769e55f8",
+    "n": "Tenis On 1",
+    "d": "Tallas 36 al 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/dcfd8f8a7069c4bd.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn89db98c646220",
+    "n": "Tenis On 3",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/29a3124589717d25.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn86d546db3391a",
+    "n": "Tenis On 9",
+    "d": "Tallas 36, 37 y 39.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5dc097f1f77ef10a.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8667f3350c851",
+    "n": "Tenis On 10",
+    "d": "Tallas 36 al 39.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8b9ea13cbc62f327.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn88eba30bfe11a",
+    "n": "Tenis On 12",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7da49cb482998eab.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn89452bb659321",
+    "n": "Tenis On 13",
+    "d": "Tallas 36 al 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5013b7f08243b430.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8f89e1cac2d0b",
+    "n": "Tenis On 16",
+    "d": "Tallas 36, 37 y 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c23418b1375da2e5.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn841efa619727e",
+    "n": "Tenis On 25",
+    "d": "Talla 36.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a4d1289fa803f43a.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn899ee2af481ca",
+    "n": "Tenis On 26",
+    "d": "Tallas 36 al 38 y 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/553ba6a57ba69bfb.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn898a4f0ba68b6",
+    "n": "Tenis On 27",
+    "d": "Talla 39.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a1dbff8276c90632.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8b94066964e71",
+    "n": "Tenis On 29",
+    "d": "Tallas 36 y 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/db4b310b87cef7a3.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8d970701c13f2",
+    "n": "Tenis On 30",
+    "d": "Tallas 36 y 37.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a79916dab00998f5.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn881bff37c48d3",
+    "n": "Tenis On 33",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f914c679457d9a13.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn89bb4a8b9b014",
+    "n": "Tenis On 34",
+    "d": "Tallas 36 y 37.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4b6bfd303e94dd7b.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8e0c46671803a",
+    "n": "Tenis On 35",
+    "d": "Tallas 36 al 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/483e8ee51f49482e.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8a0c2abe42c5d",
+    "n": "Tenis On 36",
+    "d": "Tallas 38 y 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fd92a45514a67ca4.jpg",
     "f": "2026-12-23"
    }
   ]
@@ -18499,6 +19183,642 @@ window.CATALOGO = [
     "ic": "chip",
     "img": "fotos/2b54f46fbbce2849.jpg",
     "f": "2026-12-23"
+   },
+   {
+    "id": "pn8d0756c18d876",
+    "n": "Tenis Le Coq Sportif 5",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/24e35bd8f3c2f7b3.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8f8014c776b44",
+    "n": "Tenis retro 34",
+    "d": "Tallas 40, 41 y 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/824a16de5a72e14d.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8073f630efe6e",
+    "n": "Tenis Puma 47",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ae1efb492c0f3b14.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8c4ddb9eae21b",
+    "n": "Tenis Puma 48",
+    "d": "Tallas 39 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/111f77bd4a42fcc4.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8bf1277923eb5",
+    "n": "Tenis Puma 50",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fa97be7c5fc03eeb.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8fa8b29e28a53",
+    "n": "Tenis Adidas 36",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0e508f2ad967e8e2.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8408b6d396206",
+    "n": "Tenis Adidas 37",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3a859ac725892beb.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn83b80ff921f6c",
+    "n": "Tenis Adidas 39",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f12998472bde4ca6.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8c6219be61072",
+    "n": "Tenis Reebok 15",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1a56e4619b3eb8fb.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn821fd60789dd8",
+    "n": "Tenis Reebok 16",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3a7a7cab3cfca356.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn81ae82ffc75c3",
+    "n": "Tenis Reebok 17",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/dcd2cc7b74819471.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn82ee720195e6b",
+    "n": "Tenis Reebok 18",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9d0b55c4d42c2fd5.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn810b8a017b36f",
+    "n": "Tenis Nike 360",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4cad58673e049d92.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn895acbd37c26c",
+    "n": "Tenis Nike 361",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d7265f8703023553.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8083013c6cccf",
+    "n": "Tenis Nike 362",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/658116d497128697.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn84dfefeacebff",
+    "n": "Tenis Nike 364",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f3c96a12c875903e.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8cfb9b6a63007",
+    "n": "Tenis Nike 365",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/48a79cbc320bffdf.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn877842573f9b6",
+    "n": "Tenis Nike 366",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2c06a997286d3d6c.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn845a8f606c586",
+    "n": "Tenis New Balance 109",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/70537b49f781b8bd.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn87c22aa48f2b0",
+    "n": "Tenis Nike 367",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/890edbbf287a8498.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn80023bb9309da",
+    "n": "Tenis Nike 368",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9391af630e095a9b.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8a80d941e32e3",
+    "n": "Tenis New Balance 110",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c88342406427cbbb.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8e58a97c74797",
+    "n": "Tenis New Balance 111",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9f5581dfab85bd81.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn826a6c23027eb",
+    "n": "Tenis Nike 369",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ebd18115dc6bcef3.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn88151266dc99e",
+    "n": "Tenis Adidas 43",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5e71e4b6b40ba7bd.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8496e8fd4e3b0",
+    "n": "Tenis New Balance 112",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/086df7d89a70899e.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn809c30f2f7852",
+    "n": "Tenis Nike 371",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/614c3e6f766f8a82.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8437d2e798bb3",
+    "n": "Tenis DC 26",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d6ed1102e30ca343.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn85d4dab686b13",
+    "n": "Tenis DC 27",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f546caebf7e9cb31.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8ddebc6350c92",
+    "n": "Tenis New Balance 113",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/489e7d9d88d643a0.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8ba7017a08375",
+    "n": "Tenis New Balance 114",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c509324a8a9d3d2a.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8a8da67177833",
+    "n": "Tenis New Balance 121",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d8c57aa27fda1c2b.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8e60aced60429",
+    "n": "Tenis New Balance 122",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/680e77d7fa19e73a.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8a4c57e9b0ea5",
+    "n": "Tenis New Balance 123",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/15fb911bed27b463.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn82614a7ed4e56",
+    "n": "Tenis On 6",
+    "d": "Tallas 40 al 43 y 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/20435588e54ccdff.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn84b0d594c67d9",
+    "n": "Tenis On 7",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6671edbe55f866c1.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8de8e9e20cec0",
+    "n": "Tenis On 8",
+    "d": "Tallas 40 al 42.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/da408c3c838a8ca9.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8416f3a68aa0f",
+    "n": "Tenis On 11",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/24372c1d9149652a.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8b968ece469be",
+    "n": "Tenis On 14",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/34b069e8149cd5cf.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn85b099f7f52c3",
+    "n": "Tenis On 15",
+    "d": "Talla 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/535f31fee038e366.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn879ecfcb7ed8a",
+    "n": "Tenis On 17",
+    "d": "Tallas 40 al 42.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4616f217dc979db0.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn838f0b02b143a",
+    "n": "Tenis On 18",
+    "d": "Tallas 40, 41, 43 y 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ec4e4b9f88aa87c9.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8cd189aec9654",
+    "n": "Tenis On 19",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/796a9753506fb80f.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn85ec4a63e32fc",
+    "n": "Tenis On 20",
+    "d": "Tallas 40 al 42.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ca9c392d695fa180.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8a43802a2a8d7",
+    "n": "Tenis On 21",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/345073a3a37a596a.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8e07a46f5d0dc",
+    "n": "Tenis On 22",
+    "d": "Tallas 40 al 43.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/de13f75685334d53.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn882f9f5444e74",
+    "n": "Tenis On 23",
+    "d": "Tallas 40 y 41.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8bec6354b775005d.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn800711b4db475",
+    "n": "Tenis On 24",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8b008a835e2b097e.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn81ac774f068ea",
+    "n": "Tenis On 28",
+    "d": "Talla 43.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d73ed073c38f0c95.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn811440ed18e75",
+    "n": "Tenis On 31",
+    "d": "Tallas 40 al 43.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ec14813ebc45b4f2.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn839b9b5054ad0",
+    "n": "Tenis On 32",
+    "d": "Tallas 40, 41 y 43.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/dd4db4cc49933e64.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8a76c7d868156",
+    "n": "Tenis On 37",
+    "d": "Tallas 41 al 43.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/10c741cd751c242f.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn86ea7cf008744",
+    "n": "Tenis On 38",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/23f23616e95108c3.jpg",
+    "f": "2026-12-23"
    }
   ]
  },
@@ -25719,6 +27039,18 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/b49d09091d78e7ac.jpg"
+   },
+   {
+    "id": "pn8b5febfd97fb0",
+    "n": "Jeans dama 1",
+    "d": "Tallas 1/26, 3/28, 5/30, 7/32 y 9/34.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/76e5256661d9a20b.jpg",
+    "f": "2026-12-23"
    }
   ]
  },
@@ -27291,6 +28623,126 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/9fd7c27e6a06b027.jpg"
+   },
+   {
+    "id": "pn8b2b81b6e587d",
+    "n": "Jeans hombre 1",
+    "d": "Tallas 28 al 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/39dc662af097a634.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn87fd1df192e4b",
+    "n": "Jeans hombre 2",
+    "d": "Talla 30.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/65ac6b19ae72df27.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn89a5404bb974c",
+    "n": "Sueta y jacket 75",
+    "d": "Tallas M a 3XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3d768c7b9d777419.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn87b6c4c1dda8e",
+    "n": "Sueta y jacket 76",
+    "d": "Talla 3XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/dd1d96cc9bb62074.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn866be76ccc906",
+    "n": "Sueta y jacket 77",
+    "d": "Tallas L a 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/56aa80124646ea57.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8188ff7744d01",
+    "n": "Sueta y jacket 78",
+    "d": "Tallas M a 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/229e6fa0105f4655.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8685b54b69ef2",
+    "n": "Sueta y jacket 79",
+    "d": "Tallas L a 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a41f5f346ec144eb.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8dee91998aa64",
+    "n": "Sueta y jacket 80",
+    "d": "Tallas M a 3XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c05a8e27e43757ec.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn85bf079a1cdb8",
+    "n": "Sueta y jacket 81",
+    "d": "Tallas XL a 4XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/bc5b7adad7cd0874.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8ae012165e210",
+    "n": "Sueta y jacket 82",
+    "d": "Tallas M a 3XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/274608835daa5eef.jpg",
+    "f": "2026-12-23"
    }
   ]
  },
@@ -33432,6 +34884,18 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/5f74a5229a2c8fc2.jpg"
+   },
+   {
+    "id": "pn8304bffd535aa",
+    "n": "Perfume y splash 12",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8b176f4d23363407.jpg",
+    "f": "2026-12-23"
    }
   ]
  },
@@ -37483,6 +38947,18 @@ window.CATALOGO = [
     "ic": "chip",
     "img": "fotos/c5d68544ab258ebf.jpg",
     "f": "2026-12-23"
+   },
+   {
+    "id": "pn824732e40d05d",
+    "n": "Crocs y sandalias 104",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/34fd7553d969894a.jpg",
+    "f": "2026-12-23"
    }
   ]
  },
@@ -39328,6 +40804,30 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/0207842d44cf337e.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn89ddc4858a36b",
+    "n": "Tacos de fútbol 144",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/228fad7c8338aa28.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8dda58f2170da",
+    "n": "Tacos de fútbol 145",
+    "d": "Tallas 36 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0f6adbfbbba70c3b.jpg",
     "f": "2026-12-23"
    }
   ]
@@ -41863,6 +43363,126 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/d7180cbbb6692ce7.jpg"
+   },
+   {
+    "id": "pn8019b896d4c78",
+    "n": "Camiseta y polo 158",
+    "d": "Tallas XL a 3XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f7436e869ce26ee8.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8efe32e44c746",
+    "n": "Camiseta y polo 159",
+    "d": "Talla XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7e984001c9119a40.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8ddd417f283e4",
+    "n": "Camiseta y polo 160",
+    "d": "Tallas XL a 3XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0338e48f7137d203.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn88569c9f2df19",
+    "n": "Camiseta y polo 161",
+    "d": "Talla L.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1c4fa141e15e45af.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn849cb5baee63d",
+    "n": "Camiseta y polo 162",
+    "d": "Tallas XL a 3XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4c47bafa684b0785.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn82e43374b935a",
+    "n": "Camiseta y polo 163",
+    "d": "Tallas XL a 3XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e43519c004eda3ee.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8adaa62b7cdc8",
+    "n": "Camiseta y polo 164",
+    "d": "Tallas S, M y L.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d8ddd076645b8ae1.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8dae649a98b14",
+    "n": "Camiseta y polo 165",
+    "d": "Talla S.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ae4e7bf345815a68.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn843f97ccd9091",
+    "n": "Camiseta y polo 166",
+    "d": "Tallas S a 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7c9291e44a3092d3.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8b23969d59c32",
+    "n": "Camiseta y polo 167",
+    "d": "Tallas S a 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8db8e50d31b33e4d.jpg",
+    "f": "2026-12-23"
    }
   ]
  },
@@ -43628,6 +45248,18 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/3f52b10c60b44dc0.jpg"
+   },
+   {
+    "id": "pn8bbe9af89f07b",
+    "n": "Ropa deportiva mujer 29",
+    "d": "Tallas S a XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/58fe74b91c54a64d.jpg",
+    "f": "2026-12-23"
    }
   ]
  },
@@ -44514,6 +46146,18 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/40f30f09e4198af3.jpg"
+   },
+   {
+    "id": "pn8a877a413e841",
+    "n": "Short 40",
+    "d": "Talla 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/273402700b5f752f.jpg",
+    "f": "2026-12-23"
    }
   ]
  },
@@ -45409,6 +47053,18 @@ window.CATALOGO = [
     "ic": "chip",
     "img": "fotos/c2d8b35af64f48d6.jpg",
     "f": "2026-12-23"
+   },
+   {
+    "id": "pn8adddbce685fd",
+    "n": "Botas Timberland 8",
+    "d": "Tallas 40, 41 y 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8b9213307edc01fa.jpg",
+    "f": "2026-12-23"
    }
   ]
  },
@@ -46244,6 +47900,126 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/9af234222d295a96.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8aec29a16ced6",
+    "n": "Bolso 74",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b979d6dbcd5c8813.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn80dd284cc270d",
+    "n": "Bolso 75",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5a8f5866f44f19f3.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn80e00318f4fd6",
+    "n": "Bolso 76",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/62640bf08adf09cc.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8c99d6ad1ca91",
+    "n": "Bolso 77",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6f98ee5388713cb8.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8d90f634b4b29",
+    "n": "Bolso 78",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/87edc9ab9df76dce.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn80842ff6633a6",
+    "n": "Bolso 79",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/dc4d8a2865485ace.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn84667c4d7e725",
+    "n": "Bolso 80",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3426f16c4c22b3af.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8017bd0e76fef",
+    "n": "Bolso 81",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c2d23513a4bea06a.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn86aefe91134c4",
+    "n": "Bolso 82",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6bae4bbbc87de5b6.jpg",
+    "f": "2026-12-23"
+   },
+   {
+    "id": "pn8cc7fa6d1937e",
+    "n": "Bolso 83",
+    "d": "",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8434981bc91478dd.jpg",
     "f": "2026-12-23"
    }
   ]
@@ -47405,6 +49181,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-23T13:59:42.000Z";
+window.PRODUCTOS_ACT = "2026-12-23T14:48:19.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
