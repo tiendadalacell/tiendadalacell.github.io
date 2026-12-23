@@ -191,3 +191,8 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 
 ## 🧮 Calculadora flotante del Panel (dic 2026)
 - `calc-flotante.js` (`panel.html`, `admin-clientes.html`, `admin.html`; el botón 🏷️ Calculadora `#calc` abre esta; la de antes, `calc-precio.js` y `MG_CAT`, se quitó): ícono `#mgfB` sobre el chat, abre/oculta `#mgfP` sin bloquear la página. Se mueve por el título. "Por pagos": monto de cada pago + tiempo (meses/años) → total = pago × pagos; margen = (total − costo) ÷ total. Recuerda en `localStorage["dalacell-calc-panel"]`. Los márgenes están en `CAT`.
+
+## Etiqueta "Nuevo", ofertas y redes (23/12/2026)
+- Cada producto nuevo lleva `f:"AAAA-MM-DD"` (fecha en que se subió, hora de Costa Rica). "Nuevo" sale solo si tiene `t:["nuevo"]` **y** `f` de los últimos 7 días. **Si sube productos por fuera de `admin.html`, póngales `f`.**
+- "Ofertas" (menú) y los filtros "Solo ofertas" y "Envío gratis" salen solos cuando hay productos así.
+- Redes: enlaces en `DLX_REDES` de `index.html`; la que queda vacía no sale.

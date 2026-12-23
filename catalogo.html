@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><script src="prueba.js?v=1"></script><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"catalogo.html",V:"70"};</script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"catalogo.html",V:"71"};</script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo DALACELL STORE</title>
@@ -346,6 +346,10 @@ if(/[?&]borrador=1/.test(location.search)){document.write('<script src="tienda-b
 // Los productos y datos de la tienda están en productos.js (edítalos con admin.html)
 const TIENDA = window.TIENDA, CATALOGO = window.CATALOGO;
 const ALL=CATALOGO.flatMap(c=>c.items.map(i=>({...i,cat:c.cat})));
+const DIAS_NUEVO=7,esNuevo=i=>!!i.f&&(i.t||[]).includes("nuevo")&&Date.now()-Date.parse(i.f+"T06:00:00Z")<DIAS_NUEVO*864e5;
+/* Los filtros salen solo si hay productos para mostrar */
+if(!ALL.some(i=>i.t.includes("oferta")))document.getElementById("fSale").style.display="none";
+if(!ALL.some(i=>i.t.includes("gratis")))document.getElementById("fShip").style.display="none";
 const byId=Object.fromEntries(ALL.map(i=>[i.id,i]));
 setTimeout(()=>{if(window.DLX_VOLVER)DLX_VOLVER.llaves(cart);Object.keys(cart).forEach(id=>{if(!byId[id]||!(+byId[id].p>0)||!(cart[id]>0))delete cart[id]});save();try{render()}catch(_){}bar()},0);
 const money=v=>TIENDA.moneda+v.toLocaleString("en-US",{maximumFractionDigits:0});
@@ -394,7 +398,7 @@ function ctl(id){const q=cart[id]||0;
   return q?`<div class="qty"><button data-dec="${id}" aria-label="Quitar uno">−</button><span>${q}</span><button data-inc="${id}" aria-label="Agregar uno">+</button></div>`
           :`<button class="add" data-inc="${id}">Agregar al carrito</button>`}
 function card(i){
-  const flag=i.t.includes("oferta")&&i.a?`<span class="flag">-${Math.round((1-i.p/i.a)*100)}%</span>`:i.t.includes("nuevo")?`<span class="flag new">Nuevo</span>`:"";
+  const flag=i.t.includes("oferta")&&i.a?`<span class="flag">-${Math.round((1-i.p/i.a)*100)}%</span>`:esNuevo(i)?`<span class="flag new">Nuevo</span>`:"";
   return `<article class="prod" data-pid="${i.id}"><div class="pic">${i.vid?`<button type="button" class="vidb" data-vid="${i.vid}" aria-label="Ver video">▶ Video</button>`:""}${flag}${i.img?`<img src="${i.img}" alt="${i.n}" loading="lazy">`:svg(i.ic)}</div>
     <div class="name">${i.n}</div>${tT?`<span class="tsi">✅ Talla ${tT}</span>`:""}<p class="desc">${window.DLX_TALLAS&&/Tallas en la foto/.test(i.d)&&tallasTxt(i)?i.d.replace("Tallas en la foto","Tallas: "+tallasTxt(i)):i.d}</p>
     ${i.t.includes("gratis")?`<span class="ship">Envío gratis</span>`:""}
@@ -424,7 +428,7 @@ function render(){
 let PLAN=[],PI=0,PJ=0,OBS=null;
 function mas(){const L=$("list");if(!L)return;let n=0;const viejo=L.querySelector(".dlx-mas");if(viejo)viejo.remove();
   while(PI<PLAN.length&&n<40){const g=PLAN[PI];let grid;
-    if(PJ===0){const sec=document.createElement("section");sec.className="cat";sec.innerHTML=`<h2>${g.cat}<small>${g.items.length} productos</small></h2><div class="grid"></div>`;L.appendChild(sec);grid=sec.querySelector(".grid")}
+    if(PJ===0){const sec=document.createElement("section");sec.className="cat";sec.innerHTML=`<h2>${g.cat}<small>${g.items.length} producto${g.items.length===1?"":"s"}</small></h2><div class="grid"></div>`;L.appendChild(sec);grid=sec.querySelector(".grid")}
     else grid=L.lastElementChild.querySelector(".grid");
     const parte=g.items.slice(PJ,PJ+(40-n));grid.insertAdjacentHTML("beforeend",parte.map(card).join(""));n+=parte.length;PJ+=parte.length;
     if(PJ>=g.items.length){PI++;PJ=0}}
@@ -444,7 +448,7 @@ function lines(){
   $("lines").innerHTML=ids.length?ids.map(id=>{const i=byId[id];return`<div class="line"><div class="lim">${i.img?`<img src="${i.img}" alt="">`:svg(i.ic)}</div><div class="n">${i.n}<small>${money(i.p)} c/u</small></div>${ctl(id)}<div class="p">${money(i.p*cart[id])}</div><button class="lx" data-del="${id}" aria-label="Quitar ${i.n}">🗑</button></div>`}).join(""):`<p class="empty">🛒 Tu carrito está vacío.<br><small>Toca “Agregar al carrito” en un producto.</small></p>`;
   const T=totals();$("sub").textContent=money(T.s);$("shipT").textContent=mode==="Recoger en tienda"?"Sin costo":(T.ship?money(T.ship):"Gratis");$("tot").textContent=money(T.total);
   const falta=TIENDA.envioGratisDesde-T.s;
-  $("hint").textContent=mode==="Envío a domicilio"&&T.ship?`Te faltan ${money(falta)} para envío gratis.`:"";
+  $("hint").textContent=mode==="Envío a domicilio"&&T.ship?`Te faltan ${money(falta)} para envío gratis. ${money(TIENDA.envio)} es dentro del área metropolitana; para el resto del país te confirmamos el costo por WhatsApp.`:"";
   $("confirm").disabled=!T.n}
 function open(){lines();$("scrim").hidden=$("drawer").hidden=false;$("close").focus()}
 function close(){$("scrim").hidden=$("drawer").hidden=true}

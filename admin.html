@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"110"};</script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"111"};</script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -757,6 +757,7 @@ function save(){window.__localT=Date.now();
 const money=v=>(T.moneda||"₡")+Number(v||0).toLocaleString("en-US",{maximumFractionDigits:0});
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic=i=>i.img?`<img src="${i.img}" alt="" loading="lazy" decoding="async">`:window.svg(i.ic||"chip");
+const hoyCR=()=>new Date(Date.now()-216e5).toISOString().slice(0,10); /* fecha en que se subió: "Nuevo" sale 7 días */
 const newId=()=>"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 
 /* Quedarse en la misma pantalla: recuerda la categoría abierta y dónde iba, aunque la página se recargue */
@@ -862,7 +863,7 @@ $("fStock").oninput=e=>{const v=e.target.value;if(v==="")delete item().s;else it
 $("fMin").oninput=e=>{const v=e.target.value;if(v==="")delete item().min;else item().min=Math.max(0,parseInt(v)||0);changed()};
 $("fSku").oninput=e=>{const v=e.target.value.trim();if(v)item().sku=v;else delete item().sku;changed()};
 $("fOld").oninput=e=>{const v=Number(e.target.value);if(v)item().a=v;else delete item().a;changed()};
-[["tOferta","oferta"],["tNuevo","nuevo"],["tGratis","gratis"]].forEach(([id,t])=>$(id).onchange=e=>{const i=item();i.t=i.t.filter(x=>x!==t);if(e.target.checked)i.t.push(t);changed()});
+[["tOferta","oferta"],["tNuevo","nuevo"],["tGratis","gratis"]].forEach(([id,t])=>$(id).onchange=e=>{const i=item();i.t=i.t.filter(x=>x!==t);if(e.target.checked){i.t.push(t);if(t==="nuevo")i.f=hoyCR()}changed()});
 $("fIcon").onchange=e=>{item().ic=e.target.value;changed()};
 $("fCat").onchange=e=>{const to=Number(e.target.value);const [it]=C[cur.c].items.splice(cur.i,1);C[to].items.push(it);cur={c:to,i:C[to].items.length-1};save();renderList();renderEditor()};
 $("del").onclick=()=>{
@@ -918,7 +919,7 @@ const fotoA=(file,max=640,q=.74)=>new Promise((ok,no)=>{const r=new FileReader()
 $("slotFile").onchange=async e=>{const fs=[...e.target.files].filter(f=>f.type.startsWith("image/"));e.target.value="";if(!fs.length)return;
   const c=C[slotCat];if(!c)return;const libres=Math.max(1,20-c.items.length),usar=fs.slice(0,libres);let first=-1;
   toast(`Preparando ${usar.length} foto${usar.length===1?"":"s"}…`);
-  for(const f of usar){try{const img=await fotoA(f);c.items.push({id:newId(),n:"",d:"",p:0,t:["nuevo"],ic:"chip",img});if(first<0)first=c.items.length-1}catch(_){}}
+  for(const f of usar){try{const img=await fotoA(f);c.items.push({id:newId(),n:"",d:"",p:0,t:["nuevo"],f:hoyCR(),ic:"chip",img});if(first<0)first=c.items.length-1}catch(_){}}
   save();if(first>=0)pickRow(slotCat,first);
   toast(`${usar.length} foto${usar.length===1?"":"s"} agregada${usar.length===1?"":"s"} a ${c.cat}. Ponle nombre y precio a cada una.${fs.length>usar.length?` (${fs.length-usar.length} no cupieron)`:""}`);
   setTimeout(()=>$("fName").focus(),400)};
@@ -1038,7 +1039,7 @@ $("iaLote").addEventListener("click",e=>{const t=e.target;
   if(t.id==="iaNo"){if(confirm("¿Descartar estas fotos?")){iaL=[];iaPinta()}return}
   if(t.id==="iaSi"){let ci=$("iaC").value;if(ci==="nueva"||ci===""){const nc=prompt("Nombre de la categoría nueva:");if(!nc||!nc.trim())return;C.push({cat:nc.trim(),items:[]});ci=C.length-1}ci=+ci;
     const sin=iaL.filter(x=>!x.n.trim()).length;if(sin&&!confirm(`${sin} foto(s) no tienen nombre. Se guardan, pero no salen en la tienda hasta ponerles nombre. ¿Seguir?`))return;
-    [...iaL].reverse().forEach(x=>C[ci].items.unshift({id:newId(),n:x.n.trim(),d:"",p:Math.max(0,parseInt(x.p)||0),t:["nuevo"],ic:"chip",img:x.img}));
+    [...iaL].reverse().forEach(x=>C[ci].items.unshift({id:newId(),n:x.n.trim(),d:"",p:Math.max(0,parseInt(x.p)||0),t:["nuevo"],f:hoyCR(),ic:"chip",img:x.img}));
     const n=iaL.length;iaL=[];iaPinta();save();renderList();iRender();toast(`✅ ${n} productos agregados en ${C[ci].cat}. Toque 💾 Guardar y luego 🚀 Publicar.`)}});
 $("iaC").addEventListener("change",()=>{if(iaL.length)iaPinta()});
 $("iAddF").onsubmit=e=>{e.preventDefault();const n=$("iaN").value.trim();if(!n){toast("Escriba el nombre del producto");$("iaN").focus();return}
@@ -1321,7 +1322,7 @@ function aRender(){
 function aBulkUpd(){const n=aVista==="arts"?aSel.size:aVista==="ventas"?vSel.size:0;$("aBulk").hidden=!n;$("aSelN").textContent=n;$("aBCatW").hidden=aVista!=="arts"}
 const fechaC=f=>{const[y,m,d]=f.split("-");return`${d}/${m}/${y}`};
 function aAgregar(k,cat,nom,precio){if(!C.some(c=>c.cat===cat))C.push({cat,items:[]});const ci=C.findIndex(c=>c.cat===cat);
-  C[ci].items.unshift({id:newId(),n:nom,d:"",p:Math.max(0,parseInt(precio)||0),t:["nuevo"],ic:"chip"});aSel.delete(k)}
+  C[ci].items.unshift({id:newId(),n:nom,d:"",p:Math.max(0,parseInt(precio)||0),t:["nuevo"],f:hoyCR(),ic:"chip"});aSel.delete(k)}
 $("art").addEventListener("click",e=>{const t=e.target.closest("button")||e.target;
   if(t.dataset.pag){const v=AV.L.find(x=>x.id===t.dataset.pag);if(v){v.s=0;if(!v.web)v.ed=1;xGuardar();xRecalc(t.closest("tr"),v);toast("✅ Marcado como pagado")}return}
   if(t.id==="pvAdd"){const n=$("aTbl").querySelector('[data-pn="nuevo"]').value.trim();if(!n)return toast("Escriba el nombre del proveedor");if(pvDe(n))return toast("Ese proveedor ya está");const d=pvParse($("aTbl").querySelector('[data-pw="nuevo"]').value);PV.push({n,tel:$("aTbl").querySelector('[data-pt="nuevo"]').value.trim(),web:d.web||$("aTbl").querySelector('[data-pw="nuevo"]').value.trim()});pvGuardar();pvRender();vListas();toast("🏪 Proveedor agregado: "+n);return}
