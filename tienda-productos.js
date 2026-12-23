@@ -1723,18 +1723,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7be0f966cd91a",
-    "n": "Tenis Dior 24",
-    "d": "Tallas 36 al 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/c6332c1ac2c4bc0e.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7989cb817d644",
     "n": "Tenis Lacoste 7",
     "d": "Tallas 36 al 43.",
@@ -7301,18 +7289,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7ba9951d2384c",
-    "n": "Tenis Alexander McQueen 4",
-    "d": "Tallas 36 al 40.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/fbf8471623d3cb6c.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn77e16e205f78f",
     "n": "Tenis Alexander McQueen 6",
     "d": "Tallas 36 al 40.",
@@ -7397,30 +7373,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn784dc91a2da01",
-    "n": "Tenis Tommy 13",
-    "d": "Tallas 36 al 38.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/b86a875c580aba86.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn754b1baafe8e8",
-    "n": "Tenis Tommy 14",
-    "d": "Tallas 36 al 40.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/9e5b1383cdc50d9a.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn74f34b86d93cf",
     "n": "Tenis Tommy 15",
     "d": "Tallas 36 al 39.",
@@ -7430,18 +7382,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/1afc1577d349c34f.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7454638c0f4b7",
-    "n": "Tenis Tommy 18",
-    "d": "Tallas 36 al 39.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/5af52f981bab3e50.jpg",
     "f": "2026-12-23"
    },
    {
@@ -7505,18 +7445,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7ae525a11c894",
-    "n": "Tenis Tommy 27",
-    "d": "Tallas 36 al 39.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/9bffffa74a9fbbab.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7aa721ce551c2",
     "n": "Tenis Asics 24",
     "d": "Tallas 36 al 40.",
@@ -7529,30 +7457,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn76e72e20dd788",
-    "n": "Tenis Asics 25",
-    "d": "Tallas 36 al 40.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/92d02220f788926a.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn74106bfd6573f",
-    "n": "Tenis Asics 27",
-    "d": "Tallas 36 y 37.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/3db7c395dab07231.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn771e45f015922",
     "n": "Tenis Asics 30",
     "d": "Tallas 36 al 38.",
@@ -7562,18 +7466,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/117afae7c16d2f35.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn75dbb08a5b766",
-    "n": "Tenis Asics 31",
-    "d": "Tallas 36 al 38.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/e9c2cafc70acec61.jpg",
     "f": "2026-12-23"
    },
    {
@@ -18693,18 +18585,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn724b1a4e15639",
-    "n": "Tenis LV 29",
-    "d": "Tallas 40, 41 y 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/b96dc7fdb661330a.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7ab6120756d94",
     "n": "Tenis LV 30",
     "d": "Talla 44.",
@@ -18714,30 +18594,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/b2f7e7601eef69f4.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn703122a1cf30e",
-    "n": "Tenis LV 31",
-    "d": "Tallas 40 al 45.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/72c89d49b80c3f65.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7d049689b7bbf",
-    "n": "Tenis LV 32",
-    "d": "Tallas 40 al 45.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/dfe08ebcbba79d0e.jpg",
     "f": "2026-12-23"
    },
    {
@@ -18777,18 +18633,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7c33cd74ed1e4",
-    "n": "Tenis LV 37",
-    "d": "Tallas 40 al 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/ef3df345001695f5.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn75808a04e223a",
     "n": "Tenis LV 38",
     "d": "Tallas 40 al 44.",
@@ -18798,18 +18642,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/87e8d9ca2d12a805.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn783dc1a30151d",
-    "n": "Tenis DC 15",
-    "d": "Tallas 40 al 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/ddda0df48f5e2f7f.jpg",
     "f": "2026-12-23"
    },
    {
@@ -18825,18 +18657,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn71fb84cce5a25",
-    "n": "Tenis DC 18",
-    "d": "Talla 40.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/204c9c388ac3fa42.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7199f2b646c7b",
     "n": "Tenis DC 19",
     "d": "Tallas 40 al 44.",
@@ -18849,18 +18669,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn77c19fc0c5c8c",
-    "n": "Tenis DC 20",
-    "d": "Tallas 40 y 42 al 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/fd091470d4c4a128.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7eaea19b13a24",
     "n": "Tenis DC 21",
     "d": "Talla 40.",
@@ -18870,30 +18678,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/de8b84951d35b526.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7470110f3217f",
-    "n": "Tenis DC 22",
-    "d": "Talla 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/298e1fe3f2c9a18f.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7b37b89f3cf6d",
-    "n": "Tenis DC 24",
-    "d": "Tallas 40 al 45.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/2f65442508aa5922.jpg",
     "f": "2026-12-23"
    },
    {
@@ -18933,30 +18717,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7771f92a27423",
-    "n": "Tenis Dior 23",
-    "d": "Tallas 40 al 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/9de9b8b20d3f8e30.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn78e562607c76b",
-    "n": "Tenis Dior 25",
-    "d": "Tallas 40 al 43.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/80192c50baac9dfe.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7644e0cb08523",
     "n": "Tenis Dior 28",
     "d": "Tallas 40, 41, 43 y 44.",
@@ -18966,30 +18726,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/a5758c9a8a8d01af.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn72283d80eebe6",
-    "n": "Tenis Dior 29",
-    "d": "Tallas 40 al 43.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/ed7e3843843ff6db.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn78afb48984fde",
-    "n": "Tenis Dior 30",
-    "d": "Tallas 40 al 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/1101306a52a40469.jpg",
     "f": "2026-12-23"
    },
    {
@@ -19122,18 +18858,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/b7b28435800e1e49.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7199c39d7f408",
-    "n": "Tenis Tommy 19",
-    "d": "Tallas 40 al 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/b71d28f0fe190b70.jpg",
     "f": "2026-12-23"
    },
    {
@@ -22862,18 +22586,6 @@ window.CATALOGO = [
     "img": "fotos/079f7a4ece128f5d.jpg"
    },
    {
-    "id": "pn7ea8da13bbb46",
-    "n": "Tenis para niños 138",
-    "d": "Para niños. Tallas 22 y 27 al 33.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/a47a18f8eef06444.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7d6a8831098ad",
     "n": "Tenis para niños 139",
     "d": "Para niños. Tallas 28 al 32.",
@@ -22910,30 +22622,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn77a9c3a48135c",
-    "n": "Tenis para niños 142",
-    "d": "Para niños. Tallas 24 y 27 al 31.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/9259fdabb484b0d2.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn70dd6ea903e1f",
-    "n": "Tenis para niños 143",
-    "d": "Para niños. Tallas 25, 28, 31, 33 y 36.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/2939e8958ded02d3.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7d4372c983586",
     "n": "Tenis para niños 144",
     "d": "Para niños. Tallas 25 y 27 al 31.",
@@ -22943,54 +22631,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/af4b1e89b597ad62.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn70bf9e5414d22",
-    "n": "Tenis para niños 145",
-    "d": "Para niños. Tallas 24 al 31.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/09627c2b9d736de2.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn781083ce4f06b",
-    "n": "Tenis para niños 146",
-    "d": "Para niños. Tallas 28 al 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/0f50ecb64c156614.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7c55df0d99db4",
-    "n": "Tenis para niños 147",
-    "d": "Para niños. Tallas 27 al 33.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/f39f2ea128cee03b.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn72b63a2bbf87d",
-    "n": "Tenis para niños 148",
-    "d": "Para niños. Tallas 28 al 31.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/d79084a83e5fb594.jpg",
     "f": "2026-12-23"
    },
    {
@@ -23015,18 +22655,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/83061c55ed3f2b8c.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7e4e05775ff5f",
-    "n": "Tenis para niños 151",
-    "d": "Para niños. Tallas 24 al 29 y 33.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/aaf7509dce4dd3a0.jpg",
     "f": "2026-12-23"
    },
    {
@@ -23066,30 +22694,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn754c902f6fc24",
-    "n": "Tenis para niños 155",
-    "d": "Para niños. Tallas 28, 30 y 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/df5245f7aac6e7e9.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn74f48a8b4bfbc",
-    "n": "Tenis para niños 156",
-    "d": "Para niños. Tallas 27 al 29.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/e9333c45365c4d8a.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7d4b1003d1e33",
     "n": "Tenis para niños 157",
     "d": "Para niños. Tallas 29 al 31.",
@@ -23099,42 +22703,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/c82d09219ad423c3.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn78b63759994a5",
-    "n": "Tenis para niños 158",
-    "d": "Para niños. Tallas 24 al 33.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/833b0f26d6ff1287.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn70b4ed484f2ab",
-    "n": "Tenis para niños 159",
-    "d": "Para niños. Tallas 28 al 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/136ca5923695d4e9.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7ffd6a5025b03",
-    "n": "Tenis para niños 160",
-    "d": "Para niños. Tallas 25 al 30.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/79404e0a1e2a492e.jpg",
     "f": "2026-12-23"
    },
    {
@@ -23162,30 +22730,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn75c961e2591d5",
-    "n": "Tenis para niños 163",
-    "d": "Para niños. Tallas 28, 29 y 31.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/05ac01c7ced56e7d.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7cd9ecec5269d",
-    "n": "Tenis para niños 164",
-    "d": "Para niños. Tallas 24 al 31.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/ea4e71d0d34b99c9.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7d1a64d468d12",
     "n": "Tenis para niños 165",
     "d": "Para niños. Tallas 28 al 31.",
@@ -23198,30 +22742,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn77c0f6bbd8b40",
-    "n": "Tenis para niños 166",
-    "d": "Para niños. Tallas 24 al 29.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/99b3083ba1462796.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7d3f415803fe2",
-    "n": "Tenis para niños 167",
-    "d": "Para niños. Tallas 27 al 29.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/dbb2506fb574fcd8.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7aabe2f3e281e",
     "n": "Tenis para niños 168",
     "d": "Para niños. Tallas 24 y 27 al 30.",
@@ -23231,42 +22751,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/e5e670ebdc698b09.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn73ba7a7ee1635",
-    "n": "Tenis para niños 169",
-    "d": "Para niños. Tallas 28 al 33 y 35.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/a1e96169a00606c0.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7e713d7fa0828",
-    "n": "Tenis para niños 170",
-    "d": "Para niños. Tallas 24 al 33.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/1af77c373d371454.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn774d8c59f5543",
-    "n": "Tenis para niños 171",
-    "d": "Para niños. Tallas 24 al 33.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/3c67df2234d9fb9c.jpg",
     "f": "2026-12-23"
    },
    {
@@ -23318,54 +22802,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7fd77519deb2e",
-    "n": "Tenis para niños 176",
-    "d": "Para niños. Tallas 26, 27, 30, 31 y 33.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/e9aa9eecb8bc6be5.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn705e6ccf8a61b",
-    "n": "Tenis para niños 177",
-    "d": "Para niños. Tallas 28 y 29.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/94fc58aa371c3aff.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn766d01b349b19",
-    "n": "Tenis para niños 178",
-    "d": "Para niños. Tallas 25 al 33.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/b07f0d9308986397.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn76a57b61703b1",
-    "n": "Tenis para niños 179",
-    "d": "Para niños. Tallas 28 al 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/39f2c3ee4bb0c2bc.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn76d61a0c293c1",
     "n": "Tenis para niños 180",
     "d": "Para niños. Tallas 28 al 33.",
@@ -23375,30 +22811,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/0ef9d6294c9e1183.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn72b037ced56d3",
-    "n": "Tenis para niños 181",
-    "d": "Para niños. Tallas 26, 28 y 29.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/a8a935d09b4b1ef7.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7efbc15e25dba",
-    "n": "Tenis para niños 182",
-    "d": "Para niños. Tallas 23 al 33 y 35.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/ceb10c4d92810d83.jpg",
     "f": "2026-12-23"
    },
    {
@@ -23414,42 +22826,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn77bc2d07d2ea0",
-    "n": "Tenis para niños 184",
-    "d": "Para niños. Tallas 24 al 33.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/91bbfc76b629ab34.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7d7008c89be0b",
-    "n": "Tenis para niños 185",
-    "d": "Para niños. Tallas 28, 30 y 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/ef132726df823e85.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7715c270808c7",
-    "n": "Tenis para niños 186",
-    "d": "Para niños. Tallas 31 al 33 y 36.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/51d95c6156b7aeea.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7fb9b26da83c5",
     "n": "Tenis para niños 187",
     "d": "Para niños. Tallas 31 al 36.",
@@ -23459,30 +22835,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/5e6d41d1b38d1b2c.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7080afc084795",
-    "n": "Tenis para niños 188",
-    "d": "Para niños. Tallas 27 al 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/246fdf64cd4164e9.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7b816356e9b38",
-    "n": "Tenis para niños 189",
-    "d": "Para niños. Tallas 27 al 29.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/6460685fc1e1889b.jpg",
     "f": "2026-12-23"
    },
    {
@@ -23546,18 +22898,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn70893ee81f29e",
-    "n": "Tenis para niños 195",
-    "d": "Para niños. Tallas 28 al 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/094ba26c0f8eb8fd.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7a50a0a959f34",
     "n": "Tenis para niños 196",
     "d": "Para niños. Tallas 24, 26 al 29 y 31.",
@@ -23606,18 +22946,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7572de4e2a285",
-    "n": "Tenis para niños 200",
-    "d": "Para niños. Tallas 27 al 35.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/0b1cc483c4e5a13f.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7aed1fcbe27f7",
     "n": "Tenis para niños 201",
     "d": "Para niños. Tallas 28 al 32.",
@@ -23627,18 +22955,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/4ff2a64933a874e5.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn74c1e948e694e",
-    "n": "Tenis para niños 202",
-    "d": "Para niños. Tallas 30 al 32 y 35.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/88e1b86eaf1f7a63.jpg",
     "f": "2026-12-23"
    },
    {
@@ -23654,30 +22970,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7060e5f9ca289",
-    "n": "Tenis para niños 204",
-    "d": "Para niños. Tallas 23 y 25 al 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/cd1a72eb8cbd12a6.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn70bb4940d4120",
-    "n": "Tenis para niños 205",
-    "d": "Para niños. Tallas 25 al 34.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/87f002507a3fe1e7.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7c91dea2fe632",
     "n": "Tenis para niños 206",
     "d": "Para niños. Talla 35.",
@@ -23687,18 +22979,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/9404cc55a894ad77.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn78cd3f40f61c0",
-    "n": "Tenis para niños 207",
-    "d": "Para niños. Tallas 28 al 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/a4a1726a3bddf44b.jpg",
     "f": "2026-12-23"
    },
    {
@@ -23714,30 +22994,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7531ebcff0737",
-    "n": "Tenis para niños 209",
-    "d": "Para niños. Tallas 28 al 31.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/f03994b15aa9e828.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn78e70d62a72b7",
-    "n": "Tenis para niños 210",
-    "d": "Para niños. Tallas 30, 33 y 35.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/df58c7c928445dfe.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7e5e27515f1e0",
     "n": "Tenis para niños 211",
     "d": "Para niños. Tallas 28 al 31.",
@@ -23747,90 +23003,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/0d5dd4c719fb302c.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn774d5ecddc737",
-    "n": "Tenis para niños 212",
-    "d": "Para niños. Tallas 31 al 36.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/ff8b23a752e30c1b.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn73a70eecb706e",
-    "n": "Tenis para niños 213",
-    "d": "Para niños. Tallas 24 y 26 al 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/1f3b1e3019b10a0c.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7ec0e5bf8d70a",
-    "n": "Tenis para niños 214",
-    "d": "Para niños. Tallas 25 al 31 y 36.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/815287da2e4cf2c8.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7f205d9d5f1e0",
-    "n": "Tenis para niños 215",
-    "d": "Para niños. Tallas 24, 26 al 29 y 31.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/840414bd774062ab.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn772d3873b3c0c",
-    "n": "Tenis para niños 216",
-    "d": "Para niños. Tallas 27 al 30.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/f8f2124841199e4e.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn750b18dccb7ff",
-    "n": "Tenis para niños 217",
-    "d": "Para niños. Tallas 28 al 33.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/701bc3e40b7af516.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn76c62c7c37e56",
-    "n": "Tenis para niños 218",
-    "d": "Para niños. Tallas 29 al 31.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/fec1b176594a8ad2.jpg",
     "f": "2026-12-23"
    },
    {
@@ -23846,18 +23018,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7e15c253fc0f2",
-    "n": "Tenis para niños 220",
-    "d": "Para niños. Tallas 24 al 31.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/493f1f5915b92174.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7982d852aa965",
     "n": "Tenis para niños 221",
     "d": "Para niños. Tallas 28, 29 y 32.",
@@ -23867,30 +23027,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/f9baba96738f08a5.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn75c85ee2aae12",
-    "n": "Tenis para niños 222",
-    "d": "Para niños. Tallas 24 y 28 al 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/a4557b35218ae7da.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn72f90d529289e",
-    "n": "Tenis para niños 223",
-    "d": "Para niños. Tallas 28 al 31.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/115c170a92dc8d58.jpg",
     "f": "2026-12-23"
    },
    {
@@ -23915,30 +23051,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/c4ba1408fb44e8b9.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn762fc70059886",
-    "n": "Tenis para niños 226",
-    "d": "Para niños. Tallas 28 al 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/be5626ab07d8018d.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7f13210ebfcaf",
-    "n": "Tenis para niños 227",
-    "d": "Para niños. Tallas 28 al 31.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/b90cf60b685677b5.jpg",
     "f": "2026-12-23"
    },
    {
@@ -23978,42 +23090,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7e69cb8970f84",
-    "n": "Tenis para niños 231",
-    "d": "Para niños. Tallas 28 al 31.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/2ec1bc6c85130226.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn72799f215e593",
-    "n": "Tenis para niños 232",
-    "d": "Para niños. Tallas 25 al 30.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/b29dd67f2d62b43b.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7097646377421",
-    "n": "Tenis para niños 233",
-    "d": "Para niños. Tallas 28 al 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/1ffc007cc9b9671b.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn75dc80455ba69",
     "n": "Tenis para niños 234",
     "d": "Para niños. Tallas 25, 26, 28, 29 y 31.",
@@ -24023,18 +23099,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/4a519bc86b4dc3cc.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7e97bdeb0b4df",
-    "n": "Tenis para niños 235",
-    "d": "Para niños. Tallas 28 al 35.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/d15c90d3ecb87999.jpg",
     "f": "2026-12-23"
    },
    {
@@ -24071,18 +23135,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/c68f8567874c4ea4.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7a401a8433778",
-    "n": "Tenis para niños 239",
-    "d": "Para niños. Tallas 28, 29, 32 y 33.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/63d133996c2d5bd3.jpg",
     "f": "2026-12-23"
    },
    {
@@ -24158,18 +23210,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7c1870f3fbc57",
-    "n": "Tenis para niños 246",
-    "d": "Para niños. Tallas 28 al 31.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/e7e7ec5345522f50.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7a180a9cb8ec4",
     "n": "Tenis para niños 247",
     "d": "Para niños. Tallas 28 al 30.",
@@ -24194,18 +23234,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7a519b36bc427",
-    "n": "Tenis para niños 249",
-    "d": "Para niños. Tallas 24 al 29.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/df0129dfee125634.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7e48762169b55",
     "n": "Tenis para niños 250",
     "d": "Para niños. Tallas 26, 27 y 30.",
@@ -24215,18 +23243,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/cf1e60d3aa5a4b28.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7f8189f488b56",
-    "n": "Tenis para niños 251",
-    "d": "Para niños. Tallas 28, 30 y 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/1e925143522a458c.jpg",
     "f": "2026-12-23"
    },
    {
@@ -24266,18 +23282,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn76996978f5ea6",
-    "n": "Tenis para niños 255",
-    "d": "Para niños. Tallas 28 al 33.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/61bc5d984848346f.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn705b84abfbfaa",
     "n": "Tenis para niños 256",
     "d": "Para niños. Tallas 28 al 33.",
@@ -24302,18 +23306,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7b18343f9aa9a",
-    "n": "Tenis para niños 258",
-    "d": "Para niños. Tallas 28, 30 y 33.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/6191599b3fb82c6e.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn71bf43c6af23e",
     "n": "Tenis para niños 259",
     "d": "Para niños. Tallas 28 al 31.",
@@ -24323,18 +23315,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/a7fee4c197907471.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn763dafe03de7d",
-    "n": "Tenis para niños 260",
-    "d": "Para niños. Tallas 24 al 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/f9d74fe67c4bac69.jpg",
     "f": "2026-12-23"
    },
    {
@@ -24362,30 +23342,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7d2028fe9be3f",
-    "n": "Tenis para niños 263",
-    "d": "Para niños. Tallas 25 al 27, 32 y 36.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/e31c252086ab048b.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn72b9389ea0697",
-    "n": "Tenis para niños 264",
-    "d": "Para niños. Tallas 28 al 31.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/9b7897be2fb74d76.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn707f6f87f1de3",
     "n": "Tenis para niños 265",
     "d": "Para niños. Tallas 28 al 30 y 32.",
@@ -24407,54 +23363,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/d2ba87e39ff7b703.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn764603e7c5ffd",
-    "n": "Tenis para niños 267",
-    "d": "Para niños. Tallas 28 al 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/9abda0308f41ff99.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7a4b7c84cba23",
-    "n": "Tenis para niños 268",
-    "d": "Para niños. Tallas 25 al 33.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/8d905f9a5800047e.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn789cfa1f20e74",
-    "n": "Tenis para niños 269",
-    "d": "Para niños. Tallas 24 y 28 al 35.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/aa815bbe6d5f6bbf.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn79e41966f1550",
-    "n": "Tenis para niños 270",
-    "d": "Para niños. Tallas 28 al 33.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/ae19eed4f70354fe.jpg",
     "f": "2026-12-23"
    },
    {
@@ -24482,42 +23390,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn734be264320e8",
-    "n": "Tenis para niños 273",
-    "d": "Para niños. Tallas 28 al 33.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/72cf40b2b57d2564.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7eb30caa5339f",
-    "n": "Tenis para niños 274",
-    "d": "Para niños. Tallas 30 y 31.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/8bfe20d5782c11f6.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7a824c97227dc",
-    "n": "Tenis para niños 275",
-    "d": "Para niños. Tallas 29 al 31.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/cbdefb1071286d46.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7c9abda709ba1",
     "n": "Tenis para niños 276",
     "d": "Para niños y adultos. Tallas 28 al 45.",
@@ -24539,30 +23411,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/ddc1d84d81d3335d.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7662284992fe3",
-    "n": "Tenis para niños 278",
-    "d": "Para niños. Tallas 28 al 32.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/1541219bb9bd69f7.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7c24b27927f5e",
-    "n": "Tenis para niños 279",
-    "d": "Para niños. Tallas 24 al 29.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/b07c194147678c0f.jpg",
     "f": "2026-12-23"
    },
    {
@@ -37004,18 +35852,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn75dfb3a75bc73",
-    "n": "Crocs y sandalias 77",
-    "d": "Tallas 36, 38, 40 y 43.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/52bd3a2e35a0d735.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn76136dab8fe87",
     "n": "Crocs y sandalias 92",
     "d": "Tallas 38 al 42.",
@@ -37025,18 +35861,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/a5d736d3c549f000.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7e78c8def3f65",
-    "n": "Crocs y sandalias 93",
-    "d": "Tallas 39 y 40.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/c93d198504ffd653.jpg",
     "f": "2026-12-23"
    },
    {
@@ -37728,42 +36552,6 @@ window.CATALOGO = [
     "img": "fotos/196e6eafd6b14c7e.jpg"
    },
    {
-    "id": "pn78c230b31db60",
-    "n": "Crocs y sandalias 71",
-    "d": "Tallas 36 al 39.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/dd9cf30a011a9f61.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn70f80ab002331",
-    "n": "Crocs y sandalias 80",
-    "d": "Tallas 38 al 40.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/bc8367c1dd216120.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7b0caada6fd4c",
-    "n": "Crocs y sandalias 85",
-    "d": "Tallas 36 al 39.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/9a43dc8b1039819b.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn79e53d30addcb",
     "n": "Crocs y sandalias 89",
     "d": "Talla 39.",
@@ -37773,30 +36561,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/64b62a7b56e6f641.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn78ecc4fa6febf",
-    "n": "Crocs y sandalias 91",
-    "d": "Tallas 34 al 39.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/988d245aa7c0f55e.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn73181850c04bb",
-    "n": "Crocs y sandalias 95",
-    "d": "Tallas 36 al 41.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/cd71afbb1d654781.jpg",
     "f": "2026-12-23"
    }
   ]
@@ -38721,18 +37485,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7368cdce0b58e",
-    "n": "Crocs y sandalias 75",
-    "d": "Tallas 40 al 42 y 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/41e9bb477f45821b.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7ef4b7d0d8780",
     "n": "Crocs y sandalias 78",
     "d": "Tallas 40 al 45.",
@@ -38742,18 +37494,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/9a33198f786a7804.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn743cf8e7a8c6c",
-    "n": "Crocs y sandalias 79",
-    "d": "Tallas 40 al 42 y 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/cdc699f8339dca4d.jpg",
     "f": "2026-12-23"
    },
    {
@@ -38769,30 +37509,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn729466d334373",
-    "n": "Crocs y sandalias 82",
-    "d": "Tallas 40 al 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/a096684d5b3bfdd6.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn73ed9dd39a95f",
-    "n": "Crocs y sandalias 83",
-    "d": "Tallas 40, 41, 44 y 45.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/37a85268ddfe19b0.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7e77de5b2dc95",
     "n": "Crocs y sandalias 84",
     "d": "Tallas 40 al 44.",
@@ -38802,54 +37518,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/cf26181c1780aceb.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7015da99a56d5",
-    "n": "Crocs y sandalias 86",
-    "d": "Tallas 40 al 45.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/ad0a951e967ed434.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn79f35a12a9982",
-    "n": "Crocs y sandalias 87",
-    "d": "Tallas 40, 42 y 45.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/d840ba8d85cb8bed.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn74d4b4c788bb7",
-    "n": "Crocs y sandalias 88",
-    "d": "Tallas 40 y 41.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/6ad037e8847983b2.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn762c8e2e19c66",
-    "n": "Crocs y sandalias 90",
-    "d": "Tallas 40 al 42.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/de807d70ebcdbe0c.jpg",
     "f": "2026-12-23"
    },
    {
@@ -38874,54 +37542,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/a86c9016dcd68f92.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7d15aaecc46bf",
-    "n": "Crocs y sandalias 98",
-    "d": "Talla 42.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/f27e7071f8c90dfe.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7bd8247d29829",
-    "n": "Crocs y sandalias 99",
-    "d": "Tallas 40 y 41.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/75f73940c1bd793b.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn729ba4b72ff7c",
-    "n": "Crocs y sandalias 100",
-    "d": "Tallas 40 y 41.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/f7cceb7f880bc56e.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn75f8c6456ff18",
-    "n": "Crocs y sandalias 101",
-    "d": "Tallas 40 y 42.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/730047b0f6347fed.jpg",
     "f": "2026-12-23"
    },
    {
@@ -40291,42 +38911,6 @@ window.CATALOGO = [
     "img": "fotos/d905e3f8a2ff61fd.jpg"
    },
    {
-    "id": "pn7a1d71272014f",
-    "n": "Tacos de fútbol 101",
-    "d": "Tallas 36 al 39.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/ada27dd9f889de14.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7d9ddd8272fe6",
-    "n": "Tacos de fútbol 102",
-    "d": "Tallas 36 al 43.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/c356bf0adab89883.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn72683be083372",
-    "n": "Tacos de fútbol 103",
-    "d": "Tallas 40 al 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/b6e9a8ef10c7de9e.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn74224d82d2c89",
     "n": "Tacos de fútbol 104",
     "d": "Tallas 40 al 42 y 44.",
@@ -40348,42 +38932,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/35b28734dece7583.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn738bd8fc2df4d",
-    "n": "Tacos de fútbol 106",
-    "d": "Tallas 36 al 40.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/e8c5e5db96c4a2d4.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7b8cf41022131",
-    "n": "Tacos de fútbol 107",
-    "d": "Tallas 40 al 43.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/d9993f05a9f47f97.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7b6ba8e995bcf",
-    "n": "Tacos de fútbol 108",
-    "d": "Tallas 36 al 40.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/5dd4414d93b3b0ba.jpg",
     "f": "2026-12-23"
    },
    {
@@ -40411,78 +38959,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn71c5d4dc869eb",
-    "n": "Tacos de fútbol 111",
-    "d": "Tallas 40 al 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/dac14d9b5ca8553b.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7897249c32189",
-    "n": "Tacos de fútbol 112",
-    "d": "Tallas 36 al 41.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/f51ae036bf7e6c78.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn740ad02ca90f8",
-    "n": "Tacos de fútbol 113",
-    "d": "Tallas 36 al 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/3e2de414d8521965.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7efdb0b0b6d11",
-    "n": "Tacos de fútbol 114",
-    "d": "Tallas 36 al 42.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/1d3a404c9afa2536.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn79d80ea1ef589",
-    "n": "Tacos de fútbol 115",
-    "d": "Tallas 36 al 40.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/95c9cfa8e2362647.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7343fafe62d44",
-    "n": "Tacos de fútbol 116",
-    "d": "Tallas 36 al 39.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/d1b3c06d0651ebee.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7df04d864c091",
     "n": "Tacos de fútbol 117",
     "d": "Tallas 36 al 42.",
@@ -40492,78 +38968,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/a74fd65a55cd509f.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7c63b7562142c",
-    "n": "Tacos de fútbol 118",
-    "d": "Tallas 36 al 38.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/eca940b77bb89c0f.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn72aad6946bb30",
-    "n": "Tacos de fútbol 119",
-    "d": "Tallas 36 al 43.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/db3d921462c83e4d.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7b08d47cdd254",
-    "n": "Tacos de fútbol 120",
-    "d": "Tallas 36 y 37.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/efb12263d18b13ed.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn711bdffaf59e0",
-    "n": "Tacos de fútbol 121",
-    "d": "Tallas 40 al 43.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/725dceff70f80a59.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7eb00c4e3e902",
-    "n": "Tacos de fútbol 122",
-    "d": "Tallas 36 al 40.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/ed24d8f4f4729ad4.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn708ef05339b06",
-    "n": "Tacos de fútbol 123",
-    "d": "Tallas 40 al 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/eaba94f961e92e1a.jpg",
     "f": "2026-12-23"
    },
    {
@@ -40579,30 +38983,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn77d4697662ee4",
-    "n": "Tacos de fútbol 125",
-    "d": "Tallas 40 al 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/fa35b715c9f012a1.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn723d59428ccf8",
-    "n": "Tacos de fútbol 126",
-    "d": "Tallas 40 al 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/bf43e36d4d822531.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn798e6b59a8e61",
     "n": "Tacos de fútbol 127",
     "d": "Tallas 36 al 38.",
@@ -40615,18 +38995,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn71b3e3d9d5e11",
-    "n": "Tacos de fútbol 128",
-    "d": "Tallas 40 al 43.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/ec6009df89f83d44.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn79b95d4bf321d",
     "n": "Tacos de fútbol 129",
     "d": "Tallas 40 al 44.",
@@ -40636,18 +39004,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/985e8e5b3b972f2e.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn71925236a2c27",
-    "n": "Tacos de fútbol 130",
-    "d": "Tallas 40 al 43.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/04805dbc31b4988d.jpg",
     "f": "2026-12-23"
    },
    {
@@ -40687,42 +39043,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7d82bc5a056d8",
-    "n": "Tacos de fútbol 134",
-    "d": "Tallas 36 al 38 y 40 al 43.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/c07a7a1952feeafc.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn72bfa0f968e09",
-    "n": "Tacos de fútbol 135",
-    "d": "Tallas 36 al 38, 40 y 41.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/d8b5077cb94d4570.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn74f207470e808",
-    "n": "Tacos de fútbol 136",
-    "d": "Tallas 40 al 43.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/844cd4facb1c6a22.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn71085f6cdc616",
     "n": "Tacos de fútbol 137",
     "d": "Tallas 40 al 43.",
@@ -40732,18 +39052,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/1d563509cf9299d1.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7cdd62114b7f9",
-    "n": "Tacos de fútbol 138",
-    "d": "Tallas 36 al 40.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/f15ce9ee699a5d33.jpg",
     "f": "2026-12-23"
    },
    {
@@ -40771,18 +39079,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn70641b8f9cadd",
-    "n": "Tacos de fútbol 141",
-    "d": "Tallas 40 y 41.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/d59c512867ddce8b.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn73e806229f47b",
     "n": "Tacos de fútbol 142",
     "d": "Tallas 40 al 44.",
@@ -40792,18 +39088,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/655174d681e4f84b.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7683a687e73ec",
-    "n": "Tacos de fútbol 143",
-    "d": "Tallas 36 al 41.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/0207842d44cf337e.jpg",
     "f": "2026-12-23"
    },
    {
@@ -46427,18 +44711,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/c7d9514968250cd7.jpg"
-   },
-   {
-    "id": "pn7b2bbc8351bcb",
-    "n": "Faja 2",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/46b6229096e766a4.jpg",
-    "f": "2026-12-23"
    }
   ]
  },
@@ -46993,66 +45265,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/f669f23e4b0dc36f.jpg"
-   },
-   {
-    "id": "pn70c7bbfa4aec7",
-    "n": "Botas Timberland 6",
-    "d": "Tallas 43 y 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/51aff167dcbbc899.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7adbf1dfddfc6",
-    "n": "Botas Timberland 7",
-    "d": "Tallas 40 al 43.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/57bf840d87a210e0.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7b4a77db49260",
-    "n": "Botas 8",
-    "d": "Talla 43.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/2bb7a275bb098c6d.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7e1d74c8517f9",
-    "n": "Botas 9",
-    "d": "Tallas 40 al 44.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/961ed9929b29cfec.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7f146aac68db0",
-    "n": "Botas 10",
-    "d": "Talla 43.",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/c2d8b35af64f48d6.jpg",
-    "f": "2026-12-23"
    },
    {
     "id": "pn8adddbce685fd",
@@ -47843,30 +46055,6 @@ window.CATALOGO = [
     "img": "fotos/30310aa0741d9d83.jpg"
    },
    {
-    "id": "pn7e153cb50b9d3",
-    "n": "Bolso 69",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/78d137d824a56660.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7badaf955e20a",
-    "n": "Bolso 70",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/ea2ea50c72c438ed.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn78eac31501153",
     "n": "Bolso 71",
     "d": "",
@@ -47876,18 +46064,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/580193ce92c5466b.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7fbdd3ae37dc6",
-    "n": "Bolso 72",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/1a7dc2f90655b274.jpg",
     "f": "2026-12-23"
    },
    {
@@ -48754,222 +46930,6 @@ window.CATALOGO = [
     "img": "fotos/11a8f1ccb8c65bc7.jpg"
    },
    {
-    "id": "pn722ee73708ad2",
-    "n": "Bulto 67",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/621a70e4cb3b8e27.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7006d6e15a92e",
-    "n": "Bulto 68",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/572aa046acb63ad2.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn76c4b9de2a882",
-    "n": "Bulto 69",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/3a5f18a4dddaf3ca.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7ead9f09e3d2d",
-    "n": "Bulto 70",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/4cabccd624066ee8.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7c5a6c26ed599",
-    "n": "Bulto 71",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/417dc575943ef478.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7cb9e76c0efaa",
-    "n": "Bulto 72",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/80b48d109bb7a191.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn73853d5524c38",
-    "n": "Bulto 73",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/724442b5b8c8494a.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn71946feb76ad3",
-    "n": "Bulto 74",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/2f9f8658e351c815.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn746c4829c4ddf",
-    "n": "Bulto 75",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/9888c38bf071f0e5.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn76edc709fc0a5",
-    "n": "Bulto 76",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/294abc3e50b6c6db.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7c42ca5d10789",
-    "n": "Bulto 77",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/8ec73ef7f6739889.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7fc826fac08f4",
-    "n": "Bulto 78",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/b1ff312d7f8634d0.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7d37907da299b",
-    "n": "Bulto 79",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/4b5863c732f8becd.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7d386f36abd1c",
-    "n": "Bulto 80",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/7c441b9ed235ab48.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn706d53f085f14",
-    "n": "Bulto 81",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/b0811d2f43fa4ac0.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7290e76509b53",
-    "n": "Bulto 82",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/e0e4af2e3a68af95.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn75e1facd18513",
-    "n": "Bulto 83",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/b49e8a2bcc899577.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7cee0d427f1a7",
-    "n": "Bulto 84",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/df4ce8811c0e7aff.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn7550b4a835211",
     "n": "Bulto 85",
     "d": "",
@@ -48982,18 +46942,6 @@ window.CATALOGO = [
     "f": "2026-12-23"
    },
    {
-    "id": "pn7f7755d5d33f2",
-    "n": "Bulto 86",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/a4d433a997a76cbc.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn76acce085716d",
     "n": "Bulto 87",
     "d": "",
@@ -49003,30 +46951,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/c2d6240367fc7cf4.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn73f8f655b0505",
-    "n": "Bulto 88",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/f97cc71c4e9c93a5.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7a7f86709dd73",
-    "n": "Bulto 89",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/a00b0970e6b277b5.jpg",
     "f": "2026-12-23"
    }
   ]
@@ -49079,18 +47003,6 @@ window.CATALOGO = [
     "img": "fotos/334e08f452b0eaee.jpg"
    },
    {
-    "id": "pn7b86b4216bb3a",
-    "n": "Lentes de sol 5",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/e009258f7a7de6c8.jpg",
-    "f": "2026-12-23"
-   },
-   {
     "id": "pn73afacf4bd3ad",
     "n": "Lentes de sol 6",
     "d": "",
@@ -49100,30 +47012,6 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/5ab58529a61fb699.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7e36b404f2e6d",
-    "n": "Lentes de sol 7",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/b63c2916a64df334.jpg",
-    "f": "2026-12-23"
-   },
-   {
-    "id": "pn7f2be82de4a5b",
-    "n": "Lentes de sol 8",
-    "d": "",
-    "p": 0,
-    "t": [
-     "nuevo"
-    ],
-    "ic": "chip",
-    "img": "fotos/d2cc4a5ea9c63c1e.jpg",
     "f": "2026-12-23"
    }
   ]
@@ -49181,6 +47069,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-23T14:48:19.000Z";
+window.PRODUCTOS_ACT = "2026-12-23T15:17:43.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});

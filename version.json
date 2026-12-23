@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-23T14:07:00.000Z",
-  "notas": "📊 Panel: se quitó el cuadro «Hoy».",
+  "v": "2026-12-23T15:17:43.000Z",
+  "notas": "🧹 Se quitaron 176 productos repetidos; el que quedó sale con sus dos proveedores.",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "208",
+    "admin-clientes.html": "209",
     "admin.html": "112",
     "app.html": "55",
     "aprobar.html": "23",

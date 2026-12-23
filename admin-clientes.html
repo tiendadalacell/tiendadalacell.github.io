@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"208"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"209"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -4436,7 +4436,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
   setInterval(badge,3000);
   setInterval(()=>{try{const D=__acDB();if(D&&D.prodProv){const j=JSON.stringify(D.prodProv);if(j!==localStorage.getItem("dalacell-prodprov"))localStorage.setItem("dalacell-prodprov",j)}}catch(_){}},4000);
   /* Lotes de fotos subidas: pregunta de qué proveedor son (el nombre no se publica, solo su huella) */
-  let LOTES=[],QUITAR=[],TAMBIEN=[];fetch("lotes-fotos.json?_="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(d=>{LOTES=(d&&d.lotes)||[];QUITAR=(d&&d.quitarProv)||[];TAMBIEN=(d&&d.tambien)||[]}).catch(()=>{});
+  let LOTES=[],QUITAR=[],TAMBIEN=[],MISMO=[];fetch("lotes-fotos.json?_="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(d=>{LOTES=(d&&d.lotes)||[];QUITAR=(d&&d.quitarProv)||[];TAMBIEN=(d&&d.tambien)||[];MISMO=(d&&d.mismo)||[]}).catch(()=>{});
   async function huella(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
   async function lotePendiente(){const D=__acDB();if(!D)return null;const ok=D.lotesOk||[];const m=D.prodProv||{};
     for(const l of LOTES){if(ok.includes(l.id))continue;const ids=l.ids.filter(id=>!(m[id]&&m[id].pv));if(!ids.length)continue;let sug="";if(l.h)for(const p of fPVs()){if(await huella(p.n.toUpperCase())===l.h){sug=p.n;break}}return{l,ids,sug}}return null}
@@ -4456,6 +4456,10 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
     for(const q of TAMBIEN){if(!q.h)continue;let pv2="";for(const p of pvs){if(await huella(String(p.n).toUpperCase())===q.h){pv2=p.n;break}}if(!pv2)continue;
       for(const id of q.ids||[]){const t=m[id]||{};if(String(t.pv||"").toUpperCase()===pv2.toUpperCase()||String(t.pv2||"").toUpperCase()===pv2.toUpperCase())continue;
         if(!t.pv)m[id]=Object.assign({},t,{pv:pv2});else if(!t.pv2)m[id]=Object.assign({},t,{pv2});else continue;n++}}
+    /* Repetidos que se quitaron de la tienda: su proveedor pasa (como 2.º) al producto que quedó */
+    for(const [v,q] of MISMO){const a=m[v];if(!a||!a.pv)continue;const A=String(a.pv).toUpperCase(),t=m[q]||{};
+      if(![t.pv,t.pv2].some(x=>String(x||"").toUpperCase()===A)){if(!t.pv)m[q]=Object.assign({},t,{pv:a.pv});else if(!t.pv2)m[q]=Object.assign({},t,{pv2:a.pv});else continue}
+      delete m[v];n++}
     D.lotesOk=ok;if(!n)return;try{await saveDraft();await guardarNube(true)}catch(_){}try{badge()}catch(_){}toast(`✅ ${n} productos ligados solos a su proveedor`)}
   (function esperaLigar(k){k=k||0;let D=null;try{D=__acDB()}catch(_){}let hay=false;try{hay=!!(D&&D.clientes&&(LOTES.length||TAMBIEN.length)&&fPVs().length)}catch(_){}if(hay){autoLigar().catch(()=>{});return}if(k<240)setTimeout(()=>esperaLigar(k+1),500)})();
   /* Hoja para ligar cada producto a su proveedor */
