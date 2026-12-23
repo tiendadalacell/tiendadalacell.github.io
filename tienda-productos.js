@@ -22782,6 +22782,105 @@ window.CATALOGO = [
   "cat": "Ropa de dama",
   "items": [
    {
+    "id": "pdr61a2a0831d1e9f9888",
+    "n": "Pijama de mujer Ositos Cariñositos rosada",
+    "d": "Blusa de tirantes y pantalón largo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2cdd01d45a00e69c.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e17ce6d",
+    "n": "Pijama de mujer Hello Kitty blanca y roja",
+    "d": "Blusa de tirantes y pantalón largo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ed8b4db93b79fb8b.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e91761e",
+    "n": "Pijama de mujer Snoopy celeste",
+    "d": "Blusa de tirantes y pantalón largo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/44ea89e0e2a121d4.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e0e006c",
+    "n": "Pijama de mujer Snoopy fucsia con corazones",
+    "d": "Blusa de tirantes y pantalón largo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8539e5d949c9afac.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e7ed31d",
+    "n": "Pijama de mujer Hello Kitty rosada de tirantes",
+    "d": "Blusa de tirantes y pantalón largo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a3f0ba12da7d012d.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e9c6b63",
+    "n": "Pijama de mujer Snoopy rosada con flores",
+    "d": "Blusa de manga corta y pantalón largo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ef11cf2888520a18.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1ee92cf8",
+    "n": "Pijama de mujer Mafalda blanca",
+    "d": "Camiseta de manga corta y pantalón largo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/735288b3a5c19cc8.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e58e6ae",
+    "n": "Pijama de mujer Hello Kitty rosada con cerezas",
+    "d": "Blusa de manga corta y pantalón largo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9423a1600b059264.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1ea41e88",
+    "n": "Pijama de mujer Stitch y Angel negra y rosada",
+    "d": "Blusa de tirantes y pantalón largo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e3bfc93ffebcd4e3.jpg"
+   },
+   {
     "id": "pmx6cebfc39c7d0",
     "n": "Bolso de mano con dije de cerezas",
     "d": "Colores: negro, blanco, mostaza, rojo, café, rosado y celeste.",
@@ -22940,6 +23039,72 @@ window.CATALOGO = [
  {
   "cat": "Ropa de hombre",
   "items": [
+   {
+    "id": "pdr61a2a0831d1ec8b855",
+    "n": "Jacket Adidas con gorro negra",
+    "d": "Con zíper y bolsas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3f0a6ced3120bea3.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e27b6d0",
+    "n": "Jacket Adidas con gorro blanca",
+    "d": "Con zíper y bolsas. Talla XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3bdb3e3425ad9993.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1eb2a77f",
+    "n": "Jacket Adidas con gorro verde",
+    "d": "Con zíper y bolsas. Tallas L, XL y 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/63f4c3c077fd62ac.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e8bce30",
+    "n": "Jacket Reebok con gorro vino",
+    "d": "Con zíper y bolsas. Tallas L y XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/67bf4c8c978a558b.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e87172f",
+    "n": "Jacket Reebok con gorro gris",
+    "d": "Con zíper y bolsas. Tallas L, XL y 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f9f474915655f95c.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e92fcef",
+    "n": "Jacket Reebok con gorro roja",
+    "d": "Con zíper y bolsas. Tallas L, XL y 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/72ad5ca39d929f36.jpg"
+   },
    {
     "id": "pabmxr253f4110",
     "n": "Jacket Blackout negra (WB24424)",
@@ -24451,6 +24616,17 @@ window.CATALOGO = [
  {
   "cat": "Hogar",
   "items": [
+   {
+    "id": "pdr61a2a0831d1eb4c28d",
+    "n": "Lonchera eléctrica negra 1.5 litros 12 V y 110 V",
+    "d": "Calienta la comida en el carro (12 V) o en la casa (110 V). 40 W. Colores: naranja, azul, rosado, rojo, verde y gris.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/452f7337409ab49f.jpg"
+   },
    {
     "id": "pjl61a2a07875f4912014",
     "n": "Toldo plegable tipo carpa azul",
@@ -28656,6 +28832,17 @@ window.CATALOGO = [
   "cat": "Belleza",
   "items": [
    {
+    "id": "pdr61a2a0831d1e9a9b00",
+    "n": "Lámpara UV/LED para uñas 45 W",
+    "d": "Pantalla digital y temporizador de 30, 60 y 99 segundos. Diseño abierto.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5afc6aef5b8f27a5.jpg"
+   },
+   {
     "id": "pjl61a2a07875f4ea644d",
     "n": "Masajeador de cuello y hombros con manos",
     "d": "Manos que amasan, con correas para sujetarlo. Portátil, con cable USB.",
@@ -30127,6 +30314,28 @@ window.CATALOGO = [
  {
   "cat": "Colonias",
   "items": [
+   {
+    "id": "pdr61a2a0831d1e5d1585",
+    "n": "Set infantil de colonia y uñas postizas Princesas",
+    "d": "Colonia en frasco con forma de vestido y 12 uñas postizas. 4 diseños.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f368f7c2b693b80e.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1ef29b59",
+    "n": "Set infantil de colonia y bloques estilo Minecraft",
+    "d": "Colonia de 30 ml y bloques para armar. 4 diseños: rojo, celeste, verde y café.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2858c665c5b6c431.jpg"
+   },
    {
     "id": "picdrgqczuqq",
     "n": "Colonia inspirada en Baccarat Rouge 540 (rojo)",
@@ -35330,6 +35539,50 @@ window.CATALOGO = [
   "cat": "Camisetas de hombre",
   "items": [
    {
+    "id": "pdr61a2a0831d1e68aeb1",
+    "n": "Camiseta acid wash café",
+    "d": "Para hombre. 220 gramos. Tallas S, M, L, XL, XXL y XXXL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/12c2cf92cefebef8.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e236766",
+    "n": "Camiseta acid wash morada",
+    "d": "Para hombre. 220 gramos. Tallas S, M, L, XL, XXL y XXXL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6b1fb2532fd6a87f.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e637b59",
+    "n": "Camiseta acid wash fucsia",
+    "d": "Para hombre. 220 gramos. Tallas S, M, L, XL, XXL y XXXL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a277ee19c79aee7f.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1ed8e1c5",
+    "n": "Camiseta acid wash verde",
+    "d": "Para hombre. 220 gramos. Tallas S, M, L, XL, XXL y XXXL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/09443c8e69c20558.jpg"
+   },
+   {
     "id": "pmxc29025588fb3",
     "n": "Camiseta texturizada de hombre",
     "d": "Tallas S a XL. Colores: verde, azul, blanco, gris, negro y beige.",
@@ -37891,6 +38144,149 @@ window.CATALOGO = [
  {
   "cat": "Conjuntos",
   "items": [
+   {
+    "id": "pdr61a2a0831d1e0685da",
+    "n": "Conjunto Nike camiseta azul y short negro",
+    "d": "Para hombre. Camiseta tela tulum y short de tela fría. Tallas S, M y L.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/15e9811c70b66956.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e02dc4b",
+    "n": "Conjunto Nike camiseta verde y short verde olivo",
+    "d": "Para hombre. Camiseta tela tulum y short de tela fría. Tallas S, M y L.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d48f336b4b9e64a7.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e4cb9d7",
+    "n": "Conjunto Nike camiseta verde y short negro",
+    "d": "Para hombre. Camiseta tela tulum y short de tela fría. Tallas S, M y L.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/362aea0132af71c4.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e154199",
+    "n": "Conjunto Nike camiseta café y short verde olivo",
+    "d": "Para hombre. Camiseta tela tulum y short de tela fría. Tallas S, M y L.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/13773b6a71b529f4.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e91ab2e",
+    "n": "Conjunto Nike camiseta café y short negro",
+    "d": "Para hombre. Camiseta tela tulum y short de tela fría. Tallas S, M y L.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4e36f72bd5339fc4.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1eb2e70d",
+    "n": "Conjunto deportivo Nike camiseta negra y short negro",
+    "d": "Para hombre. Camiseta de algodón y short de tela buzo. Diseño circular Just Do It. Tallas S, M, L, XL y 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/64a623ded53eaee6.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e2da6c1",
+    "n": "Conjunto deportivo Nike camiseta gris y short negro",
+    "d": "Para hombre. Camiseta de algodón y short de tela buzo. Diseño circular Just Do It. Tallas S, M, L, XL y 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/80b093efad348497.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e55f856",
+    "n": "Conjunto deportivo Nike camiseta azul oscuro y short negro",
+    "d": "Para hombre. Camiseta de algodón y short de tela buzo. Diseño Just Do It. Tallas S, M, L, XL y 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/580d2a16539a6936.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1ebd5855",
+    "n": "Conjunto deportivo Nike camiseta azul y short negro",
+    "d": "Para hombre. Camiseta de algodón y short de tela buzo. Diseño circular Just Do It. Tallas S, M, L, XL y 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5617cc8cc7613acd.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e9aafaa",
+    "n": "Conjunto deportivo Nike camiseta negra con letras verticales y short negro",
+    "d": "Para hombre. Camiseta de algodón y short de tela buzo. Diseño Just Do It. Tallas S, M, L, XL y 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/332d9056ad3e30c2.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e30d784",
+    "n": "Conjunto deportivo Nike camiseta blanca y short negro",
+    "d": "Para hombre. Camiseta de algodón y short de tela buzo. Diseño circular Just Do It. Tallas S, M, L, XL y 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0c00b3bac3a7d6ad.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1ea64bbf",
+    "n": "Conjunto deportivo Nike camiseta roja y short negro",
+    "d": "Para hombre. Camiseta de algodón y short de tela buzo. Diseño Just Do It. Tallas S, M, L, XL y 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/139ee5177dd9f08a.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e4b6530",
+    "n": "Conjunto deportivo Nike camiseta morada y short negro",
+    "d": "Para hombre. Camiseta de algodón y short de tela buzo. Diseño Just Do It. Tallas S, M, L, XL y 2XL.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0f720cf15a6457b1.jpg"
+   },
    {
     "id": "pmx170116ef9c4f",
     "n": "Conjunto camiseta y short texturizado beige",
@@ -42549,6 +42945,39 @@ window.CATALOGO = [
   "cat": "Joyería",
   "items": [
    {
+    "id": "pdr61a2a0831d1e0744be",
+    "n": "Joyero con espejo y 2 gavetas rosado claro",
+    "d": "Para guardar aretes, anillos, collares y pulseras. Cierra con broche.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ab83365b058e4cbe.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e5d3a6b",
+    "n": "Joyero con espejo y 2 gavetas verde",
+    "d": "Para guardar aretes, anillos, collares y pulseras. Cierra con broche.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ec41bcac38f8abd3.jpg"
+   },
+   {
+    "id": "pdr61a2a0831d1e528c18",
+    "n": "Joyero con espejo y 2 gavetas rosado",
+    "d": "Para guardar prensas, colitas, aretes y pulseras. Cierra con broche.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1b2f70d8cabac585.jpg"
+   },
+   {
     "id": "pjv1a274f3d1272cb",
     "n": "Joyería 1",
     "d": "",
@@ -42562,6 +42991,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-23T01:16:18.804Z";
+window.PRODUCTOS_ACT = "2026-12-23T01:27:56.958Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
