@@ -190,4 +190,4 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - **Al subir tenis nuevos:** ponga los números en la descripción ("Tallas 40 al 44." o "Tallas 40, 41 y 43."). Si no, agregue la foto a `tallas.js`, o ese par no sale en el buscador.
 
 ## 🧮 Calculadora flotante del Panel (dic 2026)
-- `calc-flotante.js` (solo `panel.html`): ícono `#mgfB` sobre el chat, abre/oculta `#mgfP` sin bloquear la página. Se mueve por el título. "Por pagos": monto de cada pago + tiempo (meses/años) → total = pago × pagos; margen = (total − costo) ÷ total. Recuerda en `localStorage["dalacell-calc-panel"]`. Los márgenes son los mismos de `calc-precio.js` y `MG_CAT` (cámbielos en los tres).
+- `calc-flotante.js` (`panel.html`, `admin-clientes.html`, `admin.html`; el botón 🏷️ Calculadora `#calc` abre esta; la de antes, `calc-precio.js` y `MG_CAT`, se quitó): ícono `#mgfB` sobre el chat, abre/oculta `#mgfP` sin bloquear la página. Se mueve por el título. "Por pagos": monto de cada pago + tiempo (meses/años) → total = pago × pagos; margen = (total − costo) ÷ total. Recuerda en `localStorage["dalacell-calc-panel"]`. Los márgenes están en `CAT`.

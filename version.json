@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-23T00:50:00.000Z",
-  "notas": "🧮 Calculadora del Panel: ahora también saca el margen por el monto y el tiempo que va a pagar.",
+  "v": "2026-12-23T01:10:00.000Z",
+  "notas": "🧮 La calculadora nueva (Por precio y Por pagos) ya sale en Clientes, Productos y Panel.",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "206",
-    "admin.html": "108",
+    "admin-clientes.html": "207",
+    "admin.html": "109",
     "app.html": "55",
     "aprobar.html": "23",
     "catalogo.html": "70",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "43",
     "index.html": "63",
-    "panel.html": "90",
+    "panel.html": "91",
     "pedido.html": "39",
     "equipo.html": "24",
     "factura.html": "23",

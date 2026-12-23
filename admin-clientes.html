@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"206"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"207"};</script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1696,22 +1696,8 @@ $("atrRes").onclick=async e=>{const b=e.target.closest("[data-atr]");if(!b)retur
   window.open("https://wa.me/"+tel+"?text="+encodeURIComponent(txt),"_blank");
   (DB.atrEnv=DB.atrEnv||{})[c.id]=isoD(new Date());saveDraft();atrRender()};
 
-const MG_CAT=[["Tenis y zapatos",45],["Celulares",55],["Audífonos, parlantes y accesorios",66],["Electrodomésticos",53],["Pantallas, compus y tablets",53],["Muebles",50],["Otros",53]],MG_MIN=35;
-const mgRed=v=>Math.ceil(v/500)*500;
-function mgCalc(){const o=$("mgOut");if(!o)return;const c=+$("mgC").value||0,p=+$("mgP").value||0,[cn,m]=MG_CAT[+$("mgCat").value||0];if(!c){o.innerHTML="";return}
-  const op=[["Mínimo",MG_MIN,"no baje de aquí"],["Sugerido",m,`su promedio en ${cn.toLowerCase()}`],["Ideal",Math.min(m+10,75),"si el cliente paga a plazos largos"]];
-  let h=`<div class="mgops">${op.map(([t,mm,d],i)=>{const pv=mgRed(c/(1-mm/100));return`<div class="${i===1?"hi":""}"><span>${t} · ${mm}%</span><b>${money(pv)}</b><small>Gana ${money(pv-c)} · ${d}</small></div>`}).join("")}</div>`;
-  if(p){const g=p-c,mg=p?g/p*100:0,cl=mg<MG_MIN?"r":mg<m?"y":"g",tx=g<0?"🔴 Pierde plata con ese precio":mg<MG_MIN?"🔴 Margen muy bajo":mg<m?"🟡 Por debajo de su promedio":"🟢 Buen precio";
-    h+=`<p class="mgres ${cl}">Con ${money(p)}: gana <b>${money(g)}</b> · margen <b>${ngPct(mg)}</b> · ${tx}</p>`}
-  o.innerHTML=h}
-document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#mgCalc"))mgCalc()});
-document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("#mgCalc"))mgCalc()});
-/* 🏷️ Calculadora en el menú de arriba: se abre en una ventana encima de cualquier sección */
-function mgAbrir(){let d=$("mgBg");if(!d){d=document.createElement("div");d.id="mgBg";d.style.cssText="position:fixed;inset:0;background:#0009;z-index:9999;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px";d.onclick=e=>{if(e.target===d)d.hidden=true};document.body.appendChild(d)}
-  d.innerHTML=`<div class="panel" role="dialog" aria-modal="true" style="max-width:760px;width:100%;margin-top:40px"><div id="mgCalc" class="ngcalc"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1">🏷️ Calculadora de precio y margen</b><button type="button" class="btn ghost" id="mgX">✕</button></div>
-    <div class="ngcf"><label>Artículo / tipo<select id="mgCat">${MG_CAT.map(([n,m],i)=>`<option value="${i}">${n} · usted gana ${m}%</option>`).join("")}</select></label><label>Costo (compra)<input id="mgC" type="number" min="0" inputmode="numeric" placeholder="15000"></label><label>Precio que piensa dar <small class="muted">(opcional)</small><input id="mgP" type="number" min="0" inputmode="numeric" placeholder="—"></label></div>
-    <div id="mgOut" class="mgout"></div></div></div>`;d.hidden=false;$("mgX").onclick=()=>{d.hidden=true};setTimeout(()=>{try{$("mgC").focus()}catch(_){}},50)}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("mgBg")&&!$("mgBg").hidden)$("mgBg").hidden=true});
+/* 🏷️ Calculadora: la nueva está en calc-flotante.js */
+function mgAbrir(){if(window.calcPrecioAbrir)calcPrecioAbrir()}
 $("tabCalc").onclick=e=>{e.preventDefault();mgAbrir()};
 if(location.hash==="#calc"){history.replaceState(null,"",location.pathname+location.search);setTimeout(()=>{try{mgAbrir()}catch(_){}},800)}
 
@@ -4365,7 +4351,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
 .chpkw{position:absolute;inset:0;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:16px;z-index:2}.chpkw[hidden]{display:none!important}.chpk{width:min(380px,100%);display:flex;flex-direction:column;gap:10px}.chpk label{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;font-weight:500;color:#141A24;margin:0;padding:8px 10px;border:1px solid #E6E9EF;border-radius:12px;cursor:pointer}.chpk label input{width:20px;height:20px}.chpk input[name=nom]{padding:10px 12px;border:1.5px solid #DFE3EA;border-radius:12px;font:inherit}
 @media(max-width:720px){.chw{grid-template-columns:1fr;height:calc(100vh - 28px)}.chm.conv .chl{display:none}.chm:not(.conv) .chc{display:none}.chback{display:inline-flex}}</style>
 <script src="atras.js" defer></script><script src="fac-lock.js?v=1" defer></script><script src="chat-flotante.js?v=3" defer></script>
-<script src="icono-vivo.js" defer></script>
+<script src="icono-vivo.js" defer></script><script src="calc-flotante.js?v=3" defer></script>
 <style>
 #vaBg{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:16px;background:#0008}#vaBg[hidden]{display:none}
 #vaBg .vaM{width:min(460px,100%);max-height:92vh;overflow:auto;background:var(--card,#fff);color:inherit;border-radius:18px;padding:18px;box-shadow:0 20px 60px -20px #000c}
