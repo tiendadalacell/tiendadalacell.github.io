@@ -62,4 +62,6 @@
       und={v:v,L:X.map(function(x){return[x.i.id,x.i.p]})};X.forEach(function(x){x.i.p=v});A.listo();sel.clear();$("pgPr").value="";pinta();A.toast("✅ "+fmt(v)+" puesto a "+X.length+(X.length===1?" producto":" productos"))}};
   $("pgU").onclick=function(){if(!und)return;var m={},n=0;und.L.forEach(function(x){m[x[0]]=x[1]});todos().forEach(function(x){if(x.i.id in m&&+x.i.p===und.v){x.i.p=m[x.i.id];n++}});und=null;A.listo();pinta();A.toast("↩️ "+n+(n===1?" precio volvió":" precios volvieron")+" a como estaban")};
   var b=document.createElement("button");b.type="button";b.id="pgBtn";b.className="btn ghost small";b.textContent="🏷️ Precios por grupo";b.onclick=abre;ad.parentNode.insertBefore(b,ad);
+  /* Desde el Panel: admin.html#precios abre esta pantalla */
+  if(location.hash==="#precios"){history.replaceState(null,"",location.pathname+"#productos");(function esp(n){if(!document.body.classList.contains("locked")&&A.C().length)abre();else if(n)setTimeout(function(){esp(n-1)},200)})(50)}
 })();

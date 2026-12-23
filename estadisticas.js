@@ -101,5 +101,5 @@
     finally{$("esP").value="";b.disabled=false;b.textContent="Ver mis números";if(!$("esF").hidden)$("esP").focus()}};
   /* cuadro en el Panel, de primero */
   var h2=document.querySelector("main h2"),w=document.createElement("div");if(!h2)return;w.className="tiles";w.style.gridTemplateColumns="1fr";w.style.marginTop="16px";
-  w.innerHTML='<button type="button" class="tile" id="esTile"><i>📈</i><div><b>Cómo va el negocio</b><small>Ganancia, gastos, cobros, préstamos y deudas · pide su clave</small></div></button>';h2.parentNode.insertBefore(w,h2);cual=$("esTile");cual.onclick=abre;
+  w.innerHTML='<button type="button" class="tile" id="esTile"><i>📈</i><div><b>Cómo va el negocio</b><small>Ganancia, gastos, cobros, préstamos y deudas · pide su clave</small></div></button>';var din=document.getElementById("dinT");if(din)din.insertBefore(w.firstChild,din.firstChild);else h2.parentNode.insertBefore(w,h2);cual=$("esTile");cual.onclick=abre;
 })();

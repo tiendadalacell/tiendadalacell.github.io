@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-23T13:39:53.000Z",
-  "notas": "🛍️ Tienda: botones de la portada con lo que más tiene, «Recién llegados» abre el producto, horario y envío aclarados, y «Nuevo» sale solo 7 días.",
+  "v": "2026-12-23T13:57:16.000Z",
+  "notas": "📊 Panel nuevo orden: cuadro «Hoy» arriba, lo que más usa de primero, el número rojo de Cobros cuenta solo los atrasados y Precios por grupo se abre directo.",
   "paginas": {
     "acceder.html": "52",
     "admin-clientes.html": "207",
-    "admin.html": "111",
+    "admin.html": "112",
     "app.html": "55",
     "aprobar.html": "23",
     "catalogo.html": "71",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "43",
     "index.html": "64",
-    "panel.html": "91",
+    "panel.html": "92",
     "pedido.html": "39",
     "equipo.html": "24",
     "factura.html": "23",
