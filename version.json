@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-25T21:41:05.000Z",
-  "notas": "Facturación: se quitó el cuadro de ⋯ Más; esos botones están en 🧰 Herramientas",
+  "v": "2026-12-25T21:55:54.000Z",
+  "notas": "Arreglado: el cliente nuevo ya no se quita mientras lo está haciendo",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "215",
+    "admin-clientes.html": "216",
     "admin.html": "123",
     "app.html": "55",
     "aprobar.html": "23",

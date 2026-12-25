@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"215"};</script><script src="bitacora.js?v=5"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"216"};</script><script src="bitacora.js?v=5"></script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1159,7 +1159,8 @@ function renderList(){
 }
 $("rows").onclick=e=>{const b=e.target.closest(".row");if(!b)return;cur=DB.clientes.find(c=>c.id===b.dataset.id);renderList();renderEditor();$("layout").classList.add("editing");window.scrollTo(0,0)};
 $("q").oninput=$("fil").onchange=renderList;
-$("newC").onclick=()=>{const c={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n:"",nc:"",tel:"",code:newCode(),nota:"",compras:[],abonos:[],creado:today()};DB.clientes.push(c);cur=c;saveDraft();renderList();renderEditor();$("layout").classList.add("editing");window.scrollTo(0,0);setTimeout(()=>$("eN")&&$("eN").focus(),30)};
+let cliNuevo="";/* el que se acaba de hacer: al salir se muestra en la lista para ver que sí quedó */
+$("newC").onclick=()=>{const c={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n:"",nc:"",tel:"",code:newCode(),nota:"",compras:[],abonos:[],creado:today()};DB.clientes.push(c);cur=c;cliNuevo=c.id;saveDraft();renderList();renderEditor();$("layout").classList.add("editing");window.scrollTo(0,0);setTimeout(()=>$("eN")&&$("eN").focus(),30)};
 
 // --- 🧾 Facturación: lista tipo factura, proveedor y garantía por artículo
 const PV_BASE=[];/* privado: la lista sale de su nube */
@@ -1297,7 +1298,7 @@ function renderEditor(){
 
   $("ePvT").onclick=()=>{const o=document.body.classList.toggle("ocpv");try{localStorage.setItem("dalacell-ocpv",o?"1":"")}catch(_){}$("ePvT").textContent=o?"👁 Mostrar todo":"🙈 Ocultar al cliente"};
   $("eListo").onclick=()=>{toast("✅ Factura guardada");$("eBack").click()};
-  $("eBack").onclick=()=>{if(cur&&!String(cur.n||"").trim()&&!(cur.compras||[]).length&&!(cur.abonos||[]).length){const v=cur;DB.clientes=DB.clientes.filter(x=>x!==v);saveDraft()}cur=null;fQ="";fVer=false;$("layout").classList.remove("editing");renderList();renderEditor();window.scrollTo(0,0)};
+  $("eBack").onclick=()=>{if(cur&&!String(cur.n||"").trim()&&!(cur.compras||[]).length&&!(cur.abonos||[]).length){const v=cur;DB.clientes=DB.clientes.filter(x=>x!==v);saveDraft()}fQ=cur&&cur.id===cliNuevo?String(cur.n||"").trim():"";cliNuevo="";cur=null;fVer=false;$("layout").classList.remove("editing");renderList();renderEditor();window.scrollTo(0,0)};
   $("fWa").onclick=async()=>{let tel=String(c.tel||"").replace(/\D/g,"");if(tel.length===8)tel="506"+tel;
     if(!c.code){c.code=newCode();await saveDraft()}
     const w=window.open("about:blank","_blank");
@@ -1331,7 +1332,7 @@ function renderEditor(){
     c.code=newCode();saveDraft();renderEditor();toast("Código nuevo. Publica y envíaselo al cliente.")};
   $("eOtra").onclick=()=>{const k=DB.clientes.filter(x=>norm(x.code)===norm(c.code)).length+1;const nc2={id:"c"+Date.now().toString(36)+b64(rnd(3)).replace(/\W/g,""),n:(c.nc||c.n).toUpperCase()+" · CUENTA "+k,nc:c.nc||"",tel:c.tel||"",code:c.code,nota:"",compras:[],abonos:[],creado:today()};if(c.reg)nc2.reg=c.reg;DB.clientes.push(nc2);cur=nc2;saveDraft();renderList();renderEditor();window.scrollTo(0,0);toast("Cuenta nueva creada con el mismo código. Agrega la compra abajo.")};
   $("eDel").onclick=e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Seguro? Toca otra vez para borrar";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Borrar este cliente"}},3500);return}
-    DB.clientes=DB.clientes.filter(x=>x!==c);cur=null;saveDraft();renderList();renderEditor();$("layout").classList.remove("editing");toast("Cliente borrado")};
+    DB.clientes=DB.clientes.filter(x=>x!==c);(DB.borr=DB.borr||{})[c.id]=today();cur=null;saveDraft();renderList();renderEditor();$("layout").classList.remove("editing");toast("Cliente borrado")};
   {const inp=$("cD"),box=$("cDsug");let L=[],ix=-1;
     const elegir=i=>{inp.value=i.n;if(+i.p>0&&!$("cP").value)$("cP").value=i.p;box.hidden=true;$("cP").focus()};
     const pinta=()=>{L=prodBuscar(inp.value);ix=-1;if(!inp.value.trim()||!L.length){box.hidden=!inp.value.trim();box.innerHTML=inp.value.trim()?'<div class="cdn">No está en la lista: se guarda como lo escribió ✍️</div>':"";return}
@@ -2843,6 +2844,9 @@ function juntarDB(B,L,R){B=B||{clientes:[]};
   if(L.prest||R.prest){const bp=(B.prest&&B.prest.lista)||[],lp=(L.prest&&L.prest.lista)||[],rp=(R.prest&&R.prest.lista)||[];
     const pid=x=>x.id||("x"+(x.fi==null?"":x.fi)+"·"+String(x.n||"").toUpperCase());
     M.prest=Object.assign({},R.prest||{},L.prest||{});M.prest.lista=porId(bp,lp,rp,pid,(b,l,r)=>{const o=campos(b,l,r,["ab","ints"]);o.ab=lista(b&&b.ab,l.ab,r.ab,kA);const li=lista(b&&b.ints,l.ints,r.ints,kA);if(li.length)o.ints=li;else delete o.ints;return o})}
+  /* Una cuenta solo se quita si alguien tocó "Borrar este cliente" (queda anotada en borr). Si otro aparato guardó una versión vieja sin ella, aquí se conserva */
+  {const bo=Object.assign({},R.borr||{},L.borr||{}),hay=new Set(M.clientes.map(c=>c.id));(L.clientes||[]).forEach(c=>{if(!hay.has(c.id)&&!bo[c.id]){M.clientes.push(c);hay.add(c.id)}});
+    M.clientes.forEach(c=>{delete bo[c.id]});if(Object.keys(bo).length)M.borr=bo;else delete M.borr}
   return M}
 /* 🛟 Recuperar: busca en las versiones guardadas hoy y en los últimos días compras, abonos y pagos que ya no están, y deja escoger cuáles volver a poner */
 (function(){const G=id=>document.getElementById(id);const b=G("rcBtn");if(!b)return;
@@ -2879,7 +2883,8 @@ async function traerCambiosDeOtros(){
   if(j.maestro.sal!==MSAL){const e=new Error("clave");e.txt="Desde otro aparato se cambió la contraseña. Cierre y vuelva a entrar para no perder nada.";throw e}
   const R=await aesDec(MK,j.maestro.d);let B=null;try{B=gBase?JSON.parse(gBase):null}catch(_){}
   try{REGISTRO.clientes(DB)}catch(_){}DB=juntarDB(B,DB,R);try{REGISTRO.base(DB)}catch(_){}if(cur)cur=DB.clientes.find(x=>x.id===cur.id)||null;gBase=JSON.stringify(R);window.__datAct=m[1];
-  try{gSnap=JSON.stringify(DB)}catch(_){}try{renderList();renderEditor()}catch(_){}try{pRender();cRender();pdRender();prRender()}catch(_){}try{clRender()}catch(_){}
+  try{gSnap=JSON.stringify(DB)}catch(_){}{const E=$("editor"),fo=document.activeElement,fi=fo&&E.contains(fo)?fo.id:"",V=cur?[...E.querySelectorAll("#fC [id],#fA [id]")].filter(x=>"value"in x&&x.type!=="file"&&x.tagName!=="BUTTON").map(x=>[x.id,x.value]):[];/* no perder lo que está escribiendo */
+  try{renderList();renderEditor()}catch(_){}if(cur){V.forEach(([i,v])=>{const x=$(i);if(x)x.value=v});if(fi&&$(fi))$(fi).focus()}}try{pRender();cRender();pdRender();prRender()}catch(_){}try{clRender()}catch(_){}
   toast("🔄 Se juntaron los cambios guardados desde otro aparato");return true}
 /* ☁️ Actualizar ahora: si hay cambios los guarda (junta lo de otros aparatos); si no, solo trae lo nuevo */
 window.__actAhora=async()=>{if(!DB)return"Entre con su clave primero";if(!(window.GHPUB&&GHPUB.tok()))return"Falta conectar: toque 💾 Guardar";
@@ -2889,6 +2894,8 @@ window.__actAhora=async()=>{if(!DB)return"Entre con su clave primero";if(!(windo
 function programarGuardado(){if(!(window.GHPUB&&GHPUB.tok())||!autoOn()||!DB)return;clearTimeout(gTimer);gTimer=setTimeout(()=>guardarNube(false),4000);setStatus()}
 async function guardarNube(manual){
   if(!(window.GHPUB&&GHPUB.tok()))return;
+  /* Está haciendo un cliente nuevo y todavía no le ha puesto nombre: se espera, no se le cierra ni se le quita */
+  if(cur&&DB.clientes.includes(cur)&&!String(cur.n||"").trim()&&$("eN")){if(manual){toast("✍️ Escriba el nombre del cliente para guardarlo");$("eN").focus()}else programarGuardado();setStatus("✍️ Escriba el nombre del cliente para guardarlo");return}
   {const vac=c=>!String(c.n||"").trim();const antes=DB.clientes.length;DB.clientes=DB.clientes.filter(c=>!(vac(c)&&!(c.compras||[]).length&&!(c.abonos||[]).length));
     let ren=0;DB.clientes.forEach(c=>{if(vac(c)){c.n="SIN NOMBRE "+(c.creado||today());ren++}});if(cur&&!DB.clientes.includes(cur)){cur=null;try{$("layout").classList.remove("editing")}catch(_){}}
     if(antes!==DB.clientes.length||ren){await saveDraft0();try{renderList();renderEditor()}catch(_){}if(ren)toast(`Había ${ren} factura${ren===1?"":"s"} sin nombre: quedó como "SIN NOMBRE". Búsquela y póngale nombre.`)}}

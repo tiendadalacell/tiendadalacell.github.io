@@ -219,3 +219,7 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 
 ## 🚫 No cobrables (25/12/2026)
 - `c.nocob="AAAA-MM-DD"` (vacío = se cobra). `no-cobrables.js` lista las que tienen más de 1 año sin abonar (o sin fecha) y el dueño escoge cuáles apartar. `noCob(c)`: no se suma en Por cobrar, Pagos, Cobros, Resultados, Panel ni Estadísticas, ni sale en recordatorios de atrasados. Tampoco cuentan en número de cuentas, facturado, cobrado ni Excel (hoja aparte); solo salen al buscarlas por nombre. Las ventas y abonos por fecha (Resultados, Estadísticas) sí siguen, porque esa plata sí entró. El cliente sigue viendo su saldo.
+
+## 👤 Clientes que no se pierden (25/12/2026)
+- `guardarNube` espera si el cliente abierto no tiene nombre (antes lo borraba a los 4 s).
+- `DB.borr={id:fecha}`: cuentas borradas a propósito con "Borrar este cliente". `juntarDB` solo quita una cuenta si está ahí; si otro aparato guardó una versión sin ella, se conserva. Al borrar una cuenta por código hay que anotarla en `borr`.
