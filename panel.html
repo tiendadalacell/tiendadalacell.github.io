@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"panel.html",V:"97"};</script><script src="bitacora.js?v=4"></script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"panel.html",V:"98"};</script><script src="bitacora.js?v=5"></script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Panel · DALACELL STORE</title>
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><meta name="theme-color" content="#3B0F8C"><link rel="manifest" href="manifest.webmanifest">
@@ -425,11 +425,11 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     var h=kpi("Productos",ven.length,C.length+" categorías")+kpi("Sin precio",sinP,"salen como “Consultar”")+(pend?kpi("Sin publicar","Sí","toque 🚀 Publicar","hot"):kpi("Tienda","Al día","todo publicado"));
     var s=null;try{s=JSON.parse(sessionStorage.getItem(LK)||"null")}catch(_){}
     var DB=s&&PUB&&PUB.maestro&&s.s===PUB.maestro.sal?await abrirDB(s.k):null;
-    if(DB){var cl=DB.clientes||[],sal=0;cl.forEach(function(c){var t=(c.compras||[]).reduce(function(a,x){return a+(+x.p||0)*(+x.c||1)},0),ab=(c.abonos||[]).reduce(function(a,x){return a+(+x.m||0)},0);sal+=Math.max(0,t-ab)});
+    if(DB){var cl=DB.clientes||[],sal=0,nCl=0;cl.forEach(function(c){var t=(c.compras||[]).reduce(function(a,x){return a+(+x.p||0)*(+x.c||1)},0),ab=(c.abonos||[]).reduce(function(a,x){return a+(+x.m||0)},0);if(!(c.nocob&&t-ab>0)){sal+=Math.max(0,t-ab);nCl++}});
       var pr=(DB.prest&&DB.prest.lista)||[],ps=0,pv=0,hoy=new Date().toISOString().slice(0,10);
       pr.forEach(function(p){var tot=(+p.pr||0)+(+p.in||0)+(p.ints||[]).reduce(function(a,x){return a+(+x.m||0)},0),ab=(p.ab||[]).reduce(function(a,x){return a+(+x.m||0)},0),sd=p.canc?0:tot-ab;if(sd>0){ps+=sd;pv++}});
       var ped=(DB.pedidos||[]).filter(function(p){return p.est==="pendiente"}).length;
-      h+=kpi("Clientes",cl.length,"cuentas de la tienda")+kpi("Por cobrar (tienda)",money(sal))+kpi("Préstamos activos",pv,money(ps)+" por cobrar")+kpi("Pedidos pendientes",ped,"",ped?"hot":"");
+      h+=kpi("Clientes",nCl,"cuentas de la tienda")+kpi("Por cobrar (tienda)",money(sal))+kpi("Préstamos activos",pv,money(ps)+" por cobrar")+kpi("Pedidos pendientes",ped,"",ped?"hot":"");
       if(ped){$("bdPed").hidden=false;$("bdPed").textContent=ped}var H=hoyDatos(DB);if(H.atr){$("bdVen").hidden=false;$("bdVen").textContent=H.atr+(H.atr===1?" atrasado":" atrasados");$("ptCob").hidden=false;$("ptCob").textContent=H.atr}}
     else{h+=kpi("Clientes y cobros","🔒","entre una vez a Clientes para ver los números");}
     $("kpis").innerHTML=h;regContar()}
@@ -673,7 +673,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
 </script>
 <script src="panel-apps.js?v=2"></script>
 <script src="cli-avisos.js?v=4" defer></script>
-<script src="nube-dueno.js?v=8"></script><script>window.__actAhora=async function(){return"recarga"}</script><script src="actualizar-ahora.js?v=1" defer></script><script src="estadisticas.js?v=4" defer></script>
+<script src="nube-dueno.js?v=8"></script><script>window.__actAhora=async function(){return"recarga"}</script><script src="actualizar-ahora.js?v=1" defer></script><script src="estadisticas.js?v=5" defer></script>
 <script>document.write('<script src="drive-config.js?v='+Date.now()+'"><\/script>')</script><script src="drive-respaldo.js?v=8"></script>
 <script>/* Secciones del Panel como cuadritos: se abren al tocarlos */
 (function(){

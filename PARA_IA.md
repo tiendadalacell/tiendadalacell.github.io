@@ -216,3 +216,6 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 
 ## 📱 IMEI (25/12/2026)
 - `imei.js` (en `admin.html`): `v.imei=[[imei1,imei2],…]`, uno por unidad. Las casillas salen solas si el nombre parece celular (`IMEI.esCel`). Al pasar la venta a una cuenta va en `ni` (nota privada: el cliente no la ve).
+
+## 🚫 No cobrables (25/12/2026)
+- `c.nocob="AAAA-MM-DD"` (vacío = se cobra). `no-cobrables.js` lista las que tienen más de 1 año sin abonar (o sin fecha) y el dueño escoge cuáles apartar. `noCob(c)`: no se suma en Por cobrar, Pagos, Cobros, Resultados, Panel ni Estadísticas, ni sale en recordatorios de atrasados. Tampoco cuentan en número de cuentas, facturado, cobrado ni Excel (hoja aparte); solo salen al buscarlas por nombre. Las ventas y abonos por fecha (Resultados, Estadísticas) sí siguen, porque esa plata sí entró. El cliente sigue viendo su saldo.
