@@ -15,6 +15,8 @@ small{color:#A898D6}
 </style></head><body><div class="w">
 <h1>📁 Copias en Google Drive</h1>
 <p class="sub">Se arregla una sola vez (unos 5 minutos). Después las copias se hacen <b>solas cada 30 minutos</b>, sin ventanas de Google, aunque la computadora esté apagada.</p>
+<div style="background:#16101f;border:2px solid #7C3AED;border-radius:16px;padding:14px 18px;margin:0 0 18px"><b>📎 ¿Ya tenía las copias activadas? Solo actualice el código para guardar las facturas:</b><br>
+1. Toque <b>📋 Copiar código</b> (paso 2, aquí abajo).<br>2. Abra <a href="https://script.google.com/home" target="_blank" rel="noopener">script.google.com</a> con brianyzaack@gmail.com y entre al proyecto <b>DALACELL Respaldos</b>.<br>3. Borre todo el código viejo, pegue el nuevo y toque 💾 <b>Guardar</b>.<br>4. Arriba: <b>Implementar</b> → <b>Administrar implementaciones</b> → lápiz ✏️ → en <b>Versión</b> escoja <b>Nueva versión</b> → <b>Implementar</b>.<br>5. Baje al último paso de esta página y toque <b>Guardar y probar</b>. El enlace es el mismo.<br><small>No haga una implementación nueva: cambiaría el enlace.</small></div>
 <ol>
 <li><b>Abra Google Apps Script</b> con la cuenta <b>brianyzaack@gmail.com</b>. Se abre un proyecto nuevo.<br><a class="btn" href="https://script.new" target="_blank" rel="noopener">Abrir script.new ↗</a></li>
 <li><b>Copie este código</b>. En el proyecto nuevo, borre todo lo que aparece y pegue el código.<br><button class="btn" id="cp" type="button">📋 Copiar código</button><textarea id="code" readonly>// © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados.
@@ -49,12 +51,27 @@ function copiaAutomatica() {
 function doPost(e) {
   try {
     var t = e.postData.contents, d = JSON.parse(t);
+    if (d &amp;&amp; d.tipo === &quot;factura-dalacell&quot;) return salida(factura(d));
     if (!d || d.tipo !== &quot;respaldo-auto-dalacell&quot;) throw new Error(&quot;no es una copia de DALACELL&quot;);
     guardar(t, &quot;programa&quot;);
     return salida({ ok: true });
   } catch (err) { return salida({ ok: false, error: String(err) }); }
 }
-function doGet() { return salida({ ok: true, dalacell: true }); }
+function doGet() { return salida({ ok: true, dalacell: true, facturas: true }); }
+
+// Fotos y PDF de las facturas: carpeta &quot;DALACELL Facturas&quot;, una carpeta por mes. No se borran solas.
+function factura(d) {
+  if (!/^fac[a-z0-9]+$/.test(d.id || &quot;&quot;) || !/^(image\/[\w.+-]+|application\/pdf)$/.test(d.mime || &quot;&quot;)) throw new Error(&quot;archivo no permitido&quot;);
+  var mes = /^\d{4}-\d{2}/.test(d.fecha || &quot;&quot;) ? d.fecha.slice(0, 7) : Utilities.formatDate(new Date(), &quot;America/Costa_Rica&quot;, &quot;yyyy-MM&quot;);
+  var raiz = sub(DriveApp.getRootFolder(), &quot;DALACELL Facturas&quot;), c = sub(raiz, mes);
+  var ext = d.mime === &quot;application/pdf&quot; ? &quot;pdf&quot; : d.mime === &quot;image/png&quot; ? &quot;png&quot; : &quot;jpg&quot;;
+  var limpio = function (t) { return String(t || &quot;&quot;).replace(/[\\\/:*?&quot;&lt;&gt;|]+/g, &quot; &quot;).trim().slice(0, 50); };
+  var nombre = [d.fecha, limpio(d.cliente), limpio(d.articulo), limpio(d.factura), d.id].filter(String).join(&quot; - &quot;) + &quot;.&quot; + ext;
+  var ya = c.getFilesByName(nombre);
+  var f = ya.hasNext() ? ya.next() : c.createFile(Utilities.newBlob(Utilities.base64Decode(d.datos), d.mime, nombre));
+  return { ok: true, id: f.getId(), url: f.getUrl() };
+}
+function sub(p, n) { var it = p.getFoldersByName(n); return it.hasNext() ? it.next() : p.createFolder(n); }
 
 function carpeta() { var it = DriveApp.getFoldersByName(CARPETA); return it.hasNext() ? it.next() : DriveApp.createFolder(CARPETA); }
 function guardar(texto, origen) {
@@ -84,7 +101,7 @@ $("gd").onclick=async function(){var u=$("url").value.trim(),r=$("res");r.classN
   $("gd").disabled=true;$("gd").textContent="Probando…";
   try{var x=await fetch(u+"?prueba="+Date.now());var j=await x.json();if(!j.dalacell)throw new Error("respuesta rara");
     localStorage.setItem("dalacell-drive-script",u);localStorage.removeItem("dalacell-drive-ult");
-    r.className="ok si";r.innerHTML="✅ <b>Listo.</b> Las copias en Google Drive quedan activadas. Vuelva al programa: el 📁 se pone verde con la primera copia.";}
+    r.className="ok si";r.innerHTML="✅ <b>Listo.</b> Las copias en Google Drive quedan activadas. Vuelva al programa: el 📁 se pone verde con la primera copia."+(j.facturas?"<br>📎 Las fotos y PDF de las facturas también se guardan.":"<br>⚠️ Las facturas todavía no: falta actualizar el código (cuadro de arriba).");}
   catch(e){r.className="ok no";r.textContent="No respondió. Revise que en el paso 5 haya escogido «Quién tiene acceso: Cualquier persona» y que copió la URL de la aplicación web. ("+(e.message||e)+")"}
   $("gd").disabled=false;$("gd").textContent="✅ Guardar y probar"};
 </script></body></html>

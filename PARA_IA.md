@@ -201,3 +201,8 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - El dueño **no quiere** el cuadro "Hoy" en el Panel (se quitó el 23/12/2026). `hoyDatos` solo alimenta el número rojo de atrasados; mismas cuentas que `prInfo` de `admin-clientes.html`.
 - Los cuadros que se abren (portada, destino de pedidos, apps, seguridad) se agregan solos a `#ajT` (Ajustes). "Cómo va el negocio" entra en `#dinT`.
 - `admin.html#precios` abre 🏷️ Precios por grupo. El número rojo de Cobros cuenta solo préstamos atrasados.
+
+## 📎 Facturas con foto o PDF (25/12/2026)
+- `facturas.js` (lo carga `admin.html`): cada venta lleva `v.adj=[{id,n,t}]`. El archivo vive en IndexedDB `dalacell-facturas` y sube a Google Drive (carpeta "DALACELL Facturas"/mes) con el Apps Script de `respaldo-drive.html` (`tipo:"factura-dalacell"`). Nunca va al repositorio.
+- Solo sube lo que quedó ligado a una venta ya guardada con la clave. El `id` va en el nombre del archivo de Drive para hallarlo desde otro aparato.
+- Ventas: `v.q` = cantidad; `v.c` y `v.p` son el **total** de la línea. Sin `q` es 1.
