@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-23T15:17:43.000Z",
-  "notas": "🧹 Se quitaron 176 productos repetidos; el que quedó sale con sus dos proveedores.",
+  "v": "2026-12-25T16:33:10.000Z",
+  "notas": "Artículos y ventas: Limpiar regresa a la primera línea",
   "paginas": {
     "acceder.html": "52",
     "admin-clientes.html": "209",
-    "admin.html": "112",
+    "admin.html": "113",
     "app.html": "55",
     "aprobar.html": "23",
     "catalogo.html": "71",
