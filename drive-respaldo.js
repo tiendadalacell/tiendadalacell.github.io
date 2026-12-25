@@ -6,7 +6,7 @@
 (function(){
   try{if(window.SUB||sessionStorage.getItem("dalacell-sub")||localStorage.getItem("dalacell-sub-rec"))return}catch(_){}
   var CADA=30*60000;
-  var LS=["dalacell-ventas-excel","dalacell-gastos","dalacell-proveedores","dalacell-revendedores"];
+  var LS=["dalacell-ventas-excel","dalacell-gastos","dalacell-proveedores","dalacell-revendedores","dalacell-registro"];
   var ARCH=["clientes.js","tienda-productos.js","tienda-config.js","tienda-borrador.js","seguridad.js","supabase-config.js","version.json"];
   var ls=function(k){try{return localStorage.getItem(k)}catch(_){return null}};
   var lset=function(k,v){try{(window.__lsOrig||Storage.prototype.setItem).call(localStorage,k,v)}catch(_){}};

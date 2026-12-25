@@ -7,7 +7,7 @@
   var REF=(/https:\/\/([^.]+)\./.exec(C.url)||[])[1],SKEY="sb-"+REF+"-auth-token";
   var CLAVES=["dalacell-ventas-excel","dalacell-gastos","dalacell-proveedores","dalacell-revendedores","dalacell-gh-token"];
   var ls={get:function(k){try{return localStorage.getItem(k)}catch(_){return null}},
-          set:function(k,v){try{(window.__lsOrig||Storage.prototype.setItem).call(localStorage,k,v)}catch(_){}},
+          set:function(k,v){window.__sinReg=1;/* lo que baja de la nube no lo hizo este aparato */try{(window.__lsOrig||Storage.prototype.setItem).call(localStorage,k,v)}catch(_){}window.__sinReg=0},
           del:function(k){try{localStorage.removeItem(k)}catch(_){}}};
   if(window.SUB||ls.get("dalacell-sub-rec"))return;
   try{if(sessionStorage.getItem("dalacell-sub"))return}catch(_){}

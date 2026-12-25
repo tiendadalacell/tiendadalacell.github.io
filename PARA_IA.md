@@ -206,3 +206,10 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - `facturas.js` (lo carga `admin.html`): cada venta lleva `v.adj=[{id,n,t}]`. El archivo vive en IndexedDB `dalacell-facturas` y sube a Google Drive (carpeta "DALACELL Facturas"/mes) con el Apps Script de `respaldo-drive.html` (`tipo:"factura-dalacell"`). Nunca va al repositorio.
 - Solo sube lo que quedó ligado a una venta ya guardada con la clave. El `id` va en el nombre del archivo de Drive para hallarlo desde otro aparato.
 - Ventas: `v.q` = cantidad; `v.c` y `v.p` son el **total** de la línea. Sin `q` es 1.
+
+## 📒 Pasar ventas a una cuenta (25/12/2026)
+- `a-factura.js` (en `admin.html` y `admin-clientes.html`): lo pendiente va en `localStorage["dalacell-a-factura"]`; Facturación lo muestra y el dueño confirma (`saveDraft`, con clave). Cada compra lleva `vta` (id o ids de la venta) para no repetirla. `vta`, `co`, `pv` y `nf` no se publican al cliente.
+
+## 📜 Registro (25/12/2026)
+- `bitacora.js` va en el `<head>`, **antes** del candado de clave: compara lo anterior con lo nuevo y anota solo lo que quedó guardado. Clientes: `REGISTRO.clientes(DB)` en `saveDraft0`; si reemplaza `DB` por algo que no hizo el usuario, llame `REGISTRO.base(DB)`.
+- Se ve en `panel.html#registro`. Va a `nube_dueno` (clave `dalacell-registro:<aparato>`) y a las copias de Drive.

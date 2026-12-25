@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"209"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"210"};</script><script src="bitacora.js?v=1"></script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1141,7 +1141,7 @@ async function saveDraft(){let ahora="";try{ahora=JSON.stringify(DB)}catch(_){}
   try{renderList();renderEditor()}catch(_){}try{pRender();cRender();pdRender();prRender()}catch(_){}try{clRender()}catch(_){}
   toast("✋ Cambio cancelado: no se guardó")}
 async function saveDraft0(){
-  dirty=true;setStatus();try{pRender();cRender();pdRender();prRender()}catch(_){}
+  try{REGISTRO.clientes(DB)}catch(_){}dirty=true;setStatus();try{pRender();cRender();pdRender();prRender()}catch(_){}
   try{const d=await aesEnc(MK,DB,true);sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d,t:Date.now()}))||setStatus("⚠ No se pudo guardar el borrador")}catch(e){}
   histGuardar("automática");
   programarGuardado();
@@ -2879,7 +2879,7 @@ async function traerCambiosDeOtros(){
   const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));if(!j.maestro)return false;
   if(j.maestro.sal!==MSAL){const e=new Error("clave");e.txt="Desde otro aparato se cambió la contraseña. Cierre y vuelva a entrar para no perder nada.";throw e}
   const R=await aesDec(MK,j.maestro.d);let B=null;try{B=gBase?JSON.parse(gBase):null}catch(_){}
-  DB=juntarDB(B,DB,R);if(cur)cur=DB.clientes.find(x=>x.id===cur.id)||null;gBase=JSON.stringify(R);window.__datAct=m[1];
+  try{REGISTRO.clientes(DB)}catch(_){}DB=juntarDB(B,DB,R);try{REGISTRO.base(DB)}catch(_){}if(cur)cur=DB.clientes.find(x=>x.id===cur.id)||null;gBase=JSON.stringify(R);window.__datAct=m[1];
   try{gSnap=JSON.stringify(DB)}catch(_){}try{renderList();renderEditor()}catch(_){}try{pRender();cRender();pdRender();prRender()}catch(_){}try{clRender()}catch(_){}
   toast("🔄 Se juntaron los cambios guardados desde otro aparato");return true}
 /* ☁️ Actualizar ahora: si hay cambios los guarda (junta lo de otros aparatos); si no, solo trae lo nuevo */
@@ -3672,7 +3672,7 @@ async function start(raw){
   /* Lo publicado: si DB salió de ahí mismo no se descifra dos veces (abre más rápido) */
   try{if(PUB&&PUB.maestro&&PUB.maestro.sal===MSAL)gBase=(gLastDB&&!dirty&&!pending)?gLastDB:JSON.stringify(await aesDec(MK,PUB.maestro.d))}catch(_){}
   setStatus();if(pending){setStatus("Falta pegar el archivo en GitHub");$("status").classList.add("dirty")}
-  try{gSnap=JSON.stringify(DB)}catch(_){}
+  try{gSnap=JSON.stringify(DB)}catch(_){}try{REGISTRO.base(DB)}catch(_){}
   document.body.classList.remove("locked");renderList();renderEditor();showPend();vista();prAlertas();try{ghLbl();setStatus()}catch(_){}
   // Prepara las llaves de las cuentas en segundo plano para que 💾 Guardar sea rápido
   setTimeout(async()=>{try{const vistos=new Set();for(const c of DB.clientes){const k=norm(c.code);if(vistos.has(k))continue;vistos.add(k);await clientKey(c.code,DB.sal);await new Promise(r=>setTimeout(r,vistos.size%5===0?120:15))}}catch(_){}},6000);
@@ -4350,7 +4350,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
 .chvac{flex:1;display:grid;place-content:center;text-align:center;color:var(--muted,#5B6576);padding:20px}.chvac div{font-size:48px}
 .chpkw{position:absolute;inset:0;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:16px;z-index:2}.chpkw[hidden]{display:none!important}.chpk{width:min(380px,100%);display:flex;flex-direction:column;gap:10px}.chpk label{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;font-weight:500;color:#141A24;margin:0;padding:8px 10px;border:1px solid #E6E9EF;border-radius:12px;cursor:pointer}.chpk label input{width:20px;height:20px}.chpk input[name=nom]{padding:10px 12px;border:1.5px solid #DFE3EA;border-radius:12px;font:inherit}
 @media(max-width:720px){.chw{grid-template-columns:1fr;height:calc(100vh - 28px)}.chm.conv .chl{display:none}.chm:not(.conv) .chc{display:none}.chback{display:inline-flex}}</style>
-<script src="atras.js" defer></script><script src="fac-lock.js?v=1" defer></script><script src="chat-flotante.js?v=3" defer></script>
+<script src="atras.js" defer></script><script src="fac-lock.js?v=1" defer></script><script src="a-factura.js?v=1" defer></script><script src="chat-flotante.js?v=3" defer></script>
 <script src="icono-vivo.js" defer></script><script src="calc-flotante.js?v=3" defer></script>
 <style>
 #vaBg{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:16px;background:#0008}#vaBg[hidden]{display:none}
@@ -4533,8 +4533,8 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
   (function esperar(n){if(listo()){cargar();setTimeout(function(){window.__subSync()},4000);setInterval(function(){if(!document.hidden)cargar()},90000);return}if(n<120)setTimeout(function(){esperar(n+1)},500)})(0);
   addEventListener("hashchange",function(){if(location.hash==="#cobros")cargar()});
 })();</script>
-<script src="nube-dueno.js?v=7"></script><script src="actualizar-ahora.js?v=1" defer></script><script src="planilla.js?v=1" defer></script>
-<script>document.write('<script src="drive-config.js?v='+Date.now()+'"><\/script>')</script><script src="drive-respaldo.js?v=7"></script>
+<script src="nube-dueno.js?v=8"></script><script src="actualizar-ahora.js?v=1" defer></script><script src="planilla.js?v=1" defer></script>
+<script>document.write('<script src="drive-config.js?v='+Date.now()+'"><\/script>')</script><script src="drive-respaldo.js?v=8"></script>
 <!-- ✨ Mejoras de apariencia (dic 2026): estado de guardado claro, aviso cuando no se sube a internet, menú Herramientas y botones legibles. Solo cambia cómo se ve; no toca los datos. -->
 <style>
 @keyframes gin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}

@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"118"};</script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"119"};</script><script src="bitacora.js?v=1"></script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -613,6 +613,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
           <div class="ag">
             <div><label>Fecha de compra</label><input type="date" id="vF" required></div>
             <div><label>Cliente</label><input id="vCl" list="dlCl" required placeholder="Nombre del cliente"></div>
+            <div><label>📒 Agregar a su cuenta</label><select id="vCta"><option value="">No agregar a ninguna cuenta</option></select></div>
             <div><label>Factura</label><input id="vFac" placeholder="N° de factura"></div>
             <div><label>Revendedor</label><input id="vRev" list="dlRev" placeholder="Quién lo vendió (opcional)"></div>
             <div><label>Tiempo para pagar</label><select id="vLim"><option value="">Contado</option><option>15 DÍAS</option><option>1 MES</option><option>2 MESES</option><option>3 MESES</option><option>6 MESES</option><option>1 AÑO</option><option>2 AÑOS</option></select></div>
@@ -627,7 +628,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
           <div class="abtns"><button class="btn main" id="vB">➕ Agregar venta</button><button type="button" class="btn act" id="vX">Vaciar</button></div>
           <datalist id="dlCl"></datalist><datalist id="dlA"></datalist><datalist id="dlPv"></datalist><datalist id="dlRev"></datalist>
         </form></details>
-      <div class="abulk" id="aBulk" hidden><b id="aSelN">0</b> marcados<span id="aBCatW"> → <select id="aBCat"></select><button type="button" class="btn main small" id="aBGo">➕ Agregar al catálogo</button></span><button type="button" class="btn small" id="aBDel" style="background:#C2361F;color:#fff">🗑 Eliminar marcados</button><button type="button" class="btn ghost small" id="aBNo">Desmarcar</button></div>
+      <div class="abulk" id="aBulk" hidden><b id="aSelN">0</b> marcados<span id="aBCatW"> → <select id="aBCat"></select><button type="button" class="btn main small" id="aBGo">➕ Agregar al catálogo</button></span><button type="button" class="btn main small" id="aBCta">📒 Pasar a la cuenta de un cliente</button><button type="button" class="btn small" id="aBDel" style="background:#C2361F;color:#fff">🗑 Eliminar marcados</button><button type="button" class="btn ghost small" id="aBNo">Desmarcar</button></div>
       <div id="rvTop" hidden></div>
       <div class="panel"><div class="iscroll"><table class="itbl atbl" id="aTbl"></table></div></div>
     </div>
@@ -1205,8 +1206,8 @@ $("aF").onsubmit=async e=>{e.preventDefault();if(!AV)AV={archivo:"(ventas agrega
   const N=L.map((d,i)=>{const q=vCant(d),p=vNum(d.querySelector(".vp"))*q,v={id:i?id+"-"+i:id,web:1,f:$("vF").value,cl:x("vCl"),tel:"",a:d.querySelector(".va").value.trim(),pv:d.querySelector(".vv").value.trim(),fac:x("vFac"),rev:x("vRev"),q,c:vNum(d.querySelector(".vc"))*q,p,s:lim?p:0,lim,gar:$("vGar").value,nota:x("vN"),ft:""};v.ft=aSumar(v.f,v.lim);aCalc(v);return v});
   if($("vB").disabled)return;$("vB").disabled=true;try{if(window.FACTURAS&&!(await FACTURAS.tomar(N)))return}finally{$("vB").disabled=false}
   let np=0;N.forEach(v=>{if(v.pv&&!pvDe(v.pv)){PV.push({n:v.pv,tel:"",web:""});np++}});if(np)pvGuardar();
-  AV.L.unshift(...N);N.forEach(aMostrar);xGuardar();const g=N.reduce((a,v)=>a+v.g,0),u=N.reduce((a,v)=>a+v.q,0),cl=N[0].cl;vLimpiar();aVista="ventas";aOrd={k:"f",d:-1};aRender();
-  toast(`➕ ${cl}: ${N.length} artículo${N.length===1?"":"s"}, ${u} unidad${u===1?"":"es"} · ganancia ${money(g)}`);$("vCl").focus({preventScroll:true})};
+  AV.L.unshift(...N);N.forEach(aMostrar);xGuardar();const g=N.reduce((a,v)=>a+v.g,0),u=N.reduce((a,v)=>a+v.q,0),cl=N[0].cl,cta=$("vCta").value;vLimpiar();if(window.A_FACTURA)A_FACTURA.casilla();aVista="ventas";aOrd={k:"f",d:-1};aRender();
+  toast(`➕ ${cl}: ${N.length} artículo${N.length===1?"":"s"}, ${u} unidad${u===1?"":"es"} · ganancia ${money(g)}`);$("vCl").focus({preventScroll:true});if(cta&&window.A_FACTURA)A_FACTURA.pasar(N,cta)};
 $("aCargar").onclick=()=>$("aFile").click();
 $("aFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const b=$("aCargar"),lbl=b.textContent;b.disabled=true;b.textContent="Leyendo…";
   try{await cargarXLSX();const wb=XLSX.read(new Uint8Array(await f.arrayBuffer()),{type:"array",cellDates:true});const r=aLeer(wb);
@@ -1353,7 +1354,7 @@ function aRender(){
     $("aTbl").innerHTML=`<thead><tr>${XCOLS.map(([k,t,ty])=>aTh(k==="a"?"n":k,t,ty==="num"||k==="g")).join("")}<th class="xdc"><label class="xall" title="Marcar todas"><input type="checkbox" id="vAll"> Todas</label></th></tr></thead><tbody>${l.map(v=>xFila(v)).join("")}<tr class="tot"><td colspan="2" class="fx1 ftot">Total (${l.length} ventas)</td><td class="n">${l.reduce((a,v)=>a+(+v.q||1),0)}</td><td class="n">${money(tc)}</td><td class="n">${money(tp)}</td><td colspan="4"></td><td class="n">${money(tg)}</td><td colspan="8"></td></tr></tbody>`;
   }
   $("aTbl").classList.toggle("xgrid",aVista==="ventas");$("aTbl").classList.toggle("xart",aVista==="arts");aBulkUpd()}
-function aBulkUpd(){const n=aVista==="arts"?aSel.size:aVista==="ventas"?vSel.size:0;$("aBulk").hidden=!n;$("aSelN").textContent=n;$("aBCatW").hidden=aVista!=="arts"}
+function aBulkUpd(){const n=aVista==="arts"?aSel.size:aVista==="ventas"?vSel.size:0;$("aBulk").hidden=!n;$("aSelN").textContent=n;$("aBCatW").hidden=aVista!=="arts";$("aBCta").hidden=aVista!=="ventas"}
 const fechaC=f=>{const[y,m,d]=f.split("-");return`${d}/${m}/${y}`};
 function aAgregar(k,cat,nom,precio){if(!C.some(c=>c.cat===cat))C.push({cat,items:[]});const ci=C.findIndex(c=>c.cat===cat);
   C[ci].items.unshift({id:newId(),n:nom,d:"",p:Math.max(0,parseInt(precio)||0),t:["nuevo"],f:hoyCR(),ic:"chip"});aSel.delete(k)}
@@ -1851,11 +1852,11 @@ document.addEventListener("dragstart",function(e){e.preventDefault()});
 document.addEventListener("selectstart",function(e){if(!ok(e.target))e.preventDefault()});
 document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==="u"||k==="s"||k==="p"||(e.shiftKey&&(k==="i"||k==="j"||k==="c"))))e.preventDefault();if(k==="f12")e.preventDefault()});
 if(navigator.share){try{navigator.share=function(){return Promise.reject(new Error("Compartir requiere permiso del dueño"))}}catch(_){}}})()</script>
-<script src="atras.js" defer></script><script src="fac-lock.js?v=1" defer></script><script src="calc-flotante.js?v=3" defer></script><script src="precios-grupo.js?v=2" defer></script><script src="facturas.js?v=1" defer></script><script src="chat-flotante.js?v=3" defer></script>
+<script src="atras.js" defer></script><script src="fac-lock.js?v=1" defer></script><script src="calc-flotante.js?v=3" defer></script><script src="precios-grupo.js?v=2" defer></script><script src="facturas.js?v=1" defer></script><script src="a-factura.js?v=1" defer></script><script src="chat-flotante.js?v=3" defer></script>
 <script src="icono-vivo.js" defer></script>
 <script src="cli-avisos.js?v=4" defer></script>
-<script src="nube-dueno.js?v=7"></script><script src="actualizar-ahora.js?v=1" defer></script>
-<script>document.write('<script src="drive-config.js?v='+Date.now()+'"><\/script>')</script><script src="drive-respaldo.js?v=7"></script>
+<script src="nube-dueno.js?v=8"></script><script src="actualizar-ahora.js?v=1" defer></script>
+<script>document.write('<script src="drive-config.js?v='+Date.now()+'"><\/script>')</script><script src="drive-respaldo.js?v=8"></script>
 <script>window.GUARDADO_CLARO={status:"status",row:".actrow",despues:"header.top",guardar:"ghPub",despuesConectar:function(){try{modoGuardar();guardarTienda(true)}catch(_){}}}</script><script src="guardado-claro.js?v=1"></script>
 </body>
 </html>

@@ -1,10 +1,10 @@
 {
   "v": "2026-12-25T16:33:10.000Z",
-  "notas": "Artículos y ventas: ahora puede guardar la foto o el PDF de cada factura",
+  "notas": "Nuevo: 📜 Registro en el Panel con todo lo que se hace, y pasar ventas a la cuenta del cliente",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "209",
-    "admin.html": "118",
+    "admin-clientes.html": "210",
+    "admin.html": "119",
     "app.html": "55",
     "aprobar.html": "23",
     "catalogo.html": "71",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "43",
     "index.html": "64",
-    "panel.html": "93",
+    "panel.html": "94",
     "pedido.html": "39",
     "equipo.html": "24",
     "factura.html": "23",
