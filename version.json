@@ -1,10 +1,10 @@
 {
   "v": "2026-12-25T16:33:10.000Z",
-  "notas": "Artículos y ventas: Limpiar regresa a la primera línea",
+  "notas": "Artículos y ventas: Enter guarda y baja; si falta el cliente o el artículo, le avisa",
   "paginas": {
     "acceder.html": "52",
     "admin-clientes.html": "209",
-    "admin.html": "113",
+    "admin.html": "114",
     "app.html": "55",
     "aprobar.html": "23",
     "catalogo.html": "71",
