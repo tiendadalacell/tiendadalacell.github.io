@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-25T21:55:54.000Z",
-  "notas": "Arreglado: el cliente nuevo ya no se quita mientras lo está haciendo",
+  "v": "2026-12-25T22:11:57.000Z",
+  "notas": "Facturación: a quién cobrarle hoy con WhatsApp, y botón + Abono rápido en cada cliente",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "216",
-    "admin.html": "123",
+    "admin-clientes.html": "217",
+    "admin.html": "124",
     "app.html": "55",
     "aprobar.html": "23",
     "catalogo.html": "71",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "43",
     "index.html": "64",
-    "panel.html": "98",
+    "panel.html": "99",
     "pedido.html": "39",
     "equipo.html": "24",
     "factura.html": "23",

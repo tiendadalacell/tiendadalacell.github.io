@@ -223,3 +223,6 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 ## 👤 Clientes que no se pierden (25/12/2026)
 - `guardarNube` espera si el cliente abierto no tiene nombre (antes lo borraba a los 4 s).
 - `DB.borr={id:fecha}`: cuentas borradas a propósito con "Borrar este cliente". `juntarDB` solo quita una cuenta si está ahí; si otro aparato guardó una versión sin ella, se conserva. Al borrar una cuenta por código hay que anotarla en `borr`.
+
+## 📋 A quién cobrarle hoy y + Abono (25/12/2026)
+- `hoyHtml()` llena Facturación cuando no hay búsqueda: `fEstado==="at"`, primero sin aviso en 7 días (`DB.atrEnv`) y mayor saldo. `atrMandar(c)` manda el WhatsApp (también lo usa Atrasados). `aboAbrir(id)` = abono rápido (avisa si es repetido o mayor al saldo). Fechas anteriores a 2010 son celdas vacías del Excel.
