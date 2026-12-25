@@ -1,10 +1,10 @@
 {
   "v": "2026-12-25T16:33:10.000Z",
-  "notas": "Artículos y ventas: Enter guarda y baja; si falta el cliente o el artículo, le avisa",
+  "notas": "Artículos y ventas: con dos ventanas abiertas ya no se pierden ventas",
   "paginas": {
     "acceder.html": "52",
     "admin-clientes.html": "209",
-    "admin.html": "114",
+    "admin.html": "115",
     "app.html": "55",
     "aprobar.html": "23",
     "catalogo.html": "71",
