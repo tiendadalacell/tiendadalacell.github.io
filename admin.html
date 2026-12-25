@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"115"};</script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"116"};</script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1204,8 +1204,10 @@ $("aFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)
     AV={archivo:f.name,hoja:r.hoja,fecha:new Date().toISOString(),L:[...prev,...r.L.map(v=>ed.get(v.id)||v)]};try{localStorage.setItem(AK,JSON.stringify(AV))}catch(_){toast("El Excel es muy grande para guardarlo en este aparato; igual lo puede usar ahora.")}
     const np=pvLeerExcel(wb);pvTraer();const rep=aQuitarRep();if(rep)setTimeout(()=>toast(`🧹 Se quitaron ${rep} ventas repetidas`),2600);aSel.clear();aVista="ventas";aOrd={k:"f",d:-1};aRender();toast(`✅ ${r.L.length} ventas leídas de “${r.hoja}”${np?` y ${np} proveedores`:""}`)}
   catch(err){toast("No se pudo leer el Excel. Revise su internet e intente otra vez.")}finally{b.disabled=false;b.textContent=lbl}};
-function aFiltrar(){const d1=$("aD1").value,d2=$("aD2").value,q=aNorm($("aQ").value),mes=$("aMes").value,pv=$("aProv").value,oc=$("aOcul").checked;
-  return AV.L.filter(v=>(!oc||!aNoProd(v.a))&&(!mes||String(v.f||"").slice(0,7)===mes)&&(!d1||(v.f&&v.f>=d1))&&(!d2||(v.f&&v.f<=d2))&&(!pv||v.pv===pv)&&(!q||aNorm([v.a,v.cl,v.pv,v.fac,v.rev,v.tel].join(" ")).includes(q)))}
+/* COSAS es una venta normal: siempre se ve. Al buscar se muestra todo, también lo oculto */
+const aOculta=n=>aNoProd(n)&&!/^COSAS$/.test(aNorm(n));
+function aFiltrar(){const d1=$("aD1").value,d2=$("aD2").value,q=aNorm($("aQ").value),mes=$("aMes").value,pv=$("aProv").value,oc=$("aOcul").checked&&!q;
+  return AV.L.filter(v=>(!oc||!aOculta(v.a))&&(!mes||String(v.f||"").slice(0,7)===mes)&&(!d1||(v.f&&v.f>=d1))&&(!d2||(v.f&&v.f<=d2))&&(!pv||v.pv===pv)&&(!q||aNorm([v.a,v.cl,v.pv,v.fac,v.rev,v.tel].join(" ")).includes(q)))}
 function aArts(L){const g=new Map();L.forEach(v=>{const k=aNorm(v.a);let o=g.get(k);if(!o){o={k,n:aTitulo(v.a),veces:0,c:0,p:0,gan:0,f:"",pv:"",cls:new Set()};g.set(k,o)}if(v.cl)o.cls.add(String(v.cl).trim());
     o.veces++;o.gan+=v.g;if(!o.f||v.f>=o.f){o.f=v.f;if(v.c)o.c=v.c;if(v.p)o.p=v.p;if(v.pv)o.pv=v.pv}else{if(!o.c&&v.c)o.c=v.c;if(!o.p&&v.p)o.p=v.p;if(!o.pv&&v.pv)o.pv=v.pv}});return[...g.values()]}
 function aOrdenar(l,num){const{k,d}=aOrd;return l.sort((a,b)=>{const x=a[k],y=b[k];return(typeof x==="number"?x-y:String(x||"").localeCompare(String(y||""),"es"))*d})}
@@ -1216,7 +1218,7 @@ function aFilGuardar(){try{localStorage.setItem(AFK,JSON.stringify({q:$("aQ").va
 // lo recién agregado siempre se ve: abre las fechas y quita los otros filtros que lo esconden
 function aMostrar(v){if(aFiltrar().includes(v))return"";const f=v.f||"";if($("aD2").value&&f>$("aD2").value){$("aD2").value=f;aHastaHoy=f===aHoy()}if($("aD1").value&&f<$("aD1").value)$("aD1").value=f;
   if($("aMes").value&&f.slice(0,7)!==$("aMes").value)$("aMes").value="";if($("aProv").value&&v.pv!==$("aProv").value)$("aProv").value="";if($("aQ").value&&!aFiltrar().includes(v))$("aQ").value="";
-  return aFiltrar().includes(v)?"":" · está guardada, pero no se ve por “Ocultar préstamos y favores”"}
+  if(!aFiltrar().includes(v))$("aOcul").checked=false;return""}
 (function(){try{const f=JSON.parse(localStorage.getItem(AFK)||"null");if(!f)return;$("aQ").value=f.q||"";$("aD1").value=f.d1||"";$("aD2").value=f.d2||"";aHastaHoy=!!f.hoy||(f.hoy===undefined&&!!f.d2&&f.d2<=aHoy()&&aDiasEntre(f.d2,aHoy())<=2);if(f.vista)aVista=f.vista;window._aFilMes=f.mes;window._aFilPv=f.pv}catch(_){}})();
 // ===== 🤝 Revendedores: sus clientes, comisión sobre la ganancia y pagos =====
 const RK="dalacell-revendedores";
