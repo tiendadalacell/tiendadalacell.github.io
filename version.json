@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-25T22:11:57.000Z",
-  "notas": "Facturación: a quién cobrarle hoy con WhatsApp, y botón + Abono rápido en cada cliente",
+  "v": "2026-12-25T22:22:53.000Z",
+  "notas": "Facturación: promesa de pago y recibo por WhatsApp al anotar un abono",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "217",
-    "admin.html": "124",
+    "admin-clientes.html": "218",
+    "admin.html": "125",
     "app.html": "55",
     "aprobar.html": "23",
     "catalogo.html": "71",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "43",
     "index.html": "64",
-    "panel.html": "99",
+    "panel.html": "100",
     "pedido.html": "39",
     "equipo.html": "24",
     "factura.html": "23",

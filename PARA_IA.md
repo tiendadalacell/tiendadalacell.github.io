@@ -226,3 +226,8 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 
 ## 📋 A quién cobrarle hoy y + Abono (25/12/2026)
 - `hoyHtml()` llena Facturación cuando no hay búsqueda: `fEstado==="at"`, primero sin aviso en 7 días (`DB.atrEnv`) y mayor saldo. `atrMandar(c)` manda el WhatsApp (también lo usa Atrasados). `aboAbrir(id)` = abono rápido (avisa si es repetido o mayor al saldo). Fechas anteriores a 2010 son celdas vacías del Excel.
+
+## 📅 Promesa de pago y 📲 recibo (25/12/2026)
+- `c.prom={f:día prometido, n:abonos que tenía, h:día en que se anotó}`; `""` = sin promesa (no usar delete: no llega a los otros aparatos). `promDe(c)` da hoy/mal/esp y se cumple sola con cualquier abono nuevo. El cliente no la ve.
+- `reciboVer(c,i)` sale después de `aboAbrir` y usa la plantilla de Abonos recibidos.
+- Mensajes a clientes: saludar SIEMPRE con `saludo(c)` (solo `nc`). `c.n` es privado y puede ser un apodo.
