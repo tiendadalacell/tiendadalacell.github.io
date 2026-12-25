@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-25T20:39:10.000Z",
-  "notas": "Facturación: lista de cuentas más atrasadas y lugar aparte de No cobrables que no se suman",
+  "v": "2026-12-25T20:44:46.000Z",
+  "notas": "Facturación: se quitó No cobrables, todo queda como antes",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "212",
-    "admin.html": "121",
+    "admin-clientes.html": "213",
+    "admin.html": "122",
     "app.html": "55",
     "aprobar.html": "23",
     "catalogo.html": "71",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "43",
     "index.html": "64",
-    "panel.html": "96",
+    "panel.html": "97",
     "pedido.html": "39",
     "equipo.html": "24",
     "factura.html": "23",
