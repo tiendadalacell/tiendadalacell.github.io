@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-25T21:08:20.000Z",
-  "notas": "Facturación: cuentas con más de 1 año sin abonar, usted escoge cuáles pasar a No cobrables y ya no salen en ninguna cuenta",
+  "v": "2026-12-25T21:41:05.000Z",
+  "notas": "Facturación: se quitó el cuadro de ⋯ Más; esos botones están en 🧰 Herramientas",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "214",
+    "admin-clientes.html": "215",
     "admin.html": "123",
     "app.html": "55",
     "aprobar.html": "23",
