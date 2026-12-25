@@ -213,3 +213,6 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 ## 📜 Registro (25/12/2026)
 - `bitacora.js` va en el `<head>`, **antes** del candado de clave: compara lo anterior con lo nuevo y anota solo lo que quedó guardado. Clientes: `REGISTRO.clientes(DB)` en `saveDraft0`; si reemplaza `DB` por algo que no hizo el usuario, llame `REGISTRO.base(DB)`.
 - Se ve en `panel.html#registro`. Va a `nube_dueno` (clave `dalacell-registro:<aparato>`) y a las copias de Drive.
+
+## 📱 IMEI (25/12/2026)
+- `imei.js` (en `admin.html`): `v.imei=[[imei1,imei2],…]`, uno por unidad. Las casillas salen solas si el nombre parece celular (`IMEI.esCel`). Al pasar la venta a una cuenta va en `ni` (nota privada: el cliente no la ve).

@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"119"};</script><script src="bitacora.js?v=1"></script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"120"};</script><script src="bitacora.js?v=2"></script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -599,7 +599,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
       <div class="ak" id="aK"></div>
       <div class="aseg" role="tablist"><button type="button" data-av="ventas" aria-pressed="false">🧾 Ventas (escribir como en Excel)</button><button type="button" data-av="arts" aria-pressed="true">🏷️ Artículos (para el catálogo)</button><button type="button" data-av="provs" aria-pressed="false">🏪 Proveedores</button><button type="button" data-av="revs" aria-pressed="false">🤝 Revendedores</button></div>
       <div class="afil">
-        <div class="af1"><label>🔎 Buscar por nombre</label><input id="aQ" type="search" placeholder="Cliente, artículo, factura, teléfono…" autocomplete="off"></div>
+        <div class="af1"><label>🔎 Buscar por nombre</label><input id="aQ" type="search" placeholder="Cliente, artículo, factura, IMEI…" autocomplete="off"></div>
         <div class="af2"><label>📅 Desde</label><input id="aD1" type="date"></div>
         <div class="af2"><label>Hasta</label><input id="aD2" type="date"></div>
         <div class="af2"><label>Mes</label><select id="aMes"><option value="">Todos los meses</option></select></div>
@@ -1124,7 +1124,7 @@ function pvRender(){pvAuto();pvTraer();const ventas=new Map();(AV?AV.L:[]).forEa
     ${l.map(p=>{const k=aNorm(p.n),o=ventas.get(k)||{n:0,c:0,g:0},i=PV.indexOf(p);return`<tr><td><input class="xc b" data-pn="${i}" value="${esc(p.n)}"></td><td><input class="xc" data-pt="${i}" value="${esc(p.tel)}" placeholder="—"></td><td><input class="xc" data-pw="${i}" value="${esc(p.web)}" placeholder="—"></td><td class="n">${o.n}</td><td class="n">${money(o.c)}</td><td class="n">${money(o.g)}</td><td>${pvLink(p.n)}</td><td class="xdc"><button type="button" class="xdel" data-pdel="${i}" title="Eliminar proveedor" aria-label="Eliminar proveedor">${XDEL}</button></td></tr>`}).join("")}</tbody>`;
   $("aTbl").classList.remove("xgrid","xart");$("aBulk").hidden=true}
 // ===== Ventas escritas en fila, como en Excel =====
-const XCOLS=[["cl","Cliente","text","dlCl"],["a","Artículo","text","dlA"],["q","Cant.","num"],["c","Compra","num"],["p","Precio dado","num"],["fac","Factura","text"],["adj","Foto / PDF","calc"],["pv","Proveedor","text","dlPv"],["tel","Tel. / página proveedor","text"],["g","Ganancia","calc"],["f","Fecha de compra","date"],["dd","Días desde la compra","calc"],["lim","Tiempo para pagar","sel",["","15 DÍAS","1 MES","2 MESES","3 MESES","6 MESES","1 AÑO","2 AÑOS"]],["ft","Fecha límite","calc"],["fl","Días para pagar","calc"],["al2","Alerta","calc"],["rev","Revendedor","text","dlRev"]];
+const XCOLS=[["cl","Cliente","text","dlCl"],["a","Artículo","text","dlA"],["q","Cant.","num"],["c","Compra","num"],["p","Precio dado","num"],["fac","Factura","text"],["adj","Foto / PDF","calc"],["imei","IMEI","calc"],["pv","Proveedor","text","dlPv"],["tel","Tel. / página proveedor","text"],["g","Ganancia","calc"],["f","Fecha de compra","date"],["dd","Días desde la compra","calc"],["lim","Tiempo para pagar","sel",["","15 DÍAS","1 MES","2 MESES","3 MESES","6 MESES","1 AÑO","2 AÑOS"]],["ft","Fecha límite","calc"],["fl","Días para pagar","calc"],["al2","Alerta","calc"],["rev","Revendedor","text","dlRev"]];
 // ---- contar días
 const aDiasEntre=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
 function aDias(v){const h=aHoy();v.dd=v.f?aDiasEntre(v.f,h):null;v.fl=(v.ft&&(+v.s||0)>0)?aDiasEntre(h,v.ft):null;return v}
@@ -1137,7 +1137,7 @@ function aQuitarRep(){if(!AV)return 0;try{const ids=new Set(AV.L.map(v=>v.id)),a
   const L=[];AV.L.forEach(v=>{const k=key(v);const i=vis.get(k);if(i===undefined){vis.set(k,L.length);L.push(v)}else{const o=L[i];if((v.web||v.ed)&&!(o.web||o.ed))L[i]=v;["tel","pv","fac","rev","gar","lim"].forEach(c=>{if(!L[i][c]&&v[c])L[i][c]=v[c]})}});
   AV.L=L;if(L.length!==n0)xGuardar();return n0-L.length}
 function xCelda(v,col){const[k,,t,o]=col,val=k==="q"?(+v.q||1):v[k],id=v.id;
-  if(t==="calc"){if(k==="adj")return`<td class="xadj" data-xc="adj">${window.FACTURAS?FACTURAS.celda(v):""}</td>`;if(k==="dd")return`<td class="n xdd" data-xc="dd">${v?aDdTxt(aDias(v)):""}</td>`;if(k==="fl")return`<td data-xc="fl">${v?aFlTxt(aDias(v)):""}</td>`;if(k==="g"){/* Ganancia negativa: el dueño escribe el monto de la ganancia. Si borra la casilla vuelve a la fórmula */
+  if(t==="calc"){if(k==="imei")return`<td class="xadj" data-xc="imei">${window.IMEI?IMEI.celda(v):""}</td>`;if(k==="adj")return`<td class="xadj" data-xc="adj">${window.FACTURAS?FACTURAS.celda(v):""}</td>`;if(k==="dd")return`<td class="n xdd" data-xc="dd">${v?aDdTxt(aDias(v)):""}</td>`;if(k==="fl")return`<td data-xc="fl">${v?aFlTxt(aDias(v)):""}</td>`;if(k==="g"){/* Ganancia negativa: el dueño escribe el monto de la ganancia. Si borra la casilla vuelve a la fórmula */
       const fo=v?(+v.p||0)-(+v.c||0):0,man=v&&v.gman!=null&&v.gman!=="";
       if(v&&(fo<0||man))return`<td class="n xg" data-xc="${k}"><input class="xc n" data-x="${v.id}" data-k="gman" type="number" step="1" inputmode="numeric" value="${man?esc(v.gman):""}" placeholder="${esc(money(fo))}" title="Escriba la ganancia. Si borra la casilla vuelve a Precio − Compra (${esc(money(fo))})" style="color:${(+val||0)<0?"#C2361F":"#1E7F4E"};font-weight:800"></td>`;
       return`<td class="n xg" data-xc="${k}" style="color:${(+val||0)<0?"#C2361F":"#1E7F4E"}">${v?money(val):""}</td>`}
@@ -1154,7 +1154,7 @@ let xVa=null;
 /* Dos ventanas o aparatos a la vez: nadie borra lo que agregó el otro. aBase = lo último que esta ventana leyó o guardó */
 let aBase=null;try{aBase=localStorage.getItem(AK)}catch(_){}
 const A_CAMPOS=["cl","a","q","c","p","s","fac","pv","tel","f","lim","rev","gar","gman","nota"];
-const aFirma=v=>JSON.stringify(A_CAMPOS.map(k=>String(v[k]??"")).concat(JSON.stringify(v.adj||[])));
+const aFirma=v=>JSON.stringify(A_CAMPOS.map(k=>String(v[k]??"")).concat(JSON.stringify(v.adj||[]),JSON.stringify(v.imei||[])));
 function aLista(t){try{const d=JSON.parse(t||"null"),m=new Map();((d&&d.L)||[]).forEach((v,k)=>{if(!v.id)v.id="x"+k;m.set(v.id,v)});return m}catch(_){return new Map()}}
 /* Junta en AV lo que otra ventana guardó. Devuelve true si algo cambió */
 function aJuntar(){let act=null;try{act=localStorage.getItem(AK)}catch(_){}if(!act||act===aBase||!AV||!aBase)return false;
@@ -1180,7 +1180,7 @@ const vCant=d=>Math.max(1,Math.round(+d.querySelector(".vq").value||1));
 function vFila(foco){const d=document.createElement("div");d.className="vit";
   d.innerHTML=`<div class="ia"><label>Artículo</label><input class="va" list="dlA" placeholder="Ej. Tenis"></div><div><label>Cantidad</label><input class="vq" type="number" min="1" step="1" inputmode="numeric" value="1"></div><div><label>Compra c/u ₡</label><input class="vc" type="number" min="0" step="1" inputmode="numeric"></div><div><label>Precio c/u ₡</label><input class="vp" type="number" min="0" step="1" inputmode="numeric"></div><div><label>Proveedor</label><input class="vv" list="dlPv" placeholder="Ej. INTELEC"></div><div><label>Ganancia</label><div class="vg">₡0</div></div><button type="button" class="vx" title="Quitar este artículo" aria-label="Quitar este artículo">✕</button>`;
   $("vIts").appendChild(d);vCalc();if(foco)d.querySelector(".va").focus();return d}
-function vCalc(){let q=0,c=0,p=0;const F=vFilas();F.forEach(d=>{const n=vCant(d),x=vNum(d.querySelector(".vc"))*n,y=vNum(d.querySelector(".vp"))*n,o=d.querySelector(".vg");o.textContent=money(y-x);o.style.color=y<x?"#C2361F":"#1E7F4E";if(d.querySelector(".va").value.trim())q+=n;c+=x;p+=y;d.querySelector(".vx").style.visibility=F.length>1?"":"hidden"});
+function vCalc(){let q=0,c=0,p=0;const F=vFilas();F.forEach(d=>{const n=vCant(d),x=vNum(d.querySelector(".vc"))*n,y=vNum(d.querySelector(".vp"))*n,o=d.querySelector(".vg");o.textContent=money(y-x);o.style.color=y<x?"#C2361F":"#1E7F4E";if(d.querySelector(".va").value.trim())q+=n;c+=x;p+=y;d.querySelector(".vx").style.visibility=F.length>1?"":"hidden";if(window.IMEI)IMEI.linea(d,n)});
   $("vTq").textContent=q;$("vTc").textContent=money(c);$("vTp").textContent=money(p);const g=p-c;$("vG").textContent=money(g);$("vG").style.color=g<0?"#C2361F":"#1E7F4E";$("vM").textContent=p?`(${Math.round(g/p*100)}% de margen)`:"";
   const f=$("vF").value,ft=aSumar(f,$("vLim").value);$("vFt").textContent=ft?fechaC(ft):"—";$("vAl").textContent=ft?aAlerta(f,ft,p):"";
   const gh=aSumar(f,$("vGar").value);$("vGh").textContent=gh?fechaC(gh):"—";$("vGe").textContent=gh?(gh>=aHoy()?"✅ Vigente":"⛔ Vencida"):""}
@@ -1194,7 +1194,7 @@ $("vIts").addEventListener("change",e=>{if(!e.target.matches(".va")||!AV)return;
 /* Enter pasa a la casilla que sigue; al final de la última línea abre otro artículo; en un artículo vacío va al botón de agregar */
 $("aF").addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target.matches("input,select"))return;e.preventDefault();const t=e.target,d=t.closest(".vit");
   if(d&&t.matches(".va")&&!t.value.trim()&&vFilas().length>1){$("vB").focus();return}
-  if(d&&t.matches(".vv")&&!d.nextElementSibling){if(d.querySelector(".va").value.trim())vFila(1);else d.querySelector(".va").focus();return}
+  if(d&&!d.nextElementSibling&&t===[...d.querySelectorAll("input")].filter(i=>i.offsetParent).pop()){if(d.querySelector(".va").value.trim())vFila(1);else d.querySelector(".va").focus();return}
   const L=[...$("aF").querySelectorAll("input,select")].filter(i=>i.offsetParent),n=L[L.indexOf(t)+1];if(n){n.focus();n.select&&n.select()}});
 function vListas(){const u=k=>[...new Set(AV.L.map(v=>v[k]).filter(Boolean))].sort().map(x=>`<option value="${esc(x)}">`).join("");$("dlCl").innerHTML=u("cl");$("dlA").innerHTML=u("a");$("dlPv").innerHTML=[...new Set([...PV.map(p=>p.n),...AV.L.map(v=>v.pv).filter(Boolean)])].sort().map(x=>`<option value="${esc(x)}">${esc((pvDe(x)||{}).tel||(pvDe(x)||{}).web||"")}</option>`).join("");$("dlRev").innerHTML=[...new Set([...(typeof RV!=="undefined"?RV.map(r=>r.n):[]),...AV.L.map(v=>v.rev).filter(Boolean)])].sort().map(x=>`<option value="${esc(x)}">`).join("")}
 function vLimpiar(){if(window.FACTURAS)FACTURAS.vaciar();$("aF").reset();$("vF").value=aHoy();$("vIts").innerHTML="";vFila();vCalc()}
@@ -1202,8 +1202,9 @@ $("vX").onclick=vLimpiar;
 $("aF").onsubmit=async e=>{e.preventDefault();if(!AV)AV={archivo:"(ventas agregadas aquí)",hoja:"",fecha:new Date().toISOString(),L:[]};
   const F=vFilas(),mal=F.find(d=>!d.querySelector(".va").value.trim()&&(vNum(d.querySelector(".vc"))||vNum(d.querySelector(".vp"))||d.querySelector(".vv").value.trim())),L=F.filter(d=>d.querySelector(".va").value.trim());
   if(mal||!L.length){toast("✋ Falta el nombre del artículo");(mal||F[0]).querySelector(".va").focus();return}
+  if(window.IMEI)for(const d of L){const m=IMEI.falta(d);if(m){toast("✋ El IMEI lleva 15 números");m.focus();return}}
   const id="w"+Date.now().toString(36),lim=$("vLim").value,x=k=>$(k).value.trim();
-  const N=L.map((d,i)=>{const q=vCant(d),p=vNum(d.querySelector(".vp"))*q,v={id:i?id+"-"+i:id,web:1,f:$("vF").value,cl:x("vCl"),tel:"",a:d.querySelector(".va").value.trim(),pv:d.querySelector(".vv").value.trim(),fac:x("vFac"),rev:x("vRev"),q,c:vNum(d.querySelector(".vc"))*q,p,s:lim?p:0,lim,gar:$("vGar").value,nota:x("vN"),ft:""};v.ft=aSumar(v.f,v.lim);aCalc(v);return v});
+  const N=L.map((d,i)=>{const q=vCant(d),p=vNum(d.querySelector(".vp"))*q,v={id:i?id+"-"+i:id,web:1,f:$("vF").value,cl:x("vCl"),tel:"",a:d.querySelector(".va").value.trim(),pv:d.querySelector(".vv").value.trim(),fac:x("vFac"),rev:x("vRev"),q,c:vNum(d.querySelector(".vc"))*q,p,s:lim?p:0,lim,gar:$("vGar").value,nota:x("vN"),ft:""};const im=window.IMEI?IMEI.tomar(d):[];if(im.some(p=>p[0]||p[1]))v.imei=im;v.ft=aSumar(v.f,v.lim);aCalc(v);return v});
   if($("vB").disabled)return;$("vB").disabled=true;try{if(window.FACTURAS&&!(await FACTURAS.tomar(N)))return}finally{$("vB").disabled=false}
   let np=0;N.forEach(v=>{if(v.pv&&!pvDe(v.pv)){PV.push({n:v.pv,tel:"",web:""});np++}});if(np)pvGuardar();
   AV.L.unshift(...N);N.forEach(aMostrar);xGuardar();const g=N.reduce((a,v)=>a+v.g,0),u=N.reduce((a,v)=>a+v.q,0),cl=N[0].cl,cta=$("vCta").value;vLimpiar();if(window.A_FACTURA)A_FACTURA.casilla();aVista="ventas";aOrd={k:"f",d:-1};aRender();
@@ -1219,7 +1220,7 @@ $("aFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)
 /* COSAS es una venta normal: siempre se ve. Al buscar se muestra todo, también lo oculto */
 const aOculta=n=>aNoProd(n)&&!/^COSAS$/.test(aNorm(n));
 function aFiltrar(){const d1=$("aD1").value,d2=$("aD2").value,q=aNorm($("aQ").value),mes=$("aMes").value,pv=$("aProv").value,oc=$("aOcul").checked&&!q;
-  return AV.L.filter(v=>(!oc||!aOculta(v.a))&&(!mes||String(v.f||"").slice(0,7)===mes)&&(!d1||(v.f&&v.f>=d1))&&(!d2||(v.f&&v.f<=d2))&&(!pv||v.pv===pv)&&(!q||aNorm([v.a,v.cl,v.pv,v.fac,v.rev,v.tel].join(" ")).includes(q)))}
+  return AV.L.filter(v=>(!oc||!aOculta(v.a))&&(!mes||String(v.f||"").slice(0,7)===mes)&&(!d1||(v.f&&v.f>=d1))&&(!d2||(v.f&&v.f<=d2))&&(!pv||v.pv===pv)&&(!q||aNorm([v.a,v.cl,v.pv,v.fac,v.rev,v.tel,(v.imei||[]).join(" ")].join(" ")).includes(q)))}
 function aArts(L){const g=new Map();L.forEach(v=>{const k=aNorm(v.a);let o=g.get(k);if(!o){o={k,n:aTitulo(v.a),veces:0,c:0,p:0,gan:0,f:"",pv:"",cls:new Set()};g.set(k,o)}if(v.cl)o.cls.add(String(v.cl).trim());
     const uq=+v.q||1,uc=Math.round((+v.c||0)/uq),up=Math.round((+v.p||0)/uq);o.veces+=uq;o.gan+=v.g;if(!o.f||v.f>=o.f){o.f=v.f;if(uc)o.c=uc;if(up)o.p=up;if(v.pv)o.pv=v.pv}else{if(!o.c&&uc)o.c=uc;if(!o.p&&up)o.p=up;if(!o.pv&&v.pv)o.pv=v.pv}});return[...g.values()]}
 function aOrdenar(l,num){const{k,d}=aOrd;return l.sort((a,b)=>{const x=a[k],y=b[k];return(typeof x==="number"?x-y:String(x||"").localeCompare(String(y||""),"es"))*d})}
@@ -1351,7 +1352,7 @@ function aRender(){
     $("aTbl").innerHTML=`<thead><tr><th><input type="checkbox" id="aAll" aria-label="Seleccionar todos"></th><th class="fa1">Clientes</th>${aTh("n","Artículo").replace('<th class="','<th class="fa2 ')}${aTh("c","Compra",1)}${aTh("p","Precio dado",1)}${aTh("pv","Proveedor")}${aTh("veces","Vendido",1)}${aTh("gan","Ganancia total",1)}${aTh("f","Última venta")}<th>Catálogo</th><th>Categoría</th><th class="n">Precio en tienda</th><th></th></tr></thead><tbody>${l.map(a=>{const en=enc.get(a.k);return`<tr class="${en?"ya":""}"><td><input type="checkbox" data-asel="${esc(a.k)}" ${aSel.has(a.k)?"checked":""} aria-label="Marcar ${esc(a.n)}"></td><td class="acl fa1">${[...a.cls].slice(0,4).map(esc).join(", ")}${a.cls.size>4?` <small>+${a.cls.size-4}</small>`:""}</td><td class="fa2"><input class="iin" data-anom="${esc(a.k)}" value="${esc(a.n)}" aria-label="Nombre para el catálogo"></td><td class="n">${money(a.c)}</td><td class="n">${money(a.p)}</td><td>${esc(a.pv)}</td><td class="n">${a.veces}×</td><td class="n">${money(a.gan)}</td><td>${a.f?fechaC(a.f):"—"}</td><td>${en?`<span class="ist ok">✓ ${esc(en)}</span>`:`<span class="ist nc">No está</span>`}</td><td>${en?"":`<select class="icat" data-acat="${esc(a.k)}">${cats.map(c=>`<option ${c===aCatDe(a.n)?"selected":""}>${esc(c)}</option>`).join("")}</select>`}</td><td class="n">${en?"":`<input class="ipr" type="number" min="0" step="1" data-apr="${esc(a.k)}" value="${a.p||""}" placeholder="₡">`}</td><td>${en?"":`<button type="button" class="btn main small" data-aadd="${esc(a.k)}">➕ Agregar</button>`}</td></tr>`}).join("")||`<tr><td colspan="13" class="inote">Nada coincide.</td></tr>`}</tbody>`;
   }else{
     const l=aOrdenar(L.map(v=>aDias(Object.assign({},v,{n:v.a}))));
-    $("aTbl").innerHTML=`<thead><tr>${XCOLS.map(([k,t,ty])=>aTh(k==="a"?"n":k,t,ty==="num"||k==="g")).join("")}<th class="xdc"><label class="xall" title="Marcar todas"><input type="checkbox" id="vAll"> Todas</label></th></tr></thead><tbody>${l.map(v=>xFila(v)).join("")}<tr class="tot"><td colspan="2" class="fx1 ftot">Total (${l.length} ventas)</td><td class="n">${l.reduce((a,v)=>a+(+v.q||1),0)}</td><td class="n">${money(tc)}</td><td class="n">${money(tp)}</td><td colspan="4"></td><td class="n">${money(tg)}</td><td colspan="8"></td></tr></tbody>`;
+    $("aTbl").innerHTML=`<thead><tr>${XCOLS.map(([k,t,ty])=>aTh(k==="a"?"n":k,t,ty==="num"||k==="g")).join("")}<th class="xdc"><label class="xall" title="Marcar todas"><input type="checkbox" id="vAll"> Todas</label></th></tr></thead><tbody>${l.map(v=>xFila(v)).join("")}<tr class="tot"><td colspan="2" class="fx1 ftot">Total (${l.length} ventas)</td><td class="n">${l.reduce((a,v)=>a+(+v.q||1),0)}</td><td class="n">${money(tc)}</td><td class="n">${money(tp)}</td><td colspan="5"></td><td class="n">${money(tg)}</td><td colspan="8"></td></tr></tbody>`;
   }
   $("aTbl").classList.toggle("xgrid",aVista==="ventas");$("aTbl").classList.toggle("xart",aVista==="arts");aBulkUpd()}
 function aBulkUpd(){const n=aVista==="arts"?aSel.size:aVista==="ventas"?vSel.size:0;$("aBulk").hidden=!n;$("aSelN").textContent=n;$("aBCatW").hidden=aVista!=="arts";$("aBCta").hidden=aVista!=="ventas"}
@@ -1407,7 +1408,7 @@ $("aTbl").addEventListener("keydown",e=>{const t=e.target;if(e.key!=="Enter"||!t
   if(f){f.focus();f.select&&f.select()}});
 $("aQ").addEventListener("input",()=>{clearTimeout($("aQ")._t);$("aQ")._t=setTimeout(aRender,150)});
 $("aXls").onclick=async()=>{await cargarXLSX();const L=aFiltrar(),wb=XLSX.utils.book_new();
-  const v=[["Fecha","Cliente","Teléfono","Artículo","Proveedor","Factura","Revendedor","Compra","Precio dado","Ganancia","Saldo","Tiempo","Fecha de término","Alerta","Garantía","Garantía hasta","Notas","Cantidad"]].concat(L.map(x=>[x.f,x.cl,x.tel,x.a,x.pv,x.fac,x.rev,x.c,x.p,x.g,x.s,x.lim,x.ft,x.al2||x.al,x.gar,x.gh,x.nota||"",+x.q||1]));
+  const v=[["Fecha","Cliente","Teléfono","Artículo","Proveedor","Factura","Revendedor","Compra","Precio dado","Ganancia","Saldo","Tiempo","Fecha de término","Alerta","Garantía","Garantía hasta","Notas","Cantidad","IMEI"]].concat(L.map(x=>[x.f,x.cl,x.tel,x.a,x.pv,x.fac,x.rev,x.c,x.p,x.g,x.s,x.lim,x.ft,x.al2||x.al,x.gar,x.gh,x.nota||"",+x.q||1,window.IMEI?IMEI.texto(x):""]));
   const a=[["Artículo","Veces vendido","Costo","Precio dado","Ganancia total","Proveedor","Última venta","En catálogo"]].concat(aArts(L).map(x=>[x.n,x.veces,x.c,x.p,x.gan,x.pv,x.f,aEnCat().get(x.k)||""]));
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(v),"Ventas");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Proveedor","Teléfono","Página web"]].concat(PV.map(p=>[p.n,p.tel,p.web]))),"Proveedores");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),"Artículos");XLSX.writeFile(wb,"articulos-y-ventas-"+new Date().toISOString().slice(0,10)+".xlsx")};
 function vistaP(){
@@ -1852,7 +1853,7 @@ document.addEventListener("dragstart",function(e){e.preventDefault()});
 document.addEventListener("selectstart",function(e){if(!ok(e.target))e.preventDefault()});
 document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==="u"||k==="s"||k==="p"||(e.shiftKey&&(k==="i"||k==="j"||k==="c"))))e.preventDefault();if(k==="f12")e.preventDefault()});
 if(navigator.share){try{navigator.share=function(){return Promise.reject(new Error("Compartir requiere permiso del dueño"))}}catch(_){}}})()</script>
-<script src="atras.js" defer></script><script src="fac-lock.js?v=1" defer></script><script src="calc-flotante.js?v=3" defer></script><script src="precios-grupo.js?v=2" defer></script><script src="facturas.js?v=1" defer></script><script src="a-factura.js?v=1" defer></script><script src="chat-flotante.js?v=3" defer></script>
+<script src="atras.js" defer></script><script src="fac-lock.js?v=1" defer></script><script src="calc-flotante.js?v=3" defer></script><script src="precios-grupo.js?v=2" defer></script><script src="facturas.js?v=1" defer></script><script src="a-factura.js?v=2" defer></script><script src="imei.js?v=1" defer></script><script src="chat-flotante.js?v=3" defer></script>
 <script src="icono-vivo.js" defer></script>
 <script src="cli-avisos.js?v=4" defer></script>
 <script src="nube-dueno.js?v=8"></script><script src="actualizar-ahora.js?v=1" defer></script>
