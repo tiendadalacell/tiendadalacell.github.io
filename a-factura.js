@@ -4,6 +4,19 @@
 // y se agrega con saveDraft (pide su clave). Cada compra lleva vta = id de la venta: así no se agrega dos veces.
 (function(){
   if(window.A_FACTURA)return;
+  /* ⚠️ Aviso antes de fiar: revisa todas las cuentas de la persona (mismo código o mismo teléfono). null = sin problema */
+  window.FIAR_RIESGO=function(db,c){if(!db||!c)return null;var tl=function(t){return(String(t||"").match(/\d[\d\s-]{6,}\d/g)||[]).map(function(x){return x.replace(/\D/g,"").slice(-8)}).filter(function(x){return x.length===8&&!/^(\d)\1{7}$/.test(x)})},T=tl(c.tel),k=String(c.code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+    var hoy=new Date();hoy.setHours(0,0,0,0);var o={debe:0,dias:0,nc:0,nunca:0,mal:"",n:0},ultA="",ultC="";
+    (db.clientes||[]).forEach(function(x){var mia=x.id===c.id||(k&&String(x.code||"").toUpperCase().replace(/[^A-Z0-9]/g,"")===k)||(T.length&&tl(x.tel).some(function(t){return T.indexOf(t)>=0}));if(!mia)return;
+      var t=(x.compras||[]).reduce(function(a,y){return a+(+y.c||1)*(+y.p||0)},0)-(x.abonos||[]).reduce(function(a,y){return a+(+y.m||0)},0);if(t<=0)return;if(x.nocob){o.nc+=t;return}
+      var ul=function(L){return(L||[]).map(function(y){return y.f}).filter(function(f){return f&&f>"2010"}).sort().pop()||""},ua=ul(x.abonos),uc=ul(x.compras);if(ua>ultA)ultA=ua;if(uc&&(!ultC||uc<ultC))ultC=uc;o.debe+=t;o.n++;
+      if(x.prom&&x.prom.f&&(x.abonos||[]).length<=(+x.prom.n||0)&&(!o.mal||x.prom.f<o.mal))o.mal=x.prom.f});
+    // cuenta el último abono a cualquiera de sus cuentas
+    var hs=hoy.getFullYear()+"-"+String(hoy.getMonth()+1).padStart(2,"0")+"-"+String(hoy.getDate()).padStart(2,"0"),f=ultA||ultC;if(f){var p=f.split("-");o.dias=Math.round((hoy-new Date(+p[0],p[1]-1,+p[2]))/864e5);o.nunca=ultA?0:1}
+    if(o.mal>=hs)o.mal="";if(o.dias<=30&&!o.mal)o.debe=0;
+    if(!o.debe&&!o.nc)return null;var m=Math.floor(o.dias/30.4),tm=o.dias<60?o.dias+" días":m<12?m+" meses":Math.floor(m/12)+(m<24?" año":" años")+(m%12?" y "+m%12+(m%12===1?" mes":" meses"):"");var L=[];
+    if(o.debe)L.push("Debe <b>₡"+Math.round(o.debe).toLocaleString("en-US").replace(/,/g," ")+"</b>"+(o.n>1?" en "+o.n+" cuentas":"")+(o.dias>30?(o.nunca?" y <b>nunca ha abonado</b> (compró hace "+tm+")":" y lleva <b>"+tm+" sin abonar</b>"):""));
+    if(o.mal)L.push("Quedó mal: prometió pagar el "+o.mal.split("-").reverse().join("/"));if(o.nc)L.push("🚫 Ya tiene <b>₡"+Math.round(o.nc).toLocaleString("en-US").replace(/,/g," ")+"</b> en No cobrables");return{o:o,L:L}};
   var KQ="dalacell-a-factura",$=function(i){return document.getElementById(i)},esCli=/admin-clientes/.test((window.__PV||{}).P||location.pathname);
   var e2=function(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
   var N=function(t){return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim()};
@@ -40,7 +53,9 @@
       $("afIr").onclick=ir;$("afNo").onclick=cerrar}
     // casilla en "Agregar una venta"
     async function casilla(){var s=$("vCta");if(!s)return;var D=await db(),v=s.value;if(!D||!D.clientes){s.innerHTML='<option value="">No agregar a ninguna cuenta</option>';s.disabled=true;s.title="Entre una vez a Facturación para ver las cuentas";return}
-      s.disabled=false;s.innerHTML='<option value="">No agregar a ninguna cuenta</option>'+opciones(D,$("vCl").value,v)}
+      s.disabled=false;s.innerHTML='<option value="">No agregar a ninguna cuenta</option>'+opciones(D,$("vCl").value,v);if($("vRz")&&!s.value)$("vRz").hidden=true}
+    var av=document.createElement("div");av.id="vRz";av.style.cssText="margin-top:6px;background:#FDE7E4;color:#A3261A;border-radius:10px;padding:8px 11px;font-size:.9rem";av.hidden=true;$("vCta").insertAdjacentElement("afterend",av);
+    $("vCta").addEventListener("change",async function(){var D=await db(),c=D&&D.clientes.find(function(x){return x.id===$("vCta").value}),z=c&&FIAR_RIESGO(D,c);av.hidden=!z;av.innerHTML=z?"✋ <b>Ojo antes de fiarle:</b><br>"+z.L.join("<br>"):""});
     $("vCl").addEventListener("change",casilla);$("vCta").addEventListener("focus",casilla);
     // ventas marcadas en la lista
     $("aBCta").onclick=async function(){var V=AV.L.filter(function(v){return vSel.has(v.id)});if(!V.length)return;var D=await db();if(!D||!D.clientes){toast("Entre una vez a Facturación y vuelva a intentarlo");return}
@@ -60,6 +75,7 @@
     abre('<h3>📒 Agregar ventas a la cuenta</h3><label>Cuenta<select id="afS">'+(hay?"":'<option value="">— Escoja la cuenta —</option>')+opciones(d,x.n,x.cid)+'</select></label><table><tr><th>Fecha</th><th>Artículo</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Total</th></tr>'+nuevos.map(function(i){return"<tr><td>"+fec(i.f)+"</td><td>"+e2(i.d)+'</td><td class="n">'+i.c+'</td><td class="n">'+din(i.p)+'</td><td class="n"><b>'+din(i.c*i.p)+"</b></td></tr>"}).join("")+'</table><div id="afI"></div>'+
       '<div class="afB"><button type="button" class="btn main" id="afOk">✅ Agregar a la cuenta</button><button type="button" class="btn ghost" id="afNo">Después</button><button type="button" class="btn ghost" id="afQ">No agregarlas</button></div>');
     function info(){var c=D().clientes.find(function(z){return z.id===$("afS").value});$("afOk").disabled=!c;if(!c){$("afI").innerHTML="";return}var s=tot(c),h="",ig=nuevos.filter(function(i){return(c.compras||[]).some(function(z){return z.f===i.f&&(+z.c||1)*(+z.p||0)===i.c*i.p})});
+      var rz=FIAR_RIESGO(D(),c);if(rz)h+='<div class="afA" style="background:#FDE7E4;color:#A3261A">✋ <b>Ojo antes de fiarle:</b><br>'+rz.L.join("<br>")+"</div>";$("afOk").textContent=rz?"Fiarle de todos modos":"✅ Agregar a la cuenta";
       if(ig.length)h+='<div class="afA">⚠️ Revise: esta cuenta ya tiene '+ig.map(function(i){return"una compra del "+fec(i.f)+" por "+din(i.c*i.p)}).join(" y ")+". Si es la misma, toque <b>No agregarlas</b>.</div>";
       if(nuevos.some(function(i){return i.ct}))h+='<div class="afA">Alguna de estas ventas es de <b>contado</b>. Si la agrega, le queda debiendo hasta que anote el pago.</div>';
       $("afI").innerHTML=h+'<div class="afS">Saldo ahora: '+din(s)+" → quedaría en "+din(s+t)+"</div>"}

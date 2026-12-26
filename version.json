@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-26T00:41:41.000Z",
-  "notas": "Abonos: ahora también puede escoger Transferencia, con su propio total",
+  "v": "2026-12-26T01:14:45.000Z",
+  "notas": "Cobros: aviso antes de fiar, foto del comprobante, una cobrada por persona, teléfonos que faltan y lo que espera esta semana",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "219",
-    "admin.html": "126",
+    "admin-clientes.html": "220",
+    "admin.html": "127",
     "app.html": "55",
     "aprobar.html": "23",
     "catalogo.html": "71",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "43",
     "index.html": "64",
-    "panel.html": "100",
+    "panel.html": "101",
     "pedido.html": "39",
     "equipo.html": "24",
     "factura.html": "23",

@@ -234,3 +234,10 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 
 ## 🏦 Forma de pago Transferencia (25/12/2026)
 - `fpDe(a)` devuelve SINPE, Efectivo, Transferencia o "". Los totales por forma de pago (Cobros, Pagos, resumen del día y caja de Gastos en admin.html) tienen las tres más "sin indicar". Si se agrega otra forma, hay que ponerla en todos esos lugares.
+
+## 👤 Cobros por persona, aviso antes de fiar y comprobantes (25/12/2026)
+- `personas(L)` junta cuentas con el mismo código o teléfono (ignora números de un solo dígito repetido). `hoyLista` sale por persona; si abonó en 30 días a cualquiera de sus cuentas no está atrasada. `atrMandar(c, grupo)` manda un solo mensaje. `promPer(grupo)`: un abono a cualquier cuenta cumple la promesa. `c.prom.m` = monto opcional.
+- `FIAR_RIESGO(db,c)` (a-factura.js, en admin.html y admin-clientes.html): aviso antes de agregar una compra. Solo avisa, no bloquea.
+- `comprobantes.js`: `a.adj=[{id,n,t}]` en los abonos (`""` = quitado). El id empieza con `fac` porque el Apps Script no acepta otro. No se publica al cliente.
+- `semDatos()` = promesas + próxima cuota de préstamos de hoy a 6 días. `stelAbrir()` = poner teléfonos.
+- El dueño NO quiere ver saldos a favor de clientes ni lista de "pagaron de más".
