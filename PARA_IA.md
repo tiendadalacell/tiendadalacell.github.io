@@ -231,3 +231,6 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - `c.prom={f:día prometido, n:abonos que tenía, h:día en que se anotó}`; `""` = sin promesa (no usar delete: no llega a los otros aparatos). `promDe(c)` da hoy/mal/esp y se cumple sola con cualquier abono nuevo. El cliente no la ve.
 - `reciboVer(c,i)` sale después de `aboAbrir` y usa la plantilla de Abonos recibidos.
 - Mensajes a clientes: saludar SIEMPRE con `saludo(c)` (solo `nc`). `c.n` es privado y puede ser un apodo.
+
+## 🏦 Forma de pago Transferencia (25/12/2026)
+- `fpDe(a)` devuelve SINPE, Efectivo, Transferencia o "". Los totales por forma de pago (Cobros, Pagos, resumen del día y caja de Gastos en admin.html) tienen las tres más "sin indicar". Si se agrega otra forma, hay que ponerla en todos esos lugares.

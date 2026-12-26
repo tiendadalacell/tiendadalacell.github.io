@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-25T22:22:53.000Z",
-  "notas": "Facturación: promesa de pago y recibo por WhatsApp al anotar un abono",
+  "v": "2026-12-26T00:41:41.000Z",
+  "notas": "Abonos: ahora también puede escoger Transferencia, con su propio total",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "218",
-    "admin.html": "125",
+    "admin-clientes.html": "219",
+    "admin.html": "126",
     "app.html": "55",
     "aprobar.html": "23",
     "catalogo.html": "71",

@@ -73,9 +73,9 @@
   function resumen(){
     var DB = window.__acDB && window.__acDB(), nav = document.querySelector(".atabs"); if (!DB || !nav) return;
     var box = $("rdBox"); if (!box) { box = document.createElement("div"); box.id = "rdBox"; nav.parentNode.insertBefore(box, nav); }
-    var h = hoyISO(), cob = 0, nab = 0, ven = 0, atr = 0, sinp = 0, efe = 0;
+    var h = hoyISO(), cob = 0, nab = 0, ven = 0, atr = 0, sinp = 0, efe = 0, tra = 0;
     (DB.clientes || []).forEach(function(c){ var s = saldo(c);
-      (c.abonos || []).forEach(function(a){ if (a.f === h) { cob += +a.m || 0; nab++; if (/sinpe/i.test(a.fp || "")) sinp += +a.m || 0; else if (/efect/i.test(a.fp || "")) efe += +a.m || 0; } });
+      (c.abonos || []).forEach(function(a){ if (a.f === h) { cob += +a.m || 0; nab++; if (/sinpe/i.test(a.fp || "")) sinp += +a.m || 0; else if (/efect/i.test(a.fp || "")) efe += +a.m || 0; else if (/transf/i.test(a.fp || "")) tra += +a.m || 0; } });
       (c.compras || []).forEach(function(x){ if (x.f === h) ven += (+x.c || 1) * (+x.p || 0); });
       if (s > 0) { var u = (c.abonos || []).concat(c.compras || []).map(function(x){ return x.f; }).filter(Boolean).sort().pop(); if (u && diasDesde(u) > 30) atr++; } });
     var P = DB.pedidos || [], pen = P.filter(function(p){ return p.est === "pendiente"; }).length,
@@ -87,11 +87,11 @@
     box.className = cerrado ? "min" : "";
     box.innerHTML = '<div class="rdh"><b>📅 ' + (pr ? "Préstamos hoy, " : "Hoy, ") + esc(fecha) + '</b><button type="button" id="rdT">' + (cerrado ? "Ver ▾" : "Ocultar ▴") + "</button></div>" +
       '<div class="rdg">' + (pr ?
-      '<a href="#" data-pr="abonar" class="ok"><small>💵 Cobrado hoy</small><b>' + money(pr.cob) + "</b><em>" + pr.nab + " abono" + (pr.nab === 1 ? "" : "s") + (pr.sin || pr.efe ? " · SINPE " + money(pr.sin) + " · Efectivo " + money(pr.efe) : "") + "</em></a>" +
+      '<a href="#" data-pr="abonar" class="ok"><small>💵 Cobrado hoy</small><b>' + money(pr.cob) + "</b><em>" + pr.nab + " abono" + (pr.nab === 1 ? "" : "s") + (pr.sin || pr.efe || pr.tra ? " · SINPE " + money(pr.sin) + " · Efectivo " + money(pr.efe) + (pr.tra ? " · Transferencia " + money(pr.tra) : "") : "") + "</em></a>" +
       '<a href="#" data-pr="todos"><small>🤝 Prestado hoy</small><b>' + money(pr.pres) + "</b><em>" + pr.nNue + " préstamo" + (pr.nNue === 1 ? "" : "s") + " nuevo" + (pr.nNue === 1 ? "" : "s") + "</em></a>" +
       '<a href="#" data-pr="avisar-hoy"' + (pr.toca ? ' class="hot' + (window.__prAlAb === "hoy" ? " on" : "") + '"' : "") + '><small>⏰ Les toca pagar hoy</small><b>' + pr.toca + "</b><em>" + (pr.toca ? money(pr.tocaM) + (window.__prAlAb === "hoy" ? " · ▴ toque para ocultar" : " · 👆 toque para ver quiénes") : "mañana " + pr.man) + "</em></a>" +
       '<a href="#" data-pr="avisar-ven"' + (pr.atr ? ' class="mal' + (window.__prAlAb === "ven" ? " on" : "") + '"' : "") + '><small>🔴 Préstamos atrasados</small><b>' + pr.atr + "</b><em>" + money(pr.atrM) + (pr.atr ? (window.__prAlAb === "ven" ? " · ▴ toque para ocultar" : " · 👆 toque para ver quiénes") : " vencido") + "</em></a></div>" :
-      '<a href="#pagos" class="ok"><small>💵 Cobrado hoy</small><b>' + money(cob) + "</b><em>" + nab + " abono" + (nab === 1 ? "" : "s") + (sinp || efe ? " · SINPE " + money(sinp) + " · Efectivo " + money(efe) : "") + "</em></a>" +
+      '<a href="#pagos" class="ok"><small>💵 Cobrado hoy</small><b>' + money(cob) + "</b><em>" + nab + " abono" + (nab === 1 ? "" : "s") + (sinp || efe || tra ? " · SINPE " + money(sinp) + " · Efectivo " + money(efe) + (tra ? " · Transferencia " + money(tra) : "") : "") + "</em></a>" +
       '<a href="#" data-rd="fac"><small>🧾 Vendido hoy</small><b>' + money(ven) + "</b><em>en facturas</em></a>" +
       '<a href="#pedidos"' + (pen ? ' class="hot"' : "") + '><small>🛒 Pedidos pendientes</small><b>' + pen + "</b><em>" + (cam ? "🛵 " + cam + " en camino" : "ninguno en camino") + (ent ? " · ✅ " + ent + " entregado" + (ent === 1 ? "" : "s") + " hoy" : "") + "</em></a>" +
       '<a href="#" data-rd="atr"' + (atr ? ' class="mal"' : "") + '><small>🔴 Cuentas atrasadas</small><b>' + atr + "</b><em>más de 30 días sin abonar</em></a></div>");
