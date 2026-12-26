@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-26T02:24:50.000Z",
-  "notas": "Facturación sin los totales de arriba; Cobros y Pagos sin repetir, y cuánto deben los que nunca han abonado",
+  "v": "2026-12-26T14:03:07.000Z",
+  "notas": "👥 Cuentas juntas: vea todas las cuentas de un cliente en un cuadro, cuánto paga en cada una, y aplique un solo pago repartido entre ellas",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "221",
+    "admin-clientes.html": "222",
     "admin.html": "127",
     "app.html": "55",
     "aprobar.html": "23",

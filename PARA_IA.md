@@ -244,3 +244,10 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 
 ## 🧹 Totales sin repetir (25/12/2026)
 - Facturación no lleva tarjetas de totales (el dueño las quitó). Por cobrar y atrasadas: Cobros (`#cK`, tarjetas que filtran; incluye "Nunca han abonado", así suman igual que el total). Facturado y cobrado de toda la tienda: Pagos (`#pK`). El detalle de abonos por forma de pago está solo en Pagos; Cobros tiene el resumen del mes (`cFpRender`).
+
+## 👥 Cuentas juntas (`cuentas-juntas.js`, en `admin-clientes.html`)
+- Se abre con cualquier botón `data-juntas=""` (lista) o `data-juntas="<id de cuenta>"` (esa persona). Junta por teléfono o código, igual que `personas()`.
+- A mano: `c.jun="g…"` (ligadas), `"solo:…"` (separada), vacío = automático. No cambia el código del cliente ni lo que él ve; no se publica.
+- La cuota es `c.cuo={m,per}` (la misma de la ficha). Si no hay, se muestra el último abono como sugerencia y no se guarda sola.
+- Un pago repartido agrega un abono normal en cada cuenta con un solo `saveDraft()`: una clave, y si se cancela no queda ninguno.
+- El recibo de WhatsApp usa el artículo, nunca `c.n` (nombre interno).
