@@ -241,3 +241,6 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - `comprobantes.js`: `a.adj=[{id,n,t}]` en los abonos (`""` = quitado). El id empieza con `fac` porque el Apps Script no acepta otro. No se publica al cliente.
 - `semDatos()` = promesas + próxima cuota de préstamos de hoy a 6 días. `stelAbrir()` = poner teléfonos.
 - El dueño NO quiere ver saldos a favor de clientes ni lista de "pagaron de más".
+
+## 🧹 Totales sin repetir (25/12/2026)
+- Facturación no lleva tarjetas de totales (el dueño las quitó). Por cobrar y atrasadas: Cobros (`#cK`, tarjetas que filtran; incluye "Nunca han abonado", así suman igual que el total). Facturado y cobrado de toda la tienda: Pagos (`#pK`). El detalle de abonos por forma de pago está solo en Pagos; Cobros tiene el resumen del mes (`cFpRender`).

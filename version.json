@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-26T01:14:45.000Z",
-  "notas": "Cobros: aviso antes de fiar, foto del comprobante, una cobrada por persona, teléfonos que faltan y lo que espera esta semana",
+  "v": "2026-12-26T02:24:50.000Z",
+  "notas": "Facturación sin los totales de arriba; Cobros y Pagos sin repetir, y cuánto deben los que nunca han abonado",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "220",
+    "admin-clientes.html": "221",
     "admin.html": "127",
     "app.html": "55",
     "aprobar.html": "23",
