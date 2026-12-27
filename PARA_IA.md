@@ -260,3 +260,6 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - El dueño quiere diseño profesional: sin emojis ni estrellas en lo nuevo, con tablas.
 - Pagos: `tGru(quin)` suma por quincena (1–15, 16–fin) o mes, con quién abonó y quién no (`falta`). `muAbrir()` = Registrar abonos a muchas cuentas: una fecha, un solo `saveDraft()`; si se cancela la clave no queda ninguno.
 - No cobrables → Cancelar (`no-cobrables.js`): agrega un abono sin fecha por el saldo (`{f:"",m,d:"Cuenta cancelada",can:1}`). Suma en Total cobrado, en ningún mes. "Canceladas" lo deshace.
+- `colaborador.html` 47: menú abajo según el rol (`papel()`, `men` de `equipo.json`). Todo cambio pasa por `mandar()`: si no hay internet queda en cola cifrada (`dalacell-cola-<id>`) y sale solo. Ítems nuevos en `colab/<id>.json`: `cierre` (id `cie-AAAA-MM-DD`, `rec` = el dueño lo recibió) y `clis` (solo nombre e id de sus clientes, nunca saldos).
+- Pedidos → Equipo (`eqAbrir` en admin-clientes.html): `eqHoy`, `eqAsi` (varias entregas con una sola clave, `pdEnviarLista`) y `eqRen`. `coEntSync` copia el estado de la entrega al pedido del colaborador (`it.ent`). Claves nuevas del equipo: mínimo 8.
+- PENDIENTE seguridad: la sesión de cada persona del equipo lleva el token de GitHub; pasar los datos del equipo a Supabase con permisos por persona.
