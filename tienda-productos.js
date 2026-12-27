@@ -8019,6 +8019,186 @@ window.CATALOGO = [
     "ic": "chip",
     "img": "fotos/fd92a45514a67ca4.jpg",
     "f": "2026-12-23"
+   },
+   {
+    "id": "ptl7099f0d1cc5cd",
+    "n": "Tenis Vans 14",
+    "d": "Tallas 38, 39 y 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/099f0d1cc5cd92fa.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl7abd88ecb4c62",
+    "n": "Tenis Adidas 44",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/abd88ecb4c620aec.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl7448640dc508f",
+    "n": "Tenis Adidas 45",
+    "d": "Tallas 36, 37 y 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/448640dc508f9938.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl70c962da12129",
+    "n": "Tenis New Balance 124",
+    "d": "Talla 37.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0c962da121297a9b.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl74e3a2f546e02",
+    "n": "Tenis Nike 374",
+    "d": "Tallas 36 y 37.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4e3a2f546e026e45.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl7a1c7fef25195",
+    "n": "Tenis Asics 35",
+    "d": "Tallas 36, 37, 39 y 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a1c7fef25195d571.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl75a0140b12c4d",
+    "n": "Tenis Nike 375",
+    "d": "Talla 37.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5a0140b12c4d19f0.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl7e772e45772d1",
+    "n": "Tenis Nike 376",
+    "d": "Talla 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e772e45772d1a868.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl74a2098fdd609",
+    "n": "Tenis Nike 378",
+    "d": "Tallas 37 y 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4a2098fdd609217e.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl73bbb579da29b",
+    "n": "Tenis Nike 379",
+    "d": "Talla 37.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3bbb579da29b39eb.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl7ea6f0baefb7f",
+    "n": "Tenis Adidas 46",
+    "d": "Tallas 39 y 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ea6f0baefb7f7bde.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl7a1c375a1be54",
+    "n": "Tenis Nike 380",
+    "d": "Talla 36.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a1c375a1be544a29.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl74b7d6d4ca62a",
+    "n": "Tenis Adidas 47",
+    "d": "Tallas 37, 38 y 39.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4b7d6d4ca62a02a5.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl7fdc9f1371ac7",
+    "n": "Tenis Adidas 48",
+    "d": "Tallas 36, 37 y 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fdc9f1371ac75742.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl7b06039ffc160",
+    "n": "Tenis Adidas 49",
+    "d": "Tallas 38, 39 y 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b06039ffc1603b8d.jpg",
+    "f": "2026-12-27"
    }
   ]
  },
@@ -19543,6 +19723,102 @@ window.CATALOGO = [
     "ic": "chip",
     "img": "fotos/23f23616e95108c3.jpg",
     "f": "2026-12-23"
+   },
+   {
+    "id": "ptl798269a99c2b3",
+    "n": "Tenis Puma 52",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/98269a99c2b329e8.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl73e0c3f68fc86",
+    "n": "Tenis Dior 32",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3e0c3f68fc867870.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl7fd45dc1ddccc",
+    "n": "Tenis Nike 377",
+    "d": "Talla 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fd45dc1ddccc9da4.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl7bc5f43e28ec8",
+    "n": "Tenis Nike 381",
+    "d": "Talla 41.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/bc5f43e28ec8e483.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl76d0cb66dc1c5",
+    "n": "Tenis Reebok 19",
+    "d": "Talla 42.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6d0cb66dc1c5608f.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl722a9bd8bd771",
+    "n": "Tenis Nike 382",
+    "d": "Talla 41.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/22a9bd8bd771eed1.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "ptl7055745c7fa62",
+    "n": "Tenis Adidas 50",
+    "d": "Tallas 41 y 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/055745c7fa622a3c.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pjv795174f25ac10",
+    "n": "Tenis Nike 383",
+    "d": "Tallas 40, 41 y 43.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/95174f25ac10f51b.jpg",
+    "f": "2026-12-27"
    }
   ]
  },
@@ -47069,6 +47345,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-25T18:37:13.227Z";
+window.PRODUCTOS_ACT = "2026-12-27T21:58:21.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
