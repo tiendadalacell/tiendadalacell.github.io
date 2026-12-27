@@ -163,6 +163,7 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - Al subir cambios: suba el número de la página en `version.json` **y** en su `window.__PV`, cambie `v` y escriba en `notas` qué hay de nuevo (eso se le muestra al dueño).
 
 ## 📲 Apps: cómo funcionan las APK desde el Panel (dic 2026)
+- Íconos (27/12/2026, aprobados por el dueño): cada APK lleva dibujo y color propios para no confundirlas. Principal = muñeco morado; clientes = bolsa verde; equipo = personas azul; proveedores = camión naranja; pedidos = lista amarilla. No volver a poner el muñeco en todas. La de proveedores se llama "Proveedores DALACELL".
 - `apps-monitor.js` corre **solo** dentro de las apps (agente `DalacellApp/… (paquete) DlxVer/N`) o en la app web instalada (`display-mode: standalone`). Lo carga `actualizar.js`, así que toda página con `actualizar.js` reporta sin tocar el HTML ni reinstalar la APK.
 - Cada 5 min (y al volver el internet) llama `rpc/app_latido` con: id del aparato (`localStorage["dalacell-dispositivo"]`), app, `vc` de la APK, página y su versión, modelo, quién (Dueño / Colaborador / Sub / Cliente), `pend` (la variable global `dirty` o `window.DLX_PEND` encendida más de 2 min) y el último rato sin internet (`dalacell-mon-srd/srh`).
 - Errores (`error`, `unhandledrejection` y `DLX_ERROR(msg, donde)`) se guardan en `localStorage["dalacell-mon-err"]` y se mandan con `rpc/app_error` (máx. 20/hora por aparato, se borran a los 45 días).
