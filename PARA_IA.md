@@ -252,3 +252,9 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - Un pago repartido agrega un abono normal en cada cuenta con un solo `saveDraft()`: una clave, y si se cancela no queda ninguno.
 - El recibo de WhatsApp usa el artículo, nunca `c.n` (nombre interno).
 - El cliente NO debe ver la cuota: no va en `factura.html`, ni en la factura en PDF (`factImprimir`), ni en lo que se publica para él.
+
+## Gestión de cobro, prima y fórmulas (27/12/2026)
+- `planDatos()`/`planAbrir()` (botón en Facturación, `data-fx="plan"`): cartera, metas (`PLAN`: ₡1 500 000 y 60 cuentas al mes), antigüedad y 20 clientes, 5 por semana. No entran: abonó este mes, promesa sin vencer, compra de 30 días o menos sin abonos, No cobrables. `planPdf` = reporte interno. Omitidos: `localStorage dalacell-plan-no` (se borra cada mes).
+- `calc-flotante.js`, modo `prima`: recomendada = la más baja (20–50%) que recupera el costo en 1 mes; si no hay, en 2; si no, 50%.
+- Pagos: `#pOcu` oculta la lista (`dalacell-pg-lista`) y `#pForB` abre las fórmulas (`#pFor`). Si cambia un cálculo de `pRender`, cambiar también su explicación.
+- El dueño quiere diseño profesional: sin emojis ni estrellas en lo nuevo, con tablas.

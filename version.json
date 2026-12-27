@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-27T16:51:23.000Z",
-  "notas": "Pagos: vuelven todos los totales",
+  "v": "2026-12-27T17:19:15.000Z",
+  "notas": "Gestión de cobro, calculadora con prima y fórmulas en Pagos",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "224",
-    "admin.html": "127",
+    "admin-clientes.html": "225",
+    "admin.html": "128",
     "app.html": "55",
     "aprobar.html": "23",
     "catalogo.html": "71",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "43",
     "index.html": "64",
-    "panel.html": "101",
+    "panel.html": "102",
     "pedido.html": "39",
     "equipo.html": "24",
     "factura.html": "24",
