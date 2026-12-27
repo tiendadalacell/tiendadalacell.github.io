@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"222"};</script><script src="bitacora.js?v=7"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"223"};</script><script src="bitacora.js?v=7"></script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -242,6 +242,12 @@ h3 small{font:500 .8rem var(--body);color:var(--muted)}
 .pver{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
 .pchk{display:flex;align-items:center;gap:8px;margin:0 0 0 auto;text-transform:none;letter-spacing:0;font-size:.88rem;color:var(--ink);font-weight:500}
 .pchk input{width:18px;height:18px}
+.pgf{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.pgf .pchips{margin:0}.pgf .pdates{max-width:460px}
+.pgc{display:grid;grid-template-columns:1.35fr;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin:0 0 10px}.pgc .fpc{cursor:pointer;min-width:0}.pgc .fpc b{overflow-wrap:anywhere}.pgc .t b{font-size:1.8rem}.pgc .sel{outline:3px solid #a855f7}.pgc .no{opacity:.5}
+.pgl{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0;padding:10px 16px;border:1px solid #4c1d95;border-radius:14px;background:#1a0b33;color:#fff;font-size:.95rem}.pgl b{white-space:nowrap}
+.pgv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.pgv .pchips{margin:0}#pagos .pgv .pchk{color:var(--ink)!important}#pagos .pgc .fpc:not(.s):not(.e):not(.tr):not(.t){background:#fff7e6;border-color:#f3d9a4;color:#141a24}#pagos #pChips{flex-wrap:wrap!important;overflow:visible!important}
+.pgt{border:1px dashed #5b3a94;border-radius:14px;padding:10px 14px;color:#d9c9fb}.pgt summary{cursor:pointer;font-weight:600}.pgt .pk{margin-top:10px;color:var(--ink)}
+@media (max-width:700px){.pgc{grid-auto-flow:row;grid-template-columns:repeat(6,1fr)}.pgc .fpc{grid-column:span 2;padding:9px 10px}.pgc.c4 .fpc{grid-column:span 3}.pgc .fpc.t{grid-column:1/-1}.pgc .fpc:not(.t) b{font-size:1.02rem}.pgc .fpc:not(.t) span{font-size:.75rem}.pgv .pchk{margin:0}}
 .rtit{font:800 1.2rem var(--display);margin:0}
 .rtit small{font:500 .9rem var(--body);color:var(--muted)}
 .pagos>*,.pk>div,.pf>div,.pres>div{min-width:0}
@@ -765,18 +771,18 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
 
   <div class="wrap pagos" id="pagos" hidden>
     <h2 class="ptit">Pagos</h2>
-    <div class="pk" id="pK"></div>
-    <div class="panel pf">
-      <div><label for="pqN">Buscar o escoger cliente</label><input id="pqN" type="search" list="pqNL" placeholder="Ej. Noelia, Rosi, Camila…" autocomplete="off"><datalist id="pqNL"></datalist>
-        <label style="margin-top:14px">Forma de pago</label><div class="pchips" id="pFp"><button data-f="" aria-pressed="true">Todas</button><button data-f="SINPE">📱 SINPE</button><button data-f="Efectivo">💵 Efectivo</button><button data-f="Transferencia">🏦 Transferencia</button><button data-f="sin">❔ Sin indicar</button></div></div>
-      <div><label>Periodo</label>
-        <div class="pchips" id="pChips"><button data-r="1">Hoy</button><button data-r="7">7 días</button><button data-r="15">15 días</button><button data-r="mes" aria-pressed="true">Este mes</button><button data-r="mesant">Mes pasado</button><button data-r="anio">Este año</button><button data-r="todo">Todo</button></div>
-        <div class="pdates"><div><label for="pDe">Desde</label><input type="date" id="pDe"></div><div><label for="pA">Hasta</label><input type="date" id="pA"></div></div>
-      </div>
+    <div class="panel pgf">
+      <div class="pchips" id="pChips" role="group" aria-label="Periodo"><button data-r="1">Hoy</button><button data-r="7">7 días</button><button data-r="15">15 días</button><button data-r="mes" aria-pressed="true">Este mes</button><button data-r="mesant">Mes pasado</button><button data-r="anio">Este año</button><button data-r="todo">Todo</button><button type="button" id="pFec" aria-expanded="false" aria-controls="pFecB">📅 Fechas</button></div>
+      <div class="pdates" id="pFecB" hidden><div><label for="pDe">Desde</label><input type="date" id="pDe"></div><div><label for="pA">Hasta</label><input type="date" id="pA"></div></div>
+      <input id="pqN" type="search" list="pqNL" placeholder="🔍 Buscar cliente…" aria-label="Buscar o escoger cliente" autocomplete="off"><datalist id="pqNL"></datalist>
     </div>
-    <div class="pver"><span>Ver:</span><div class="pchips" id="pVer" style="margin:0"><button data-v="todo" aria-pressed="true">Todo</button><button data-v="saldos">Saldos</button><button data-v="abonos">Solo abonos</button></div>
-      <label class="pchk"><input type="checkbox" id="pSoloPer" checked> Solo cuentas que abonaron en el periodo</label></div>
-    <div id="pRes"></div>
+    <div id="pTot"></div>
+    <div class="panel">
+      <div class="pgv"><div class="pchips" id="pVer" role="group" aria-label="Qué lista ver"><button data-v="cuentas" aria-pressed="true">Cuentas</button><button data-v="abonos">Abonos</button><button data-v="meses">Por mes</button></div>
+        <label class="pchk" id="pSoloW"><input type="checkbox" id="pSoloPer" checked> Solo las que abonaron</label></div>
+      <div id="pRes"></div>
+    </div>
+    <details class="pgt"><summary>Toda la tienda desde el principio (facturado y cobrado)</summary><div class="pk" id="pK"></div></details>
   </div>
 
   <div class="atrbg" id="atrBg" hidden><div class="atrbox panel" role="dialog" aria-label="Clientes atrasados">
@@ -1294,7 +1300,6 @@ function factImprimir(c){const{t,p,s}=totals(c);const w=window.open("","_blank")
    <h3>Artículos</h3><table><tr><th>Fecha</th><th>Descripción</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Total</th></tr>${ls.map(x=>{const q=+x.c||1;return`<tr><td>${fdate(x.f)}</td><td>${esc(x.d)}</td><td class="n">${q}</td><td class="n">${money(x.p)}</td><td class="n">${money(q*(+x.p||0))}</td></tr>`}).join("")}</table>
    ${ab.length?`<h3>Abonos</h3><table><tr><th>Fecha</th><th>Forma de pago</th><th class="n">Monto</th></tr>${ab.map(x=>`<tr><td>${fdate(x.f)}</td><td>${esc(x.fp||"—")}</td><td class="n">${money(x.m)}</td></tr>`).join("")}</table>`:""}
    <div class="tot"><div><span>Total facturado</span><b>${money(t)}</b></div><div><span>Abonado</span><b>− ${money(p)}</b></div><div class="s"><span>Saldo</span><span>${money(Math.max(0,s))}</span></div></div>
-   ${cuoTxt(c,s)&&s>0?`<p style="text-align:right">${cuoTxt(c,s)}</p>`:""}
    <a href="${TLINEA}" style="display:flex;gap:14px;align-items:center;margin-top:20px;padding:12px 16px;border:1.5px solid #7C3AED;border-radius:12px;color:#3B0F8C;text-decoration:none;break-inside:avoid"><svg width="96" height="96" viewBox="0 0 37 37" shape-rendering="crispEdges" style="flex:none"><path d="M2 2h7v1h-7zM11 2h3v1h-3zM15 2h1v1h-1zM19 2h4v1h-4zM25 2h1v1h-1zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM15 3h3v1h-3zM19 3h1v1h-1zM23 3h2v1h-2zM26 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h6v1h-6zM19 4h2v1h-2zM22 4h3v1h-3zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h2v1h-2zM13 5h2v1h-2zM16 5h3v1h-3zM21 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h3v1h-3zM15 6h1v1h-1zM17 6h1v1h-1zM19 6h2v1h-2zM23 6h1v1h-1zM25 6h1v1h-1zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM15 7h4v1h-4zM22 7h2v1h-2zM26 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM10 9h1v1h-1zM13 9h2v1h-2zM17 9h1v1h-1zM20 9h1v1h-1zM23 9h2v1h-2zM2 10h1v1h-1zM4 10h5v1h-5zM12 10h1v1h-1zM14 10h4v1h-4zM19 10h2v1h-2zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h5v1h-5zM3 11h3v1h-3zM10 11h1v1h-1zM13 11h1v1h-1zM18 11h1v1h-1zM20 11h3v1h-3zM25 11h1v1h-1zM28 11h2v1h-2zM31 11h2v1h-2zM34 11h1v1h-1zM3 12h1v1h-1zM5 12h4v1h-4zM12 12h3v1h-3zM17 12h2v1h-2zM20 12h1v1h-1zM22 12h3v1h-3zM26 12h3v1h-3zM30 12h1v1h-1zM32 12h2v1h-2zM2 13h2v1h-2zM6 13h2v1h-2zM10 13h1v1h-1zM14 13h1v1h-1zM16 13h3v1h-3zM22 13h2v1h-2zM25 13h1v1h-1zM27 13h2v1h-2zM30 13h5v1h-5zM4 14h2v1h-2zM7 14h2v1h-2zM11 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM29 14h3v1h-3zM33 14h2v1h-2zM3 15h1v1h-1zM5 15h3v1h-3zM9 15h2v1h-2zM14 15h1v1h-1zM16 15h4v1h-4zM22 15h2v1h-2zM25 15h1v1h-1zM28 15h1v1h-1zM32 15h3v1h-3zM2 16h1v1h-1zM4 16h1v1h-1zM7 16h2v1h-2zM11 16h2v1h-2zM14 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM23 16h2v1h-2zM26 16h4v1h-4zM31 16h1v1h-1zM33 16h1v1h-1zM3 17h1v1h-1zM6 17h1v1h-1zM9 17h2v1h-2zM13 17h2v1h-2zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h4v1h-4zM26 17h3v1h-3zM30 17h3v1h-3zM2 18h3v1h-3zM6 18h1v1h-1zM8 18h3v1h-3zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h2v1h-2zM21 18h1v1h-1zM24 18h4v1h-4zM29 18h2v1h-2zM34 18h1v1h-1zM2 19h6v1h-6zM11 19h3v1h-3zM18 19h5v1h-5zM25 19h1v1h-1zM27 19h3v1h-3zM31 19h2v1h-2zM34 19h1v1h-1zM3 20h2v1h-2zM6 20h1v1h-1zM8 20h3v1h-3zM12 20h1v1h-1zM14 20h4v1h-4zM19 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM29 20h2v1h-2zM32 20h1v1h-1zM3 21h5v1h-5zM12 21h3v1h-3zM17 21h1v1h-1zM19 21h3v1h-3zM27 21h8v1h-8zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM22 22h3v1h-3zM26 22h2v1h-2zM29 22h3v1h-3zM33 22h2v1h-2zM2 23h3v1h-3zM6 23h2v1h-2zM9 23h2v1h-2zM12 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM32 23h1v1h-1zM34 23h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM6 24h4v1h-4zM13 24h7v1h-7zM22 24h2v1h-2zM26 24h2v1h-2zM31 24h3v1h-3zM2 25h1v1h-1zM10 25h2v1h-2zM17 25h1v1h-1zM23 25h3v1h-3zM29 25h1v1h-1zM31 25h2v1h-2zM34 25h1v1h-1zM2 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM14 26h2v1h-2zM17 26h1v1h-1zM19 26h1v1h-1zM24 26h8v1h-8zM33 26h2v1h-2zM10 27h3v1h-3zM18 27h1v1h-1zM20 27h4v1h-4zM26 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM2 28h7v1h-7zM13 28h5v1h-5zM20 28h1v1h-1zM22 28h2v1h-2zM25 28h2v1h-2zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h2v1h-2zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h3v1h-3zM16 29h3v1h-3zM23 29h4v1h-4zM30 29h4v1h-4zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM17 30h1v1h-1zM20 30h1v1h-1zM23 30h1v1h-1zM26 30h6v1h-6zM34 30h1v1h-1zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM10 31h1v1h-1zM15 31h1v1h-1zM17 31h3v1h-3zM22 31h1v1h-1zM24 31h4v1h-4zM30 31h3v1h-3zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h2v1h-2zM15 32h1v1h-1zM20 32h2v1h-2zM23 32h2v1h-2zM28 32h2v1h-2zM32 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM14 33h1v1h-1zM18 33h1v1h-1zM21 33h3v1h-3zM27 33h2v1h-2zM30 33h3v1h-3zM2 34h7v1h-7zM10 34h2v1h-2zM13 34h2v1h-2zM16 34h1v1h-1zM18 34h2v1h-2zM21 34h1v1h-1zM24 34h1v1h-1zM26 34h4v1h-4zM33 34h1v1h-1z"/></svg><span><b style="font-size:17px">Visite nuestra tienda en línea</b><br>Escanee el código o toque: tiendadalacell.github.io</span><b style="margin-left:auto;padding:10px 20px;border-radius:99px;background:#7C3AED;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact">🛍️ Tienda</b></a>
    <p class="pie">Gracias por su compra · © ${new Date().getFullYear()} Bryan Hernández Chaves · DALACELL STORE</p><script>onload=()=>setTimeout(()=>print(),200)<\/script></body></html>`);w.document.close()}
 
@@ -1433,11 +1438,11 @@ async function armarClientes(prog){
     for(const lista of grupos.values()){
       i++;
       const k=await clientKey(lista[0].code,DB.sal);
-      const acc=lista.map(c=>({fn:fNum(c),t:(c.compras[0]&&c.compras[0].d&&c.compras[0].d!=="Compra"&&c.compras.length===1)?c.compras[0].d:"",nota:c.nota||"",cuo:c.cuo&&+c.cuo.m>0?{m:+c.cuo.m,per:c.cuo.per}:undefined,compras:c.compras.map(x=>({f:x.f,d:x.d,c:x.c,p:x.p})),abonos:c.abonos.map(x=>({f:x.f,m:x.m,d:x.d}))}));
+      const acc=lista.map(c=>({fn:fNum(c),t:(c.compras[0]&&c.compras[0].d&&c.compras[0].d!=="Compra"&&c.compras.length===1)?c.compras[0].d:"",nota:c.nota||"",compras:c.compras.map(x=>({f:x.f,d:x.d,c:x.c,p:x.p})),abonos:c.abonos.map(x=>({f:x.f,m:x.m,d:x.d}))}));
       const nombre=((lista.find(c=>String(c.nc||"").trim())||{}).nc)||"";
       const telsG=lista.map(c=>c.tel).filter(Boolean).join(" / ");
       const ped=(DB.pedidos||[]).filter(p=>(p.code&&norm(p.code)===norm(lista[0].code))||(p.tel&&telsG&&mismoTel(telsG,p.tel))).map(p=>({num:p.num,f:p.f,d:p.d,est:p.est,fe:p.fe||"",fc:p.fc||""}));
-      const pay=lista.length===1?{n:nombre,fn:acc[0].fn,nota:acc[0].nota,cuo:acc[0].cuo,compras:acc[0].compras,abonos:acc[0].abonos,act}:{n:nombre,cuentas:acc,act};if(ped.length)pay.ped=ped;
+      const pay=lista.length===1?{n:nombre,fn:acc[0].fn,nota:acc[0].nota,compras:acc[0].compras,abonos:acc[0].abonos,act}:{n:nombre,cuentas:acc,act};if(ped.length)pay.ped=ped;
       const t1=tels8(telsG)[0];if(t1)pay.tel=t1.slice(0,4)+"-"+t1.slice(4);
       cuentas[k.id]=await aesEnc(k.key,pay);
     }
@@ -1693,19 +1698,21 @@ $("aClose").onclick=()=>{if(!$("aCola").hidden){$("aCola").hidden=true;$("aLista
 $("abn").onclick=()=>{let t=null;try{t=localStorage.getItem(TPLK)}catch(_){}$("aTpl").value=t||TPL_DEF;aSel.clear();$("aCola").hidden=true;$("aLista").hidden=false;$("aGo").hidden=false;$("aClose").textContent="Cerrar";aRender();$("scrim").hidden=$("amodal").hidden=false};
 
 // --- Pestaña Pagos: totales, buscador por nombre y por periodo
-let pR="mes",pVer="todo",pFp="";
+let pR="mes",pVer="cuentas",pFp="";
 function pRangoPreset(r){const d=new Date(),y=d.getFullYear(),m=d.getMonth();
   if(r==="todo")return["",""];if(r==="mes")return[isoD(new Date(y,m,1)),isoD(d)];if(r==="mesant")return[isoD(new Date(y,m-1,1)),isoD(new Date(y,m,0))];if(r==="anio")return[isoD(new Date(y,0,1)),isoD(d)];
   const a=new Date(d);a.setDate(a.getDate()-(+r-1));return[isoD(a),isoD(d)]}
-function pSetPreset(r){pR=r;const[a,b]=pRangoPreset(r);$("pDe").value=a;$("pA").value=b;document.querySelectorAll("#pChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.r===r));pRender()}
-$("pChips").onclick=e=>{const b=e.target.closest("button");if(b)pSetPreset(b.dataset.r)};
-$("pDe").onchange=$("pA").onchange=()=>{pR="";document.querySelectorAll("#pChips button").forEach(x=>x.setAttribute("aria-pressed","false"));pRender()};
+function pSetPreset(r){pR=r;const[a,b]=pRangoPreset(r);$("pDe").value=a;$("pA").value=b;pFecVer(false);document.querySelectorAll("#pChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.r===r));pRender()}
+function pFecVer(v){$("pFecB").hidden=!v;$("pFec").setAttribute("aria-expanded",v)}
+$("pChips").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="pFec")pFecVer($("pFecB").hidden);else pSetPreset(b.dataset.r)};
+$("pDe").onchange=$("pA").onchange=()=>{pR="";document.querySelectorAll("#pChips button").forEach(x=>x.setAttribute("aria-pressed",x.id==="pFec"));pRender()};
 $("pqN").oninput=()=>pRender();
-$("pVer").onclick=e=>{const b=e.target.closest("button");if(!b)return;pVer=b.dataset.v;document.querySelectorAll("#pVer button").forEach(x=>x.setAttribute("aria-pressed",x===b));pRender()};
+function pSetVer(v){pVer=v;document.querySelectorAll("#pVer button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));pRender()}
+$("pVer").onclick=e=>{const b=e.target.closest("button");if(b)pSetVer(b.dataset.v)};
 $("pSoloPer").onchange=()=>pRender();
-function pSetFp(v){pFp=v;document.querySelectorAll("#pFp button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===v));pRender()}
-$("pFp").onclick=e=>{const b=e.target.closest("button");if(b)pSetFp(b.dataset.f)};
+function pSetFp(v){pFp=v;if(v&&pVer==="cuentas")pSetVer("abonos");else pRender()}/* al tocar SINPE, Efectivo… se ven esos abonos */
 document.addEventListener("click",e=>{const k=e.target.closest("[data-pfp]");if(k)pSetFp(pFp===k.dataset.pfp?"":k.dataset.pfp)});
+document.addEventListener("keydown",e=>{const k=e.target.closest&&e.target.closest("[data-pfp]");if(k&&(e.key==="Enter"||e.key===" ")){e.preventDefault();k.click()}});
 const mesNom=k=>{const[y,m]=k.split("-");return new Date(+y,+m-1,1).toLocaleDateString("es-CR",{month:"long",year:"numeric"})};
 function pRender(){
   if($("pagos").hidden||!DB)return;
@@ -1721,30 +1728,24 @@ function pRender(){
   const fpK=x=>fpDe(x)||"sin";
   sel.forEach(c=>(c.abonos||[]).forEach(x=>{if(!x.f){if(!conPer)sinF++;return}if(enPer(x.f)){const k=fpK(x);FP[k].m+=+x.m||0;FP[k].n++;if(pFp&&k!==pFp)return;rows.push({c,x});perCta.set(c.id,(perCta.get(c.id)||0)+(+x.m||0))}}));
   rows.sort((p,q2)=>q2.x.f.localeCompare(p.x.f)||p.c.n.localeCompare(q2.c.n,"es"));
-  const sumPer=rows.reduce((s2,r)=>s2+(+r.x.m||0),0);
   // totales de la selección (vendido, abonado y saldo de esas cuentas)
 
   const per=conPer?`del ${de?fLarga(de):"inicio"} al ${a?fLarga(a):"hoy"}`:"de todo el tiempo";
-  const quien=(q?`“${esc($("pqN").value.trim())}”`:"todas las cuentas")+($("pSoloPer").checked&&conPer?" que abonaron":"");
   const meses={};rows.forEach(r=>{const k=r.x.f.slice(0,7);(meses[k]=meses[k]||{n:0,m:0});meses[k].n++;meses[k].m+=+r.x.m||0});
   const soloPer=$("pSoloPer").checked&&conPer;
   const ctas=sel.filter(c=>(q||!noC(c))&&(!soloPer||perCta.has(c.id))).sort((x,y)=>(perCta.get(y.id)||0)-(perCta.get(x.id)||0)||totals(y).s-totals(x).s);
   let sv=0,sa=0,sna=0,ss=0,sns=0;ctas.forEach(c=>{if(noC(c))return;const t=totals(c);sv+=t.t;sa+=t.p;sna+=(c.abonos||[]).length;if(t.s>0){ss+=t.s;sns++}});
   const MAX=400;
   const abN=n=>`${n} abono${n===1?"":"s"}`,fpNom={SINPE:"📱 SINPE",Efectivo:"💵 Efectivo",Transferencia:"🏦 Transferencia",sin:"❔ Sin indicar"};
-  const fpBox=`<div class="fpres" style="margin:4px 0 16px">${["SINPE","Efectivo","Transferencia","sin"].filter(k=>k!=="sin"||FP.sin.n).map(k=>`<div class="fpc ${k==="SINPE"?"s":k==="Efectivo"?"e":k==="Transferencia"?"tr":""}" data-pfp="${k}" role="button" tabindex="0" title="Tocar para ver solo ${fpNom[k]}" style="${pFp===k?"outline:3px solid #a855f7;":""}${pFp&&pFp!==k?"opacity:.5;":""}"><span>${fpNom[k]}</span><b>${money(FP[k].m)}</b><small>${abN(FP[k].n)}</small></div>`).join("")}<div class="fpc t" data-pfp="" role="button" tabindex="0" title="Ver todas"><span>Total</span><b>${money(FP.SINPE.m+FP.Efectivo.m+FP.Transferencia.m+FP.sin.m)}</b><small>${abN(FP.SINPE.n+FP.Efectivo.n+FP.Transferencia.n+FP.sin.n)}</small></div></div>`;
-  const kpis=`<p class="rtit">Resultados <small>· ${quien} · abonos ${per}${pFp?` · solo ${fpNom[pFp]}`:""}</small></p>${fpBox}
-  <div class="pk">
-    ${ver!=="abonos"?`<div><span>Vendido</span><b>${money(sv)}</b><small>${ctas.length} cuenta${ctas.length===1?"":"s"}</small></div>
-    <div><span>Abonado (total)</span><b>${money(sa)}</b><small>${sna.toLocaleString("es-CR")} abonos</small></div>
-    <div class="hi"><span>Saldo</span><b>${money(ss)}</b><small>${sns} cuenta${sns===1?"":"s"} con saldo</small></div>`:""}
-    <div class="hi"><span>Abonos ${conPer?"en el periodo":"(todos)"}</span><b>${money(sumPer)}</b><small>${rows.length} abono${rows.length===1?"":"s"} · ${perCta.size} cuenta${perCta.size===1?"":"s"}</small></div>
-  </div>`;
-  const tCtas=ver==="abonos"?"":`<div class="panel"><h3>Cuentas y saldos <small>${ctas.length}</small></h3>${ctas.length?`<div class="pscroll"><table class="ptbl"><thead><tr><th>Cuenta</th><th class="n">Vendido</th><th class="n">Abonado</th><th class="n">Saldo</th>${conPer?'<th class="n">En el periodo</th>':""}</tr></thead><tbody>${ctas.slice(0,MAX).map(c=>{const t=totals(c);return`<tr class="fpcr" data-pgcta="${c.id}" title="Abrir la cuenta"><td><b>${esc(c.n)}</b>${c.nc?`<br><small class="muted">${esc(c.nc)}</small>`:""}</td><td class="n">${money(t.t)}</td><td class="n g">${money(t.p)}</td><td class="n">${t.s<=0?"Al día":(noCob(c)?"🚫 ":"")+money(t.s)}</td>${conPer?`<td class="n g">${perCta.get(c.id)?money(perCta.get(c.id)):"—"}</td>`:""}</tr>`}).join("")}${(()=>{const T=ctas.reduce((o,c)=>{if(noC(c))return o;const t=totals(c);o.t+=t.t;o.p+=t.p;o.s+=Math.max(0,t.s);o.x+=perCta.get(c.id)||0;return o},{t:0,p:0,s:0,x:0});return`<tr class="tot"><td>Total</td><td class="n">${money(T.t)}</td><td class="n">${money(T.p)}</td><td class="n">${money(T.s)}</td>${conPer?`<td class="n">${money(T.x)}</td>`:""}</tr>`})()}</tbody></table></div>`:`<p class="muted">Ninguna cuenta ${soloPer?"abonó en este periodo":"coincide"}.</p>`}</div>`;
-  const tAb=ver==="saldos"?"":`<div class="panel"><h3>Abonos <small>${rows.length}</small></h3>${rows.length?`<div class="pscroll"><table class="ptbl"><thead><tr><th>Fecha</th><th>Cliente</th><th>Forma</th><th class="n">Abono</th><th class="n">Saldo hoy</th></tr></thead><tbody>${rows.slice(0,MAX).map(r=>`<tr><td>${fLarga(r.x.f)}</td><td>${esc(r.c.n)}${r.x.d?`<br><small class="muted">${esc(r.x.d)}</small>`:""}</td><td>${fpTag(r.x)||'<small class="muted">—</small>'}</td><td class="n g">${money(r.x.m)}</td><td class="n">${money(Math.max(0,totals(r.c).s))}</td></tr>`).join("")}<tr class="tot"><td colspan="3">Total</td><td class="n">${money(sumPer)}</td><td></td></tr></tbody></table></div>${rows.length>MAX?`<p class="pnote">Se muestran los ${MAX} más recientes. Elige un periodo más corto para ver todos.</p>`:""}`:`<p class="muted">No hay abonos ${per}.</p>`}${sinF?`<p class="pnote">${sinF} abonos no tienen fecha en el Excel y no salen en esta lista (sí cuentan en “Abonado”).</p>`:""}</div>`;
-  const tMes=ver!=="saldos"&&Object.keys(meses).length>1?`<div class="panel"><h3>Abonos por mes</h3><div class="pscroll" style="max-height:40vh"><table class="ptbl"><thead><tr><th>Mes</th><th class="n">Abonos</th><th class="n">Monto</th></tr></thead><tbody>${Object.keys(meses).sort().reverse().map(k=>`<tr><td>${mesNom(k)}</td><td class="n">${meses[k].n}</td><td class="n g">${money(meses[k].m)}</td></tr>`).join("")}</tbody></table></div></div>`:"";
-  const cols=[tCtas,tAb].filter(Boolean);
-  $("pRes").innerHTML=kpis+`<div style="display:flex;flex-direction:column;gap:16px;margin-top:16px">${cols.join("")}</div>${tMes?`<div style="margin-top:16px">${tMes}</div>`:""}`;
+  const nomPer={1:"hoy",7:"en 7 días",15:"en 15 días",mes:"este mes",mesant:"el mes pasado",anio:"este año",todo:"desde el principio"}[pR]||"en esas fechas";
+  const fps=["SINPE","Efectivo","Transferencia","sin"].filter(k=>k!=="sin"||FP.sin.n),FT=fps.reduce((o,k)=>{o.m+=FP[k].m;o.n+=FP[k].n;return o},{m:0,n:0});
+  $("pTot").innerHTML=`<div class="pgc${fps.length>3?" c4":""}"><div class="fpc t${pFp?" no":""}" data-pfp="" role="button" tabindex="0" title="Ver todas las formas de pago"><span>Cobrado ${nomPer}</span><b>${money(FT.m)}</b><small>${abN(FT.n)}${conPer?` · ${per}`:sinF?` · más ${sinF} sin fecha`:""}${q?` · “${esc($("pqN").value.trim())}”`:""}</small></div>${fps.map(k=>`<div class="fpc ${k==="SINPE"?"s":k==="Efectivo"?"e":k==="Transferencia"?"tr":""}${pFp===k?" sel":pFp?" no":""}" data-pfp="${k}" role="button" tabindex="0" aria-pressed="${pFp===k}" title="Tocar para ver solo ${fpNom[k]}"><span>${fpNom[k]}</span><b>${money(FP[k].m)}</b><small>${abN(FP[k].n)}</small></div>`).join("")}</div>
+  <p class="pgl"><span>${ctas.length===1?"Esta cuenta":`Estas ${ctas.length} cuentas`}, desde el principio:</span><span>Vendido <b>${money(sv)}</b></span><span>Abonado <b>${money(sa)}</b></span><span>${sns===1?"Debe":"Deben"} <b>${money(ss)}</b></span></p>`;
+  $("pSoloW").hidden=ver!=="cuentas"||!conPer;
+  const tCtas=()=>`${ctas.length?`<div class="pscroll"><table class="ptbl"><thead><tr><th>Cuenta</th><th class="n">Vendido</th><th class="n">Abonado</th><th class="n">Debe</th>${conPer?'<th class="n">En el periodo</th>':""}</tr></thead><tbody>${ctas.slice(0,MAX).map(c=>{const t=totals(c);return`<tr class="fpcr" data-pgcta="${c.id}" title="Abrir la cuenta"><td><b>${esc(c.n)}</b>${c.nc?`<br><small class="muted">${esc(c.nc)}</small>`:""}</td><td class="n">${money(t.t)}</td><td class="n g">${money(t.p)}</td><td class="n">${t.s<=0?"Al día":(noCob(c)?"🚫 ":"")+money(t.s)}</td>${conPer?`<td class="n g">${perCta.get(c.id)?money(perCta.get(c.id)):"—"}</td>`:""}</tr>`}).join("")}</tbody></table></div>`:`<p class="muted">Ninguna cuenta ${soloPer?"abonó en este periodo":"coincide"}.</p>`}`;
+  const tAb=()=>`${rows.length?`<div class="pscroll"><table class="ptbl"><thead><tr><th>Fecha</th><th>Cliente</th><th>Forma</th><th class="n">Abono</th><th class="n">Saldo hoy</th></tr></thead><tbody>${rows.slice(0,MAX).map(r=>`<tr><td>${fLarga(r.x.f)}</td><td>${esc(r.c.n)}${r.x.d?`<br><small class="muted">${esc(r.x.d)}</small>`:""}</td><td>${fpTag(r.x)||'<small class="muted">—</small>'}</td><td class="n g">${money(r.x.m)}</td><td class="n">${money(Math.max(0,totals(r.c).s))}</td></tr>`).join("")}</tbody></table></div>${rows.length>MAX?`<p class="pnote">Se muestran los ${MAX} más recientes. Elige un periodo más corto para ver todos.</p>`:""}`:`<p class="muted">No hay abonos ${per}.</p>`}${sinF?`<p class="pnote">${sinF} abonos no tienen fecha en el Excel y no salen en esta lista (sí cuentan en “Abonado”).</p>`:""}`;
+  const tMes=()=>Object.keys(meses).length?`<div class="pscroll"><table class="ptbl"><thead><tr><th>Mes</th><th class="n">Abonos</th><th class="n">Monto</th></tr></thead><tbody>${Object.keys(meses).sort().reverse().map(k=>`<tr><td>${mesNom(k)}</td><td class="n">${meses[k].n}</td><td class="n g">${money(meses[k].m)}</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted">No hay abonos ${per}.</p>`;
+  $("pRes").innerHTML=ver==="abonos"?tAb():ver==="meses"?tMes():tCtas();
   $("pRes").querySelectorAll("[data-pgcta]").forEach(tr=>tr.onclick=()=>{const c=DB.clientes.find(x=>x.id===tr.dataset.pgcta);if(c){location.hash="#clientes";setTimeout(()=>{cur=c;renderList();renderEditor();$("layout").classList.add("editing");scrollTo(0,0)},60)}});
 }
 

@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-26T14:03:07.000Z",
-  "notas": "👥 Cuentas juntas: vea todas las cuentas de un cliente en un cuadro, cuánto paga en cada una, y aplique un solo pago repartido entre ellas",
+  "v": "2026-12-27T16:29:25.000Z",
+  "notas": "Mejoras en la factura y en Pagos",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "222",
+    "admin-clientes.html": "223",
     "admin.html": "127",
     "app.html": "55",
     "aprobar.html": "23",
@@ -15,7 +15,7 @@
     "panel.html": "101",
     "pedido.html": "39",
     "equipo.html": "24",
-    "factura.html": "23",
+    "factura.html": "24",
     "chat-clientes.html": "6",
     "subadmin.html": "2",
     "proveedores-app.html": "5"

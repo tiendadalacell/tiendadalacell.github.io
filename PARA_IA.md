@@ -103,7 +103,7 @@ DB = {
 ## 7. Mapa de `admin-clientes.html`
 Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin.html) · 👥 Clientes · 💰 Pagos · 📒 Cobros · 🛒 Pedidos.
 - **Clientes** (`renderList`, `renderEditor`): cuentas de la tienda, compras y abonos, código, ligar registros (`lmodal`), importar, Excel (SheetJS 0.18.5 desde cdnjs), "Pasar abonos al Excel" (JSZip).
-- **Pagos** (`pRender`): totales y abonos por periodo.
+- **Pagos** (`pRender`): 1) periodo y buscador (`#pChips`, fechas en `#pFecB`), 2) cobrado y formas de pago (`#pTot`, las tarjetas son el único filtro), 3) una sola lista (`pVer`: cuentas, abonos o meses). No repetir totales. `#pK` (toda la tienda) va al final, cerrado.
 - **Cobros** (`cRender`): dos modos (`prSetModo`):
   - **🏪 Cuentas de la tienda**: hoja de cobro con estado 🔴/🟡/🟢 según los días sin abonar.
   - **💵 Préstamos**: aviso 🔔 de vencidos, buscador arriba y sub-vistas (`prSetVista`):
@@ -251,3 +251,4 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - La cuota es `c.cuo={m,per}` (la misma de la ficha). Si no hay, se muestra el último abono como sugerencia y no se guarda sola.
 - Un pago repartido agrega un abono normal en cada cuenta con un solo `saveDraft()`: una clave, y si se cancela no queda ninguno.
 - El recibo de WhatsApp usa el artículo, nunca `c.n` (nombre interno).
+- El cliente NO debe ver la cuota: no va en `factura.html`, ni en la factura en PDF (`factImprimir`), ni en lo que se publica para él.
