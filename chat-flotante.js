@@ -40,16 +40,16 @@
     return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(x[0])},key,b64(x[1]))))}
   async function leer(){if(desdePagina())return;
     if(esMens){var s=null;try{s=JSON.parse(sessionStorage.getItem("dalacell-colab-sesion")||localStorage.getItem("dalacell-colab-sesion")||"null")}catch(_){}if(!s||!s.k||!s.t)return;
-      try{var r=await fetch(GH+"colab/"+s.id+".json?ref=main&_="+Date.now(),{headers:{Authorization:"Bearer "+s.t,Accept:"application/vnd.github.raw"},cache:"no-store"});if(!r.ok)return;
+      try{var r=await (window.EQN?EQN.f:fetch)(GH+"colab/"+s.id+".json?ref=main&_="+Date.now(),{headers:{Authorization:"Bearer "+(window.EQN&&ls("dalacell-eq-seg")==="1"?await EQN.llave(s.id,s.k):s.t),Accept:"application/vnd.github.raw"},cache:"no-store"});if(!r.ok)return;
         var d=await dec(s.k,JSON.parse(await r.text()).d),v=ls("dalacell-colab-vistoE-"+s.id);
         lista=(d.items||[]).filter(function(it){return it.tipo==="entrega"}).map(function(it){var ms=it.msgs||[],u=ms[ms.length-1];return{pid:it.id,t:"Pedido "+it.ped+" · "+(it.cn||""),nl:ms.filter(function(m){return m.de==="admin"&&m.f>v}).length,ult:u?(u.de==="admin"?"DALACELL STORE: ":"Usted: ")+u.t:"",u:u?u.f:it.f,ir:"colaborador.html#entregas"}});pintar()}catch(_){}return}
-    var ks=[],tok=ls("dalacell-gh-token");try{ks=JSON.parse(sessionStorage.getItem("dalacell-chat-keys")||"[]")}catch(_){}
+    var ks=[],tok=window.EQN?EQN.mia():ls("dalacell-gh-token");try{ks=JSON.parse(sessionStorage.getItem("dalacell-chat-keys")||"[]")}catch(_){}
     if(!ks.length||!tok){pintar();return}var out=[];
-    for(var i=0;i<ks.length;i++){var c=ks[i];try{var r2=await fetch(GH+"colab/"+c.id+".json?ref=main&_="+Date.now(),{headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github.raw"},cache:"no-store"});if(!r2.ok)continue;
+    for(var i=0;i<ks.length;i++){var c=ks[i];try{var r2=await (window.EQN?EQN.f:fetch)(GH+"colab/"+c.id+".json?ref=main&_="+Date.now(),{headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github.raw"},cache:"no-store"});if(!r2.ok)continue;
       var d2=await dec(c.k,JSON.parse(await r2.text()).d);(d2.items||[]).forEach(function(it){if(it.tipo!=="entrega"||!it.pid)return;var ms=it.msgs||[];if(!ms.length)return;var v=ls("dalacell-pdchat-visto-"+it.pid),u=ms[ms.length-1];
         out.push({pid:it.pid,t:"🛵 "+c.n+" · Pedido "+it.ped,nl:ms.filter(function(m){return m.de!=="admin"&&m.f>v}).length,ult:(u.de==="admin"?"Usted: ":c.n+": ")+u.t,u:u.f,ir:"admin-clientes.html#pedidos"})})}catch(_){}}
     var cv=[];try{cv=JSON.parse(sessionStorage.getItem("dalacell-chat-convs")||"[]")}catch(_){}
-    for(var j=0;j<cv.length;j++){var q=cv[j];try{var r3=await fetch(GH+"colab/chat-"+q.id+".json?ref=main&_="+Date.now(),{headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github.raw"},cache:"no-store"});if(!r3.ok)continue;
+    for(var j=0;j<cv.length;j++){var q=cv[j];try{var r3=await (window.EQN?EQN.f:fetch)(GH+"colab/chat-"+q.id+".json?ref=main&_="+Date.now(),{headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github.raw"},cache:"no-store"});if(!r3.ok)continue;
       var d3=await dec(q.k,JSON.parse(await r3.text()).d),ms=d3.msgs||[],v3=ls("dalacell-chv-"+q.id),u3=ms[ms.length-1];
       out.push({pid:"conv:"+q.id,t:"💬 "+q.n,nl:ms.filter(function(m){return m.de!=="admin"&&m.f>v3}).length,ult:u3?((u3.de==="admin"?"Usted: ":(u3.n||"")+": ")+u3.t):"Chat en blanco",u:u3?u3.f:"",ir:"admin-clientes.html#chats"})}catch(_){}}
     lista=out;pintar()}

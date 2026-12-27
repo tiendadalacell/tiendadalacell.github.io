@@ -12,20 +12,20 @@
   function key(k){ return crypto.subtle.importKey("raw", u8(k), "AES-GCM", false, ["encrypt", "decrypt"]); }
   async function dec(k, s){ var x = String(s).split("."); return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: u8(x[0]) }, await key(k), u8(x[1])))); }
   async function enc(k, o){ var iv = crypto.getRandomValues(new Uint8Array(12)); var ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, await key(k), new TextEncoder().encode(JSON.stringify(o)))); return b64(iv) + "." + b64(ct); }
-  var H = function(){ return { Authorization: "Bearer " + ls("dalacell-gh-token"), "X-GitHub-Api-Version": "2022-11-28" }; };
+  var H = function(){ return { Authorization: "Bearer " + EQN.mia(), "X-GitHub-Api-Version": "2022-11-28" }; };
   async function leer(c){
-    var r = null; try { r = await fetch(GH + "chat-" + c.id + ".json?ref=main&_=" + Date.now(), { headers: Object.assign(H(), { Accept: "application/vnd.github.raw" }), cache: "no-store" }); } catch (_) {}
+    var r = null; try { r = await EQN.f(GH + "chat-" + c.id + ".json?ref=main&_=" + Date.now(), { headers: Object.assign(H(), { Accept: "application/vnd.github.raw" }), cache: "no-store" }); } catch (_) {}
     if (!r || !r.ok) { r = await fetch("colab/chat-" + c.id + ".json?_=" + Date.now(), { cache: "no-store" }); if (!r.ok) return { msgs: [] }; }
     var d = await dec(c.k, JSON.parse(await r.text()).d); d.msgs = d.msgs || []; return d;
   }
   async function escribir(c, txt){
     for (var i = 0; i < 3; i++) {
-      var inf = await fetch(GH + "chat-" + c.id + ".json?ref=main&_=" + Date.now(), { headers: Object.assign(H(), { Accept: "application/vnd.github.object" }), cache: "no-store" });
+      var inf = await EQN.f(GH + "chat-" + c.id + ".json?ref=main&_=" + Date.now(), { headers: Object.assign(H(), { Accept: "application/vnd.github.object" }), cache: "no-store" });
       if (!inf.ok) throw new Error("No se pudo leer el chat (" + inf.status + "). Abra el Administrador y conecte 💾 Guardar.");
       var o = await inf.json(), txtD = new TextDecoder().decode(u8(String(o.content || "").replace(/\s/g, ""))), d = await dec(c.k, JSON.parse(txtD).d);
       d.msgs = d.msgs || []; d.msgs.push({ de: "admin", n: "DALACELL STORE", t: txt, f: new Date().toISOString() });
       var body = { message: "Mensaje de DALACELL STORE", content: b64(new TextEncoder().encode(JSON.stringify({ v: 1, d: await enc(c.k, d) }))), branch: "main", sha: o.sha };
-      var w = await fetch(GH + "chat-" + c.id + ".json", { method: "PUT", headers: Object.assign(H(), { "Content-Type": "application/json", Accept: "application/vnd.github+json" }), body: JSON.stringify(body) });
+      var w = await EQN.f(GH + "chat-" + c.id + ".json", { method: "PUT", headers: Object.assign(H(), { "Content-Type": "application/json", Accept: "application/vnd.github+json" }), body: JSON.stringify(body) });
       if (w.ok) return d; if (w.status !== 409 && w.status !== 422) throw new Error("No se pudo enviar (" + w.status + ").");
     }
     throw new Error("Alguien escribió al mismo tiempo. Intente otra vez.");
@@ -39,7 +39,7 @@
   function marcar(){ var n = llaves().reduce(function(a, c){ return a + nl(c); }, 0), b = $("eqBd"); if (b) { b.hidden = !n; b.textContent = n; } }
   function pintar(){
     var P = $("eqB"), L = llaves();
-    if (!L.length || !ls("dalacell-gh-token")) { P.innerHTML = '<p style="padding:16px;line-height:1.5">Para ver aquí los chats de Johan, Rosi, Steven y los demás, abra el <a href="admin-clientes.html#chats" style="color:#c4b5fd;font-weight:800">Administrador</a> una vez en este aparato (con su clave). Después vuelva aquí.</p>'; return; }
+    if (!L.length || !EQN.mia()) { P.innerHTML = '<p style="padding:16px;line-height:1.5">Para ver aquí los chats de Johan, Rosi, Steven y los demás, abra el <a href="admin-clientes.html#chats" style="color:#c4b5fd;font-weight:800">Administrador</a> una vez en este aparato (con su clave). Después vuelva aquí.</p>'; return; }
     if (abierto) { var c = L.filter(function(x){ return x.id === abierto; })[0]; if (c) { try { localStorage.setItem("dalacell-chv-" + c.id, new Date().toISOString()); } catch (_) {}
       var E = equipo(), d = DATA[c.id] || { msgs: [] };
       P.innerHTML = '<div style="display:flex;gap:8px;align-items:center;padding:10px;border-bottom:1px solid #ffffff22"><button type="button" class="btn" data-eq="volver">←</button><b style="flex:1">' + esc(nombre(c)) + '</b></div>' +

@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"228"};</script><script src="bitacora.js?v=7"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"229"};</script><script src="bitacora.js?v=7"></script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -582,7 +582,7 @@ div:has(> input:not(.nlock)) .nbtn{display:none}
 </style>
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><meta name="theme-color" content="#7C3AED"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL STORE"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
-<link rel="stylesheet" href="tema-interno.css?v=2"><link rel="stylesheet" href="tema-admin.css?v=8"><script src="admin-mejoras.js?v=7" defer></script><script src="supabase-config.js"></script>
+<link rel="stylesheet" href="tema-interno.css?v=2"><link rel="stylesheet" href="tema-admin.css?v=8"><script src="admin-mejoras.js?v=7" defer></script><script src="supabase-config.js"></script><script src="equipo-nube.js?v=1"></script>
 <script src="prov-wa.js?v=2"></script><script src="quien-lo-tiene.js?v=6" defer></script>
 <style>/* Menú de arriba: botones con ícono, ordenados y que quepan todos (sin barra para deslizar) */
 nav.atabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px;max-width:none!important;width:100%;overflow:visible!important;padding:6px!important;border-radius:16px!important;background:var(--chip)}
@@ -1952,7 +1952,7 @@ $("ctaX").onclick=()=>{$("ctaBg").hidden=true};$("ctaBg").onclick=e=>{if(e.targe
 $("ctaRes").onclick=e=>{const v=e.target.closest("[data-ctav]");if(v){$("ctaBg").hidden=true;location.hash="#pedidos";setTimeout(()=>{try{const q=$("pdQ");pdEst="";document.querySelectorAll("#pdEst button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.e===""));pdRender();$("coBox").scrollIntoView({behavior:"smooth"})}catch(_){}},300);return}
   const o=e.target.closest("[data-ctao]");if(!o)return;const c=coLista().find(x=>x.id===o.dataset.ctao);if(!c)return;
   if(!coTok()){toast("Primero conecte la llave de GitHub en 🔐 Claves");return}
-  const ses=JSON.stringify({id:c.id,n:c.n,k:c.k,t:coTok(),u:c.u||0,adm:1});
+  const ses=JSON.stringify({id:c.id,n:c.n,k:c.k,t:eqOn()?"eq":coTok(),u:c.u||0,adm:1});
   try{sessionStorage.setItem("dalacell-colab-sesion",ses)}catch(_){}
   const w=window.open("colaborador.html"+(c.men?"#entregas":""),"_blank");
   setTimeout(()=>{try{sessionStorage.removeItem("dalacell-colab-sesion")}catch(_){}},4000);
@@ -3591,7 +3591,7 @@ function pdMenRes(all){const el=$("pdMRes");if(pdEst!=="men"){el.hidden=true;ret
 // --- 🔐 Contraseñas y accesos: todas las claves por lugar
 async function coAgregarPersona(n,tel,clave,men){n=String(n||"").trim().toUpperCase();
   if(n.length<2)throw{txt:"Escriba el nombre."};if(String(clave||"").length<8)throw{txt:"La clave debe tener mínimo 8 letras o números."};
-  if(!coTok())throw{txt:"Primero conecte GitHub (🔗 Llave de GitHub, abajo)."};
+  if(!ghTok())throw{txt:"Primero conecte GitHub (🔗 Llave de GitHub, abajo)."};
   if(!(await coLimpiarFantasma(n))){const o=coLista().find(c=>c.n.trim().toLowerCase()===n.toLowerCase());throw{txt:`${n} ya está en la lista${o&&o.men?" de mensajeros":" de colaboradores"}. Agregue el apellido.`}}
   const c={id:COLAB.nid(),n,tel:String(tel||"").trim(),k:COLAB.b64(COLAB.rnd(32)),creado:isoD(new Date())};if(men)c.men=true;
   await coEnvolver(c,clave);coLista().push(c);saveDraft();try{await coPublicarEquipo()}catch(err){DB.colabs=coLista().filter(x=>x!==c);saveDraft();throw{txt:(err&&err.txt)||"No se pudo guardar. Revise el internet y vuelva a intentarlo."}}return c}
@@ -3602,7 +3602,30 @@ function clvPersonas(men){const l=coLista().filter(c=>!!c.men===men);const tipo=
       <button class="btn ghost small" data-clvk="${c.id}">🔑 Cambiar clave</button><button class="btn ghost small" data-clvm="${c.id}">${men?"👥 Pasar a colaborador":"🛵 Hacer mensajero"}</button><button class="btn danger small" data-clvd="${c.id}">🗑</button></div>`}).join("")||`<p>Todavía no hay ${tipo}es.</p>`}
     <form data-clva="${men?1:0}" autocomplete="off"><div><label>Nombre</label><input name="n" placeholder="${men?"Ej. CARLOS":"Ej. YIPI"}"></div><div><label>WhatsApp</label><input name="t" inputmode="tel" placeholder="8888 8888"></div><div><label>Clave</label><input name="c" placeholder="Mínimo 8"></div><button class="btn main small">➕ Agregar</button></form>
     <p class="err" data-clve="${men?1:0}" hidden></p></div>`}
-function clvRender(){const el=$("clvBox");if(!el||!DB)return;const S=window.SEG||{},subs=(S.subs||[]),gh=!!coTok();
+/* Seguridad del equipo: pasos para que nadie del equipo tenga la llave de la página */
+let eqSegM="";
+function eqSegHTML(){const q=DB.eq||{},on=!!q.on,n=on?(q.gh?0:3):q.s?2:1,P=(i,t,d,b)=>`<div class="row" style="${n===i?"border-color:var(--acc2,#7C3AED)":""}"><b>${i}. ${t}<small>${d}</small></b>${(on?i<3||q.gh:i<n)?`<span class="lk">${!on&&i===1?"Copiado":"Hecho"}</span>`:""}${b}</div>`;
+  return`<div class="clv" id="eqSeg"><h3>Seguridad del equipo<small>${on?(q.gh?"Protegido":"Falta el paso 3"):"Sin activar"}</small></h3>
+    <p>Cada persona queda con un permiso que solo abre lo suyo. Nadie del equipo puede cambiar su página ni ver lo de los demás. Las claves siguen iguales.</p>
+    ${P(1,"Pegar el código en Supabase","Copie el código, ábralo en Supabase, péguelo y toque Run. Debe decir LISTO.",on?"":`<button class="btn ${n===1?"main":"ghost"} small" data-eqs="sql">Copiar el código</button><a class="btn ghost small" href="https://supabase.com/dashboard/project/kerqjontlqwzfjljfenv/sql/new" target="_blank" rel="noopener">Abrir Supabase</a>`)}
+    ${P(2,"Pasar los datos y activar","Copia pedidos, entregas, abonos, chats y fotos del equipo. No borra nada de lo que hay.",on||!q.s?"":'<button class="btn main small" data-eqs="act">Activar</button>')}
+    ${P(3,"Cambiar la llave de GitHub","Cree una llave nueva, póngala en sus aparatos y borre la vieja. Así la que tuvo el equipo ya no sirve.",on&&!q.gh?'<button class="btn main small" data-clvx="gh">Poner la llave nueva</button><a class="btn ghost small" href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">Borrar la vieja</a><button class="btn ghost small" data-eqs="gh">Ya la cambié</button>':"")}
+    <p id="eqSegM" role="status" style="color:var(--ink);font-weight:600"${eqSegM?"":" hidden"}>${esc(eqSegM)}</p>
+    ${on?'<div class="acts"><button class="btn ghost small" data-eqs="vol">Volver al sistema anterior</button></div>':""}</div>`}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-eqs]");if(!b)return;const k=b.dataset.eqs,di=t=>{eqSegM=t;const m=$("eqSegM");if(m){m.textContent=t;m.hidden=!t}},av=(i,n)=>di(`Pasando ${i} de ${n}. No cierre esta página.`);
+  if(k!=="gh"&&!ghTok()){di("Primero conecte la llave de GitHub, aquí abajo.");return}
+  if(!(await pedirClaveCambio()))return;b.disabled=true;
+  try{
+    if(k==="sql"){if(!DB.eq||!DB.eq.s){DB.eq={s:Array.from(COLAB.rnd(32),x=>x.toString(16).padStart(2,"0")).join("")};saveDraft()}
+      const r=await fetch("EQUIPO.sql?_="+Date.now(),{cache:"no-store"});if(!r.ok)throw{txt:"No se pudo bajar el código. Revise el internet."};const t=(await r.text()).replace("__HUELLA__",await EQN.hex(DB.eq.s));
+      try{await navigator.clipboard.writeText(t);eqSegM="Código copiado. Ábralo en Supabase, péguelo y toque Run."}catch(_){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();if(!ok)throw{txt:"No se pudo copiar. Intente en la computadora."};eqSegM="Código copiado. Ábralo en Supabase, péguelo y toque Run."}}
+    else if(k==="act"){di("Revisando la conexión…");const f=Date.now();await eqPersonas();const c=await eqCopiar(ghTok(),eqDue(),av);await eqPersonas();DB.eq.on=1;DB.eq.f=f;
+      try{await coPublicarEquipo()}catch(x){delete DB.eq.on;throw x}saveDraft();eqMarca();eqSegM=`Activado. Se pasaron ${c.n} archivos${c.falta?` (${c.falta} foto${c.falta===1?"":"s"} ya no existía${c.falta===1?"":"n"})`:""}. Falta el paso 3.`}
+    else if(k==="vol"){if(!confirm("¿Volver al sistema anterior? Los datos del equipo regresan a GitHub y el equipo vuelve a usar la llave de la página."))return;
+      await eqCopiar(eqDue(),ghTok(),av);const o={...DB.eq};delete DB.eq.on;delete DB.eq.gh;try{for(const c of coLista())if(c.rpub&&!c.w)Object.assign(c,await COLAB.envolverSol(c.rpub,{id:c.id,n:c.n,k:c.k,t:ghTok()}));await coPublicarEquipo()}catch(x){DB.eq=o;throw x}saveDraft();eqMarca();eqSegM="Se volvió al sistema anterior."}
+    else if(k==="gh"){DB.eq.gh=Date.now();saveDraft();eqSegM="Listo. El equipo ya no tiene ninguna llave de su página."}
+  }catch(x){eqSegM=x.txt||"No se pudo. Revise el internet e intente otra vez."}finally{b.disabled=false;clvRender()}});
+function clvRender(){const el=$("clvBox");if(!el||!DB)return;const S=window.SEG||{},subs=(S.subs||[]),gh=!!ghTok();
   el.innerHTML=`<div class="clv"><h3>🔑 Dueño (administrador)<small>solo usted</small></h3><p>Su clave para entrar, guardar cambios, autorizar a los subadministradores y dar permiso de copiar.</p>
       <div class="row"><b>Bryan Hernández Chaves<small>Se cambia en todo el programa</small></b><span class="lk">🔒 cifrada</span><button class="btn main small" data-clvx="pass">🔑 Cambiar mi contraseña</button></div>
       <div class="row"><b>🆘 Código de rescate<small>Por si olvida la contraseña · llega a su WhatsApp y correo</small></b><button class="btn ghost small" data-clvx="resc">Ver o crear</button></div></div>
@@ -3610,13 +3633,14 @@ function clvRender(){const el=$("clvBox");if(!el||!DB)return;const S=window.SEG|
       ${subs.map(s=>`<div class="row"><b>${esc(s.n||s.u)}<small>usuario ${esc(s.u||"")} · ${(s.p||[]).length} permiso${(s.p||[]).length===1?"":"s"}${s.off?" · ⛔ pausado":""}</small></b><span class="lk">🔒 cifrada</span><a class="btn ghost small" href="panel.html#seguridad">🔑 Cambiar clave o permisos</a></div>`).join("")||"<p>Todavía no hay subadministradores.</p>"}
       <div class="acts"><a class="btn main small" href="panel.html#seguridad">➕ Agregar subadministrador</a></div></div>
     ${clvPersonas(false)}${clvPersonas(true)}
+    ${eqSegHTML()}
     <div class="clv"><h3>🔗 Llave de GitHub<small>${gh?"✅ conectada":"⚠️ sin conectar"}</small></h3><p>Permite guardar y publicar en la página. Queda solo en este aparato.</p><div class="acts"><button class="btn ${gh?"ghost":"main"} small" data-clvx="gh">${gh?"Cambiar llave":"Conectar"}</button></div></div>
     <div class="clv"><h3>📣 Avisos de seguridad<small>${S.mail?"✅ correo":"sin correo"}${S.wa?" · ✅ WhatsApp":""}</small></h3><p>Adónde le llegan los avisos y las autorizaciones: ${esc(S.mail||"brianyzaack@gmail.com")}${S.wa?" · "+esc(S.wa):""}.</p><div class="acts"><a class="btn ghost small" href="panel.html#seguridad">Cambiar correo o WhatsApp</a></div></div>
     <div class="clv"><h3>🔓 Permiso para copiar<small>con su clave</small></h3><p>Da permiso por un tiempo para copiar o compartir en este aparato.</p><div class="acts"><a class="btn ghost small" href="permiso.html">Abrir permiso</a></div></div>
     <div class="clv"><h3>☁️ Supabase (clientes registrados)<small>${window.SUPA&&SUPA.url?"✅ conectada":"⚠️ sin conectar"}</small></h3><p>Las cuentas de los clientes usan su propia clave (la crean ellos en Mi cuenta).</p><div class="acts"><a class="btn ghost small" href="panel.html#supabase">Ver conexión</a></div></div>`}
 document.addEventListener("click",async e=>{const box=e.target.closest("#clvBox");if(!box)return;
   const x=e.target.closest("[data-clvx]");if(x){const k=x.dataset.clvx;if(k==="pass")$("chPass").click();else if(k==="resc"){location.hash="#clientes";setTimeout(()=>{$("chPass").click();setTimeout(()=>{const r=$("rescB");if(r)r.scrollIntoView({behavior:"smooth",block:"center"})},300)},200)}else if(k==="gh"){try{GHPUB.config()}catch(_){}}return}
-  const k=e.target.closest("[data-clvk]");if(k){const c=coLista().find(y=>y.id===k.dataset.clvk);if(!c)return;if(!coTok()){toast("Primero conecte la llave de GitHub");try{GHPUB.config()}catch(_){}return}const clave=await coPedirClave(c.n);if(!clave)return;
+  const k=e.target.closest("[data-clvk]");if(k){const c=coLista().find(y=>y.id===k.dataset.clvk);if(!c)return;if(!ghTok()){toast("Primero conecte la llave de GitHub");try{GHPUB.config()}catch(_){}return}const clave=await coPedirClave(c.n);if(!clave)return;
     k.disabled=true;try{await coEnvolver(c,clave);saveDraft()}catch(err){toast(err.txt||"No se pudo cambiar");k.disabled=false;return}if(await coPubSeguro())toast(`🔑 Clave de ${c.n} cambiada. En 1 o 2 minutos ya entra con la nueva.`);clvRender();return}
   const m=e.target.closest("[data-clvm]");if(m){const c=coLista().find(y=>y.id===m.dataset.clvm);if(!c)return;if(c.men)delete c.men;else c.men=true;saveDraft();await coPubSeguro();toast(c.men?`🛵 ${c.n} ahora es mensajero`:`👥 ${c.n} ahora es colaborador`);clvRender();return}
   const d=e.target.closest("[data-clvd]");if(d){if(!d.dataset.armed){d.dataset.armed=1;d.textContent="¿Quitar?";setTimeout(()=>{if(d.isConnected){delete d.dataset.armed;d.textContent="🗑"}},3000);return}
@@ -3655,7 +3679,7 @@ let chDirOk=false;async function chDirectos(){if(chDirOk||!DB||!coTok())return;c
       await chGuardarConv(c,null,`Chat directo con ${p.n}`);await chDarLlave(c,p.id);chats().push(c);n++}catch(_){}}
   if(n){saveDraft();try{await guardarNube(true)}catch(_){}toast(`💬 ${n} chat${n===1?"":"s"} nuevo${n===1?"":"s"} (tienda, mensajeros y colaboradores) listo${n===1?"":"s"}`)}}
 (function esperaDir(k){let ok=false;try{ok=!!(DB&&DB.clientes&&coTok()&&coLista().length)}catch(_){}if(ok){setTimeout(()=>chDirectos().catch(()=>{}),2500);return}if((k||0)<240)setTimeout(()=>esperaDir((k||0)+1),1000)})();
-async function chGuardarConv(c,fn,msg){const d=await COLAB.cambiar("chat-"+c.id,await chKey(c),coTok(),x=>{x.n=c.n;x.m=c.m;x.msgs=x.msgs||[];fn&&fn(x)},msg);chData.set(c.id,{msgs:d.msgs||[],m:d.m||c.m});return d}
+const chQ=new Map();async function chGuardarConv(c,fn,msg){const d=await COLAB.cambiar("chat-"+c.id,await chKey(c),coTok(),x=>{x.n=c.n;x.m=c.m;x.msgs=x.msgs||[];fn&&fn(x)},msg);chData.set(c.id,{msgs:d.msgs||[],m:d.m||c.m});if(eqOn()&&chQ.get(c.id)!==String(c.m)){await eqPersonas(c);chQ.set(c.id,String(c.m))}return d}
 function chAbrir(id){$("chM").hidden=false;document.body.style.overflow="hidden";chAbierto=id||chAbierto;chPintar();if(coTok())chCargarTodos()}
 function chCerrar(){$("chM").hidden=true;document.body.style.overflow="";chAbierto=null}
 function chLista(){const cs=chats().slice().sort((a,b)=>{const ua=((chData.get(a.id)||{}).msgs||[]).at(-1),ub=((chData.get(b.id)||{}).msgs||[]).at(-1);return String(ub?ub.f:b.f).localeCompare(String(ua?ua.f:a.f))});
@@ -3691,7 +3715,7 @@ document.addEventListener("click",async e=>{if(!$("chM")||!$("chM").contains(e.t
       await chGuardarConv(c,x=>{x.msgs.push({de:"admin",n:"DALACELL STORE",t:`Se agregó a ${sel.map(chNombre).join(", ")} al chat`,f:new Date().toISOString(),sis:1})},`Chat ${c.n}: personas agregadas`);saveDraft();chPintar();toast("👥 Agregado al chat")});return}
   if(a==="vaciar"){if(!(await pdClave(`🧹 Vaciar el chat “${c.n}”: se borran todos los mensajes para todos. Solo el dueño puede hacerlo. Escriba su clave.`)))return;b.disabled=true;try{await chGuardarConv(c,x=>{x.msgs=[]},`Chat ${c.n} vaciado`);chPintar();toast("🗑 Chat en blanco")}catch(err){toast(err.txt||"No se pudo");b.disabled=false}return}
   if(a==="borrar"){if(!(await pdClave(`🗑 Eliminar el chat “${c.n}”: ya no le aparecerá a nadie (ni a los mensajeros ni a los colaboradores). Solo el dueño puede hacerlo. Escriba su clave.`)))return;b.disabled=true;if(c.dir||c.par){DB.chNoRe=DB.chNoRe||[];DB.chNoRe.push(c.dir||c.par)}
-    try{await chGuardarConv(c,x=>{x.msgs=[];x.m=[]},`Chat ${c.n} borrado`);for(const mid of c.m){try{await chQuitarLlave(c,mid)}catch(_){}}DB.chats=chats().filter(x=>x!==c);chData.delete(c.id);try{pdLog("🗑 Borró el chat",null,c.n)}catch(_){}saveDraft();try{chGuardarLlaves()}catch(_){}chAbierto=null;chPintar();toast("Chat borrado")}catch(err){toast(err.txt||"No se pudo");b.disabled=false}return}});
+    try{await chGuardarConv(c,x=>{x.msgs=[];x.m=[]},`Chat ${c.n} borrado`);for(const mid of c.m){try{await chQuitarLlave(c,mid)}catch(_){}}DB.chats=chats().filter(x=>x!==c);chData.delete(c.id);if(eqOn())try{await eqPersonas()}catch(_){}try{pdLog("🗑 Borró el chat",null,c.n)}catch(_){}saveDraft();try{chGuardarLlaves()}catch(_){}chAbierto=null;chPintar();toast("Chat borrado")}catch(err){toast(err.txt||"No se pudo");b.disabled=false}return}});
 document.addEventListener("submit",async e=>{const f=e.target.closest("[data-chsend]");if(!f)return;e.preventDefault();const c=chats().find(x=>x.id===f.dataset.chsend),i=f.querySelector("input"),t=i.value.trim();if(!c||!t)return;
   if(!coTok()){toast("Conecte la llave de GitHub (🔐 Claves)");return}const b=f.querySelector("button");b.disabled=true;
   try{await chGuardarConv(c,x=>{x.msgs.push({de:"admin",n:"DALACELL STORE",t,f:new Date().toISOString()})},`Mensaje en ${c.n}`);i.value="";chPintar();const g=$("chC").querySelector("input");if(g)g.focus()}catch(err){toast(err.txt||"No se pudo enviar");b.disabled=false}});
@@ -3922,23 +3946,45 @@ async function coClisSync(){for(const c of coLista()){if(c.men||!coCli.has(c.id)
 const coEntYa=new Set();
 async function coEntSync(){for(const p of DB.pedidos||[]){if(!p.coRef||!p.ment||!p.ment.est)continue;const[cid,iid]=p.coRef.split("|"),x=coItems.find(o=>o.c.id===cid&&o.it&&o.it.id===iid),e=p.ment.est,k=p.coRef+"|"+e;if(!x||x.it.ent===e||coEntYa.has(k))continue;coEntYa.add(k);if(!(await coCambiar(cid,iid,y=>{y.ent=e},"Estado de la entrega"))){coEntYa.delete(k);return}}}
 const coLista=()=>(DB.colabs=DB.colabs||[]);
-const coTok=()=>(window.GHPUB&&GHPUB.tok())||"";
+const ghTok=()=>(window.GHPUB&&GHPUB.tok())||"";
+/* Seguridad del equipo (EQUIPO.sql + equipo-nube.js): con DB.eq.on los datos del equipo van a Supabase y nadie recibe la llave de GitHub */
+const eqOn=()=>!!(DB&&DB.eq&&DB.eq.on),eqDue=()=>"eq1.dueno."+DB.eq.s,coTok=()=>eqOn()?eqDue():ghTok();
+const coPT=async c=>eqOn()?EQN.llave(c.id,c.k):ghTok();
+const eqMarca=()=>{try{if(eqOn())localStorage.setItem("dalacell-eq-dueno",eqDue());else if(DB)localStorage.removeItem("dalacell-eq-dueno")}catch(_){}};setInterval(eqMarca,15000);setTimeout(eqMarca,4000);
+/* Quién tiene acceso y quién está en cada chat. Al quitar a alguien queda fuera de una vez. */
+async function eqPersonas(mas){const l=[],T=[...chats()];if(mas&&!T.some(c=>c.id===mas.id))T.push(mas);for(const c of coLista())l.push({id:c.id,h:await EQN.hex((await EQN.llave(c.id,c.k)).split(".")[2])});
+  const r=await EQN.rpc("equipo_lista",{q:"dueno",s:DB.eq.s,l,c:T.map(c=>({i:"chat-"+c.id+".json",m:c.m||[]}))});if(r.no)throw{txt:"Supabase no reconoció la llave del dueño. Vuelva a copiar y pegar el código."};return r.n}
+const eqRut=()=>[...coLista().map(c=>({p:c.id+".json",k:c.k})),...chats().map(c=>({p:"chat-"+c.id+".json",k:c.k}))];
+/* Pasa todo de un lado al otro (archivos y fotos), tal como está cifrado, y lo vuelve a leer para comprobarlo */
+async function eqCopiar(de,a,av){const G=COLAB,L=eqRut().map(x=>x.p);
+  for(const c of coLista()){const vistas=new Set();const t=await G.leer("colab/"+c.id+".json",de);if(t)((await G.dec(await coKey(c),JSON.parse(t).d)).items||[]).forEach(i=>[...(i.fotos||[]),...(i.fotosP||[])].forEach(f=>vistas.add(f)));vistas.forEach(f=>L.push(c.id+"/"+f+".txt"))}
+  let n=0;const falta=[];for(const p of L){av&&av(++n,L.length);const t=await G.leer("colab/"+p,de);if(!t){if(/txt$/.test(p))falta.push(p);continue}const inf=await G.info("colab/"+p,a);if(inf&&G.unb64&&new TextDecoder().decode(G.unb64(String(inf.content||"").replace(/\s/g,"")))===t)continue;await G.escribir("colab/"+p,t,"Datos del equipo",a,inf&&inf.sha);if(await G.leer("colab/"+p,a)!==t)throw{txt:"Un archivo no quedó igual. No se activó nada."}}
+  return{n:L.length-falta.length,falta:falta.length}}
+/* Los primeros 3 días: si alguien tenía la página vieja abierta y guardó en GitHub, se trae aquí */
+let eqVF=0;async function eqTraer(){if(!eqOn()||!ghTok()||Date.now()-DB.eq.f>3*864e5||Date.now()-eqVF<600000)return;eqVF=Date.now();const des=new Date(DB.eq.f).toISOString();
+  for(const x of eqRut())try{const inf=await COLAB.info("colab/"+x.p,ghTok());if(!inf)continue;const mk="dalacell-eqs-"+x.p;if(localStorage.getItem(mk)===inf.sha)continue;const K=await COLAB.imp(COLAB.unb64(x.k)),v=await COLAB.dec(K,JSON.parse(await COLAB.leer("colab/"+x.p,ghTok())).d);
+    const it=(v.items||[]).filter(i=>(i.u||i.f||"")>des&&i.tipo!=="clis"&&i.tipo!=="chatk"),ms=(v.msgs||[]).filter(m=>m.f>des);
+    for(const i of it)for(const f of[...(i.fotos||[])]){const r="colab/"+x.p.slice(0,-5)+"/"+f+".txt";if(!(await COLAB.info(r,eqDue()))){const t=await COLAB.leer(r,ghTok());if(t)await COLAB.escribir(r,t,"Foto",eqDue())}}
+    if(it.length||ms.length)await COLAB.cambiar(x.p.slice(0,-5),K,eqDue(),d=>{it.forEach(i=>{const j=d.items.findIndex(y=>y.id===i.id);if(j<0)d.items.push(i);else if((i.u||i.f)>(d.items[j].u||d.items[j].f||"")){const m=[...(d.items[j].msgs||[]),...(i.msgs||[])];i.msgs=[...new Map(m.map(z=>[z.f+z.de,z])).values()].sort((p,q)=>p.f<q.f?-1:1);d.items[j]=i}});
+      if(ms.length)d.msgs=[...new Map([...(d.msgs||[]),...ms].map(z=>[z.f+z.de,z])).values()].sort((p,q)=>p.f<q.f?-1:1)});
+    localStorage.setItem(mk,inf.sha)}catch(_){eqVF=Date.now()-540000}}
 const coFH=iso=>{try{const d=new Date(iso);return d.toLocaleDateString("es-CR",{day:"2-digit",month:"2-digit",year:"numeric"})+" "+d.toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"})}catch(_){return iso||""}};
 async function coKey(c){return COLAB.imp(COLAB.unb64(c.k))}
 async function coPublicarEquipo(){
   // Los que se inscribieron solos: se les renueva el acceso con la llave actual sin saber su clave
-  for(const c of coLista())if(c.rpub&&c.ep&&!c.w&&coTok()){Object.assign(c,await COLAB.envolverSol(c.rpub,{id:c.id,n:c.n,k:c.k,t:coTok()}))}
-  await GHPUB.put("colab/equipo.json",JSON.stringify({v:2,l:coLista().map(c=>({id:c.id,n:c.n,sal:c.sal,w:c.w,ep:c.ep,apub:c.apub,w2:c.w2,u:c.u||0,men:!!c.men}))}),"Colaboradores actualizados");
+  for(const c of coLista())if(c.rpub&&c.ep&&!c.w&&ghTok()){Object.assign(c,await COLAB.envolverSol(c.rpub,{id:c.id,n:c.n,k:c.k,t:await coPT(c)}))}
+  if(eqOn())await eqPersonas();
+  await GHPUB.put("colab/equipo.json",JSON.stringify({v:2,seg:eqOn()?1:undefined,l:coLista().map(c=>({id:c.id,n:c.n,sal:c.sal,w:c.w,ep:c.ep,apub:c.apub,w2:c.w2,u:c.u||0,men:!!c.men}))}),"Colaboradores actualizados");
 }
 const coSol=()=>(DB.colabSol=DB.colabSol||[]);
 // Sube la lista del equipo; si falla, queda pendiente y se reintenta sola cada 30 s (y al volver el internet)
 async function coPubSeguro(silencio){
-  if(!coTok()){DB.colabPend=1;saveDraft();if(!silencio)coPubFallo("Falta conectar la llave de GitHub.");return false}
+  if(!ghTok()){DB.colabPend=1;saveDraft();if(!silencio)coPubFallo("Falta conectar la llave de GitHub.");return false}
   try{await coPublicarEquipo();if(DB.colabPend){delete DB.colabPend;saveDraft()}return true}
   catch(e){DB.colabPend=1;saveDraft();if(!silencio)coPubFallo((e&&e.txt)||"No hubo respuesta de internet.");return false}}
 function coPubFallo(m){const t=`⚠️ El cambio quedó en este aparato pero NO se subió a internet: ${m} Se vuelve a intentar solo.`;toast(t);
   try{if(/token|llave|permiso/i.test(m)&&window.GHPUB&&confirm(t+"\n\n¿Quiere conectar la llave de GitHub ahora?"))GHPUB.config()}catch(_){}}
-setInterval(()=>{try{if(DB&&DB.colabPend&&coTok()&&navigator.onLine)coPubSeguro(true)}catch(_){}},30000);
+setInterval(()=>{try{if(DB&&DB.colabPend&&ghTok()&&navigator.onLine)coPubSeguro(true)}catch(_){}},30000);
 addEventListener("online",()=>{try{if(DB&&DB.colabPend)coPubSeguro(true)}catch(_){}});
 // Ventana para escribir la clave nueva (sin prompt, funciona en la app y en la computadora)
 function coPedirClave(nombre){return new Promise(ok=>{const bg=document.createElement("div");
@@ -3960,7 +4006,7 @@ function coSolAgregar(txt){let t=String(txt||"").trim();const i=t.indexOf("#soli
   coSol().push({n:String(o.n).slice(0,40).toUpperCase(),tel:String(o.tel||"").slice(0,30),sal:o.sal,pub:o.pub,ep:o.ep,f:o.f||new Date().toISOString()});saveDraft();return""}
 function coSolPendiente(){let t="";try{t=sessionStorage.getItem("dalacell-sol")||"";sessionStorage.removeItem("dalacell-sol")}catch(_){}if(!t)return;
   const m=coSolAgregar(t);toast(m||"📝 Llegó una solicitud nueva de colaborador. Revísela en ⚙️ Colaboradores.");$("coGestBox").hidden=false;coGestRender();setTimeout(()=>$("coBox").scrollIntoView({behavior:"smooth"}),200)}
-async function coEnvolver(c,clave){delete c.ep;delete c.apub;delete c.w2;delete c.rpub;c.u=Date.now();c.sal=COLAB.b64(COLAB.rnd(16));const pk=await COLAB.passKey(clave,c.sal);c.w=await COLAB.enc(pk,{id:c.id,n:c.n,k:c.k,t:coTok()})}
+async function coEnvolver(c,clave){delete c.ep;delete c.apub;delete c.w2;delete c.rpub;c.u=Date.now();c.sal=COLAB.b64(COLAB.rnd(16));const pk=await COLAB.passKey(clave,c.sal);c.w=await COLAB.enc(pk,{id:c.id,n:c.n,k:c.k,t:await coPT(c)})}
 function coGestRender(){
   const el=$("coGestBox");if(!el)return;const l=coLista();
   const sl=coSol();
@@ -3977,7 +4023,7 @@ function coGestRender(){
     <p class="pnote" style="margin:8px 0 0">El colaborador entra en <b>${SITE.replace("https://","")}/colaborador.html</b> con su nombre y su clave. Solo ve sus propios pedidos y consultas.</p></div>`;
   $("coAddF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("coErr").textContent=m;$("coErr").hidden=!m};er("");
     const n=$("coN").value.trim(),tel=$("coT").value.trim(),clave=$("coC").value;
-    if(!coTok())return er("Primero conecte GitHub con el botón 💾 Guardar (la llave de la tienda).");
+    if(!ghTok())return er("Primero conecte GitHub con el botón 💾 Guardar (la llave de la tienda).");
     const b=e.submitter||$("coAddF").querySelector("button");b.disabled=true;b.textContent="Guardando…";
     if(!(await coLimpiarFantasma(n))){const o=coLista().find(c=>c.n.trim().toLowerCase()===n.toLowerCase());b.disabled=false;b.textContent="Guardar colaborador";coGestRender();$("coN").value=n;$("coT").value=tel;$("coC").value=clave;$("coErr").textContent=`${o?o.n:n} ya está en la lista${o&&o.men?" como mensajero (🛵)":""}. Use otro nombre, por ejemplo con el apellido.`;$("coErr").hidden=false;return}
     let c;try{c={id:COLAB.nid(),n,tel,k:COLAB.b64(COLAB.rnd(32)),creado:isoD(new Date())};await coEnvolver(c,clave);coLista().push(c);saveDraft();await coPublicarEquipo();
@@ -3987,15 +4033,15 @@ function coGestRender(){
     if(e.target.id==="coSolGo"){const m=coSolAgregar($("coSolTxt").value);if(m){toast(m)}else{toast("Solicitud agregada");coGestRender()}return}
     if(sno){const x=coSol()[+sno.dataset.cosno];if(!x)return;if(!sno.dataset.armed){sno.dataset.armed=1;sno.textContent="¿Rechazar?";setTimeout(()=>{if(sno.isConnected){delete sno.dataset.armed;sno.textContent="✖ Rechazar"}},3000);return}
       DB.colabSol=coSol().filter(y=>y!==x);saveDraft();toast(`Solicitud de ${x.n} rechazada`);coGestRender();return}
-    if(sok){const x=coSol()[+sok.dataset.cosok];if(!x)return;if(!coTok()){toast("Primero conecte GitHub con 💾 Guardar");return}
+    if(sok){const x=coSol()[+sok.dataset.cosok];if(!x)return;if(!ghTok()){toast("Primero conecte GitHub con 💾 Guardar");return}
       let n=x.n;while(coLista().some(c=>c.n.toLowerCase()===n.toLowerCase())){const otro=prompt(`Ya hay un colaborador llamado ${n}. Escriba otro nombre para esta persona:`,n+" 2");if(!otro)return;n=otro.trim().toUpperCase()}
       sok.disabled=true;sok.textContent="Aceptando…";
       try{const c={id:COLAB.nid(),n,tel:x.tel,k:COLAB.b64(COLAB.rnd(32)),creado:isoD(new Date()),rpub:x.pub,sal:x.sal,ep:x.ep,u:Date.now()};
-        Object.assign(c,await COLAB.envolverSol(c.rpub,{id:c.id,n:c.n,k:c.k,t:coTok()}));coLista().push(c);DB.colabSol=coSol().filter(y=>y!==x);saveDraft();await coPublicarEquipo();
+        Object.assign(c,await COLAB.envolverSol(c.rpub,{id:c.id,n:c.n,k:c.k,t:await coPT(c)}));coLista().push(c);DB.colabSol=coSol().filter(y=>y!==x);saveDraft();await coPublicarEquipo();
         toast(`✅ ${n} ya es colaborador. En 1 o 2 minutos puede entrar con su nombre y su clave.`);coGestRender();coRender()}
       catch(err){toast(err.txt||"No se pudo aceptar. Revise el internet.");sok.disabled=false;sok.textContent="✅ Aceptar"}return}
     if(cl){const c=coLista().find(x=>x.id===cl.dataset.coclave);if(!c)return;
-      if(!coTok()){toast("Primero conecte GitHub con 💾 Guardar");try{GHPUB.config()}catch(_){}return}
+      if(!ghTok()){toast("Primero conecte GitHub con 💾 Guardar");try{GHPUB.config()}catch(_){}return}
       const clave=await coPedirClave(c.n);if(!clave)return;
       try{await coEnvolver(c,clave);saveDraft()}catch(err){toast(err.txt||"No se pudo cambiar");return}if(await coPubSeguro())toast(`🔑 Clave de ${c.n} cambiada. En 1 o 2 minutos ya entra con la nueva.`);return}
     if(dl){if(!dl.dataset.armed){dl.dataset.armed=1;dl.textContent="¿Quitar?";setTimeout(()=>{if(dl.isConnected){delete dl.dataset.armed;dl.textContent="🗑"}},3000);return}
@@ -4009,7 +4055,7 @@ async function coCargar(sil){
   coCargando=true;if(!sil){$("coAct").disabled=true;$("coAct").textContent="Cargando…"}
   const out=[];
   for(const c of l){try{const K=await coKey(c);const d=await COLAB.cargar(c.id,K,t);out.push(...coSep(c,d.items))}catch(err){out.push({c,err:err.txt||"No se pudo leer"})}}
-  coItems=out;coCargando=false;$("coAct").disabled=false;$("coAct").textContent="🔄 Actualizar";coRender();try{pdSyncEnt()}catch(_){}try{eqPinta()}catch(_){}try{await coEntSync();await coClisSync()}catch(_){}try{await chCargarTodos();pdChatAvisar()}catch(_){}
+  coItems=out;coCargando=false;$("coAct").disabled=false;$("coAct").textContent="🔄 Actualizar";coRender();try{pdSyncEnt()}catch(_){}try{eqPinta()}catch(_){}try{await eqTraer()}catch(_){}try{await coEntSync();await coClisSync()}catch(_){}try{await chCargarTodos();pdChatAvisar()}catch(_){}
 }
 let coCtasMap=new Map();
 function coSugerir(cn){const q=String(cn||"").trim().toUpperCase();if(!q)return"";const ks=[...coCtasMap.keys()];
@@ -4410,11 +4456,11 @@ window.COLAB=(()=>{
     return imp(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(sal),iterations:150000,hash:"SHA-256"},base,256)))}
   const url=p=>`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${p.split("/").map(encodeURIComponent).join("/")}`;
   const H=t=>({Authorization:"Bearer "+t,"X-GitHub-Api-Version":"2022-11-28"});
-  function gerr(st){const e=new Error("gh");e.st=st;e.txt=st===401?"La llave de GitHub ya no sirve. Pídale a la administradora que le renueve el acceso.":st===403||st===404?"No hay permiso para guardar en la tienda.":st===409||st===422?"Alguien guardó al mismo tiempo. Intente otra vez.":"GitHub no respondió ("+st+"). Revise el internet.";return e}
-  async function info(p,t){const r=await fetch(url(p)+"?ref="+GH.branch+"&_="+Date.now(),{headers:{...H(t),Accept:"application/vnd.github.object"},cache:"no-store"});if(r.status===404)return null;if(!r.ok)throw gerr(r.status);return r.json()}
-  async function leer(p,t){const r=await fetch(url(p)+"?ref="+GH.branch+"&_="+Date.now(),{headers:{...H(t),Accept:"application/vnd.github.raw"},cache:"no-store"});if(r.status===404)return null;if(!r.ok)throw gerr(r.status);return r.text()}
+  function gerr(st){const e=new Error("gh");e.st=st;e.txt=st===401?"El acceso ya no sirve. Pídale a DALACELL STORE que se lo renueve.":st===413?"Es demasiado grande para guardarlo.":st===507?"Llegó al máximo de fotos por hoy.":st===403||st===404?"No hay permiso para guardar en la tienda.":st===409||st===422?"Alguien guardó al mismo tiempo. Intente otra vez.":"GitHub no respondió ("+st+"). Revise el internet.";return e}
+  async function info(p,t){const r=await EQN.f(url(p)+"?ref="+GH.branch+"&_="+Date.now(),{headers:{...H(t),Accept:"application/vnd.github.object"},cache:"no-store"});if(r.status===404)return null;if(!r.ok)throw gerr(r.status);return r.json()}
+  async function leer(p,t){const r=await EQN.f(url(p)+"?ref="+GH.branch+"&_="+Date.now(),{headers:{...H(t),Accept:"application/vnd.github.raw"},cache:"no-store"});if(r.status===404)return null;if(!r.ok)throw gerr(r.status);return r.text()}
   async function escribir(p,text,msg,t,sha){const body={message:msg,content:b64(ENC.encode(text)),branch:GH.branch};if(sha)body.sha=sha;
-    const r=await fetch(url(p),{method:"PUT",headers:{...H(t),Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw gerr(r.status);return r.json()}
+    const r=await EQN.f(url(p),{method:"PUT",headers:{...H(t),Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw gerr(r.status);return r.json()}
   const ruta=id=>`colab/${id}.json`;
   async function cargar(id,K,t){const s=await leer(ruta(id),t);if(!s)return{items:[]};const d=await dec(K,JSON.parse(s).d);d.items=d.items||[];return d}
   // Lee lo último de GitHub, aplica el cambio y guarda (así no se pisan admin y colaborador)
