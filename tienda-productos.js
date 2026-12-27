@@ -8199,6 +8199,294 @@ window.CATALOGO = [
     "ic": "chip",
     "img": "fotos/b06039ffc1603b8d.jpg",
     "f": "2026-12-27"
+   },
+   {
+    "id": "pab748aa7938d970",
+    "n": "Tenis Nike Air negro con blanco (N007-4)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/48aa7938d970cbef.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab73274e1dd7c24",
+    "n": "Tenis Louis Vuitton negro (LV400-4)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3274e1dd7c241635.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab74a3a6645b2df",
+    "n": "Tenis Louis Vuitton blanco con beige (LV400-3)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4a3a6645b2df393f.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7484c0292e8ee",
+    "n": "Tenis Puma negro con beige (KPM08-3)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/484c0292e8ee41f7.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab761e0bfe90ebe",
+    "n": "Tenis Puma café (KPM08-4)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/61e0bfe90ebec6d3.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7dc32a0a446ef",
+    "n": "Tenis Puma negro con rosado (KPM08-1)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/dc32a0a446ef82b9.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab755f82a527da2",
+    "n": "Tenis Puma blanco con negro (KPM08-2)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/55f82a527da2101f.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7b7f751ed214c",
+    "n": "Tenis Keds negro de plataforma",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b7f751ed214c4be3.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7f788fa9f6240",
+    "n": "Tenis Amiri blanco con azul",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f788fa9f6240caf8.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7d83bfe7af22c",
+    "n": "Tenis New Balance CT302 beige con rosado",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d83bfe7af22c3870.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab70e2491baa956",
+    "n": "Tenis Adidas Campus café",
+    "d": "Tallas 36, 37, 39 y 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0e2491baa9567766.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab77b5a7ec742ae",
+    "n": "Tenis Jordan 4 blanco con morado",
+    "d": "Tallas 36 y 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7b5a7ec742aef7e4.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab719ef0088b9fb",
+    "n": "Tenis Adidas Superstar blanco con negro",
+    "d": "Tallas 36 y 37.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/19ef0088b9fb6c2a.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7eaff09fab9e3",
+    "n": "Tenis Converse negro con estrella",
+    "d": "Tallas 35 al 38.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/eaff09fab9e30778.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab76f0a8782c8b9",
+    "n": "Tenis Nike Air Max Dn2 negro con blanco",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6f0a8782c8b92a2b.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab751ac77c84743",
+    "n": "Tenis Nike Dunk blanco con negro (SB690-8)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/51ac77c84743d55b.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab75ff8b057c8eb",
+    "n": "Tenis Nike Dunk blanco con gris (SB690-9)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5ff8b057c8eb929e.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7cd98e0de325b",
+    "n": "Tenis Nike Dunk gris con café (SB690-18)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cd98e0de325b0538.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7d136fcbb1bf1",
+    "n": "Tenis Nike negro (NV005-5)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d136fcbb1bf1c066.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab75caa4dccb5d5",
+    "n": "Tenis Nike blanco (NV005-6)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5caa4dccb5d5f0db.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab75a5e350a4289",
+    "n": "Tenis Nike blanco con negro (NV005-7)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5a5e350a4289a6d6.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7ccea82a9d8e4",
+    "n": "Tenis Puma blanco (PM770-1)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ccea82a9d8e454f9.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7d03a434030fb",
+    "n": "Tenis Dior negro (DR222-5)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d03a434030fbae75.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7eb5e220a86f5",
+    "n": "Tenis Dior blanco (DR222-6)",
+    "d": "Tallas 36 al 40.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/eb5e220a86f58c8b.jpg",
+    "f": "2026-12-27"
    }
   ]
  },
@@ -19818,6 +20106,354 @@ window.CATALOGO = [
     ],
     "ic": "chip",
     "img": "fotos/95174f25ac10f51b.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7af8d9b581fe2",
+    "n": "Tenis Nike Air blanco (N007-3)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/af8d9b581fe2b958.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7364a1850c40a",
+    "n": "Tenis Nike Air blanco con negro (N007-1)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/364a1850c40a1ecc.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7e89c279b694a",
+    "n": "Tenis Nike Air negro con blanco (N007-2)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e89c279b694a2c81.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab782f374b3f118",
+    "n": "Tenis Louis Vuitton gris (LV400-2)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/82f374b3f1185927.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7feffb6e7b010",
+    "n": "Tenis Louis Vuitton negro (LV400-1)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/feffb6e7b0106f5f.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7f7f55ed07977",
+    "n": "Tenis Jordan 12 negro",
+    "d": "Tallas 40, 41, 42 y 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f7f55ed0797751c5.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab75009f79938d0",
+    "n": "Tenis Jordan 12 negro con blanco",
+    "d": "Tallas 40 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5009f79938d00162.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab799f059b68b28",
+    "n": "Tenis New Balance blanco con gris",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/99f059b68b287dbd.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab72ebb60ed5014",
+    "n": "Tenis Jordan negro con blanco y dorado",
+    "d": "Tallas 44 y 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2ebb60ed50142f21.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7d9832b50ce41",
+    "n": "Tenis Vans beige con blanco",
+    "d": "Tallas 43, 44 y 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d9832b50ce418172.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab775139ddf01b9",
+    "n": "Tenis Vans rojo con negro",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/75139ddf01b97a06.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab71513409da280",
+    "n": "Tenis Jordan 4 negro con dorado",
+    "d": "Tallas 41 al 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1513409da2800119.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7d87e32e10d4a",
+    "n": "Tenis Adidas Samba negro",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d87e32e10d4a5c4a.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7e411caca0d79",
+    "n": "Tenis Nike blanco con negro y rojo",
+    "d": "Tallas 40 al 43.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e411caca0d79974e.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7cec2dc89dfc2",
+    "n": "Tenis Jordan 4 negro con rojo",
+    "d": "Tallas 40, 41, 42 y 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cec2dc89dfc2227a.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab78dab97338cc7",
+    "n": "Tenis Jordan 4 gris",
+    "d": "Tallas 41 y 44.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8dab97338cc72d32.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7b82373aad5aa",
+    "n": "Tenis Nike gris con negro (NV005-4)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b82373aad5aadd0c.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab756ee308e70c2",
+    "n": "Tenis Nike negro (NV005-1)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/56ee308e70c2536c.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7d4857ce61230",
+    "n": "Tenis Nike blanco con negro (NV005-3)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d4857ce612309a1e.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7f464793b6983",
+    "n": "Tenis Nike blanco (NV005-2)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f464793b6983ecc2.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7936f4d7238de",
+    "n": "Tenis Nike Dunk blanco (SB690-17)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/936f4d7238decf02.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab75b56377f5eb6",
+    "n": "Tenis Nike Dunk gris claro (SB690-16)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5b56377f5eb6c590.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7f778f9a56c59",
+    "n": "Tenis Nike Dunk gris con café (SB690-4)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f778f9a56c5970fd.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab721927b6a2205",
+    "n": "Tenis Nike Dunk blanco con gris (SB690-3)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/21927b6a2205d14c.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab74f751588bed4",
+    "n": "Tenis Nike Dunk beige con verde (SB690-14)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4f751588bed434db.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab76ce0d423ddaf",
+    "n": "Tenis Nike Dunk negro con blanco (SB690-15)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6ce0d423ddaf7ff0.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab790d22093e29f",
+    "n": "Tenis Nike Dunk blanco con negro (SB690-1)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/90d22093e29f50fe.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7fc04955b1db3",
+    "n": "Tenis Nike Air Max 90 negro (N90-2)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fc04955b1db347e6.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7a890a067bf1f",
+    "n": "Tenis Nike Air Max 90 gris con negro (N90-1)",
+    "d": "Tallas 40 al 45.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a890a067bf1fa2fc.jpg",
     "f": "2026-12-27"
    }
   ]
@@ -46473,6 +47109,54 @@ window.CATALOGO = [
     "ic": "chip",
     "img": "fotos/8434981bc91478dd.jpg",
     "f": "2026-12-23"
+   },
+   {
+    "id": "pab7934985e221c5",
+    "n": "Canguro Blackout gris con negro",
+    "d": "Doble zipper.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/934985e221c58ff7.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7fdf724a86294",
+    "n": "Canguro Blackout gris",
+    "d": "4 zippers.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fdf724a86294ee9d.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab766d241b4ced2",
+    "n": "Canguro Blackout negro",
+    "d": "Dos zippers.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/66d241b4ced20244.jpg",
+    "f": "2026-12-27"
+   },
+   {
+    "id": "pab7127c31446e18",
+    "n": "Canguro Blackout azul",
+    "d": "Tres zippers, correa ajustable.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/127c31446e18d844.jpg",
+    "f": "2026-12-27"
    }
   ]
  },
@@ -47345,6 +48029,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-27T21:58:21.000Z";
+window.PRODUCTOS_ACT = "2026-12-27T22:34:22.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});

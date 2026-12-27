@@ -147,7 +147,9 @@
   /* copia guardada; si no hay, internet */
   function texto(f){ return deCaja(f).then(function(t){ return t || deRed(f).catch(function(){ return ""; }); }); }
   function ponerFresco(t){ if (!t) return; var W = {}; new Function("window", t)(W); FRESCO = W.CATALOGO_TODO || W.CATALOGO || FRESCO; }
-  function ponerIndice(t){ if (!t) return; var f = JSON.parse(t).f || {}, N = {}; Object.keys(f).forEach(function(k){ try { N[k] = IDX && IDX[k] && IDX[k].s === f[k] ? IDX[k] : deTexto(f[k]); N[k].s = f[k]; } catch (_) {} }); IDX = N; }
+  function ponerIndice(t){ if (!t) return; var j = JSON.parse(t), f = j.f || {}, al = j.a || {}, N = {}; Object.keys(f).forEach(function(k){ try { N[k] = IDX && IDX[k] && IDX[k].s === f[k] ? IDX[k] : deTexto(f[k]); N[k].s = f[k]; } catch (_) {} });
+    /* otras fotos del mismo producto (las mandó otro proveedor o venían repetidas): también lo encuentran */
+    Object.keys(al).forEach(function(k){ try { if (N[k]) N[k].alt = al[k].map(deTexto); } catch (_) {} }); IDX = N; }
   function ponerLotes(t){ if (!t) return; var d = JSON.parse(t); LOTES = (d.lotes || []).concat(d.tambien || []); }
   var PF = null, PI = null, PL = null;
   function traerFresco(){ if (FRESCO) return Promise.resolve(); return PF || (PF = texto("tienda-productos.js").then(ponerFresco).catch(function(){}).then(function(){ PF = null; })); }
@@ -227,7 +229,7 @@
             return new Promise(function(ok){ setTimeout(function(){
               var q = pixeles(img, 1600), E = leerExtra(), pre = preparar(q.px, q.w, q.h), Q = [huellaDe(pre.rgb, pre.w, pre.h)], R = [];
               var pasar = function(){ R = []; P.forEach(function(p){ var k = llave(p), F = IDX[k] || (E[k] ? (EXP[k] || (EXP[k] = deTexto(E[k]))) : null); if (!F) return;
-                var d = distancia(Q, F, PARECIDO); if (d <= PARECIDO) R.push({ p: p, d: d }); });
+                var d = distancia(Q, F, PARECIDO); (F.alt || []).forEach(function(a){ d = Math.min(d, distancia(Q, a, PARECIDO)); }); if (d <= PARECIDO) R.push({ p: p, d: d }); });
                 R.sort(function(a, b){ return a.d - b.d; }); };
               pasar(); /* la foto entera casi siempre alcanza; si no es clarísima, se prueban los recortes */
               if (!(R.length && R[0].d <= 0.07)) { Q = huellasConsulta(q.px, q.w, q.h, pre, Q); pasar(); }
