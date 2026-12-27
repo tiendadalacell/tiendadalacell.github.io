@@ -15,12 +15,12 @@
   function listo(){ return P || (P = fetch("letras-fotos.json", { cache: "no-cache" }).then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){ LET = d.l || {}; LET2 = d.l2 || {}; }).catch(function(){ P = null; })); }
   /* 🍒 = exclusiva. 🎅 en ropa, bolsos y accesorios = exclusiva. Lo demás = normal. El dueño lo puede cambiar por producto */
   var CALZADO = /tenis|tacos|sandalia|crocs|zapat|calzado/i;
-  function leer(txt){ var o = {}; String(txt || "").split(/\n+/).forEach(function(f){ var m = /^\s*([A-Za-zÑñ])\s*[-–: ]?\s*(\d{1,3})[.,\s]?(\d{3})\s*x?\s*$/.exec(f); if (m) o[m[1].toUpperCase()] = +(m[2] + m[3]); }); return o; }
+  function leer(txt){ var o = {}; String(txt || "").split(/\n+/).forEach(function(f){ var m = /^\s*([A-Za-zÑñ])\s*[-–:= ]?\s*(\d{1,3})[.,\s]?(\d{3})\s*x?\s*$/.exec(f); if (m) o[m[1].toUpperCase()] = +(m[2] + m[3]); }); return o; }
   /* Lista propia tal como viene en WhatsApp: "A:1mil", "B:1500", "C:1,500", "D: 2 mil", y también "30oz / Valor ₡1,000" o "Medias ₡1,000" */
   function leerPropia(txt){ var o = {}, esp = [];
     var num = function(a, mil){ var n = +String(a).replace(/[.,\s]/g, ""); if (mil && n < 1000) n *= 1000; return n >= 500 && n < 10000000 ? n : 0; };
     var nom = function(t){ return String(t).replace(/valor/i, "").replace(/[^0-9A-Za-zÁÉÍÓÚáéíóúÑñ ]+/g, " ").replace(/^\s*A\s*(?=\d)/i, "").replace(/(\d+)\s*oz/i, "$1 OZ").replace(/\s+/g, " ").trim().toUpperCase(); };
-    String(txt || "").split(/\n+/).forEach(function(f){ var m = /^\s*([A-Za-zÑñ])\s*[-–:]?\s*(\d{1,3}(?:[.,\s]?\d{3})?)\s*(mil)?\s*x?\s*$/i.exec(f), n;
+    String(txt || "").split(/\n+/).forEach(function(f){ var m = /^\s*([A-Za-zÑñ])\s*[-–:=]?\s*(\d{1,3}(?:[.,\s]?\d{3})?)\s*(mil)?\s*x?\s*$/i.exec(f), n;
       if (m) { n = num(m[2], m[3]); if (n) o[m[1].toUpperCase()] = n; esp = []; return; }
       m = /^(.*?)[₡¢]\s*(\d{1,3}(?:[.,\s]?\d{3})?)\s*(mil)?/i.exec(f);
       if (m) { n = num(m[2], m[3]); var t = nom(m[1]); if (n) (t ? [t] : esp).forEach(function(k){ o[k] = n; }); esp = []; return; }
@@ -29,7 +29,7 @@
   /* k2 = 1: letra que le pone el 2.º proveedor, si es distinta */
   function de(id, cat, k2, prov){ var D = DBx(), m = (D && D.letraProd && D.letraProd[id]) || {}, a = String(k2 === 1 && LET2[id] || LET[id] || "").split("|"), l = m.l || a[0]; if (!l) return null;
     var e = a[1], t = m.t || (e === "c" || (e === "s" && !CALZADO.test(cat || "")) ? "x" : "n"), mm = /^(\d)x(.)$/i.exec(l), q = mm ? +mm[1] : 1, k = (mm ? mm[2] : l).toUpperCase(), L = LP(), pr = propia(prov);
-    if (pr) { k = String(l).toUpperCase(); return { l: l, k: k, q: 1, t: "p", nom: "Lista de " + String(prov).toUpperCase(), p: pr[k] || 0, otra: 0 }; }
+    if (pr) { if (pr[String(l).toUpperCase()] || !mm) { k = String(l).toUpperCase(); q = 1; } return { l: l, k: k, q: q, t: "p", nom: "Lista de " + String(prov).toUpperCase(), p: pr[k] || 0, otra: 0 }; }
     return { l: l, k: k, q: q, t: t, p: L[t][k] || 0, otra: L[t === "x" ? "n" : "x"][k] || 0 }; }
   function lleva(n){ return !!propia(n) || LP().prov.some(function(x){ return x.toUpperCase() === String(n).toUpperCase(); }); }
   function linea(r){ return !r ? "No pude leer la letra de esta foto" : !r.p ? "Letra <b>" + esc(r.l) + "</b>: no está en la lista del proveedor" : (r.q > 1 ? r.q + " unidades por ese precio · " : "") + nomLetra(r) + " · " + esc(r.nom || NOM[r.t]); }
