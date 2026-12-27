@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120a20">
+<title>Trabaje con nosotros · DALACELL STORE</title>
+<meta name="description" content="Envíe su propuesta para trabajar en DALACELL STORE, Costa Rica.">
+<meta property="og:title" content="Trabaje con nosotros · DALACELL STORE"><meta property="og:description" content="Llene sus datos y adjunte su currículo en PDF o foto.">
+<link rel="icon" href="favicon-v2-48.png">
+<!-- © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados. -->
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#0b0710;color:#f3e8ff;font:500 16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(90deg,#4c1d95,#7c3aed);padding:calc(26px + env(safe-area-inset-top,0px)) 18px 26px}
+header>div,main{max-width:720px;margin:0 auto}header span{font-weight:800;font-size:14px;letter-spacing:.1em;color:#e9d5ff}
+h1{margin:6px 0 4px;font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.15;color:#fff}header p{margin:0;color:#ede9fe}
+main{padding:18px 14px 60px;display:grid;gap:14px}
+.c{background:#150b24;border:1px solid #33204f;border-radius:18px;padding:18px}h2{margin:0 0 6px;font-size:1.1rem;color:#fff}.c p{margin:0;color:#c4b5fd;white-space:pre-line}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}form>*{min-width:0}.w{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:#d8c9f5}label small,.n{color:#b8a6d9;font-weight:500;font-size:13px}
+input,textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid #4c2d7d;background:#0b0710;color:#fff;padding:11px 13px;font:500 16px Inter,system-ui,sans-serif}textarea{min-height:110px;resize:vertical}
+input[type=file]{padding:9px}input[type=file]::file-selector-button{border:0;border-radius:8px;background:#4c1d95;color:#fff;padding:8px 14px;margin-right:10px;font:600 14px system-ui;cursor:pointer}
+label.k{flex-direction:row;align-items:flex-start;gap:12px}label.k input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;accent-color:#a855f7}
+button{min-height:52px;border:0;border-radius:14px;background:#7c3aed;color:#fff;font:700 17px Inter,system-ui,sans-serif;cursor:pointer}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #fde68a;outline-offset:2px}.er{color:#fca5a5!important;font-weight:600}.hp{position:absolute;left:-9999px}
+a{color:#d8b4fe}footer{text-align:center;color:#b8a6d9;font-size:13px}
+@media(max-width:560px){form{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div><span>DALACELL STORE</span><h1>Trabaje con nosotros</h1><p>Cuéntenos de usted y adjunte su currículo.</p></div></header>
+<main>
+  <section class="c" id="av" role="status"><p>Cargando…</p></section>
+  <section class="c" id="pu" hidden><h2>Puestos que buscamos</h2><p id="puT"></p></section>
+  <section class="c" id="fo" hidden><form id="F" novalidate>
+    <label class="w">Nombre completo<input id="n" autocomplete="name" maxlength="80" required></label>
+    <label>WhatsApp<input id="t" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="8888-8888" required></label>
+    <label>Número de cédula (opcional)<input id="c" inputmode="numeric" maxlength="16" placeholder="1-2345-6789"></label>
+    <label>Puesto que le interesa<input id="p" maxlength="60" placeholder="Ej.: ventas" list="pl" required><datalist id="pl"></datalist></label>
+    <label>Dónde vive<input id="z" maxlength="80" placeholder="Cantón o barrio"></label>
+    <label class="w">Su experiencia y horario disponible<textarea id="x" maxlength="1500"></textarea></label>
+    <label class="w">Currículo (PDF o foto)<input id="v" type="file" accept="application/pdf,image/*"><small>Un archivo. El PDF puede pesar hasta 3 MB.</small></label>
+    <label class="hp" aria-hidden="true">No llenar<input id="web" tabindex="-1" autocomplete="off"></label>
+    <label class="k w"><input id="ok" type="checkbox"><span>Acepto que DALACELL STORE use estos datos solo para valorar mi propuesta de trabajo. Se borran a los 6 meses si no me contratan, o antes si lo pido.</span></label>
+    <p class="er w" id="er" role="alert" hidden></p>
+    <button class="w" id="b">Enviar mi propuesta</button>
+  </form></section>
+  <footer>Sus datos viajan cifrados. © 2026 Bryan Hernández Chaves · DALACELL STORE</footer>
+</main>
+<script src="supabase-config.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},Q=window.SUPA||{},I=null,ID="",T0=Date.now();
+  async function rpc(f,b){var r=await fetch(Q.url+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:Q.key,Authorization:"Bearer "+Q.key,"Content-Type":"application/json"},body:JSON.stringify(b||{})});if(!r.ok)throw new Error(r.status);return r.json()}
+  function aviso(t,s){$("av").hidden=false;$("av").innerHTML="<h2></h2><p></p>";$("av").firstChild.textContent=t;$("av").lastChild.textContent=s;$("fo").hidden=true;$("pu").hidden=true}
+  var b64=function(u){var s="";for(var i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)},un=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
+  function foto(f){return new Promise(function(ok,no){var u=URL.createObjectURL(f),im=new Image();im.onerror=function(){no("No se pudo abrir la foto. Use JPG, PNG o PDF.")};im.onload=function(){var s=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):no("No se pudo preparar la foto.")},"image/jpeg",.82)};im.src=u})}
+  /* Se cifra con la llave pública del dueño: solo su programa lo puede abrir */
+  async function cifra(datos,cv){var EC={name:"ECDH",namedCurve:"P-256"},kp=await crypto.subtle.generateKey(EC,true,["deriveKey"]),pub=await crypto.subtle.importKey("raw",un(I.pub),EC,false,[]),K=await crypto.subtle.deriveKey({name:"ECDH",public:pub},kp.privateKey,{name:"AES-GCM",length:256},false,["encrypt"]);
+    var e=async function(u){var iv=crypto.getRandomValues(new Uint8Array(12));return b64(iv)+"."+b64(new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},K,u)))};
+    return{d:b64(new Uint8Array(await crypto.subtle.exportKey("raw",kp.publicKey)))+"."+await e(new TextEncoder().encode(JSON.stringify(datos))),cv:cv?await e(cv):null}}
+  rpc("empleo_info").then(function(i){if(!i.abierto)return aviso("Por ahora no estamos recibiendo propuestas","Vuelva más adelante. Gracias por su interés.");I=i;$("av").hidden=true;$("fo").hidden=false;if(i.puestos){$("puT").textContent=i.puestos;$("pu").hidden=false;i.puestos.split(/[\n,]/).forEach(function(x){x=x.trim();if(x){var o=document.createElement("option");o.value=x;$("pl").appendChild(o)}})}}).catch(function(){aviso("No se pudo abrir","Revise el internet y vuelva a cargar la página.")});
+  $("F").addEventListener("input",function(){$("er").hidden=true});
+  $("F").onsubmit=async function(ev){ev.preventDefault();var b=$("b"),er=function(t,i){$("er").textContent=t;$("er").hidden=!t;if(i)$(i).focus()};if(b.disabled)return;er("");
+    var n=$("n").value.trim(),t=$("t").value.replace(/\D/g,""),c=$("c").value.replace(/\D/g,""),p=$("p").value.trim(),f=$("v").files[0];
+    if(n.length<5)return er("Escriba su nombre completo.","n");if(t.length<8)return er("Escriba su WhatsApp con 8 números.","t");if(c&&(c.length<9||c.length>12))return er("Revise la cédula o déjela en blanco.","c");if(!p)return er("Escriba el puesto que le interesa.","p");
+    if(!f&&$("x").value.trim().length<15)return er("Adjunte su currículo o cuéntenos su experiencia.","x");if(!$("ok").checked)return er("Marque la casilla para aceptar el uso de sus datos.","ok");
+    if($("web").value||Date.now()-T0<3000)return er("Espere unos segundos y toque Enviar otra vez.");
+    b.disabled=true;b.textContent="Enviando…";
+    try{var cv=null,tp="";if(f){var pdf=f.type==="application/pdf"||/\.pdf$/i.test(f.name);if(!pdf&&!/^image\//.test(f.type))throw"El currículo debe ser PDF o foto.";if(pdf&&f.size>3145728)throw"El PDF pesa más de 3 MB. Use uno más liviano o una foto.";cv=new Uint8Array(await(pdf?f:await foto(f)).arrayBuffer());if(pdf&&String.fromCharCode.apply(null,cv.subarray(0,1024)).indexOf("%PDF")<0)throw"Ese archivo no es un PDF válido.";if(cv.length>3300000)throw"La foto es muy pesada. Use otra.";tp=pdf?"pdf":"img"}
+      if(!ID)ID=b64(crypto.getRandomValues(new Uint8Array(18))).replace(/\W/g,"")+"0000";
+      var o=await cifra({n:n,tel:t,ced:c,pu:p,z:$("z").value.trim(),x:$("x").value.trim(),cv:f?{n:f.name.slice(0,80),t:tp}:null},cv),r=await rpc("empleo_enviar",{p:{id:ID,d:o.d,cv:o.cv}});
+      if(r==="ok"){$("F").reset();aviso("Recibimos su propuesta","Gracias, "+n.split(" ")[0]+". Si su perfil calza con lo que buscamos, le escribimos por WhatsApp.");scrollTo(0,0);return}
+      throw{cerrado:"Ya no estamos recibiendo propuestas.",muchas:"Ya se enviaron varias propuestas desde esta conexión hoy. Intente mañana.",lleno:"Hoy recibimos muchas propuestas. Intente mañana.",grande:"El archivo es muy pesado."}[r]||"No se pudo enviar. Revise los datos."}
+    catch(x){er(typeof x==="string"?x:"No se pudo enviar. Revise el internet e intente otra vez.")}
+    b.disabled=false;b.textContent="Enviar mi propuesta"};
+})();
+</script>
+</body></html>
