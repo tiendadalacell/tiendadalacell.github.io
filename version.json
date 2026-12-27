@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-27T17:34:42.000Z",
-  "notas": "Pagos: registrar abonos a muchas cuentas, buscar por fecha y sumas por quincena",
+  "v": "2026-12-27T17:48:01.000Z",
+  "notas": "No cobrables: botón Cancelar cuenta, sin fecha",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "226",
+    "admin-clientes.html": "227",
     "admin.html": "128",
     "app.html": "55",
     "aprobar.html": "23",

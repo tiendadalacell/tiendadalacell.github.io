@@ -259,3 +259,4 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - Pagos: `#pOcu` oculta la lista (`dalacell-pg-lista`) y `#pForB` abre las fórmulas (`#pFor`). Si cambia un cálculo de `pRender`, cambiar también su explicación.
 - El dueño quiere diseño profesional: sin emojis ni estrellas en lo nuevo, con tablas.
 - Pagos: `tGru(quin)` suma por quincena (1–15, 16–fin) o mes, con quién abonó y quién no (`falta`). `muAbrir()` = Registrar abonos a muchas cuentas: una fecha, un solo `saveDraft()`; si se cancela la clave no queda ninguno.
+- No cobrables → Cancelar (`no-cobrables.js`): agrega un abono sin fecha por el saldo (`{f:"",m,d:"Cuenta cancelada",can:1}`). Suma en Total cobrado, en ningún mes. "Canceladas" lo deshace.
