@@ -258,3 +258,4 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - `calc-flotante.js`, modo `prima`: recomendada = la más baja (20–50%) que recupera el costo en 1 mes; si no hay, en 2; si no, 50%.
 - Pagos: `#pOcu` oculta la lista (`dalacell-pg-lista`) y `#pForB` abre las fórmulas (`#pFor`). Si cambia un cálculo de `pRender`, cambiar también su explicación.
 - El dueño quiere diseño profesional: sin emojis ni estrellas en lo nuevo, con tablas.
+- Pagos: `tGru(quin)` suma por quincena (1–15, 16–fin) o mes, con quién abonó y quién no (`falta`). `muAbrir()` = Registrar abonos a muchas cuentas: una fecha, un solo `saveDraft()`; si se cancela la clave no queda ninguno.

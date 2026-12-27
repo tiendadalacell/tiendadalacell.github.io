@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-27T17:19:15.000Z",
-  "notas": "Gestión de cobro, calculadora con prima y fórmulas en Pagos",
+  "v": "2026-12-27T17:34:42.000Z",
+  "notas": "Pagos: registrar abonos a muchas cuentas, buscar por fecha y sumas por quincena",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "225",
+    "admin-clientes.html": "226",
     "admin.html": "128",
     "app.html": "55",
     "aprobar.html": "23",
