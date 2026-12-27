@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-27T16:29:25.000Z",
-  "notas": "Mejoras en la factura y en Pagos",
+  "v": "2026-12-27T16:51:23.000Z",
+  "notas": "Pagos: vuelven todos los totales",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "223",
+    "admin-clientes.html": "224",
     "admin.html": "127",
     "app.html": "55",
     "aprobar.html": "23",

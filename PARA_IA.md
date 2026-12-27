@@ -103,7 +103,7 @@ DB = {
 ## 7. Mapa de `admin-clientes.html`
 Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin.html) · 👥 Clientes · 💰 Pagos · 📒 Cobros · 🛒 Pedidos.
 - **Clientes** (`renderList`, `renderEditor`): cuentas de la tienda, compras y abonos, código, ligar registros (`lmodal`), importar, Excel (SheetJS 0.18.5 desde cdnjs), "Pasar abonos al Excel" (JSZip).
-- **Pagos** (`pRender`): 1) periodo y buscador (`#pChips`, fechas en `#pFecB`), 2) cobrado y formas de pago (`#pTot`, las tarjetas son el único filtro), 3) una sola lista (`pVer`: cuentas, abonos o meses). No repetir totales. `#pK` (toda la tienda) va al final, cerrado.
+- **Pagos** (`pRender`): 1) periodo y buscador (`#pChips`, fechas en `#pFecB`), 2) cobrado y formas de pago (`#pTot`, las tarjetas son el único filtro), 3) una sola lista (`pVer`: cuentas, abonos o meses). El dueño quiere TODOS los totales a la vista: tarjetas Vendido, Abonado y Saldo, fila Total en cada lista y `#pK` (toda la tienda) abierto al final. No quitarlos.
 - **Cobros** (`cRender`): dos modos (`prSetModo`):
   - **🏪 Cuentas de la tienda**: hoja de cobro con estado 🔴/🟡/🟢 según los días sin abonar.
   - **💵 Préstamos**: aviso 🔔 de vencidos, buscador arriba y sub-vistas (`prSetVista`):
