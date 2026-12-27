@@ -82,7 +82,7 @@
     return { rgb: rgb, w: w, h: h }; }
   function huellaFoto(px, w, h){ var P = preparar(px, w, h); return huellaDe(P.rgb, P.w, P.h); }
   /* La foto del cliente se prueba entera y con varios recortes (por si viene con marco, hora o texto) */
-  function huellasConsulta(px, w, h){ var P = preparar(px, w, h), L = [huellaDe(P.rgb, P.w, P.h)];
+  function huellasConsulta(px, w, h, P, L){ P = P || preparar(px, w, h); L = L || [huellaDe(P.rgb, P.w, P.h)];
     [0.9, 0.8, 0.7, 0.6].forEach(function(f){ [[0.5, 0.5], [0.45, 0.5], [0.55, 0.5], [0.5, 0.45], [0.5, 0.55]].forEach(function(cc){
       var hh = Math.max(12, Math.floor(P.h * f)), ww = Math.max(12, Math.floor(P.w * f)), y = Math.round(P.h * cc[0] - hh / 2), x = Math.round(P.w * cc[1] - ww / 2);
       y = Math.max(0, Math.min(P.h - hh, y)); x = Math.max(0, Math.min(P.w - ww, x));
@@ -117,12 +117,17 @@
   /* ---------- Comparar ---------- */
   function ham(a, b){ var n = 0; for (var i = 0; i < 64; i++) if (a[i] !== b[i]) n++; return n; }
   /* Se queda con el recorte que mejor coincide (forma, detalles y colores juntos) */
-  function distancia(Q, F){ var best = 9;
-    for (var k = 0; k < Q.length; k++){ var q = Q[k], dot = 0, cd = 0, i; for (i = 0; i < 256; i++) dot += q.t[i] * F.t[i]; for (i = 0; i < 128; i++) cd += Math.abs(q.c[i] - F.c[i]);
-      var s = (ham(q.p, F.p) / 64 * 0.4 + ham(q.d, F.d) / 64 * 0.3 + (1 - dot) / 2 * 0.3) * 0.8 + cd / 2 * 0.2; if (s < best) best = s; }
+  var BITS = (function(){ var t = new Uint8Array(65536); for (var i = 1; i < 65536; i++) t[i] = t[i >> 1] + (i & 1); return t; })();
+  function pack(b){ var o = new Uint16Array(4); for (var i = 0; i < 64; i++) if (b[i]) o[i >> 4] |= 1 << (i & 15); return o; }
+  function hamR(a, b){ return BITS[a[0] ^ b[0]] + BITS[a[1] ^ b[1]] + BITS[a[2] ^ b[2]] + BITS[a[3] ^ b[3]]; }
+  function distancia(Q, F, tope){ var best = 9, lim = tope || 9; if (!F.P) { F.P = pack(F.p); F.D = pack(F.d); }
+    for (var k = 0; k < Q.length; k++){ var q = Q[k]; if (!q.P) { q.P = pack(q.p); q.D = pack(q.d); }
+      var s = (hamR(q.P, F.P) / 64 * 0.4 + hamR(q.D, F.D) / 64 * 0.3) * 0.8; if (s >= best || s > lim) continue;
+      var dot = 0, cd = 0, i, a = q.t, b = F.t; for (i = 0; i < 256; i++) dot += a[i] * b[i]; s += (1 - dot) / 2 * 0.24; if (s >= best || s > lim) continue;
+      a = q.c; b = F.c; for (i = 0; i < 128; i++) cd += Math.abs(a[i] - b[i]); s += cd / 2 * 0.2; if (s < best) best = s; }
     return best; }
 
-  var QLT = { huellaFoto: huellaFoto, huellasConsulta: huellasConsulta, aTexto: aTexto, deTexto: deTexto, distancia: distancia, EXACTO: EXACTO, PARECIDO: PARECIDO };
+  var QLT = { preparar: preparar, huellaDe: huellaDe, huellaFoto: huellaFoto, huellasConsulta: huellasConsulta, aTexto: aTexto, deTexto: deTexto, distancia: distancia, EXACTO: EXACTO, PARECIDO: PARECIDO };
   if (typeof module !== "undefined" && module.exports) { module.exports = QLT; return; }
   root.DLX_QLT = QLT;
 
@@ -135,9 +140,17 @@
     x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h); return { px: x.getImageData(0, 0, w, h).data, w: w, h: h }; }
   function cargarImg(src){ return new Promise(function(ok, no){ var i = new Image(); i.onload = function(){ ok(i); }; i.onerror = function(){ no(new Error("foto")); }; i.src = src; }); }
   /* Productos: lo más nuevo de la tienda (se pide fresco, no la copia guardada) + lo que ya cargó la página + el borrador */
-  var FRESCO = null;
-  function traerFresco(){ return fetch("tienda-productos.js?fresco=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.text() : ""; })
-    .then(function(t){ if (!t) return; var W = {}; new Function("window", t)(W); FRESCO = W.CATALOGO_TODO || W.CATALOGO || null; }).catch(function(){}); }
+  var FRESCO = null, CAJA = "dalacell-quien-v1";
+  function deCaja(f){ return !root.caches ? Promise.resolve(null) : caches.open(CAJA).then(function(c){ return c.match(f); }).then(function(r){ return r ? r.text() : null; }).catch(function(){ return null; }); }
+  function deRed(f){ return fetch(f + "?fresco=" + Date.now(), { cache: "no-store" }).then(function(r){ if (!r.ok) throw 0; return r.text(); })
+    .then(function(t){ if (root.caches) caches.open(CAJA).then(function(c){ return c.put(f, new Response(t)); }).catch(function(){}); return t; }); }
+  /* copia guardada; si no hay, internet */
+  function texto(f){ return deCaja(f).then(function(t){ return t || deRed(f).catch(function(){ return ""; }); }); }
+  function ponerFresco(t){ if (!t) return; var W = {}; new Function("window", t)(W); FRESCO = W.CATALOGO_TODO || W.CATALOGO || FRESCO; }
+  function ponerIndice(t){ if (!t) return; var f = JSON.parse(t).f || {}, N = {}; Object.keys(f).forEach(function(k){ try { N[k] = IDX && IDX[k] && IDX[k].s === f[k] ? IDX[k] : deTexto(f[k]); N[k].s = f[k]; } catch (_) {} }); IDX = N; }
+  function ponerLotes(t){ if (!t) return; var d = JSON.parse(t); LOTES = (d.lotes || []).concat(d.tambien || []); }
+  var PF = null, PI = null, PL = null;
+  function traerFresco(){ if (FRESCO) return Promise.resolve(); return PF || (PF = texto("tienda-productos.js").then(ponerFresco).catch(function(){}).then(function(){ PF = null; })); }
   function productos(){ var L = [], vis = {};
     [FRESCO, root.CATALOGO_TODO || root.CATALOGO, root.BORRADOR && root.BORRADOR.C].forEach(function(C){ (C || []).forEach(function(c){ (c.items || []).forEach(function(i){
       if (i.img && String(i.n || "").trim() && !vis[i.id]) { vis[i.id] = 1; L.push({ id: i.id, n: i.n, cat: c.cat, img: i.img }); } }); }); });
@@ -145,12 +158,8 @@
   function llave(p){ return /^data:/.test(p.img) ? "id:" + p.id : String(p.img).split("?")[0]; }
   function leerExtra(){ if (EXTRA) return EXTRA; try { EXTRA = JSON.parse(localStorage.getItem("dalacell-huellas-extra") || "{}") || {}; } catch (_) { EXTRA = {}; } return EXTRA; }
   function guardarExtra(){ try { localStorage.setItem("dalacell-huellas-extra", JSON.stringify(EXTRA || {})); } catch (_) {} }
-  function cargarIndice(){ if (IDX) return Promise.resolve(IDX);
-    return fetch("fotos-huellas.json?fresco=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : { f: {} }; }).catch(function(){ return { f: {} }; })
-      .then(function(d){ IDX = {}; var f = d && d.f || {}; Object.keys(f).forEach(function(k){ try { IDX[k] = deTexto(f[k]); } catch (_) {} }); return IDX; }); }
-  function cargarLotes(){ if (LOTES) return Promise.resolve(LOTES);
-    return fetch("lotes-fotos.json?_=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
-      .then(function(d){ LOTES = ((d && d.lotes) || []).concat((d && d.tambien) || []); return LOTES; }); }
+  function cargarIndice(){ if (IDX) return Promise.resolve(IDX); return PI || (PI = texto("fotos-huellas.json").then(ponerIndice).catch(function(){}).then(function(){ PI = null; IDX = IDX || {}; return IDX; })); }
+  function cargarLotes(){ if (LOTES) return Promise.resolve(LOTES); return PL || (PL = texto("lotes-fotos.json").then(ponerLotes).catch(function(){}).then(function(){ PL = null; LOTES = LOTES || []; return LOTES; })); }
   function sha(t){ return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return x.toString(16).padStart(2, "0"); }).join(""); }); }
   function listaPVs(){ var H = root.__acH || {}; try { return H.fPVs ? H.fPVs() : []; } catch (_) { return []; } }
   /* Proveedores de un producto: primero lo que usted ligó (privado); si no, el lote de fotos en que vino */
@@ -205,40 +214,45 @@
     $("qltT").oninput = function(){ if (ultimo.length) pintar(ultimo); };
     var msg = function(t){ $("qltM").textContent = t; };
 
-    function buscar(archivo){
+    function buscar(archivo, otra){
       var url = URL.createObjectURL(archivo); $("qltZ").classList.remove("enc");
       $("qltV").innerHTML = '<img src="' + url + '" alt="Foto del cliente"><small style="color:#a78bfa">Toque para cambiar la foto</small>'; $("qltR").innerHTML = ""; msg("Buscando…");
       var P = [];
-      Promise.all([cargarIndice(), cargarLotes(), cargarImg(url), FRESCO ? null : traerFresco()]).then(function(r){
+      Promise.all([cargarIndice(), cargarLotes(), cargarImg(url), FRESCO ? null : traerFresco(), root.DLX_PRECIO ? root.DLX_PRECIO.listo() : null]).then(function(r){
         var img = r[2]; P = productos();
         if (!P.length) throw new Error("todavía no cargan los productos de la tienda, espere unos segundos");
         return completar(P, msg).then(function(){
           var porHuella = {}; return Promise.all(listaPVs().map(function(p){ return sha(String(p.n).toUpperCase()).then(function(h){ porHuella[h] = p.n; }); })).then(function(){
             msg("Comparando con " + P.length + " fotos de la tienda…");
             return new Promise(function(ok){ setTimeout(function(){
-              var q = pixeles(img, 1600), Q = huellasConsulta(q.px, q.w, q.h), E = leerExtra(), R = [];
-              P.forEach(function(p){ var k = llave(p), F = IDX[k] || (E[k] ? (EXP[k] || (EXP[k] = deTexto(E[k]))) : null); if (!F) return;
-                var d = distancia(Q, F); if (d <= PARECIDO) R.push({ p: p, d: d, pv: proveedoresDe(p.id, porHuella) }); });
-              R.sort(function(a, b){ return a.d - b.d; });
+              var q = pixeles(img, 1600), E = leerExtra(), pre = preparar(q.px, q.w, q.h), Q = [huellaDe(pre.rgb, pre.w, pre.h)], R = [];
+              var pasar = function(){ R = []; P.forEach(function(p){ var k = llave(p), F = IDX[k] || (E[k] ? (EXP[k] || (EXP[k] = deTexto(E[k]))) : null); if (!F) return;
+                var d = distancia(Q, F, PARECIDO); if (d <= PARECIDO) R.push({ p: p, d: d }); });
+                R.sort(function(a, b){ return a.d - b.d; }); };
+              pasar(); /* la foto entera casi siempre alcanza; si no es clarísima, se prueban los recortes */
+              if (!(R.length && R[0].d <= 0.07)) { Q = huellasConsulta(q.px, q.w, q.h, pre, Q); pasar(); }
+              /* solo la que mejor coincide es "Es este"; las de fondo parecido quedan como "Parecido" (pueden tener otro precio) */
+              R.forEach(function(x){ x.pv = proveedoresDe(x.p.id, porHuella); x.ex = x.d <= EXACTO && x.d <= R[0].d + 0.03; });
               buscadas = P.length; ok(R.slice(0, 6)); }, 30); });
           });
         });
-      }).then(function(R){ ultimo = R; pintar(R); URL.revokeObjectURL(url); })
+      }).then(function(R){ ultimo = R; pintar(R); URL.revokeObjectURL(url);
+          if (!R.length && !otra) { msg("Revisando lo último de internet…"); precargar().then(function(){ if (document.body.contains(bg) && !ultimo.length) buscar(archivo, true); }); } })
         .catch(function(e){ msg("No se pudo leer esa foto (" + (e && e.message || e) + "). Pruebe con otra."); });
     }
 
     function pintar(R){
       if (!R.length) { $("qltZ").classList.remove("enc"); msg("");
         $("qltR").innerHTML = '<div class="no"><b>No encontré esa foto en su tienda</b> (busqué en ' + buscadas.toLocaleString("es-CR") + ' fotos).<br>Puede ser un producto que no ha subido, o una foto distinta del mismo producto (otra toma, otro ángulo). Pruebe con la foto tal como la mandó el proveedor.</div>'; return; }
-      var ex = R[0].d <= EXACTO, todos = {}; R.forEach(function(x){ (ex ? x.d <= EXACTO : true) && x.pv.forEach(function(n){ todos[n] = 1; }); });
+      var ex = R[0].d <= EXACTO, todos = {}; R.forEach(function(x){ (ex ? x.ex : true) && x.pv.forEach(function(n){ todos[n] = 1; }); });
       var nPv = Object.keys(todos);
       $("qltZ").classList.toggle("enc", ex);
       msg(ex ? (nPv.length > 1 ? "✅ Encontrado. Lo tienen " + nPv.length + " proveedores: " + nPv.join(" y ") + "." : nPv.length ? "✅ Encontrado. Lo tiene " + nPv[0] + "." : "✅ Encontrado, pero ese producto no tiene proveedor ligado.")
         : "No encontré exactamente la misma foto. Estos se parecen; revise si es alguno:");
       var talla = $("qltT").value.trim(), pvs = listaPVs();
       $("qltR").innerHTML = R.map(function(x, i){
-        return '<div class="it' + (x.d <= EXACTO ? " ex" : "") + '"><img src="' + esc(x.p.img) + '" alt="" loading="lazy"><div class="tx">' +
-          '<span class="tag ' + (x.d <= EXACTO ? "ok\">✅ Es este" : "pa\">🤔 Parecido") + '</span><br><b>' + esc(x.p.n) + '</b><br><small style="color:#a78bfa">' + esc(x.p.cat) + "</small>" +
+        return '<div class="it' + (x.ex ? " ex" : "") + '"><img src="' + esc(x.p.img) + '" alt="" loading="lazy"><div class="tx">' +
+          '<span class="tag ' + (x.ex ? "ok\">✅ Es este" : "pa\">🤔 Parecido") + '</span><br><b>' + esc(x.p.n) + '</b><br><small style="color:#a78bfa">' + esc(x.p.cat) + "</small>" + (root.DLX_PRECIO ? root.DLX_PRECIO.html(x.p.id, x.p.cat, x.pv) : "") +
           (x.pv.length ? x.pv.map(function(n){ var p = pvs.find(function(z){ return String(z.n).toUpperCase() === String(n).toUpperCase(); }) || { n: n };
               return '<div class="pv"><b>🤝 ' + esc(n) + '</b><small style="color:#c4b5fd">' + esc(p.tel || p.web || "") + '</small><button type="button" data-i="' + i + '" data-pv="' + esc(n) + '">📲 Pedir' + (talla ? " (" + esc(talla) + ")" : "") + "</button></div>"; }).join("")
             : '<div class="pv"><small style="color:#fde68a">⚠️ Sin proveedor ligado. Lígüelo en Productos → Proveedor de cada producto.</small></div>') +
@@ -255,13 +269,11 @@
         else window.open("https://wa.me/506" + String(p.tel || "").replace(/\D/g, "").slice(-8) + "?text=" + encodeURIComponent(texto), "_blank", "noopener"); }; });
     }
   }
-  root.DLX_QUIEN_LO_TIENE = abrir;
+  root.DLX_QUIEN_LO_TIENE = abrir; QLT.productos = productos; QLT.cargar = function(){ return Promise.all([traerFresco(), cargarLotes()]); }; QLT.proveedoresDe = function(id){ return proveedoresDe(id, {}); };
   /* Sin tener que abrirlo: con internet, cada 30 min (y al abrir el programa) baja solo lo más nuevo
      (productos, huellas de las fotos y proveedores) y queda guardado para usarlo sin internet */
-  function precargar(){ if (typeof navigator !== "undefined" && navigator.onLine === false) return;
-    var t = Date.now(), ok = function(r){ if (!r.ok) throw 0; return r; };
-    Promise.all([fetch("tienda-productos.js?fresco=" + t, { cache: "no-store" }).then(ok), fetch("fotos-huellas.json?fresco=" + t, { cache: "no-store" }).then(ok), fetch("lotes-fotos.json?fresco=" + t, { cache: "no-store" }).then(ok)])
-      .then(function(){ IDX = null; LOTES = null; traerFresco(); }).catch(function(){}); }
-  setTimeout(precargar, 20000); setInterval(precargar, 30 * 60000);
+  function precargar(){ var L = Promise.all([traerFresco(), cargarIndice(), cargarLotes()]); if (typeof navigator !== "undefined" && navigator.onLine === false) return L;
+    return L.then(function(){ return Promise.all([deRed("tienda-productos.js").then(ponerFresco), deRed("fotos-huellas.json").then(ponerIndice), deRed("lotes-fotos.json").then(ponerLotes)]); }).catch(function(){}); }
+  setTimeout(precargar, 3000); setInterval(precargar, 30 * 60000);
   try { root.addEventListener("online", function(){ setTimeout(precargar, 5000); }); } catch (_) {}
 })(typeof window !== "undefined" ? window : this);
