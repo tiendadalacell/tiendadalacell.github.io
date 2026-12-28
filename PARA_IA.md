@@ -284,3 +284,4 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 
 ## Cobros (27 dic 2026)
 - `#cobros` y `#prestamos` abren directo **Préstamos** (con clave). El dueño pidió quitar de ahí la lista "Cuentas de la tienda"; esas cuentas siguen en `DB.clientes` y se ven en Facturación. `#cTienda` y `cRender()` quedan en el código sin mostrarse.
+- **Horas por empleado** (27/12/2026, `planilla.js`, pestaña 🧮 Horas): `e.hor[primer día del periodo]={d:[{f,e,s,a}],vh,sal,es,hp,nd,rx}` (últimos 14). Hora = salario ÷ (días del pago: 30/15/7 × horas de la jornada 8/7/6). "Pasar las extras al pago" llena Horas extra en Pagar.
