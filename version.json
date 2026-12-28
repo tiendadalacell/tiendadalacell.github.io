@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-28T04:30:29.000Z",
-  "notas": "🧮 Planilla: calculadora de horas de cada empleado.",
+  "v": "2026-12-28T10:45:16.000Z",
+  "notas": "Se juntan bien los cambios hechos desde varios aparatos y el respaldo trae todo el programa. Acepte en todos sus aparatos.",
   "paginas": {
     "acceder.html": "53",
-    "admin-clientes.html": "239",
-    "admin.html": "130",
+    "admin-clientes.html": "240",
+    "admin.html": "131",
     "app.html": "56",
     "aprobar.html": "24",
     "catalogo.html": "73",

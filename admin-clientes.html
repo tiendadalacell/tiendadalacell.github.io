@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"239"};</script><script src="bitacora.js?v=7"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"240"};</script><script src="bitacora.js?v=7"></script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1163,7 +1163,7 @@ const nLock=(id,on)=>{const i=$(id);if(!i)return;i.readOnly=!!on;i.classList.tog
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-unlock]");if(!b)return;e.preventDefault();const i=$(b.dataset.unlock);if(!i||!i.readOnly)return;
   if(!(await pedirClaveCambio()))return;try{if(!claveVig())sessionStorage.setItem("dalacell-clave-ok-hasta",String(Date.now()+3*60000))}catch(_){}
   i.readOnly=false;i.classList.remove("nlock");i.removeAttribute("title");i.focus();try{i.select()}catch(_){}toast("🔓 Desbloqueado. Ya lo puede cambiar.")});
-async function saveDraft(){let ahora="";try{ahora=JSON.stringify(DB)}catch(_){}
+async function saveDraft(){try{sellarNuevos()}catch(_){}let ahora="";try{ahora=JSON.stringify(DB)}catch(_){}
   if(gSnap===null||ahora===gSnap||claveVig()||Date.now()-ultAccion>15000){gSnap=ahora;return saveDraft0()}
   if(await pedirClaveCambio()){try{gSnap=JSON.stringify(DB)}catch(_){}return saveDraft0()}
   try{DB=JSON.parse(gSnap);if(cur)cur=DB.clientes.find(x=>x.id===cur.id)||null}catch(_){}
@@ -1174,6 +1174,7 @@ let baseAct="";
 async function baseGuardar(){const a=window.__datAct||"";if(!a||!gBase)return"";if(baseAct===a)return a;
   try{const v=await IDB.get("base-clientes");if(v&&v.act!==a)await IDB.set("base-clientes-ant",v);await IDB.set("base-clientes",{msal:MSAL,act:a,d:await aesEnc(MK,JSON.parse(gBase),true)});baseAct=a;return a}catch(_){return""}}
 async function saveDraft0(){
+  try{sellarNuevos()}catch(_){}
   try{REGISTRO.clientes(DB)}catch(_){}dirty=true;setStatus();try{pRender();cRender();pdRender();prRender()}catch(_){}
   /* b = de qué versión de la tienda salió este borrador: con eso se junta lo de otros aparatos sin perder nada */
   try{const b=await baseGuardar(),d=await aesEnc(MK,DB,true);sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d,t:Date.now(),b}))||setStatus("⚠ No se pudo guardar el borrador")}catch(e){}
@@ -3032,25 +3033,62 @@ let gRed=false/* lo pendiente falló por falta de internet: se vuelve a intentar
 /* Juntar cambios: lo que otro aparato guardó en la tienda + lo de este aparato, sin perder compras, abonos ni pagos */
 function juntarDB(B,L,R){B=B||{clientes:[]};
   const kC=x=>JSON.stringify([x.f,x.d,+x.c||1,+x.p||0]),kA=x=>JSON.stringify([x.f,+x.m||0,x.d||""]);
-  const lista=(b,l,r,k)=>{const Bk=new Set((b||[]).map(k)),Lk=new Set((l||[]).map(k)),Rk=new Set((r||[]).map(k));
-    const out=(l||[]).filter(x=>Rk.has(k(x))||!Bk.has(k(x)));(r||[]).forEach(x=>{if(!Lk.has(k(x))&&!Bk.has(k(x)))out.push(x)});return out};
+  /* Compras y abonos no tienen número: se emparejan por fecha, monto y detalle (k) y, si lo traen, por su marca _i (sellarNuevos).
+     Lo que cada aparato le cambió al mismo renglón (forma de pago, comprobante, proveedor…) se junta campo por campo.
+     Si los dos aparatos anotaron uno igual, queda uno solo y se le pregunta al dueño (dudas). Nunca se suma ni se borra solo. */
+  const nuevasD=[];
+  const lista=(b,l,r,k,q)=>{const gr=a=>{const m=new Map();(a||[]).forEach(x=>{const y=k(x);m.has(y)?m.get(y).push(x):m.set(y,[x])});return m},G=[gr(b),gr(l),gr(r)],cam=new Map(),mas=[],fuera=new Set();
+    new Set([...G[1].keys(),...G[2].keys()]).forEach(y=>{const[bs,ls,rs]=G.map(g=>(g.get(y)||[]).slice()),nb=bs.length,nl=ls.length,nr=rs.length,dl=nl-nb,dr=nr-nb;
+      if(!nr){if(nb)ls.slice(0,Math.min(nb,nl)).forEach(x=>fuera.add(x));return}/* lo quitaron en el otro aparato */
+      if(!nl){if(dr>0)mas.push(...rs.slice(nb));return}/* lo quitaron en este */
+      const saca=(L,f)=>{const n=L.findIndex(f);return n<0?null:L.splice(n,1)[0]},par=[];let l2=ls.slice(),r2=rs.slice();
+      l2=l2.filter(x=>{const z=x._i&&saca(r2,w=>w._i===x._i);if(z)par.push([x,z]);return!z});
+      const base=x=>x._i&&bs.find(w=>w._i===x._i),enB=x=>!!base(x);
+      l2=l2.filter(x=>{const viejo=!x._i||enB(x),z=saca(r2,w=>!w._i||!x._i||viejo||enB(w));if(z)par.push([x,z]);return!z});
+      par.forEach(([x,z],n)=>{const o=campos(base(x)||base(z)||bs[n]||null,x,z,[]);cam.set(x,o)});
+      const sob=dr>0?(dl>0?Math.max(0,dr-dl):dr):0,ag=r2.splice(Math.max(0,r2.length-sob),sob);mas.push(...ag);
+      if(q&&dl>0&&dr>0)r2.slice(0,l2.length).forEach(x=>nuevasD.push(Object.assign({id:q.t+"|"+q.k+"|"+x._i,x},q)))});
+    return(l||[]).filter(x=>!fuera.has(x)).map(x=>cam.get(x)||x).concat(mas)};
   const campos=(b,l,r,salta)=>{const o=Object.assign({},l);Object.keys(r).forEach(f=>{if(salta.includes(f))return;if(JSON.stringify(l[f])===JSON.stringify(b?b[f]:undefined)&&JSON.stringify(r[f])!==JSON.stringify(l[f]))o[f]=r[f]});return o};
   const porId=(b,l,r,id,fn)=>{const Bm=new Map((b||[]).map(x=>[id(x),x])),Lm=new Map((l||[]).map(x=>[id(x),x])),Rm=new Map((r||[]).map(x=>[id(x),x]));const out=[];
     (l||[]).forEach(x=>{const k=id(x);if(Rm.has(k))out.push(fn(Bm.get(k),x,Rm.get(k)));else if(!Bm.has(k))out.push(x)});
     (r||[]).forEach(x=>{const k=id(x);if(!Lm.has(k)&&!Bm.has(k))out.push(x)});return out};
-  const M=campos(B,L,R,["clientes","prest","pedidos","prestCli","emp","empPag"]);
+  const M=campos(B,L,R,["clientes","prest","pedidos","prestCli","emp","empPag","dudas"]);
   if(L.emp||R.emp)M.emp=porId(B.emp,L.emp,R.emp,x=>x.id,(b,l,r)=>campos(b,l,r,[]));
   if(L.empPag||R.empPag){const v=new Set();M.empPag=porId(B.empPag,L.empPag,R.empPag,x=>x.id,(b,l,r)=>campos(b,l,r,[])).filter(x=>{const k=x.eid+x.de+x.a;if(v.has(k))return false;v.add(k);return true})}
-  M.clientes=porId(B.clientes,L.clientes,R.clientes,c=>c.id,(b,l,r)=>{const o=campos(b,l,r,["compras","abonos"]);o.compras=lista(b&&b.compras,l.compras,r.compras,kC);o.abonos=lista(b&&b.abonos,l.abonos,r.abonos,kA);return o});
+  M.clientes=porId(B.clientes,L.clientes,R.clientes,c=>c.id,(b,l,r)=>{const o=campos(b,l,r,["compras","abonos"]);o.compras=lista(b&&b.compras,l.compras,r.compras,kC,{t:"c",k:l.id});o.abonos=lista(b&&b.abonos,l.abonos,r.abonos,kA,{t:"a",k:l.id});return o});
   M.pedidos=porId(B.pedidos,L.pedidos,R.pedidos,x=>x.id,(b,l,r)=>campos(b,l,r,[]));
   M.prestCli=porId(B.prestCli,L.prestCli,R.prestCli,x=>x.id,(b,l,r)=>campos(b,l,r,[]));
   if(L.prest||R.prest){const bp=(B.prest&&B.prest.lista)||[],lp=(L.prest&&L.prest.lista)||[],rp=(R.prest&&R.prest.lista)||[];
     const pid=x=>x.id||("x"+(x.fi==null?"":x.fi)+"·"+String(x.n||"").toUpperCase());
-    M.prest=Object.assign({},R.prest||{},L.prest||{});M.prest.lista=porId(bp,lp,rp,pid,(b,l,r)=>{const o=campos(b,l,r,["ab","ints"]);o.ab=lista(b&&b.ab,l.ab,r.ab,kA);const li=lista(b&&b.ints,l.ints,r.ints,kA);if(li.length)o.ints=li;else delete o.ints;return o})}
+    M.prest=Object.assign({},R.prest||{},L.prest||{});M.prest.lista=porId(bp,lp,rp,pid,(b,l,r)=>{const o=campos(b,l,r,["ab","ints"]);o.ab=lista(b&&b.ab,l.ab,r.ab,kA,{t:"p",k:pid(l)});const li=lista(b&&b.ints,l.ints,r.ints,kA);if(li.length)o.ints=li;else delete o.ints;return o})}
   /* Una cuenta solo se quita si alguien tocó "Borrar este cliente" (queda anotada en borr). Si otro aparato guardó una versión vieja sin ella, aquí se conserva */
   {const bo=Object.assign({},R.borr||{},L.borr||{}),hay=new Set(M.clientes.map(c=>c.id));(L.clientes||[]).forEach(c=>{if(!hay.has(c.id)&&!bo[c.id]){M.clientes.push(c);hay.add(c.id)}});
     M.clientes.forEach(c=>{delete bo[c.id]});if(Object.keys(bo).length)M.borr=bo;else delete M.borr}
+  {const d=porId(B.dudas,L.dudas,R.dudas,x=>x.id,(b,l)=>l);nuevasD.forEach(x=>{if(!d.some(y=>y.id===x.id))d.push(x)});if(d.length)M.dudas=d;else delete M.dudas}
   return M}
+/* Marca propia (_i) para cada compra, abono o pago nuevo: así se sabe si dos iguales son el mismo o son dos. Lo viejo no se toca. */
+let selB=null,selK=null;
+function sellarNuevos(){if(!DB||!gBase)return;const kc=x=>JSON.stringify([x.f,x.d,+x.c||1,+x.p||0]),ka=x=>JSON.stringify([x.f,+x.m||0,x.d||""]),pid=x=>x.id||("x"+(x.fi==null?"":x.fi)+"·"+String(x.n||"").toUpperCase());
+  const todas=(D,fn)=>{(D.clientes||[]).forEach(c=>{fn("c|"+c.id,c.compras,kc);fn("a|"+c.id,c.abonos,ka)});((D.prest&&D.prest.lista)||[]).forEach(p=>fn("p|"+pid(p),p.ab,ka))};
+  if(selB!==gBase){const m=new Map();todas(JSON.parse(gBase),(g,l,k)=>(l||[]).forEach(x=>{const y=g+k(x);m.set(y,(m.get(y)||0)+1)}));selK=m;selB=gBase}
+  todas(DB,(g,l,k)=>{const v=new Map();(l||[]).forEach(x=>{const y=g+k(x),n=(v.get(y)||0)+1;v.set(y,n);if(!x._i&&n>(selK.get(y)||0))x._i=Date.now().toString(36)+b64(rnd(6)).replace(/\W/g,"")})})}
+/* Aviso: dos aparatos anotaron lo mismo. El dueño dice si es uno o son dos. */
+const duDe=d=>{const pid=x=>x.id||("x"+(x.fi==null?"":x.fi)+"·"+String(x.n||"").toUpperCase());return d.t==="p"?((DB.prest&&DB.prest.lista)||[]).find(p=>pid(p)===d.k):DB.clientes.find(c=>c.id===d.k)};
+const duL=()=>((DB&&DB.dudas)||[]).filter(duDe);
+function duAviso(){let b=$("duAv");const n=duL().length;if(!n||!$("scrim").hidden||document.body.classList.contains("locked")){if(b)b.remove();return}
+  if(!b){b=document.createElement("button");b.id="duAv";b.type="button";b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:900;width:max-content;max-width:calc(100% - 24px);background:#1c1033;color:#fff;border:2px solid #A78BFA;border-radius:14px;padding:12px 16px;font:700 .95rem/1.35 system-ui;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.35);text-align:left";b.onclick=duAbrir;document.body.appendChild(b)}
+  b.textContent=(n===1?"Hay 1 anotación igual":`Hay ${n} anotaciones iguales`)+" en dos aparatos · Toque para revisar"}
+function duAbrir(){const L=duL();if(!L.length){prCerrar();duAviso();return}
+  const T={a:"Abono",c:"Compra",p:"Pago de préstamo"};
+  $("prBody").innerHTML=`<p style="margin:0">Dos aparatos anotaron lo mismo. Por ahora se cuenta <b>una sola vez</b>. Diga si es el mismo o si son dos.</p>`+L.map((d,i)=>{const c=duDe(d),x=d.x,m=d.t==="c"?(+x.c||1)*(+x.p||0):+x.m||0;return`<div style="border:1px solid var(--line);border-radius:12px;padding:12px"><b>${esc(c.n||"Sin nombre")}</b><div style="margin:4px 0 10px">${T[d.t]} de <b>${money(m)}</b> · ${x.f?fdate(x.f):"sin fecha"}${x.fp?" · "+esc(x.fp):""}${x.d?" · "+esc(x.d):""}</div><div class="btns" style="margin:0"><button type="button" class="btn ghost" data-du="1" data-n="${i}">Es el mismo</button><button type="button" class="btn main" data-du="2" data-n="${i}">Son dos, agregar el otro</button></div></div>`}).join("");
+  $("prBody").querySelectorAll("[data-du]").forEach(b=>b.onclick=async()=>{const d=L[+b.dataset.n],c=duDe(d),dos=b.dataset.du==="2";if(!c)return;
+    DB.dudas=(DB.dudas||[]).filter(x=>x.id!==d.id);
+    if(dos){const f=d.t==="c"?"compras":d.t==="a"?"abonos":"ab";c[f]=[...(c[f]||[]),d.x];if(d.t!=="c")c[f].sort((q,r)=>String(q.f).localeCompare(String(r.f)))}
+    await saveDraft();if((DB.dudas||[]).some(x=>x.id===d.id)){duAviso();return}
+    try{renderList();renderEditor()}catch(_){}toast(dos?"Agregado: ahora se cuentan los dos":"Listo: se cuenta una sola vez");duAviso();if(duL().length)duAbrir();else prCerrar()});
+  prModal("Anotaciones iguales");duAviso()}
+setInterval(()=>{try{duAviso()}catch(_){}},3000);
 /* 🛟 Recuperar: busca en las versiones guardadas hoy y en los últimos días compras, abonos y pagos que ya no están, y deja escoger cuáles volver a poner */
 (function(){const G=id=>document.getElementById(id);const b=G("rcBtn");if(!b)return;
   b.onclick=async()=>{if(!(window.GHPUB&&GHPUB.tok())){toast("Primero conecte la tienda (💾 Guardar)");return}
@@ -3134,12 +3172,19 @@ function tkInfo(){const t=window.GHPUB&&GHPUB.tok();$("tkInfo").innerHTML=t?"✅
 $("tkGo").onclick=()=>{$("bkmodal").hidden=true;$("scrim").hidden=true;GHPUB.config(()=>{ghLbl();setStatus();guardarNube(true)})};
 // --- Respaldo de todo el programa (un archivo que se abre solo y trae botones para copiar cada archivo)
 const BK_FILES=["app.html", "index.html", "catalogo.html", "pedido.html", "cuenta.html", "acceder.html", "entrar.html", "panel.html", "admin.html", "admin-clientes.html", "colaborador.html", "aprobar.html", "permiso.html", "aviso-legal.html", "tienda-productos.js", "tienda-borrador.js", "clientes.js", "iconos.js", "menu-tienda.js", "seg-comun.js", "seguridad.js", "supabase-config.js", "atras.js", "sw.js", "version.json", "manifest.webmanifest", "LICENSE"],BK_OPC=new Set(["tienda-borrador.js", "seguridad.js", "supabase-config.js", "LICENSE", "menu-tienda.js"]);
-let bkText="";
+let bkText="",bkFaltan=[];
+/* Además de BK_FILES entra todo lo que lista sw.js (BASE): un archivo nuevo queda en el respaldo sin tener que anotarlo aquí */
+const BK_MAS=["PARA_IA.md","APPS_MONITOR.sql","EQUIPO.sql","NUBE_DUENO.sql","PEGAR_EN_SUPABASE.sql","RASTREO.sql","SUBADMINS.sql","TRABAJO.sql","apk-clientes.json","assetlinks.json",".well-known/assetlinks.json","descargar.html","sigue.html","trabajo.html","pedidos-sw.js","docx.umd.js","fotos-huellas.json","letras-fotos.json","lotes-fotos.json"];
+async function bkMas(out,v){bkFaltan=[];const b=/const BASE=(\[[^\]]*\])/.exec(out["sw.js"]||"");let L=[];try{L=JSON.parse(b[1])}catch(_){bkFaltan.push("lista de sw.js")}
+  L=[...new Set([...L,...BK_MAS])].filter(f=>!/^https?:/.test(f)&&/\.(html|js|css|json|webmanifest|svg|sql|md)$/.test(f)&&!(f in out)&&!BK_FILES.includes(f));let n=0;
+  const uno=async f=>{for(let i=0;i<2;i++){const r=await fetch(f+"?v="+v,{cache:"no-store"}).catch(()=>null);if(r&&r.ok){out[f]=await r.text();break}}if(!(f in out))bkFaltan.push(f);$("bkInfo").textContent=`Guardando programa ${++n} de ${L.length}…`};
+  for(let i=0;i<L.length;i+=8)await Promise.all(L.slice(i,i+8).map(uno))}
 async function bkArmar(){
   const out={};const v=Date.now();
   for(const f of BK_FILES){$("bkInfo").textContent=`Guardando ${f}…`;const r=await fetch(f+"?v="+v,{cache:"no-store"}).catch(()=>null);if(!r||!r.ok){if(BK_OPC.has(f))continue;throw new Error(f)}out[f]=await r.text()}
+  await bkMas(out,v);
   const c=await armarClientes(t=>$("bkInfo").textContent=t);out["clientes.js"]=c.text;
-  const fecha=new Date().toLocaleString("es-CR"),meta={tipo:"respaldo-dalacell",v:1,fecha,iso:new Date().toISOString(),cuentas:DB.clientes.length,prestamos:(DB.prest&&DB.prest.lista||[]).length,pedidos:(DB.pedidos||[]).length};
+  const fecha=new Date().toLocaleString("es-CR"),meta={tipo:"respaldo-dalacell",v:1,fecha,iso:new Date().toISOString(),cuentas:DB.clientes.length,prestamos:(DB.prest&&DB.prest.lista||[]).length,pedidos:(DB.pedidos||[]).length,archivos:Object.keys(out).length,faltan:bkFaltan};
   const J=JSON.stringify({meta,files:out}).replace(/</g,"\\u003c");
   const GH=REPO;
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Respaldo DALACELL STORE ${esc(fecha)}</title>
@@ -3151,9 +3196,12 @@ h1{margin:0 0 4px;font-size:1.6rem}.m{color:var(--m)}.f{background:var(--s);bord
 ol{padding-left:20px}textarea{width:100%;height:80px}</style></head><body><div class="w">
 <h1>💾 Respaldo DALACELL STORE</h1><p class="m">Guardado el ${esc(fecha)} · ${meta.cuentas} cuentas · ${meta.prestamos} préstamos · ${meta.pedidos} pedidos</p>
 <ol><li>Toca <b>Abrir GitHub</b> del archivo (o <b>Crear</b> si ya no existe).</li><li>Vuelve y toca <b>Copiar</b>.</li><li>En GitHub borra todo, pega y toca <b>Commit changes</b> dos veces.</li></ol>
-<div id="L"></div><textarea id="fb" hidden></textarea>
+<div class="f"><b>Todo el programa junto</b><span class="m">Un ZIP con los ${meta.archivos} archivos. Las fotos, íconos y APK están en GitHub y no van aquí.${bkFaltan.length?" Faltaron: "+esc(bkFaltan.join(", ")):""}</span><div class="bt"><button class="b c" id="zp">Descargar todo en ZIP</button></div></div><div id="L"></div><textarea id="fb" hidden></textarea>
 <script type="application/json" id="R">${J}<\/script>
 <script>const D=JSON.parse(document.getElementById("R").textContent),G=${JSON.stringify(GH)};
+document.getElementById("zp").onclick=()=>{const E=new TextEncoder(),T=[];for(let i=0;i<256;i++){let c=i;for(let j=0;j<8;j++)c=c&1?c>>>1^0xEDB88320:c>>>1;T[i]=c>>>0}
+const P=[],Q=[];let o=0,n=0,z=0;for(const f in D.files){const a=E.encode(f),b=E.encode(D.files[f]);let c=~0;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^c>>>8;c=~c>>>0;const h=q=>{const v=new DataView(new ArrayBuffer(q?46:30)),k=q?2:0;v.setUint32(0,q?0x02014b50:0x04034b50,true);if(q)v.setUint16(4,20,true);v.setUint16(4+k,20,true);v.setUint16(6+k,2048,true);v.setUint16(12+k,23675,true);v.setUint32(14+k,c,true);v.setUint32(18+k,b.length,true);v.setUint32(22+k,b.length,true);v.setUint16(26+k,a.length,true);if(q)v.setUint32(42,o,true);return v};P.push(h(0),a,b);Q.push(h(1),a);o+=30+a.length+b.length;z+=46+a.length;n++}
+const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,n,true);e.setUint16(10,n,true);e.setUint32(12,z,true);e.setUint32(16,o,true);const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([...P,...Q,e],{type:"application/zip"}));l.download="programa-dalacell.zip";document.body.appendChild(l);l.click();l.remove()};
 document.getElementById("L").innerHTML=Object.keys(D.files).map(f=>'<div class="f"><b>'+f+'</b><span class="m">'+Math.round(D.files[f].length/1024)+' KB</span><div class="bt"><a class="b g" target="_blank" rel="noopener" href="'+G+'/edit/main/'+f+'">Abrir GitHub</a><a class="b n" target="_blank" rel="noopener" href="'+G+'/new/main?filename='+f+'">Crear</a><button class="b c" data-f="'+f+'">📋 Copiar '+f+'</button></div></div>').join("");
 document.getElementById("L").onclick=async e=>{const b=e.target.closest("button[data-f]");if(!b)return;const t=D.files[b.dataset.f],l=b.textContent;try{await navigator.clipboard.writeText(t)}catch(_){const a=document.getElementById("fb");a.hidden=false;a.value=t;a.select();try{document.execCommand("copy")}catch(_){}}b.classList.add("done");b.textContent="✓ Copiado";setTimeout(()=>{b.classList.remove("done");b.textContent=l},4000)};<\/script>
 </div></body></html>`;
@@ -3161,7 +3209,7 @@ document.getElementById("L").onclick=async e=>{const b=e.target.closest("button[
 const bkErr=m=>{$("bkErr").textContent=m;$("bkErr").hidden=!m};
 $("bkBtn").onclick=()=>{pcInfo();hiRender();tkInfo();bkErr("");$("bkInfo").textContent="";$("bkPaste").value="";$("scrim").hidden=$("bkmodal").hidden=false};
 $("bkClose").onclick=()=>{$("bkmodal").hidden=true;$("scrim").hidden=true};
-async function bkPreparar(b){const l=b.textContent;b.disabled=true;b.textContent="Preparando…";try{bkText=await bkArmar();$("bkInfo").textContent=`Respaldo listo (${Math.round(bkText.length/1024)} KB).`;return true}catch(e){$("bkInfo").textContent="";bkErr("No se pudo armar el respaldo. Revisa tu internet e inténtalo otra vez.");return false}finally{b.disabled=false;b.textContent=l}}
+async function bkPreparar(b){const l=b.textContent;b.disabled=true;b.textContent="Preparando…";try{bkText=await bkArmar();$("bkInfo").textContent=`Respaldo listo: ${DB.clientes.length} cuentas y el programa completo (${(bkText.length/1048576).toFixed(1)} MB). Las fotos y las APK no van aquí: están en GitHub.`+(bkFaltan.length?` No se pudieron traer ${bkFaltan.length} archivos (${bkFaltan.slice(0,3).join(", ")}${bkFaltan.length>3?"…":""}). Repítalo con internet.`:"");return true}catch(e){$("bkInfo").textContent="";bkErr("No se pudo armar el respaldo. Revisa tu internet e inténtalo otra vez.");return false}finally{b.disabled=false;b.textContent=l}}
 $("bkDown").onclick=async e=>{if(!await bkPreparar(e.currentTarget))return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([bkText],{type:"text/html"}));a.download=`respaldo-dalacell-${isoD(new Date())}.html`;document.body.appendChild(a);a.click();a.remove();toast("Respaldo descargado. Guárdalo en tu Drive o correo.")};
 $("bkCopy").onclick=async e=>{if(!await bkPreparar(e.currentTarget))return;copy(bkText,"Respaldo copiado. Pégalo en una nota, correo o archivo para guardarlo.")};
 $("bkPick").onclick=()=>$("bkFile").click();
