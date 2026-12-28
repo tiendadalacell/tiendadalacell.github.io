@@ -255,7 +255,7 @@
     m.classList.add("habla");
     setTimeout(function(){ es.remove(); var rsp = responder(q);
       if (rsp) { burbuja("bo", rsp); guiaRegistro(q, rsp); }
-      else { burbuja("bo", "Mmm, no estoy seguro de eso 🤔. <b>Le paso su pregunta a la tienda</b> para que una persona le responda."); setTimeout(function(){ if (window.DLX_CHAT) window.DLX_CHAT.preguntar(q); }, 1300); }
+      else { burbuja("bo", "Mmm, no estoy seguro de eso 🤔. <b>Le paso su pregunta a la tienda</b> para que una persona le responda."); setTimeout(function(){ if (window.DLX_CHAT) window.DLX_CHAT.preguntar(q, true); }, 1300); }
       setTimeout(function(){ m.classList.remove("habla"); }, 1200); }, 650);
   }
   function abrirChat(){
@@ -382,12 +382,29 @@
     var d = document.createElement("div"); d.className = "bo";
     d.innerHTML = "✅ " + (n ? "<b>" + esc(n) + "</b>, " : "") + (pr ? "ese producto <b>ya lo consultó</b>." : "ese mensaje <b>ya se envió</b>.") + " Ya le llegó a la tienda; cuando le respondan le sale aquí. 😊";
     vCont.appendChild(d); vCont.scrollTop = vCont.scrollHeight; }
+  function confirmarConsulta(txt){
+    setTimeout(function(){
+      [].forEach.call(vCont.querySelectorAll(".confi"), function(x){ x.remove(); });
+      var d = document.createElement("div"); d.className = "bo confi";
+      var o = null; try { o = JSON.parse((/\[\[DLX:(\{.*?\})\]\]/.exec(txt) || [])[1]); } catch (_) {}
+      var it = o && TODOS.filter(function(x){ return String(x.id) === String(o.id); })[0];
+      d.innerHTML = (it && it.img ? '<img src="' + esc(it.img) + '" alt="" style="display:block;width:100%;max-height:130px;object-fit:contain;border-radius:10px;margin-bottom:8px">' : "") +
+        "¿Le consulto a la tienda?<br><b>" + esc(limpiaTag(txt)) + "</b>" +
+        '<button type="button" data-si style="display:block;width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:#7c3aed;color:#fff;font:inherit;font-weight:700;cursor:pointer">✅ Sí, enviar consulta</button>' +
+        '<button type="button" data-no style="display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #7c3aed;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer">👀 No, solo estoy viendo</button>';
+      d.querySelector("[data-si]").onclick = function(e){ e.stopPropagation(); d.remove(); window.DLX_CHAT.preguntar(txt, true); };
+      d.querySelector("[data-no]").onclick = function(e){ e.stopPropagation(); d.remove(); cerrarChat(); };
+      vCont.appendChild(d); vCont.scrollTop = vCont.scrollHeight;
+    }, 350);
+  }
   window.DLX_CHAT = {
-    preguntar: function(txt){
+    preguntar: function(txt, directo){
       try { vConv = vConv || localStorage.getItem("dlx-chat-conv") || ""; vNombre = vNombre || localStorage.getItem("dlx-chat-nombre") || ""; } catch (_) {}
       if (!vNombre && cliCuenta()) vNombre = cliCuenta();
       abrirChat(); if (!VIVO) modoVivo(true);
       if (yaEnviado(txt)) { setTimeout(function(){ avisoYa(txt); }, 350); return; }
+      /* "Consultar precio": no se manda nada hasta que el cliente lo confirme (si solo está viendo, a la tienda no le llega) */
+      if (!directo && /precio tiene/i.test(txt)) { confirmarConsulta(txt); return; }
       if (vNombre) { cargarSupa().then(function(){ vEnviar(txt); }); return; }
       /* Primero los datos del cliente (nombre y WhatsApp); después se manda a la tienda */
       vPend = txt; setTimeout(function(){ var q = document.createElement("div"); q.className = "bo"; q.innerHTML = "Le paso su consulta a la tienda: <b>" + limpiaTag(txt).replace(/[<>&]/g, "") + "</b><br>Antes, ¿me dice su <b>nombre</b>?"; vCont.appendChild(q); vCont.scrollTop = vCont.scrollHeight; chInp.placeholder = "Su nombre"; try { chInp.focus(); } catch (_) {} }, 300);

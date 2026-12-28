@@ -271,3 +271,5 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - **Productos** (`admin.html`): 💾 Guardar sin internet deja `dalacell-prod-pend` con la huella de lo aprobado y la base en IndexedDB `dalacell-prod`. `pendRevisar()` lo sube solo si no cambió nada después; si otro aparato guardó, junta por producto (`juntarC`). Publicar siempre necesita internet.
 - **Nube** (`nube-dueno.js`): si dos aparatos cambiaron lo mismo, junta por `id` (o `n`) y avisa con el evento `nube-mezcla`.
 - **sw.js**: todo archivo nuevo que use una página se agrega a `BASE`, o esa página falla sin internet.
+
+- **Consultar precio con confirmación** (27/12/2026, `mascota.js` → `confirmarConsulta`): el botón no manda nada hasta que el cliente toca "✅ Sí, enviar consulta". `DLX_CHAT.preguntar(txt, true)` manda directo (lo que el cliente escribió él mismo).
