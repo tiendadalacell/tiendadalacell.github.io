@@ -281,3 +281,6 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - `colab/equipo.json` es público y va **sin nombres**. Se entra solo con la clave (`abrirCual`). Los nombres para los chats van cifrados en el dato `clis.eq` de cada persona.
 - **Ficha de empleado completa** (27/12/2026, `planilla.js` → `XD`, `extra`, `datos`): datos personales, trabajo, pago, emergencia y notas; todos opcionales, dentro de `DB.emp` (cifrado). `e.fpp` es la forma de pago que sale escogida en Pagar.
 - **Planilla en el ☰ Menú** (27/12/2026): en `admin-clientes.html` lo agrega `planilla.js` (`#tabPln`, no sale a subadministradores) y pide la clave cada vez; en `panel.html` es un enlace a `admin-clientes.html#planilla`.
+
+## Cobros (27 dic 2026)
+- `#cobros` y `#prestamos` abren directo **Préstamos** (con clave). El dueño pidió quitar de ahí la lista "Cuentas de la tienda"; esas cuentas siguen en `DB.clientes` y se ven en Facturación. `#cTienda` y `cRender()` quedan en el código sin mostrarse.

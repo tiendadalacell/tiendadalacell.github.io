@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"237"};</script><script src="bitacora.js?v=7"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"238"};</script><script src="bitacora.js?v=7"></script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -842,9 +842,8 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   </div>
 
   <div class="wrap pagos" id="cobros" hidden>
-    <div class="ctop"><h2 class="ptit">Cobros y saldos</h2><button class="btn main" type="button" data-juntas="">👥 Cuentas juntas</button><button class="btn xl" id="cXls">⬇ Descargar en Excel</button></div>
+    <div class="ctop"><h2 class="ptit">Cobros y préstamos</h2><button class="btn main" type="button" data-juntas="">👥 Cuentas juntas</button><button class="btn xl" id="cXls">⬇ Descargar en Excel</button></div>
     <div class="panel" id="subAbBox" hidden></div>
-    <div class="pchips cmodo" id="cModo" role="group" aria-label="Qué cobros ver"><button data-m="tienda" aria-pressed="true">🏪 Cuentas de la tienda</button><button data-m="prest" aria-pressed="false" title="Pide su clave para entrar">🔒 Préstamos</button></div>
     <div class="panel raros" id="rarosBox" hidden></div>
     <div id="cPrest" hidden>
       <div id="prAlertWrap" hidden><div class="pral" id="prAlert" role="status"></div></div>
@@ -2148,7 +2147,7 @@ function leerPrestamos(wb,XLSX){
 
 // --- Cobros de préstamos (Excel COBROS): alerta de tiempo, cuotas y recordatorios por WhatsApp
 const PPRE={"id":"re27065bd17c","n":46,"sal":"QND+R2wURGQg6KSYH2ZPXA==","iv":"x6v8j2K6ibW4QAmN","d":"DleROe1Mspprf8pdGL3ZlFOs+fQI0kvpIcC2mhtmD1jzZLgE+9SOwazfTkhxo8pySMzMhmUHnggV1Ni8CJ/J1JQl3/9L/BHkqvsgrRXkOO9MjPPav8cvXDooc5QdFVsAbKW6x0It/5DEhnkrLM09GZKhCvhIKpwaZKaZvY5IhEBRWu1pGCIBjrqT/OCwUPu8UhfiMVav1+sfND3tbmYPNdtcDH01MvqKPEY+BnfjysbiQ9FefozumpncX9OkrG1Eby4OUMad7zn92yZuBj/3qQtEMO03FU7WdIKrNG0c9C3BBl4a1Fqx06241eXsSWRX6YowXi49B970/sQeagmKROPn8ouKZXuGLBene3YLLk67mcX9j5nbHbrOPt6CgIbpHnKaSQm2aEWkRI+l89BQQCNRiDnUAqLLd0xEtom2NJ5iswX1mD05O4+JSw4r9v8RNYeJWa6/JS/voxPLK4HEG9yZth3DCos/47wn1XHUKmtRJp4huXeChGE6gLu1+p05QsEXqxT9e8zx7JNjlRtJ16ApDlVAphlgCQDqKx1T4VnM5yD5lWTVUBsIBL0aU2e1qixW8/wk6iSYfx3TB+1YDrZPDxVfwrwVb7f/EubmKK+Yo5+UXiB3fgUsiUxGotNgR0R8WmWJktHb1UPbVXdc0WoVPw45vQOmQN+PW35eu0cOhdN+L1Sgs7pjkc+WDUfDbUS3SjhllSX2uXy7RrY5HDccQfbFu9LEn4h1R8CCD1M0xqLDHmF1NlPAFpRQtfR4h631d/AlF4MZx3C4MNPiVdBv3nzsNnB6DNIr7crgWdJ0oUNDK+zwkzh5C2W0/ZGTAapPtJ3ObYZh9JJ1gl6CgXTWFdHxXuci+nAJDAUO2TIAW7rZItYAPd+6FsghNl/cKa4cZ/s7v3pRgIlAJAFDPkdKkFGewQ7opBDnMI4w+SKjpU7fFJMjlpGa90hBvOR4byyqpCsP90rBwsULdN3/4FvdhyDvwmJXp7O18cIAYao5o5pBNX7/IIrqUSgNjJ/PTwCND8jyAZFgtYbtzlij4EWmquzF97spkUFspzKl9FrJzQr5NL8xQUykSVRKWa5qh/tk/Zv6ePDXc5vHrJiipiQ84nEc32WdhK2NdVq1qwj+3l1BaJmObB3JzHdk1oVPdCgbb/sfnjoH7jH0swCj+KbM4cCuoMGJqoSnr7MeaKFfb6BEZ9yQfZGmS6etLQf8xf8R0L3XthU1bubXKGXtBNkazX3vX1OEyYNC10KkW7KJbnapiVRXQ1JHxn0NgHSkZykt/NHRw/ul92TaWHk565t+U1TcpjMG2/Qo20+wi+/S45+FIgqjOfrQUdoHcmXrH+RjXLAsBl2zdb7mbXGW8nL6hcLYop2/9Lc3VzCG1Yo69lmnVJ8oGNJ9kFpgG0ELyyEWjiZgQNfy7Ncmmg9ajcp64Ripimj8/uGUwQzWuwKNvIvdA14Hjo3Uj9TF/ogsX1Y0etPs/C9Cj5t80+kQcRzPzReQf5GnOWr/zuQx9Cjdmqah+biqBGsuOT6GiuwQ/DGai2VFLoOlmwcF8hYay0aUWfijqQm/m83XGVDw6nohOOSZ"};
-let cModo="tienda";try{cModo=localStorage.getItem("dalacell-cobros-modo")||"tienda"}catch(_){}
+let cModo="tienda";/* Cobros abre directo en Préstamos ("prest"). La lista de cuentas de la tienda (#cTienda) ya no se muestra: esas cuentas se ven en Facturación */
 let prVer="vyp",prCola=[],prI=0;
 const PR_TPLK="dalacell-plantilla-prestamo";
 const PR_TPL_DEF="Hola {nombre}, te saludamos de DALACELL STORE 👋\nTe recordamos el pago de *{cuenta}*:\n• Cuota: {cuota}\n• Fecha de pago: {fecha} ({estado})\n• Saldo pendiente: {saldo}\nCualquier consulta con gusto te ayudamos. ¡Gracias!";
@@ -2189,14 +2188,12 @@ const prOk=()=>{try{return sessionStorage.getItem("dlx-prest-ok")==="1"}catch(_)
 const prCerrarClave=()=>{try{sessionStorage.removeItem("dlx-prest-ok")}catch(_){}};
 let prPidiendo=false;
 function prSetModo(m){if(m==="prest"&&!prOk()){if(prPidiendo)return;prPidiendo=true;if(cModo==="prest")cModo="tienda";
-    if(!$("cobros").hidden){document.querySelectorAll("#cModo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==="tienda"));$("cPrest").hidden=true;$("cTienda").hidden=false}
-    prClave("🔒 Para entrar a Préstamos escriba su clave.").then(ok=>{prPidiendo=false;if(!ok){if(!$("cobros").hidden)prSetModo("tienda");return}try{sessionStorage.setItem("dlx-prest-ok","1")}catch(_){}prSetModo("prest")});return}
+    $("cPrest").hidden=$("cTienda").hidden=true;
+    prClave("🔒 Para entrar a Préstamos escriba su clave.").then(ok=>{prPidiendo=false;if($("cobros").hidden)return;if(!ok){location.hash="#clientes";return}try{sessionStorage.setItem("dlx-prest-ok","1")}catch(_){}prSetModo("prest")});return}
   if(m!=="prest")prCerrarClave();
-  cModo=m;try{localStorage.setItem("dalacell-cobros-modo",m)}catch(_){}
-  document.querySelectorAll("#cModo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
+  cModo=m;
   $("cPrest").hidden=m!=="prest";$("cTienda").hidden=m==="prest";$("cXls").textContent=m==="prest"?"⬇ Préstamos en Excel":"⬇ Descargar en Excel";
   if(m==="prest")prRender();else cRender()}
-$("cModo").onclick=e=>{const b=e.target.closest("button");if(b)prSetModo(b.dataset.m)};
 /* Si deja el programa en segundo plano estando en Préstamos, al volver pide la clave otra vez */
 document.addEventListener("visibilitychange",()=>{try{if(document.hidden){prCerrarClave();return}
   if(!$("cobros").hidden&&cModo==="prest")prSetModo("prest")}catch(_){}});
@@ -3736,14 +3733,14 @@ document.addEventListener("submit",async e=>{const f=e.target.closest("[data-chs
 window.__dlxChatAbrir=id=>chAbrir(id);
 function vista(){
   let h=location.hash;if(h==="#mensajeros"){pdEst="men";h="#pedidos"}if(h==="#chats"){h="#pedidos";setTimeout(()=>{try{chAbrir()}catch(_){}},300)}
-  const pag=h==="#pagos",neg=h==="#negocio",cob=h==="#cobros"||h==="#prestamos",ped=h==="#pedidos",clv=h==="#claves";if(h==="#prestamos")cModo="prest";
+  const pag=h==="#pagos",neg=h==="#negocio",cob=h==="#cobros"||h==="#prestamos",ped=h==="#pedidos",clv=h==="#claves";
   $("pagos").hidden=!pag;$("cobros").hidden=!cob;$("pedidos").hidden=!ped;$("claves").hidden=!clv;$("negocio").hidden=!neg;$("tabNeg").setAttribute("aria-current",neg?"page":"false");$("layout").hidden=pag||neg||cob||ped||clv;$("tabClv").setAttribute("aria-current",clv?"page":"false");$("tabClv").hidden=false;if(clv)clvRender();
   document.querySelectorAll("#pdEst button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.e===pdEst));
   $("tabPed").setAttribute("aria-current",ped?"page":"false");
   $("tabPag").setAttribute("aria-current",pag?"page":"false");$("tabCob").setAttribute("aria-current",cob?"page":"false");$("tabCli").setAttribute("aria-current",pag||neg||cob||ped||clv?"false":"page");if(neg)ngRender();
   if(ped)pdRender();
   if(pag){if(!$("pDe").value&&!$("pA").value&&pR)pSetPreset(pR);else pRender()}
-  if(cob)prSetModo(cModo);else prCerrarClave();
+  if(cob)prSetModo("prest");else prCerrarClave();
 }
 window.addEventListener("hashchange",vista);
 
