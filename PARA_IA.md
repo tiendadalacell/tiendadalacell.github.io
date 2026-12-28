@@ -280,3 +280,4 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - Subadministradores: mandan sus cambios (`SEGU.nuevaSolicitud`, enlace o archivo) y el dueño los guarda en su aparato (`aprobar.html` → `aplicarAprobado()` en `admin.html`). El token de GitHub **no se comparte**. Todo lo que llega pasa por `SEGU.limpiarCambios`.
 - `colab/equipo.json` es público y va **sin nombres**. Se entra solo con la clave (`abrirCual`). Los nombres para los chats van cifrados en el dato `clis.eq` de cada persona.
 - **Ficha de empleado completa** (27/12/2026, `planilla.js` → `XD`, `extra`, `datos`): datos personales, trabajo, pago, emergencia y notas; todos opcionales, dentro de `DB.emp` (cifrado). `e.fpp` es la forma de pago que sale escogida en Pagar.
+- **Planilla en el ☰ Menú** (27/12/2026): en `admin-clientes.html` lo agrega `planilla.js` (`#tabPln`, no sale a subadministradores) y pide la clave cada vez; en `panel.html` es un enlace a `admin-clientes.html#planilla`.
