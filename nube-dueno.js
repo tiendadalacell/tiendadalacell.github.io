@@ -18,7 +18,7 @@
     if(s.expires_at&&s.expires_at*1000<Date.now()+60000){
       if(!s.refresh_token)return null;
       try{var r=await fetch(C.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:C.key,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.refresh_token})});
-        if(!r.ok)return null;var n=await r.json();n.expires_at=n.expires_at||Math.floor(Date.now()/1000)+(n.expires_in||3600);ls.set(SKEY,JSON.stringify(n));s=n}catch(_){return null}}
+        if(!r.ok)return null;var n=await r.json();n.expires_at=n.expires_at||Math.floor(Date.now()/1000)+(n.expires_in||3600);ls.set(SKEY,JSON.stringify(n));s=n}catch(_){throw new TypeError("Failed to fetch")/* sin internet: no es que falte entrar */}}
     return s.access_token}
   async function api(path,opt){var t=await token();if(!t)throw new Error("sesion");opt=opt||{};
     var r=await fetch(C.url+path,Object.assign({},opt,{headers:Object.assign({apikey:C.key,Authorization:"Bearer "+t,"Content-Type":"application/json"},opt.headers||{})}));
@@ -38,18 +38,35 @@
     try{dispatchEvent(new CustomEvent("nube-dueno",{detail:est()}))}catch(_){}}
   function est(){return{falta:falta,malo:malo,ok:!falta&&!malo&&/Guardado/.test(estado),estado:estado}}
 
+  /* Dos aparatos cambiaron lo mismo (uno sin internet): se juntan las dos listas en vez de que una borre la otra.
+     B = lo último igual en los dos, L = este aparato, R = la nube */
+  var BK="dalacell-nube-base:";
+  function llaveDe(x){return x&&typeof x==="object"?(x.id!=null?"i:"+x.id:x.n!=null?"n:"+String(x.n).toUpperCase():"j:"+JSON.stringify(x)):"v:"+JSON.stringify(x)}
+  function juntar(B,L,R){var j=JSON.stringify;if(j(L)===j(R)||j(R)===j(B))return L;if(j(L)===j(B))return R;
+    if(Array.isArray(L)&&Array.isArray(R)){var m=function(a){var o=new Map();(Array.isArray(a)?a:[]).forEach(function(x){o.set(llaveDe(x),x)});return o},b=m(B),l=m(L),r=m(R),out=[];
+      L.forEach(function(x){var k=llaveDe(x);if(r.has(k))out.push(b.has(k)||j(x)!==j(r.get(k))?juntar(b.get(k),x,r.get(k)):x);else if(!b.has(k)||j(b.get(k))!==j(x))out.push(x)});
+      R.forEach(function(x){var k=llaveDe(x);if(!l.has(k)&&(!b.has(k)||j(b.get(k))!==j(x)))out.push(x)});return out}
+    if(L&&R&&typeof L==="object"&&typeof R==="object"&&!Array.isArray(L)&&!Array.isArray(R)){var o={};Object.keys(R).concat(Object.keys(L)).forEach(function(k){if(k in o)return;var x=B&&typeof B==="object"?B[k]:undefined;
+        if(!(k in L)){if(x===undefined||j(x)!==j(R[k]))o[k]=R[k];return}if(!(k in R)){if(x===undefined||j(x)!==j(L[k]))o[k]=L[k];return}o[k]=juntar(x,L[k],R[k])});return o}
+    return L}
+  /* Solo si sobra espacio en el aparato: nunca le quita lugar a los datos */
+  function baseSet(k,v){if(k==="dalacell-gh-token")return;try{var n=v.length;for(var i=0;i<localStorage.length;i++){var q=localStorage.key(i);if(q!==BK+k)n+=q.length+(localStorage.getItem(q)||"").length}
+      if(n>3200000){localStorage.removeItem(BK+k);return}(window.__lsOrig||Storage.prototype.setItem).call(localStorage,BK+k,v)}catch(_){}}
+
   // 1) traer de la nube lo que falta o es más nuevo
   async function traer(){var L=await api("/rest/v1/nube_dueno?select=clave,valor,act&clave=in.("+CLAVES.map(encodeURIComponent).join(",")+")");var cambio=false;
     (L||[]).forEach(function(x){if(CLAVES.indexOf(x.clave)<0||x.valor==null)return;var loc=ls.get(x.clave),hl=huella(loc),hr=huella(x.valor);
       var ultLocal=+ls.get("dalacell-nube-t:"+x.clave)||0,tRem=Date.parse(x.act)||0;
-      if(hl===hr){subido[x.clave]=hr;return}
-      if(!loc||loc==="null"||loc==="[]"||tRem>ultLocal&&subido[x.clave]===hl){ls.set(x.clave,x.valor);ls.set("dalacell-nube-t:"+x.clave,String(tRem));subido[x.clave]=hr;cambio=true}});
+      if(hl===hr){subido[x.clave]=hr;if(huella(ls.get(BK+x.clave))!==hr)baseSet(x.clave,x.valor);return}
+      if(loc&&x.clave!=="dalacell-gh-token"&&subido[x.clave]&&subido[x.clave]!==hl&&subido[x.clave]!==hr){try{var bt=ls.get(BK+x.clave);if(bt&&huella(bt)!==subido[x.clave])bt=null;
+        var z=JSON.stringify(juntar(bt?JSON.parse(bt):null,JSON.parse(loc),JSON.parse(x.valor)));ls.set(x.clave,z);baseSet(x.clave,x.valor);subido[x.clave]=hr;try{dispatchEvent(new CustomEvent("nube-mezcla",{detail:x.clave}))}catch(_){}return}catch(_){}}
+      if(!loc||loc==="null"||loc==="[]"||tRem>ultLocal&&subido[x.clave]===hl){ls.set(x.clave,x.valor);ls.set("dalacell-nube-t:"+x.clave,String(tRem));subido[x.clave]=hr;baseSet(x.clave,x.valor);cambio=true}});
     guardarHuellas();return cambio}
   // 2) subir lo que cambió aquí
   async function subir(){var rows=[];CLAVES.forEach(function(k){var v=ls.get(k);if(v==null||v==="")return;var h=huella(v);if(subido[k]!==h)rows.push({clave:k,valor:v,act:new Date().toISOString(),_h:h})});
     if(!rows.length)return 0;
     await api("/rest/v1/nube_dueno",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(rows.map(function(r){return{clave:r.clave,valor:r.valor,act:r.act}}))});
-    rows.forEach(function(r){subido[r.clave]=r._h;ls.set("dalacell-nube-t:"+r.clave,String(Date.parse(r.act)))});guardarHuellas();return rows.length}
+    rows.forEach(function(r){subido[r.clave]=r._h;baseSet(r.clave,r.valor);ls.set("dalacell-nube-t:"+r.clave,String(Date.parse(r.act)))});guardarHuellas();return rows.length}
 
   // 3) a qué proveedor va cada producto (sale de Clientes y saldos): se sube para que el chat lo tenga en cualquier aparato
   async function subirProv(){var D=null;try{D=window.__acDB&&window.__acDB()}catch(_){}var m=D&&D.prodProv;if(!m||!Object.keys(m).length)return;
@@ -87,7 +104,7 @@
       catch(_){E.textContent="Correo o contraseña incorrectos.";E.hidden=false;b.disabled=false;b.textContent="Entrar"}}}
 
   function iniciar(){pinta();sync(false);setInterval(function(){if(!document.hidden)sync(false)},20000);
-    document.addEventListener("visibilitychange",function(){if(document.hidden)sync(false)});addEventListener("pagehide",function(){sync(false)})}
+    document.addEventListener("visibilitychange",function(){if(document.hidden)sync(false)});addEventListener("pagehide",function(){sync(false)});addEventListener("online",function(){setTimeout(function(){sync(false)},1000)})}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);else iniciar();
   window.NUBE_DUENO={sync:sync,entrar:entrar,estado:est};
 })();

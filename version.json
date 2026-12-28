@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-27T22:45:38.000Z",
-  "notas": "Mejoras generales del sistema",
+  "v": "2026-12-28T01:46:07.000Z",
+  "notas": "📴 El programa funciona sin internet: todo se guarda en el aparato y se sube solo al volver.",
   "paginas": {
     "acceder.html": "52",
-    "admin-clientes.html": "233",
-    "admin.html": "128",
+    "admin-clientes.html": "234",
+    "admin.html": "129",
     "app.html": "56",
     "aprobar.html": "23",
     "catalogo.html": "72",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "43",
     "index.html": "65",
-    "panel.html": "103",
+    "panel.html": "104",
     "pedido.html": "39",
     "equipo.html": "24",
     "factura.html": "24",

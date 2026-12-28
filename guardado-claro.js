@@ -35,6 +35,7 @@
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function pinta(){var t=(st.textContent||"").trim(),tok=!!(window.GHPUB&&GHPUB.tok()),e,txt,ic;
     if(/Guardando|Subiendo/i.test(t)){e="saving";ic='<span class="gspin"></span>';txt=/Subiendo/i.test(t)?t:"Guardando en internet…"}
+    else if(/^📴/.test(t)){e="pend";ic="📴";txt=/guardado en este aparato/.test(t)?"Sin internet · guardado aquí, se sube solo":"Sin internet · puede seguir trabajando"}
     else if(/No se guardó|sin nombre/i.test(t)){e="bad";ic="⚠️";txt="No se pudo guardar en internet"}
     else if(!tok){e="off";ic="⚠️";txt="No se guarda en internet en este aparato"}
     else if(/Se guarda solo|sin guardar|Otro aparato/i.test(t)){e="pend";ic="●";txt=/Otro aparato/i.test(t)?"Otro aparato guardó cambios · toque Guardar":"Cambios por subir · se guardan solos"}

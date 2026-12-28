@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"233"};</script><script src="bitacora.js?v=7"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"234"};</script><script src="bitacora.js?v=7"></script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1171,13 +1171,17 @@ async function saveDraft(){let ahora="";try{ahora=JSON.stringify(DB)}catch(_){}
   try{if($("prmodal")&&!$("prmodal").hidden)prCerrar()}catch(_){}try{clReset()}catch(_){}
   try{renderList();renderEditor()}catch(_){}try{pRender();cRender();pdRender();prRender()}catch(_){}try{clRender()}catch(_){}
   toast("✋ Cambio cancelado: no se guardó")}
+let baseAct="";
+async function baseGuardar(){const a=window.__datAct||"";if(!a||!gBase)return"";if(baseAct===a)return a;
+  try{const v=await IDB.get("base-clientes");if(v&&v.act!==a)await IDB.set("base-clientes-ant",v);await IDB.set("base-clientes",{msal:MSAL,act:a,d:await aesEnc(MK,JSON.parse(gBase),true)});baseAct=a;return a}catch(_){return""}}
 async function saveDraft0(){
   try{REGISTRO.clientes(DB)}catch(_){}dirty=true;setStatus();try{pRender();cRender();pdRender();prRender()}catch(_){}
-  try{const d=await aesEnc(MK,DB,true);sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d,t:Date.now()}))||setStatus("⚠ No se pudo guardar el borrador")}catch(e){}
+  /* b = de qué versión de la tienda salió este borrador: con eso se junta lo de otros aparatos sin perder nada */
+  try{const b=await baseGuardar(),d=await aesEnc(MK,DB,true);sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d,t:Date.now(),b}))||setStatus("⚠ No se pudo guardar el borrador")}catch(e){}
   histGuardar("automática");
   programarGuardado();
 }
-function setStatus(m){const s=$("status");const nube=window.GHPUB&&GHPUB.tok();s.textContent=m||(dirty?(nube?(autoOn()?"● Se guarda solo en unos segundos…":"● Cambios sin guardar"):"✓ Guardado en este navegador"):(nube?"✓ Todo guardado":"✓ Todo al día en la tienda"));s.classList.toggle("dirty",dirty)}
+function setStatus(m){const s=$("status");const nube=window.GHPUB&&GHPUB.tok();s.textContent=m||(!navigator.onLine?(dirty?ST_OFF:"📴 Sin internet · puede seguir trabajando"):dirty?(nube?(autoOn()?"● Se guarda solo en unos segundos…":"● Cambios sin guardar"):"✓ Guardado en este navegador"):(nube?"✓ Todo guardado":"✓ Todo al día en la tienda"));s.classList.toggle("dirty",dirty)}
 
 // --- Lista
 function renderList(){
@@ -1921,17 +1925,19 @@ $("ngRes").addEventListener("change",async e=>{if(e.target.id!=="geFile")return;
   try{DB.ganExcel=await geLeer(f);await saveDraft();ngRender();toast("✓ Ganancia por mes actualizada")}catch(err){toast("No se pudo leer el Excel: "+(err.message||err))}});
 
 // --- Sin internet: se sigue trabajando aquí; al volver el internet se sube y se hace copia
+let offAviso=()=>{};
 (function(){let caido=!navigator.onLine;
   const aviso=()=>{let b=$("offBar");if(!b){b=document.createElement("div");b.id="offBar";b.className="offbar";document.body.prepend(b)}
-    b.hidden=navigator.onLine;b.innerHTML="📴 <b>Sin internet.</b> Siga trabajando: todo se guarda en este aparato y se sube solo cuando vuelva el internet."};
-  addEventListener("offline",()=>{caido=true;aviso();setStatus("📴 Sin internet · guardado en este aparato")});
+    b.hidden=navigator.onLine&&!(gRed&&dirty&&DB&&/Sin internet/.test($("status").textContent));b.innerHTML="📴 <b>Sin internet.</b> Siga trabajando: todo se guarda en este aparato y se sube solo cuando vuelva el internet."};
+  offAviso=()=>setTimeout(aviso,0);
+  addEventListener("offline",()=>{caido=true;aviso();if(DB)setStatus()});
   addEventListener("online",async()=>{aviso();if(!caido)return;caido=false;if(!DB||!MK)return;
     toast("📶 Volvió el internet. Subiendo cambios y haciendo copia…");
     try{await histGuardar("al volver el internet",true)}catch(_){}
     try{if(dirty&&window.GHPUB&&GHPUB.tok())await guardarNube(false)}catch(_){}
     try{await autoCompu()}catch(_){}
     setStatus()});
-  if(caido)setTimeout(aviso,500)})();
+  if(caido)setTimeout(()=>{aviso();if(DB)setStatus()},500)})();
 
 // --- Cuentas: cambiar de cuenta, salir y revisar las cuentas de los colaboradores
 $("ctaCambiar").onclick=()=>{if(dirty&&!confirm("Hay cambios que todavía no se han subido. Quedan guardados en este aparato. ¿Cambiar de cuenta?"))return;
@@ -3025,7 +3031,7 @@ function clSel(c){if(fxDirty&&fxCli!==c.id&&!confirm("Tienes cambios sin guardar
 
 // --- 💾 Guardar: sube clientes.js a la tienda sin copiar ni pegar, y se guarda solo después de cada cambio
 const autoOn=()=>{try{return localStorage.getItem("dalacell-autoguardar")!=="0"}catch(_){return true}}; // cada cambio aprobado con la clave se sube solo a la tienda
-let gTimer=null,gCorriendo=false,gOtraVez=false,gLastDB=null;let gBase=null; // lo último que se sabe que está guardado en la tienda (para juntar cambios de otros aparatos)
+let gRed=false/* lo pendiente falló por falta de internet: se vuelve a intentar solo */,gTimer=null,gCorriendo=false,gOtraVez=false,gLastDB=null;let gBase=null; // lo último que se sabe que está guardado en la tienda (para juntar cambios de otros aparatos)
 /* Juntar cambios: lo que otro aparato guardó en la tienda + lo de este aparato, sin perder compras, abonos ni pagos */
 function juntarDB(B,L,R){B=B||{clientes:[]};
   const kC=x=>JSON.stringify([x.f,x.d,+x.c||1,+x.p||0]),kA=x=>JSON.stringify([x.f,+x.m||0,x.d||""]);
@@ -3092,6 +3098,11 @@ window.__actAhora=async()=>{if(!DB)return"Entre con su clave primero";if(!(windo
   if(dirty){await guardarNube(true);return dirty?"No se pudo guardar. Toque 💾 Guardar":"ok"}
   await traerCambiosDeOtros();return"ok"};
 function programarGuardado(){if(!(window.GHPUB&&GHPUB.tok())||!autoOn()||!DB)return;clearTimeout(gTimer);gTimer=setTimeout(()=>guardarNube(false),4000);setStatus()}
+const ST_OFF="📴 Sin internet · guardado en este aparato, se sube solo al volver";
+/* ¿Falló por la conexión (o porque GitHub no responde) y no por la llave o la clave? */
+const sinRed=e=>!navigator.onLine||!e||(e.message!=="clave"&&e.message!=="sin-token"&&(e.st===undefined||e.st===429||e.st>=500)&&(e instanceof TypeError||e.message==="red"||e.st!==undefined||/^(Timeout|Abort|Network)/.test(e.name||"")));
+/* Lo que quedó sin subir se intenta solo cada 20 s, aunque el aparato no avise que volvió el internet y aunque se haya cerrado el programa */
+setInterval(()=>{try{if(DB&&MK&&dirty&&gRed&&!gCorriendo&&navigator.onLine&&autoOn()&&window.GHPUB&&GHPUB.tok())guardarNube(false)}catch(_){}},20000);
 async function guardarNube(manual){
   if(!(window.GHPUB&&GHPUB.tok()))return;
   /* Está haciendo un cliente nuevo y todavía no le ha puesto nombre: se espera, no se le cierra ni se le quita */
@@ -3107,9 +3118,11 @@ async function guardarNube(manual){
   try{setStatus("Guardando en la tienda · revisando cambios de otros aparatos…");await traerCambiosDeOtros();const snap2=JSON.stringify(DB);
     const r=await armarClientes(m=>setStatus("Guardando en la tienda · "+m));await GHPUB.put("clientes.js",r.text,`Guardado desde el administrador (${DB.clientes.length} cuentas, ${(DB.prest&&DB.prest.lista||[]).length} préstamos)`);
     sset(localStorage,DRAFT,JSON.stringify({msal:MSAL,d:r.maestro.d,t:Date.parse(r.act),pub:r.act,clave:stored}));
-    gLastDB=snap2;gBase=snap2;window.__datAct=r.act;dirty=JSON.stringify(DB)!==snap2;setStatus("✓ Guardado en la tienda "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"}));histGuardar("guardado",true);try{window.__subSync&&__subSync()}catch(_){}
+    gLastDB=snap2;gBase=snap2;window.__datAct=r.act;gRed=false;try{offAviso()}catch(_){}dirty=JSON.stringify(DB)!==snap2;if(dirty)await saveDraft0();setStatus("✓ Guardado en la tienda "+new Date().toLocaleTimeString("es-CR",{hour:"2-digit",minute:"2-digit"}));histGuardar("guardado",true);try{window.__subSync&&__subSync()}catch(_){}
     if(manual){toast("💾 Guardado. En 1 o 2 minutos se ve en la tienda.");autoCompu()}}
-  catch(e){dirty=true;setStatus("⚠ No se guardó · toca 💾 Guardar");toast(e.txt||"No se pudo guardar. Revisa tu internet.")}
+  catch(e){dirty=true;gRed=sinRed(e);try{offAviso()}catch(_){}
+    if(gRed){setStatus(ST_OFF);if(manual)toast("📴 No hay internet. Quedó guardado en este aparato y se sube solo cuando vuelva.")}
+    else{setStatus("⚠ No se guardó · toca 💾 Guardar");toast(e.txt||"No se pudo guardar. Revisa tu internet.")}}
   finally{gCorriendo=false;b.disabled=false;ghLbl();if(gOtraVez){gOtraVez=false;programarGuardado()}}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&dirty&&window.GHPUB&&GHPUB.tok()&&typeof guardarNube==="function")guardarNube(false)});
 
@@ -3902,9 +3915,17 @@ async function start(raw){
   else DB={sal:b64(rnd(16)),clientes:[]};
   /* Lo publicado: si DB salió de ahí mismo no se descifra dos veces (abre más rápido) */
   try{if(PUB&&PUB.maestro&&PUB.maestro.sal===MSAL)gBase=(gLastDB&&!dirty&&!pending)?gLastDB:JSON.stringify(await aesDec(MK,PUB.maestro.d))}catch(_){}
+  /* Quedó trabajo sin subir (por ejemplo, sin internet) y la tienda cambió desde entonces: se junta, no se pierde ni se pisa */
+  try{if(draft&&!draft.pub&&draft.b&&PUB&&PUB.maestro&&PUB.maestro.sal===MSAL){const L=await aesDec(MK,draft.d);
+    if(draft.b!==PUB.actualizado){let x=await IDB.get("base-clientes");if(!x||x.act!==draft.b)x=await IDB.get("base-clientes-ant");if(x&&x.act===draft.b&&x.msal===MSAL){const B=await aesDec(MK,x.d);
+      if(PUB.actualizado>draft.b){DB=juntarDB(B,L,JSON.parse(gBase||JSON.stringify(await aesDec(MK,PUB.maestro.d))));dirty=true}
+      else{DB=L;dirty=true;gBase=JSON.stringify(B);window.__datAct=draft.b}}}
+    else if(!dirty){DB=L;dirty=true}/* mismo punto de partida: vale lo de este aparato aunque su reloj esté atrasado */}}catch(_){}
+  if(dirty)gRed=true;
   setStatus();if(pending){setStatus("Falta pegar el archivo en GitHub");$("status").classList.add("dirty")}
   try{gSnap=JSON.stringify(DB)}catch(_){}try{REGISTRO.base(DB)}catch(_){}
   document.body.classList.remove("locked");renderList();renderEditor();showPend();vista();prAlertas();try{ghLbl();setStatus()}catch(_){}
+  if(dirty&&!pending)setTimeout(()=>{if(dirty)programarGuardado()},1500);/* lo que quedó sin subir la vez pasada */
   // Prepara las llaves de las cuentas en segundo plano para que 💾 Guardar sea rápido
   setTimeout(async()=>{try{const vistos=new Set();for(const c of DB.clientes){const k=norm(c.code);if(vistos.has(k))continue;vistos.add(k);await clientKey(c.code,DB.sal);await new Promise(r=>setTimeout(r,vistos.size%5===0?120:15))}}catch(_){}},6000);
 }
@@ -4795,7 +4816,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
   (function esperar(n){if(listo()){cargar();setTimeout(function(){window.__subSync()},4000);setInterval(function(){if(!document.hidden)cargar()},90000);return}if(n<120)setTimeout(function(){esperar(n+1)},500)})(0);
   addEventListener("hashchange",function(){if(location.hash==="#cobros")cargar()});
 })();</script>
-<script src="nube-dueno.js?v=8"></script><script src="actualizar-ahora.js?v=1" defer></script><script src="planilla.js?v=2" defer></script>
+<script src="nube-dueno.js?v=9"></script><script src="actualizar-ahora.js?v=1" defer></script><script src="planilla.js?v=2" defer></script>
 <script>document.write('<script src="drive-config.js?v='+Date.now()+'"><\/script>')</script><script src="drive-respaldo.js?v=8"></script>
 <!-- ✨ Mejoras de apariencia (dic 2026): estado de guardado claro, aviso cuando no se sube a internet, menú Herramientas y botones legibles. Solo cambia cómo se ve; no toca los datos. -->
 <style>
@@ -4853,7 +4874,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
 </style>
 
 
-<script>window.GUARDADO_CLARO={status:"status",row:".actrow",despues:".bar",guardar:"publish",despuesConectar:function(){try{guardarNube(true)}catch(_){}}}</script><script src="guardado-claro.js?v=1"></script>
+<script>window.GUARDADO_CLARO={status:"status",row:".actrow",despues:".bar",guardar:"publish",despuesConectar:function(){try{guardarNube(true)}catch(_){}}}</script><script src="guardado-claro.js?v=2"></script>
 <!-- ☰ Menú lateral (dic 2026): el buscador, la barra "Hoy", los botones de secciones y el estado de guardado viven en un panel que sale de la izquierda
      al tocar "☰ Menú" (se cierra tocando afuera, con ✕, deslizando a la izquierda o con Esc). El cuadro "Préstamos hoy" sigue a la vista en Préstamos
      y el aviso rojo de error de guardado siempre se ve. Solo cambia cómo se ve; no toca los datos. -->
