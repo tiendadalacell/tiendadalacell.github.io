@@ -3,6 +3,7 @@
 // Se carga justo después de clientes.js. "k1.…" = comprobación nueva; 64 letras/números = la vieja (se cambia sola al guardar).
 window.CLV=(function(){
   var E=new TextEncoder(),FL="dalacell-clave-corta";
+  try{localStorage.removeItem("dalacell-dueno-hasta")}catch(_){}/* antes la clave quedaba 30 días en el aparato; ahora se pide en cada cambio */
   function get(s,k){try{return s.getItem(k)}catch(_){return null}}
   function set(s,k,v){try{s.setItem(k,v)}catch(_){}}
   function rot(x,n){return x>>>n|x<<32-n}

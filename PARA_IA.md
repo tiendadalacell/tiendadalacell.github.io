@@ -290,3 +290,7 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - `juntarDB` → `lista`: el mismo abono, compra o pago de préstamo editado en dos aparatos se junta campo por campo. `_i` = marca de cada anotación nueva (`sellarNuevos`, en `saveDraft` y `saveDraft0`); lo viejo no la lleva y no se publica al cliente.
 - Dos anotaciones iguales con `_i` distinto: queda una y la otra va a `DB.dudas` (`{id,t:"a"|"c"|"p",k,x}`). `duAviso`/`duAbrir` le preguntan al dueño. Nunca sumar ni borrar sin preguntar.
 - Respaldo: `bkMas` toma los archivos de `BASE` en `sw.js` más `BK_MAS`. Un archivo que no esté en `sw.js` se anota en `BK_MAS`.
+
+## Clave en cada cambio (28 dic 2026)
+- El dueño pidió que la clave se pida en cada cambio (antes quedaba 30 días en `dalacell-dueno-hasta`, que ya no se usa). `claveT`/`claveYa`: vale solo para lo que se acaba de autorizar, hasta el próximo toque. Casilla de 10 minutos: `dalacell-clave-ok-hasta` (sessionStorage).
+- Factura nueva: una sola clave mientras se llena (`nuevoOk`, 15 min). Nombre, teléfono y nota se guardan al salir de la casilla (`txGuardar`), no en cada letra.
