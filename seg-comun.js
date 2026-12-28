@@ -26,24 +26,16 @@
       out.push(fetch(u,{mode:"no-cors"}).catch(function(){r.wa={ok:false,url:u,msg:"El WhatsApp no salió: no hay internet."}}))}}catch(_){}
     return Promise.all(out).then(function(){return r})}
   function waLink(tel,texto){tel=String(tel||"").replace(/\D/g,"");if(tel.length===8)tel="506"+tel;return"https://wa.me/"+tel+"?text="+encodeURIComponent(texto)}
-  // ---- autorizaciones (llave ECDH de un solo uso)
-  async function nuevaSolicitud(datos){var kp=await crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},true,["deriveKey"]);
-    var pub=await crypto.subtle.exportKey("jwk",kp.publicKey),priv=await crypto.subtle.exportKey("jwk",kp.privateKey);
-    var id=hex(crypto.getRandomValues(new Uint8Array(6)));var req=Object.assign({id:id,t:Date.now(),k:{x:pub.x,y:pub.y}},datos);
-    try{localStorage.setItem("dalacell-solicitud",JSON.stringify({id:id,acc:datos.acc,priv:priv,t:req.t}))}catch(_){}
-    return{req:req,link:location.origin+"/aprobar.html#r="+jEnc(req)}}
-  async function llave(privJwk,pubXY,uso){var priv=await crypto.subtle.importKey("jwk",privJwk,{name:"ECDH",namedCurve:"P-256"},false,["deriveKey"]);
-    var pub=await crypto.subtle.importKey("jwk",{kty:"EC",crv:"P-256",x:pubXY.x,y:pubXY.y,ext:true},{name:"ECDH",namedCurve:"P-256"},false,[]);
-    return crypto.subtle.deriveKey({name:"ECDH",public:pub},priv,{name:"AES-GCM",length:256},false,[uso])}
-  async function aprobar(req,tok){var kp=await crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},true,["deriveKey"]);var pub=await crypto.subtle.exportKey("jwk",kp.publicKey),priv=await crypto.subtle.exportKey("jwk",kp.privateKey);
-    var key=await llave(priv,req.k,"encrypt"),iv=crypto.getRandomValues(new Uint8Array(12));
-    var ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,ENC.encode(JSON.stringify({tok:tok,id:req.id,acc:req.acc,exp:Date.now()+30*60000}))));
-    return jEnc({id:req.id,k:{x:pub.x,y:pub.y},iv:b64u(iv),ct:b64u(ct)})}
-  async function abrirAprobacion(code){var o=jDec(code),s=JSON.parse(localStorage.getItem("dalacell-solicitud")||"null");
-    if(!s||s.id!==o.id)throw new Error("Esta autorización no es para este aparato o ya se usó.");
-    var key=await llave(s.priv,o.k,"decrypt");var r=JSON.parse(DEC.decode(new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64u(o.iv)},key,unb64u(o.ct)))));
-    if(r.exp<Date.now())throw new Error("La autorización venció (dura 30 minutos). Pídala otra vez.");return r}
-  window.SEGU={subHash:subHash,subDe:subDe,subSesion:subSesion,avisar:avisar,waLink:waLink,nuevaSolicitud:nuevaSolicitud,aprobar:aprobar,abrirAprobacion:abrirAprobacion,jEnc:jEnc,jDec:jDec,
+  // ---- autorizaciones: el subadministrador manda SUS CAMBIOS y el dueño los guarda desde su propio aparato.
+  // El permiso de GitHub nunca sale del aparato del dueño.
+  function nuevaSolicitud(datos){var id=hex(crypto.getRandomValues(new Uint8Array(6))),req=Object.assign({v:2,id:id,t:Date.now()},datos),e=jEnc(req);
+    return{req:req,texto:e,link:e.length<6000?location.origin+"/aprobar.html#r="+e:""}}
+  // Lo que llega de afuera se limpia: solo los datos de un producto, sin nada que se pueda ejecutar
+  function limpiarCambios(c){var T=function(x,n){return String(x==null?"":x).replace(/[<>"`]/g,"").slice(0,n)},N=function(x){x=+x;return isFinite(x)&&x>=0&&x<1e9?x:0},ID=/^[\w-]{1,40}$/,o={put:[],del:[]};c=c||{};
+    (Array.isArray(c.put)?c.put:[]).slice(0,500).forEach(function(i){if(!i||!ID.test(i.id))return;var r={id:i.id,n:T(i.n,120),d:T(i.d,600),p:N(i.p),t:(Array.isArray(i.t)?i.t:[]).slice(0,60).map(function(t){return T(t,30)}),ic:/^\w{1,20}$/.test(i.ic)?i.ic:"chip",cat:T(i.cat,60)||"Otros"};
+      if(+i.a>0)r.a=N(i.a);if(/^(fotos\/[\w.-]{1,80}|data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+)$/.test(i.img||""))r.img=i.img;if(Array.isArray(i.f))r.f=i.f.filter(function(x){return/^(fotos\/[\w.-]{1,80}|data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+)$/.test(x)}).slice(0,12);if(/^videos\/[\w.-]{1,80}$/.test(i.vid||""))r.vid=i.vid;o.put.push(r)});
+    (Array.isArray(c.del)?c.del:[]).slice(0,500).forEach(function(x){if(x&&ID.test(x.id))o.del.push({id:x.id,n:T(x.n,120)})});return o}
+  window.SEGU={subHash:subHash,subDe:subDe,subSesion:subSesion,avisar:avisar,waLink:waLink,nuevaSolicitud:nuevaSolicitud,limpiarCambios:limpiarCambios,jEnc:jEnc,jDec:jDec,
     PERM:{prod:"🛍️ Productos, fotos, inventario y tienda",ventas:"📋 Ventas y proveedores",gastos:"💸 Gastos y tarjetas",pedidos:"🛒 Pedidos y abonos (colaboradores)",ver:"👥 Ver clientes y saldos",cobros:"💵 Anotar cobros y abonos",chat:"💬 Contestar chat de clientes"},
     NUBE:["ver","cobros","chat"]};
 })();

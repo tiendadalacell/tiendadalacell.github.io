@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"129"};</script><script src="bitacora.js?v=7"></script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"130"};</script><script src="bitacora.js?v=7"></script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -713,7 +713,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
 
 <script src="iconos.js"></script>
 <!-- productos.js siempre se carga nuevo (sin copia vieja) -->
-<script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script><script src="tienda-borrador.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script><script src="seguridad.js?v='+Date.now()+'"><\/script><script src="seg-comun.js?v='+Date.now()+'"><\/script><script src="supabase-config.js?v='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="tienda-productos.js?v='+Date.now()+'"><\/script><script src="tienda-borrador.js?v='+Date.now()+'"><\/script><script src="clientes.js?v='+Date.now()+'"><\/script><script src="clave-segura.js"><\/script><script src="seguridad.js?v='+Date.now()+'"><\/script><script src="seg-comun.js?v='+Date.now()+'"><\/script><script src="supabase-config.js?v='+Date.now()+'"><\/script>')</script>
 <script>// Lo guardado sin publicar (borrador) manda en el administrador; la tienda solo ve lo publicado
 window.PUB_ACT=window.PRODUCTOS_ACT||"";if(window.BORRADOR&&Date.parse(BORRADOR.act)>Date.parse(window.PRODUCTOS_ACT||0)){window.TIENDA=BORRADOR.T;window.CATALOGO_TODO=BORRADOR.C;window.CATALOGO=BORRADOR.C;window.PRODUCTOS_ACT=BORRADOR.act}</script>
 <script>
@@ -1680,22 +1680,25 @@ function diffResumen(){const A=new Map(),N=new Map();baseCat().forEach(c=>(c.ite
   A.forEach((a,id)=>{if(!N.has(id))bo.push(a.n||"(sin nombre)")});
   const l=(t,x)=>x.length?`${t} (${x.length}): ${x.slice(0,8).join(", ")}${x.length>8?"…":""}\n`:"";
   return(l("➕ Nuevos",nu)+l("✏️ Modificados",mo)+l("🗑 Borrados",bo)).trim()||"Sin cambios en productos"}
-async function solicitar(acc){if(!window.SEGU)return toast("Falta seg-comun.js");const res=diffResumen();
-  const {link}=await SEGU.nuevaSolicitud({u:SUB.u,n:SUB.n,acc,res});
-  const msg=`🔐 DALACELL STORE: ${SUB.n} pide autorización para: ${acc}\n${res}\n\nAprobar o rechazar: ${link}`;
-  SEGU.avisar(msg,"🔐 DALACELL STORE: piden autorización");
+function cambiosSub(){const A=new Map(),N=new Map(),put=[],del=[];baseCat().forEach(c=>(c.items||[]).forEach(i=>A.set(i.id,JSON.stringify({...i,cat:c.cat}))));C.forEach(c=>c.items.forEach(i=>N.set(i.id,{...i,cat:c.cat})));
+  N.forEach((i,id)=>{if(A.get(id)!==JSON.stringify(i))put.push(i)});A.forEach((x,id)=>{if(!N.has(id))del.push({id,n:JSON.parse(x).n})});return{put,del}}
+/* El subadministrador manda sus cambios; el dueño los guarda desde su aparato. El permiso de GitHub no se comparte. */
+function solicitar(acc){if(!window.SEGU)return toast("Falta seg-comun.js");const cam=cambiosSub(),res=diffResumen();if(!cam.put.length&&!cam.del.length)return toast("No hay cambios para mandar");
+  const q=SEGU.nuevaSolicitud({u:SUB.u,n:SUB.n,acc,cam}),msg=`🔐 DALACELL STORE: ${SUB.n} pide autorización para: ${acc}\n${res}\n\n`+(q.link?"Revisar y aprobar: "+q.link:"Le mando también el archivo con los cambios. Ábralo en "+location.origin+"/aprobar.html");
+  SEGU.avisar(`🔐 ${SUB.n} pide autorización para: ${acc}\n${res}`,"🔐 DALACELL STORE: piden autorización");
   $("soB").innerHTML=`<p><b>${esc(acc)}</b></p><p style="white-space:pre-wrap;background:#F3F5F8;border-radius:12px;padding:10px">${esc(res)}</p>
-    <p>1️⃣ Mande la solicitud al dueño:</p><a class="gb ok" style="display:block;text-align:center" href="${SEGU.waLink((window.SEG||{}).wa,msg)}" target="_blank" rel="noopener">📲 Pedir autorización por WhatsApp</a>
-    <p>2️⃣ Cuando el dueño autorice, le llega un enlace: <b>ábralo en este mismo aparato</b> o péguelo aquí:</p><input id="soC" placeholder="Pegue el enlace de autorización" style="width:100%;padding:11px;border:1px solid #DDE3EA;border-radius:12px;box-sizing:border-box">
-    <p class="msg err" id="soE" hidden></p><div class="row" style="margin-top:10px"><button class="gb" id="soX" type="button">Cerrar</button><button class="gb main" id="soOk" type="button">Usar autorización</button></div>`;
+    ${q.link?"":'<p>1️⃣ Baje el archivo con sus cambios (llevan fotos):</p><button class="gb" id="soF" type="button" style="width:100%">⬇️ Bajar archivo de cambios</button>'}
+    <p>${q.link?"Mande":"2️⃣ Mande"} la solicitud al dueño${q.link?"":" y adjunte ese archivo"}:</p><a class="gb ok" style="display:block;text-align:center" href="${SEGU.waLink((window.SEG||{}).wa,msg)}" target="_blank" rel="noopener">📲 Pedir autorización por WhatsApp</a>
+    <p style="color:#4B5563">El dueño los revisa y los guarda desde su aparato. Usted no tiene que hacer nada más.</p><div class="row" style="margin-top:10px"><button class="gb main" id="soX" type="button">Listo</button></div>`;
   $("soM").hidden=$("ckBg").hidden=false;$("soX").onclick=()=>{$("soM").hidden=$("ckBg").hidden=true};
-  $("soOk").onclick=()=>{const v=$("soC").value.trim(),m=/ok=([\w-]+)/.exec(v);usarAutorizacion(m?m[1]:v)}}
-async function usarAutorizacion(code){try{const r=await SEGU.abrirAprobacion(code);$("soM").hidden=$("ckBg").hidden=true;
-    const K="dalacell-gh-token",prev=localStorage.getItem(K);localStorage.setItem(K,r.tok);
-    try{if(/Publicar/.test(r.acc))await publicar(true);else await guardarTienda(true,false,true)}finally{if(prev)localStorage.setItem(K,prev);else localStorage.removeItem(K)}
-    localStorage.removeItem("dalacell-solicitud");toast("✅ Autorizado y guardado");}
-  catch(e){if($("soE")){$("soE").textContent=e.message||"No sirvió la autorización.";$("soE").hidden=false}else toast(e.message||"No sirvió la autorización.")}}
-window.addEventListener("hashchange",()=>{if(/#ok=/.test(location.hash))okDesdeHash()});
+  if($("soF"))$("soF").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([q.texto],{type:"text/plain"}));a.download="cambios-dalacell-"+q.req.id+".txt";document.body.appendChild(a);a.click();a.remove()}}
+/* Cambios que el dueño aprobó en aprobar.html: se ponen en la lista y se guardan con el permiso de este aparato */
+async function aplicarAprobado(){if(window.SUB)return;let x=null;try{x=JSON.parse(sessionStorage.getItem("dalacell-aprobado")||"null");sessionStorage.removeItem("dalacell-aprobado")}catch(_){}if(!x||Date.now()-x.t>15*60000)return;
+  const c=SEGU.limpiarCambios(x.cam),fuera=new Set(c.del.map(d=>d.id));C.forEach(k=>{k.items=k.items.filter(i=>!fuera.has(i.id))});
+  c.put.forEach(({cat,...i})=>{let v=null;C.forEach(k=>{const n=k.items.findIndex(y=>y.id===i.id);if(n>=0){v=k.items[n];if(k.cat===cat)k.items[n]=Object.assign({},v,i);else k.items.splice(n,1)}});
+    let k=C.find(y=>y.cat===cat);if(!k){k={cat,items:[]};C.push(k)}if(!k.items.some(y=>y.id===i.id))k.items.push(Object.assign({},v||{},i))});
+  cur=null;save();renderList();renderEditor();location.hash="#productos";if(await guardarTienda(true,false,true))toast(/Publicar/.test(x.acc)?"✅ Cambios guardados. Toque 🚀 Publicar para que se vean.":"✅ Cambios de "+x.n+" guardados")}
+setTimeout(()=>{if(!document.body.classList.contains("locked"))aplicarAprobado()},1500);
 // ---- 🔑 Ventas, gastos y proveedores: cualquier cambio pide la clave del dueño ----
 (function(){const K=new Set([AK,GK,PK2,"dalacell-revendedores"]),orig=Storage.prototype.setItem;window.__lsOrig=orig;const _x=0,pend=new Map();let ult=0,abierto=false;
   ["pointerdown","keydown"].forEach(t=>addEventListener(t,e=>{if(e.isTrusted)ult=Date.now()},true));
@@ -1706,9 +1709,6 @@ window.addEventListener("hashchange",()=>{if(/#ok=/.test(location.hash))okDesdeH
       if(ok){P.forEach(([kk,vv])=>{if(kk===AK&&AV){aJuntar();vv=JSON.stringify(AV)}orig.call(localStorage,kk,vv);if(kk===AK)aBase=vv});setTimeout(xIr,60);return}xVa=null;
       try{aBase=localStorage.getItem(AK);AV=JSON.parse(aBase||"null")}catch(_){}try{const g=JSON.parse(localStorage.getItem(GK)||"null");if(g)GS=g;else{GS.G=[];GS.P=[]}}catch(_){}try{PV=JSON.parse(localStorage.getItem(PK2)||"[]")||[]}catch(_){}try{rvLoad()}catch(_){}
       try{if(!$("art").hidden&&AV)aRender()}catch(_){}try{if(!$("gas").hidden)gRender()}catch(_){}toast("✋ Cambio cancelado: no se guardó")})}})();
-window.addEventListener("storage",e=>{if(e.key==="dalacell-autorizado"&&e.newValue){usarAutorizacion(e.newValue);localStorage.removeItem("dalacell-autorizado")}});
-function okDesdeHash(){const m=/#ok=([\w-]+)/.exec(location.hash);if(!m)return;history.replaceState(null,"",location.pathname+"#productos");
-  setTimeout(()=>usarAutorizacion(m[1]),1200)}
 // --- botones Guardar / Publicar
 window.__pgr={C:()=>C,esc,toast,clave:pedirClave,listo:()=>{save();renderList();renderEditor()}};
 $("ghPub").onclick=async()=>{if(window.SUB)return solicitar("Guardar cambios de productos");if(await pedirClave("Para guardar los cambios escriba su clave de dueño."))guardarTienda(true,false,true)};
@@ -1751,17 +1751,14 @@ renderStore();renderList();renderEditor();
 
 // --- Contraseña del administrador (se guarda cifrada solo en este navegador)
 (function(){
-  const PK="dalacell-admin-clave", SK="dalacell-admin-abierto", SAL="dalacell·2026·";
+  const PK="dalacell-admin-clave", SK="dalacell-admin-abierto";
   const get=(st,k)=>{try{return st.getItem(k)}catch(e){return null}};
   const set=(st,k,v)=>{try{st.setItem(k,v);return true}catch(e){return false}};
-  async function hash(t){
-    if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(SAL+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-    let h=5381;for(const ch of SAL+t)h=((h<<5)+h+ch.codePointAt(0))|0;return "s"+(h>>>0).toString(16);
-  }
-  // La contraseña publicada (en productos.js) manda; si aún no hay, se usa la de este navegador
-  const CLAVE_FIJA="5fb146a27e808f6fdc6c6d9d5cf36af381782740508dfef603bfc910565cc527"; // contraseña del dueño, cifrada
-  const stored=(window.CLIENTES&&window.CLIENTES.clave)||(window.TIENDA&&window.TIENDA.claveAdmin)||CLAVE_FIJA||(T&&T.claveAdmin)||get(localStorage,PK); // la misma contraseña de Clientes (si la cambió allá, sirve aquí)
-  const creating=!stored;
+  const hash=t=>CLV.hash(t,stored);
+  // La misma contraseña de Clientes. Lo público solo trae una comprobación lenta (clave-segura.js)
+
+  const stored=CLV.guardada();
+  const creating=false;
   const open=()=>{document.body.classList.remove("locked")};
   window.__claveOk=async p=>(await hash(p))===stored;
   const err=m=>{$("gErr").textContent=m;$("gErr").hidden=false};
@@ -1772,7 +1769,6 @@ renderStore();renderList();renderEditor();
     $("gForm").querySelector(".gforgot").hidden=true;
   }else if(get(sessionStorage,SK)===stored){open()}
   else{try{const rr=JSON.parse(localStorage.getItem("dalacell-recordar")||"null");if(rr&&rr.h===stored){set(sessionStorage,SK,rr.h);set(sessionStorage,"dalacell-clientes-llave",JSON.stringify({s:rr.s,k:rr.k}));open()}else{const sb=window.SEGU&&SEGU.subSesion();if(sb){open();modoSub(sb)}else location.replace("entrar.html?ir="+encodeURIComponent("admin.html"+location.hash))}}catch(_){}}
-  if(/#ok=/.test(location.hash))okDesdeHash();
   $("gShow").onchange=e=>{$("gPass").type=$("gPass2").type=e.target.checked?"text":"password"};
   $("gForm").onsubmit=async e=>{
     e.preventDefault();$("gErr").hidden=true;

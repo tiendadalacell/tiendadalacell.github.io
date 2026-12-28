@@ -273,3 +273,9 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - **sw.js**: todo archivo nuevo que use una página se agrega a `BASE`, o esa página falla sin internet.
 
 - **Consultar precio con confirmación** (27/12/2026, `mascota.js` → `confirmarConsulta`): el botón no manda nada hasta que el cliente toca "✅ Sí, enviar consulta". `DLX_CHAT.preguntar(txt, true)` manda directo (lo que el cliente escribió él mismo).
+
+## Clave del dueño, autorizaciones y equipo (27 dic 2026)
+- `clave-segura.js` (`window.CLV`) va justo después de `clientes.js`. `CLIENTES.clave` = `k1.` + sha256 de la llave PBKDF2 (200 000 vueltas). **Nunca** vuelva a publicar un sha256 directo de la clave ni ponga una clave de fábrica. La huella vieja (64 hex) se cambia sola en el primer guardado desde Clientes.
+- Clave nueva: `CLV.mala()` (mínimo 12). Comparar siempre con `CLV.hash(...)===CLV.guardada()`.
+- Subadministradores: mandan sus cambios (`SEGU.nuevaSolicitud`, enlace o archivo) y el dueño los guarda en su aparato (`aprobar.html` → `aplicarAprobado()` en `admin.html`). El token de GitHub **no se comparte**. Todo lo que llega pasa por `SEGU.limpiarCambios`.
+- `colab/equipo.json` es público y va **sin nombres**. Se entra solo con la clave (`abrirCual`). Los nombres para los chats van cifrados en el dato `clis.eq` de cada persona.

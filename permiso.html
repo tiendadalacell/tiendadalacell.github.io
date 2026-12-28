@@ -138,13 +138,13 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   <button type="button" class="q" id="quitar" hidden>🔒 Quitar el permiso</button>
   <p class="pie">© 2026 Bryan Hernández Chaves · DALACELL STORE · <a href="aviso-legal.html">Aviso legal</a> · <a href="index.html">Tienda</a></p>
 </div>
-<script>document.write('<script src="clientes.js?v='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="clientes.js?v='+Date.now()+'"><\/script><script src="clave-segura.js"><\/script>')</script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)},K="dalacell-copia-ok";
-  var CLAVE_FIJA="5fb146a27e808f6fdc6c6d9d5cf36af381782740508dfef603bfc910565cc527";
-  var stored=(window.CLIENTES&&window.CLIENTES.clave)||CLAVE_FIJA;
-  async function hash(t){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dalacell·2026·"+t));return[].map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0")}).join("")}
+
+  var stored=CLV.guardada();
+  var hash=function(t){return CLV.hash(t,stored)};
   function leer(){try{return JSON.parse(localStorage.getItem(K)||"null")}catch(_){return null}}
   function pinta(){var p=leer(),v=p&&(p.hasta===0||p.hasta>Date.now());$("quitar").hidden=!v;
     $("est").innerHTML=v?'<p class="ok">✅ Este aparato tiene permiso '+(p.hasta===0?"siempre":"hasta el "+new Date(p.hasta).toLocaleString("es-CR"))+'.</p>':'<p>🔒 Ahora este aparato <b>no</b> puede copiar ni compartir.</p>'}

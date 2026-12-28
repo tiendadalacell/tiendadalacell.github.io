@@ -2,7 +2,7 @@
 <!-- © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados. Prohibida su copia, reproducción, distribución o modificación sin autorización escrita del titular. -->
 
 <html lang="es"><head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"colaborador.html",V:"48"};</script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"colaborador.html",V:"49"};</script><script src="actualizar.js" defer></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Colaboradores · DALACELL STORE</title><meta name="theme-color" content="#7C3AED">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
@@ -192,7 +192,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElementById("dlxSplash");if(n)n.remove()}})})()</script>
 <div class="gate" id="gate"><form class="card" id="gF" autocomplete="off">
   <h1>Equipo DALACELL STORE</h1><p class="muted" style="margin:0">Colaboradores y mensajeros</p>
-  <div><label for="gN">Su nombre</label><select id="gN"><option value="">Cargando…</option></select></div>
+  <div id="gNb" hidden><label for="gN">¿Quién es usted?</label><select id="gN"></select></div>
   <div><label for="gP">Su clave</label><input id="gP" type="password" required></div>
   <label style="display:flex;gap:8px;align-items:center;text-transform:none;font-weight:500;letter-spacing:0"><input type="checkbox" id="gR" style="width:auto"> Recordarme en este teléfono</label>
   <p class="err" id="gE" hidden></p><button class="btn main full" id="gB">Entrar</button>
@@ -202,7 +202,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   <a href="admin-clientes.html" class="muted" style="text-align:center;font-size:.9rem">🔒 Soy la administradora</a>
 </form>
 <form class="card" id="rF" hidden autocomplete="off">
-  <h1>📝 Inscribirme</h1><p class="muted" style="margin:0">Haga su cuenta. DALACELL STORE la revisa y, cuando la acepte, ya puede entrar con su nombre y su clave.</p>
+  <h1>📝 Inscribirme</h1><p class="muted" style="margin:0">Haga su cuenta. DALACELL STORE la revisa y, cuando la acepte, ya puede entrar con su clave.</p>
   <div><label for="rN">Su nombre</label><input id="rN" required maxlength="40" placeholder="Ej. ROSI"></div>
   <div><label for="rT">Su teléfono (WhatsApp)</label><input id="rT" required inputmode="tel" placeholder="8888 8888"></div>
   <div><label for="rP">Invente una clave</label><input id="rP" type="password" required minlength="8" placeholder="Mínimo 8 letras o números"></div>
@@ -315,9 +315,11 @@ window.COLAB=(()=>{
   // Abre la entrada de un colaborador con su clave (sirve para las dos formas)
   async function abrir(c,pass){const pk=await passKey(pass,c.sal);if(c.w)return dec(pk,c.w);
     const{p}=await dec(pk,c.ep);const priv=await crypto.subtle.importKey("pkcs8",unb64(p),EC,false,["deriveKey"]);return dec(await compartida(priv,c.apub),c.w2)}
+  /* La lista pública no trae nombres: se busca de quién es la clave */
+  const abrirCual=async(l,pass)=>(await Promise.all(l.map(c=>abrir(c,pass).then(s=>s&&{c,s},()=>null)))).filter(Boolean);
   const b64u=s=>b64(ENC.encode(s)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
   const unb64u=s=>{s=String(s).replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return DEC.decode(unb64(s))};
-  return{GH,b64,unb64,rnd,imp,enc,dec,passKey,info,leer,escribir,cargar,cambiar,subirFoto,verFoto,achicar,equipoPublico,nid,solicitud,envolverSol,abrir,b64u,unb64u};
+  return{GH,b64,unb64,rnd,imp,enc,dec,passKey,info,leer,escribir,cargar,cambiar,subirFoto,verFoto,achicar,equipoPublico,nid,solicitud,envolverSol,abrir,abrirCual,b64u,unb64u};
 })();
 
 </script>
@@ -386,7 +388,7 @@ $("rV").onclick=()=>verR("gF");$("rFin").onclick=()=>{verR("gF");location.hash="
 $("rF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("rE").textContent=m;$("rE").hidden=!m};er("");
   const n=$("rN").value.trim().toUpperCase(),tel=$("rT").value.trim(),p=$("rP").value;
   if(n.length<2)return er("Escriba su nombre.");if(tel.replace(/\D/g,"").length<8)return er("Escriba su teléfono de 8 números.");if(p.length<8)return er("La clave debe tener mínimo 8 letras o números.");if(p!==$("rP2").value)return er("Las dos claves no son iguales.");
-  try{const eq=await C.equipoPublico();if((eq.l||[]).some(x=>x.n.toUpperCase()===n))return er("Ya hay un colaborador con ese nombre. Use otro (por ejemplo con su apellido).")}catch(_){}
+
   $("rB").disabled=true;$("rB").textContent="Creando…";
   try{const sol=await C.solicitud(n,tel,p);const link=location.origin+location.pathname.replace(/colaborador\.html$/,"")+"admin-clientes.html#solicitud="+C.b64u(JSON.stringify(sol));
     const txt=`Hola DALACELL STORE, soy ${n} (${tel}). Quiero ser colaborador.\nPara aceptarme abra este enlace:\n${link}`;
@@ -400,19 +402,17 @@ $("rF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("rE").textContent=m
   try{const s=JSON.parse(sget(SK)||"null");if(s&&s.k&&s.t){await entrar(s);return}}catch(_){}
   try{const m=sessionStorage.getItem("dalacell-colab-msg");if(m){sessionStorage.removeItem("dalacell-colab-msg");$("gE").textContent=m;$("gE").hidden=false}}catch(_){}
   const eq=await C.equipoPublico();const l=eq.l||[];
-  const pintarNombres=()=>{const sel=$("gN").value;$("gN").innerHTML=l.length?'<option value="">Elija su nombre</option>'+l.map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join(""):'<option value="">Todavía no hay colaboradores</option>';if(sel&&l.some(c=>c.id===sel))$("gN").value=sel};pintarNombres();
-  // La lista de nombres se actualiza sola cada minuto (si alguien se agrega o se quita)
-  setInterval(async()=>{if($("gate").hidden||document.hidden||document.activeElement===$("gN"))return;try{const n=(await C.equipoPublico()).l||[];if(!n.length||JSON.stringify(n.map(x=>[x.id,x.n]))===JSON.stringify(l.map(x=>[x.id,x.n])))return;l.length=0;l.push(...n);pintarNombres()}catch(_){}},60000);if(!l.length){$("gE").textContent="La administradora debe agregarlo primero en Pedidos → ⚙️ Colaboradores.";$("gE").hidden=false}
-  try{const pend=JSON.parse(localStorage.getItem("dalacell-colab-solicitud")||"null");if(pend){const c=l.find(x=>x.n.toUpperCase()===String(pend.n).toUpperCase());
-    if(c){$("gN").value=c.id;localStorage.removeItem("dalacell-colab-solicitud");$("gE").hidden=true}else{$("gE").textContent="Su solicitud ("+pend.n+") todavía no ha sido aceptada.";$("gE").hidden=false}}}catch(_){}
+  // La lista se actualiza sola cada minuto (si alguien se agrega o se quita)
+  const nadie=()=>{$("gE").textContent="La administradora debe agregarlo primero en Pedidos → ⚙️ Colaboradores.";$("gE").hidden=false};
+  setInterval(async()=>{if($("gate").hidden||document.hidden)return;try{const n=(await C.equipoPublico()).l||[];if(n.length){l.length=0;l.push(...n)}}catch(_){}},60000);if(!l.length)nadie();
+  try{const pend=JSON.parse(localStorage.getItem("dalacell-colab-solicitud")||"null");if(pend&&l.length&&$("gE").hidden){$("gE").textContent="Ya mandó su solicitud ("+pend.n+"). Cuando DALACELL STORE la acepte, entre con su clave.";$("gE").hidden=false}}catch(_){}
   if(location.hash==="#registro")$("gReg").click();
   $("gF").onsubmit=async e=>{e.preventDefault();const er=m=>{$("gE").textContent=m;$("gE").hidden=!m};er("");
-    const c=l.find(x=>x.id===$("gN").value);if(!c)return er("Elija su nombre.");
     $("gB").disabled=true;$("gB").textContent="Entrando…";
-    let s=null;try{s=await C.abrir(c,$("gP").value)}catch(_){}
+    let s=null,c=null;try{const v=await C.abrirCual(l,$("gP").value);let x=v[0];if(v.length>1){x=v.find(o=>o.c.id===$("gN").value);if(!x){$("gN").innerHTML='<option value="">Elija su nombre</option>'+v.map(o=>`<option value="${esc(o.c.id)}">${esc(o.s.n)}</option>`).join("");$("gNb").hidden=false;$("gB").disabled=false;$("gB").textContent="Entrar";return er("Escoja su nombre y toque Entrar.")}}if(x){s=x.s;c=x.c}}catch(_){}
     try{if(!s){er("Clave incorrecta. Revise mayúsculas y minúsculas, o toque 🔑 ¿Olvidó su clave?");return}
       if(!s.t){er("Su clave está bien, pero a su acceso le falta la llave de la tienda. Pídale a DALACELL STORE que le cambie la clave otra vez (Accesos → 🔑 Cambiar clave).");return}
-      s.u=c.u||0;const j=JSON.stringify(s);try{sessionStorage.setItem(SK,j);if($("gR").checked)localStorage.setItem(SK,j)}catch(_){}$("gP").value="";await entrar(s)}
+      s.u=c.u||0;try{localStorage.removeItem("dalacell-colab-solicitud")}catch(_){}const j=JSON.stringify(s);try{sessionStorage.setItem(SK,j);if($("gR").checked)localStorage.setItem(SK,j)}catch(_){}$("gP").value="";await entrar(s)}
     catch(err){er("No se pudo entrar: "+((err&&err.txt)||"revise el internet e intente otra vez."))}finally{$("gB").disabled=false;$("gB").textContent="Entrar"}};
 })();
 $("salir").onclick=()=>{if(cola.length&&!confirm("Tiene cosas sin enviar guardadas en este teléfono. Si sale, se envían cuando vuelva a entrar aquí. ¿Salir?"))return;try{sessionStorage.removeItem(SK);localStorage.removeItem(SK)}catch(_){}location.href=/DalacellEquipo/.test(navigator.userAgent)?"equipo.html":"admin-clientes.html"};
@@ -547,7 +547,7 @@ const cvData=new Map();let cvAbierto=null,eqN=new Map();
 const cvVisto=id=>{try{return localStorage.getItem("dalacell-colab-chv-"+id)||""}catch(_){return""}};
 const cvList=()=>items.filter(it=>it.tipo==="chatk");
 const cvNL=id=>((cvData.get(id)||{}).msgs||[]).filter(m=>m.de!==S.id&&m.f>cvVisto(id)).length;
-async function cvCargar(){if(!S)return;if(!eqN.size){try{(await C.equipoPublico()).l.forEach(x=>eqN.set(x.id,x.n))}catch(_){}}
+async function cvCargar(){if(!S)return;((items.find(it=>it.tipo==="clis")||{}).eq||[]).forEach(x=>eqN.set(x[0],x[1]));
   for(const it of cvList()){try{const d=await C.cargar("chat-"+it.conv,await C.imp(C.unb64(it.k)),S.t);cvData.set(it.conv,{n:d.n||it.n,m:d.m||[],msgs:d.msgs||[]})}catch(_){}}
   const nl=cvList().reduce((a,it)=>a+cvNL(it.conv),0);$("bdC").textContent=nl;$("bdC").hidden=!nl;
   if(!$("chats").hidden&&!($("cvBox").contains(document.activeElement)&&document.activeElement.tagName==="INPUT"))pintarCv();return nl}
