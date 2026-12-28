@@ -28531,6 +28531,18 @@ window.CATALOGO = [
   "cat": "Hogar",
   "items": [
    {
+    "id": "pjl749ac2115eb10",
+    "n": "Lámpara ventilador de techo estilo tejido",
+    "d": "2 en 1: ilumina y ventila. Incluye control remoto con velocidad, luz y temporizador. Alcance de 8 a 10 metros.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/49ac2115eb10b6ab.jpg",
+    "f": "2026-12-28"
+   },
+   {
     "id": "pdr61a2a0831d1eb4c28d",
     "n": "Lonchera eléctrica negra 1.5 litros 12 V y 110 V",
     "d": "Calienta la comida en el carro (12 V) o en la casa (110 V). 40 W. Colores: naranja, azul, rosado, rojo, verde y gris.",
@@ -32426,6 +32438,18 @@ window.CATALOGO = [
  {
   "cat": "Muebles",
   "items": [
+   {
+    "id": "pjl7da2b7cb8fbe5",
+    "n": "Perchero doble con ruedas, repisas y zapatera",
+    "d": "Acero reforzado con pintura anticorrosiva. 160 cm de alto, 110 cm de ancho y 55 cm de fondo. Soporta hasta 88 kg. Ruedas con freno y ganchos a los lados.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/da2b7cb8fbe56d0e.jpg",
+    "f": "2026-12-28"
+   },
    {
     "id": "pmxxayhx9ktp",
     "n": "Mueble July",
@@ -48029,6 +48053,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-27T22:45:26.000Z";
+window.PRODUCTOS_ACT = "2026-12-28T13:02:56.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
