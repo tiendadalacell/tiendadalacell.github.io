@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-28T03:55:19.000Z",
-  "notas": "🔐 Más seguridad: clave del dueño protegida, claves de 12 o más y equipo sin nombres públicos.",
+  "v": "2026-12-28T03:58:57.000Z",
+  "notas": "👷 Ficha de empleados más completa en Planilla.",
   "paginas": {
     "acceder.html": "53",
-    "admin-clientes.html": "235",
+    "admin-clientes.html": "236",
     "admin.html": "130",
     "app.html": "56",
     "aprobar.html": "24",
