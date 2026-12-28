@@ -3,7 +3,10 @@
 // Se carga justo después de clientes.js. "k1.…" = comprobación nueva; 64 letras/números = la vieja (se cambia sola al guardar).
 window.CLV=(function(){
   var E=new TextEncoder(),FL="dalacell-clave-corta";
-  try{localStorage.removeItem("dalacell-dueno-hasta")}catch(_){}/* antes la clave quedaba 30 días en el aparato; ahora se pide en cada cambio */
+  /* La clave para guardar se pide una vez al año en cada aparato. Queda atada a la contraseña actual: si el dueño la cambia, todos los aparatos la vuelven a pedir */
+  var AN="dalacell-dueno-hasta",ANIO=365*864e5;
+  function recordar(){set(localStorage,AN,JSON.stringify({t:Date.now()+ANIO,h:guardada()}))}
+  function recordada(){try{var o=JSON.parse(get(localStorage,AN)||"null"),q=o&&o.t-Date.now();return!!(o&&o.h&&o.h===guardada()&&o.h!=="sin-datos"&&q>0&&q<=ANIO)}catch(_){return false}}
   function get(s,k){try{return s.getItem(k)}catch(_){return null}}
   function set(s,k,v){try{s.setItem(k,v)}catch(_){}}
   function rot(x,n){return x>>>n|x<<32-n}
@@ -43,5 +46,5 @@ window.CLV=(function(){
     d.innerHTML='<b style="display:block;font-size:16px;margin-bottom:4px">🔑 Su clave es corta</b>Cámbiela por una de 12 letras o más para proteger los datos de sus clientes.<div style="display:flex;gap:8px;margin-top:10px"><button type="button" data-si style="flex:1;border:0;border-radius:11px;padding:11px;font:800 15px inherit;background:#7C3AED;color:#fff;cursor:pointer">Cambiar ahora</button><button type="button" style="border:0;border-radius:11px;padding:11px 16px;font:700 15px inherit;background:#ffffff1f;color:#fff;cursor:pointer">Luego</button></div>';
     d.onclick=function(e){var b=e.target.closest("button");if(!b)return;d.remove();set(sessionStorage,"dalacell-clave-luego","1");if(b.hasAttribute("data-si")){var c=document.getElementById("chPass");if(c)c.click();else location.href="admin-clientes.html#contrasena"}};
     document.body.appendChild(d);var t=setInterval(function(){if(!d.isConnected)clearInterval(t);else d.hidden=cambiando()},300);var st=document.createElement("style");st.textContent="#clvAv[hidden]{display:none!important}";d.appendChild(st)},2500)});
-  return{hash:hash,guardada:guardada,deLlave:deLlave,mala:mala,seguir:seguir,sha:sha,quitarAviso:function(){try{localStorage.removeItem(FL)}catch(_){}var a=document.getElementById("clvAv");if(a)a.remove()}};
+  return{recordar:recordar,recordada:recordada,hash:hash,guardada:guardada,deLlave:deLlave,mala:mala,seguir:seguir,sha:sha,quitarAviso:function(){try{localStorage.removeItem(FL)}catch(_){}var a=document.getElementById("clvAv");if(a)a.remove()}};
 })();

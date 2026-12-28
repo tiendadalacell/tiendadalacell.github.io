@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"132"};</script><script src="bitacora.js?v=7"></script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin.html",V:"133"};</script><script src="bitacora.js?v=7"></script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -684,7 +684,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   <div class="ghbg" id="ckBg" hidden></div>
   <form class="ghm" id="ckM" hidden autocomplete="off" role="dialog" aria-modal="true"><h2 id="ckT">🔑 Clave del dueño</h2><p id="ckX" style="margin:0 0 10px">Para guardar escriba su clave.</p>
     <input id="ckP" type="password" placeholder="Su contraseña" style="width:100%;padding:12px;border:1px solid #DDE3EA;border-radius:12px;font-size:1rem;box-sizing:border-box">
-    <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.9rem;color:#4B5563"><input type="checkbox" id="ckR"> No volver a pedirla por 10 minutos</label>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.9rem;color:#4B5563"><input type="checkbox" id="ckR">  Recordarla un año en este aparato</label>
     <p class="msg err" id="ckE" hidden></p><div class="row" style="margin-top:12px"><button type="button" class="gb" id="ckNo">Cancelar</button><button class="gb main">Continuar</button></div></form>
   <div class="ghm" id="soM" hidden role="dialog" aria-modal="true"><h2>⏳ Esperando autorización</h2><div id="soB"></div></div>
   <section id="inv" hidden>
@@ -1672,10 +1672,10 @@ setTimeout(gAvisoGlobal,800);
 const QUIEN=()=>window.SUB?`${window.SUB.n} (subadministrador)`:"Bryan (dueño)";
 /* La clave vale para lo que se acaba de autorizar (hasta el próximo toque), no para el cambio siguiente */
 let claveT=0,claveU=0;["pointerdown","keydown"].forEach(t=>addEventListener(t,e=>{if(e.isTrusted)claveU=Date.now()},true));
-const claveVig=()=>{try{return claveT>0&&claveU<=claveT&&Date.now()-claveT<180000||+sessionStorage.getItem("dalacell-clave-ok-hasta")>Date.now()}catch(_){return false}};
-function pedirClave(txt){if(claveVig()&&!window.SUB)return Promise.resolve(true);return new Promise(res=>{$("ckR").checked=false;$("ckX").textContent=txt||"Para guardar escriba su clave.";$("ckE").hidden=true;$("ckP").value="";$("ckM").hidden=$("ckBg").hidden=false;setTimeout(()=>$("ckP").focus(),50);
+const claveVig=()=>{try{return CLV.recordada()||claveT>0&&claveU<=claveT&&Date.now()-claveT<180000||+sessionStorage.getItem("dalacell-clave-ok-hasta")>Date.now()}catch(_){return false}};
+function pedirClave(txt){if(claveVig()&&!window.SUB)return Promise.resolve(true);return new Promise(res=>{$("ckR").checked=!window.SUB;$("ckX").textContent=txt||"Para guardar escriba su clave.";$("ckE").hidden=true;$("ckP").value="";$("ckM").hidden=$("ckBg").hidden=false;setTimeout(()=>$("ckP").focus(),50);
   const fin=v=>{$("ckM").hidden=$("ckBg").hidden=true;$("ckM").onsubmit=$("ckNo").onclick=null;res(v)};
-  $("ckNo").onclick=()=>fin(false);$("ckM").onsubmit=async e=>{e.preventDefault();if(await window.__claveOk($("ckP").value)){if(!window.SUB)claveT=Date.now();if($("ckR").checked)try{sessionStorage.setItem("dalacell-clave-ok-hasta",String(Date.now()+10*60000))}catch(_){}fin(true)}else{$("ckE").textContent="Clave incorrecta.";$("ckE").hidden=false;$("ckP").value=""}}})}
+  $("ckNo").onclick=()=>fin(false);$("ckM").onsubmit=async e=>{e.preventDefault();if(await window.__claveOk($("ckP").value)){if(!window.SUB)claveT=Date.now();if($("ckR").checked&&!window.SUB)CLV.recordar();fin(true)}else{$("ckE").textContent="Clave incorrecta.";$("ckE").hidden=false;$("ckP").value=""}}})}
 function baseCat(){const B=window.BORRADOR;return(B&&Date.parse(B.act)>Date.parse(window.PRODUCTOS_ACT||0)?B.C:(window.CATALOGO_TODO||window.CATALOGO||[]))}
 function diffResumen(){const A=new Map(),N=new Map();baseCat().forEach(c=>(c.items||[]).forEach(i=>A.set(i.id,{...i,cat:c.cat})));C.forEach(c=>c.items.forEach(i=>N.set(i.id,{...i,cat:c.cat})));
   const nu=[],bo=[],mo=[];N.forEach((i,id)=>{const a=A.get(id);if(!a)nu.push(i.n||"(sin nombre)");else if(a.n!==i.n||+a.p!==+i.p||a.d!==i.d||a.img!==i.img||a.cat!==i.cat)mo.push((a.n!==i.n?`${a.n} → ${i.n}`:i.n)+(+a.p!==+i.p?` (₡${a.p||0} → ₡${i.p||0})`:"")+(a.cat!==i.cat?` [${a.cat} → ${i.cat}]`:""))});

@@ -291,6 +291,7 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - Dos anotaciones iguales con `_i` distinto: queda una y la otra va a `DB.dudas` (`{id,t:"a"|"c"|"p",k,x}`). `duAviso`/`duAbrir` le preguntan al dueño. Nunca sumar ni borrar sin preguntar.
 - Respaldo: `bkMas` toma los archivos de `BASE` en `sw.js` más `BK_MAS`. Un archivo que no esté en `sw.js` se anota en `BK_MAS`.
 
-## Clave en cada cambio (28 dic 2026)
-- El dueño pidió que la clave se pida en cada cambio (antes quedaba 30 días en `dalacell-dueno-hasta`, que ya no se usa). `claveT`/`claveYa`: vale solo para lo que se acaba de autorizar, hasta el próximo toque. Casilla de 10 minutos: `dalacell-clave-ok-hasta` (sessionStorage).
+## Clave una vez al año (28 dic 2026)
+- El dueño pidió que la clave para guardar se pida una vez al año en cada aparato: `CLV.recordar()`/`CLV.recordada()` (`dalacell-dueno-hasta` = `{t,h}`). Va atada a la contraseña: si la cambia, o toca Salir, se vuelve a pedir. Con la casilla sin marcar se pide en cada cambio (`claveT`/`claveYa`).
+- Entrar a Préstamos y borrar o cambiar préstamos y pagos (`prClave` → `__claveDueno`) la siguen pidiendo siempre.
 - Factura nueva: una sola clave mientras se llena (`nuevoOk`, 15 min). Nombre, teléfono y nota se guardan al salir de la casilla (`txGuardar`), no en cada letra.

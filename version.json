@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-28T13:01:46.000Z",
-  "notas": "La clave del dueño se pide en cada cambio. Si va a hacer varios, marque la casilla de 10 minutos.",
+  "v": "2026-12-28T13:17:27.000Z",
+  "notas": "La clave para guardar se pide una vez al año en cada aparato.",
   "paginas": {
     "acceder.html": "53",
-    "admin-clientes.html": "241",
-    "admin.html": "132",
+    "admin-clientes.html": "242",
+    "admin.html": "133",
     "app.html": "56",
     "aprobar.html": "24",
     "catalogo.html": "73",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "44",
     "index.html": "66",
-    "panel.html": "107",
+    "panel.html": "108",
     "pedido.html": "40",
     "equipo.html": "24",
     "factura.html": "24",
