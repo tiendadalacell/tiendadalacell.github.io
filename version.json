@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-29T15:46:32.000Z",
-  "notas": "En Cuánto ha pagado sale la fecha completa del abono (día/mes/año).",
+  "v": "2026-12-29T15:51:11.000Z",
+  "notas": "En Cuánto ha pagado cada abono sale en su propia fila, con su fecha y su monto.",
   "paginas": {
     "acceder.html": "53",
-    "admin-clientes.html": "245",
+    "admin-clientes.html": "246",
     "admin.html": "134",
     "app.html": "56",
     "aprobar.html": "24",
