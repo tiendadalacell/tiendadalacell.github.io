@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"243"};</script><script src="bitacora.js?v=7"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"244"};</script><script src="bitacora.js?v=7"></script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1364,11 +1364,13 @@ function cuoDe(f,per){const y=f.slice(0,4),m=f.slice(5,7),d=+f.slice(8,10),u=new
   if(per==="Semanal"){const a=new Date(+y,+m-1,d),l=new Date(+y,+m-1,d-((a.getDay()+6)%7));return[isoD(l),isoD(new Date(l.getFullYear(),l.getMonth(),l.getDate()+6))]}
   return d<=15?[`${y}-${m}-01`,`${y}-${m}-15`]:[`${y}-${m}-16`,`${y}-${m}-${u}`]}
 function cuoTxt(c,s){const q=c.cuo&&+c.cuo.m>0?c.cuo:null;if(!q)return"";const n=s>0?Math.ceil(s/q.m):0;return`Paga <b>${money(q.m)}</b> por ${CUO_P[q.per]}${n?` · le ${n===1?"falta 1 pago":`faltan ${n} pagos`}`:""}`}
-function cuoTabla(c){const per=cuoVer,h=today(),m=new Map();let sf=0;(c.abonos||[]).forEach(x=>{const f=String(x.f||"").slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(f)){sf+=+x.m||0;return}const r=cuoDe(f,per);const o=m.get(r[0])||{r,m:0,n:0};o.m+=+x.m||0;o.n++;m.set(r[0],o)});
+/* La fecha en que de verdad pagó (no el rango); solo si no hubo pagos sale el rango */
+const cuoFs=l=>{const a=l.slice().sort().map(fdate);return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a[a.length-1]};
+function cuoTabla(c){const per=cuoVer,h=today(),m=new Map();let sf=0;(c.abonos||[]).forEach(x=>{const f=String(x.f||"").slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(f)){sf+=+x.m||0;return}const r=cuoDe(f,per);const o=m.get(r[0])||{r,m:0,n:0,fs:[]};o.m+=+x.m||0;o.n++;if(!o.fs.includes(f))o.fs.push(f);m.set(r[0],o)});
   const q=c.cuo&&+c.cuo.m>0&&c.cuo.per===per?+c.cuo.m:0,ini=(c.compras||[]).map(x=>String(x.f||"").slice(0,10)).filter(f=>/^\d{4}-/.test(f)).sort()[0];
   if(q&&ini&&totals(c).s>0){let r=cuoDe(h,per);for(let i=0;i<12&&r[1]>=ini;i++){if(!m.has(r[0]))m.set(r[0],{r,m:0,n:0});const d=dISO(r[0]);d.setDate(d.getDate()-1);r=cuoDe(isoD(d),per)}}
   const L=[...m.values()].sort((a,b)=>b.r[0].localeCompare(a.r[0])).slice(0,12);if(!L.length)return`<div class="none">${sf?`Hay ${money(sf)} en abonos sin fecha.`:"Todavía no ha pagado nada."}</div>`;
-  return`<style>.lines .lncu{display:grid!important;grid-template-columns:200px minmax(0,1fr) auto!important;gap:4px 12px}@media(max-width:640px){.lines .lncu{grid-template-columns:minmax(0,1fr) auto!important}.lines .lncu .d{grid-column:1/-1}}</style><div class="lines">${L.map(o=>{const act=o.r[1]>=h,e=!q?"":o.m>=q?'<span style="color:var(--ok);font-weight:700">✅ Completo</span>':act?`<span class="muted" style="display:inline">⏳ Falta ${money(q-o.m)}</span>`:`<span style="color:var(--sale);font-weight:700">${o.m?"Faltó":"No pagó"} ${money(q-o.m)}</span>`;return`<div class="ln lncu"><span class="d">${fdate(o.r[0])} al ${fdate(o.r[1])}</span><span>${o.n?`${o.n} abono${o.n===1?"":"s"}${e?" · ":""}`:""}${e}</span><span class="p pay">${money(o.m)}</span></div>`}).join("")}${sf?`<div class="ln"><span class="d">Sin fecha</span><span></span><span class="p pay">${money(sf)}</span></div>`:""}</div>`}
+  return`<style>.lines .lncu{display:grid!important;grid-template-columns:200px minmax(0,1fr) auto!important;gap:4px 12px}@media(max-width:640px){.lines .lncu{grid-template-columns:minmax(0,1fr) auto!important}.lines .lncu .d{grid-column:1/-1}}</style><div class="lines">${L.map(o=>{const act=o.r[1]>=h,e=!q?"":o.m>=q?'<span style="color:var(--ok);font-weight:700">✅ Completo</span>':act?`<span class="muted" style="display:inline">⏳ Falta ${money(q-o.m)}</span>`:`<span style="color:var(--sale);font-weight:700">${o.m?"Faltó":"No pagó"} ${money(q-o.m)}</span>`;return`<div class="ln lncu"><span class="d">${o.n?cuoFs(o.fs):`${fdate(o.r[0])} al ${fdate(o.r[1])}`}</span><span>${o.n?`${o.n} abono${o.n===1?"":"s"}${e?" · ":""}`:""}${e}</span><span class="p pay">${money(o.m)}</span></div>`}).join("")}${sf?`<div class="ln"><span class="d">Sin fecha</span><span></span><span class="p pay">${money(sf)}</span></div>`:""}</div>`}
 function cuoHTML(c,s){const q=c.cuo||{};return`<div id="cuoBox"><h3>💳 Cuánto paga</h3>
     <div class="add ab" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div><label for="cuP">Paga por</label><select id="cuP" class="fsel" style="width:100%;min-height:44px">${Object.keys(CUO_P).map(p=>`<option value="${p}" ${(q.per||"Quincenal")===p?"selected":""}>${CUO_P[p][0].toUpperCase()+CUO_P[p].slice(1)}</option>`).join("")}</select></div><div><label for="cuM">Cuánto paga (${MON})</label><input id="cuM" type="number" min="0" step="1" inputmode="numeric" value="${q.m||""}" placeholder="Ej. 10000"></div><button class="btn ok" type="button" id="cuG">Guardar cuota</button></div>
     ${cuoTxt(c,s)?`<p style="margin:10px 0 0;font-size:1.05rem">${cuoTxt(c,s)}</p>`:""}
@@ -1979,8 +1981,10 @@ $("ctaRes").onclick=e=>{const v=e.target.closest("[data-ctav]");if(v){$("ctaBg")
     $("cambioCargar").onclick=()=>{if(dirty&&!confirm("Usted tiene cambios sin guardar en este aparato. Primero toque 💾 Guardar para no perderlos.\n\n¿Cargar los cambios nuevos de todos modos?"))return;
       try{const k="dalacell-clientes-borrador";const d=JSON.parse(localStorage.getItem(k)||"null");if(d&&!dirty){d.t=0;localStorage.setItem(k,JSON.stringify(d))}}catch(_){}location.reload()};
     return b}
+  let marca="";/* primero pregunta si el archivo cambió; solo si cambió lo baja */
   async function revisar(){if(!navigator.onLine||!DB||document.hidden)return;
-    try{const t=await (await fetch("clientes.js?_="+Date.now(),{cache:"no-store"})).text();const m=/"actualizado":"([^"]+)"/.exec(t);if(!m)return;const a=m[1];
+    try{let m0="";try{const h=await fetch("clientes.js?_="+Date.now(),{method:"HEAD",cache:"no-store"});if(h.ok)m0=h.headers.get("etag")||h.headers.get("last-modified")||""}catch(_){}
+      if(m0&&m0===marca)return;const t=await (await fetch("clientes.js?_="+Date.now(),{cache:"no-store"})).text();const m=/"actualizado":"([^"]+)"/.exec(t);if(!m)return;const a=m[1];marca=m0;
       if(window.__datAct&&a>window.__datAct&&a!==avisado){avisado=a;const b=banda();b.hidden=false;
         try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(_){}
         try{if(window.Notification&&Notification.permission==="granted")new Notification("DALACELL STORE",{body:"Hay cambios nuevos guardados desde otro aparato.",icon:"icono-v2-192.png",tag:"dalacell-cambios"})}catch(_){}}}catch(_){}}
@@ -2062,7 +2066,7 @@ function cuentaInfo(c){
 }
 const EST={atr:"🔴 Atrasada",med:"🟡 Más o menos",bien:"🟢 Al día",sin:"⚪ Sin abonos",can:"✓ Cancelada",nc:"🚫 No cobrable"};
 $("cEst").onclick=e=>{const b=e.target.closest("button");if(!b)return;cEst=b.dataset.e;document.querySelectorAll("#cEst button").forEach(x=>x.setAttribute("aria-pressed",x===b));cRender()};
-$("cQ").oninput=$("cOrd").onchange=()=>cRender();
+let cQT=0;$("cQ").oninput=()=>{clearTimeout(cQT);cQT=setTimeout(cRender,220)};$("cOrd").onchange=()=>cRender();
 function cDatos(){
   const q=$("cQ").value.trim().toLowerCase();
   let l=DB.clientes.map(cuentaInfo).filter(x=>!q||[x.c.n,x.c.nc,x.c.tel,x.c.code].join(" ").toLowerCase().includes(q));
@@ -2072,7 +2076,7 @@ function cDatos(){
   return l;
 }
 function cRender(){
-  if($("cobros").hidden||!DB)return;
+  if($("cobros").hidden||$("cTienda").hidden||!DB)return;/* escondida: no se rehace */
   const all=DB.clientes.map(cuentaInfo),cnt=k=>all.filter(x=>x.e===k),sum=l=>l.reduce((s2,x)=>s2+Math.max(0,x.t.s),0);
   const conS=all.filter(x=>x.t.s>0&&x.e!=="nc");
   const ck=(e,t,l,x="")=>`<div class="ckb${cEst===e?" on":""}${e===""?" hi":""}" data-ck="${e}" role="button" tabindex="0" title="Tocar para ver solo estas"><span>${t}</span><b>${money(sum(l))}</b><small>${l.length} cuenta${l.length===1?"":"s"}${x}</small></div>`;
@@ -2160,11 +2164,16 @@ const PR_TPLK="dalacell-plantilla-prestamo";
 const PR_TPL_DEF="Hola {nombre}, te saludamos de DALACELL STORE 👋\nTe recordamos el pago de *{cuenta}*:\n• Cuota: {cuota}\n• Fecha de pago: {fecha} ({estado})\n• Saldo pendiente: {saldo}\nCualquier consulta con gusto te ayudamos. ¡Gracias!";
 const PR_MESES={Mensual:1,Bimestral:2,Trimestral:3,Semestral:6,Anual:12};
 const dISO=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?new Date(+m[1],m[2]-1,+m[3]):null};
-function prFecha(ini,mod,k){const d=dISO(ini);if(!d)return"";const mm=PR_MESES[mod];
+const prFM=new Map();/* la fecha de una cuota siempre da lo mismo: se recuerda */
+function prFecha(ini,mod,k){const q=ini+"|"+mod+"|"+k;let v=prFM.get(q);if(v===undefined){if(prFM.size>30000)prFM.clear();v=prFecha0(ini,mod,k);prFM.set(q,v)}return v}
+function prFecha0(ini,mod,k){const d=dISO(ini);if(!d)return"";const mm=PR_MESES[mod];
   if(mm){const y=d.getFullYear(),m=d.getMonth()+mm*k,last=new Date(y,m+1,0).getDate();return isoD(new Date(y,m,Math.min(d.getDate(),last)))}
   const x=new Date(d);x.setDate(x.getDate()+(mod==="Semanal"?7:mod==="Quincenal"?15:1)*k);return isoD(x)}
 const difDias=(a,b)=>Math.round((dISO(a)-dISO(b))/864e5);
-function prInfo(p){
+/* Mientras se dibuja la hoja (y solo ahí) cada préstamo se calcula una vez; al terminar se olvida, así nunca queda un saldo viejo */
+let prMem=null;function prUna(f){if(prMem)return f();prMem=new Map();try{return f()}finally{prMem=null}}
+function prInfo(p){if(!prMem)return prInfo0(p);let x=prMem.get(p);if(!x){x=prInfo0(p);prMem.set(p,x)}return x}
+function prInfo0(p){
   const ab1=(p.ab||[]).filter(q=>q.f).map(q=>q.f).sort()[0],iniEst=!p.ini&&!!(p.mod&&+p.cu>0&&ab1),ini=p.ini||(iniEst?prFecha(ab1,p.mod,-1):"");
   const intx=(p.ints||[]).reduce((s2,a)=>s2+(+a.m||0),0),tot=(+p.pr||0)+(+p.in||0)+intx,abo=(p.ab||[]).reduce((s2,a)=>s2+(+a.m||0),0),saldo=p.canc?0:tot-abo,cu=Math.max(1,+p.cu||1),hoy=isoD(new Date());
   const conF=!!(ini&&p.mod&&(+p.cu>0)),term=conF?prFecha(ini,p.mod,+p.cu):"",cuota=tot/cu;
@@ -2205,7 +2214,8 @@ function prSetModo(m){if(m==="prest"&&!prOk()){if(prPidiendo)return;prPidiendo=t
 document.addEventListener("visibilitychange",()=>{try{if(document.hidden){prCerrarClave();return}
   if(!$("cobros").hidden&&cModo==="prest")prSetModo("prest")}catch(_){}});
 $("prVer").onclick=e=>{const b=e.target.closest("button");if(!b)return;prVer=b.dataset.v;document.querySelectorAll("#prVer button").forEach(x=>x.setAttribute("aria-pressed",x===b));prRender()};
-$("prQ").oninput=$("prDias").oninput=()=>prRender();
+/* Buscar: espera a que termine de escribir, para no rehacer toda la hoja con cada letra */
+let prQT=0;$("prQ").oninput=$("prDias").oninput=()=>{clearTimeout(prQT);prQT=setTimeout(prRender,220)};
 
 try{$("prDias").value=localStorage.getItem("dalacell-prest-dias")||7}catch(_){}
 $("prDias").onchange=()=>{try{localStorage.setItem("dalacell-prest-dias",$("prDias").value)}catch(_){}};
@@ -2223,7 +2233,8 @@ window.__prIr=function(v){if(/^avisar/.test(v)){window.__prAlAbrir(v.split("-")[
   const L=document.querySelector('#prVista [data-v="lista"]');if(L&&L.getAttribute("aria-pressed")!=="true")L.click();
   setTimeout(()=>{const b=document.querySelector('#prVer [data-v="'+v+'"]');if(b)b.click();const t=$("prRes");if(t)t.scrollIntoView({block:"center",behavior:"smooth"})},120)};
 let prVis=[];
-function prRender(){
+function prRender(){clearTimeout(prQT);return prUna(prRender0)}
+function prRender0(){
   try{rarosRender()}catch(_){}
   if(!DB)return;if($("cobros").hidden||cModo!=="prest"){prAlertas();return}
   if(!DB.prest)DB.prest={act:new Date().toISOString(),fuente:"",lista:[]};$("prPend").hidden=DB.prest.lista.length>0||hecho(PPRE);$("prMain").hidden=false;prAlertas();if(!$("qaF").value)qaPrev(),$("qaF").value=isoD(new Date()),qaPrev();$("qaNs").innerHTML=prClientes().map(c=>c.n).sort().map(x=>`<option value="${esc(x)}">`).join("");if(!$("abF").value)$("abF").value=isoD(new Date());try{window.__dlxResumen&&window.__dlxResumen()}catch(_){}$("prVLista").hidden=prVista!=="lista";$("prVAbonar").hidden=prVista!=="abonar";$("prVCli").hidden=prVista!=="clientes";$("prVFicha").hidden=prVista!=="ficha";if(prVista==="ficha"){fxRender();return}document.querySelectorAll("#prVista button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===prVista));if(prVista==="abonar"){abRender();pgRender();return}if(prVista==="clientes"){clRender();fxCliRender();return}
@@ -2587,7 +2598,8 @@ function cFpRender(){/* resumen del mes; el detalle completo (quién, cuándo, c
   el.querySelectorAll("[data-cir]").forEach(b=>b.onclick=()=>{location.hash="#pagos";setTimeout(()=>{pSetPreset("mes");pSetFp(b.dataset.cir);scrollTo(0,0)},120)})}
 // Vista Abonar (varios clientes)
 let abHechos=[];
-function abRender(){
+function abRender(){return prUna(abRender0)}
+function abRender0(){
   $("abF").max=isoD(new Date());if($("abF").value>$("abF").max)$("abF").value=$("abF").max;
   if($("abFpW"))$("abFpW").innerHTML=`<label>Forma de pago</label>${fpChips()}`;
   const fecha=$("abF").value||isoD(new Date()),q=nrmQ($("prQ").value);
@@ -2684,7 +2696,8 @@ function clEliminar(c){const ps=prestDe(c),keys=new Set(ps.map(p=>prInfo(p).key)
 // Clientes
 let clEdit=null;
 const nrmQ=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
-function clRender(){
+function clRender(){return prUna(clRender0)}
+function clRender0(){
   const q=nrmQ($("prQ").value);
   let l=prClientes().map(c=>{const ps=prestDe(c).map(prInfo),act=ps.filter(x=>x.saldo>0);return{c,ps,act,canc:ps.filter(x=>x.p.canc),saldo:act.reduce((a,x)=>a+x.saldo,0),atr:act.reduce((a,x)=>a+x.atrasado,0),venc:act.filter(x=>x.dias!=null&&x.dias<0).length,nx:act.filter(x=>x.prox).sort((a,b)=>a.prox.localeCompare(b.prox))[0]}})
     .filter(o=>!q||nrmQ([o.c.n,o.c.tel,o.c.ced,...o.ps.map(x=>x.p.n)].join(" ")).includes(q)||(q.replace(/\D/g,"").length>=4&&String(o.c.tel||"").replace(/\D/g,"").includes(q.replace(/\D/g,"")))).sort((a,b)=>b.atr-a.atr||b.saldo-a.saldo||a.c.n.localeCompare(b.c.n,"es"));
@@ -3957,6 +3970,7 @@ let KRAW="";/* la llave abierta, para sacar la comprobación nueva */
 let stored=CLV.guardada();
 const readDraft=()=>{try{return JSON.parse(sget(localStorage,DRAFT)||"null")}catch(e){return null}};
 const pickSal=()=>(PUB&&PUB.maestro&&PUB.maestro.sal)||((readDraft()||{}).msal)||b64(rnd(16));
+let ultToque=0;["pointerdown","keydown","input","touchmove","wheel"].forEach(t=>addEventListener(t,()=>{ultToque=Date.now()},{passive:true,capture:true}));
 async function start(raw){
   MK=await importAes(raw);KRAW=b64(raw);
   let draft=readDraft();if(draft&&draft.msal!==MSAL)draft=null;
@@ -3980,7 +3994,7 @@ async function start(raw){
   if(dirty&&!pending)setTimeout(()=>{if(dirty)programarGuardado()},1500);/* lo que quedó sin subir la vez pasada */
   if(!pending&&PUB&&PUB.maestro&&!/^k1\./.test(PUB.clave||""))setTimeout(()=>{dirty=true;gLastDB="";programarGuardado()},2500);/* cambia una vez la comprobación vieja por la lenta */
   // Prepara las llaves de las cuentas en segundo plano para que 💾 Guardar sea rápido
-  setTimeout(async()=>{try{const vistos=new Set();for(const c of DB.clientes){const k=norm(c.code);if(vistos.has(k))continue;vistos.add(k);await clientKey(c.code,DB.sal);await new Promise(r=>setTimeout(r,vistos.size%5===0?120:15))}}catch(_){}},6000);
+  setTimeout(async()=>{try{const vistos=new Set();for(const c of DB.clientes){const k=norm(c.code);if(vistos.has(k))continue;vistos.add(k);while(Date.now()-ultToque<2500)await new Promise(r=>setTimeout(r,700));await clientKey(c.code,DB.sal);await new Promise(r=>setTimeout(r,vistos.size%5===0?120:15))}}catch(_){}},6000);
 }
 try{$("gRec").checked=!!localStorage.getItem("dalacell-recordar")}catch(_){}
 $("gShow").onchange=e=>{$("gPass").type=e.target.checked?"text":"password"};

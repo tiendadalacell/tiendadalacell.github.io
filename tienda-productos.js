@@ -24418,6 +24418,366 @@ window.CATALOGO = [
   "cat": "Electrónica",
   "items": [
    {
+    "id": "pne9363c33017c30",
+    "n": "Parlante Bluetooth carro deportivo WS-690",
+    "d": "Bluetooth, luces LED, batería recargable, USB, MicroSD y radio FM. Colores: negro, rojo y naranja.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/363c33017c30ebba.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne990db7df54197",
+    "n": "Parlante Bluetooth carro 4x4 WS-630",
+    "d": "Bluetooth, luces LED, batería recargable, USB, MicroSD y radio FM. Colores: negro y rojo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/90db7df54197fbdf.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9c09226e8d8d3",
+    "n": "Parlante Bluetooth carro clásico WS-620",
+    "d": "Bluetooth, luces LED, batería recargable, USB, MicroSD y radio FM. Colores: negro y rojo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c09226e8d8d325c6.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne98061f95e1bad",
+    "n": "Parlante Bluetooth cabezal WS-693",
+    "d": "Bluetooth, luces LED, batería recargable, USB, MicroSD y radio FM. Colores: negro y rojo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8061f95e1badbbc0.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9c5f05bccd245",
+    "n": "Parlante Bluetooth carro todoterreno WS-696",
+    "d": "Bluetooth, carga solar, batería recargable, USB, MicroSD y radio FM. Colores: negro y rojo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c5f05bccd2457837.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne94cb3228cd4b4",
+    "n": "Parlante Bluetooth pickup futurista WS-580",
+    "d": "Bluetooth, luces LED, batería recargable, USB, MicroSD y radio FM. Colores: rojo y gris.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4cb3228cd4b465f6.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9d5984a2ac98e",
+    "n": "Parlante Bluetooth microbús retro WS-698",
+    "d": "Bluetooth, carga solar, luces LED, batería recargable, USB, MicroSD y radio FM. Colores: rojo, celeste, beige y turquesa.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d5984a2ac98ebc20.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne93d5399302be9",
+    "n": "Parlante Bluetooth camión furgón WS-650",
+    "d": "Bluetooth, luces LED, batería recargable, USB, MicroSD y radio FM. También sirve de manos libres. Colores: negro, rojo y azul.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3d5399302be9cfdf.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9a79925e4ef9b",
+    "n": "Parlante Bluetooth carro compacto WS-790",
+    "d": "Bluetooth, luces LED, batería recargable, USB, MicroSD y radio FM. Colores: negro y rojo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a79925e4ef9bfeba.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne902d60db2b890",
+    "n": "Parlante W-King T19 con micrófono",
+    "d": "Bluetooth, luces RGB, batería recargable, USB, MicroSD y radio FM. Incluye micrófono inalámbrico.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/02d60db2b890dc68.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne948ffbd7aaadf",
+    "n": "Parlante W-King D10",
+    "d": "Bluetooth, luces RGB, batería recargable, USB y MicroSD. Resistente a salpicaduras (IPX6).",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/48ffbd7aaadf1603.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9794fded62ecb",
+    "n": "Parlante W-King T3II con micrófono",
+    "d": "Bluetooth, luces RGB, batería recargable, USB, MicroSD y radio FM. Incluye micrófono inalámbrico.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/794fded62ecb2b00.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9583e46d40f3c",
+    "n": "Parlante W-King D8 Mini",
+    "d": "Bluetooth, luces RGB, batería recargable, USB, MicroSD y radio FM. Resistente a salpicaduras (IPX6).",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/583e46d40f3cee5e.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9eddaa93a577c",
+    "n": "Parlante W-King D220",
+    "d": "Bluetooth, luces RGB, batería recargable, USB y MicroSD. Resistente a salpicaduras (IPX6).",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/eddaa93a577c380d.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9cc82b760cf78",
+    "n": "Parlante W-King D110",
+    "d": "Bluetooth, luces RGB, batería recargable, USB y MicroSD. Resistente a salpicaduras (IPX6).",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cc82b760cf78ac22.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9b8ff3ba94533",
+    "n": "Parlante KTS-1562 de 8\" con micrófono",
+    "d": "Bluetooth, USB, MicroSD, entrada AUX, radio FM, luces RGB y batería de 1500 mAh. Incluye micrófono.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b8ff3ba94533541f.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne96fba24829643",
+    "n": "Parlante Grectoice GTS-1876 de 12\" con micrófono",
+    "d": "Bluetooth, USB, MicroSD, radio FM, karaoke, luces RGB y batería de 1500 mAh. Incluye micrófono.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6fba248296438545.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne96b6cf90d3c0e",
+    "n": "Cargador de pared Hoguo C30S 45 W con cable tipo C",
+    "d": "Carga rápida PD, tecnología GaN, salida USB-C. Incluye cable tipo C a tipo C.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6b6cf90d3c0ef3b9.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9cc9d82a4f39d",
+    "n": "Cargador de pared Hoguo C30S 45 W",
+    "d": "Carga rápida PD, tecnología GaN, salida USB-C.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cc9d82a4f39df28c.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9ad95212a1a25",
+    "n": "Cargador para carro Hoguo GA13S 100 W",
+    "d": "Carga rápida, con un puerto USB-C PD y un puerto USB-A.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ad95212a1a259304.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9140c3d4c5d33",
+    "n": "Cable tipo C a tipo C Hoguo H35 100 W",
+    "d": "Carga rápida de 5 A. Para celulares, tablets y laptops con USB-C.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/140c3d4c5d33b314.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9f536804440a5",
+    "n": "Micrófono de solapa Candc U1",
+    "d": "Conector de 3.5 mm y clip. Para celulares, computadora y cámaras.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f536804440a58806.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9d53e305e5075",
+    "n": "Chromecast Mortal con Google TV",
+    "d": "4K HDR, control por voz y Wi-Fi de doble banda. Incluye control remoto y cable USB.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d53e305e5075ecce.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9982e21bf8cda",
+    "n": "Control remoto Air Mouse Jeqang JA-505 con teclado",
+    "d": "Puntero en pantalla y teclado por detrás, con receptor USB de 2.4 GHz. Para Smart TV, TV Box, computadora y proyector.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/982e21bf8cda21e0.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9a4b496e884fb",
+    "n": "Cámara de mano 4K Kalobee Pocket3 Pro",
+    "d": "Estabilizador de 3 ejes y pantalla a color. Incluye trípode de mano, tarjeta MicroSD, cable y correa. Negra o blanca.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/a4b496e884fb18b4.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne948b5f561fbb3",
+    "n": "Cámara deportiva 4K WiFi H.265",
+    "d": "Estabilización de imagen y batería recargable. Incluye carcasa impermeable y accesorios.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/48b5f561fbb307dc.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne91d14661a81da",
+    "n": "Cámara para carro Diamond C7 triple 4K",
+    "d": "Tipo retrovisor, con pantalla táctil, CarPlay, 3 cámaras, visión nocturna y monitoreo de parqueo. GPS opcional.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/1d14661a81da5f4a.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9125c89723b4a",
+    "n": "Soporte enfriador para tablet Jeqang JP-H639",
+    "d": "De aluminio, plegable, con ventilador, giro de 360° y altura ajustable. Para tablet, iPad y laptop pequeña (11\" a 15.6\").",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/125c89723b4ac253.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9b0ed2167be41",
+    "n": "Lápiz Apple USB-C",
+    "d": "Carga por USB-C y fijación magnética. Para iPad con USB-C.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b0ed2167be4136c9.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9c8ba8deb2828",
+    "n": "Consola portátil de videojuegos Q8 (800 juegos)",
+    "d": "Pantalla de 3\", 800 juegos clásicos, salida AV a la tele y batería de 1200 mAh. En español.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c8ba8deb2828ce26.jpg",
+    "f": "2026-12-29"
+   },
+   {
     "id": "pjl61a2a07875f49a4cfe",
     "n": "Audífonos inalámbricos infantiles Stitch AH-6011",
     "d": "De diadema, con peluche. Azul y rosado.",
@@ -28531,6 +28891,30 @@ window.CATALOGO = [
   "cat": "Hogar",
   "items": [
    {
+    "id": "pne9219243b2ec63",
+    "n": "Silla de playa doble plegable",
+    "d": "Para 2 personas. Mide 105 cm de largo, 50 cm de fondo y 75 cm de alto. Colores: café claro, verde claro y negro.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/219243b2ec630cc4.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9cf01fb172b4f",
+    "n": "Tienda de campaña y parrilla circular 5010",
+    "d": "Tienda de 2.12 m x 2.12 m y 1.70 m de alto. Parrilla circular portátil.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/cf01fb172b4ff764.jpg",
+    "f": "2026-12-29"
+   },
+   {
     "id": "pjl749ac2115eb10",
     "n": "Lámpara ventilador de techo estilo tejido",
     "d": "2 en 1: ilumina y ventila. Incluye control remoto con velocidad, luz y temporizador. Alcance de 8 a 10 metros.",
@@ -30256,6 +30640,18 @@ window.CATALOGO = [
  {
   "cat": "Otros",
   "items": [
+   {
+    "id": "pne9676696c642a6",
+    "n": "Sierra sable DeWalt DCS369B 20 V Max",
+    "d": "A batería, motor sin escobillas. Usa 1 batería de 20 V (requerida).",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/676696c642a696a9.jpg",
+    "f": "2026-12-29"
+   },
    {
     "id": "pmxzdcd66yfc",
     "n": "Shores 2",
@@ -32352,6 +32748,30 @@ window.CATALOGO = [
   "cat": "Motos y bicis",
   "items": [
    {
+    "id": "pne9aff4fe9afcef",
+    "n": "Intercomunicador para casco Jeqang JH-M853",
+    "d": "Bluetooth, radio FM, reducción de ruido y asistente de voz. Resistente al agua. Comunica 2 cascos.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/aff4fe9afcef2f39.jpg",
+    "f": "2026-12-29"
+   },
+   {
+    "id": "pne9b366309b5ec2",
+    "n": "Intercomunicador para moto Q58-Max",
+    "d": "Bluetooth, radio FM y reducción de ruido. Resistente al agua. Comunica 2 cascos.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b366309b5ec22d34.jpg",
+    "f": "2026-12-29"
+   },
+   {
     "id": "pmx6ydjsw4qu",
     "n": "Moto Sobrina",
     "d": "",
@@ -32774,6 +33194,18 @@ window.CATALOGO = [
  {
   "cat": "Belleza",
   "items": [
+   {
+    "id": "pne9be0d923f8c68",
+    "n": "Plancha de cabello Tymo Flaight Holo 2 en 1",
+    "d": "Alisa y riza. Calienta en 30 segundos, de 150 °C a 230 °C, con iones para reducir el frizz.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/be0d923f8c68fea0.jpg",
+    "f": "2026-12-29"
+   },
    {
     "id": "pdr61a2a0831d1e9a9b00",
     "n": "Lámpara UV/LED para uñas 45 W",
@@ -48053,6 +48485,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-28T13:02:56.000Z";
+window.PRODUCTOS_ACT = "2026-12-29T15:35:57.336Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});

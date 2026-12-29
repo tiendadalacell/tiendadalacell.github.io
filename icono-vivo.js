@@ -2,6 +2,8 @@
 (function(){
   if (window.__dlxIconoVivo) return; window.__dlxIconoVivo = true;
   try { if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (_) {}
+  /* En el celular el ícono de la pestaña no se ve moverse: ahí no se anima, para no gastar */
+  try { if (matchMedia("(hover: none) and (pointer: coarse)").matches) return; } catch (_) {}
   var img = new Image(), S = 64, cv = document.createElement("canvas"); cv.width = cv.height = S;
   var cx = cv.getContext("2d"); if (!cx) return;
   var link = null;

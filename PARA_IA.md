@@ -295,3 +295,8 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - El dueño pidió que la clave para guardar se pida una vez al año en cada aparato: `CLV.recordar()`/`CLV.recordada()` (`dalacell-dueno-hasta` = `{t,h}`). Va atada a la contraseña: si la cambia, o toca Salir, se vuelve a pedir. Con la casilla sin marcar se pide en cada cambio (`claveT`/`claveYa`).
 - Entrar a Préstamos y borrar o cambiar préstamos y pagos (`prClave` → `__claveDueno`) la siguen pidiendo siempre.
 - Factura nueva: una sola clave mientras se llena (`nuevoOk`, 15 min). Nombre, teléfono y nota se guardan al salir de la casilla (`txGuardar`), no en cada letra.
+
+## Cobros más rápido (29/12/2026)
+- `prQ` y `cQ` esperan 220 ms antes de redibujar. `prRender`, `clRender` y `abRender` van dentro de `prUna()`: `prInfo` se calcula una vez por préstamo y por dibujo (`prMem`), y se olvida al terminar. No cambie préstamos dentro de esas funciones. `prFecha` recuerda resultados.
+- `clientKey` se prepara solo cuando no se toca la pantalla (`ultToque`). `revisar()` pregunta con HEAD antes de bajar `clientes.js`. `icono-vivo.js` no se anima en celulares.
+- "Cuánto ha pagado por" (`cuoTabla`) muestra la fecha del abono; el rango solo sale si no pagó.
