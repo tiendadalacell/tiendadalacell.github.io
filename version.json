@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-28T13:17:27.000Z",
-  "notas": "La clave para guardar se pide una vez al año en cada aparato.",
+  "v": "2026-12-29T02:27:36.000Z",
+  "notas": "Calculadora de márgenes corregida: en Por pagos usted escoge si el monto es el total o por quincena.",
   "paginas": {
     "acceder.html": "53",
-    "admin-clientes.html": "242",
-    "admin.html": "133",
+    "admin-clientes.html": "243",
+    "admin.html": "134",
     "app.html": "56",
     "aprobar.html": "24",
     "catalogo.html": "73",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "44",
     "index.html": "66",
-    "panel.html": "108",
+    "panel.html": "109",
     "pedido.html": "40",
     "equipo.html": "24",
     "factura.html": "24",
