@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-30T21:29:54.000Z",
-  "notas": "✨ Precio sugerido en Productos y en Pedidos: le calcula el precio con lo que cobra el proveedor y su ganancia. Solo usted lo ve; no sale en la tienda.",
+  "v": "2026-12-30T22:19:55.000Z",
+  "notas": "👥 En ¿Quién lo tiene?, si otro proveedor tiene la misma teni, sale debajo con su precio, del más barato al más caro. Por ahora con las Nike.",
   "paginas": {
     "acceder.html": "53",
-    "admin-clientes.html": "252",
+    "admin-clientes.html": "253",
     "admin.html": "135",
     "app.html": "56",
     "aprobar.html": "24",

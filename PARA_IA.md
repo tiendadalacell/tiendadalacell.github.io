@@ -316,3 +316,8 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - El dueño pidió que estos precios **no salgan en la tienda**: van cifrados en `DB.pvta` {id: precio} y `DB.pcos` {id: costo a mano}; nunca en `tienda-productos.js`. 0 = quitado (`juntarDB` los une por producto, no se borra la clave).
 - Costo = `DLX_PRECIO.de` (el más alto si hay dos proveedores). Precio = costo ÷ (1 − ganancia), hacia arriba de ₡500 en ₡500.
 - Se abre en Pedidos, o desde Productos con `admin-clientes.html#precio-sugerido`. El precio sale también en ¿Quién lo tiene? y llena la casilla de precio al agregar una compra.
+
+## 👥 La misma teni con otro proveedor (`tenis-iguales.json`, 30/12/2026)
+- `{g:[[id,id…]]}`: productos que son el mismo modelo y color con fotos distintas. Se revisan **a ojo** (el comparador automático se confunde con los fondos). Público: solo ids, **nunca** nombres de proveedor.
+- `quien-lo-tiene.js` → `otrosDe`: en "Es este" muestra los otros proveedores con su precio privado. Hecho: Nike. Falta: las demás marcas y las tenis de niños.
+- Si se quita un producto o cambia su id, quitarlo también de aquí (si falta, no pasa nada).
