@@ -32991,6 +32991,30 @@ window.CATALOGO = [
   "cat": "Muebles",
   "items": [
    {
+    "id": "pjl75641597dfe42",
+    "n": "Sillón cama plegable acolchado 2 en 1",
+    "d": "Se usa como sillón o como cama. Estructura metálica, tela transpirable y brazos con bolsa lateral. Soporta hasta 88 kg. Colores: crema y gris.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5641597dfe429a7b.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "pjl77cc495a7c180",
+    "n": "Mecedora acolchada con brazos metálicos",
+    "d": "Cojín acolchado y estructura metálica negra. Colores: anaranjado, gris, beige, blanco y pata de gallo.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7cc495a7c1802161.jpg",
+    "f": "2026-12-30"
+   },
+   {
     "id": "pjl7da2b7cb8fbe5",
     "n": "Perchero doble con ruedas, repisas y zapatera",
     "d": "Acero reforzado con pintura anticorrosiva. 160 cm de alto, 110 cm de ancho y 55 cm de fondo. Soporta hasta 88 kg. Ruedas con freno y ganchos a los lados.",
@@ -47084,6 +47108,18 @@ window.CATALOGO = [
   "cat": "Bolsos",
   "items": [
    {
+    "id": "pjl7b20b2cae13c0",
+    "n": "Bolso térmico Stanley Mini Cooler",
+    "d": "Mantiene los alimentos frescos. Con bolsillo de cierre y correa ajustable que se quita. Colores: rosado fuerte, rosado claro, palo rosa, negro, celeste, crema, verde agua y azul.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b20b2cae13c000f2.jpg",
+    "f": "2026-12-30"
+   },
+   {
     "id": "pjl61a2a07875f4196ce3",
     "n": "Bolso cruzado celeste estilo Bimba y Lola",
     "d": "Bolso de tela con zippers dorados y faja ancha ajustable con letras.",
@@ -49001,6 +49037,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-30T19:45:15.000Z";
+window.PRODUCTOS_ACT = "2026-12-30T20:12:53.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
