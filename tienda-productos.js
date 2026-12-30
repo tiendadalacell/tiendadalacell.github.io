@@ -24418,6 +24418,18 @@ window.CATALOGO = [
   "cat": "Electrónica",
   "items": [
    {
+    "id": "pne97cfdbd119459",
+    "n": "Micrófono inalámbrico Saeapu TTD-M10 negro",
+    "d": "Conexión UHF, con receptor de conector grande y carga de 5 V. Trae baterías recargables y accesorios.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/7cfdbd1194591b79.jpg",
+    "f": "2026-12-30"
+   },
+   {
     "id": "pne9363c33017c30",
     "n": "Parlante Bluetooth carro deportivo WS-690",
     "d": "Bluetooth, luces LED, batería recargable, USB, MicroSD y radio FM. Colores: negro, rojo y naranja.",
@@ -28890,6 +28902,18 @@ window.CATALOGO = [
  {
   "cat": "Hogar",
   "items": [
+   {
+    "id": "pne9fe8cb1a63163",
+    "n": "Tienda de campaña roja y azul 2 x 2 m",
+    "d": "Para 4 personas. Mide 200 cm de largo, 200 cm de ancho y 140 cm de alto. Impermeable, con ventilación en ambos lados. Incluye bolsa de transporte.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/fe8cb1a63163fd4a.jpg",
+    "f": "2026-12-30"
+   },
    {
     "id": "pne9219243b2ec63",
     "n": "Silla de playa doble plegable",
@@ -48485,6 +48509,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-29T15:35:57.336Z";
+window.PRODUCTOS_ACT = "2026-12-30T15:43:06.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
