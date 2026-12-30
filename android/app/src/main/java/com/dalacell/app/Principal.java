@@ -87,6 +87,7 @@ public class Principal extends Activity {
     @Override
     public void onRequestPermissionsResult(int req, String[] p, int[] r) {
         super.onRequestPermissionsResult(req, p, r);
+        if (req == PERM_LLAM) { llamPaso(true); return; }
         if (req != PERM_UBI) return;
         boolean ok = tieneUbi();
         if (!ok) ubiNegada = true;
@@ -96,6 +97,45 @@ public class Principal extends Activity {
             else aviso("Sin permiso de ubicación: el cliente no lo va a ver en el mapa");
             pendRastreo = null;
         }
+    }
+
+    /* 📞 Llamadas del equipo (solo en DALACELL STORE y Equipo DALACELL) */
+    private static final int PERM_LLAM = 54;
+
+    private boolean conLlamadas() { String p = getPackageName(); return p.equals("com.dalacell.tienda") || p.equals("com.dalacell.equipo"); }
+
+    private boolean tieneP(String p) { return Build.VERSION.SDK_INT < 23 || checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED; }
+
+    private boolean sinAhorro() { return Build.VERSION.SDK_INT < 23 || ((android.os.PowerManager) getSystemService(POWER_SERVICE)).isIgnoringBatteryOptimizations(getPackageName()); }
+
+    private boolean avisosOn() {
+        android.app.NotificationManager nm = (android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        return Build.VERSION.SDK_INT < 24 || nm.areNotificationsEnabled();
+    }
+
+    private boolean pantallaOn() { return Build.VERSION.SDK_INT < 34 || ((android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE)).canUseFullScreenIntent(); }
+
+    /** Pide lo que falta para que timbre con la app cerrada: permisos, batería y pantalla bloqueada. */
+    @SuppressLint("BatteryLife")
+    private void llamPaso(boolean yaPidio) {
+        try {
+            List<String> l = new ArrayList<>();
+            if (!tieneP(Manifest.permission.RECORD_AUDIO)) l.add(Manifest.permission.RECORD_AUDIO);
+            if (Build.VERSION.SDK_INT >= 33 && !tieneP(Manifest.permission.POST_NOTIFICATIONS)) l.add(Manifest.permission.POST_NOTIFICATIONS);
+            if (!l.isEmpty() && !yaPidio) {
+                if (!tieneP(Manifest.permission.CAMERA)) l.add(Manifest.permission.CAMERA);
+                requestPermissions(l.toArray(new String[0]), PERM_LLAM);
+                return;
+            }
+            Uri yo = Uri.parse("package:" + getPackageName());
+            if (!l.isEmpty() || !avisosOn()) {
+                aviso("Entre a Permisos y active Micrófono y Notificaciones");
+                startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, yo));
+            } else if (!sinAhorro()) startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, yo));
+            else if (!pantallaOn()) startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, yo));
+            else aviso("✅ Listo: las llamadas timbran con la app cerrada");
+            Timbre.encender(this);
+        } catch (Exception e) { aviso("No se pudo abrir el permiso"); }
     }
 
     /** Código que se mete en cada página: descargas de archivos e impresión. */
@@ -165,6 +205,7 @@ public class Principal extends Activity {
         setContentView(raiz);
         if (b != null) web.restoreState(b);
         else web.loadUrl(getString(R.string.launch_url));
+        if (conLlamadas()) Timbre.encender(this);
         try {
             IntentFilter f = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
             if (Build.VERSION.SDK_INT >= 33) registerReceiver(listo, f, Context.RECEIVER_EXPORTED); else registerReceiver(listo, f);
@@ -268,6 +309,7 @@ public class Principal extends Activity {
         try { web.stopLoading(); web.loadUrl("about:blank"); } catch (Exception ignored) { }
         moveTaskToBack(true);
         if (Build.VERSION.SDK_INT >= 21) finishAndRemoveTask(); else finishAffinity();
+        if (conLlamadas() && Timbre.activo(this)) return; // sigue pendiente de las llamadas
         new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
             android.os.Process.killProcess(android.os.Process.myPid());
             System.exit(0);
@@ -469,6 +511,31 @@ public class Principal extends Activity {
                 if (!esNuestro(Uri.parse(String.valueOf(w.getUrl())))) return;
                 Recordatorio.cancelar(Principal.this, id);
             });
+        }
+
+        /** 📞 Llamadas del equipo: quién es en este teléfono. */
+        @JavascriptInterface
+        public void llamRegistrar(String json) {
+            runOnUiThread(() -> { if (conLlamadas() && esNuestro(Uri.parse(String.valueOf(w.getUrl())))) Timbre.registrar(Principal.this, json); });
+        }
+
+        @JavascriptInterface
+        public void llamSalir(String q) {
+            runOnUiThread(() -> { if (conLlamadas() && esNuestro(Uri.parse(String.valueOf(w.getUrl())))) Timbre.salir(Principal.this, q); });
+        }
+
+        @JavascriptInterface
+        public void llamAbrir(String json) {
+            runOnUiThread(() -> { if (conLlamadas() && esNuestro(Uri.parse(String.valueOf(w.getUrl())))) startActivity(Llamada.abrir(Principal.this, json)); });
+        }
+
+        @JavascriptInterface
+        public void llamPermisos() { runOnUiThread(() -> { if (conLlamadas()) llamPaso(false); }); }
+
+        @JavascriptInterface
+        public String llamEstado() {
+            if (!conLlamadas()) return "null";
+            return "{\"avisos\":" + avisosOn() + ",\"mic\":" + tieneP(Manifest.permission.RECORD_AUDIO) + ",\"bateria\":" + sinAhorro() + ",\"pantalla\":" + pantallaOn() + "}";
         }
 
         /** 🛵 Entrega en vivo: empieza a mandar la ubicación (también con la pantalla apagada). */

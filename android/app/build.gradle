@@ -46,6 +46,11 @@ android {
             resValue "string", "launch_url", "https://tiendadalacell.github.io/equipo.html"
         }
     }
+    // 📞 Micrófono, cámara y timbre: solo en estas dos apps
+    sourceSets {
+        tienda.manifest.srcFile 'src/llamadas/AndroidManifest.xml'
+        equipo.manifest.srcFile 'src/llamadas/AndroidManifest.xml'
+    }
     signingConfigs {
         firma {
             storeFile ks ? file(ks) : null

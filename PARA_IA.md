@@ -321,3 +321,11 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - `{g:[[id,id…]]}`: productos que son el mismo modelo y color con fotos distintas. Se revisan **a ojo** (el comparador automático se confunde con los fondos). Público: solo ids, **nunca** nombres de proveedor.
 - `quien-lo-tiene.js` → `otrosDe`: en "Es este" muestra los otros proveedores con su precio privado. Hecho: Nike. Falta: las demás marcas y las tenis de niños.
 - Si se quita un producto o cambia su id, quitarlo también de aquí (si falta, no pasa nada).
+
+## 📞 Llamadas del equipo en el Chat (30/12/2026)
+- Voz y video entre el dueño y su equipo. **No** hay llamadas de clientes. Regla del dueño: las llamadas no se mezclan (cada una es de dos personas y de un solo chat; cada quien ve solo las suyas).
+- `LLAMADAS.sql` (después de `EQUIPO.sql`, misma llave `eq1.<quién>.<secreto>`): tablas `llam`, `llam_sen`, `llam_cfg`; funciones `llam_*`. `llam_puede` decide quién llama a quién: el dueño a cualquiera del chat; los demás al dueño, o entre ellos si el chat es de dos. Se activa en Chat → 👥 Equipo → ⚙️ Ajustes de llamadas.
+- Avisos en vivo: `realtime.send` manda solo `toque` al canal secreto de cada persona. Si no llegan, se revisa cada pocos segundos.
+- `llam-red.js` (nube y tonos), `llamadas.js` (`DLX_LLAM`: botones, historial, timbre en la web), `llamada.html` (pantalla, WebRTC; en la web va en un iframe). La usan `equipo-chat.js` y `colaborador.html`.
+- El audio va directo entre teléfonos. Servidor de apoyo (TURN) opcional en `llam_cfg.apoyo`, para datos móviles.
+- APK (solo `tienda` y `equipo`, `src/llamadas/AndroidManifest.xml`): `Timbre.java` queda en primer plano y timbra, `Canal.java` escucha los avisos, `Llamada.java` abre `llamada.html` aparte (con el teléfono bloqueado no se ven las cuentas), `TimbreArranque.java` al encender. Puente: `DalacellApp.llam*` y `DalacellLlam`.
