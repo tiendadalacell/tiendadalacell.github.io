@@ -30667,7 +30667,7 @@ window.CATALOGO = [
    {
     "id": "pne9676696c642a6",
     "n": "Sierra sable DeWalt DCS369B 20 V Max",
-    "d": "A batería, motor sin escobillas. Usa 1 batería de 20 V (requerida).",
+    "d": "A batería, motor sin escobillas. Incluye batería de 20 V.",
     "p": 0,
     "t": [
      "nuevo"
@@ -48509,6 +48509,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-30T15:43:06.000Z";
+window.PRODUCTOS_ACT = "2026-12-30T15:57:47.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
