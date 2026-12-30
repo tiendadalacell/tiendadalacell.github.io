@@ -57,7 +57,7 @@
   /* 📞 Llamadas (llamadas.js): solo con la llave del dueño en este aparato */
   function LL(){ if (!window.DLX_LLAM || window.MODO_SUB) return false; var k = EQN.mia(); if (!EQN.es(k)) return false; var E = equipo(), n = {}; Object.keys(E).forEach(function(i){ n[i] = E[i].n; }); return DLX_LLAM.iniciar(k, n); }
   function iniciar(){
-    if (LL()) DLX_LLAM.cambia(function(id){ if (!$("eqP").hidden && abierto === id) { var i = $("eqF") && $("eqF").querySelector("input"), t = i ? i.value : ""; pintar(); i = $("eqF") && $("eqF").querySelector("input"); if (i) i.value = t; } });
+    if (LL()) DLX_LLAM.cambia(function(id){ if (!$("eqP").hidden && (!id || abierto === id)) { var i = $("eqF") && $("eqF").querySelector("input"), t = i ? i.value : ""; pintar(); i = $("eqF") && $("eqF").querySelector("input"); if (i) i.value = t; } });
     var top = document.querySelector(".top"); if (!top || $("eqBtn")) return;
     var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.id = "eqBtn"; b.innerHTML = '👥 Equipo <b id="eqBd" hidden style="background:#ef4444;color:#fff;border-radius:999px;padding:0 7px;margin-left:4px"></b>';
     var ref = document.getElementById("bArch"); top.insertBefore(b, ref || null);

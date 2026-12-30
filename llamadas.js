@@ -2,7 +2,7 @@
    Lo usan chat-clientes.html (dueño, por equipo-chat.js) y colaborador.html. La llamada se ve en llamada.html.
    © 2026 Bryan Hernández Chaves. Todos los derechos reservados. */
 window.DLX_LLAM = (function(){
-  var ses = null, canal = null, tm = 0, marco = null, vistas = {}, H = {}, alCambiar = null, ultPerd = "", pide = 0;
+  var ses = null, canal = null, tm = 0, marco = null, vistas = {}, H = {}, alCambiar = null, ultPerd = "", pide = 0, act = false;
   var APP = /DalacellApp\//.test(navigator.userAgent), N = window.DalacellApp;
   var nat = function(){ return !!(N && N.llamRegistrar); };
   var esc = function(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
@@ -16,10 +16,16 @@ window.DLX_LLAM = (function(){
     var igual = ses && ses.q === x[1] && ses.s === x[2] && JSON.stringify(ses.nombres) === JSON.stringify(nombres || {});
     if (igual) return true; var otro = !ses || ses.q !== x[1] || ses.s !== x[2];
     ses = { q: x[1], s: x[2], nombres: nombres || {} };
-    if (nat()) { try { N.llamRegistrar(JSON.stringify({ q: ses.q, s: ses.s, nombres: ses.nombres, url: SUPA.url, key: SUPA.key })); } catch (_) {} return true; }
-    if (APP) return true; /* APK vieja: no puede usar el micrófono */
-    if (otro) { if (canal) canal.cerrar(); canal = null; escuchar(); }
+    if (otro) { act = false; if (canal) canal.cerrar(); canal = null; activar(); } else if (act) registrar();
     return true;
+  }
+  function registrar(){ if (nat()) try { N.llamRegistrar(JSON.stringify({ q: ses.q, s: ses.s, nombres: ses.nombres, url: SUPA.url, key: SUPA.key })); } catch (_) {} }
+  /* 📝 Machote: mientras el dueño no pegue LLAMADAS.sql, nadie ve botones, no se piden permisos y la APK no queda pendiente (no gasta batería). */
+  async function activar(){
+    var yo = ses, r; try { r = await LLRED.rpc(ses, "llam_yo"); } catch (e) { if (yo !== ses) return; if (e.st === 404) { if (nat()) try { N.llamSalir(ses.q); } catch (_) {} } else setTimeout(function(){ if (yo === ses && !act) activar(); }, 20000); return; }
+    if (yo !== ses || act || r.no) return; act = true;
+    if (nat()) registrar(); else if (!APP) escuchar(); /* APK vieja: no puede usar el micrófono */
+    if (alCambiar) alCambiar("");
   }
   async function escuchar(){
     var yo = ses; try { var r = await LLRED.rpc(ses, "llam_yo"); if (yo !== ses) return; if (r.no) return; canal = LLRED.canal(r.canal, revisar); }
@@ -59,11 +65,11 @@ window.DLX_LLAM = (function(){
   /* A quién puede llamar en un chat: el dueño a cualquiera; los demás al dueño, o al otro si el chat es de dos. */
   function gente(m){ if (!ses) return []; m = (m || []).filter(function(x){ return x && x !== ses.q && x !== "dueno"; });
     if (ses.q === "dueno") return m; return m.length === 1 ? [m[0], "dueno"] : ["dueno"]; }
-  function botones(conv, m){ var g = gente(m); if (!g.length) return "";
+  function botones(conv, m){ if (!act) return ""; var g = gente(m); if (!g.length) return "";
     return [["tel", "Llamar", 0], ["cam", "Videollamada", 1]].map(function(x){ return '<button type="button" data-llam="' + esc(conv) + '" data-v="' + x[2] + '" data-g="' + esc(g.join(",")) + '" title="' + x[1] + '" aria-label="' + x[1] + '" style="flex:none;display:inline-grid;place-items:center;width:46px;height:42px;padding:0;border:0;border-radius:12px;background:#16a34a;cursor:pointer">' + svg(x[0], "#fff") + "</button>"; }).join(""); }
   /* Historial: se mezcla por hora con los mensajes del mismo chat */
   function hist(conv, ya){
-    var h = H[conv] = H[conv] || { l: [], t: 0 }; if (!ses || (!ya && Date.now() - h.t < 25000)) return h.l; h.t = Date.now();
+    var h = H[conv] = H[conv] || { l: [], t: 0 }; if (!ses || !act || (!ya && Date.now() - h.t < 25000)) return h.l; h.t = Date.now();
     LLRED.rpc(ses, "llam_hist", { conv: conv }).then(function(r){ var l = r.l || []; if (JSON.stringify(l) !== JSON.stringify(h.l)) { h.l = l; if (alCambiar) alCambiar(conv); } }, function(){}); return h.l;
   }
   function mezclar(conv, msgs){ var l = hist(conv).map(function(x){ return { ll: x, f: new Date(x.f).toISOString() }; }); return l.length ? msgs.concat(l).sort(function(a, b){ return a.f < b.f ? -1 : a.f > b.f ? 1 : 0; }) : msgs; }
@@ -76,16 +82,16 @@ window.DLX_LLAM = (function(){
   }
   /* Aviso para dejar el timbre bien puesto en la APK, y servidor de apoyo (solo el dueño) */
   function estado(){ try { return nat() ? JSON.parse(N.llamEstado()) : null; } catch (_) { return null; } }
-  function ajustes(){ if (!ses) return ""; var e = estado(), mal = e && !(e.avisos && e.mic && e.bateria && e.pantalla);
+  function ajustes(){ if (!ses) return ""; var e = estado(), mal = act && e && !(e.avisos && e.mic && e.bateria && e.pantalla);
     return (mal ? '<button type="button" data-llper style="display:block;width:calc(100% - 20px);margin:10px;min-height:48px;text-align:left;border:0;border-radius:12px;padding:10px 14px;background:#b45309;color:#fff;font:700 15px system-ui;cursor:pointer">🔔 Toque aquí para que las llamadas timbren con la app cerrada</button>' : "") +
       (ses.q === "dueno" ? '<button type="button" data-llapo style="margin:10px;border:0;background:none;color:#c4b5fd;text-decoration:underline;font:600 14px system-ui;cursor:pointer;min-height:40px">⚙️ Ajustes de llamadas</button>' : ""); }
   async function apoyo(){
     var d = caja("<b>⚙️ Ajustes de llamadas</b><div data-est role='status' style='display:grid;gap:8px'>Revisando…</div><b style='margin-top:8px'>Servidor de apoyo (opcional)</b><span style='font-size:14px;color:#d6c6f3'>Solo hace falta si con datos móviles no conectan. Se copia del servicio que contrate.</span><label>Direcciones (una por línea)<textarea data-u rows='3' placeholder='turn:…'></textarea></label><label>Usuario<input data-n autocomplete='off'></label><label>Contraseña del servidor<input data-c type='password' autocomplete='new-password'></label><button type='button' data-ok style='" + BT + "'>Guardar</button><span data-m role='status' style='font-size:14px'></span>");
     d.querySelectorAll("label").forEach(function(l){ l.style.cssText = "display:grid;gap:4px;font-size:14px;font-weight:700"; l.lastElementChild.style.cssText = "width:100%;min-height:44px;border-radius:10px;border:1px solid #a855f766;background:#ffffff10;color:#fff;padding:8px 10px;font:16px system-ui"; });
     var q = function(s){ return d.querySelector(s); }; revisa();
-    async function revisa(){ var E = q("[data-est]"); try { await LLRED.rpc(ses, "llam_yo"); E.textContent = "✅ Las llamadas están activadas."; }
+    async function revisa(){ var E = q("[data-est]"); try { await LLRED.rpc(ses, "llam_yo"); E.textContent = "✅ Las llamadas están activadas."; if (!act) activar(); }
       catch (e) { if (e.st !== 404) { E.textContent = "No se pudo revisar. Vea el internet."; return; }
-        E.innerHTML = "<span>⏳ Falta un paso para activarlas:</span><button type='button' data-cop style='" + BT + "'>1. Copiar el código</button><a href='https://supabase.com/dashboard/project/kerqjontlqwzfjljfenv/sql/new' target='_blank' rel='noopener' style='color:#c4b5fd;font-weight:700;min-height:40px;display:flex;align-items:center'>2. Abrir Supabase, pegar y tocar Run ↗</a><button type='button' data-rev style='" + BT + ";background:#15803d'>3. Ya lo hice, revisar</button>";
+        E.innerHTML = "<span>📝 En machote: su equipo todavía no ve las llamadas. Para activarlas:</span><button type='button' data-cop style='" + BT + "'>1. Copiar el código</button><a href='https://supabase.com/dashboard/project/kerqjontlqwzfjljfenv/sql/new' target='_blank' rel='noopener' style='color:#c4b5fd;font-weight:700;min-height:40px;display:flex;align-items:center'>2. Abrir Supabase, pegar y tocar Run ↗</a><button type='button' data-rev style='" + BT + ";background:#15803d'>3. Ya lo hice, revisar</button>";
         E.querySelector("[data-rev]").onclick = revisa;
         E.querySelector("[data-cop]").onclick = async function(){ var b = this; try { var t = await (await fetch("LLAMADAS.sql?_=" + Date.now(), { cache: "no-store" })).text(); if (t.indexOf("llam_iniciar") < 0) throw 0;
           try { await navigator.clipboard.writeText(t); } catch (_) { var x = document.createElement("textarea"); x.value = t; d.appendChild(x); x.select(); var si = document.execCommand("copy"); x.remove(); if (!si) throw 0; } b.textContent = "✅ Copiado"; } catch (_) { b.textContent = "No se pudo copiar. Intente otra vez."; } }; } }
