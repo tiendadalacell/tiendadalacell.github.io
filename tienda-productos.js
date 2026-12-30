@@ -40702,6 +40702,306 @@ window.CATALOGO = [
   "cat": "Camisetas de hombre",
   "items": [
    {
+    "id": "ptl7f71cfb26d7f3",
+    "n": "Camiseta BOSS con franja, gris",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f71cfb26d7f3c721.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl7e0ad773ecce8",
+    "n": "Camiseta BOSS con franja, azul",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e0ad773ecce8f5a4.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl7ed426353cdff",
+    "n": "Camiseta BOSS con franja, blanca",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ed426353cdff90f1.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl78963c3bc812e",
+    "n": "Camiseta BOSS con franja, negra",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/8963c3bc812eb6a4.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl7e7948a47843f",
+    "n": "Camiseta Porsche BOSS, azul",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e7948a47843f2773.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl7bafa2e0970de",
+    "n": "Camiseta Porsche BOSS, negra",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/bafa2e0970de63a2.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl706b467e93d28",
+    "n": "Camiseta Porsche BOSS, blanca",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/06b467e93d284cc0.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl74f4961b7a984",
+    "n": "Camiseta Porsche BOSS, crema",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4f4961b7a984561e.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl752f48733e666",
+    "n": "Camiseta Porsche BOSS, gris",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/52f48733e666d91b.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl7b4aa53215698",
+    "n": "Camiseta BOSS letras grandes, azul",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b4aa53215698e1ca.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl723ec59ffbc89",
+    "n": "Camiseta BOSS letras grandes, blanca",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/23ec59ffbc899e47.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl7d312fcfe6b10",
+    "n": "Camiseta BOSS letras grandes, crema",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d312fcfe6b10b7c2.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl792e7adc8a648",
+    "n": "Camiseta BOSS letras grandes, negra",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/92e7adc8a648559b.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl7c1d0fcf3b7da",
+    "n": "Camiseta BOSS líneas horizontales, blanca",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c1d0fcf3b7da7f2d.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl7f5bfd019f360",
+    "n": "Camiseta BOSS líneas horizontales, negra",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f5bfd019f360cccf.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl7f4792649e420",
+    "n": "Camiseta BOSS líneas horizontales, azul",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/f4792649e4208da2.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl73f72e023ff04",
+    "n": "Camiseta BOSS líneas horizontales, verde",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3f72e023ff04c0b8.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl7b836c7ba62e5",
+    "n": "Camiseta BOSS recuadro, azul",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/b836c7ba62e5c7a2.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl7c00739da78a7",
+    "n": "Camiseta BOSS recuadro, blanca",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c00739da78a779eb.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl753b5d6d95cb4",
+    "n": "Camiseta BOSS recuadro, crema",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/53b5d6d95cb4ada7.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl74c5c40caf942",
+    "n": "Camiseta BOSS recuadro, negra",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4c5c40caf9422386.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl7d93dfaf34c72",
+    "n": "Camiseta BOSS líneas verticales, gris oscuro",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/d93dfaf34c72d9be.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl76ff82bc123c8",
+    "n": "Camiseta BOSS líneas verticales, azul",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6ff82bc123c8c8f8.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl793458d0b6c06",
+    "n": "Camiseta BOSS líneas verticales, blanca",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/93458d0b6c06b9b9.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl76f79b5622002",
+    "n": "Camiseta BOSS líneas verticales, negra",
+    "d": "Para hombre. Pregunte por las tallas disponibles.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/6f79b5622002e8d7.jpg",
+    "f": "2026-12-30"
+   },
+   {
     "id": "pdr61a2a0831d1e68aeb1",
     "n": "Camiseta acid wash café",
     "d": "Para hombre. 220 gramos. Tallas S, M, L, XL, XXL y XXXL.",
@@ -47752,6 +48052,90 @@ window.CATALOGO = [
   "cat": "Bultos",
   "items": [
    {
+    "id": "ptl79690cd1eabfc",
+    "n": "Bulto escolar Skye lila con lonchera y cartuchera",
+    "d": "Set de 3 piezas: bulto, lonchera y cartuchera.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9690cd1eabfc82cb.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl7410b0bc9be15",
+    "n": "Bulto escolar Mickey azul con ruedas, lonchera y cartuchera",
+    "d": "Set de 3 piezas: bulto, lonchera y cartuchera. Con ruedas y manigueta.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/410b0bc9be1586e3.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl705a029b90c75",
+    "n": "Bulto escolar Princesas fucsia con lonchera y cartuchera",
+    "d": "Set de 3 piezas: bulto, lonchera y cartuchera.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/05a029b90c750f83.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl7ee239577a7dd",
+    "n": "Bulto escolar Capitán América azul con lonchera y cartuchera",
+    "d": "Set de 3 piezas: bulto, lonchera y cartuchera.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/ee239577a7dde333.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl70e450ba5b89a",
+    "n": "Bulto escolar Minnie fucsia con ruedas, lonchera y cartuchera",
+    "d": "Set de 3 piezas: bulto, lonchera y cartuchera. Con ruedas y manigueta.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/0e450ba5b89a2a54.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl72b5565d0ed17",
+    "n": "Bulto escolar Princesa Sofía morado con lonchera y cartuchera",
+    "d": "Set de 3 piezas: bulto, lonchera y cartuchera.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2b5565d0ed178189.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "ptl73e6847965c58",
+    "n": "Bulto escolar Spider-Man 3D gris con ruedas, lonchera y cartuchera",
+    "d": "Set de 3 piezas: bulto, lonchera y cartuchera. Con ruedas y manigueta.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/3e6847965c58ad19.jpg",
+    "f": "2026-12-30"
+   },
+   {
     "id": "pjv1a274f3d1271af",
     "n": "Bulto 1",
     "d": "",
@@ -48617,6 +49001,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-30T19:07:12.000Z";
+window.PRODUCTOS_ACT = "2026-12-30T19:45:15.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
