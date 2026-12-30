@@ -111,13 +111,24 @@
     if ($("fabB")) return;
     var w = document.createElement("div"); w.id = "fabW";
     w.innerHTML = '<div id="fabM" hidden><button type="button" data-f="fac">🧾 <span>Nueva factura</span></button><button type="button" data-f="abo">💵 <span>Registrar abono</span></button>' +
-      '<button type="button" data-f="ped">🛒 <span>Registrar pedido</span></button><button type="button" data-f="men">🛵 <span>Entregas de mensajeros</span></button><button type="button" data-f="bus">🔎 <span>Buscar</span></button></div>' +
+      '<button type="button" data-f="ped">🛒 <span>Registrar pedido</span></button><button type="button" data-f="men">🛵 <span>Entregas de mensajeros</span></button><button type="button" data-f="bus">🔎 <span>Buscar</span></button>' +
+      '<button type="button" data-t="mgfB">🧮 <span>Calculadora</span></button><button type="button" data-t="dlxAtras">← <span>Atrás</span></button><button type="button" data-t="nubeChip">☁️ <span>Nube</span></button><button type="button" data-t="driveChip">📁 <span>Copias en Drive</span></button></div>' +
       '<button type="button" id="fabB" aria-label="Agregar">+</button>';
     document.body.appendChild(w);
     var M = $("fabM"), B = $("fabB"), tog = function(v){ M.hidden = !v; B.classList.toggle("on", v); };
-    B.onclick = function(){ tog(M.hidden); };
+    /* Los botones flotantes van dentro del "+" para que no tapen los montos (30/12/2026) */
+    var st = document.createElement("style");
+    st.textContent = "body:not(.locked):has(#fabB) :is(#mgfB,#dlxAtras,#nubeChip,#driveChip){display:none!important}" +
+      "html #fabM{max-height:calc(100dvh - 110px);overflow-y:auto}html #fabM button[hidden]{display:none}" +
+      "#fabW.aviso:after{content:'';position:absolute;right:0;bottom:44px;width:14px;height:14px;border-radius:50%;background:#F59E0B;border:2px solid #fff;pointer-events:none}";
+    document.head.appendChild(st);
+    var pend = function(){ w.classList.toggle("aviso", ["nubeChip","driveChip"].some(function(id){ var i = document.querySelector("#" + id + " i"); return !!i && !/34, 197, 94|22c55e/i.test(i.style.background); })); };
+    setInterval(pend, 2000);
+    B.onclick = function(){ M.querySelectorAll("[data-t]").forEach(function(x){ x.hidden = !$(x.dataset.t); }); tog(M.hidden); };
     document.addEventListener("click", function(e){ if (!M.hidden && !e.target.closest("#fabW")) tog(false); });
-    M.onclick = function(e){ var b = e.target.closest("[data-f]"); if (!b) return; tog(false); var k = b.dataset.f;
+    M.onclick = function(e){ var t = e.target.closest("[data-t]");
+      if (t) { e.stopPropagation(); tog(false); var o = $(t.dataset.t); if (o) o.click(); return; }
+      var b = e.target.closest("[data-f]"); if (!b) return; tog(false); var k = b.dataset.f;
       if (k === "fac") { irFacturas(""); setTimeout(function(){ var n = $("newC"); if (n) n.click(); }, 200); }
       else if (k === "abo") { abrir(); setTimeout(function(){ var r = $("gbR"); if (r) r.innerHTML = '<p class="vacio">💵 Escriba el nombre o teléfono del cliente para abrir su cuenta y anotar el abono.</p>'; }, 60); }
       else if (k === "ped") { location.hash = "#pedidos"; setTimeout(function(){ var n = $("pdNew"); if (n) n.click(); }, 300); }

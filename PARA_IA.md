@@ -300,3 +300,6 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - `prQ` y `cQ` esperan 220 ms antes de redibujar. `prRender`, `clRender` y `abRender` van dentro de `prUna()`: `prInfo` se calcula una vez por préstamo y por dibujo (`prMem`), y se olvida al terminar. No cambie préstamos dentro de esas funciones. `prFecha` recuerda resultados.
 - `clientKey` se prepara solo cuando no se toca la pantalla (`ultToque`). `revisar()` pregunta con HEAD antes de bajar `clientes.js`. `icono-vivo.js` no se anima en celulares.
 - "Cuánto ha pagado por" (`cuoTabla`) muestra la fecha del abono; el rango solo sale si no pagó.
+
+## Botones flotantes dentro del "+" (30/12/2026)
+- En Clientes, `admin-mejoras.js` esconde `#mgfB`, `#dlxAtras`, `#nubeChip` y `#driveChip` y los abre desde `#fabM` (`data-t` = id del botón, se le hace `.click()`). Punto naranja en el "+" si la nube o Drive tienen pendiente.
