@@ -28929,7 +28929,7 @@ window.CATALOGO = [
    {
     "id": "pne9cf01fb172b4f",
     "n": "Tienda de campaña y parrilla circular 5010",
-    "d": "Tienda de 2.12 m x 2.12 m y 1.70 m de alto. Parrilla circular portátil.",
+    "d": "Se venden juntas. Tienda de campaña: alto 1.70 m, largo 2.12 m, ancho 2.12 m. Parrilla circular 5010.",
     "p": 0,
     "t": [
      "nuevo"
@@ -48509,6 +48509,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-30T15:57:47.000Z";
+window.PRODUCTOS_ACT = "2026-12-30T16:05:40.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
