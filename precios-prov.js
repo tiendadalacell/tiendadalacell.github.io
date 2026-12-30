@@ -83,5 +83,5 @@
         await guardar(function(l){ l.propias = Object.assign({}, l.propias); var ant = l.propias[N] || {}, z = {}; Object.keys(ant).forEach(function(k){ if (k.length > 1) z[k] = ant[k]; }); l.propias[N] = Object.assign({}, o, Object.assign(z, o)); l.prov = l.prov.filter(function(x){ return x.toUpperCase() !== N; }); });
         L = LP(); pinta(); }; }
     M.innerHTML = "<p>Cargando…</p>"; Promise.all([listo(), window.DLX_QLT.cargar()]).then(pinta); }
-  window.DLX_PRECIO = { de: de, html: html, listo: listo, leer: leer, leerPropia: leerPropia, hoja: hoja };
+  window.DLX_PRECIO = { de: de, html: html, lleva: lleva, listo: listo, leer: leer, leerPropia: leerPropia, hoja: hoja };
 })();

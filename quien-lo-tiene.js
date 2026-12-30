@@ -155,7 +155,7 @@
   function traerFresco(){ if (FRESCO) return Promise.resolve(); return PF || (PF = texto("tienda-productos.js").then(ponerFresco).catch(function(){}).then(function(){ PF = null; })); }
   function productos(){ var L = [], vis = {};
     [FRESCO, root.CATALOGO_TODO || root.CATALOGO, root.BORRADOR && root.BORRADOR.C].forEach(function(C){ (C || []).forEach(function(c){ (c.items || []).forEach(function(i){
-      if (i.img && String(i.n || "").trim() && !vis[i.id]) { vis[i.id] = 1; L.push({ id: i.id, n: i.n, cat: c.cat, img: i.img }); } }); }); });
+      if (i.img && String(i.n || "").trim() && !vis[i.id]) { vis[i.id] = 1; L.push({ id: i.id, n: i.n, cat: c.cat, img: i.img, p: +i.p || 0 }); } }); }); });
     return L; }
   function llave(p){ return /^data:/.test(p.img) ? "id:" + p.id : String(p.img).split("?")[0]; }
   function leerExtra(){ if (EXTRA) return EXTRA; try { EXTRA = JSON.parse(localStorage.getItem("dalacell-huellas-extra") || "{}") || {}; } catch (_) { EXTRA = {}; } return EXTRA; }
@@ -254,7 +254,7 @@
       var talla = $("qltT").value.trim(), pvs = listaPVs();
       $("qltR").innerHTML = R.map(function(x, i){
         return '<div class="it' + (x.ex ? " ex" : "") + '"><img src="' + esc(x.p.img) + '" alt="" loading="lazy"><div class="tx">' +
-          '<span class="tag ' + (x.ex ? "ok\">✅ Es este" : "pa\">🤔 Parecido") + '</span><br><b>' + esc(x.p.n) + '</b><br><small style="color:#a78bfa">' + esc(x.p.cat) + "</small>" + (root.DLX_PRECIO ? root.DLX_PRECIO.html(x.p.id, x.p.cat, x.pv) : "") +
+          '<span class="tag ' + (x.ex ? "ok\">✅ Es este" : "pa\">🤔 Parecido") + '</span><br><b>' + esc(x.p.n) + '</b><br><small style="color:#a78bfa">' + esc(x.p.cat) + "</small>" + (root.DLX_PRECIO ? root.DLX_PRECIO.html(x.p.id, x.p.cat, x.pv) : "") + (root.DLX_PSUG ? root.DLX_PSUG.linea(x.p.id) : "") +
           (x.pv.length ? x.pv.map(function(n){ var p = pvs.find(function(z){ return String(z.n).toUpperCase() === String(n).toUpperCase(); }) || { n: n };
               return '<div class="pv"><b>🤝 ' + esc(n) + '</b><small style="color:#c4b5fd">' + esc(p.tel || p.web || "") + '</small><button type="button" data-i="' + i + '" data-pv="' + esc(n) + '">📲 Pedir' + (talla ? " (" + esc(talla) + ")" : "") + "</button></div>"; }).join("")
             : '<div class="pv"><small style="color:#fde68a">⚠️ Sin proveedor ligado. Lígüelo en Productos → Proveedor de cada producto.</small></div>') +

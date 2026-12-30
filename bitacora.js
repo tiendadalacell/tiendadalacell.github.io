@@ -45,6 +45,7 @@
       lista(a.ab,b.ab,function(x,y){var w=y||x,s=n+": "+din(w.m)+" · "+fec(w.f);O.push(!x?["+","Cobró cuota de "+s]:!y?["-","Eliminó cuota de "+s]:["~","Cambió cuota de "+s+(+x.m!==+y.m?" (antes "+din(x.m)+")":"")])})});
     var pe=[];porId(A.pedidos,B.pedidos,function(p,i){return p.id||p.num||i},function(a,b){var z=b||a,n=(z.num||"")+" "+(z.n||"");if(!a)pe.push(["+","Entró pedido "+n+": "+(z.d||"").slice(0,80)]);else if(!b)pe.push(["-","Eliminó pedido "+n]);else if(a.est!==b.est)pe.push(["~","Pedido "+n+": "+(a.est||"")+" → "+b.est]);else{var x=(a.ment||{}).est,y=(b.ment||{}).est;if(x!==y)pe.push(["~","Pedido "+n+" · mensajero: "+(x||"—")+" → "+(y||"—")])}});
     var pp=0,m=A.prodProv||{},w=B.prodProv||{};Object.keys(w).forEach(function(k){if(!igual(m[k],w[k]))pp++});Object.keys(m).forEach(function(k){if(!(k in w))pp++});if(pp)X.push(["~","Cambió el proveedor de "+pp+" producto"+(pp>1?"s":"")]);
+    var pt=0,t1=A.pvta||{},t2=B.pvta||{};Object.keys(t2).forEach(function(k){if((+t1[k]||0)!==(+t2[k]||0))pt++});if(pt)X.push(["~","Cambió el precio de venta privado de "+pt+" producto"+(pt>1?"s":"")]);
     [["colabs","colaboradores o mensajeros"],["colPag","pagos de comisión a colaboradores"],["emp","empleados"],["empPag","pagos de planilla"],["empCfg","configuración de planilla"],["cierres","cierres de mensajeros"],["prestCli","clientes de préstamos"]].forEach(function(k){if(!igual(A[k[0]],B[k[0]]))X.push(["~","Cambió "+k[1]])});
     poner("clientes",V);poner("pagos",P);poner("prestamos",O);poner("pedidos",pe);poner("equipo",X)}
 

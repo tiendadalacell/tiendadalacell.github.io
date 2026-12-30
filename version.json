@@ -1,10 +1,10 @@
 {
-  "v": "2026-12-30T19:09:25.000Z",
-  "notas": "En Pagos por quincena cada cliente tiene un check de No cobrable: sale de la lista sin borrar nada y lo puede devolver desde el botón No cobrables.",
+  "v": "2026-12-30T21:29:54.000Z",
+  "notas": "✨ Precio sugerido en Productos y en Pedidos: le calcula el precio con lo que cobra el proveedor y su ganancia. Solo usted lo ve; no sale en la tienda.",
   "paginas": {
     "acceder.html": "53",
-    "admin-clientes.html": "251",
-    "admin.html": "134",
+    "admin-clientes.html": "252",
+    "admin.html": "135",
     "app.html": "56",
     "aprobar.html": "24",
     "catalogo.html": "73",

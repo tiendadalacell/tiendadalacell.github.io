@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"251"};</script><script src="bitacora.js?v=7"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"252"};</script><script src="bitacora.js?v=8"></script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -583,7 +583,7 @@ div:has(> input:not(.nlock)) .nbtn{display:none}
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><meta name="theme-color" content="#7C3AED"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DALACELL STORE"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <link rel="stylesheet" href="tema-interno.css?v=2"><link rel="stylesheet" href="tema-admin.css?v=8"><script src="admin-mejoras.js?v=8" defer></script><script src="supabase-config.js"></script><script src="equipo-nube.js?v=1"></script>
-<script src="prov-wa.js?v=2"></script><script src="quien-lo-tiene.js?v=8" defer></script><script src="precios-prov.js?v=4" defer></script>
+<script src="prov-wa.js?v=2"></script><script src="quien-lo-tiene.js?v=9" defer></script><script src="precios-prov.js?v=5" defer></script><script src="precio-sugerido.js?v=1" defer></script>
 <style>/* Menú de arriba: botones con ícono, ordenados y que quepan todos (sin barra para deslizar) */
 nav.atabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px;max-width:none!important;width:100%;overflow:visible!important;padding:6px!important;border-radius:16px!important;background:var(--chip)}
 nav.atabs a{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:8px 4px!important;border-radius:12px!important;text-align:center;font:700 .78rem/1.1 var(--body,system-ui)!important;color:var(--muted);white-space:nowrap;text-decoration:none;transition:transform .16s ease,background .16s,box-shadow .16s,color .16s;-webkit-tap-highlight-color:transparent}
@@ -818,7 +818,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   </div>
 
   <div class="wrap pagos" id="pedidos" hidden>
-    <div class="ctop"><h2 class="ptit">Pedidos</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn main" id="eqB" type="button">Equipo</button><button class="btn main" id="pdInfB" type="button">🛵 Entregas (informe)</button><button class="btn ok" id="pdLlamB" type="button">📞 Llamar mensajero</button><button class="btn ghost" id="pdChats" type="button" onclick="window.__dlxChatAbrir&&window.__dlxChatAbrir()">💬 Chats</button><button class="btn main" id="pdQlt" type="button" title="Suba la foto que le mandó el cliente y vea qué proveedor la tiene" onclick="window.DLX_QUIEN_LO_TIENE?DLX_QUIEN_LO_TIENE():alert('Un momento, todavía está cargando. Toque otra vez.')">🔎 ¿Quién lo tiene?</button><button class="btn main" id="pdLpr" type="button" title="Lo que le cobra el proveedor, según la letra de la foto. Solo usted lo ve" onclick="window.DLX_PRECIO?DLX_PRECIO.hoja():alert('Un momento, todavía está cargando. Toque otra vez.')">💲 Lista de precios</button><button class="btn main" id="pdNew">+ Registrar pedido</button></div></div>
+    <div class="ctop"><h2 class="ptit">Pedidos</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn main" id="eqB" type="button">Equipo</button><button class="btn main" id="pdInfB" type="button">🛵 Entregas (informe)</button><button class="btn ok" id="pdLlamB" type="button">📞 Llamar mensajero</button><button class="btn ghost" id="pdChats" type="button" onclick="window.__dlxChatAbrir&&window.__dlxChatAbrir()">💬 Chats</button><button class="btn main" id="pdQlt" type="button" title="Suba la foto que le mandó el cliente y vea qué proveedor la tiene" onclick="window.DLX_QUIEN_LO_TIENE?DLX_QUIEN_LO_TIENE():alert('Un momento, todavía está cargando. Toque otra vez.')">🔎 ¿Quién lo tiene?</button><button class="btn main" id="pdLpr" type="button" title="Lo que le cobra el proveedor, según la letra de la foto. Solo usted lo ve" onclick="window.DLX_PRECIO?DLX_PRECIO.hoja():alert('Un momento, todavía está cargando. Toque otra vez.')">💲 Lista de precios</button><button class="btn main" id="pdPsu" type="button" title="Costo del proveedor más su ganancia. Solo usted lo ve" onclick="window.DLX_PSUG?DLX_PSUG.abrir():alert('Un momento, todavía está cargando. Toque otra vez.')">✨ Precio sugerido</button><button class="btn main" id="pdNew">+ Registrar pedido</button></div></div>
     <div class="pk" id="pdK"></div>
     <div class="panel cf" style="grid-template-columns:1fr 1.4fr">
       <div><label for="pdQ">Buscar</label><input id="pdQ" type="search" placeholder="Nombre, teléfono, número de pedido o producto" autocomplete="off"></div>
@@ -1495,9 +1495,9 @@ function renderEditor(){
   $("eDel").onclick=e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent="¿Seguro? Toca otra vez para borrar";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Borrar este cliente"}},3500);return}
     DB.clientes=DB.clientes.filter(x=>x!==c);(DB.borr=DB.borr||{})[c.id]=today();cur=null;saveDraft();renderList();renderEditor();$("layout").classList.remove("editing");toast("Cliente borrado")};
   {const inp=$("cD"),box=$("cDsug");let L=[],ix=-1;
-    const elegir=i=>{inp.value=i.n;if(+i.p>0&&!$("cP").value)$("cP").value=i.p;box.hidden=true;$("cP").focus()};
+    const pvt=i=>+i.p||+((DB.pvta||{})[i.id])||0;const elegir=i=>{inp.value=i.n;if(pvt(i)>0&&!$("cP").value)$("cP").value=pvt(i);box.hidden=true;$("cP").focus()};
     const pinta=()=>{L=prodBuscar(inp.value);ix=-1;if(!inp.value.trim()||!L.length){box.hidden=!inp.value.trim();box.innerHTML=inp.value.trim()?'<div class="cdn">No está en la lista: se guarda como lo escribió ✍️</div>':"";return}
-      box.innerHTML=L.map((i,k)=>`<button type="button" data-k="${k}">${i.img?`<img src="${esc(i.img)}" alt="" loading="lazy">`:"<i>📦</i>"}<span><b>${esc(i.n)}</b><small>${esc(i.cat||"")}${+i.p>0?" · "+money(+i.p):""}${i.bor?" · borrador":""}</small></span></button>`).join("");box.hidden=false};
+      box.innerHTML=L.map((i,k)=>`<button type="button" data-k="${k}">${i.img?`<img src="${esc(i.img)}" alt="" loading="lazy">`:"<i>📦</i>"}<span><b>${esc(i.n)}</b><small>${esc(i.cat||"")}${pvt(i)>0?" · "+money(pvt(i)):""}${i.bor?" · borrador":""}</small></span></button>`).join("");box.hidden=false};
     inp.oninput=pinta;inp.onfocus=()=>{if(inp.value.trim())pinta()};
     box.onpointerdown=e=>e.preventDefault();box.onclick=e=>{const b=e.target.closest("[data-k]");if(b)elegir(L[+b.dataset.k])};
     inp.onblur=()=>setTimeout(()=>{box.hidden=true},150);
@@ -3073,6 +3073,7 @@ function juntarDB(B,L,R){B=B||{clientes:[]};
     (l||[]).forEach(x=>{const k=id(x);if(Rm.has(k))out.push(fn(Bm.get(k),x,Rm.get(k)));else if(!Bm.has(k))out.push(x)});
     (r||[]).forEach(x=>{const k=id(x);if(!Lm.has(k)&&!Bm.has(k))out.push(x)});return out};
   const M=campos(B,L,R,["clientes","prest","pedidos","prestCli","emp","empPag","dudas"]);
+  ["pvta","pcos"].forEach(k=>{if(L[k]||R[k])M[k]=campos((B||{})[k]||{},L[k]||{},R[k]||{},[])});/* ✨ precios privados: se juntan producto por producto */
   if(L.emp||R.emp)M.emp=porId(B.emp,L.emp,R.emp,x=>x.id,(b,l,r)=>campos(b,l,r,[]));
   if(L.empPag||R.empPag){const v=new Set();M.empPag=porId(B.empPag,L.empPag,R.empPag,x=>x.id,(b,l,r)=>campos(b,l,r,[])).filter(x=>{const k=x.eid+x.de+x.a;if(v.has(k))return false;v.add(k);return true})}
   M.clientes=porId(B.clientes,L.clientes,R.clientes,c=>c.id,(b,l,r)=>{const o=campos(b,l,r,["compras","abonos"]);o.compras=lista(b&&b.compras,l.compras,r.compras,kC,{t:"c",k:l.id});o.abonos=lista(b&&b.abonos,l.abonos,r.abonos,kA,{t:"a",k:l.id});return o});
