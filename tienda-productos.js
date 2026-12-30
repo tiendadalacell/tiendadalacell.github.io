@@ -28903,6 +28903,78 @@ window.CATALOGO = [
   "cat": "Hogar",
   "items": [
    {
+    "id": "pjl759d3cf7d32ee",
+    "n": "Silla plegable de playa y camping negra",
+    "d": "Con brazos y portavasos. Se pliega para llevarla fácil a la playa, al río o a acampar.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/59d3cf7d32eed467.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "pjl7e635aa2e82b8",
+    "n": "Silla reclinable plegable gravedad cero negra",
+    "d": "Reclinable, con almohada, brazos y bandeja con portavasos. Para la casa, la piscina o la playa.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/e635aa2e82b8e350.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "pjl72b6aed0065d1",
+    "n": "Silla plegable acolchada para camping",
+    "d": "Respaldar acolchado, brazos, portavasos y bolsa lateral. Colores: verde y azul.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/2b6aed0065d156d4.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "pjl75fa56220c080",
+    "n": "Tienda de campaña de armado rápido",
+    "d": "Estructura que se abre tipo paraguas, con puerta de malla y cierre. Colores: verde y café, con azul a los lados.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/5fa56220c0802c69.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "pjl7daa6dcefea94",
+    "n": "Mini fuente de chocolate eléctrica",
+    "d": "De 3 niveles. Mide 21 cm de alto y 14.5 cm de ancho. Para fiestas, frutas y postres.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/daa6dcefea94d61f.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "pjl7358eff92e6cb",
+    "n": "Olla eléctrica para derretir chocolate",
+    "d": "También sirve para mantequilla o leche. Olla interna removible de 10 cm, con rejilla, espátula, tenedores y moldes. Colores: amarillo y coral.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/358eff92e6cb39bb.jpg",
+    "f": "2026-12-30"
+   },
+   {
     "id": "pne9fe8cb1a63163",
     "n": "Tienda de campaña roja y azul 2 x 2 m",
     "d": "Para 4 personas. Mide 200 cm de largo, 200 cm de ancho y 140 cm de alto. Impermeable, con ventilación en ambos lados. Incluye bolsa de transporte.",
@@ -30665,6 +30737,18 @@ window.CATALOGO = [
   "cat": "Otros",
   "items": [
    {
+    "id": "pjl74d4d8e4ba587",
+    "n": "Libreta de Harry Potter con separadores",
+    "d": "Con espiral, hojas decoradas y tapa con escudo. 4 diseños diferentes.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/4d4d8e4ba587ec36.jpg",
+    "f": "2026-12-30"
+   },
+   {
     "id": "pne9676696c642a6",
     "n": "Sierra sable DeWalt DCS369B 20 V Max",
     "d": "A batería, motor sin escobillas. Incluye batería de 20 V.",
@@ -31899,6 +31983,30 @@ window.CATALOGO = [
  {
   "cat": "Bebés y juguetes",
   "items": [
+   {
+    "id": "pjl79f1e0014d90f",
+    "n": "Bingo Lotto con tómbola manual",
+    "d": "Trae 90 bolas numeradas y 24 cartillas. Base de 27 x 27 cm.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/9f1e0014d90f355e.jpg",
+    "f": "2026-12-30"
+   },
+   {
+    "id": "pjl7c57a3f335ff3",
+    "n": "Juego de mesa El Ahorcado",
+    "d": "Para adivinar la palabra. Trae muñeco con base, letras, tablero y tarjetas.",
+    "p": 0,
+    "t": [
+     "nuevo"
+    ],
+    "ic": "chip",
+    "img": "fotos/c57a3f335ff3e107.jpg",
+    "f": "2026-12-30"
+   },
    {
     "id": "pjl61a2a07875f4dff0c0",
     "n": "Bloques para armar Mecha 2 en 1 robot y carro C5237",
@@ -48509,6 +48617,6 @@ window.CATALOGO = [
   ]
  }
 ];
-window.PRODUCTOS_ACT = "2026-12-30T16:05:40.000Z";
+window.PRODUCTOS_ACT = "2026-12-30T19:07:12.000Z";
 // Los productos sin nombre o sin foto se guardan, pero no salen en la tienda; los que no tienen precio salen como Consultar precio
 window.CATALOGO_TODO=window.CATALOGO;window.CATALOGO=window.CATALOGO.map(function(c){return Object.assign({},c,{items:c.items.filter(function(i){return String(i.n||"").trim()&&i.img})})}).filter(function(c){return c.items.length});
