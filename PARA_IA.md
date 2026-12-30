@@ -303,3 +303,8 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 
 ## Botones flotantes dentro del "+" (30/12/2026)
 - En Clientes, `admin-mejoras.js` esconde `#mgfB`, `#dlxAtras`, `#nubeChip` y `#driveChip` y los abre desde `#fabM` (`data-t` = id del botón, se le hace `.click()`). Punto naranja en el "+" si la nube o Drive tienen pendiente.
+
+## 💳 Pagos por quincena (`pagos-quincena.js`, 30/12/2026)
+- Botón en Facturación (`data-pq`). Lista cuentas con saldo y sin `nocob`: Sin cuota / Con cuota / Todos, con lo pagado en las últimas 4 quincenas. "Ver sus pagos" abre todas (hasta 24).
+- Guarda en `c.cuo={m,per}`, la misma cuota de la ficha, con `saveDraft` (pide la clave si toca). Si se cancela, no cambia. Respeta el periodo Mensual o Semanal ya puesto; Completo/Faltó solo sale en cuota quincenal.
+- "Suele pagar" es la mediana de lo pagado por quincena; es sugerencia y no se guarda sola. Los abonos sin fecha salen aparte.

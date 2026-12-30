@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-30T13:15:58.000Z",
-  "notas": "Los botones flotantes ahora están juntos dentro del botón +, para que no tapen los montos.",
+  "v": "2026-12-30T13:25:04.000Z",
+  "notas": "Nuevo en Facturación: Pagos por quincena. Vea quién no tiene cuota puesta y cuánto ha pagado cada cliente por quincena.",
   "paginas": {
     "acceder.html": "53",
-    "admin-clientes.html": "247",
+    "admin-clientes.html": "248",
     "admin.html": "134",
     "app.html": "56",
     "aprobar.html": "24",
