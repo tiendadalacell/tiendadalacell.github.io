@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-30T13:25:04.000Z",
-  "notas": "Nuevo en Facturación: Pagos por quincena. Vea quién no tiene cuota puesta y cuánto ha pagado cada cliente por quincena.",
+  "v": "2026-12-30T13:40:36.000Z",
+  "notas": "En Pagos por quincena ya puede poner qué día paga cada cliente: por quincena, por mes, por semana o una fecha exacta.",
   "paginas": {
     "acceder.html": "53",
-    "admin-clientes.html": "248",
+    "admin-clientes.html": "249",
     "admin.html": "134",
     "app.html": "56",
     "aprobar.html": "24",

@@ -102,7 +102,7 @@
   async function guarda(fn,bien,si){fn();try{await H().saveDraft()}catch(_){}if(si())H().toast(bien);try{H().renderList();H().renderEditor()}catch(_){}pinta()}
   var cli=function(id){return D().clientes.find(function(c){return c.id===id})};
   function cuotas(){var X=cambios(ord(delId(gid)));if(!X.length)return;var id=X.map(function(x){return[x.c.id,x.m]});
-    guarda(function(){X.forEach(function(x){if(x.m>0)x.c.cuo={m:x.m,per:(x.c.cuo&&x.c.cuo.per)||"Quincenal"};else delete x.c.cuo})},"✅ Cuota guardada",function(){return id.every(function(y){var c=cli(y[0]);return N(c.cuo&&c.cuo.m)===y[1]})})}
+    guarda(function(){X.forEach(function(x){if(x.m>0)x.c.cuo=Object.assign({},x.c.cuo,{m:x.m,per:(x.c.cuo&&x.c.cuo.per)||"Quincenal"});else delete x.c.cuo})},"✅ Cuota guardada",function(){return id.every(function(y){var c=cli(y[0]);return N(c.cuo&&c.cuo.m)===y[1]})})}
   function ligar(id){var A=delId(modo),B=cli(id),g="g"+Date.now().toString(36);modo="";q="";guarda(function(){A.concat([B]).forEach(function(c){c.jun=g})},"🔗 Cuenta agregada a esta persona",function(){return cli(id).jun===g})}
   function separar(id){var o=delId(gid).filter(function(c){return c.id!==id}),r=ord(o)[0]||o[0];if(gid===id&&r)gid=r.id;guarda(function(){cli(id).jun="solo:"+id},"Cuenta separada: ahora sale aparte",function(){return/^solo/.test(cli(id).jun||"")})}
   function abrir(id){if(!D()||!D().clientes)return;var M=$("cjM");if(!M){var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);M=document.createElement("div");M.id="cjM";
