@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-30T14:14:42.000Z",
-  "notas": "En Pagos por quincena ya salen cuántas cuentas tienen cuota, cuánto suman las quincenas del 15 y del 30, y un botón para ver la factura de cada cliente.",
+  "v": "2026-12-30T19:09:25.000Z",
+  "notas": "En Pagos por quincena cada cliente tiene un check de No cobrable: sale de la lista sin borrar nada y lo puede devolver desde el botón No cobrables.",
   "paginas": {
     "acceder.html": "53",
-    "admin-clientes.html": "250",
+    "admin-clientes.html": "251",
     "admin.html": "134",
     "app.html": "56",
     "aprobar.html": "24",
