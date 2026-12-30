@@ -1,0 +1,44 @@
+/* DALACELL STORE · 📎 Pedidos dentro del chat del equipo y 🔐 código de entrega.
+   Lo usan admin-clientes.html, colaborador.html y chat-clientes.html.
+   © 2026 Bryan Hernández Chaves. Todos los derechos reservados. */
+window.CHP=(function(){
+  var esc=function(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+  var plata=function(n){return"₡"+Math.round(+n||0).toLocaleString("es-CR")};
+  var EST={asignado:["Por entregar","y"],aceptado:["Por entregar","y"],camino:["En camino","y"],noent:["No se pudo entregar","r"],entregado:["Entregado","v"]};
+  var st=document.createElement("style");st.textContent=
+    ".cpd{display:block;background:#fff;color:#141A24;border:1px solid #c4b5fd;border-left:5px solid #7C3AED;border-radius:12px;padding:9px 11px;margin-top:4px;min-width:200px;max-width:280px;white-space:normal;text-align:left}.cpd b,.cpd span{display:block}.cpd .d{overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;white-space:pre-line}.cpd button{width:100%;margin-top:7px;padding:8px;border:1px solid #DFE3EA;border-radius:10px;background:#fff;color:#141A24;font:600 14px system-ui;cursor:pointer}"+
+    ".cpe{display:inline-block!important;border-radius:12px;padding:2px 10px;font:700 12.5px/1.5 system-ui;margin-top:5px}.cpe.y{background:#fff4d6;color:#7a5a00}.cpe.v{background:#dcf5e3;color:#146c2e}.cpe.r{background:#fdecea;color:#b42318}"+
+    ".cpo{position:fixed;inset:0;z-index:9998;background:rgba(10,20,40,.6);display:grid;place-items:center;padding:14px;font:400 15px/1.45 system-ui,sans-serif}.cpo>div{background:#fff;color:#141A24;border-radius:18px;padding:16px;width:min(420px,100%);max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:10px}.cpo h3{margin:0;font-size:1.15rem;color:#141A24}"+
+    ".cpo .op{display:block;width:100%;text-align:left;background:#fff;color:#141A24;border:1px solid #DFE3EA;border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer}.cpo .op small{display:block;color:#5B6576;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cpo .op:hover{background:#f5f3ff;border-color:#7C3AED}.cpo input{width:100%;padding:11px 12px;border:1.5px solid #DFE3EA;border-radius:12px;font:inherit;background:#fff;color:#141A24}.cpo .ls{display:flex;flex-direction:column;gap:7px;overflow:auto;max-height:52vh}"+
+    ".cpo .kv{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #EEF1F5;padding:6px 0}.cpo .kv span{color:#5B6576}.cpo .kv b{text-align:right;white-space:pre-line;overflow-wrap:anywhere}.cpo img{width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#F3F5F8}.cpo .bt{display:block;width:100%;border:0;border-radius:12px;padding:12px;font:700 15px system-ui;cursor:pointer;background:#E8ECF2;color:#141A24;text-align:center;text-decoration:none}.cpo .bt.m{background:#7C3AED;color:#fff}.cpo .cod{font:800 44px system-ui;letter-spacing:12px;text-indent:12px;text-align:center;color:#5b21b6}";
+  document.head.appendChild(st);
+  /* Lo privado del cliente no va en el chat: se quitan las líneas de teléfono, dirección y ubicación */
+  function limpio(d){return String(d||"").split("\n").filter(function(l){return!/^[^\wáéíóúñ]*(tel\b|tel[eé]fono|whats\s*app|direcci[oó]n|ubicaci[oó]n)/i.test(l.trim())&&!/https?:\/\//i.test(l)}).join("\n").trim()}
+  function etiqueta(o){var e=o&&EST[o.est];return e?'<span class="cpe '+(o.est==="entregado"&&o.sin?"r":e[1])+'">🛵 '+(o.men?esc(o.men)+" · ":"")+e[0]+(o.est==="entregado"?(o.sin?" ⚠️ sin código":o.cok?" 🔐 con código":""):"")+"</span>":""}
+  function tarjeta(m,vivo){var p=m.ped,o=vivo||p;return'<span class="cpd"><b>📦 Pedido '+esc(p.num)+"</b><span>"+esc(p.n)+'</span><span class="d">'+esc(p.d)+"</span>"+(p.monto?"<b>"+plata(p.monto)+"</b>":"")+etiqueta(o)+'<button type="button" data-cpver="'+esc(m.f)+'">Ver pedido</button></span>'}
+  function caja(h){var d=document.createElement("div");d.className="cpo";d.setAttribute("role","dialog");d.innerHTML="<div>"+h+"</div>";document.body.appendChild(d);return d}
+  function ver(m,vivo,ac){var p=m.ped,o=vivo||p,kv=function(a,b){return b?'<div class="kv"><span>'+a+"</span><b>"+b+"</b></div>":""};
+    var d=caja("<h3>📦 Pedido "+esc(p.num)+"</h3>"+(p.foto?'<img alt="Foto del pedido" src="'+esc(p.foto)+'">':"")+"<div>"+kv("Cliente",esc(p.n))+kv("Pidió",esc(p.d))+kv("Monto",p.monto?plata(p.monto):"")+kv("Estado",etiqueta(o)||"Pendiente")+kv("🔐 Código",ac&&ac.cod?esc(ac.cod):"")+"</div>"+
+      (ac&&ac.enviar?'<button type="button" class="bt m" data-env>🛵 Enviar al mensajero</button>':"")+(ac&&ac.mandar?'<button type="button" class="bt m" data-cod>🔐 Mandar el código al cliente</button>':"")+'<button type="button" class="bt" data-x>Cerrar</button>');
+    d.onclick=function(e){if(e.target===d||e.target.closest("[data-x]"))d.remove();else if(e.target.closest("[data-env]")){d.remove();ac.enviar()}else if(e.target.closest("[data-cod]")){d.remove();ac.mandar()}}}
+  /* l=[{t:título,s:detalle,o:pedido}] ; al(o) manda y devuelve una promesa */
+  function elegir(l,al){var d=caja('<h3>📎 ¿Cuál pedido?</h3><input placeholder="Buscar cliente, producto o número" autocomplete="off"><div class="ls"></div><p data-er style="color:#b42318;font-weight:700;margin:0" hidden></p><button type="button" class="bt" data-x>Cancelar</button>'),i=d.querySelector("input"),ls=d.querySelector(".ls"),oc=false;
+    var nr=function(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")};
+    function pinta(){var q=nr(i.value.trim()),v=l.map(function(x,k){return[x,k]}).filter(function(x){return!q||nr(x[0].t+" "+x[0].s).indexOf(q)>=0}).slice(0,60);
+      ls.innerHTML=v.length?v.map(function(x){return'<button type="button" class="op" data-k="'+x[1]+'"><b>📦 '+esc(x[0].t)+"</b><small>"+esc(x[0].s)+"</small></button>"}).join(""):'<p style="margin:6px 0;color:#5B6576">'+(l.length?"Ningún pedido con esa búsqueda.":"Todavía no hay pedidos para adjuntar.")+"</p>"}
+    i.oninput=pinta;pinta();
+    d.onclick=async function(e){if(oc)return;if(e.target===d||e.target.closest("[data-x]")){d.remove();return}var b=e.target.closest("[data-k]");if(!b)return;oc=true;b.style.opacity=.6;b.querySelector("small").textContent="Enviando…";
+      try{await al(l[+b.dataset.k].o);d.remove()}catch(err){oc=false;pinta();var r=d.querySelector("[data-er]");r.textContent=(err&&err.txt)||"No se pudo adjuntar. Revise el internet.";r.hidden=false}}}
+  /* Foto pequeña: viaja dentro del mensaje (cifrada con el chat) */
+  function mini(u){return new Promise(function(ok){if(!u)return ok("");var im=new Image();im.onerror=function(){ok("")};im.onload=function(){try{var s=Math.min(1,520/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.62))}catch(_){ok("")}};im.src=u})}
+  /* Agrega el mensaje y deja la foto solo en los últimos 20 pedidos, para que el chat no pese */
+  function poner(x,m){x.msgs=x.msgs||[];x.msgs.push(m);var n=0;for(var i=x.msgs.length-1;i>=0;i--)if(x.msgs[i].ped&&++n>20)delete x.msgs[i].ped.foto}
+  var texto=function(p){return"📎 Pedido "+p.num+" · "+p.n+(p.monto?" · "+plata(p.monto):"")};
+  /* 🔐 Código de entrega: al mensajero solo le llega la huella, nunca el código */
+  function nuevoCod(){var a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=4294960000);return String(a[0]%10000).padStart(4,"0")}
+  async function huella(cod,sal){var E=new TextEncoder(),k=await crypto.subtle.importKey("raw",E.encode(cod),"PBKDF2",false,["deriveBits"]),b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:E.encode("dalacell-entrega:"+sal),iterations:150000,hash:"SHA-256"},k,256);
+    return Array.from(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0")}).join("")}
+  function codigo(o){var d=caja("<h3>🔐 Código de entrega · "+esc(o.num)+'</h3><div class="cod">'+esc(o.cod)+'</div><p style="margin:0">Mándeselo a <b>'+esc(o.n||"su cliente")+"</b>. El mensajero no lo ve: se lo tiene que pedir al entregar.</p>"+(o.tel?'<a class="bt m" target="_blank" rel="noopener" data-wa href="https://wa.me/506'+o.tel+"?text="+encodeURIComponent(o.txt)+'">📲 Mandar al cliente por WhatsApp</a>':'<p style="margin:0;color:#b42318;font-weight:700">Este pedido no tiene teléfono del cliente: dígale usted el código.</p>')+'<button type="button" class="bt" data-x>Cerrar</button>');
+    d.onclick=function(e){if(e.target.closest("[data-x]")){d.remove();if(o.fin)o.fin()}}}
+  return{esc:esc,limpio:limpio,tarjeta:tarjeta,ver:ver,elegir:elegir,mini:mini,poner:poner,texto:texto,etiqueta:etiqueta,nuevoCod:nuevoCod,huella:huella,codigo:codigo};
+})();

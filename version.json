@@ -1,14 +1,14 @@
 {
-  "v": "2026-12-30T23:15:54.000Z",
-  "notas": "📞 Llamadas y videollamadas en el Chat del equipo, con historial. Para que timbren con la app cerrada, actualice también la app.",
+  "v": "2026-12-30T23:28:33.000Z",
+  "notas": "💬 En el chat del equipo solo salen los que ya tienen mensajes, se pueden adjuntar pedidos con 📎 y mandarlos al mensajero. 🔐 Las entregas nuevas se confirman con un código que tiene el cliente.",
   "paginas": {
     "acceder.html": "53",
-    "admin-clientes.html": "253",
+    "admin-clientes.html": "254",
     "admin.html": "135",
     "app.html": "56",
     "aprobar.html": "24",
     "catalogo.html": "73",
-    "colaborador.html": "50",
+    "colaborador.html": "51",
     "cuenta.html": "33",
     "entrar.html": "44",
     "index.html": "66",
@@ -16,7 +16,7 @@
     "pedido.html": "40",
     "equipo.html": "24",
     "factura.html": "24",
-    "chat-clientes.html": "8",
+    "chat-clientes.html": "9",
     "subadmin.html": "2",
     "proveedores-app.html": "5"
   }

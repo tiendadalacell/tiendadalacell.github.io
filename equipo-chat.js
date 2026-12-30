@@ -30,12 +30,12 @@
     }
     throw new Error("Alguien escribió al mismo tiempo. Intente otra vez.");
   }
-  var DATA = {}, abierto = null;
+  var DATA = {}, abierto = null, listo = false, nuevo = false;
   function nombre(c){ var E = equipo(), m = c.m || [], ns = m.map(function(id){ return (E[id] || {}).n; }).filter(Boolean);
     return (m.length === 1 ? (E[m[0]] && E[m[0]].men ? "🛵 " : "👥 ") : "👥 ") + (ns.length ? ns.join(" y ") : c.n); }
   var visto = function(id){ return ls("dalacell-chv-" + id); };
   var nl = function(c){ var d = DATA[c.id]; return d ? d.msgs.filter(function(m){ return m.de !== "admin" && m.f > visto(c.id); }).length : 0; };
-  async function cargar(){ var L = llaves(); for (var i = 0; i < L.length; i++) { try { DATA[L[i].id] = await leer(L[i]); } catch (_) {} } marcar(); if (!$("eqP").hidden) pintar(); }
+  async function cargar(){ var L = llaves(); for (var i = 0; i < L.length; i++) { try { DATA[L[i].id] = await leer(L[i]); } catch (_) {} } listo = true; marcar(); if (!$("eqP").hidden) pintar(); }
   function marcar(){ var n = llaves().reduce(function(a, c){ return a + nl(c); }, 0), b = $("eqBd"); if (b) { b.hidden = !n; b.textContent = n; } }
   function pintar(){
     var P = $("eqB"), L = llaves();
@@ -43,10 +43,14 @@
     if (abierto) { var c = L.filter(function(x){ return x.id === abierto; })[0]; if (c) { try { localStorage.setItem("dalacell-chv-" + c.id, new Date().toISOString()); } catch (_) {}
       var E = equipo(), d = DATA[c.id] || { msgs: [] };
       P.innerHTML = '<div style="display:flex;gap:8px;align-items:center;padding:10px;border-bottom:1px solid #ffffff22"><button type="button" class="btn" data-eq="volver">←</button><b style="flex:1">' + esc(nombre(c)) + '</b>' + (LL() ? DLX_LLAM.botones(c.id, c.m) : "") + '</div>' +
-        '<div id="eqMs" style="flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px">' + ((LL() ? DLX_LLAM.mezclar(c.id, d.msgs) : d.msgs).length ? (LL() ? DLX_LLAM.mezclar(c.id, d.msgs) : d.msgs).map(function(m){ if (m.ll) return DLX_LLAM.fila(c.id, m); var yo = m.de === "admin"; return '<div style="max-width:80%;align-self:' + (yo ? "flex-end" : "flex-start") + ';background:' + (yo ? "#7c3aed" : "#ffffff14") + ';color:#fff;padding:8px 12px;border-radius:14px;white-space:pre-wrap"><small style="display:block;opacity:.75">' + esc(yo ? "Usted" : (m.n || (E[m.de] || {}).n || "")) + " · " + esc(new Date(m.f).toLocaleString("es-CR", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })) + "</small>" + esc(m.t) + "</div>"; }).join("") : '<p style="opacity:.7;text-align:center">Chat en blanco.</p>') + "</div>" +
+        '<div id="eqMs" style="flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px">' + ((LL() ? DLX_LLAM.mezclar(c.id, d.msgs) : d.msgs).length ? (LL() ? DLX_LLAM.mezclar(c.id, d.msgs) : d.msgs).map(function(m){ if (m.ll) return DLX_LLAM.fila(c.id, m); var yo = m.de === "admin"; return '<div style="max-width:80%;align-self:' + (yo ? "flex-end" : "flex-start") + ';background:' + (yo ? "#7c3aed" : "#ffffff14") + ';color:#fff;padding:8px 12px;border-radius:14px;white-space:pre-wrap"><small style="display:block;opacity:.75">' + esc(yo ? "Usted" : (m.n || (E[m.de] || {}).n || "")) + " · " + esc(new Date(m.f).toLocaleString("es-CR", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })) + "</small>" + (m.ped && window.CHP ? CHP.tarjeta(m) : esc(m.t)) + "</div>"; }).join("") : '<p style="opacity:.7;text-align:center">Chat en blanco.</p>') + "</div>" +
         '<form id="eqF" style="display:flex;gap:8px;padding:10px;border-top:1px solid #ffffff22"><input placeholder="Escriba su mensaje…" autocomplete="off" style="flex:1;min-height:44px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff0d;color:#fff;padding:0 12px"><button class="btn" style="background:#7c3aed;color:#fff">Enviar</button></form>';
       var ms = $("eqMs"); ms.scrollTop = ms.scrollHeight; marcar(); setTimeout(function(){ var i = P.querySelector("input"); if (i) i.focus(); }, 50); return; } abierto = null; }
-    P.innerHTML = (LL() ? DLX_LLAM.ajustes() : "") + L.slice().sort(function(a, b){ var ua = ((DATA[a.id] || {}).msgs || []).slice(-1)[0], ub = ((DATA[b.id] || {}).msgs || []).slice(-1)[0]; return String(ub ? ub.f : "").localeCompare(String(ua ? ua.f : "")); }).map(function(c){
+    /* Solo salen los que ya tienen mensajes o llamadas; con ➕ Nuevo se ven los demás para escribirles o llamarlos */
+    var hay = function(c){ var ms = (DATA[c.id] || {}).msgs || []; return ms.length || (LL() && DLX_LLAM.mezclar(c.id, ms).length); }, faltan = L.filter(function(c){ return !hay(c); }).length;
+    L = L.filter(function(c){ return nuevo ? !hay(c) : hay(c); });
+    var cab = '<div style="display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #ffffff22">' + (nuevo ? '<button type="button" class="btn" data-eq="lista">←</button><b style="flex:1">¿A quién le quiere escribir o llamar?</b>' : '<span style="flex:1;opacity:.8">' + (L.length ? "Conversaciones" : listo ? "Todavía no hay conversaciones." : "Cargando conversaciones…") + "</span>" + (faltan && listo ? '<button type="button" class="btn" data-eq="nuevo" style="background:#7c3aed;color:#fff">➕ Nuevo</button>' : "")) + "</div>";
+    P.innerHTML = (LL() ? DLX_LLAM.ajustes() : "") + cab + L.slice().sort(function(a, b){ var ua = ((DATA[a.id] || {}).msgs || []).slice(-1)[0], ub = ((DATA[b.id] || {}).msgs || []).slice(-1)[0]; return String(ub ? ub.f : "").localeCompare(String(ua ? ua.f : "")); }).map(function(c){
       var u = ((DATA[c.id] || {}).msgs || []).slice(-1)[0], n = nl(c);
       return '<button type="button" data-eqo="' + esc(c.id) + '" style="display:block;width:100%;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid #ffffff14;background:transparent;color:#fff;cursor:pointer"><b>' + esc(nombre(c)) + (n ? ' <span style="background:#ef4444;border-radius:999px;padding:0 7px;font-size:.8rem">' + n + "</span>" : "") + '</b><small style="display:block;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (u ? esc((u.de === "admin" ? "Usted: " : (u.n || "") + ": ") + u.t) : "Chat en blanco") + "</small></button>"; }).join("");
   }
@@ -62,9 +66,9 @@
     p.innerHTML = '<div style="width:min(560px,100%);height:min(720px,94vh);background:#140b26;color:#fff;border:1px solid #7c3aed;border-radius:18px;display:flex;flex-direction:column;overflow:hidden"><div style="display:flex;align-items:center;gap:8px;padding:12px 14px;background:linear-gradient(135deg,#7c3aed,#4c1d95)"><b style="flex:1;font-size:1.1rem">👥 Chats del equipo</b><button type="button" class="btn" id="eqX">✕</button></div><div id="eqB" style="flex:1;display:flex;flex-direction:column;overflow:auto"></div></div>';
     var st = document.createElement("style"); st.textContent = "#eqP[hidden]{display:none!important}"; document.head.appendChild(st);
     document.body.appendChild(p);
-    b.onclick = function(){ p.hidden = false; abierto = null; pintar(); cargar(); };
+    b.onclick = function(){ p.hidden = false; abierto = null; nuevo = false; pintar(); cargar(); };
     $("eqX").onclick = function(){ p.hidden = true; };
-    p.addEventListener("click", function(e){ if (e.target === p) { p.hidden = true; return; } var o = e.target.closest("[data-eqo]"); if (o) { abierto = o.dataset.eqo; pintar(); return; } if (e.target.closest('[data-eq="volver"]')) { abierto = null; pintar(); } });
+    p.addEventListener("click", function(e){ if (e.target === p) { p.hidden = true; return; } var o = e.target.closest("[data-eqo]"); if (o) { abierto = o.dataset.eqo; nuevo = false; pintar(); return; } if (e.target.closest('[data-eq="nuevo"]')) { nuevo = true; pintar(); return; } if (e.target.closest('[data-eq="lista"]')) { nuevo = false; pintar(); return; } var vp = e.target.closest("[data-cpver]"); if (vp) { var pm = ((DATA[abierto] || {}).msgs || []).filter(function(x){ return x.ped && x.f === vp.dataset.cpver; })[0]; if (pm) CHP.ver(pm); return; } if (e.target.closest('[data-eq="volver"]')) { abierto = null; pintar(); } });
     p.addEventListener("submit", async function(e){ if (e.target.id !== "eqF") return; e.preventDefault(); var i = e.target.querySelector("input"), t = i.value.trim(); if (!t) return;
       var c = llaves().filter(function(x){ return x.id === abierto; })[0]; if (!c) return; var bt = e.target.querySelector("button"); bt.disabled = true; bt.textContent = "…";
       try { DATA[c.id] = await escribir(c, t); i.value = ""; pintar(); } catch (err) { alert(err.message || "No se pudo enviar"); bt.disabled = false; bt.textContent = "Enviar"; } });

@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"253"};</script><script src="bitacora.js?v=8"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"admin-clientes.html",V:"254"};</script><script src="bitacora.js?v=8"></script><script src="actualizar.js" defer></script>
 <script>(function(){function cap(){try{var h=location.hash;if(h.indexOf("#solicitud=")===0){sessionStorage.setItem("dalacell-sol",h.slice(11));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#mensajero=")===0){sessionStorage.setItem("dalacell-men",decodeURIComponent(h.slice(11)));history.replaceState(null,"",location.pathname+"#pedidos");return true}if(h.indexOf("#agregar=")===0){sessionStorage.setItem("dalacell-agr",decodeURIComponent(h.slice(9)));history.replaceState(null,"",location.pathname+"#clientes");return true}}catch(e){}return false}cap();addEventListener("hashchange",function(){if(cap())location.reload()})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3276,16 +3276,17 @@ function pdUbiHTML(p){const L=ubiLinks(p.ubi);return L?`<div class="meta">🗺 <
 /* 📲 Aviso al cliente según cómo va la entrega */
 function pdAvisoTxt(p){const m=p.ment;if(!m||p.est!=="pendiente"||m.est==="entregado")return"";const c=coLista().find(x=>x.id===m.cid),mn0=c?String(c.n).trim().split(/\s+/)[0]:"",mn=mn0?mn0.charAt(0)+mn0.slice(1).toLowerCase():"",nm=String(p.n||"").trim().split(/\s+/)[0];
   const pago=p.monto&&p.fpP!=="Ya pagado"?` Monto a pagar: ${money(p.monto)}${p.fpP?" ("+p.fpP+")":""}.`:"";
+  const cod=p.codE?`\n🔐 Tu código de entrega es *${p.codE}*. Dáselo al mensajero solo cuando tengas el producto en la mano.`:"";
   if(m.est==="noent")return`Hola ${nm}, pasamos a entregar tu pedido ${p.num} de DALACELL STORE pero no se pudo entregar${m.mot?" ("+m.mot+")":""}. ¿A qué hora y dónde te lo podemos llevar?`;
-  if(m.est==="camino")return`Hola ${nm}, tu pedido ${p.num} de DALACELL STORE ya va en camino 🛵${mn?" con nuestro mensajero "+mn:""}. Te contactará al llegar.${pago}${m.trk?"\n📍 Míralo llegar en vivo: "+SITE+"/sigue.html#"+m.trk:""}`;
-  return`Hola ${nm}, tu pedido ${p.num} de DALACELL STORE ya está listo y te lo lleva${mn?" nuestro mensajero "+mn:" nuestro mensajero"}. Te avisamos cuando vaya en camino.${pago}`}
+  if(m.est==="camino")return`Hola ${nm}, tu pedido ${p.num} de DALACELL STORE ya va en camino 🛵${mn?" con nuestro mensajero "+mn:""}. Te contactará al llegar.${pago}${cod}${m.trk?"\n📍 Míralo llegar en vivo: "+SITE+"/sigue.html#"+m.trk:""}`;
+  return`Hola ${nm}, tu pedido ${p.num} de DALACELL STORE ya está listo y te lo lleva${mn?" nuestro mensajero "+mn:" nuestro mensajero"}. Te avisamos cuando vaya en camino.${pago}${cod}`}
 /* 📞 Llamar o escribir al mensajero desde el pedido */
 function pdLlamar(c){const t=c&&tels8(c.tel)[0];if(!t)return"";return`<span class="pdcall"><a class="btn ok small" href="tel:+506${t}">📞 Llamar</a><a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/506${t}">💬 WhatsApp</a></span>`}
 function pdMenHTML(p){if(!p.men)return"";const c=coLista().find(x=>x.id===p.men),m=p.ment,n=(c?c.n:"mensajero borrado")+(p.nE?" · 🧾 Entrega N.º "+p.nE:"");
   if(!m)return`<div class="pdmen">🛵 Mensajero: <b>${esc(n)}</b> · todavía no se le ha enviado${pdLlamar(c)}</div>`;
   if(m.est!=="entregado"){const e=m.est==="camino"?`🛵 <b>va en camino</b>${m.fc?" desde "+coFH(m.fc):""}${m.trk?` · <a class="btn ok small" style="margin-top:6px" target="_blank" rel="noopener" href="${SITE}/sigue.html#${esc(m.trk)}">📡 Ver en el mapa en vivo</a>`:""}`:m.est==="noent"?`<b style="color:#C2361F">❌ No se pudo entregar</b>${m.fn?" "+coFH(m.fn):""}${m.mot?"<br>Motivo: <b>"+esc(m.mot)+"</b>":""}<br><small>Avísele al cliente y, cuando quede la nueva hora, toque ✏️ Modificar y reenviar.</small>`:m.est==="aceptado"?`👍 lo aceptó${m.fa?" "+coFH(m.fa):""} · todavía no sale`:"🕓 todavía no sale";
-    return`<div class="pdmen${m.est==="noent"?" no":""}">🛵 <b>${esc(n)}</b> · 📤 enviado ${coFH(m.fs)} · ${e}${pdLlamar(c)}${pdChatHTML(p,n)}</div>`}
-  return`<div class="pdmen ok">🛵 <b>${esc(n)}</b> · ✅ entregado ${coFH(m.fe)}${pdLlamar(c)}<br>${FPI[m.fp]||""} Pagó <b>${esc(m.fp||"")}</b>${m.fp!=="Ya pagado"?` · cobró <b>${money(m.cob)}</b>`:""}${m.nota?`<br>📝 ${esc(m.nota)}`:""}${p.abAp?`<br>💵 Pasado a la cuenta de <b>${esc(p.abAp.n)}</b>`:""}${(m.fotos||[]).length?`<div class="cofotos">${m.fotos.map(f=>`<img alt="Foto de la entrega" data-zoom="1" data-cof="${esc(m.cid)}|${esc(f)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`).join("")}</div>`:""}${pdChatHTML(p,n)}</div>`}
+    return`<div class="pdmen${m.est==="noent"?" no":""}">🛵 <b>${esc(n)}</b> · 📤 enviado ${coFH(m.fs)} · ${e}${p.codE?`<br>🔐 Código del cliente: <b>${esc(p.codE)}</b> <button type="button" class="btn ghost small" data-codver="${esc(p.id)}">📲 Mandárselo</button>`:""}${pdLlamar(c)}${pdChatHTML(p,n)}</div>`}
+  return`<div class="pdmen ok">🛵 <b>${esc(n)}</b> · ✅ entregado ${coFH(m.fe)}${p.codE?(m.cok?" · 🔐 <b>con código</b>":' · <b style="color:#C2361F">⚠️ sin código</b>'):""}${pdLlamar(c)}<br>${FPI[m.fp]||""} Pagó <b>${esc(m.fp||"")}</b>${m.fp!=="Ya pagado"?` · cobró <b>${money(m.cob)}</b>`:""}${m.nota?`<br>📝 ${esc(m.nota)}`:""}${p.abAp?`<br>💵 Pasado a la cuenta de <b>${esc(p.abAp.n)}</b>`:""}${(m.fotos||[]).length?`<div class="cofotos">${m.fotos.map(f=>`<img alt="Foto de la entrega" data-zoom="1" data-cof="${esc(m.cid)}|${esc(f)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`).join("")}</div>`:""}${pdChatHTML(p,n)}</div>`}
 function pdMenBtns(p){let h="";if(p.origen==="tienda"||(p.items&&p.items.length))h+=`<button class="btn ghost small" data-pe="${p.id}" data-a="factura">🧾 Factura</button>`;
   if(p.est==="pendiente"&&(!p.ment||p.ment.est!=="entregado"))h+=`<button class="btn main small" data-pe="${p.id}" data-a="confirmar">${p.ment?"✏️ Modificar y reenviar":"✅ Confirmar y enviar al mensajero"}</button>`;if(p.men&&(!p.ment||p.ment.est!=="entregado"))h+=`<button class="btn ok small" data-pe="${p.id}" data-a="mensajero">${p.ment?"📲 Avisar por WhatsApp":"🛵 Enviar al mensajero"}</button>`;
   if(p.ment&&p.ment.est==="entregado"&&p.ment.fp!=="Ya pagado"&&p.ment.cob>0&&!p.abAp)h+=`<button class="btn main small" data-pe="${p.id}" data-a="abono">💵 Pasar ${money(p.ment.cob)} a la cuenta</button>`;return h}
@@ -3299,11 +3300,13 @@ async function pdMandar(p,b){const c=coLista().find(x=>x.id===p.men);if(!c){toas
 async function pdEnviarLista(p,c){c=c||coLista().find(x=>x.id===p.men);if(!c||!coTok())return false;
   if(!p.nE){DB.entSig=Math.max(1200,+DB.entSig||1200,...(DB.pedidos||[]).map(x=>(+x.nE||0)+1));p.nE=DB.entSig++}
   try{const K=await coKey(c),ahora=new Date().toISOString(),iid="e-"+p.id;
+    /* Las entregas que ya estaban en la calle sin código siguen sin código */
+    let codE=p.codE||"";if(!codE&&window.CHP&&(!p.ment||p.ment.est==="noent"))codE=CHP.nuevoCod();const codS=codE?COLAB.nid():"",codH=codE?await CHP.huella(codE,codS):"";
     if(p.ment&&p.ment.cid&&p.ment.cid!==c.id){const o=coLista().find(x=>x.id===p.ment.cid);if(o)try{await COLAB.cambiar(o.id,await coKey(o),coTok(),d=>{d.items=d.items.filter(x=>x.id!==iid)},"Pedido pasado a otro mensajero")}catch(_){}}
     let fotosP=null;if(p.foto&&!(p.ment&&p.ment.cid===c.id&&p.ment.fotoP)){try{fotosP=[await COLAB.subirFoto(c.id,K,coTok(),p.foto)]}catch(_){}}
-    await COLAB.cambiar(c.id,K,coTok(),d=>{let it=d.items.find(x=>x.id===iid);const base={tipo:"entrega",nE:p.nE,pid:p.id,ped:p.num,cn:p.n,tel:p.tel||"",dir:p.dir||"",ubi:p.ubi||"",d:p.d||"",monto:p.monto||0,fpP:p.fpP||"",tar:+c.tar||0,u:ahora};if(fotosP)base.fotosP=fotosP;
+    await COLAB.cambiar(c.id,K,coTok(),d=>{let it=d.items.find(x=>x.id===iid);const base={tipo:"entrega",nE:p.nE,pid:p.id,ped:p.num,cn:p.n,tel:p.tel||"",dir:p.dir||"",ubi:p.ubi||"",d:p.d||"",monto:p.monto||0,fpP:p.fpP||"",tar:+c.tar||0,u:ahora};if(codH)Object.assign(base,{codS,codH});if(fotosP)base.fotosP=fotosP;
       if(it){Object.assign(it,base);if(it.est==="noent"){it.est="asignado";delete it.mot;delete it.fn;delete it.fc}}else d.items.push({id:iid,f:ahora,est:"asignado",fotos:[],msgs:[],...base})},`Pedido ${p.num} para ${c.n}`);
-    p.ment={cid:c.id,est:"asignado",fs:ahora,fotoP:!!(fotosP||(p.ment&&p.ment.fotoP))};saveDraft();pdRender();return true}
+    if(codE)p.codE=codE;p.ment={cid:c.id,est:"asignado",fs:ahora,fotoP:!!(fotosP||(p.ment&&p.ment.fotoP))};saveDraft();pdRender();return true}
   catch(err){toast(err.txt||"No se pudo enviar al mensajero. Revise el internet.");return false}}
 function pdAbono(p){const m=p.ment;if(!m)return;let c=p.cta&&DB.clientes.find(x=>x.id===p.cta);if(!c)c=cuentasDe(p.code,p.tel)[0];
   if(!c){toast("Este cliente no tiene cuenta. Use 💳 Cargar a cuenta primero.");return}
@@ -3316,8 +3319,9 @@ function pdSyncEnt(){let ch=0;
   for(const x of coItems){const it=x.it;if(!it||it.tipo!=="entrega"||!it.pid)continue;if((DB.pedidos||[]).some(y=>y.id===it.pid))continue;
     DB.pedidos=[{id:it.pid,num:it.ped||"",f:isoD(new Date(it.f||Date.now())),n:it.cn||"",tel:it.tel||"",code:"",d:it.d||"",foto:"",est:"pendiente",monto:+it.monto||0,dir:it.dir||"",men:x.c.id},...(DB.pedidos||[])];ch=1}
   for(const x of coItems){const it=x.it;if(!it||it.tipo!=="entrega")continue;const p=(DB.pedidos||[]).find(y=>y.id===it.pid);if(!p)continue;
-  const m={cid:x.c.id,est:it.est,fs:(p.ment&&p.ment.fs)||it.f,fotoP:!!(p.ment&&p.ment.fotoP)};if(it.fa)m.fa=it.fa;if(it.fc)m.fc=it.fc;if(it.trk)m.trk=it.trk;if(it.est==="noent")Object.assign(m,{fn:it.fn||"",mot:it.mot||""});if(it.est==="entregado")Object.assign(m,{fe:it.fe,fp:it.fp,cob:it.cob||0,nota:it.nota||"",fotos:it.fotos||[]});
-  if(JSON.stringify(m)!==JSON.stringify(p.ment)){const yaEnt=p.ment&&p.ment.est==="entregado",prevE=p.ment&&p.ment.est;p.ment=m;ch=1;if(prevE!==it.est&&it.est==="noent"){try{pdLog("❌ No se pudo entregar",p,x.c.n+(it.mot?": "+it.mot:""))}catch(_){}setTimeout(()=>toast("❌ "+x.c.n+" no pudo entregar el pedido "+p.num+(it.mot?": "+it.mot:"")),1500)}if(prevE!==it.est&&it.est==="camino")try{pdLog("🛵 Salió en camino",p,x.c.n)}catch(_){}if(it.est==="entregado"&&!yaEnt)try{pdLog("✅ Entregado",p,x.c.n+" cobró "+(it.fp==="Ya pagado"?"(ya pagado)":money(it.cob||0)+" por "+it.fp)+((it.fotos||[]).length?" · 📸 "+it.fotos.length:""))}catch(_){}if(it.est==="entregado"&&p.est==="pendiente"){p.est="entregado";p.fe=isoD(new Date(it.fe))}}}
+  const m={cid:x.c.id,est:it.est,fs:(p.ment&&p.ment.fs)||it.f,fotoP:!!(p.ment&&p.ment.fotoP)};if(it.fa)m.fa=it.fa;if(it.fc)m.fc=it.fc;if(it.trk)m.trk=it.trk;if(it.est==="noent")Object.assign(m,{fn:it.fn||"",mot:it.mot||""});if(it.est==="entregado")Object.assign(m,{fe:it.fe,fp:it.fp,cob:it.cob||0,nota:it.nota||"",fotos:it.fotos||[]});if(it.est==="entregado"&&it.cok)m.cok=1;
+  if(JSON.stringify(m)!==JSON.stringify(p.ment)){const yaEnt=p.ment&&p.ment.est==="entregado",prevE=p.ment&&p.ment.est;p.ment=m;ch=1;if(prevE!==it.est&&it.est==="noent"){try{pdLog("❌ No se pudo entregar",p,x.c.n+(it.mot?": "+it.mot:""))}catch(_){}setTimeout(()=>toast("❌ "+x.c.n+" no pudo entregar el pedido "+p.num+(it.mot?": "+it.mot:"")),1500)}if(prevE!==it.est&&it.est==="camino")try{pdLog("🛵 Salió en camino",p,x.c.n)}catch(_){}if(it.est==="entregado"&&!yaEnt)try{pdLog("✅ Entregado",p,x.c.n+" cobró "+(it.fp==="Ya pagado"?"(ya pagado)":money(it.cob||0)+" por "+it.fp)+((it.fotos||[]).length?" · 📸 "+it.fotos.length:""))}catch(_){}if(it.est==="entregado"&&p.est==="pendiente"){p.est="entregado";p.fe=isoD(new Date(it.fe))}if(it.est==="entregado"&&!yaEnt&&p.codE&&!it.cok){try{pdLog("⚠️ Entregado sin código",p,x.c.n)}catch(_){}setTimeout(()=>toast("⚠️ "+x.c.n+" entregó el pedido "+p.num+" sin el código del cliente. Revise la foto."),3500)}}}
+  if(ch===1)chPedSync();
   let nuevos=0;for(const x of coItems){const it=x.it;if(!it||it.tipo!=="entrega"||!it.pid)continue;const ms=it.msgs||[],prev=pdChat.get(it.pid)||[];if(ms.length>prev.length&&prev.length&&ms[ms.length-1].de!=="admin")nuevos++;if(JSON.stringify(ms)!==JSON.stringify(prev)){pdChat.set(it.pid,ms);ch=ch||2}}
   const escribiendo=$("pdList").contains(document.activeElement)&&document.activeElement.tagName==="INPUT";
   if(ch===1){saveDraft();toast("🛵 Hay entregas nuevas de los mensajeros")}if(ch&&!escribiendo&&!$("pedidos").hidden)pdRender();pdChatAvisar()}
@@ -3330,7 +3334,7 @@ function pdChatAvisar(){const n=pdChatTotal()+(typeof chTotal==="function"?chTot
   try{const ir=sessionStorage.getItem("dalacell-chat-ir");if(ir&&(DB.pedidos||[]).some(p=>p.id===ir)){sessionStorage.removeItem("dalacell-chat-ir");window.__dlxChatIr(ir)}}catch(_){}}
 window.__dlxChatDatos=()=>{const out=[];coItems.forEach(x=>{const it=x.it;if(!it||it.tipo!=="entrega"||!it.pid)return;const ms=pdChat.get(it.pid)||it.msgs||[];if(!ms.length)return;const u=ms[ms.length-1];
   out.push({pid:it.pid,t:"🛵 "+x.c.n+" · Pedido "+it.ped,nl:pdNoLeidos(it.pid),ult:(u.de==="admin"?"Usted: ":x.c.n+": ")+u.t,u:u.f,ir:"#pedidos"})});
-  try{chats().forEach(c=>{const ms=(chData.get(c.id)||{}).msgs||[],u=ms.at(-1);out.push({pid:"conv:"+c.id,t:(c.m.length>1?"👥 ":"💬 ")+c.n,nl:chNoLeidos(c),ult:u?(u.de==="admin"?"Usted: ":u.n+": ")+u.t:"Chat en blanco",u:u?u.f:c.f,ir:"#chats"})})}catch(_){}return out};
+  try{chats().forEach(c=>{const ms=(chData.get(c.id)||{}).msgs||[],u=ms.at(-1);if(!u)return;out.push({pid:"conv:"+c.id,t:(c.m.length>1?"👥 ":"💬 ")+c.n,nl:chNoLeidos(c),ult:u?(u.de==="admin"?"Usted: ":u.n+": ")+u.t:"Chat en blanco",u:u?u.f:c.f,ir:"#chats"})})}catch(_){}return out};
 window.__dlxChatIr=pid=>{if(String(pid).startsWith("conv:")){chAbrir(String(pid).slice(5));return}if(location.hash!=="#pedidos"){location.hash="#pedidos"}setTimeout(()=>{pdEst="";document.querySelectorAll("#pdEst button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.e===""));pdRender();
   setTimeout(()=>{const f=document.querySelector(`[data-pchat="${CSS.escape(pid)}"]`);if(f){f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>f.querySelector("input").focus({preventScroll:true}),500)}},150)},150)};
 const pdChat=new Map();
@@ -3530,7 +3534,7 @@ async function pdVentana(o){const p=o.p||null;
   const cliBus=v=>{if(cliM.has(v))return cliM.get(v);const q=pdNrm(String(v||"").split(" · ")[0]);if(!q)return null;const L=(DB.clientes||[]).filter(c=>pdNrm(c.n)===q);return L.length===1?L[0]:null};
   let cliSel=(o.tel&&cuentasDe("",o.tel)[0])||cliBus(o.cli)||null;
   if(cliSel){o.cli=cliSel.n;if(!o.tel)o.tel=cliSel.tel||""}
-  d.style.cssText="position:fixed;inset:0;z-index:9500;background:#0009;display:grid;place-items:center;padding:12px";
+  d.style.cssText="position:fixed;inset:0;z-index:9996;background:#0009;display:grid;place-items:center;padding:12px";
   d.innerHTML=`<div style="width:min(520px,100%);max-height:94vh;overflow:auto;background:var(--card,#fff);color:inherit;border-radius:18px;padding:16px;box-shadow:0 20px 60px -20px #000c">
     <h2 style="margin:0 0 4px">🛵 ${p?"Confirmar y enviar al mensajero":"Enviar al mensajero"}</h2><p class="muted" style="margin:0 0 10px">${p?"Pedido "+esc(p.num):"Pedido nuevo"}</p>
     ${o.foto?`<img src="${o.foto}" alt="Foto del pedido" title="Toque para ver más grande" onclick="this.style.maxHeight=this.style.maxHeight==='80vh'?'260px':'80vh'" style="width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#fff;cursor:zoom-in">`:""}
@@ -3559,7 +3563,7 @@ async function pdVentana(o){const p=o.p||null;
     if(ok&&o.coRef)q.coRef=o.coRef;if(ok&&o.alEnviar)try{await o.alEnviar(q,c)}catch(_){}
     if(!ok){b.disabled=false;b.textContent="📤 Enviar al mensajero";return er("No se pudo enviar. Revise el internet e intente otra vez.")}
     try{await guardarNube(true)}catch(_){}try{pdRender()}catch(_){}
-    b.textContent="✅ Enviado";toast(`🛵 Ya le apareció a ${c.n} en sus Entregas (pedido ${q.num})`);setTimeout(volver,1200)}}
+    b.textContent="✅ Enviado";toast(`🛵 Ya le apareció a ${c.n} en sus Entregas (pedido ${q.num})`);try{chPedSync()}catch(_){}if(q.codE&&window.CHP){d.style.display="none";codVer(q,volver)}else setTimeout(volver,1200)}}
 /* Desde el chat (botón 🛵 Enviar al mensajero) */
 async function pdDesdeChat(){let t="";try{t=sessionStorage.getItem("dalacell-men")||"";sessionStorage.removeItem("dalacell-men")}catch(_){}if(!t)return;
   let a=null;try{a=JSON.parse(decodeURIComponent(escape(atob(t))))}catch(_){}if(!a||!Array.isArray(a.items)||!a.items.length)return;
@@ -3633,7 +3637,7 @@ $("pdSave").onclick=()=>{
   saveDraft();$("pdClose").click();pdEst="pendiente";document.querySelectorAll("#pdEst button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.e==="pendiente"));pdRender();toast(pdEdit?"Pedido actualizado":`Pedido ${num} guardado. Recuerda publicar.`);
   {const p=pdEdit||DB.pedidos[0];if(p&&p.men&&!(p.ment&&p.ment.est==="entregado")){const c=coLista().find(x=>x.id===p.men);
     if(!coTok())toast("Para que le llegue al mensajero, conecte la llave de GitHub (Panel → Claves).");
-    else if(c)pdEnviarLista(p,c).then(ok=>{if(ok)toast(`🛵 Ya le aparece a ${c.n} en sus Entregas. Toque 📲 Avisar por WhatsApp si quiere avisarle.`)})}}
+    else if(c)pdEnviarLista(p,c).then(ok=>{if(ok)toast(`🛵 Ya le aparece a ${c.n} en sus Entregas. Toque 📲 Avisar por WhatsApp si quiere avisarle.`);if(ok)codVer(p)})}}
 };
 
 // --- 🛵 Resumen de mensajeros (Pedidos → 🛵 Mensajeros)
@@ -3740,7 +3744,7 @@ function chGuardarLlaves(){try{const l=JSON.stringify(chats().map(c=>({id:c.id,n
   localStorage.setItem("dalacell-equipo-n",JSON.stringify(coLista().map(c=>({id:c.id,n:c.n,men:!!c.men}))))}catch(_){}}
 (function esperaLl(k){let ok=false;try{ok=!!(DB&&DB.clientes)}catch(_){}if(ok){chGuardarLlaves();setInterval(chGuardarLlaves,60000);return}if((k||0)<480)setTimeout(()=>esperaLl((k||0)+1),1000)})();
 async function chCargarTodos(){if(!coTok())return;for(const c of chats()){try{const d=await COLAB.cargar("chat-"+c.id,await chKey(c),coTok());chData.set(c.id,{msgs:d.msgs||[],m:d.m||c.m})}catch(_){}}
-  chGuardarLlaves();
+  chGuardarLlaves();chPedSync();
   if(!$("chM").hidden&&!($("chM").contains(document.activeElement)&&document.activeElement.tagName==="INPUT"))chPintar()}
 async function chDarLlave(c,mid){const p=coLista().find(x=>x.id===mid);if(!p)return;
   await COLAB.cambiar(p.id,await coKey(p),coTok(),d=>{if(!d.items.some(i=>i.id==="ck-"+c.id))d.items.push({id:"ck-"+c.id,tipo:"chatk",conv:c.id,k:c.k,n:c.n,f:new Date().toISOString()})},`Chat ${c.n} para ${p.n}`)}
@@ -3761,17 +3765,18 @@ let chDirOk=false;async function chDirectos(){if(chDirOk||!DB||!coTok())return;c
 const chQ=new Map();async function chGuardarConv(c,fn,msg){const d=await COLAB.cambiar("chat-"+c.id,await chKey(c),coTok(),x=>{x.n=c.n;x.m=c.m;x.msgs=x.msgs||[];fn&&fn(x)},msg);chData.set(c.id,{msgs:d.msgs||[],m:d.m||c.m});if(eqOn()&&chQ.get(c.id)!==String(c.m)){await eqPersonas(c);chQ.set(c.id,String(c.m))}return d}
 function chAbrir(id){$("chM").hidden=false;document.body.style.overflow="hidden";chAbierto=id||chAbierto;chPintar();if(coTok())chCargarTodos()}
 function chCerrar(){$("chM").hidden=true;document.body.style.overflow="";chAbierto=null}
-function chLista(){const cs=chats().slice().sort((a,b)=>{const ua=((chData.get(a.id)||{}).msgs||[]).at(-1),ub=((chData.get(b.id)||{}).msgs||[]).at(-1);return String(ub?ub.f:b.f).localeCompare(String(ua?ua.f:a.f))});
+/* Solo salen los chats que ya tienen mensajes (los vacíos se abren con ➕ Nuevo chat) */
+function chLista(){const cs=chats().filter(c=>c.id===chAbierto||((chData.get(c.id)||{}).msgs||[]).length).slice().sort((a,b)=>{const ua=((chData.get(a.id)||{}).msgs||[]).at(-1),ub=((chData.get(b.id)||{}).msgs||[]).at(-1);return String(ub?ub.f:b.f).localeCompare(String(ua?ua.f:a.f))});
   const peds=(window.__dlxChatDatos?window.__dlxChatDatos():[]).filter(x=>!String(x.pid).startsWith("conv:"));
   return`<div class="chlh"><b>💬 Chats</b><button type="button" class="btn main small" data-ch="nuevo">➕ Nuevo chat</button><button type="button" class="btn ghost small" data-ch="cerrar" aria-label="Cerrar">✕</button></div>
-   ${cs.length?cs.map(c=>{const ms=(chData.get(c.id)||{}).msgs||[],u=ms.at(-1),nl=chNoLeidos(c);return`<button type="button" class="chit ${c.id===chAbierto?"on":""}" data-chopen="${c.id}"><b>${c.m.length>1?"👥":((coLista().find(x=>x.id===c.m[0])||{}).men?"🛵":"👤")} ${esc(c.n)}${nl?` <span class="pdnl">${nl}</span>`:""}</b><small>${u?esc((u.de==="admin"?"Usted":u.n)+": "+u.t).slice(0,60):esc(c.m.map(chNombre).join(", "))}</small></button>`}).join(""):`<p class="muted" style="padding:10px 14px">Todavía no hay chats. Toque ➕ Nuevo chat.</p>`}
+   ${cs.length?cs.map(c=>{const ms=(chData.get(c.id)||{}).msgs||[],u=ms.at(-1),nl=chNoLeidos(c);return`<button type="button" class="chit ${c.id===chAbierto?"on":""}" data-chopen="${c.id}"><b>${c.m.length>1?"👥":((coLista().find(x=>x.id===c.m[0])||{}).men?"🛵":"👤")} ${esc(c.n)}${nl?` <span class="pdnl">${nl}</span>`:""}</b><small>${u?esc((u.de==="admin"?"Usted":u.n)+": "+u.t).slice(0,60):esc(c.m.map(chNombre).join(", "))}</small></button>`}).join(""):`<p class="muted" style="padding:10px 14px">${coTok()&&chats().some(c=>!chData.has(c.id))?"Cargando conversaciones…":"Todavía no hay conversaciones. Toque ➕ Nuevo chat para escribirle a alguien."}</p>`}
    ${peds.length?`<div class="chsep">Chats de pedidos</div>`+peds.map(x=>`<button type="button" class="chit" data-chped="${esc(x.pid)}"><b>${esc(x.t)}${x.nl?` <span class="pdnl">${x.nl}</span>`:""}</b><small>${esc(x.ult||"").slice(0,60)}</small></button>`).join(""):""}`}
 function chConv(){const c=chats().find(x=>x.id===chAbierto);if(!c)return`<div class="chvac"><div>💬</div><p>Elija un chat de la lista o cree uno nuevo con ➕ Nuevo chat.</p></div>`;
   const d=chData.get(c.id)||{msgs:[]},ms=d.msgs||[];try{localStorage.setItem("dalacell-chv-"+c.id,new Date().toISOString())}catch(_){}
   return`<div class="chch"><button type="button" class="btn ghost small chback" data-ch="volver">←</button><div style="flex:1;min-width:0"><b>${esc(c.n)}</b><small>👥 Usted, ${esc(c.m.map(chNombre).join(", "))}</small></div>
     <button type="button" class="btn ghost small" data-ch="agregar">👥 Agregar</button><button type="button" class="btn ghost small" data-ch="vaciar" title="Borrar los mensajes y dejar el chat en blanco (solo el dueño)">🧹 Vaciar</button><button type="button" class="btn danger small" data-ch="borrar" title="Eliminar este chat para todos (solo el dueño)">🗑 Eliminar chat</button><button type="button" class="btn ghost small" data-ch="cerrar" aria-label="Cerrar" title="Cerrar">✕</button></div>
-   <div class="chmsgs" id="chMsgs">${ms.length?ms.map(m=>`<div class="${m.de==="admin"?"yo":""}"><small>${m.de==="admin"?"Usted":esc(m.n||chNombre(m.de))} · ${coFH(m.f)}</small>${esc(m.t)}</div>`).join(""):`<p class="muted" style="text-align:center;margin:30px 0">Chat en blanco. Escriba el primer mensaje.</p>`}</div>
-   <form class="chf" data-chsend="${c.id}"><input placeholder="Escribir a ${esc(c.n)}…" autocomplete="off"><button class="btn main">Enviar</button></form>`}
+   <div class="chmsgs" id="chMsgs">${ms.length?ms.map(m=>`<div class="${m.de==="admin"?"yo":""}"><small>${m.de==="admin"?"Usted":esc(m.n||chNombre(m.de))} · ${coFH(m.f)}</small>${m.ped&&window.CHP?CHP.tarjeta(m,chPedVivo(m.ped)):esc(m.t)}</div>`).join(""):`<p class="muted" style="text-align:center;margin:30px 0">Chat en blanco. Escriba el primer mensaje.</p>`}</div>
+   <form class="chf" data-chsend="${c.id}"><button type="button" class="btn ghost" data-ch="ped" title="Adjuntar un pedido">📎 Pedido</button><input placeholder="Escribir a ${esc(c.n)}…" autocomplete="off"><button class="btn main">Enviar</button></form>`}
 function chElegir(titulo,ids,boton,cb,conNombre){const l=coLista().filter(p=>!ids.includes(p.id));const box=$("chPick");
   box.innerHTML=`<form class="chpk"><b>${titulo}</b>${conNombre?`<input name="nom" placeholder="Nombre del chat (ej. Mensajeros de hoy)" autocomplete="off">`:""}
    ${l.length?l.map(p=>`<label><input type="checkbox" value="${p.id}"> ${p.men?"🛵":"👥"} ${esc(p.n)}</label>`).join(""):`<p class="muted">No hay más personas. Agréguelas en 🔐 Claves.</p>`}
@@ -3783,13 +3788,16 @@ function chPintar(){$("chL").innerHTML=chLista();$("chC").innerHTML=chConv();$("
 function chTotal(){return chats().reduce((a,c)=>a+chNoLeidos(c),0)}
 document.addEventListener("click",async e=>{if(!$("chM")||!$("chM").contains(e.target))return;
   const o=e.target.closest("[data-chopen]");if(o){chAbierto=o.dataset.chopen;chPintar();setTimeout(()=>{const i=$("chC").querySelector("input");if(i)i.focus()},50);return}
+  const cv=e.target.closest("[data-cpver]");if(cv){chPedVer(cv.dataset.cpver);return}
   const pp=e.target.closest("[data-chped]");if(pp){chCerrar();window.__dlxChatIr(pp.dataset.chped);return}
   const b=e.target.closest("[data-ch]");if(!b)return;const a=b.dataset.ch,c=chats().find(x=>x.id===chAbierto);
   if(a==="cerrar"){chCerrar();return}if(a==="volver"){chAbierto=null;chPintar();return}if(a==="pickx"){$("chPick").hidden=true;return}
-  if(a==="nuevo"){chElegir("➕ Nuevo chat: ¿con quién?",[],"Crear chat",async(sel,nom)=>{const id=COLAB.nid(),k=COLAB.b64(COLAB.rnd(32));
+  if(a==="nuevo"){chElegir("➕ Nuevo chat: ¿con quién?",[],"Crear chat",async(sel,nom)=>{const ya=!nom&&chats().find(c=>c.m.length===sel.length&&sel.every(x=>c.m.includes(x)));if(ya){chAbierto=ya.id;chPintar();return}
+      const id=COLAB.nid(),k=COLAB.b64(COLAB.rnd(32));
       const c={id,n:nom||sel.map(chNombre).join(", "),k,m:sel,f:new Date().toISOString()};await chGuardarConv(c,null,`Chat nuevo: ${c.n}`);for(const mid of sel)await chDarLlave(c,mid);
       chats().push(c);saveDraft();chAbierto=id;chPintar();toast(`💬 Chat “${c.n}” creado`)},true);return}
   if(!c)return;
+  if(a==="ped"){chPedAdjuntar(c);return}
   if(a==="agregar"){chElegir(`👥 Agregar a “${c.n}”`,c.m,"Agregar",async sel=>{c.m=[...c.m,...sel];for(const mid of sel)await chDarLlave(c,mid);
       await chGuardarConv(c,x=>{x.msgs.push({de:"admin",n:"DALACELL STORE",t:`Se agregó a ${sel.map(chNombre).join(", ")} al chat`,f:new Date().toISOString(),sis:1})},`Chat ${c.n}: personas agregadas`);saveDraft();chPintar();toast("👥 Agregado al chat")});return}
   if(a==="vaciar"){if(!(await pdClave(`🧹 Vaciar el chat “${c.n}”: se borran todos los mensajes para todos. Solo el dueño puede hacerlo. Escriba su clave.`)))return;b.disabled=true;try{await chGuardarConv(c,x=>{x.msgs=[]},`Chat ${c.n} vaciado`);chPintar();toast("🗑 Chat en blanco")}catch(err){toast(err.txt||"No se pudo");b.disabled=false}return}
@@ -3798,6 +3806,26 @@ document.addEventListener("click",async e=>{if(!$("chM")||!$("chM").contains(e.t
 document.addEventListener("submit",async e=>{const f=e.target.closest("[data-chsend]");if(!f)return;e.preventDefault();const c=chats().find(x=>x.id===f.dataset.chsend),i=f.querySelector("input"),t=i.value.trim();if(!c||!t)return;
   if(!coTok()){toast("Conecte la llave de GitHub (🔐 Claves)");return}const b=f.querySelector("button");b.disabled=true;
   try{await chGuardarConv(c,x=>{x.msgs.push({de:"admin",n:"DALACELL STORE",t,f:new Date().toISOString()})},`Mensaje en ${c.n}`);i.value="";chPintar();const g=$("chC").querySelector("input");if(g)g.focus()}catch(err){toast(err.txt||"No se pudo enviar");b.disabled=false}});
+/* 📎 Pedidos en el chat del equipo: el mensaje lleva una copia sin teléfono, dirección, proveedor ni costo */
+const chPedDe=r=>r?(r.p?(DB.pedidos||[]).find(p=>p.id===r.p):(DB.pedidos||[]).find(p=>p.coRef===r.c+"|"+r.i)):null;
+function chPedVivo(o){const p=chPedDe(o.ref),m=p&&p.ment;if(!m||!m.est)return null;return{est:m.est==="aceptado"?"asignado":m.est,men:(coLista().find(x=>x.id===m.cid)||{}).n||"",sin:m.est==="entregado"&&!!p.codE&&!m.cok,cok:!!m.cok}}
+function chPedAdjuntar(c){if(!window.CHP)return;if(!coTok()){toast("Conecte la llave de GitHub (🔐 Claves)");return}
+  const L=(DB.pedidos||[]).slice().sort((a,b)=>(b.est==="pendiente")-(a.est==="pendiente")||String(b.f).localeCompare(String(a.f))).map(p=>({t:p.num+" · "+(p.n||"Sin nombre"),s:(EP[p.est]||"")+" · "+CHP.limpio(p.d).replace(/\n/g," · "),o:{ref:{p:p.id},num:p.num,n:p.n||"Sin nombre",d:CHP.limpio(p.d),monto:p.monto||0,foto:async()=>p.foto||""}}));
+  const C2=coItems.filter(x=>x.c&&x.it&&x.it.tipo==="pedido"&&!(DB.pedidos||[]).some(p=>p.coRef===x.c.id+"|"+x.it.id)).sort((a,b)=>String(b.it.f).localeCompare(String(a.it.f))).map(({c:k,it})=>({t:(it.cn||"Pedido")+" · 👥 "+k.n,s:CHP.limpio(it.d).replace(/\n/g," · "),o:{ref:{c:k.id,i:it.id},num:"de "+k.n,n:it.cn||"Sin nombre",d:CHP.limpio(it.d),monto:0,foto:async()=>(it.fotos||[])[0]?COLAB.verFoto(k.id,await coKey(k),coTok(),it.fotos[0]):""}}));
+  CHP.elegir([...C2,...L],async o=>{let foto="";try{foto=await CHP.mini(await o.foto())}catch(_){}const ped={...o,foto},v=chPedVivo(ped);if(v)Object.assign(ped,v);
+    await chGuardarConv(c,x=>CHP.poner(x,{de:"admin",n:"DALACELL STORE",t:CHP.texto(ped),f:new Date().toISOString(),ped}),`Pedido en ${c.n}`);chPintar();toast("📎 Pedido adjuntado")})}
+function chPedVer(f){const m=((chData.get(chAbierto)||{}).msgs||[]).find(x=>x.ped&&x.f===f);if(!m)return;const r=m.ped.ref||{},p=chPedDe(r),ac={};
+  const falta=p?p.est==="pendiente"&&(!p.ment||p.ment.est==="noent"):r.c&&coItems.some(x=>x.c.id===r.c&&x.it&&x.it.id===r.i);
+  if(falta)ac.enviar=async()=>{if(!(await pdClave(`🛵 Enviar el pedido ${m.ped.num} al mensajero. Escriba su clave.`)))return;if(p)await pdConfirmar(p);else await coAMensajero(r.c,r.i)};
+  if(p&&p.codE&&p.ment&&p.ment.est!=="entregado"){ac.cod=p.codE;ac.mandar=()=>codVer(p)}
+  CHP.ver(m,chPedVivo(m.ped),ac)}
+/* El estado de la entrega se copia al mensaje, para que también lo vea el equipo */
+let chPedOc=false;async function chPedSync(){if(chPedOc||!coTok()||!DB)return;chPedOc=true;try{for(const c of chats()){const dif=x=>{const v=x.ped&&chPedVivo(x.ped);return v&&["est","men","sin","cok"].some(k=>(v[k]||"")!==(x.ped[k]||""))?v:null};
+  if(!((chData.get(c.id)||{}).msgs||[]).some(dif))continue;await chGuardarConv(c,x=>{x.msgs.forEach(m=>{const v=dif(m);if(v)Object.assign(m.ped,v)})},`Estado de pedidos en ${c.n}`)}}catch(_){}chPedOc=false}
+/* 🔐 Código de entrega entre el cliente y el mensajero */
+const codTxt=p=>`Hola ${String(p.n||"").trim().split(/\s+/)[0]}, tu pedido ${p.num} de DALACELL STORE va para entrega 🛵.\n\n🔐 Tu código de entrega es *${p.codE}*.\nDáselo al mensajero solo cuando tengas el producto en la mano.`;
+function codVer(p,fin){if(!p||!p.codE||!window.CHP){if(fin)fin();return}CHP.codigo({num:p.num,n:p.n,cod:p.codE,tel:tels8(p.tel)[0],txt:codTxt(p),fin})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-codver]");if(b)codVer((DB.pedidos||[]).find(p=>p.id===b.dataset.codver))});
 window.__dlxChatAbrir=id=>chAbrir(id);
 function vista(){
   let h=location.hash;if(h==="#mensajeros"){pdEst="men";h="#pedidos"}if(h==="#chats"){h="#pedidos";setTimeout(()=>{try{chAbrir()}catch(_){}},300)}
@@ -4702,7 +4730,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
 .chvac{flex:1;display:grid;place-content:center;text-align:center;color:var(--muted,#5B6576);padding:20px}.chvac div{font-size:48px}
 .chpkw{position:absolute;inset:0;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:16px;z-index:2}.chpkw[hidden]{display:none!important}.chpk{width:min(380px,100%);display:flex;flex-direction:column;gap:10px}.chpk label{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;font-weight:500;color:#141A24;margin:0;padding:8px 10px;border:1px solid #E6E9EF;border-radius:12px;cursor:pointer}.chpk label input{width:20px;height:20px}.chpk input[name=nom]{padding:10px 12px;border:1.5px solid #DFE3EA;border-radius:12px;font:inherit}
 @media(max-width:720px){.chw{grid-template-columns:1fr;height:calc(100vh - 28px)}.chm.conv .chl{display:none}.chm:not(.conv) .chc{display:none}.chback{display:inline-flex}}</style>
-<script src="atras.js" defer></script><script src="fac-lock.js?v=1" defer></script><script src="a-factura.js?v=3" defer></script><script src="comprobantes.js?v=1"></script><script src="no-cobrables.js?v=3" defer></script><script src="cuentas-juntas.js?v=2" defer></script><script src="pagos-quincena.js?v=4" defer></script><script src="chat-flotante.js?v=3" defer></script>
+<script src="atras.js" defer></script><script src="fac-lock.js?v=1" defer></script><script src="a-factura.js?v=3" defer></script><script src="comprobantes.js?v=1"></script><script src="no-cobrables.js?v=3" defer></script><script src="cuentas-juntas.js?v=2" defer></script><script src="pagos-quincena.js?v=4" defer></script><script src="chat-pedidos.js?v=1"></script><script src="chat-flotante.js?v=4" defer></script>
 <script src="icono-vivo.js" defer></script><script src="calc-flotante.js?v=5" defer></script>
 <style>
 #vaBg{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:16px;background:#0008}#vaBg[hidden]{display:none}

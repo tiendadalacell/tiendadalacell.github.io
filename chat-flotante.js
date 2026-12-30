@@ -50,7 +50,7 @@
         out.push({pid:it.pid,t:"🛵 "+c.n+" · Pedido "+it.ped,nl:ms.filter(function(m){return m.de!=="admin"&&m.f>v}).length,ult:(u.de==="admin"?"Usted: ":c.n+": ")+u.t,u:u.f,ir:"admin-clientes.html#pedidos"})})}catch(_){}}
     var cv=[];try{cv=JSON.parse(sessionStorage.getItem("dalacell-chat-convs")||"[]")}catch(_){}
     for(var j=0;j<cv.length;j++){var q=cv[j];try{var r3=await (window.EQN?EQN.f:fetch)(GH+"colab/chat-"+q.id+".json?ref=main&_="+Date.now(),{headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github.raw"},cache:"no-store"});if(!r3.ok)continue;
-      var d3=await dec(q.k,JSON.parse(await r3.text()).d),ms=d3.msgs||[],v3=ls("dalacell-chv-"+q.id),u3=ms[ms.length-1];
+      var d3=await dec(q.k,JSON.parse(await r3.text()).d),ms=d3.msgs||[],v3=ls("dalacell-chv-"+q.id),u3=ms[ms.length-1];if(!u3)continue;
       out.push({pid:"conv:"+q.id,t:"💬 "+q.n,nl:ms.filter(function(m){return m.de!=="admin"&&m.f>v3}).length,ult:u3?((u3.de==="admin"?"Usted: ":(u3.n||"")+": ")+u3.t):"Chat en blanco",u:u3?u3.f:"",ir:"admin-clientes.html#chats"})}catch(_){}}
     lista=out;pintar()}
   window.__dlxChatPintar=function(){desdePagina()};
