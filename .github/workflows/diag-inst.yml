@@ -1,0 +1,27 @@
+name: Diagnostico instalador
+on:
+  push:
+    branches: [clave-instalador-diag]
+permissions: { contents: read, actions: read }
+jobs:
+  d:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        working-directory: escritorio
+        run: |
+          gh run download 52894895307 -R tiendadalacell/tiendadalacell.github.io -n programa -D art
+          $exe = (Get-ChildItem art -Recurse -Filter DALACELL-STORE-Instalar.exe | Select-Object -First 1).FullName
+          Start-Process $exe -ArgumentList '/S','/currentuser' -Wait; Start-Sleep 3
+          $p = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'DALACELL STORE.exe' | Select-Object -First 1).FullName; Write-Host "DIAG $p"
+          foreach ($x in '--estado','--clave=1111-1111','--estado') { $t = Get-Date; $q = Start-Process $p -ArgumentList $x,'"--salida=C:\cod.txt"' -PassThru -Wait; Write-Host "DIAG $x salida $($q.ExitCode) en $(((Get-Date)-$t).TotalSeconds) s; codigo $(Get-Content C:\cod.txt -ErrorAction SilentlyContinue)" }
+          $q = Start-Process cmd -ArgumentList '/c',"`"`"$p`" --estado & exit /b %errorlevel%`"" -PassThru -Wait
+          try { ./prueba-asistente.ps1 -exe $exe -foto 7-clave } catch { Write-Host "DIAG asistente $_" }
+          Get-Process | Where-Object { $_.Name -match 'DALACELL' } | ForEach-Object { Write-Host "DIAG queda $($_.Name) $($_.MainWindowTitle)" }
+          Get-WinEvent -FilterHashtable @{LogName='Application';ProviderName='Application Error'} -MaxEvents 5 -ErrorAction SilentlyContinue | ForEach-Object { "DIAG " + (($_.Message -split "`n" | Select-Object -First 7) -join ' | ') }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: fotos, path: "escritorio/fotos-prueba/*" }

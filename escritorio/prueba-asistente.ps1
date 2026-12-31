@@ -13,6 +13,7 @@ for ($i = 0; $i -lt 60 -and !$lista; $i++) {
   Start-Sleep 2; $w = Ventana; if (!$w) { continue }
   $c = Cosas $w; $lista = $c | Where-Object { $_.Current.Name -match $patron } | Select-Object -First 1; if ($lista) { break }
   $s = $c | Where-Object { $_.Current.AutomationId -eq '1' -and $_.Current.IsEnabled } | Select-Object -First 1
+  Write-Host "DIAG ve: $(($c | ForEach-Object { $_.Current.Name } | Where-Object { $_ }) -join ' / ')"
   if ($s) { Write-Host "paso: $($s.Current.Name)"; try { Toca $s } catch { } }
 }
 if (!$lista) { Foto "$foto-error"; (Cosas (Ventana)) | ForEach-Object { "$($_.Current.AutomationId) $($_.Current.Name)" }; throw 'no llego al paso de la clave' }
