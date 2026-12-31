@@ -71,6 +71,8 @@ jobs:
         shell: pwsh
         run: |
           $exe = (Resolve-Path dist\DALACELL-STORE-Instalar.exe).Path; Remove-Item "$env:APPDATA\DALACELL STORE" -Recurse -Force -ErrorAction SilentlyContinue
+          # las máquinas de GitHub comparten identidad: una propia para que sea una compu nueva
+          Set-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Cryptography' MachineGuid ([guid]::NewGuid().ToString())
           ./prueba-asistente.ps1 -exe $exe -foto 7-clave
           $p = "$env:LOCALAPPDATA\Programs\dalacell-store\DALACELL STORE.exe"; if (!(Test-Path $p)) { $p = (Get-ChildItem "$env:LOCALAPPDATA\Programs","$env:ProgramFiles" -Recurse -Filter 'DALACELL STORE.exe' | Select-Object -First 1).FullName }
           foreach ($x in @(@('--estado', 3), @('--clave=1111-1111', 3), @('--pedir-clave', 0))) { $q = Start-Process $p -ArgumentList $x[0] -PassThru -Wait; Write-Host "$($x[0]): $($q.ExitCode)"; if ($q.ExitCode -ne $x[1]) { throw 'codigo de salida' } }

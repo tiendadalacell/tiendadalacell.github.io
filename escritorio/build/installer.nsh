@@ -78,6 +78,10 @@
   Function claveSale
     ${If} $claveYa != 1
       ${NSD_GetText} $claveCaja $1
+      StrLen $2 $1
+      ${If} $2 < 8
+        Abort
+      ${EndIf}
       ${NSD_SetText} $claveMsj "Revisando la clave..."
       GetDlgItem $0 $HWNDPARENT 1
       EnableWindow $0 0
