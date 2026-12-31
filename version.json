@@ -1,6 +1,6 @@
 {
-  "v": "2026-12-31T00:56:59.000Z",
-  "notas": "En A quién cobrarle hoy, + Abono reparte un pago con una sola fecha entre las cuentas del cliente (también en partes iguales). Cada persona sale una sola vez en las listas de cobro.",
+  "v": "2026-12-31T02:24:25.000Z",
+  "notas": "Panel: sección Computadoras, para dar o quitar permiso al programa de Windows nuevo y descargar el instalador.",
   "paginas": {
     "acceder.html": "53",
     "admin-clientes.html": "257",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "44",
     "index.html": "66",
-    "panel.html": "109",
+    "panel.html": "110",
     "pedido.html": "40",
     "equipo.html": "24",
     "factura.html": "24",

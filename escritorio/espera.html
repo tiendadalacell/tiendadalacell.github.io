@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>DALACELL STORE</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src 'self'">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0b14;color:#f1edf8;font:17px/1.5 "Segoe UI",system-ui,sans-serif;text-align:center;padding:24px}
+main{width:min(560px,100%)}img{width:104px}h1{font-size:27px;margin:12px 0 6px}p{color:#c3b9d6;margin:0 0 18px}
+#c{font:700 42px/1.2 Consolas,monospace;letter-spacing:.06em;background:#1a1328;border:1px solid #7c3aed;border-radius:16px;padding:18px 10px;margin:0 0 8px;user-select:all}
+#n{color:#c3b9d6;font-size:15px}.b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}button{border:1px solid #7c3aed;background:none;color:#fff;border-radius:12px;padding:13px 20px;font:600 16px "Segoe UI",sans-serif;cursor:pointer}button.p{background:#7c3aed}button:hover{background:#6d28d9}button:focus-visible{outline:3px solid #d8b4fe;outline-offset:2px}
+#e{min-height:26px;margin-top:18px;font-size:15px}</style></head>
+<body><main><img src="icono.png" alt=""><h1 id="t">Revisando esta computadora…</h1><p id="d">Un momento.</p>
+<div id="x" hidden><div id="c"></div><p id="n"></p><div class="b"><button class="p" id="r">Revisar ahora</button><button id="w">Pedir permiso por WhatsApp</button><button id="k">Copiar código</button></div></div>
+<p id="e" aria-live="polite"></p></main>
+<script>
+var $=function(i){return document.getElementById(i)},T={
+pendiente:["Esta computadora necesita permiso","El dueño lo da en su Panel, en Computadoras, con este código. Al darlo, el programa abre solo."],
+quitado:["Esta computadora ya no tiene permiso","El dueño lo quitó desde su Panel. Los datos del sistema siguen guardados en internet."],
+vencido:["Conecte el internet para seguir","Esta computadora lleva más de 15 días sin revisar su permiso. Al volver el internet abre sola."],
+"sin-internet":["No hay internet","La primera vez se necesita internet para revisar el permiso de esta computadora."]};
+function pinta(s){var x=T[s.motivo];if(!x)return;$("t").textContent=x[0];$("d").textContent=x[1];$("c").textContent=s.cod;$("n").textContent="Computadora: "+s.nombre;$("x").hidden=false}
+COMPU.datos().then(pinta);
+$("r").onclick=async function(){$("e").textContent="Revisando…";var s=await COMPU.revisar();if(!s.ok){pinta(s);$("e").textContent=s.motivo==="pendiente"?"Todavía no tiene permiso.":s.motivo==="quitado"?"Sigue sin permiso.":"No se pudo revisar. Vea el internet."}};
+$("w").onclick=function(){COMPU.avisar()};$("k").onclick=async function(){await COMPU.copiar();$("e").textContent="Código copiado."};
+</script></body></html>

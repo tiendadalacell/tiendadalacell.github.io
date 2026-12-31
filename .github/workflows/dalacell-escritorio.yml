@@ -1,0 +1,86 @@
+name: Hacer programa DALACELL STORE (Windows)
+on:
+  push:
+    branches: [main]
+    paths: ['escritorio/**', '.github/workflows/dalacell-escritorio.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: dalacell-escritorio-${{ github.ref }}
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Preparar
+        working-directory: escritorio
+        shell: bash
+        run: |
+          npm version 2.0.$GITHUB_RUN_NUMBER --no-git-tag-version --allow-same-version
+          npm install --no-audit --no-fund
+          npm test
+      - name: Probar en Windows
+        working-directory: escritorio
+        shell: bash
+        run: timeout 240 npx electron prueba.js
+      - name: Armar el instalador
+        working-directory: escritorio
+        shell: bash
+        run: npx electron-builder --win nsis --x64 --publish never
+      - name: Instalar, abrir y desinstalar
+        working-directory: escritorio
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path dist\DALACELL-STORE-Instalar.exe).Path
+          # asistente normal: que abra y no se cierre
+          $w = Start-Process $exe -PassThru; Start-Sleep 12; if ($w.HasExited) { throw "el asistente se cerro: $($w.ExitCode)" }
+          Write-Host "Asistente: $((Get-Process | Where-Object { $_.MainWindowTitle -match 'DALACELL|Instala' } | ForEach-Object { $_.MainWindowTitle }) -join ' | ')"
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing; $r = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap $r.Width, $r.Height
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen(0, 0, 0, 0, $bmp.Size); New-Item -ItemType Directory -Force fotos-prueba | Out-Null; $bmp.Save("$PWD\fotos-prueba\6-asistente.png")
+          Stop-Process -Id $w.Id -Force; Get-Process 'DALACELL-STORE*' -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
+          $q = Start-Process $exe -ArgumentList '/S', '/currentuser' -PassThru -Wait; Write-Host "Instalar: $($q.ExitCode)"
+          Start-Sleep 5
+          $k = Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName -like 'DALACELL*'
+          $k | Format-List DisplayName, DisplayVersion, Publisher, UninstallString
+          Get-ChildItem "$env:LOCALAPPDATA\Programs", "$env:LOCALAPPDATA\Programs\*" | Select-Object -First 40 FullName
+          $x = Get-ChildItem "$env:LOCALAPPDATA\Programs","$env:ProgramFiles" -Recurse -Filter 'DALACELL STORE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          $d = if ($x) { $x.DirectoryName } else { 'nada' }
+          Write-Host "Carpeta: $d"
+          if (!(Test-Path "$d\DALACELL STORE.exe")) { throw 'no quedo instalado' }
+          (Get-Item "$d\DALACELL STORE.exe").VersionInfo | Format-List ProductName, ProductVersion, CompanyName, LegalCopyright
+          $p = Start-Process "$d\DALACELL STORE.exe" -PassThru; Start-Sleep 12
+          if ($p.HasExited) { throw 'se cerro solo' }
+          Write-Host "Ventana: $((Get-Process -Id $p.Id).MainWindowTitle)"; Get-ChildItem "$env:APPDATA\DALACELL STORE" | Select-Object -First 30 Name
+          Get-Process 'DALACELL STORE' | Stop-Process -Force; Start-Sleep 2
+          Set-Content "$env:APPDATA\DALACELL STORE\marca.txt" 'sigue'
+          $q = Start-Process $exe -ArgumentList '/S', '/currentuser', '--force-run' -PassThru -Wait; Start-Sleep 8
+          Write-Host "Actualizar encima: $($q.ExitCode) abierto solo: $([bool](Get-Process 'DALACELL STORE' -ErrorAction SilentlyContinue)) datos: $(Get-Content "$env:APPDATA\DALACELL STORE\marca.txt")"
+          if ($q.ExitCode -or !(Get-Process 'DALACELL STORE' -ErrorAction SilentlyContinue)) { throw 'la actualizacion fallo' }
+          Get-Process 'DALACELL STORE' | Stop-Process -Force; Start-Sleep 2
+          Start-Process "$d\Uninstall DALACELL STORE.exe" -ArgumentList '/S' -Wait; Start-Sleep 6
+          Write-Host "Datos despues de desinstalar: $(Test-Path "$env:APPDATA\DALACELL STORE")"
+      - name: Fotos de la prueba
+        if: always() && github.ref != 'refs/heads/main'
+        shell: bash
+        run: |
+          git config user.name "DALACELL APK"; git config user.email "actions@users.noreply.github.com"
+          git checkout -- escritorio/package.json; git add -f escritorio/fotos-prueba && git commit -qm "Fotos [skip ci]" && git push -f origin HEAD:refs/heads/programa-compu-fotos
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: programa, path: "escritorio/fotos-prueba/*\nescritorio/dist/*.exe", retention-days: 7 }
+      - name: Publicar el instalador
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=escritorio/dist/DALACELL-STORE-Instalar.exe
+          gh release view dalacell-escritorio >/dev/null 2>&1 || gh release create dalacell-escritorio --title "DALACELL STORE para Windows" --notes "Instalador de DALACELL STORE para Windows. Solo abre en las computadoras que el dueño autorice. © 2026 Bryan Hernández Chaves. Todos los derechos reservados."
+          gh release upload dalacell-escritorio "$f" --clobber
+          s=$(sha256sum "$f" | cut -c1-64); git checkout -- escritorio/package.json; mkdir -p descargas
+          printf '{"v":%s,"url":"https://github.com/tiendadalacell/tiendadalacell.github.io/releases/download/dalacell-escritorio/DALACELL-STORE-Instalar.exe","sha256":"%s","fecha":"%s"}\n' "$GITHUB_RUN_NUMBER" "$s" "$(date -u +%FT%TZ)" > descargas/escritorio.json
+          git config user.name "DALACELL APK"; git config user.email "actions@users.noreply.github.com"
+          git add descargas/escritorio.json && git commit -m "Programa de Windows listo [skip ci]" && git pull --rebase -q && git push
