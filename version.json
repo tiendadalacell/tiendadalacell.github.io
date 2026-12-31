@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-31T00:03:33.000Z",
-  "notas": "Cuentas juntas: botón Unir en una sola cuenta (un solo saldo y un solo abono que se rebaja del total).",
+  "v": "2026-12-31T00:19:38.000Z",
+  "notas": "Cuentas juntas: botón Enviar por WhatsApp, un solo mensaje con el saldo total y el enlace de cada factura.",
   "paginas": {
     "acceder.html": "53",
-    "admin-clientes.html": "255",
+    "admin-clientes.html": "256",
     "admin.html": "135",
     "app.html": "56",
     "aprobar.html": "24",

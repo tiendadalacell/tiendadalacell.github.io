@@ -62,7 +62,7 @@
         '<label>Paga por '+PER[Q.per]+(Q.ok?"":Q.m?" (sugerido)":"")+'<input type="number" min="0" step="1" inputmode="numeric" data-q="'+i+'" data-o="'+(Q.ok?Q.m:"")+'" value="'+(Q.m||"")+'" placeholder="0"></label><label>Abono de hoy<input type="number" min="0" step="1" inputmode="numeric" data-a="'+i+'" placeholder="0"></label></div>'}).join("")+
       (L.length?"":'<div class="cjx">Esta persona no debe nada.</div>')+
       (nc.length?'<div class="cjx">🚫 En No cobrables: '+nc.map(function(c){return e2(c.n)+" ("+din(tot(c).s)+")"}).join(", ")+"</div>":"")+(ca.length?'<div class="cjx">✓ Canceladas: '+ca.map(function(c){return e2(c.n)}).join(", ")+"</div>":"")+
-      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" data-cjl>🔗 Agregar una cuenta que falta</button><button type="button" class="btn ghost" id="cjQG" hidden>💾 Guardar cuota</button>'+(L.length>1?'<button type="button" class="btn main" data-cju>Unir en una sola cuenta</button>':"")+"</div>";
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">'+(L.length?btnWa(g):"")+'<button type="button" class="btn ghost" data-cjl>🔗 Agregar una cuenta que falta</button><button type="button" class="btn ghost" id="cjQG" hidden>💾 Guardar cuota</button>'+(L.length>1?'<button type="button" class="btn main" data-cju>Unir en una sola cuenta</button>':"")+"</div>";
     if(!L.length)return pie(false);
     caja(L,F);
     $("cjB").querySelectorAll("[data-a]").forEach(function(x){x.oninput=function(){fr[+x.dataset.a]=N(x.value);if(!tm)$("cjV1").value=fr.reduce(function(a,b){return a+b},0)||"";conf="";aviso()}});
@@ -82,8 +82,18 @@
       '<label class="cjq">Paga por '+PER[per]+'<input type="number" min="0" step="1" inputmode="numeric" id="cjU" data-o="'+(Q||"")+'" value="'+(Q||"")+'" placeholder="0"></label>'+
       '<details class="cjx"><summary>Cuentas que la forman ('+g.length+")</summary>"+g.map(function(c){return'<div class="cjh"><span><b style="color:var(--ink)">'+e2(c.n)+"</b> · "+e2(((c.compras||[])[0]||{}).d||"")+"</span><b>"+(c.nocob?"No cobrable":tot(c).s>0?din(tot(c).s):"Cancelada")+"</b></div>"}).join("")+"</details>"+
       "<div><b>Abonos hechos</b>"+(K.length?K.slice(0,8).map(fila).join("")+(K.length>8?'<details><summary class="cjs">Ver los '+(K.length-8)+" de antes</summary>"+K.slice(8).map(fila).join("")+"</details>":""):"<br><small>Todavía no ha abonado.</small>")+"</div>"+
-      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" data-cjl>🔗 Agregar una cuenta que falta</button><button type="button" class="btn ghost" id="cjQG" hidden>💾 Guardar cuota</button><button type="button" class="btn ghost" data-cjd>Volver a separarlas</button></div>';
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">'+btnWa(g)+'<button type="button" class="btn ghost" data-cjl>🔗 Agregar una cuenta que falta</button><button type="button" class="btn ghost" id="cjQG" hidden>💾 Guardar cuota</button><button type="button" class="btn ghost" data-cjd>Volver a separarlas</button></div>';
     caja(L,F);$("cjG").textContent="Aplicar abono";$("cjU").oninput=function(){$("cjQG").hidden=N(this.value)===N(this.dataset.o)};aviso()}
+  /* 📲 un solo WhatsApp con el saldo total y el enlace de cada factura que debe. Sin nombre interno ni cuota (el cliente no debe verlos) */
+  var telDe=function(g){for(var i=0;i<g.length;i++){var t=H().tels(g[i].tel)[0];if(t)return t}return""},btnWa=function(){return'<button type="button" class="btn ok" data-cjf>📲 Enviar por WhatsApp</button>'};
+  async function enviarWa(){if(ocup)return;var id=gid,tel=telDe(delId(id)),w=window.open("about:blank","_blank");ocup=true;
+    try{if(ord(delId(id)).some(function(c){return!c.code})){ord(delId(id)).forEach(function(c){if(!c.code)c.code=H().newCode()});await H().saveDraft()}
+      if(window.GHPUB&&GHPUB.tok()){H().toast("Guardando las facturas para el cliente…");try{await H().guardarNube(true)}catch(_){}}}catch(_){}
+    ocup=false;var g=delId(id),L=ord(g).filter(function(c){return c.code});if(!L.length){if(w)w.close();return H().toast("No se pudo preparar el mensaje")}
+    var S=ord(g).reduce(function(z,c){return z+tot(c).s},0),nv=g.find(function(c){return String(c.nc||"").trim()})||L[0],base=location.origin+location.pathname.replace(/[^/]*$/,"")+"factura.html#";
+    var txt=H().saludo(nv)+", le saluda "+H().tienda()+".\n"+(L.length===1?"Aquí puede ver su factura:\n":"Aquí puede ver sus facturas:\n")+L.map(function(c){return base+encodeURIComponent(c.code)+"~"+H().fNum(c)}).join("\n")+"\n\nSaldo pendiente"+(L.length>1?" en total":"")+": "+din(S)+H().pieWa();
+    var u="https://wa.me/"+(tel?"506"+tel:"")+"?text="+encodeURIComponent(txt);if(w)w.location.href=u;else location.href=u;
+    H().toast(tel?"📲 Se abrió WhatsApp: solo falta enviarlo":"📲 No tiene número guardado: escoja el contacto en WhatsApp")}
   function unir(si){var g=delId(gid),id=g.map(function(c){return c.id}),k="g"+Date.now().toString(36);
     guarda(function(){g.forEach(function(c){if(si){c.una=1;if(!c.jun)c.jun=k;if(!c.cuoA)c.cuoA=c.cuo?Object.assign({},c.cuo):{m:0}}else{delete c.una;if(c.cuoA){if(+c.cuoA.m>0)c.cuo=c.cuoA;else delete c.cuo;delete c.cuoA}}})},si?"Ya es una sola cuenta":"Cuentas separadas otra vez, como estaban",function(){return id.every(function(i){return!!cli(i).una===!!si})})}
   /* la cuota de la cuenta unida se reparte por dentro, así Pagos por quincena suma lo mismo */
@@ -134,7 +144,7 @@
         if(t.id==="cjV"){if(modo){gid=modo;modo="";q=""}else gid=null;$("cjB").innerHTML="";pinta()}
         else if(d.per){gid=d.per;pinta();$("cjB").scrollTop=0}else if("cju"in d||"cjd"in d){if(!d.armed){var tx=t.textContent;d.armed=1;t.textContent="¿Seguro? Toque otra vez";setTimeout(function(){if(t.isConnected){delete d.armed;t.textContent=tx}},3500)}else unir("cju"in d)}else if("cjt"in d){todas=!todas;resul()}else if("cjl"in d){modo=gid;gid=null;q="";$("cjB").innerHTML="";lista();$("cjQ").focus()}
         else if(d.lig){gid=modo;ligar(d.lig)}else if(d.sep){if(!d.armed){d.armed=1;t.textContent="¿Seguro? Toque otra vez para separarla";setTimeout(function(){if(t.isConnected){delete d.armed;t.textContent="No es de esta persona"}},3500)}else separar(d.sep)}
-        else if(t.id==="cjG")aplicar();else if(t.id==="cjQG")($("cjU")?cuotaUna:cuotas)();else if("cjw"in d)recibo();else if("cjo"in d)pinta()});
+        else if(t.id==="cjG")aplicar();else if(t.id==="cjQG")($("cjU")?cuotaUna:cuotas)();else if("cjw"in d)recibo();else if("cjf"in d)enviarWa();else if("cjo"in d)pinta()});
       addEventListener("keydown",function(e){if(e.key==="Escape"&&!M.hidden&&!ocup)M.hidden=true})}
     gid=id||null;modo="";q="";todas=false;$("cjB").innerHTML="";M.hidden=false;pinta();if(!id&&matchMedia("(min-width:700px)").matches)$("cjQ").focus()}
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-juntas]");if(!b)return;e.preventDefault();e.stopPropagation();var a=$("aboM");if(a)a.hidden=true;abrir(b.dataset.juntas)},true);
