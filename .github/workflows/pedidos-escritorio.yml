@@ -2,7 +2,7 @@ name: Hacer programa Pedidos DALACELL (Windows)
 on:
   push:
     branches: [main]
-    paths: ['escritorio-pedidos/**', 'pedidos.html', '.github/workflows/pedidos-escritorio.yml']
+    paths: ['escritorio-pedidos/**', 'escritorio/permiso.js', 'escritorio/qr.js', 'escritorio/espera.html', 'pedidos.html', '.github/workflows/pedidos-escritorio.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,12 +18,25 @@ jobs:
         working-directory: escritorio-pedidos
         shell: bash
         run: |
-          mkdir -p app && cp ../pedidos.html app/pedidos.html
+          mkdir -p app && cp ../pedidos.html app/pedidos.html && cp ../escritorio/permiso.js ../escritorio/qr.js ../escritorio/qr-mit.js ../escritorio/espera.html . && sed -i 's/DALACELL STORE/Pedidos DALACELL/g' espera.html && cp build/icon.png icono.png
           npm version 1.0.$GITHUB_RUN_NUMBER --no-git-tag-version --allow-same-version
           npm install --no-audit --no-fund
+          timeout 180 npx electron prueba.js
+          # NSIS nuevo: el 3.0.4 de electron-builder se cae a ratos (System.dll) en Windows recientes
+          test -f '/c/Program Files (x86)/NSIS/Bin/makensis.exe' || choco install nsis -y --no-progress
+          export ELECTRON_BUILDER_NSIS_DIR='C:\Program Files (x86)\NSIS'
           npx electron-builder --win nsis --x64 --publish never 2>&1 | tee ../escritorio-log.txt
           ls -la dist
+      - name: Probar el instalador
+        working-directory: escritorio-pedidos
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path dist\Pedidos-DALACELL-Instalar.exe).Path; $mal = 0
+          foreach ($i in 1..10) { $w = Start-Process $exe -PassThru; Start-Sleep 4; if ($w.HasExited) { $mal++ } else { Stop-Process -Id $w.Id -Force }; Get-Process 'Pedidos*' -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1 }
+          foreach ($i in 1..2) { $q = Start-Process $exe -ArgumentList '/S', '/currentuser', '--force-run' -PassThru -Wait; if ($q.ExitCode) { $mal++ }; Start-Sleep 8; if (!(Get-Process 'Pedidos DALACELL' -ErrorAction SilentlyContinue)) { $mal++; Write-Host 'no abrio' }; Get-Process 'Pedidos*' -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2 }
+          Write-Host "INSTALADOR PEDIDOS fallos $mal de 14"; if ($mal) { exit 1 }
       - name: Publicar el instalador
+        if: github.ref == 'refs/heads/main'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -40,7 +53,7 @@ jobs:
           git config user.name "DALACELL APK"; git config user.email "actions@users.noreply.github.com"
           git add escritorio-pedidos/estado.txt descargas/escritorio-pedidos.json && git commit -m "Programa Pedidos listo [skip ci]" && git pull --rebase -q && git push
       - name: Guardar error
-        if: failure()
+        if: failure() && github.ref == 'refs/heads/main'
         shell: bash
         run: |
           { echo "FALLO $(date -u +%FT%TZ) run $GITHUB_RUN_NUMBER"; tail -c 15000 escritorio-log.txt 2>/dev/null; } > escritorio-pedidos/estado.txt

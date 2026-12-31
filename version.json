@@ -1,6 +1,6 @@
 {
-  "v": "2026-12-31T12:18:18.000Z",
-  "notas": "Computadoras: ahora se autorizan escaneando un código QR con el celular, sin escribir claves.",
+  "v": "2026-12-31T12:34:55.000Z",
+  "notas": "Panel: Permisos para todas las aplicaciones con código QR, y todos los instaladores en un solo lugar.",
   "paginas": {
     "acceder.html": "53",
     "admin-clientes.html": "257",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "44",
     "index.html": "66",
-    "panel.html": "112",
+    "panel.html": "113",
     "pedido.html": "40",
     "equipo.html": "24",
     "factura.html": "24",

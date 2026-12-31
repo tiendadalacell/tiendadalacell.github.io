@@ -15,11 +15,12 @@
     "appId": "com.dalacell.pedidos",
     "productName": "Pedidos DALACELL",
     "copyright": "© 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados.",
-    "files": ["main.js", "preload.js", "app/**", "build/icon.png"],
+    "files": ["main.js", "preload.js", "compu.js", "permiso.js", "qr.js", "qr-mit.js", "espera.html", "icono.png", "app/**", "build/icon.png"],
     "directories": { "buildResources": "build", "output": "dist" },
     "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.ico" },
     "nsis": {
       "oneClick": false,
+      "packElevateHelper": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": "always",
@@ -29,7 +30,9 @@
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
       "deleteAppDataOnUninstall": false,
-      "language": "3082",
+      "installerLanguages": ["es_ES"],
+      "multiLanguageInstaller": true,
+      "displayLanguageSelector": false,
       "artifactName": "Pedidos-DALACELL-Instalar.exe"
     }
   }

@@ -6,3 +6,7 @@ contextBridge.exposeInMainWorld('DalacellApp', {
   cancelar: (id) => ipcRenderer.send('cancelar', String(id)),
   aviso: (t) => ipcRenderer.send('aviso', String(t || ''))
 });
+if (/espera\.html$/.test(location.pathname)) contextBridge.exposeInMainWorld('COMPU', {
+  datos: () => ipcRenderer.invoke('compu:datos'), revisar: () => ipcRenderer.invoke('compu:revisar'), avisar: () => ipcRenderer.invoke('compu:avisar'),
+  correo: () => ipcRenderer.invoke('compu:correo'), qr: () => ipcRenderer.invoke('compu:qr')
+});

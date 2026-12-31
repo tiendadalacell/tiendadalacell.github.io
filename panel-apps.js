@@ -193,7 +193,7 @@
         api("/rest/v1/apps_uso?select=*&order=ultimo.desc&limit=1000"),
         api("/rest/v1/apps_errores?select=*&order=cuando.desc&limit=300")
       ]);
-      D = (r[0] || []).filter(function(d){ return d.app !== "com.dalacell.windows"; }); /* las compus van en Computadoras */ E = r[1] || []; aviso(""); $("apsTodo").hidden = false; pintar();
+      D = (r[0] || []).filter(function(d){ return d.app !== "com.dalacell.windows" && !/^permiso:/.test(d.app); }); /* esos van en Permisos (panel-compus.js) */ E = r[1] || []; aviso(""); $("apsTodo").hidden = false; pintar();
     } catch (e) {
       $("apsTodo").hidden = true;
       if (e.sesion) aviso('🔐 Para ver las apps, entre a la nube con su correo de dueño (<b>' + esc(ADM) + '</b>).<br><button type="button" class="ab pri" id="apsEntrar" style="margin-top:10px">☁️ Entrar a la nube</button>');
