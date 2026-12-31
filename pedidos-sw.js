@@ -2,7 +2,7 @@
 // Con internet trae siempre la versión más nueva; si está muy lento, a los 4 s abre la guardada.
 // © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados.
 const CACHE="dlx-pedidos-v1";
-const PROPIOS=["pedidos.html","apk-actualizar.js"];
+const PROPIOS=["pedidos.html","apk-actualizar.js","permiso-web.js"];
 const LETRAS=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 const llave=p=>new Request(new URL(p,self.location).href);
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.all(PROPIOS.map(async p=>{const r=await fetch(llave(p),{cache:"no-cache"});if(!r.ok)throw new Error(p);await c.put(llave(p),r);}))));});

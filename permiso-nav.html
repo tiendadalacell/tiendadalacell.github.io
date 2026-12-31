@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d0b14">
+<title>Pedir permiso · DALACELL STORE</title><link rel="icon" href="favicon-v2-48.png">
+<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0b14;color:#f1edf8;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px 20px;text-align:center}
+main{width:min(420px,100%)}.m{display:flex;gap:10px;align-items:center;justify-content:center;color:#c3b9d6;font-weight:700}.m img{width:40px;border-radius:10px}h1{font-size:1.65rem;line-height:1.2;margin:14px 0 8px}p{color:#c3b9d6;margin:0 0 14px}
+svg{width:min(250px,72vw);height:auto;background:#fff;border-radius:18px;display:block;margin:0 auto}#n{font-size:.95rem;margin:10px 0 14px}
+button,a.b{display:block;width:100%;min-height:52px;margin-top:10px;border-radius:14px;border:1px solid #7c3aed;background:none;color:#fff;font:700 1.03rem system-ui,sans-serif;cursor:pointer;text-decoration:none;padding:13px}.p{background:#7c3aed!important}:focus-visible{outline:3px solid #d8b4fe;outline-offset:2px}
+.ok{width:104px;height:104px;border-radius:50%;background:#15803d;display:grid;place-items:center;font-size:56px;margin:0 auto}#e{color:#fde68a;min-height:1.5em;margin:12px 0 0}</style>
+<script src="permiso-web.js?v=1"></script></head><body><main>
+<div class="m"><img src="icono-v2-192.png" alt="">DALACELL STORE</div>
+<div id="a"><h1>Un momento…</h1></div>
+<div id="q" hidden><h1>Este navegador necesita permiso</h1><p id="d">Desde el celular del dueño, apunte la cámara a este código y toque Autorizar.</p>
+<svg id="s" role="img" aria-label="Código QR para autorizar este navegador" shape-rendering="crispEdges"><path fill="#000"/></svg><p id="n"></p>
+<a class="b p" id="w" target="_blank" rel="noopener">Enviar el enlace por WhatsApp</a><a class="b" id="m" target="_blank" rel="noopener">Enviarlo por correo</a><button type="button" id="o">Soy el dueño: entrar con mi contraseña</button><a class="b" href="index.html">Ir a la tienda</a></div>
+<div id="r" hidden><h1>No hay internet</h1><p>Se necesita internet para revisar el permiso de este navegador. Al volver, abre solo.</p><button type="button" class="p" id="i">Intentar de nuevo</button></div>
+<div id="z" hidden><div class="ok">✓</div><h1>Autorizado. Abriendo…</h1></div><p id="e" aria-live="polite"></p></main>
+<script src="qr-mit.js?v=1"></script>
+<script>
+/* Cada navegador tiene su código. El enlace del QR solo abre el Panel: el permiso lo da el dueño adentro. */
+(function(){
+  var W=window.PERMISO_WEB,APP="com.dalacell.web",$=function(i){return document.getElementById(i)},ve=function(i){["a","q","r","z"].forEach(function(k){$(k).hidden=k!==i})},yo=null,vueltas=0,lat=0,t=null;
+  var ir="";try{ir=sessionStorage.getItem("dalacell-nav-ir")||""}catch(_){}if(!/^[a-z0-9-]+\.html([?#].*)?$/i.test(ir)||/^permiso-nav/.test(ir))ir="app.html";
+  if(!W||W.dueno()){location.replace(ir);return}
+  async function sha(x){return new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x)))}
+  async function mio(){var n=W.leer();if(!n.id||!n.c||!n.h){n={id:[].map.call(crypto.getRandomValues(new Uint8Array(16)),function(x){return x.toString(16).padStart(2,"0")}).join("")};
+      var b=await sha("dalacell-compu:"+n.id+"|web"),v=0n,A="0123456789ABCDEFGHJKMNPQRSTVWXYZ",c="",i;for(i=0;i<8;i++)v=v<<8n|BigInt(b[i]);for(i=0;i<10;i++){c+=A[Number(v&31n)];v>>=5n}
+      n.c=c.slice(0,4)+"-"+c.slice(4,8)+"-"+c.slice(8);n.h=[].map.call(await sha("dalacell-permiso:"+c),function(x){return x.toString(16).padStart(2,"0")}).join("");localStorage.setItem(W.K,JSON.stringify(n))}return n}
+  function modelo(){var u=navigator.userAgent,b=/Edg\//.test(u)?"Edge":/OPR\//.test(u)?"Opera":/SamsungBrowser/.test(u)?"Samsung Internet":/Firefox|FxiOS/.test(u)?"Firefox":/Chrome|CriOS/.test(u)?"Chrome":/Safari/.test(u)?"Safari":"Navegador",s=/iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":/Android/.test(u)?"Android":/Windows/.test(u)?"Windows":/Mac/.test(u)?"Mac":"";return b+(s?" en "+s:"")}
+  function latido(ok){var u="https://kerqjontlqwzfjljfenv.supabase.co",k="sb_publishable_MeFKcXxdnC792YfsMZgDjA_HxLoD7NS";if(Date.now()-lat<60000)return;lat=Date.now();
+    fetch(u+"/rest/v1/rpc/app_latido",{method:"POST",headers:{apikey:k,"Content-Type":"application/json"},body:JSON.stringify({p:{disp:"compu-"+yo.c.replace(/-/g,""),app:"permiso:"+APP,pagina:ok?"con permiso":"esperando permiso",modelo:modelo()}})}).catch(function(){})}
+  function pinta(){var u=location.origin+"/panel.html?compu="+yo.c+"&n="+encodeURIComponent(modelo().slice(0,24))+"&a="+APP,q=qrcode(0,"L"),d="",f,c,n;q.addData(u,"Byte");q.make();n=q.getModuleCount();
+    for(f=0;f<n;f++)for(c=0;c<n;c++)if(q.isDark(f,c))d+="M"+(c+4)+" "+(f+4)+"h1v1h-1z";$("s").setAttribute("viewBox","0 0 "+(n+8)+" "+(n+8));$("s").firstElementChild.setAttribute("d",d);
+    $("n").textContent=modelo()+" · código "+yo.c;var x="Hola, pido permiso para entrar a DALACELL STORE por el navegador.\nCódigo: "+yo.c+"\n"+modelo()+"\n\nPara autorizarlo, toque aquí:\n"+u;
+    $("w").href="https://wa.me/50670477013?text="+encodeURIComponent(x);$("m").href="mailto:brianyzaack@gmail.com?subject="+encodeURIComponent("DALACELL STORE · Permiso para entrar por el navegador")+"&body="+encodeURIComponent(x)}
+  async function ver(){clearTimeout(t);var r=await W.revisar();if(r==="si"){ve("z");latido(true);setTimeout(function(){location.replace(ir)},900);return}
+    if(r==="red")ve("r");else{ve("q");latido(false)}$("e").textContent="";t=setTimeout(ver,vueltas++<30?6000:72000)}
+  $("o").onclick=function(){var p=ir.split(/[?#]/)[0];location.href="entrar.html?ir="+encodeURIComponent(/^(panel|admin|admin-clientes|chat-clientes|subadmin|proveedores-app)\.html$/.test(p)?p+(/#[\w-]*$/.test(ir)?ir.slice(ir.indexOf("#")):""):"panel.html")};
+  $("i").onclick=function(){$("e").textContent="Revisando…";ver()};addEventListener("online",ver);document.addEventListener("visibilitychange",function(){if(!document.hidden){vueltas=0;if(yo)ver()}});
+  if(!window.crypto||!crypto.subtle){$("e").textContent="Actualice su navegador para poder entrar.";return}
+  mio().then(function(n){yo=n;pinta();ver()});
+})();
+</script></body></html>

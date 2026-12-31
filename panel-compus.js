@@ -4,7 +4,7 @@
 (function(){
   var caja=document.getElementById("cpuBox");if(!caja)return;
   var A=window.DLX_APPS_API,F="descargas/compus.json",U="https://api.github.com/repos/tiendadalacell/tiendadalacell.github.io/contents/"+F,APP="com.dalacell.windows",
-    N={"com.dalacell.windows":["DALACELL STORE (Windows)","💻"],"com.dalacell.pedidos.win":["Pedidos (Windows)","💻"],"com.dalacell.tienda":["DALACELL STORE (Android)","📱"],"com.dalacell.equipo":["Equipo DALACELL (Android)","📱"],"com.dalacell.proveedores":["Proveedores (Android)","📱"],"com.dalacell.pedidos":["Pedidos (Android)","📱"]},
+    N={"com.dalacell.windows":["DALACELL STORE (Windows)","💻"],"com.dalacell.pedidos.win":["Pedidos (Windows)","💻"],"com.dalacell.tienda":["DALACELL STORE (Android)","📱"],"com.dalacell.equipo":["Equipo DALACELL (Android)","📱"],"com.dalacell.proveedores":["Proveedores (Android)","📱"],"com.dalacell.pedidos":["Pedidos (Android)","📱"],"com.dalacell.web":["Chrome u otro navegador","🌐"]},
     ap=function(v){return String(v.app||APP).replace(/^permiso:/,"")},nm=function(a){return N[a]?N[a][1]+" "+N[a][0]:""},cel=function(a){return!!N[a]&&N[a][1]==="📱"};
   var $=function(i){return document.getElementById(i)},esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})};
   var tok=function(){try{return localStorage.getItem("dalacell-gh-token")||""}catch(_){return""}},HD=function(t){return Object.assign({"X-GitHub-Api-Version":"2022-11-28",Accept:"application/vnd.github+json"},t?{Authorization:"Bearer "+t}:{})};
@@ -17,8 +17,8 @@
   try{P=JSON.parse(localStorage.getItem("dalacell-compu-pide")||"null");if(P&&!(Date.now()-P.t<36e5&&lim(P.c).length===10))P=null}catch(_){P=null}
   if(P&&!location.hash)try{history.replaceState(null,"","#computadoras")}catch(_){} /* viene de poner la contraseña */
   function fin(){P=null;try{localStorage.removeItem("dalacell-compu-pide")}catch(_){}}
-  function preg(){if(!P||$("cpuQ"))return;var c=cod(P.c),k=cel(P.a)?"este celular":"esta computadora",o=cel(P.a)?"o":"a",d=document.createElement("div");d.id="cpuQ";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Autorizar "+k);
-    d.innerHTML='<div><img src="escritorio/icono.png" alt=""><h2>¿Autorizar '+k+'?</h2><p>'+(nm(P.a||APP)?"<b>"+nm(P.a||APP)+"</b><br>":"")+'Código '+c+'<br>Revise que sea el mismo que sale en esa pantalla.</p><label>'+(cel(P.a)?"¿De quién es este celular?":"Nombre de la computadora")+'<input maxlength="40" value="'+esc(P.n)+'"></label><button type="button" class="p">Autorizar</button><button type="button">No</button><p class="m" aria-live="polite"></p></div>';
+  function preg(){if(!P||$("cpuQ"))return;var c=cod(P.c),web=P.a==="com.dalacell.web",k=web?"este navegador":cel(P.a)?"este celular":"esta computadora",o=web||cel(P.a)?"o":"a",d=document.createElement("div");d.id="cpuQ";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Autorizar "+k);
+    d.innerHTML='<div><img src="escritorio/icono.png" alt=""><h2>¿Autorizar '+k+'?</h2><p>'+(nm(P.a||APP)?"<b>"+nm(P.a||APP)+"</b><br>":"")+'Código '+c+'<br>Revise que sea el mismo que sale en esa pantalla.</p><label>'+(web||cel(P.a)?"¿De quién es este "+(web?"aparato":"celular")+"?":"Nombre de la computadora")+'<input maxlength="40" value="'+esc(P.n)+'"></label><button type="button" class="p">Autorizar</button><button type="button">No</button><p class="m" aria-live="polite"></p></div>';
     document.body.appendChild(d);var B=d.querySelectorAll("button"),cierra=function(){fin();d.remove()};B[1].onclick=function(){cierra();di("No se autorizó.")};
     B[0].onclick=async function(){var n=d.querySelector("input").value.trim();B[0].disabled=B[1].disabled=true;var ok=false;di("Un momento…");try{L=(await lista()).c;ok=await dar(c,n)}catch(_){di("No se pudo revisar. Vea el internet e intente de nuevo.")}
       if(!d.isConnected)return;B[0].disabled=B[1].disabled=false;if(!ok){var m=d.querySelector(".m");if(m.textContent==="Un momento…")m.textContent="";return}
@@ -51,7 +51,7 @@
       var h=b.dataset.q;if(await guardar(function(l){return l.filter(function(x){return x.h!==h})},"Va a quitar un permiso.")){di("Permiso quitado. Si está abierta, la app se cierra en unos 10 minutos.");cargar()}}});
   /* instaladores: los de Windows salen de su json; las APK, de descargas/ */
   var D={"com.dalacell.tienda":"DALACELL.apk","com.dalacell.equipo":"DALACELL-Equipo.apk","com.dalacell.proveedores":"DALACELL-Proveedores.apk","com.dalacell.pedidos":"DALACELL-Pedidos.apk"},W={"com.dalacell.windows":"escritorio.json","com.dalacell.pedidos.win":"escritorio-pedidos.json"};
-  $("cpuD").innerHTML=Object.keys(N).map(function(a){return'<a class="hb" data-dl="'+a+'"'+(D[a]?' href="descargas/'+D[a]+'" download':" hidden")+">⬇️ "+N[a][0]+"</a>"}).join("");
+  $("cpuD").innerHTML=Object.keys(N).filter(function(a){return D[a]||W[a]}).map(function(a){return'<a class="hb" data-dl="'+a+'"'+(D[a]?' href="descargas/'+D[a]+'" download':" hidden")+">⬇️ "+N[a][0]+"</a>"}).join("");
   Object.keys(W).forEach(function(a){fetch("descargas/"+W[a]+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(v&&/^https:\/\/github\.com\/tiendadalacell\//.test(v.url)){var l=caja.querySelector('[data-dl="'+a+'"]');l.href=v.url;l.hidden=false}}).catch(function(){})});
   var ab=false;setInterval(function(){var v=!caja.hidden&&caja.offsetParent!==null;if(v&&!ab){cargar();preg()}ab=v},700);setInterval(function(){if(ab&&!document.hidden)cargar()},60000);
 })();

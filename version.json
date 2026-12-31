@@ -1,23 +1,23 @@
 {
-  "v": "2026-12-31T12:34:55.000Z",
-  "notas": "Panel: Permisos para todas las aplicaciones con código QR, y todos los instaladores en un solo lugar.",
+  "v": "2026-12-31T12:53:10.000Z",
+  "notas": "Para entrar por Chrome al Panel, Equipo, Pedidos y Proveedores también se necesita permiso (Panel, Permisos).",
   "paginas": {
     "acceder.html": "53",
-    "admin-clientes.html": "257",
-    "admin.html": "135",
+    "admin-clientes.html": "258",
+    "admin.html": "136",
     "app.html": "56",
     "aprobar.html": "24",
     "catalogo.html": "73",
-    "colaborador.html": "52",
+    "colaborador.html": "53",
     "cuenta.html": "33",
     "entrar.html": "44",
     "index.html": "66",
-    "panel.html": "113",
+    "panel.html": "114",
     "pedido.html": "40",
-    "equipo.html": "24",
+    "equipo.html": "25",
     "factura.html": "24",
-    "chat-clientes.html": "10",
-    "subadmin.html": "2",
-    "proveedores-app.html": "5"
+    "chat-clientes.html": "11",
+    "subadmin.html": "3",
+    "proveedores-app.html": "6"
   }
 }
