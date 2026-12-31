@@ -1,17 +1,17 @@
 // © 2026 Bryan Hernández Chaves · DALACELL STORE. Todos los derechos reservados.
 // Programa de Windows: abre el mismo sistema en línea (tiendadalacell.github.io) solo en las computadoras que el dueño autorizó (permiso.js).
 // La sesión queda en la carpeta de siempre (%APPDATA%\DALACELL STORE), así que instalarlo encima del viejo no la borra.
-const { app, BrowserWindow, shell, Menu, session, dialog, ipcMain, net, clipboard, safeStorage } = require('electron');
+const { app, BrowserWindow, shell, Menu, session, dialog, ipcMain, net, safeStorage } = require('electron');
 const { execFile, spawn } = require('child_process');
 const path = require('path'), fs = require('fs'), os = require('os'), crypto = require('crypto');
-const P = require('./permiso');
+const P = require('./permiso'), Q = require('./qr');
 
 const NOMBRE = 'DALACELL STORE', SITIO = 'https://tiendadalacell.github.io/', INICIO = SITIO + 'app.html', WA = '50670477013', CORREO = 'brianyzaack@gmail.com';
 const REPO = 'https://api.github.com/repos/tiendadalacell/tiendadalacell.github.io/contents/descargas/compus.json?ref=main';
 const NUBE = { url: 'https://kerqjontlqwzfjljfenv.supabase.co', key: 'sb_publishable_MeFKcXxdnC792YfsMZgDjA_HxLoD7NS' };
 app.setAppUserModelId('com.dalacell.store');
-/* El instalador lo llama sin ventana: --estado (¿ya tiene permiso?), --pedir-clave (abre WhatsApp) y --clave=XXXX-XXXX. Contesta con el código de salida */
-const ORDEN = process.argv.find((x) => x === '--estado' || x === '--pedir-clave' || x.startsWith('--clave='));
+/* El instalador lo llama sin ventana, con --salida=carpeta: --estado (¿ya tiene permiso? deja codigo.txt y qr.bmp; salida 0 = sí), --vigilar (espera el permiso y deja ok.txt) y --pedir (abre WhatsApp) */
+const ORDEN = process.argv.find((x) => x === '--estado' || x === '--vigilar' || x === '--pedir');
 const unico = !!ORDEN || app.requestSingleInstanceLock(); if (!unico) app.quit();
 
 const enDatos = (f) => path.join(app.getPath('userData'), f);
@@ -36,13 +36,12 @@ async function leerLista() {
 }
 let enCurso = null;
 function revisar() { return enCurso || (enCurso = revisar0().finally(() => { enCurso = null; })); }
-async function conClave(clave) { while (enCurso) await enCurso.catch(() => { }); return (enCurso = revisar0(String(clave || '').slice(0, 40)).finally(() => { enCurso = null; })); }
-async function revisar0(clave) {
-  const r = await P.revisar({ cod: COD, leer: leerLista, guardado: permisoGuardado(), ahora: Date.now(), dudas, clave });
+async function revisar0() {
+  const r = await P.revisar({ cod: COD, leer: leerLista, guardado: permisoGuardado(), ahora: Date.now(), dudas });
   dudas = r.duda ? dudas + 1 : 0; if ('guardar' in r) guardarPermiso(r.guardar);
   est = { ok: r.ok, motivo: r.motivo }; latido();
   if (!win || win.isDestroyed()) return datos();
-  if (r.ok && !abierto) { abierto = true; win.loadURL(INICIO); }
+  if (r.ok && !abierto) { abierto = true; win.webContents.executeJavaScript('window.listo&&listo()').catch(() => { }); setTimeout(() => { if (abierto && win && !win.isDestroyed()) win.loadURL(INICIO); }, 900); }
   else if (!r.ok && abierto) { abierto = false; BrowserWindow.getAllWindows().forEach((w) => { if (w !== win) w.destroy(); }); win.loadFile('espera.html'); }
   return datos();
 }
@@ -90,12 +89,12 @@ app.on('web-contents-created', (_e, wc) => {
 
 ipcMain.handle('compu:datos', async () => { if (!est.motivo) await revisar(); return datos(); });
 ipcMain.handle('compu:revisar', revisar);
-ipcMain.handle('compu:clave', (_e, v) => conClave(v));
-ipcMain.handle('compu:copiar', () => { clipboard.writeText(COD); });
+ipcMain.handle('compu:qr', () => Q.camino(enlace()));
 /* el enlace solo abre el Panel con el código puesto: el permiso lo da el dueño adentro */
-const pedido = () => 'Hola, pido la clave para usar DALACELL STORE en esta computadora.\nCódigo: ' + COD + '\nComputadora: ' + os.hostname() + '\n\nPara darle la clave, toque aquí:\n' + SITIO + 'panel.html?compu=' + COD + '&n=' + encodeURIComponent(os.hostname()) + '#computadoras';
+const enlace = () => SITIO + 'panel.html?compu=' + COD + '&n=' + encodeURIComponent(os.hostname().slice(0, 24));
+const pedido = () => 'Hola, pido permiso para usar DALACELL STORE en esta computadora.\nCódigo: ' + COD + '\nComputadora: ' + os.hostname() + '\n\nPara autorizarla, toque aquí:\n' + enlace();
 ipcMain.handle('compu:avisar', () => afuera('https://wa.me/' + WA + '?text=' + encodeURIComponent(pedido())));
-ipcMain.handle('compu:correo', () => afuera('https://mail.google.com/mail/?view=cm&fs=1&to=' + CORREO + '&su=' + encodeURIComponent('DALACELL STORE · Clave para la computadora ' + os.hostname()) + '&body=' + encodeURIComponent(pedido())));
+ipcMain.handle('compu:correo', () => afuera('https://mail.google.com/mail/?view=cm&fs=1&to=' + CORREO + '&su=' + encodeURIComponent('DALACELL STORE · Permiso para la computadora ' + os.hostname()) + '&body=' + encodeURIComponent(pedido())));
 ipcMain.handle('dalacell:version', () => app.getVersion());
 /* prompt(): ventanita propia; la página espera la respuesta igual que en el navegador */
 let preg = null;
@@ -125,14 +124,16 @@ async function actualizar() {
 }
 
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } });
-const SALE = { permiso: 0, duda: 0, 'sin-internet': 4, vencido: 4, mala: 2, pendiente: 3, clave: 3, quitado: 3 };
 if (ORDEN) app.whenReady().then(async () => {
-  let n = 5; setTimeout(() => app.exit(5), 45000);
+  let n = 5; const s = process.argv.find((x) => x.startsWith('--salida=')), dir = s ? s.slice(9) : '', pon = (f, b) => { if (dir) try { fs.writeFileSync(path.join(dir, f), b); } catch { } };
+  const dorm = (t) => new Promise((si) => setTimeout(si, t)); if (ORDEN !== '--vigilar') setTimeout(() => app.exit(5), 45000);
   try {
     COD = P.codigo(await semilla());
-    const sal = process.argv.find((x) => x.startsWith('--salida=')); if (sal) try { fs.writeFileSync(sal.slice(9), COD); } catch { }
-    if (ORDEN === '--pedir-clave') { await Promise.all([latido(), shell.openExternal('https://wa.me/' + WA + '?text=' + encodeURIComponent(pedido()))]); n = 0; }
-    else { const r = ORDEN === '--estado' ? await revisar() : await conClave(ORDEN.slice(8)); n = r.ok ? 0 : SALE[r.motivo] || 5; await Promise.race([new Promise((s) => setTimeout(s, 700))]); }
+    if (ORDEN === '--pedir') { await Promise.all([latido(), shell.openExternal('https://wa.me/' + WA + '?text=' + encodeURIComponent(pedido()))]); n = 0; }
+    else if (ORDEN === '--estado') { pon('codigo.txt', COD); pon('qr.bmp', Q.bmp(enlace(), 4)); n = (await revisar()).ok ? 0 : 3; await dorm(700); }
+    else for (let i = 0; i < 900 && dir && fs.existsSync(dir); i++) { /* hasta 30 minutos, o hasta que se cierre el instalador */
+      if ((i < 90 ? i % 3 : i % 36) === 0 && (await revisar()).ok) { pon('ok.txt', '1'); n = 0; break; } await dorm(2000);
+    }
   } catch { }
   app.exit(n);
 });
@@ -147,8 +148,8 @@ else if (unico) app.whenReady().then(async () => {
     { label: 'Recargar', accelerator: 'F5', click: v((w) => w.reload()) }, { label: 'Pantalla completa', accelerator: 'F11', click: v((w) => w.setFullScreen(!w.isFullScreen())) }, { label: 'Imprimir', accelerator: 'Ctrl+P', click: v((w) => w.webContents.print()) },
     { label: 'Atrás', accelerator: 'Alt+Left', click: v((w) => w.webContents.navigationHistory.goBack()) }, { role: 'zoomIn', accelerator: 'Ctrl+=' }, { role: 'zoomOut' }, { role: 'resetZoom' }] }, { role: 'editMenu' }]));
   COD = P.codigo(await semilla()); crear(); revisar();
-  /* esperando: cada 75 s (GitHub deja 60 consultas por hora); abierta: cada 10 minutos */
-  let n = 0; setInterval(() => { n++; if (!abierto || n % 8 === 0) revisar(); }, 75000);
+  /* esperando: cada 6 s los primeros 3 minutos y después cada 72 s (GitHub deja 60 consultas por hora); abierta: cada 10 minutos */
+  let n = 0, esp = 0; setInterval(() => { n++; esp = abierto ? 0 : esp + 1; if (abierto ? n % 100 === 0 : esp <= 30 || esp % 12 === 0) revisar(); }, 6000);
   setTimeout(actualizar, 15000); setInterval(actualizar, 3 * 3600 * 1000);
 });
 app.on('window-all-closed', () => app.quit());

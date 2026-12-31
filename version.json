@@ -1,6 +1,6 @@
 {
-  "v": "2026-12-31T04:24:40.000Z",
-  "notas": "Panel → Computadoras: ahora se da una clave para cada computadora. El programa de Windows la pide al final de la instalación y después abre normal.",
+  "v": "2026-12-31T12:11:55.000Z",
+  "notas": "Computadoras: ahora se autorizan escaneando un código QR con el celular, sin escribir claves.",
   "paginas": {
     "acceder.html": "53",
     "admin-clientes.html": "257",
@@ -12,7 +12,7 @@
     "cuenta.html": "33",
     "entrar.html": "44",
     "index.html": "66",
-    "panel.html": "111",
+    "panel.html": "112",
     "pedido.html": "40",
     "equipo.html": "24",
     "factura.html": "24",

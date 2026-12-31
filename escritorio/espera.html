@@ -1,25 +1,24 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><title>DALACELL STORE</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src 'self'">
-<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0b14;color:#f1edf8;font:17px/1.5 "Segoe UI",system-ui,sans-serif;text-align:center;padding:24px}
-main{width:min(560px,100%)}img{width:104px}h1{font-size:27px;margin:12px 0 6px}p{color:#c3b9d6;margin:0 0 18px}
-form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 14px}label{flex:1 1 100%;font-weight:600}input{width:270px;font:700 27px/1.2 Consolas,monospace;letter-spacing:.08em;text-align:center;text-transform:uppercase;background:#1a1328;color:#fff;border:1px solid #7c3aed;border-radius:12px;padding:11px 8px}
-#n{color:#c3b9d6;font-size:15px;margin-top:16px}.b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}button{border:1px solid #7c3aed;background:none;color:#fff;border-radius:12px;padding:13px 20px;font:600 16px "Segoe UI",sans-serif;cursor:pointer}button.p{background:#7c3aed}button:hover{background:#6d28d9}button:focus-visible,input:focus-visible{outline:3px solid #d8b4fe;outline-offset:2px}
-#e{min-height:26px;margin-top:14px;font-size:16px;color:#fde68a}[hidden]{display:none!important}</style></head>
-<body><main><img src="icono.png" alt=""><h1 id="t">Abriendo DALACELL STORE…</h1><p id="d">Un momento.</p>
-<div id="x" hidden><form id="f"><label for="k">Clave</label><input id="k" maxlength="12" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX"><button class="p" id="r">Entrar</button></form>
-<div class="b"><button id="w">Pedir la clave por WhatsApp</button><button id="m">Pedirla por correo</button></div><p id="n"></p></div>
-<button class="p" id="i" hidden>Intentar de nuevo</button>
-<p id="e" aria-live="polite"></p></main>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0b14;color:#f1edf8;font:18px/1.5 "Segoe UI",system-ui,sans-serif;padding:24px}[hidden]{display:none!important}
+.a{text-align:center;max-width:560px}.a img{width:104px}h1{font-size:34px;line-height:1.15;margin:0 0 14px}.a h1{font-size:28px;margin-top:14px}p{color:#c3b9d6;margin:0 0 16px}
+#x{display:flex;gap:56px;align-items:center;justify-content:center;flex-wrap:wrap}#q{width:min(320px,80vw);height:auto;display:block;background:#fff;border-radius:22px;padding:6px}#x>div{max-width:400px}ol{margin:0 0 24px;padding-left:26px;color:#e2daf0;font-size:20px}li{margin:10px 0}
+button{border:1px solid #7c3aed;background:none;color:#fff;border-radius:12px;padding:12px 18px;font:600 16px "Segoe UI",sans-serif;cursor:pointer;margin:0 8px 8px 0}button.p{background:#7c3aed}button:hover{background:#6d28d9}button:focus-visible{outline:3px solid #d8b4fe;outline-offset:2px}
+small{display:block;color:#a99dbf;font-size:15px;margin-top:12px}.ok{width:104px;height:104px;border-radius:50%;background:#15803d;color:#fff;display:grid;place-items:center;font-size:58px;margin:0 auto}#e{color:#fde68a;min-height:26px;margin:10px 0 0}</style></head>
+<body><main>
+<div class="a" id="a"><img src="icono.png" alt=""><h1 id="t">Abriendo DALACELL STORE…</h1><p id="d">Un momento.</p><button class="p" id="i" hidden>Intentar de nuevo</button></div>
+<div id="x" hidden><svg id="q" role="img" aria-label="Código QR para autorizar esta computadora" shape-rendering="crispEdges"><path fill="#000"/></svg>
+<div><h1 id="xt">Escanee para entrar</h1><p id="xd" hidden></p><ol><li>Abra la cámara de su celular</li><li>Apunte a este código</li><li>Toque <b>Autorizar</b></li></ol>
+<button id="w">Enviar el enlace por WhatsApp</button><button id="m">Enviarlo por correo</button><small id="n"></small></div></div>
+<div class="a" id="z" hidden><div class="ok">✓</div><h1>Autorizada. Abriendo…</h1></div>
+<p class="a" id="e" aria-live="polite"></p></main>
 <script>
-var $=function(i){return document.getElementById(i)},pide=["Escriba la clave","Se pone una sola vez. Pídala por WhatsApp al 7047-7013."],T={
-pendiente:pide,clave:pide,mala:pide,
-quitado:["Esta computadora ya no tiene permiso","El dueño lo quitó desde su Panel. Para volver a entrar hace falta una clave nueva. Los datos siguen guardados en internet."],
-vencido:["Conecte el internet para seguir","Esta computadora lleva más de 15 días sin internet. Al volver, el programa abre solo."],
-"sin-internet":["No hay internet","Al volver el internet, el programa abre solo."]},
-E={mala:"Esa clave no es. Revísela e intente de nuevo.",pendiente:"Todavía no le han dado la clave a esta computadora. Si se la acaban de dar, espere un minuto e intente de nuevo.",quitado:"Hace falta una clave nueva.",clave:"Escriba la clave."};
-function pinta(s){var x=T[s.motivo];if(!x)return;var red=s.motivo==="vencido"||s.motivo==="sin-internet";$("t").textContent=x[0];$("d").textContent=x[1];$("n").textContent="Computadora: "+s.nombre+" · código "+s.cod;$("x").hidden=red;$("i").hidden=!red;if(!red&&document.activeElement!==$("k"))$("k").focus()}
-async function ve(p){$("e").textContent="Revisando…";$("r").disabled=true;try{var s=await p;if(!s.ok){pinta(s);$("e").textContent=E[s.motivo]||"No se pudo revisar. Vea el internet."}}finally{$("r").disabled=false}}
+var $=function(i){return document.getElementById(i)},T={vencido:["Conecte el internet para seguir","Esta computadora lleva más de 15 días sin internet. Al volver, el programa abre solo."],"sin-internet":["No hay internet","Al volver el internet, el programa abre solo."]};
+function ve(i){["a","x","z"].forEach(function(k){$(k).hidden=k!==i})}
+function listo(){$("e").textContent="";ve("z")}
+async function pinta(s){if(!s||s.ok)return;var x=T[s.motivo];if(x){$("t").textContent=x[0];$("d").textContent=x[1];$("i").hidden=false;ve("a");return}
+var q=await COMPU.qr();$("q").setAttribute("viewBox","0 0 "+q.n+" "+q.n);$("q").firstElementChild.setAttribute("d",q.d);$("xd").hidden=s.motivo!=="quitado";$("xd").textContent="A esta computadora se le quitó el permiso. Los datos siguen guardados en internet.";$("n").textContent="Computadora: "+s.nombre+" · código "+s.cod;ve("x")}
 COMPU.datos().then(pinta);
-$("f").onsubmit=function(e){e.preventDefault();if(!$("k").value.trim()){$("e").textContent=E.clave;return}ve(COMPU.clave($("k").value))};
-$("i").onclick=function(){ve(COMPU.revisar())};$("w").onclick=function(){COMPU.avisar()};$("m").onclick=function(){COMPU.correo()};
+$("i").onclick=async function(){$("e").textContent="Revisando…";var s=await COMPU.revisar();$("e").textContent="";pinta(s)};
+$("w").onclick=function(){COMPU.avisar()};$("m").onclick=function(){COMPU.correo()};
 </script></body></html>

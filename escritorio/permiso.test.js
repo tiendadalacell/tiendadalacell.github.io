@@ -8,10 +8,6 @@ t('permiso de otra compu no sirve', async () => { a.equal((await R({ leer: L([{ 
 t('quitado: cierra', async () => { const r = await R({ leer: L([]), guardado: { h, t: 1e12 } }); a.equal(r.ok, false); a.equal(r.motivo, 'quitado'); a.equal(r.guardar, null); });
 t('copia atrasada: espera a la segunda', async () => { const g = { h, t: 1e12 }; a.ok((await R({ leer: L([], false), guardado: g })).ok); a.equal((await R({ leer: L([], false), guardado: g, dudas: 1 })).ok, false); });
 t('sin internet: 15 días y no más; nueva no abre; reloj atrasado no alarga', async () => { a.ok((await R({ leer: X, guardado: { h, t: 1e12 - 14 * D } })).ok); a.equal((await R({ leer: X, guardado: { h, t: 1e12 - 16 * D } })).ok, false); a.equal((await R({ leer: X, guardado: { h, t: 1e12 + 3 * D } })).ok, false); a.equal((await R({ leer: X })).ok, false); a.equal((await R({ leer: async () => ({}) })).ok, false); });
-t('con clave: solo abre con la correcta y no la vuelve a pedir', async () => {
-  const k = P.huellaClave(cod, '4K7M-92XT'), l = L([{ h, k }]), otra = P.codigo('otra');
-  a.equal((await R({ leer: l })).motivo, 'clave'); a.equal((await R({ leer: l, clave: '4K7M-92XX' })).motivo, 'mala'); a.equal((await R({ leer: l, clave: ' - ' })).motivo, 'clave');
-  const r = await R({ leer: l, clave: ' 4k7m92xt ' }); a.ok(r.ok); a.ok((await R({ leer: l, guardado: r.guardar })).ok);
-  a.equal((await P.revisar({ cod: otra, ahora: 1e12, leer: L([{ h: P.huella(otra), k }]), clave: '4K7M-92XT' })).ok, false);
-  a.equal((await R({ leer: L([]), clave: '4K7M-92XT' })).motivo, 'pendiente'); });
+t('la que tenía clave de 8 letras abre igual', async () => { a.ok((await R({ leer: L([{ h, k: 'x' }]) })).ok); });
+t('QR: imagen para el instalador y camino para la pantalla', () => { const Q = require('./qr'), u = 'https://tiendadalacell.github.io/panel.html?compu=' + cod + '&n=DESKTOP-SCAKIU2', b = Q.bmp(u, 4), q = Q.camino(u); a.equal(b.toString('latin1', 0, 2), 'BM'); a.equal(b.readInt32LE(18), q.n * 4); a.equal(b.length, b.readUInt32LE(2)); a.ok(q.n * 4 <= 200); });
 t('misma huella que el Panel', async () => { const w = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('dalacell-permiso:' + cod.replace(/-/g, ''))); a.equal(Buffer.from(w).toString('hex'), h); });
