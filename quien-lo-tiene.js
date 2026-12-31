@@ -99,6 +99,27 @@
       L.push(huellaDe(recorte(P.rgb, P.w, P.h, 0, 0, P.w, hh), P.w, hh)); L.push(huellaDe(recorte(P.rgb, P.w, P.h, 0, P.h - hh, P.w, hh), P.w, hh)); });
     return L; }
 
+  /* 📱 Captura de pantalla (la app, un chat, un estado, Facebook): busca los rectángulos que hay adentro por sus orillas rectas
+     y saca la huella de cada uno. La foto puede estar arriba, abajo o en una esquina. */
+  function picos(v, n, sep, min){ var L = [], o = []; for (var i = 1; i < v.length - 1; i++) if (v[i] >= min && v[i] >= v[i - 1] && v[i] >= v[i + 1]) L.push(i);
+    L.sort(function(a, b){ return v[b] - v[a]; }); for (var k = 0; k < L.length && o.length < n; k++) if (o.every(function(q){ return Math.abs(q - L[k]) > sep; })) o.push(L[k]); return o; }
+  function rectangulos(P){
+    var w = P.w, h = P.h, r = P.rgb, x, y, k, c, U = 14, V = new Uint8Array(w * h), T = new Int32Array(w * (h + 1)), fil = new Float32Array(h + 1), out = [], vis = {};
+    var dif = function(a, b){ var m = 0; for (c = 0; c < 3; c++) m = Math.max(m, Math.abs(r[a * 3 + c] - r[b * 3 + c])); return m > U; };
+    for (y = 1; y < h; y++){ var lar = 0, cor = 0, fa = 0; for (x = 0; x < w; x++){ if (dif(y * w + x, (y - 1) * w + x)) { cor++; fa = 0; } else if (++fa > 3) cor = 0; if (cor > lar) lar = cor; } fil[y] = lar / w; }
+    for (y = 0; y < h; y++) for (x = 1; x < w; x++) V[y * w + x] = dif(y * w + x, y * w + x - 1) ? 1 : 0;
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) T[(y + 1) * w + x] = T[y * w + x] + V[y * w + x];
+    var Y = picos(fil, 16, 2, 0.12).concat([0, h]).sort(function(a, b){ return a - b; });
+    for (var i = 0; i < Y.length; i++) for (var j = i + 1; j < Y.length; j++){ var a = Y[i], b = Y[j], hh = b - a; if (hh < 40) continue;
+      var co = new Float32Array(w + 1); for (x = 1; x < w; x++) co[x] = (T[b * w + x] - T[a * w + x]) / hh;
+      var X = picos(co, 6, 2, 0.35).concat([0, w]).sort(function(p, q){ return p - q; });
+      for (var m = 0; m < X.length; m++) for (k = m + 1; k < X.length; k++){ var ww = X[k] - X[m], pr = ww / hh; if (ww < 40 || pr < 0.42 || pr > 2.3 || ww * hh < w * h * 0.05 || ww * hh > w * h * 0.97) continue;
+        var id = [X[m] >> 1, a >> 1, ww >> 1, hh >> 1].join(); if (vis[id]) continue; vis[id] = 1;
+        out.push({ x: X[m], y: a, w: ww, h: hh, f: (a ? fil[a] : 0.3) + (b < h ? fil[b] : 0.3) + (X[m] ? co[X[m]] : 0.3) + (X[k] < w ? co[X[k]] : 0.3) }); } }
+    return out.sort(function(p, q){ return q.f - p.f; }).slice(0, 160);
+  }
+  function huellasCaptura(P){ return rectangulos(P).map(function(z){ var c = recorte(P.rgb, P.w, P.h, z.x, z.y, z.w, z.h), H = huellaDe(c, z.w, z.h); H.z = z; return H; }); }
+
   /* ---------- Guardar / leer huellas en texto ---------- */
   function bitsHex(b){ var s = ""; for (var i = 0; i < 64; i += 4) s += (b[i] * 8 + b[i + 1] * 4 + b[i + 2] * 2 + b[i + 3]).toString(16); return s; }
   function hexBits(s){ var b = new Uint8Array(64); for (var i = 0; i < 16; i++){ var v = parseInt(s[i], 16); b[i * 4] = v >> 3 & 1; b[i * 4 + 1] = v >> 2 & 1; b[i * 4 + 2] = v >> 1 & 1; b[i * 4 + 3] = v & 1; } return b; }
@@ -127,7 +148,22 @@
       a = q.c; b = F.c; for (i = 0; i < 128; i++) cd += Math.abs(a[i] - b[i]); s += cd / 2 * 0.2; if (s < best) best = s; }
     return best; }
 
-  var QLT = { preparar: preparar, huellaDe: huellaDe, huellaFoto: huellaFoto, huellasConsulta: huellasConsulta, aTexto: aTexto, deTexto: deTexto, distancia: distancia, EXACTO: EXACTO, PARECIDO: PARECIDO };
+  /* 📱 Busca la foto dentro de una captura. fotos: [{F, alt}]. A las que casi coinciden les acomoda la orilla del recorte.
+     Agrega a Q las huellas que sirven y devuelve Q */
+  function buscarCaptura(P, fotos, Q){
+    var N = huellasCaptura(P), C = [], LEJOS = 0.33;
+    fotos.forEach(function(o){ [o.F].concat(o.alt || []).forEach(function(F){ var d = distancia(N, F, LEJOS); if (d <= LEJOS) C.push({ F: F, d: d }); }); });
+    C.sort(function(a, b){ return a.d - b.d; });
+    if (C.length && C[0].d > 0.12) C.slice(0, 4).forEach(function(c){
+      var z = null; N.some(function(H){ if (distancia([H], c.F) <= c.d + 1e-6) { z = H.z; return true; } }); if (!z) return;
+      var L = [z.x, z.y, z.x + z.w, z.y + z.h], best = c.d, mejor = null;
+      [8, 4, 2, 1].forEach(function(paso){ for (var k = 0; k < 4; k++) [-paso, paso].forEach(function(m){ var M = L.slice(); M[k] = Math.max(0, Math.min(k % 2 ? P.h : P.w, M[k] + m)); var w = M[2] - M[0], h = M[3] - M[1]; if (w < 36 || h < 36) return;
+        var H = huellaDe(recorte(P.rgb, P.w, P.h, M[0], M[1], w, h), w, h), d = distancia([H], c.F); if (d < best - 1e-6) { best = d; L = M; mejor = H; } }); });
+      if (mejor) N.push(mejor); });
+    return Q.concat(N);
+  }
+
+  var QLT = { buscarCaptura: buscarCaptura, preparar: preparar, huellaDe: huellaDe, huellaFoto: huellaFoto, huellasConsulta: huellasConsulta, huellasCaptura: huellasCaptura, rectangulos: rectangulos, aTexto: aTexto, deTexto: deTexto, distancia: distancia, EXACTO: EXACTO, PARECIDO: PARECIDO };
   if (typeof module !== "undefined" && module.exports) { module.exports = QLT; return; }
   root.DLX_QLT = QLT;
 
@@ -242,6 +278,8 @@
                 R.sort(function(a, b){ return a.d - b.d; }); };
               pasar(); /* la foto entera casi siempre alcanza; si no es clarísima, se prueban los recortes */
               if (!(R.length && R[0].d <= 0.07)) { Q = huellasConsulta(q.px, q.w, q.h, pre, Q); pasar(); }
+              /* todavía nada claro: puede ser una captura de pantalla con la foto en cualquier parte */
+              if (!(R.length && R[0].d <= 0.12)) { Q = buscarCaptura(pre, P.map(function(p){ var k = llave(p), F = IDX[k] || EXP[k]; return F ? { F: F, alt: F.alt } : null; }).filter(Boolean), Q); pasar(); }
               /* solo la que mejor coincide es "Es este"; las de fondo parecido quedan como "Parecido" (pueden tener otro precio) */
               R.forEach(function(x){ x.pv = proveedoresDe(x.p.id, porHuella); x.ex = x.d <= EXACTO && x.d <= R[0].d + 0.03; x.ot = x.ex ? otrosDe(x.p, x.pv, porHuella) : []; });
               buscadas = P.length; ok(R.slice(0, 6)); }, 30); });
@@ -258,7 +296,7 @@
         return '<div class="fo' + (k === 0 && a > 0 ? " ba" : "") + '"><img src="' + esc(o.q.img) + '" alt="' + esc(o.q.n) + '" loading="lazy" data-z="' + i + "|" + k + '"><span><b>' + esc(o.v) + "</b><small>" + (o.l ? "Letra " + esc(o.l) + " · " : "") + esc(o.q.d && !/en la foto/i.test(o.q.d) ? o.q.d.replace(/\.$/, "") : "tallas en la foto") + "</small><small>" + esc(o.q.n) + '</small></span><span class="pz"><b>' + (o.c ? din(o.c) : "Sin precio") + "</b>" + (yo && o.c ? "<small>" + (a > 0 ? din(a) + " más barato" : a < 0 ? din(-a) + " más caro" : "Mismo precio") + "</small>" : "") + '</span><button type="button" data-i="' + i + '" data-o="' + k + '" data-pv="' + esc(o.v) + '">📲 Pedir' + (talla ? " (" + esc(talla) + ")" : "") + "</button></div>"; }).join("") + "<small>Mismo modelo y color, con otra foto. Confirme talla y detalles antes de pedir.</small></div>"; }
     function pintar(R){
       if (!R.length) { $("qltZ").classList.remove("enc"); msg("");
-        $("qltR").innerHTML = '<div class="no"><b>No encontré esa foto en su tienda</b> (busqué en ' + buscadas.toLocaleString("es-CR") + ' fotos).<br>Puede ser un producto que no ha subido, o una foto distinta del mismo producto (otra toma, otro ángulo). Pruebe con la foto tal como la mandó el proveedor.</div>'; return; }
+        $("qltR").innerHTML = '<div class="no"><b>No encontré esa foto en su tienda</b> (busqué en ' + buscadas.toLocaleString("es-CR") + ' fotos).<br>Puede ser un producto que no ha subido, o una foto distinta del mismo producto (otra toma, otro ángulo). Si es una captura de pantalla, recórtela dejando solo la foto del producto y súbala otra vez.</div>'; return; }
       var ex = R[0].d <= EXACTO, todos = {}; R.forEach(function(x){ (ex ? x.ex : true) && x.pv.forEach(function(n){ todos[n] = 1; }); });
       var nPv = Object.keys(todos);
       $("qltZ").classList.toggle("enc", ex);

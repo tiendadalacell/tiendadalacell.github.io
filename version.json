@@ -1,9 +1,9 @@
 {
   "v": "2026-12-31T13:13:25.000Z",
-  "notas": "Panel: cada sección (Apps, Permisos, Seguridad…) abre sola en su pantalla. Administración por Chrome necesita permiso.",
+  "notas": "¿Quién lo tiene?: ahora encuentra el producto en capturas de pantalla (la app, chats, estados y Facebook).",
   "paginas": {
     "acceder.html": "53",
-    "admin-clientes.html": "258",
+    "admin-clientes.html": "259",
     "admin.html": "136",
     "app.html": "56",
     "aprobar.html": "24",
