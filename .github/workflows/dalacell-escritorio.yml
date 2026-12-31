@@ -66,7 +66,7 @@ jobs:
           Get-Process 'DALACELL STORE' | Stop-Process -Force; Start-Sleep 2
           Start-Process "$d\Uninstall DALACELL STORE.exe" -ArgumentList '/S' -Wait; Start-Sleep 6
           Write-Host "Datos despues de desinstalar: $(Test-Path "$env:APPDATA\DALACELL STORE")"
-      - name: Paso de la clave en el instalador
+      - name: Paso de autorizar en el instalador
         timeout-minutes: 6
         working-directory: escritorio
         shell: pwsh
@@ -74,11 +74,11 @@ jobs:
           $exe = (Resolve-Path dist\DALACELL-STORE-Instalar.exe).Path; Remove-Item "$env:APPDATA\DALACELL STORE" -Recurse -Force -ErrorAction SilentlyContinue
           # las máquinas de GitHub comparten identidad: una propia para que sea una compu nueva
           Set-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Cryptography' MachineGuid ([guid]::NewGuid().ToString())
-          ./prueba-asistente.ps1 -exe $exe -foto 7-clave
+          ./prueba-asistente.ps1 -exe $exe -foto 7-qr
           $p = "$env:LOCALAPPDATA\Programs\dalacell-store\DALACELL STORE.exe"; if (!(Test-Path $p)) { $p = (Get-ChildItem "$env:LOCALAPPDATA\Programs","$env:ProgramFiles" -Recurse -Filter 'DALACELL STORE.exe' | Select-Object -First 1).FullName }
-          foreach ($x in @(@('--estado', 3), @('--clave=1111-1111', 3), @('--pedir-clave', 0))) { $q = Start-Process $p -ArgumentList $x[0] -PassThru; [void]$q.Handle; if (!$q.WaitForExit(60000)) { throw 'no contesta' }; Write-Host "$($x[0]): $($q.ExitCode)"; if ($q.ExitCode -ne $x[1]) { throw 'codigo de salida' } }
+          foreach ($x in @(@('--estado', 3), @('--pedir', 0))) { $q = Start-Process $p -ArgumentList $x[0] -PassThru; [void]$q.Handle; if (!$q.WaitForExit(60000)) { throw 'no contesta' }; Write-Host "$($x[0]): $($q.ExitCode)"; if ($q.ExitCode -ne $x[1]) { throw 'codigo de salida' } }
           npx electron prueba-permiso.js | Out-Host
-          # sin internet y con el permiso guardado: el instalador dice que ya tiene la clave, termina y abre
+          # sin internet y con el permiso guardado: el instalador dice que ya está autorizada, termina y abre
           New-NetFirewallRule -DisplayName prueba -Direction Outbound -Program $p -Action Block | Out-Null
           $q = Start-Process $p -ArgumentList '--estado' -PassThru; [void]$q.Handle; if (!$q.WaitForExit(60000)) { throw 'no contesta' }; Write-Host "--estado con permiso: $($q.ExitCode)"; if ($q.ExitCode) { throw 'permiso guardado' }
           ./prueba-asistente.ps1 -exe $exe -foto 8-ya-tiene -ya

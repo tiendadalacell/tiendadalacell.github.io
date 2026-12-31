@@ -10,15 +10,13 @@ const ok = (n, v) => { console.log((v ? 'BIEN ' : 'MAL  ') + n); if (!v) mal++; 
 const foto = async (n, w) => { fs.mkdirSync('fotos-prueba', { recursive: true }); fs.writeFileSync('fotos-prueba/' + n + '.png', (await w.webContents.capturePage()).toPNG()); };
 app.whenReady().then(async () => {
   try {
-    await dorm(6000); const w = BrowserWindow.getAllWindows()[0], js = (t) => w.webContents.executeJavaScript(t, true);
+    await dorm(6000); const w = BrowserWindow.getAllWindows()[0], js = (t) => w.webContents.executeJavaScript(t, true); let fue = false; w.webContents.on('did-start-navigation', (x) => { if (/^https/.test(x.url)) fue = true; }); const abre = () => fue;
     const d = await js('COMPU.datos()'); console.log(d.cod, d.nombre, d.motivo);
     ok('compu nueva espera permiso', !d.ok && d.motivo === 'pendiente' && w.webContents.getURL().startsWith('file:')); await foto('1-espera', w);
     ok('avisa al dueño', lat[0] && lat[0].disp === 'compu-' + d.cod.replace(/-/g, '') && lat[0].disp.length >= 12); console.log(JSON.stringify(lat[0]));
     await js('$("w").click()'); await dorm(500); ok('WhatsApp con el código', (fuera[0] || '').startsWith('https://wa.me/50670477013?') && fuera[0].includes(encodeURIComponent('panel.html?compu=' + d.cod))); await js('$("m").click()'); await dorm(500); ok('correo con el enlace', (fuera[1] || '').startsWith('https://mail.google.com/') && fuera[1].includes(encodeURIComponent('panel.html?compu=' + d.cod))); fuera = [];
-    lista = [{ h: P.huella(d.cod), k: P.huellaClave(d.cod, '4K7M-92XT') }]; await js('$("k").value="1111-1111";$("f").requestSubmit()'); await dorm(1500);
-    ok('clave mala no abre', w.webContents.getURL().startsWith('file:') && /no es/.test(await js('$("e").textContent'))); await foto('1b-clave-mala', w);
-    js('$("k").value="4k7m92xt";$("f").requestSubmit()').catch(() => { }); await dorm(9000);
-    ok('con la clave abre el sistema', w.webContents.getURL().startsWith('https://tiendadalacell.github.io/')); await foto('2-abierto', w);
+    const px = await js('$("q").getBoundingClientRect().width'), nm = await js('$("q").viewBox.baseVal.width'); ok('sale el QR', px > 200 && nm >= 37 && !(await js('$("x").hidden')));
+    lista = [{ h: P.huella(d.cod) }]; await dorm(6500); ok('al autorizar, abre sola en segundos', abre()); await dorm(6000); ok('abre el sistema', w.webContents.getURL().startsWith('https://tiendadalacell.github.io/')); await foto('2-abierto', w);
     const datos0 = await js('localStorage.setItem("prueba-x","1");localStorage.getItem("prueba-x")'); ok('guarda datos en la compu', datos0 === '1');
     const p = js('prompt("Nombre del proveedor nuevo:","ANA")'); await dorm(2500); const q = BrowserWindow.getAllWindows().find((x) => x !== w && x.webContents.getURL().includes('pregunta.html'));
     ok('ventanita de pregunta', !!q); if (q) { await foto('3-pregunta', q); q.webContents.executeJavaScript('$("v").value="JULY";$("f").requestSubmit()').catch(() => { }); } ok('la pregunta contesta', await p === 'JULY');
