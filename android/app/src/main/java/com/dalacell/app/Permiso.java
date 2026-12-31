@@ -27,6 +27,8 @@ import java.util.UUID;
 final class Permiso {
     private static final String ABC = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
     private static final long DIA = 86400000L;
+    /** La última revisión no encontró internet: hay que repetirla pronto. */
+    static volatile boolean sinRed = false;
     private Permiso() { }
 
     static boolean aplica(Context c) { return c.getString(R.string.pide_permiso).equals("si"); }
@@ -76,6 +78,7 @@ final class Permiso {
         boolean viva = false;
         try { l = new JSONObject(leer(c.getString(R.string.permiso_directo), true)).getJSONArray("c"); viva = true; } catch (Exception e) { }
         if (l == null) try { l = new JSONObject(leer(c.getString(R.string.permiso_copia) + "?_=" + System.currentTimeMillis(), false)).getJSONArray("c"); } catch (Exception e) { }
+        sinRed = l == null;
         if (l == null) return vigente(c) ? "permiso" : tenia ? "vencido" : "sin-internet";
         for (int i = 0; i < l.length(); i++) {
             JSONObject x = l.optJSONObject(i);

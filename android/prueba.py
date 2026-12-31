@@ -35,6 +35,10 @@ for f in ('tienda','equipo','proveedores','pedidos','clientes'):
     L['c']=[{'h':h(c)}];ok('botón revisar',toca('Revisar ahora'));time.sleep(14);x=ui();ok('con permiso abre','necesita permiso' not in x);foto(f+'-2')
     sh('adb shell am force-stop '+p);srv_l=L['c'];sh('adb shell svc wifi disable; adb shell svc data disable');time.sleep(3);abrir(p);time.sleep(6);x=ui();ok('sin internet abre porque ya tenía','necesita permiso' not in x and 'No hay internet' not in x or 'necesita permiso' not in x)
     sh('adb shell svc wifi enable; adb shell svc data enable');time.sleep(8);sh('adb shell am force-stop '+p);L['c']=[];abrir(p);time.sleep(11);x=ui();ok('al quitarlo se cierra','ya no tiene permiso' in x);foto(f+'-3')
+    if f in('tienda','equipo'):
+        for k in range(3):
+            L['c']=[{'h':h(c)}];sh('adb shell am force-stop '+p);abrir(p);time.sleep(10);a='necesita permiso' not in ui();L['c']=[];sh('adb shell am force-stop '+p);r=sh(f'adb shell am start -W -n {p}/com.dalacell.app.Principal');time.sleep(10);x=ui();b='ya no tiene permiso' in x;ok(f'vuelta {k+1} dar y quitar',a and b);
+            if not b:print(a,r[-300:],re.findall('package="([^"]+)',x)[:1]);foto(f'{f}-v{k}')
     sh('adb shell am force-stop '+p)
 ok('cada app tiene su propio código',len(set(cods.values()))==4)
 print(sh('adb logcat -d -b crash')[-1500:]);print('TODO BIEN' if not mal else f'FALLARON {mal}');sys.exit(1 if mal else 0)

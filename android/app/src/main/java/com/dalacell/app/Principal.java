@@ -214,7 +214,7 @@ public class Principal extends Activity {
     }
 
     /* 📱 Permiso por aparato: sin permiso solo se ve la pantalla con el código */
-    private boolean conPermiso = false, revisando = false;
+    private boolean conPermiso = false, revisando = false, pausada = false;
     private long ultRev = 0, ultLat = 0;
     private android.widget.ScrollView espera;
     private android.widget.TextView esT, esD, esE;
@@ -237,6 +237,7 @@ public class Principal extends Activity {
             if (System.currentTimeMillis() - ultLat > 60000) { ultLat = System.currentTimeMillis(); Permiso.latido(c, ok); }
             runOnUiThread(() -> {
                 revisando = false;
+                if (Permiso.sinRed) { ultRev = 0; if (!pausada) { reloj.removeCallbacks(tic); reloj.postDelayed(tic, 60000); } }
                 if (isFinishing()) return;
                 if (ok && !conPermiso) {
                     conPermiso = true;
@@ -319,7 +320,7 @@ public class Principal extends Activity {
 
     @Override
     protected void onResume() {
-        super.onResume();
+        super.onResume(); pausada = false;
         if (!Permiso.aplica(this)) return;
         reloj.removeCallbacks(tic);
         long falta = conPermiso ? 600000 - (System.currentTimeMillis() - ultRev) : 0;
@@ -365,7 +366,7 @@ public class Principal extends Activity {
     }
 
     @Override
-    protected void onPause() { super.onPause(); reloj.removeCallbacks(tic); CookieManager.getInstance().flush(); }
+    protected void onPause() { super.onPause(); pausada = true; reloj.removeCallbacks(tic); CookieManager.getInstance().flush(); }
 
     private void cerrarVentana(WebView w) {
         ventanas.remove(w);

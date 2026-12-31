@@ -5,6 +5,7 @@ const { app, BrowserWindow, Tray, Menu, Notification, ipcMain, shell, nativeImag
 const { spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
+const compu = require('./compu');
 
 const NOMBRE = 'Pedidos DALACELL';
 app.setAppUserModelId('com.dalacell.pedidos');
@@ -43,6 +44,9 @@ function mostrar() {
   win.show(); win.focus();
 }
 
+/* 💻 Sin permiso solo se ve el código (compu.js). Los avisos ya programados siguen sonando. */
+let conPermiso = false;
+const pagina = () => conPermiso ? path.join(__dirname, 'app', 'pedidos.html') : path.join(__dirname, 'espera.html');
 function crear(oculto) {
   win = new BrowserWindow({
     width: 1000, height: 820, minWidth: 380, minHeight: 500,
@@ -50,13 +54,13 @@ function crear(oculto) {
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true }
   });
   win.setMenu(null);
-  win.loadFile(path.join(__dirname, 'app', 'pedidos.html'));
+  win.loadFile(pagina());
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https:\/\//i.test(url)) shell.openExternal(url);
     return { action: 'deny' };
   });
   win.webContents.on('will-navigate', (e, url) => {
-    if (!url.startsWith('file:')) { e.preventDefault(); if (/^https:\/\//i.test(url)) shell.openExternal(url); }
+    if (!url.startsWith('file:') || (!conPermiso && !/espera\.html$/.test(url))) { e.preventDefault(); if (/^https:\/\//i.test(url)) shell.openExternal(url); }
   });
   win.webContents.session.on('will-download', (e, item) => {
     item.setSavePath(path.join(app.getPath('downloads'), item.getFilename()));
@@ -101,7 +105,7 @@ async function buscarActualizacion(manual) {
     if (!d.ok) throw new Error('descarga');
     const destino = path.join(app.getPath('temp'), 'Pedidos-DALACELL-Instalar-' + v.v + '.exe');
     fs.writeFileSync(destino, Buffer.from(await d.arrayBuffer()));
-    spawn(destino, ['/S', '--force-run'], { detached: true, stdio: 'ignore' }).unref();
+    spawn(destino, ['/S', '/currentuser', '--force-run'], { detached: true, stdio: 'ignore' }).unref();
     saliendo = true; app.quit();
   } catch (e) {
     if (manual) dialog.showMessageBox({ type: 'warning', title: NOMBRE, message: 'No se pudo buscar la actualización. Revise el internet.', buttons: ['Aceptar'] });
@@ -130,6 +134,7 @@ app.whenReady().then(() => {
   ]));
   tray.on('click', mostrar);
   crear(process.argv.includes('--oculto'));
+  compu.iniciar((ok) => { if (ok === conPermiso) return; conPermiso = ok; if (win) win.loadFile(pagina()); });
   setTimeout(() => buscarActualizacion(false), 8000);
   setInterval(() => buscarActualizacion(false), 3 * 3600 * 1000);
 });
