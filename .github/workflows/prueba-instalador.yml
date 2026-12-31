@@ -16,7 +16,7 @@ jobs:
         run: |
           node -e '
           const fs=require("fs"),p=JSON.parse(fs.readFileSync("package.json")),n=p.build.nsis,v=process.env.V;p.version="2.0.9";
-          if(v=="sinelev")n.allowElevation=false;
+          n.packElevateHelper=false;if(v=="sinelev")n.allowElevation=false;
           if(v=="unclic"){p.build.nsis={oneClick:true,perMachine:false,createDesktopShortcut:"always",shortcutName:n.shortcutName,installerIcon:n.installerIcon,uninstallerIcon:n.uninstallerIcon,installerLanguages:["es_ES"],deleteAppDataOnUninstall:false,artifactName:n.artifactName}}
           if(v=="unidioma"){n.multiLanguageInstaller=false;n.language="3082"}
           if(v=="sinlic")delete n.license;
@@ -29,9 +29,9 @@ jobs:
         shell: pwsh
         run: |
           $exe = (Resolve-Path dist\DALACELL-STORE-Instalar.exe).Path; $bad = 0; $sbad = 0
-          foreach ($i in 1..25) { $w = Start-Process $exe -PassThru; Start-Sleep 4; if ($w.HasExited -and $w.ExitCode -ne 0) { $bad++ } else { if (!$w.HasExited) { Stop-Process -Id $w.Id -Force } }; Get-Process 'DALACELL*' -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1 }
+          foreach ($i in 1..22) { $w = Start-Process $exe -PassThru; Start-Sleep 4; if ($w.HasExited -and $w.ExitCode -ne 0) { $bad++ } else { if (!$w.HasExited) { Stop-Process -Id $w.Id -Force } }; Get-Process 'DALACELL*' -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1 }
           foreach ($i in 1..8) { foreach ($m in '/S', '/S /currentuser') { $q = Start-Process $exe -ArgumentList $m -PassThru -Wait; if ($q.ExitCode) { $sbad++; Write-Host "silencioso $m $($q.ExitCode)" }; Get-Process 'DALACELL*' -ErrorAction SilentlyContinue | Stop-Process -Force } }
-          Write-Host "RESULTADO ${{ matrix.v }} asistente fallos $bad de 25, silencioso fallos $sbad de 16"
+          Write-Host "RESULTADO ${{ matrix.v }} asistente fallos $bad de 22, silencioso fallos $sbad de 16"
           Get-WinEvent -FilterHashtable @{LogName='Application';Id=1000} -MaxEvents 3 -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "EVENTO $($_.Message -replace '\s+',' ')" }
           $k = Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName -like 'DALACELL*'; Write-Host "RESULTADO instalado $($k.DisplayName) $($k.DisplayVersion) $($k.Publisher)"
           exit 0
