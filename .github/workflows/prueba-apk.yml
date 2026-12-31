@@ -1,0 +1,36 @@
+name: Prueba APK
+on: { push: { branches: [qr-todas], paths: ['android/**', '.github/workflows/prueba-apk.yml'] } }
+permissions: { contents: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - name: Compilar para prueba
+        working-directory: android
+        run: |
+          # la lista de prueba sale de esta máquina, no de la real; y no le avisa al dueño
+          sed -i 's#https://api.github.com/repos/[^"]*#http://10.0.2.2:8099/lista.json#; s#https://tiendadalacell.github.io/descargas/compus.json#http://10.0.2.2:8099/lista.json#' app/build.gradle
+          sed -i 's/usesCleartextTraffic="false"/usesCleartextTraffic="true"/' app/src/main/AndroidManifest.xml
+          sed -i 's#https://kerqjontlqwzfjljfenv.supabase.co/rest/v1/rpc/app_latido#http://10.0.2.2:8099/latido#' app/src/main/java/com/dalacell/app/Permiso.java
+          gradle assembleDebug --no-daemon -q 2>&1 | tail -30; find . -name '*debug*.apk' | xargs ls -la
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: python3 android/prueba.py
+      - name: Fotos
+        if: always()
+        run: |
+          git config user.name "DALACELL APK"; git config user.email "actions@users.noreply.github.com"
+          git checkout -- android/app .; git add -f fotos-prueba && git commit -qm "Fotos [skip ci]" && git push -f origin HEAD:refs/heads/qr-todas-fotos
