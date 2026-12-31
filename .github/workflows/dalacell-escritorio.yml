@@ -35,11 +35,13 @@ jobs:
         shell: pwsh
         run: |
           $exe = (Resolve-Path dist\DALACELL-STORE-Instalar.exe).Path
-          foreach ($m in @('/S', '/S /currentuser')) {
-            $t = Get-Date; $q = Start-Process $exe -ArgumentList $m -PassThru -Wait; Write-Host "Modo $m salida $($q.ExitCode) en $([int]((Get-Date)-$t).TotalSeconds) s"; Start-Sleep 5
-            Get-ChildItem "$env:LOCALAPPDATA\Programs", $env:ProgramFiles, ${env:ProgramFiles(x86)} -ErrorAction SilentlyContinue | Where-Object Name -match 'dalacell' | ForEach-Object { Write-Host "Hay: $($_.FullName)" }
-            if (Get-ChildItem "$env:LOCALAPPDATA\Programs", $env:ProgramFiles -Recurse -Filter 'DALACELL STORE.exe' -ErrorAction SilentlyContinue) { break }
-          }
+          # asistente normal: que abra y no se cierre
+          $w = Start-Process $exe -PassThru; Start-Sleep 12; if ($w.HasExited) { throw "el asistente se cerro: $($w.ExitCode)" }
+          Write-Host "Asistente: $((Get-Process | Where-Object { $_.MainWindowTitle -match 'DALACELL|Instala' } | ForEach-Object { $_.MainWindowTitle }) -join ' | ')"
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing; $r = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap $r.Width, $r.Height
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen(0, 0, 0, 0, $bmp.Size); New-Item -ItemType Directory -Force fotos-prueba | Out-Null; $bmp.Save("$PWD\fotos-prueba\6-asistente.png")
+          Stop-Process -Id $w.Id -Force; Get-Process 'DALACELL-STORE*' -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
+          $q = Start-Process $exe -ArgumentList '/S', '/currentuser' -PassThru -Wait; Write-Host "Instalar: $($q.ExitCode)"
           Start-Sleep 5
           $k = Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName -like 'DALACELL*'
           $k | Format-List DisplayName, DisplayVersion, Publisher, UninstallString
@@ -52,6 +54,11 @@ jobs:
           $p = Start-Process "$d\DALACELL STORE.exe" -PassThru; Start-Sleep 12
           if ($p.HasExited) { throw 'se cerro solo' }
           Write-Host "Ventana: $((Get-Process -Id $p.Id).MainWindowTitle)"; Get-ChildItem "$env:APPDATA\DALACELL STORE" | Select-Object -First 30 Name
+          Get-Process 'DALACELL STORE' | Stop-Process -Force; Start-Sleep 2
+          Set-Content "$env:APPDATA\DALACELL STORE\marca.txt" 'sigue'
+          $q = Start-Process $exe -ArgumentList '/S', '/currentuser', '--force-run' -PassThru -Wait; Start-Sleep 8
+          Write-Host "Actualizar encima: $($q.ExitCode) abierto solo: $([bool](Get-Process 'DALACELL STORE' -ErrorAction SilentlyContinue)) datos: $(Get-Content "$env:APPDATA\DALACELL STORE\marca.txt")"
+          if ($q.ExitCode -or !(Get-Process 'DALACELL STORE' -ErrorAction SilentlyContinue)) { throw 'la actualizacion fallo' }
           Get-Process 'DALACELL STORE' | Stop-Process -Force; Start-Sleep 2
           Start-Process "$d\Uninstall DALACELL STORE.exe" -ArgumentList '/S' -Wait; Start-Sleep 6
           Write-Host "Datos despues de desinstalar: $(Test-Path "$env:APPDATA\DALACELL STORE")"

@@ -110,7 +110,7 @@ async function actualizar() {
     const r = await net.fetch(v.url); if (!r.ok) throw new Error('descarga'); const b = Buffer.from(await r.arrayBuffer());
     if (crypto.createHash('sha256').update(b).digest('hex') !== v.sha256) throw new Error('archivo distinto');
     const f = path.join(app.getPath('temp'), 'DALACELL-STORE-Instalar-' + v.v + '.exe'); fs.writeFileSync(f, b);
-    spawn(f, ['/S', '--force-run'], { detached: true, stdio: 'ignore' }).unref(); app.quit();
+    spawn(f, ['/S', '/currentuser', '--force-run'], { detached: true, stdio: 'ignore' }).unref(); app.quit();
   } catch { yaP = 0; }
 }
 
