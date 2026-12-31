@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"chat-clientes.html",V:"11"};</script><script src="permiso-web.js?v=1"></script><script src="actualizar.js" defer></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta charset="utf-8"><script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"chat-clientes.html",V:"12"};</script><script src="permiso-web.js?v=1"></script><script src="actualizar.js" defer></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
 <title>Chat de clientes · DALACELL STORE</title><meta name="theme-color" content="#120822">
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png"><link rel="manifest" href="manifest.webmanifest">
@@ -62,8 +62,13 @@ const sinTag=t=>String(t||"").replace(/\s*\[\[DLX:[\s\S]*?\]\]\s*/g,"").trim();
 const tagDe=t=>{const m=TAGR.exec(String(t||""));if(!m)return null;try{return JSON.parse(m[1])}catch(_){return null}};
 const din=n=>"₡"+Math.round(+n||0).toLocaleString("es-CR");
 const MONTOS={};
+/* 📷 Fotos que mandan los clientes desde "Buscar con una foto": llegan en pedazos [[FP:clave:k:n:datos]] y aquí se arman */
+const FPS={},FPV={};
+function pedazo(m){const x=/^\[\[FP:(\w+):(\d+):(\d+):([\s\S]*)\]\]$/.exec(String(m.texto||""));if(!x)return false;const o=FPS[m.conv+x[1]]=FPS[m.conv+x[1]]||{n:+x[3],p:[]};o.p[+x[2]]=x[4];if(!m.visto)(FPV[m.conv]=FPV[m.conv]||[]).push(m.id);return true}
+function fotoDe(m,tg){const o=FPS[m.conv+tg.f];if(!o)return"";for(let i=0;i<o.n;i++)if(!o.p[i])return"";const u=o.p.join("");return/^data:image\/(webp|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(u)?u:""}
 const b64u=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-function burb(m,c){const tg=tagDe(m.texto);let x=`<div class="m ${m.de==="tienda"?"t":"c"}">${esc(sinTag(m.texto))}`;
+function burb(m,c){const tg=tagDe(m.texto);const fo=tg&&tg.t==="foto"&&m.de==="cliente"?(fotoDe(m,tg)||"-"):"",pr=fo&&tg.id?(window.CATALOGO_TODO||window.CATALOGO||[]).flatMap(k=>k.items||[]).find(i=>String(i.id)===String(tg.id)):null;
+  let x=`<div class="m ${m.de==="tienda"?"t":"c"}">${fo?`<div style="display:flex;gap:8px;margin-bottom:8px">${[[fo,"Lo que mandó"],[pr&&pr.img,"En su tienda"]].filter(z=>z[0]).map(z=>`<figure style="margin:0;flex:1;max-width:170px">${z[0]==="-"?'<span style="display:grid;place-items:center;height:150px;border-radius:10px;background:#0002">Cargando foto…</span>':`<img src="${esc(z[0])}" alt="${z[1]}" style="display:block;width:100%;height:150px;object-fit:contain;border-radius:10px;background:#0002">`}<figcaption style="font-size:12px;opacity:.8">${z[1]}</figcaption></figure>`).join("")}</div>`:""}${esc(sinTag(m.texto))}`;
   if(tg&&tg.t==="sol"&&m.de==="cliente"){const hecho=c.l.some(z=>{const k=z.de==="tienda"&&tagDe(z.texto);return k&&k.t==="ok"&&+k.mid===+m.id});
     x+=`<div class="sol">${hecho?`<b>✅ Ya se agregó a su cuenta</b>`:tg.code?`<label>Monto a agregar<input type="number" inputmode="numeric" min="0" step="1" data-mon="${m.id}" value="${esc(MONTOS[m.id]!=null?MONTOS[m.id]:tg.p)}"></label><button type="button" class="btn p" data-agr="${m.id}">➕ Agregar a su cuenta</button>`:`<b>⚠️ Este cliente no tiene la cuenta ligada.</b><small>Lígela en Facturación → 🔗 Ligar cuentas registradas y pídale que lo vuelva a pedir.</small>`}</div>`}
   if(tg&&tg.talla)x+=`<div style="margin-top:6px;font-weight:800">📏 Talla / color: ${esc(tg.talla)}</div>`;
@@ -149,7 +154,7 @@ function hilo(){
   const ms=$("ms");const abajo=ms.scrollHeight-ms.scrollTop-ms.clientHeight<80;
   ms.innerHTML=c.l.map(m=>burb(m,c)).join("");
   if(abajo||!ya)ms.scrollTop=ms.scrollHeight;
-  const sin=c.l.filter(m=>m.de==="cliente"&&!m.visto).map(m=>m.id);
+  const sin=c.l.filter(m=>m.de==="cliente"&&!m.visto).map(m=>m.id).concat(FPV[c.conv]||[]);delete FPV[c.conv];
   if(sin.length){c.l.forEach(m=>{if(sin.includes(m.id))m.visto=true});(window.MODO_SUB?sb.rpc("chat_visto",{p_ids:sin}):sb.from("chat_tienda").update({visto:true}).in("id",sin)).then(()=>{});setTimeout(()=>{const it=document.querySelector(`.it[data-c="${CSS.escape(c.conv)}"] .bd`);if(it)it.remove()},0)}
 }
 let trEn=null,vacio=0;
@@ -157,7 +162,7 @@ function traer(){if(trEn)return trEn;trEn=traer0().finally(()=>{trEn=null});retu
 async function traer0(){
   const r=await sb.from("chat_tienda").select("*").gt("id",ult).order("id",{ascending:true}).limit(1000);
   if(r.error){$("est").textContent=/relation|does not exist|schema/i.test(r.error.message)?"Falta correr el código del chat en Supabase":"No se pudo leer";return}
-  const nuevos=r.data||[];vacio=nuevos.length?0:Math.min(vacio+1,8);if(!nuevos.length&&!primera)return;
+  const todos=r.data||[];todos.forEach(m=>{ult=Math.max(ult,m.id)});const nuevos=todos.filter(m=>!pedazo(m));vacio=todos.length?0:Math.min(vacio+1,8);if(!todos.length&&!primera)return;
   nuevos.forEach(m=>{ult=Math.max(ult,m.id);MS.push(m)});
   const delCliente=nuevos.filter(m=>m.de==="cliente");
   if(!primera&&delCliente.length){try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(_){}
@@ -206,7 +211,7 @@ if(!CF.url||!CF.key||!window.supabase){app.innerHTML=`<p class="vac">Falta conec
 else{sb=supabase.createClient(CF.url,CF.key,{auth:{persistSession:true}});iniciar()}
 }
 </script>
-<script src="cli-avisos.js?v=4" defer></script>
+<script src="cli-avisos.js?v=5" defer></script>
 <script src="llam-red.js?v=1" defer></script><script src="llamadas.js?v=2" defer></script>
 <script src="chat-pedidos.js?v=1"></script><script src="equipo-chat.js?v=5" defer></script>
 <script>/* 🔑 Menú para ayudar al cliente con su cuenta, directo desde el chat */

@@ -3,7 +3,7 @@
 
 <html lang="es">
 <head><style id="dlxBg">html{background:#0b0710}</style><meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
-<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"panel.html",V:"114"};</script><script>/* enlace de permiso de una compu (QR, WhatsApp o correo): se guarda por si primero hay que entrar */(function(){try{var q=new URLSearchParams(location.search),c=q.get("compu");if(c&&/^[0-9A-Za-z-]{10,14}$/.test(c)){localStorage.setItem("dalacell-compu-pide",JSON.stringify({c:c,n:String(q.get("n")||"").slice(0,40),a:String(q.get("a")||"").slice(0,40),t:Date.now()}));history.replaceState(null,"","panel.html#computadoras")}}catch(_){}})()</script><script src="permiso-web.js?v=1"></script><script src="bitacora.js?v=7"></script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
+<script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"panel.html",V:"115"};</script><script>/* enlace de permiso de una compu (QR, WhatsApp o correo): se guarda por si primero hay que entrar */(function(){try{var q=new URLSearchParams(location.search),c=q.get("compu");if(c&&/^[0-9A-Za-z-]{10,14}$/.test(c)){localStorage.setItem("dalacell-compu-pide",JSON.stringify({c:c,n:String(q.get("n")||"").slice(0,40),a:String(q.get("a")||"").slice(0,40),t:Date.now()}));history.replaceState(null,"","panel.html#computadoras")}}catch(_){}})()</script><script src="permiso-web.js?v=1"></script><script src="bitacora.js?v=7"></script><script src="id-volver.js?v=1"></script><script src="actualizar.js" defer></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Panel · DALACELL STORE</title>
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><meta name="theme-color" content="#3B0F8C"><link rel="manifest" href="manifest.webmanifest">
@@ -444,7 +444,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   (function(){var b=$("resB"),x=$("resBox");function t(v){x.hidden=!v;b.setAttribute("aria-expanded",v);if(v)x.scrollIntoView({behavior:"smooth",block:"nearest"})}b.onclick=function(){t(x.hidden)};$("resX").onclick=function(){t(false)}})();
   // --- Clientes registrados (base de datos)
   var CF=window.SUPA||{},sb=CF.url&&CF.key&&window.supabase?supabase.createClient(CF.url,CF.key):null;
-  async function regContar(){if(!sb)return;try{var u=(await sb.auth.getUser()).data.user;if(!u)return;var r=await sb.from("clientes_tienda").select("id",{count:"exact",head:true});if(r.count!=null){$("bdReg").hidden=false;$("bdReg").textContent=r.count}var ch=await sb.from("chat_tienda").select("id",{count:"exact",head:true}).eq("de","cliente").eq("visto",false);if(ch.count!=null)__hoyChat(ch.count)}catch(_){}}
+  async function regContar(){if(!sb)return;try{var u=(await sb.auth.getUser()).data.user;if(!u)return;var r=await sb.from("clientes_tienda").select("id",{count:"exact",head:true});if(r.count!=null){$("bdReg").hidden=false;$("bdReg").textContent=r.count}var ch=await sb.from("chat_tienda").select("id",{count:"exact",head:true}).eq("de","cliente").eq("visto",false).not("texto","like","[[FP:%");if(ch.count!=null)__hoyChat(ch.count)}catch(_){}}
   $("tReg").onclick=async function(){$("sReg").hidden=false;$("sReg").scrollIntoView({behavior:"smooth"});var box=$("regBox");
     if(!sb){box.innerHTML='<p class="nota">☁️ Falta conectar la base de datos (Supabase). Son 4 pasos y se hace una sola vez: vea <b>Panel → 🛡️ Seguridad → ☁️ Conectar Supabase</b> (más arriba).</p><a class="btn" href="#conectar-supabase" style="display:inline-block;margin-top:8px">☁️ Conectar ahora</a>';return}
     var u=(await sb.auth.getUser()).data.user;
@@ -676,7 +676,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
  if(location.hash==="#seguridad"||location.hash==="#supabase")setTimeout(function(){var el=$(location.hash==="#supabase"?"conectar-supabase":"seguridad");if(el)el.scrollIntoView({block:"start"})},400)})();
 </script>
 <script src="panel-apps.js?v=4"></script><script src="panel-compus.js?v=6"></script>
-<script src="cli-avisos.js?v=4" defer></script>
+<script src="cli-avisos.js?v=5" defer></script>
 <script src="nube-dueno.js?v=9"></script><script>window.__actAhora=async function(){return"recarga"}</script><script src="actualizar-ahora.js?v=1" defer></script><script src="estadisticas.js?v=5" defer></script>
 <script>document.write('<script src="drive-config.js?v='+Date.now()+'"><\/script>')</script><script src="drive-respaldo.js?v=8"></script>
 <script>/* Secciones del Panel como cuadritos: cada una abre sola en su pantalla, nunca dos juntas */

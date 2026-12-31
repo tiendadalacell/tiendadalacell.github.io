@@ -1,23 +1,23 @@
 {
   "v": "2026-12-31T13:50:24.000Z",
-  "notas": "¿Quién lo tiene?: ahora encuentra el producto en capturas de pantalla (la app, chats, estados y Facebook).",
+  "notas": "Tienda: 📷 buscar con una foto. Le llega a su Chat de clientes con la foto y si lo tiene.",
   "paginas": {
-    "acceder.html": "53",
-    "admin-clientes.html": "259",
-    "admin.html": "136",
-    "app.html": "56",
+    "acceder.html": "54",
+    "admin-clientes.html": "260",
+    "admin.html": "137",
+    "app.html": "57",
     "aprobar.html": "24",
-    "catalogo.html": "73",
+    "catalogo.html": "74",
     "colaborador.html": "52",
     "cuenta.html": "33",
     "entrar.html": "44",
-    "index.html": "66",
-    "panel.html": "114",
-    "pedido.html": "40",
+    "index.html": "67",
+    "panel.html": "115",
+    "pedido.html": "41",
     "equipo.html": "24",
     "factura.html": "24",
-    "chat-clientes.html": "11",
+    "chat-clientes.html": "12",
     "subadmin.html": "3",
-    "proveedores-app.html": "6"
+    "proveedores-app.html": "7"
   }
 }

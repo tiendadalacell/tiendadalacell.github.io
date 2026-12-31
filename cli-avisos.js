@@ -42,7 +42,7 @@
           if (antesP >= 0 && n > antesP) { try { navigator.vibrate && navigator.vibrate([100, 60, 100]); } catch (_) {} sonar(); try { if (window.Notification && Notification.permission === "granted") { var no = new Notification("📦 Respuesta de proveedor · DALACELL STORE", { body: u.producto + ": " + (EST[u.estado] || u.estado) + w, icon: "icono-v2-192.png", tag: "dlx-prov" }); no.onclick = function(){ window.focus(); location.href = "proveedores-app.html"; }; } } catch (_) {} }
           antesP = n; }).catch(function(){});
       if (enChat) return;
-      return fetch(S().url + "/rest/v1/chat_tienda?select=id,nombre,texto&de=eq.cliente&visto=eq.false&order=id.desc&limit=50", { headers: { apikey: S().key, Authorization: "Bearer " + t } })
+      return fetch(S().url + "/rest/v1/chat_tienda?select=id,nombre,texto&de=eq.cliente&visto=eq.false&texto=not.like.%5B%5BFP%3A*&order=id.desc&limit=50", { headers: { apikey: S().key, Authorization: "Bearer " + t } })
         .then(function(r){ return r.ok ? r.json() : null; }).then(function(l){
           if (!l) return; var n = l.length;
           if (!n) { b.hidden = true; antes = 0; return; }

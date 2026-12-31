@@ -281,10 +281,17 @@
       .then(function(r){ if (!r.ok) throw new Error("rpc " + r.status); return r.status === 204 ? null : r.json(); });
   }
   function nuevoConv(){ var a = new Uint8Array(18); crypto.getRandomValues(a); return Array.prototype.map.call(a, function(b){ return ("0" + b.toString(16)).slice(-2); }).join(""); }
+  /* 📷 Foto que mandó el cliente: viene en pedazos (busca-foto.js) y aquí se arma */
+  var FPS = {};
+  function vPedazo(x){ var o = FPS[x[1]] = FPS[x[1]] || { n: +x[3], p: [] }; o.p[+x[2]] = x[4]; vFoto(x[1]); }
+  function vFoto(k){ var o = FPS[k], el = vCont.querySelector('[data-foto="' + k + '"]'); if (!o || !el || el.querySelector("img")) return; for (var i = 0; i < o.n; i++) if (!o.p[i]) return;
+    var u = o.p.join(""); if (!/^data:image\/(webp|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(u)) return; var im = document.createElement("img"); im.src = u; im.alt = "Su foto"; im.style.cssText = "display:block;max-width:100%;max-height:180px;border-radius:10px;margin-bottom:6px"; el.insertBefore(im, el.firstChild); }
   function vBurbuja(d){
     if (/\[\[DLX:\{"t":"guia"/.test(String(d.texto || ""))) return; /* la copia de la Guía es solo para la tienda */
+    var fp = /^\[\[FP:(\w+):(\d+):(\d+):([\s\S]*)\]\]$/.exec(String(d.texto || "")); if (fp) { vPedazo(fp); return; }
     var el = document.createElement("div"); el.className = d.de === "tienda" ? "bo" : "yo";
     el.textContent = limpiaTag(d.texto);
+    var fk = /\[\[DLX:\{"t":"foto","f":"(\w+)"/.exec(String(d.texto || "")); if (fk) { el.dataset.foto = fk[1]; setTimeout(function(){ vFoto(fk[1]); }, 0); }
     var h = document.createElement("small"); h.className = "hr";
     try { h.textContent = (d.de === "tienda" ? "DALACELL STORE · " : "") + new Date(d.creado).toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit" }); } catch (_) {}
     el.appendChild(h); vCont.appendChild(el); vCont.scrollTop = vCont.scrollHeight;
@@ -372,7 +379,7 @@
   }
   var vPend = "";
   /* Lo que el cliente ya consultó (para no mandarlo dos veces) */
-  function claveDe(txt){ var m = /\[\[DLX:(\{.*?\})\]\]/.exec(String(txt || "")); if (m) { try { var o = JSON.parse(m[1]); if (o.id) return (o.t || "x") + ":" + o.id; } catch (_) {} } return "txt:" + norm(limpiaTag(txt)).replace(/\s+/g, " ").trim().slice(0, 120); }
+  function claveDe(txt){ var m = /\[\[DLX:(\{.*?\})\]\]/.exec(String(txt || "")); if (m) { try { var o = JSON.parse(m[1]); if (o.t === "foto") return "foto:" + o.f; if (o.id) return (o.t || "x") + ":" + o.id; } catch (_) {} } return "txt:" + norm(limpiaTag(txt)).replace(/\s+/g, " ").trim().slice(0, 120); }
   function yaLista(){ try { return JSON.parse(localStorage.getItem("dlx-consultado") || "{}") || {}; } catch (_) { return {}; } }
   function yaEnviado(txt){ var k = claveDe(txt), t = yaLista()[k]; if (!t) return false; var dias = k.indexOf("txt:") === 0 ? 1 / 144 : 3; return Date.now() - t < dias * 864e5; }
   function marcarEnviado(txt){ var l = yaLista(), k = claveDe(txt); l[k] = Date.now(); var ks = Object.keys(l); if (ks.length > 200) ks.sort(function(a, b){ return l[a] - l[b]; }).slice(0, ks.length - 200).forEach(function(x){ delete l[x]; }); try { localStorage.setItem("dlx-consultado", JSON.stringify(l)); } catch (_) {} }
@@ -417,6 +424,8 @@
       return cargarSupa().then(function(){ return rpc("chat_enviar", { p_conv: vConv, p_nombre: nomEnvio(), p_texto: String(txt).slice(0, 1000) }); })
         .then(function(r){ marcarEnviado(txt); return r; });
     },
+    /* un pedazo de foto: va a la misma conversación, sin salir en el chat */
+    pedazo: function(txt){ return rpc("chat_enviar", { p_conv: vConv, p_nombre: nomEnvio(), p_texto: txt }); },
     /* Chat con la tienda (botón verde): aunque hayan cerrado el muñeco, se vuelve a mostrar con el chat abierto */
     abrirTienda: function(){
       try { vConv = vConv || localStorage.getItem("dlx-chat-conv") || ""; vNombre = vNombre || localStorage.getItem("dlx-chat-nombre") || ""; } catch (_) {}
