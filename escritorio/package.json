@@ -1,0 +1,27 @@
+{
+  "name": "dalacell-store",
+  "productName": "DALACELL STORE",
+  "version": "2.0.0",
+  "description": "DALACELL STORE - Tienda, clientes, cobros, pedidos y préstamos",
+  "author": "Bryan Hernández Chaves",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": { "test": "node --test" },
+  "devDependencies": { "electron": "33.4.11", "electron-builder": "25.1.8" },
+  "build": {
+    "appId": "com.dalacell.store",
+    "productName": "DALACELL STORE",
+    "copyright": "© 2026 Bryan Hernández Chaves. Todos los derechos reservados.",
+    "files": ["main.js", "permiso.js", "preload.js", "espera.html", "pregunta.html", "icono.png"],
+    "directories": { "buildResources": "build", "output": "dist" },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.ico", "legalTrademarks": "DALACELL STORE" },
+    "nsis": {
+      "oneClick": false, "perMachine": false, "allowElevation": true, "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always", "createStartMenuShortcut": true, "shortcutName": "DALACELL STORE", "uninstallDisplayName": "DALACELL STORE",
+      "installerIcon": "build/icon.ico", "uninstallerIcon": "build/icon.ico", "license": "build/licencia.txt", "language": "3082",
+      "installerLanguages": ["es_ES"], "multiLanguageInstaller": false, "runAfterFinish": true, "deleteAppDataOnUninstall": false,
+      "artifactName": "DALACELL-STORE-Instalar.exe"
+    }
+  }
+}
