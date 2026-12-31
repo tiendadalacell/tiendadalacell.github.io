@@ -76,10 +76,12 @@
   }
   window.DLX_BUSCA_FOTO = ventana;
 
-  /* 📷 dentro de la barra de arriba y un botón grande en el catálogo */
+  /* 📷 dentro de la barra de arriba y un botón grande en el catálogo y en la página principal */
   function poner(){
     [].forEach.call(document.querySelectorAll("form.dlx-q,form.dx-q"), function(f){ if (f.querySelector(".bfI")) return; var b = document.createElement("button"); b.type = "button"; b.className = "bfI"; b.title = "Buscar con una foto"; b.setAttribute("aria-label", "Buscar con una foto"); b.innerHTML = CAM; b.onclick = function(e){ e.preventDefault(); e.stopPropagation(); ventana(); }; f.insertBefore(b, f.querySelector("button")); });
     var q = $("q"); if (q && q.classList.contains("search") && !$("bfCat")) { var g = document.createElement("button"); g.type = "button"; g.id = "bfCat"; g.className = "bfB"; g.innerHTML = CAM + "Buscar con una foto"; g.onclick = ventana; q.insertAdjacentElement("afterend", g); }
+    /* página principal: debajo del menú, antes de la portada */
+    var h = document.querySelector(".dx-hero"); if (h && !$("bfIni")) { var w = document.createElement("div"), z = document.createElement("button"); w.className = "dx-w"; z.type = "button"; z.id = "bfIni"; z.className = "bfB"; z.innerHTML = CAM + "Buscar con una foto"; z.onclick = ventana; w.appendChild(z); h.parentNode.insertBefore(w, h); }
     if (!$("bfCss")) { var st = document.createElement("style"); st.id = "bfCss"; st.textContent = CSS; document.head.appendChild(st); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner); else poner(); setTimeout(poner, 800); setTimeout(poner, 2500);
