@@ -6,7 +6,8 @@ $A = [System.Windows.Automation.AutomationElement]; $T = [System.Windows.Automat
 function Foto($n) { New-Item -ItemType Directory -Force fotos-prueba | Out-Null; $r = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object System.Drawing.Bitmap $r.Width, $r.Height; [System.Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save("$PWD\fotos-prueba\$n.png") }
 function Ventana { foreach ($w in $A::RootElement.FindAll($T::Children, $todo)) { if ($w.Current.Name -match 'DALACELL STORE' -and $w.Current.ClassName -eq '#32770') { return $w } } }
 function Cosas($w) { @($w.FindAll($T::Descendants, $todo)) }
-function Toca($c) { $c.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() }
+Add-Type -Namespace W -Name U -MemberDefinition '[DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);'
+function Toca($c) { [void][W.U]::PostMessage([IntPtr]$c.Current.NativeWindowHandle, 0xF5, [IntPtr]::Zero, [IntPtr]::Zero) }
 Start-Process $exe | Out-Null; $lista = $null; $patron = if ($ya) { 'ya tiene la clave' } else { '^Pedir la clave por WhatsApp$' }
 for ($i = 0; $i -lt 60 -and !$lista; $i++) {
   Start-Sleep 2; $w = Ventana; if (!$w) { continue }
