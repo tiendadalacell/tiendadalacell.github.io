@@ -29,7 +29,11 @@ jobs:
       - name: Armar el instalador
         working-directory: escritorio
         shell: bash
-        run: npx electron-builder --win nsis --x64 --publish never
+        # NSIS nuevo: el 3.0.4 que trae electron-builder se cae a ratos (System.dll) en Windows recientes
+        run: |
+          test -f '/c/Program Files (x86)/NSIS/Bin/makensis.exe' || choco install nsis -y --no-progress
+          export ELECTRON_BUILDER_NSIS_DIR='C:\Program Files (x86)\NSIS'
+          npx electron-builder --win nsis --x64 --publish never
       - name: Instalar, abrir y desinstalar
         working-directory: escritorio
         shell: pwsh

@@ -17,7 +17,7 @@
     "directories": { "buildResources": "build", "output": "dist" },
     "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.ico", "legalTrademarks": "DALACELL STORE" },
     "nsis": {
-      "oneClick": false, "perMachine": false, "allowElevation": true, "allowToChangeInstallationDirectory": true,
+      "oneClick": false, "packElevateHelper": false, "perMachine": false, "allowElevation": true, "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": "always", "createStartMenuShortcut": true, "shortcutName": "DALACELL STORE", "uninstallDisplayName": "DALACELL STORE",
       "installerIcon": "build/icon.ico", "uninstallerIcon": "build/icon.ico", "license": "build/licencia.txt", "displayLanguageSelector": false,
       "installerLanguages": ["es_ES"], "multiLanguageInstaller": true, "runAfterFinish": true, "deleteAppDataOnUninstall": false,
