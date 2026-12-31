@@ -35,7 +35,12 @@ jobs:
         shell: pwsh
         run: |
           Start-Process dist\DALACELL-STORE-Instalar.exe -ArgumentList '/S' -Wait
-          $d = "$env:LOCALAPPDATA\Programs\DALACELL STORE"; if (!(Test-Path "$d\DALACELL STORE.exe")) { $d = "$env:LOCALAPPDATA\Programs\dalacell-store" }
+          Start-Sleep 5
+          $k = Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName -like 'DALACELL*'
+          $k | Format-List DisplayName, DisplayVersion, Publisher, UninstallString
+          Get-ChildItem "$env:LOCALAPPDATA\Programs", "$env:LOCALAPPDATA\Programs\*" | Select-Object -First 40 FullName
+          $x = Get-ChildItem "$env:LOCALAPPDATA\Programs","$env:ProgramFiles" -Recurse -Filter 'DALACELL STORE.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          $d = if ($x) { $x.DirectoryName } else { 'nada' }
           Write-Host "Carpeta: $d"
           if (!(Test-Path "$d\DALACELL STORE.exe")) { throw 'no quedo instalado' }
           (Get-Item "$d\DALACELL STORE.exe").VersionInfo | Format-List ProductName, ProductVersion, CompanyName, LegalCopyright
@@ -45,6 +50,12 @@ jobs:
           Get-Process 'DALACELL STORE' | Stop-Process -Force; Start-Sleep 2
           Start-Process "$d\Uninstall DALACELL STORE.exe" -ArgumentList '/S' -Wait; Start-Sleep 6
           Write-Host "Datos despues de desinstalar: $(Test-Path "$env:APPDATA\DALACELL STORE")"
+      - name: Fotos de la prueba
+        if: always() && github.ref != 'refs/heads/main'
+        shell: bash
+        run: |
+          git config user.name "DALACELL APK"; git config user.email "actions@users.noreply.github.com"
+          git checkout -- escritorio/package.json; git add -f escritorio/fotos-prueba && git commit -qm "Fotos [skip ci]" && git push -f origin HEAD:refs/heads/programa-compu-fotos
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: programa, path: "escritorio/fotos-prueba/*\nescritorio/dist/*.exe", retention-days: 7 }
