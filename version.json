@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-30T23:51:10.000Z",
-  "notas": "💬 En el chat del equipo solo salen los que ya tienen mensajes, se pueden adjuntar pedidos con 📎 y mandarlos al mensajero. 🔐 Las entregas nuevas se confirman con un código que tiene el cliente.",
+  "v": "2026-12-31T00:03:33.000Z",
+  "notas": "Cuentas juntas: botón Unir en una sola cuenta (un solo saldo y un solo abono que se rebaja del total).",
   "paginas": {
     "acceder.html": "53",
-    "admin-clientes.html": "254",
+    "admin-clientes.html": "255",
     "admin.html": "135",
     "app.html": "56",
     "aprobar.html": "24",
