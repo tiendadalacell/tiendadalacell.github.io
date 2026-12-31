@@ -19,8 +19,8 @@
     "nsis": {
       "oneClick": false, "perMachine": false, "allowElevation": true, "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": "always", "createStartMenuShortcut": true, "shortcutName": "DALACELL STORE", "uninstallDisplayName": "DALACELL STORE",
-      "installerIcon": "build/icon.ico", "uninstallerIcon": "build/icon.ico", "license": "build/licencia.txt", "language": "3082",
-      "installerLanguages": ["es_ES"], "multiLanguageInstaller": false, "runAfterFinish": true, "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico", "uninstallerIcon": "build/icon.ico", "license": "build/licencia.txt", "displayLanguageSelector": false,
+      "installerLanguages": ["es_ES"], "multiLanguageInstaller": true, "runAfterFinish": true, "deleteAppDataOnUninstall": false,
       "artifactName": "DALACELL-STORE-Instalar.exe"
     }
   }
