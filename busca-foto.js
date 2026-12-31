@@ -36,11 +36,13 @@
 
   /* cuántas fotos ha mandado en la última hora (para no llenar el chat) */
   function pasadas(suma){ var L = []; try { L = JSON.parse(ls("dlx-foto-env") || "[]"); } catch (_) {} L = L.filter(function(t){ return Date.now() - t < 36e5; }); if (suma) { L.push(Date.now()); ls("dlx-foto-env", JSON.stringify(L)); } return L.length; }
+  /* piezas del chat en la última hora, juntas con las de comprobante-cliente.js (el chat aguanta 40) */
+  function piezas(n){ var L = []; try { L = JSON.parse(ls("dlx-piezas") || "[]"); } catch (_) {} L = L.filter(function(t){ return Date.now() - t < 36e5; }); if (n) { for (var i = 0; i < n; i++) L.push(Date.now()); ls("dlx-piezas", JSON.stringify(L)); } return L.length; }
   function mandar(r, foto, nombre){
     var key = Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4), n = Math.ceil(foto.length / 900), tag = { t: "foto", f: key, fn: n };
     if (r.si) { tag.id = r.si.id; tag.n = r.si.n; }
     var txt = "📷 Busqué con una foto\n" + (r.si ? "✅ Sí está en la tienda: " + r.si.n : r.par.length ? "🤔 No está igual. Parecidos: " + r.par.map(function(p){ return p.n; }).join(", ").slice(0, 300) : "❌ No está en la tienda") + "\n[[DLX:" + JSON.stringify(tag) + "]]";
-    return DLX_CHAT.enviar(txt, nombre, true).then(function(){ var i = 0; return (function otro(){ if (i >= n) return; var k = i++; return DLX_CHAT.pedazo("[[FP:" + key + ":" + k + ":" + n + ":" + foto.slice(k * 900, (k + 1) * 900) + "]]").then(otro); })(); }).then(function(){ pasadas(true); });
+    return DLX_CHAT.enviar(txt, nombre, true).then(function(){ var i = 0; return (function otro(){ if (i >= n) return; var k = i++; return DLX_CHAT.pedazo("[[FP:" + key + ":" + k + ":" + n + ":" + foto.slice(k * 900, (k + 1) * 900) + "]]").then(otro); })(); }).then(function(){ pasadas(true); piezas(n + 1); });
   }
 
   function ventana(){
@@ -69,7 +71,7 @@
       var ya = function(){ var ok = document.createElement("p"); ok.className = "bs"; ok.style.color = "#86efac"; ok.textContent = "Ya le llegó a la tienda. " + (r.si ? "Le confirmamos talla y existencia por el chat." : "Le respondemos por el chat."); $("bfR").appendChild(ok); $("bfC").hidden = false; };
       var va = function(){ s.textContent = "Enviando a la tienda…"; return mandar(r, foto, nom).then(function(){ if (yo !== vez) return; s.textContent = base; $("bfD").hidden = true; ya(); }); };
       var mal = function(){ if (yo !== vez) return; s.textContent = base; $("bfD").hidden = false; $("bfE").hidden = false; $("bfE").textContent = "No se pudo enviar. Revise el internet y toque Enviar otra vez."; };
-      if (!window.DLX_CHAT || !DLX_CHAT.pedazo) return; if (pasadas() >= 5) { var p = document.createElement("p"); p.className = "bs"; p.textContent = "Ya nos mandó varias fotos. Escríbanos por el chat."; $("bfR").appendChild(p); $("bfC").hidden = false; return; }
+      if (!window.DLX_CHAT || !DLX_CHAT.pedazo) return; if (pasadas() >= 5 || piezas() > 32) { var p = document.createElement("p"); p.className = "bs"; p.textContent = "Ya nos mandó varias fotos. Escríbanos por el chat."; $("bfR").appendChild(p); $("bfC").hidden = false; return; }
       $("bfN").value = nom.replace(/\s*·.*$/, ""); $("bfT").value = tel; $("bfE").hidden = true;
       $("bfD").onsubmit = function(e){ e.preventDefault(); var a = $("bfN").value.trim(), b = $("bfT").value.replace(/\D/g, ""), er = a.length < 2 ? "Escriba su nombre." : b.length < 8 ? "Escriba los 8 números de su WhatsApp." : ""; $("bfE").hidden = !er; $("bfE").textContent = er; if (er) return; nom = a; ls("dlx-chat-nombre", a); ls("dlx-tel", b.slice(-8)); var bt = this.querySelector("button"); bt.disabled = true; va().catch(mal).then(function(){ bt.disabled = false; }); };
       if (nom && tel.length === 8) va().catch(mal); else $("bfD").hidden = false; }

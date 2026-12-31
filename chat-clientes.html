@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"chat-clientes.html",V:"12"};</script><script src="permiso-web.js?v=1"></script><script src="actualizar.js" defer></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta charset="utf-8"><script>/* Versión de esta página: si hay una nueva, sale el aviso "Hay actualizaciones" (actualizar.js) */window.__PV={P:"chat-clientes.html",V:"13"};</script><script src="permiso-web.js?v=1"></script><script src="actualizar.js" defer></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <meta name="author" content="Bryan Hernández Chaves"><meta name="copyright" content="© 2026 Bryan Hernández Chaves. Todos los derechos reservados.">
 <title>Chat de clientes · DALACELL STORE</title><meta name="theme-color" content="#120822">
 <link rel="icon" type="image/png" href="favicon-v2-48.png"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png"><link rel="manifest" href="manifest.webmanifest">
@@ -49,7 +49,7 @@ form.rs textarea:focus{border-color:#c084fc}
 <style>.modo-sub .top a[href^="admin-clientes"],.modo-sub #bArch,.modo-sub #bWordT,.modo-sub [data-pp],.modo-sub [data-men],.modo-sub .sol,.modo-sub #bpv,.modo-sub #bo,.modo-sub #bw{display:none!important}</style>
 </head>
 <body>
-<div class="top"><button type="button" class="btn topAtras" id="topAtras" title="Regresar">⬅ Atrás</button><h1>💬 Chat de clientes<small id="est">Conectando…</small></h1><a class="btn" href="admin-clientes.html#informe" title="Pedidos de los mensajeros (pide la clave del dueño)">🛵 Informe</a><button type="button" class="btn" id="bAvT" title="Mandar un mensaje a todos los clientes del chat">📣 Aviso a todos</button><button type="button" class="btn" id="bArch">📦 Archivo</button><button type="button" class="btn" id="bWordT" title="Registro en Word de todas las conversaciones">📄 Word</button><a class="btn" href="panel.html">⬅ Panel</a></div>
+<div class="top"><button type="button" class="btn topAtras" id="topAtras" title="Regresar">⬅ Atrás</button><h1>💬 Chat de clientes<small id="est">Conectando…</small></h1><a class="btn" href="admin-clientes.html#informe" title="Pedidos de los mensajeros (pide la clave del dueño)">🛵 Informe</a><button type="button" class="btn" id="bAvT" title="Mandar un mensaje a todos los clientes del chat">📣 Aviso a todos</button><button type="button" class="btn" id="bBus" title="Fotos que mandaron los clientes y no están en la tienda">🔎 Lo que buscan <b hidden></b></button><button type="button" class="btn" id="bArch">📦 Archivo</button><button type="button" class="btn" id="bWordT" title="Registro en Word de todas las conversaciones">📄 Word</button><a class="btn" href="panel.html">⬅ Panel</a></div>
 <div id="app"></div>
 <script src="supabase-config.js"></script><script src="equipo-nube.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -67,10 +67,11 @@ const FPS={},FPV={};
 function pedazo(m){const x=/^\[\[FP:(\w+):(\d+):(\d+):([\s\S]*)\]\]$/.exec(String(m.texto||""));if(!x)return false;const o=FPS[m.conv+x[1]]=FPS[m.conv+x[1]]||{n:+x[3],p:[]};o.p[+x[2]]=x[4];if(!m.visto)(FPV[m.conv]=FPV[m.conv]||[]).push(m.id);return true}
 function fotoDe(m,tg){const o=FPS[m.conv+tg.f];if(!o)return"";for(let i=0;i<o.n;i++)if(!o.p[i])return"";const u=o.p.join("");return/^data:image\/(webp|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(u)?u:""}
 const b64u=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-function burb(m,c){const tg=tagDe(m.texto);const fo=tg&&tg.t==="foto"&&m.de==="cliente"?(fotoDe(m,tg)||"-"):"",pr=fo&&tg.id?(window.CATALOGO_TODO||window.CATALOGO||[]).flatMap(k=>k.items||[]).find(i=>String(i.id)===String(tg.id)):null;
-  let x=`<div class="m ${m.de==="tienda"?"t":"c"}">${fo?`<div style="display:flex;gap:8px;margin-bottom:8px">${[[fo,"Lo que mandó"],[pr&&pr.img,"En su tienda"]].filter(z=>z[0]).map(z=>`<figure style="margin:0;flex:1;max-width:170px">${z[0]==="-"?'<span style="display:grid;place-items:center;height:150px;border-radius:10px;background:#0002">Cargando foto…</span>':`<img src="${esc(z[0])}" alt="${z[1]}" style="display:block;width:100%;height:150px;object-fit:contain;border-radius:10px;background:#0002">`}<figcaption style="font-size:12px;opacity:.8">${z[1]}</figcaption></figure>`).join("")}</div>`:""}${esc(sinTag(m.texto))}`;
+function burb(m,c){const tg=tagDe(m.texto);const fo=tg&&(tg.t==="foto"||tg.t==="comp")&&m.de==="cliente"?(fotoDe(m,tg)||"-"):"",pr=(fo||tg&&tg.t==="prod")&&tg.id?(window.CATALOGO_TODO||window.CATALOGO||[]).flatMap(k=>k.items||[]).find(i=>String(i.id)===String(tg.id)):null;
+  let x=`<div class="m ${m.de==="tienda"?"t":"c"}">${fo||pr?`<div style="display:flex;gap:8px;margin-bottom:8px">${[[fo,tg.t==="comp"?"Comprobante":"Lo que mandó"],[pr&&pr.img,fo?"En su tienda":"Producto"]].filter(z=>z[0]).map(z=>`<figure style="margin:0;flex:1;max-width:170px">${z[0]==="-"?'<span style="display:grid;place-items:center;height:150px;border-radius:10px;background:#0002">Cargando foto…</span>':`<img src="${esc(z[0])}" alt="${z[1]}" ${tg.t==="comp"?`title="Toque para verlo grande" onclick="const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99;background:#000e;display:grid;place-items:center;padding:12px;cursor:zoom-out';const i=new Image();i.src=this.src;i.style.cssText='max-width:100%;max-height:94vh;height:94vh;object-fit:contain';w.append(i);w.onclick=()=>w.remove();document.body.append(w)"`:""} style="display:block;width:100%;height:150px;object-fit:contain;border-radius:10px;background:#0002">`}<figcaption style="font-size:12px;opacity:.8">${z[1]}</figcaption></figure>`).join("")}</div>`:""}${esc(sinTag(m.texto))}`;
   if(tg&&tg.t==="sol"&&m.de==="cliente"){const hecho=c.l.some(z=>{const k=z.de==="tienda"&&tagDe(z.texto);return k&&k.t==="ok"&&+k.mid===+m.id});
     x+=`<div class="sol">${hecho?`<b>✅ Ya se agregó a su cuenta</b>`:tg.code?`<label>Monto a agregar<input type="number" inputmode="numeric" min="0" step="1" data-mon="${m.id}" value="${esc(MONTOS[m.id]!=null?MONTOS[m.id]:tg.p)}"></label><button type="button" class="btn p" data-agr="${m.id}">➕ Agregar a su cuenta</button>`:`<b>⚠️ Este cliente no tiene la cuenta ligada.</b><small>Lígela en Facturación → 🔗 Ligar cuentas registradas y pídale que lo vuelva a pedir.</small>`}</div>`}
+  if(tg&&tg.t==="comp"&&m.de==="cliente"){const re=c.l.map(z=>z.de==="tienda"&&tagDe(z.texto)).filter(k=>k&&+k.mid===+m.id).pop();x+=`<div class="sol" style="margin-top:8px;display:grid;gap:8px">${re&&re.t==="ok"?"<b>✅ Ya se anotó el abono</b>":(re?"<b>❌ Le avisó que no ha llegado</b>":"")+`<button type="button" class="btn p" style="background:#16a34a;justify-content:center" data-comp="${m.id}">✅ Revisar y aprobar</button>${re?"":`<button type="button" class="btn" style="justify-content:center" data-compno="${m.id}">❌ No me ha llegado</button>`}`}</div>`}
   if(tg&&tg.talla)x+=`<div style="margin-top:6px;font-weight:800">📏 Talla / color: ${esc(tg.talla)}</div>`;
   if(tg&&tg.id&&m.de==="cliente")x+=`<button type="button" class="btn" data-pp="${m.id}" style="margin-top:8px;min-height:36px;background:#16a34a">📲 Pedirle al proveedor</button>`;
   if(tg&&tg.t==="carrito"&&m.de==="cliente"&&Array.isArray(tg.items))x+=`<div style="display:grid;gap:6px;margin-top:8px">${tg.items.map((it,k)=>`<button type="button" class="btn" data-pp="${m.id}" data-k="${k}" style="min-height:36px;background:#16a34a;justify-content:flex-start">📲 ${esc(it.q)} × ${esc(it.n)} → proveedor</button>`).join("")}</div>`;
@@ -78,6 +79,8 @@ function burb(m,c){const tg=tagDe(m.texto);const fo=tg&&tg.t==="foto"&&m.de==="c
   return x+`<small>${esc(hora(m.creado))}</small></div>`}
 const CF=window.SUPA||{};const app=$("app");
 let sb=null,MS=[],ult=0,abierto=null,timer=0,primera=true;
+window.__CH={get sb(){return sb},get MS(){return MS},get abierto(){return abierto},convs:()=>convs(),traer:()=>traer(),tagDe,fotoDe,alPintar(){}};/* para chat-extra.js */
+for(const[k,g]of[["sb",()=>sb],["MS",()=>MS]])if(!(k in window))Object.defineProperty(window,k,{get:g,configurable:true});/* 🔑 Cuenta y 📣 Aviso a todos están en otros <script> y los usan */
 const hora=d=>{try{const x=new Date(d),h=new Date();return x.toDateString()===h.toDateString()?x.toLocaleTimeString("es-CR",{hour:"numeric",minute:"2-digit"}):x.toLocaleDateString("es-CR",{day:"numeric",month:"short"})+" "+x.toLocaleTimeString("es-CR",{hour:"numeric",minute:"2-digit"})}catch(_){return""}};
 const RAP=["¡Hola! 👋 ¿En qué le ayudo?","Sí lo tenemos ✅","Déjeme revisar y ya le confirmo 🙌","Ese producto lo tenemos en abonos 💜","¿Me pasa su WhatsApp para coordinar?","¡Gracias por escribirnos! 💜"];
 function login(msg){
@@ -140,7 +143,7 @@ function hilo(){
   if(!c){h.innerHTML=`<p class="vac">Escoja una conversación.</p>`;return}
   const ya=h.dataset.c===c.conv&&$("ms");
   if(!ya&&$("tx")&&h.dataset.c)BORR[h.dataset.c]=$("tx").value;
-  if(!ya){h.dataset.c=c.conv;h.innerHTML=`<div class="hh"><button class="btn atras" id="at" title="Volver a la lista de chats">⬅ Atrás</button><b>👤 Cliente · ${esc(c.nombre||"Sin nombre")}</b><button class="btn" id="bcu" title="Ayudar al cliente con su cuenta">🔑 Cuenta</button><button class="btn" id="bpv" title="Pedirle el producto al proveedor">📲 Proveedor</button><button class="btn" id="bw" title="Registro en Word de esta conversación">📄 Word</button><button class="btn r" id="bo" title="Borrar conversación">🗑</button></div><div class="ms" id="ms"></div><div class="rq" id="rq">${RAP.map(t=>`<button type="button">${esc(t)}</button>`).join("")}</div><form class="rs" id="rs"><textarea id="tx" placeholder="Escriba su respuesta…" rows="1"></textarea><button class="btn p" aria-label="Enviar">➤</button></form>`;
+  if(!ya){h.dataset.c=c.conv;h.innerHTML=`<div class="hh"><button class="btn atras" id="at" title="Volver a la lista de chats">⬅ Atrás</button><b>👤 Cliente · ${esc(c.nombre||"Sin nombre")}</b><button class="btn" id="bcu" title="Ayudar al cliente con su cuenta">🔑 Cuenta</button><button class="btn" id="bpv" title="Pedirle el producto al proveedor">📲 Proveedor</button><button class="btn" id="bw" title="Registro en Word de esta conversación">📄 Word</button><button class="btn r" id="bo" title="Borrar conversación">🗑</button></div><div class="ms" id="ms"></div><div class="rq" id="rq">${RAP.map(t=>`<button type="button">${esc(t)}</button>`).join("")}</div><form class="rs" id="rs"><button type="button" class="btn" id="bPro" title="Responder con un producto" aria-label="Responder con un producto">🛍️</button><textarea id="tx" placeholder="Escriba su respuesta…" rows="1"></textarea><button class="btn p" aria-label="Enviar">➤</button></form>`;
     $("tx").value=BORR[c.conv]||"";$("tx").oninput=()=>{BORR[c.conv]=$("tx").value};
     $("at").onclick=()=>{abierto=null;pintar()};
     $("rq").onclick=e=>{const b=e.target.closest("button");if(b){$("tx").value=b.textContent;$("tx").focus()}};
@@ -167,7 +170,7 @@ async function traer0(){
   const delCliente=nuevos.filter(m=>m.de==="cliente");
   if(!primera&&delCliente.length){try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(_){}
     try{if(window.Notification&&Notification.permission==="granted")new Notification("💬 "+(delCliente[0].nombre||"Cliente")+" · DALACELL STORE",{body:delCliente[0].texto.slice(0,120),icon:"icono-v2-192.png",tag:"dlx-chat"})}catch(_){}}
-  primera=false;pintar();
+  primera=false;pintar();try{window.__CH.alPintar()}catch(_){}
 }
 function ciclo(){clearTimeout(timer);timer=setTimeout(async()=>{if(!document.hidden)await traer().catch(()=>{});ciclo()},document.hidden?30000:4000+vacio*1500)}
 async function iniciar(){
@@ -198,9 +201,9 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-agr]");if(!b)re
   location.href="admin-clientes.html#agregar="+encodeURIComponent(b64u({code:tg.code,n:tg.n,m:monto,cli:tg.cli,tel:tg.tel,conv:m.conv,mid:m.id,pid:tg.id||""}))});
 async function hechoPendiente(){let h="";try{h=sessionStorage.getItem("dlx-hecho")||"";sessionStorage.removeItem("dlx-hecho")}catch(_){}if(!h)return;
   let d=null;try{d=JSON.parse(decodeURIComponent(escape(atob(h))))}catch(_){}if(!d||!d.conv)return;
-  const t=`✅ ¡Listo${d.cli?", "+String(d.cli).split(" ")[0]:""}! Se agregó a su cuenta:\n• ${d.n}\n• Monto: ${din(d.m)}\nLo puede ver en Mi cuenta. ¡Gracias por su compra! 💜\n[[DLX:${JSON.stringify({t:"ok",mid:d.mid})}]]`;
+  const t=d.ab?`✅ ¡Gracias${d.cli?", "+String(d.cli).split(" ")[0]:""}! Recibimos su abono de ${din(d.m)}.\nYa le sale en Mi cuenta con su saldo. 💜\n[[DLX:${JSON.stringify({t:"ok",mid:d.mid,k:d.k||""})}]]`:`✅ ¡Listo${d.cli?", "+String(d.cli).split(" ")[0]:""}! Se agregó a su cuenta:\n• ${d.n}\n• Monto: ${din(d.m)}\nLo puede ver en Mi cuenta. ¡Gracias por su compra! 💜\n[[DLX:${JSON.stringify({t:"ok",mid:d.mid})}]]`;
   const r=await sb.from("chat_tienda").insert({conv:d.conv,nombre:"DALACELL STORE",de:"tienda",texto:t.slice(0,1000)});
-  if(r.error)alert("Se agregó a la cuenta, pero no se pudo avisar al cliente por el chat. Revise el internet.");
+  if(r.error)alert((d.ab?"El abono sí quedó anotado":"Se agregó a la cuenta")+", pero no se pudo avisar al cliente por el chat. Revise el internet.");
   abierto=d.conv;await traer();
   let pr=null;try{pr=JSON.parse(sessionStorage.getItem("dlx-prov")||"null");sessionStorage.removeItem("dlx-prov")}catch(_){}
   if(pr&&(pr.tel||pr.web||pr.url)){const b=document.createElement("div");b.id="provBar";b.style.cssText="position:fixed;left:12px;right:12px;bottom:14px;z-index:50;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:#14532d;color:#fff;box-shadow:0 12px 30px -10px #000a;font:600 14px system-ui";
@@ -213,7 +216,7 @@ else{sb=supabase.createClient(CF.url,CF.key,{auth:{persistSession:true}});inicia
 </script>
 <script src="cli-avisos.js?v=5" defer></script>
 <script src="llam-red.js?v=1" defer></script><script src="llamadas.js?v=2" defer></script>
-<script src="chat-pedidos.js?v=1"></script><script src="equipo-chat.js?v=5" defer></script>
+<script src="tallas.js?v=1"></script><script src="chat-extra.js?v=1"></script><script src="chat-pedidos.js?v=1"></script><script src="equipo-chat.js?v=5" defer></script>
 <script>/* 🔑 Menú para ayudar al cliente con su cuenta, directo desde el chat */
 (function(){
  const W="https://tiendadalacell.github.io/",ACC=W+"acceder.html",CU=W+"cuenta.html";

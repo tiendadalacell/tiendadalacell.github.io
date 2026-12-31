@@ -291,7 +291,10 @@
     var fp = /^\[\[FP:(\w+):(\d+):(\d+):([\s\S]*)\]\]$/.exec(String(d.texto || "")); if (fp) { vPedazo(fp); return; }
     var el = document.createElement("div"); el.className = d.de === "tienda" ? "bo" : "yo";
     el.textContent = limpiaTag(d.texto);
-    var fk = /\[\[DLX:\{"t":"foto","f":"(\w+)"/.exec(String(d.texto || "")); if (fk) { el.dataset.foto = fk[1]; setTimeout(function(){ vFoto(fk[1]); }, 0); }
+    var fk = /\[\[DLX:\{"t":"(?:foto|comp)","f":"(\w+)"/.exec(String(d.texto || "")); if (fk) { el.dataset.foto = fk[1]; setTimeout(function(){ vFoto(fk[1]); }, 0); }
+    /* producto que manda la tienda: con su foto, y al tocarla se abre */
+    var pk = d.de === "tienda" && /\[\[DLX:\{"t":"prod","id":"([^"]+)"/.exec(String(d.texto || "")), pi = pk && TODOS.filter(function(x){ return String(x.id) === pk[1]; })[0];
+    if (pi && pi.img) { var pa = document.createElement("a"), pm = document.createElement("img"); pa.style.cssText = "display:block;padding:0;margin:0 0 6px;background:none;border:0;border-radius:10px"; pa.href = "catalogo.html#ver=" + encodeURIComponent(pi.id); pm.src = pi.img; pm.alt = pi.n; pm.style.cssText = "display:block;width:100%;max-height:190px;object-fit:contain;background:#fff;border-radius:10px;margin-bottom:6px"; pa.appendChild(pm); el.insertBefore(pa, el.firstChild); }
     var h = document.createElement("small"); h.className = "hr";
     try { h.textContent = (d.de === "tienda" ? "DALACELL STORE · " : "") + new Date(d.creado).toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit" }); } catch (_) {}
     el.appendChild(h); vCont.appendChild(el); vCont.scrollTop = vCont.scrollHeight;
