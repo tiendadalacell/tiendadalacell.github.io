@@ -304,6 +304,14 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
     </div>
     <small id="apkMsg" style="flex-basis:100%"></small>
   </div>
+  <div id="computadoras" style="scroll-margin-top:16px"></div>
+  <div class="card" id="cpuBox">
+    <div><b>Programa DALACELL STORE para Windows</b><small>Solo abre en las computadoras a las que usted les da permiso. En una nueva sale un código y espera a que usted lo apruebe aquí.</small></div>
+    <div class="r"><a class="hb" id="cpuB" href="#" hidden>⬇️ Descargar el instalador</a><button type="button" class="hb" id="cpuR">🔄 Actualizar</button></div>
+    <div id="cpuL" style="display:grid;gap:10px"></div>
+    <div><h3>Dar permiso con el código</h3><div class="r" style="margin-top:8px"><input id="cpuC" placeholder="Código, ej. K7F3-92QD-4M" autocomplete="off" aria-label="Código de la computadora"><input id="cpuN" placeholder="Nombre, ej. la Dell" maxlength="40" autocomplete="off" aria-label="Nombre de la computadora"><button type="button" class="hb si" id="cpuG">Dar permiso</button></div></div>
+    <small id="cpuM" aria-live="polite" style="font-weight:700"></small>
+  </div>
   <div id="seguridad" style="scroll-margin-top:16px"></div>
   <div class="card sgc" id="sgCaja">
     <style>
@@ -666,7 +674,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
  pinta();
  if(location.hash==="#seguridad"||location.hash==="#supabase")setTimeout(function(){var el=$(location.hash==="#supabase"?"conectar-supabase":"seguridad");if(el)el.scrollIntoView({block:"start"})},400)})();
 </script>
-<script src="panel-apps.js?v=2"></script>
+<script src="panel-apps.js?v=3"></script><script src="panel-compus.js?v=1"></script>
 <script src="cli-avisos.js?v=4" defer></script>
 <script src="nube-dueno.js?v=9"></script><script>window.__actAhora=async function(){return"recarga"}</script><script src="actualizar-ahora.js?v=1" defer></script><script src="estadisticas.js?v=5" defer></script>
 <script>document.write('<script src="drive-config.js?v='+Date.now()+'"><\/script>')</script><script src="drive-respaldo.js?v=8"></script>
@@ -675,6 +683,7 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
  var L=[["cfCaja","🖼️","Fotos de la portada","Las que pasan arriba en la tienda",["config"]],
         ["pdCaja","📨","A dónde llegan los pedidos","Al chat o a WhatsApp",[]],
         ["apkBox","📲","Apps","Publicar, quién las usa, versiones y errores",["apps"]],
+        ["cpuBox","💻","Computadoras","A cuáles les da permiso de usar el programa",["computadoras"]],
         ["sgCaja","🛡️","Seguridad","Subadministradores, permisos y avisos",["seguridad","conectar-supabase"]]];
  var st=document.createElement("style");st.textContent=".tile.abierto{border-color:var(--a);box-shadow:0 0 0 3px #7c3aed33}.tile .fl{margin-left:auto;align-self:center;color:var(--m);font-size:.9rem}.tiles.pleg{margin-bottom:10px}";document.head.appendChild(st);
  var M={};

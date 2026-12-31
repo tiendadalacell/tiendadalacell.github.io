@@ -34,7 +34,12 @@ jobs:
         working-directory: escritorio
         shell: pwsh
         run: |
-          Start-Process dist\DALACELL-STORE-Instalar.exe -ArgumentList '/S' -Wait
+          $exe = (Resolve-Path dist\DALACELL-STORE-Instalar.exe).Path
+          foreach ($m in @('/S', '/S /currentuser')) {
+            $t = Get-Date; $q = Start-Process $exe -ArgumentList $m -PassThru -Wait; Write-Host "Modo $m salida $($q.ExitCode) en $([int]((Get-Date)-$t).TotalSeconds) s"; Start-Sleep 5
+            Get-ChildItem "$env:LOCALAPPDATA\Programs", $env:ProgramFiles, ${env:ProgramFiles(x86)} -ErrorAction SilentlyContinue | Where-Object Name -match 'dalacell' | ForEach-Object { Write-Host "Hay: $($_.FullName)" }
+            if (Get-ChildItem "$env:LOCALAPPDATA\Programs", $env:ProgramFiles -Recurse -Filter 'DALACELL STORE.exe' -ErrorAction SilentlyContinue) { break }
+          }
           Start-Sleep 5
           $k = Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName -like 'DALACELL*'
           $k | Format-List DisplayName, DisplayVersion, Publisher, UninstallString
