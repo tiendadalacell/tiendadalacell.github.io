@@ -1,4 +1,4 @@
-/* DALACELL STORE · 🌐 Permiso para entrar por Chrome u otro navegador (páginas del equipo y de administración).
+/* DALACELL STORE · 🌐 Permiso para entrar por Chrome u otro navegador (solo las páginas de administración; el equipo, los proveedores y la tienda no lo piden).
    Va en el <head>, antes de todo: sin permiso no se carga nada de la página y sale el QR (permiso-nav.html).
    Pasan sin permiso: el dueño (entró con su contraseña o tiene su GitHub conectado; la página igual comprueba la contraseña) y las apps, que ya tienen el suyo.
    En este navegador: localStorage "dalacell-nav" {id,c,h,t}. La lista es descargas/compus.json (Panel → Permisos). Sin internet vale 15 días.

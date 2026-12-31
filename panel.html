@@ -306,7 +306,7 @@ addEventListener("pageshow",function(e){if(e.persisted){var n=document.getElemen
   </div>
   <div id="computadoras" style="scroll-margin-top:16px"></div>
   <div class="card" id="cpuBox">
-    <div><b>Permiso para usar las aplicaciones</b><small>Cada app, y las páginas de trabajo en Chrome, solo abren en las computadoras y celulares que usted autoriza. El aparato nuevo muestra un código QR: escanéelo con la cámara de su celular y toque Autorizar. Se hace una sola vez por app. La tienda de los clientes no lo pide.</small></div>
+    <div><b>Permiso para usar las aplicaciones</b><small>Cada app, y la administración en Chrome, solo abren en las computadoras y celulares que usted autoriza. El aparato nuevo muestra un código QR: escanéelo con la cámara de su celular y toque Autorizar. Se hace una sola vez por app. La tienda de los clientes no lo pide.</small></div>
     <div class="r"><button type="button" class="hb" id="cpuR">🔄 Actualizar</button></div>
     <div id="cpuL" style="display:grid;gap:10px"></div>
     <div><h3>Autorizar escribiendo el código</h3><div class="r" style="margin-top:8px"><input id="cpuC" placeholder="Código, ej. K7F3-92QD-4M" autocomplete="off" aria-label="Código del aparato"><input id="cpuN" placeholder="Nombre, ej. la Dell" maxlength="40" autocomplete="off" aria-label="Nombre del aparato"><button type="button" class="hb si" id="cpuG">Autorizar</button></div></div>
@@ -679,25 +679,29 @@ if(navigator.share){try{navigator.share=function(){return Promise.reject(new Err
 <script src="cli-avisos.js?v=4" defer></script>
 <script src="nube-dueno.js?v=9"></script><script>window.__actAhora=async function(){return"recarga"}</script><script src="actualizar-ahora.js?v=1" defer></script><script src="estadisticas.js?v=5" defer></script>
 <script>document.write('<script src="drive-config.js?v='+Date.now()+'"><\/script>')</script><script src="drive-respaldo.js?v=8"></script>
-<script>/* Secciones del Panel como cuadritos: se abren al tocarlos */
+<script>/* Secciones del Panel como cuadritos: cada una abre sola en su pantalla, nunca dos juntas */
 (function(){
  var L=[["cfCaja","🖼️","Fotos de la portada","Las que pasan arriba en la tienda",["config"]],
         ["pdCaja","📨","A dónde llegan los pedidos","Al chat o a WhatsApp",[]],
         ["apkBox","📲","Apps","Publicar, quién las usa, versiones y errores",["apps"]],
         ["cpuBox","🔑","Permisos","Computadoras y celulares que pueden usar las apps",["computadoras"]],
         ["sgCaja","🛡️","Seguridad","Subadministradores, permisos y avisos",["seguridad","conectar-supabase"]]];
- var st=document.createElement("style");st.textContent=".tile.abierto{border-color:var(--a);box-shadow:0 0 0 3px #7c3aed33}.tile .fl{margin-left:auto;align-self:center;color:var(--m);font-size:.9rem}.tiles.pleg{margin-bottom:10px}";document.head.appendChild(st);
- var M={};
+ var st=document.createElement("style");st.textContent=".tile .fl{margin-left:auto;align-self:center;color:var(--m);font-size:.9rem}body.secOn main>*:not(.secA):not(#secBar){display:none!important}#secBar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 14px}#secBar button{min-height:46px;padding:0 18px;border-radius:14px;border:1px solid rgba(168,85,247,.45);background:linear-gradient(135deg,#1c1030,#120a1f);color:#f3e8ff;font:800 .98rem Inter,system-ui;cursor:pointer}#secBar b{font:800 1.35rem Inter,system-ui;color:#fff}#secBar[hidden]{display:none}";document.head.appendChild(st);
+ var M={},S=[],act=null,y0=0,main=document.querySelector("main"),bar=document.createElement("div");
+ bar.id="secBar";bar.hidden=true;bar.innerHTML='<button type="button">← Volver al Panel</button><b tabindex="-1"></b>';main.insertBefore(bar,main.firstChild);
+ function cerrar(){if(!act)return;act.c.hidden=true;act.c.classList.remove("secA");document.body.classList.remove("secOn");bar.hidden=true;var b=act.b;act=null;scrollTo(0,y0);b.focus({preventScroll:true})}
+ function abrir(s,h){if(act!==s){if(act){act.c.hidden=true;act.c.classList.remove("secA")}else y0=scrollY;act=s;s.c.hidden=false;s.c.classList.add("secA");document.body.classList.add("secOn");bar.hidden=false;bar.lastChild.textContent=s.t;scrollTo(0,0);bar.lastChild.focus({preventScroll:true})}
+  var e=h&&h!==s.h&&document.getElementById(h);if(e&&s.c.contains(e))setTimeout(function(){e.scrollIntoView({behavior:"smooth"})},30)}
  L.forEach(function(x){var c=document.getElementById(x[0]);if(!c)return;
-  var w=document.getElementById("ajT");
-  var b=document.createElement("button");b.type="button";b.className="tile";b.setAttribute("aria-expanded","false");
+  var s={c:c,t:x[1]+" "+x[2],h:x[4][0]||x[0]},b=s.b=document.createElement("button");b.type="button";b.className="tile";
   b.innerHTML="<i>"+x[1]+"</i><div><b>"+x[2]+"</b><small>"+x[3]+"</small></div><span class=\"fl\">▸</span>";
-  w.appendChild(b);c.hidden=true;
-  function pon(a){c.hidden=!a;b.classList.toggle("abierto",a);b.setAttribute("aria-expanded",a);b.querySelector(".fl").textContent=a?"▾":"▸"}
-  b.onclick=function(){pon(c.hidden);if(!c.hidden)c.scrollIntoView({behavior:"smooth",block:"nearest"})};x[4].forEach(function(h){M[h]=pon});});
- function ir(h){h=(h||"").replace("#","");if(M[h]){M[h](true);var t=document.getElementById(h);if(t)setTimeout(function(){t.scrollIntoView({behavior:"smooth"})},30);return true}}
- document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&ir(a.getAttribute("href")))e.preventDefault()});
- addEventListener("hashchange",function(){ir(location.hash)});ir(location.hash);
+  document.getElementById("ajT").appendChild(b);c.hidden=true;b.onclick=function(){pasar(s.h)};M[s.h]=s;x[4].forEach(function(h){M[h]=s})});
+ /* cada sección queda en el historial: el botón atrás del celular también vuelve al Panel */
+ function pasar(h){if(location.hash!=="#"+h)history.pushState({sec:1},"","#"+h);ver()}
+ function ver(){var h=location.hash.replace("#","");if(M[h])abrir(M[h],h);else cerrar()}
+ bar.firstChild.onclick=function(){if(history.state&&history.state.sec)history.back();else{history.replaceState(null,"",location.pathname+location.search);cerrar()}};
+ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]'),h=a&&a.getAttribute("href").slice(1);if(h&&M[h]){e.preventDefault();pasar(h)}});
+ addEventListener("popstate",ver);addEventListener("hashchange",ver);ver();
 })();</script>
 <!-- ✨ Panel moderno (dic 2026): las secciones de arriba pasan a un menú lateral (☰ Menú, igual que en Clientes y saldos)
      y los cuadros del Panel quedan oscuros con morado neón. Solo cambia cómo se ve; no toca los datos. -->

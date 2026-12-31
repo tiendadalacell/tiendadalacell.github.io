@@ -1,6 +1,6 @@
 {
   "v": "2026-12-31T12:53:10.000Z",
-  "notas": "Para entrar por Chrome al Panel, Equipo, Pedidos y Proveedores también se necesita permiso (Panel, Permisos).",
+  "notas": "Panel: cada sección (Apps, Permisos, Seguridad…) abre sola en su pantalla. Administración por Chrome necesita permiso.",
   "paginas": {
     "acceder.html": "53",
     "admin-clientes.html": "258",
@@ -8,13 +8,13 @@
     "app.html": "56",
     "aprobar.html": "24",
     "catalogo.html": "73",
-    "colaborador.html": "53",
+    "colaborador.html": "52",
     "cuenta.html": "33",
     "entrar.html": "44",
     "index.html": "66",
     "panel.html": "114",
     "pedido.html": "40",
-    "equipo.html": "25",
+    "equipo.html": "24",
     "factura.html": "24",
     "chat-clientes.html": "11",
     "subadmin.html": "3",
