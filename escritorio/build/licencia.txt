@@ -3,7 +3,7 @@
 
 Este programa y todo su contenido (diseño, código, logotipos, textos, fotos y datos) son propiedad exclusiva de Bryan Hernández Chaves, dueño de DALACELL STORE (Costa Rica).
 
-Solo se puede usar en las computadoras que el dueño autorice. Al abrirlo en una computadora nueva sale un código, y no abre el sistema hasta que el dueño le dé permiso desde su Panel. El programa le avisa al dueño el nombre de la computadora, la versión de Windows y la última vez que se usó.
+Solo se puede usar en las computadoras que el dueño autorice. Al final de la instalación pide una clave, que da el dueño desde su Panel y se escribe una sola vez. El programa le avisa al dueño el nombre de la computadora, la versión de Windows y la última vez que se usó.
 
 No se permite copiar, vender, modificar, distribuir ni publicar este programa o sus partes sin permiso escrito del dueño.
 
