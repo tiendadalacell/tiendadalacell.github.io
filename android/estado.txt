@@ -1,12 +1,14 @@
-OK 2026-12-30T23:27:35Z run 30
+OK 2026-12-31T12:36:10Z run 32
 huella 69:9D:EA:79:98:BB:B1:2C:CE:59:BB:13:89:96:AC:E8:E3:6F:AD:8D:1E:8E:19:B1:66:62:51:F4:4E:E5:F1:C4
-total 1528
-drwxr-xr-x  2 runner runner   4096 Dec 30 23:26 .
-drwxr-xr-x 13 runner runner   4096 Dec 30 23:27 ..
--rw-r--r--  1 runner runner 254167 Dec 30 23:27 DALACELL-Clientes.apk
--rw-r--r--  1 runner runner 273863 Dec 30 23:27 DALACELL-Equipo.apk
--rw-r--r--  1 runner runner 231469 Dec 30 23:27 DALACELL-Pedidos.apk
--rw-r--r--  1 runner runner 240139 Dec 30 23:27 DALACELL-Proveedores.apk
--rw-r--r--  1 runner runner 539521 Dec 30 23:27 DALACELL.apk
--rw-r--r--  1 runner runner    173 Dec 30 23:26 escritorio-pedidos.json
--rw-r--r--  1 runner runner     42 Dec 30 23:27 versiones.json
+total 2652
+drwxr-xr-x  2 runner runner   4096 Dec 31 12:35 .
+drwxr-xr-x 14 runner runner   4096 Dec 31 12:35 ..
+-rw-r--r--  1 runner runner 481940 Dec 31 12:36 DALACELL-Clientes.apk
+-rw-r--r--  1 runner runner 501639 Dec 31 12:36 DALACELL-Equipo.apk
+-rw-r--r--  1 runner runner 459246 Dec 31 12:36 DALACELL-Pedidos.apk
+-rw-r--r--  1 runner runner 467912 Dec 31 12:36 DALACELL-Proveedores.apk
+-rw-r--r--  1 runner runner 767293 Dec 31 12:36 DALACELL.apk
+-rw-r--r--  1 runner runner    349 Dec 31 12:35 compus.json
+-rw-r--r--  1 runner runner    173 Dec 31 12:35 escritorio-pedidos.json
+-rw-r--r--  1 runner runner    249 Dec 31 12:35 escritorio.json
+-rw-r--r--  1 runner runner     42 Dec 31 12:36 versiones.json
