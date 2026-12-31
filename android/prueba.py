@@ -24,7 +24,7 @@ def toca(t):
 def abrir(p):sh(f'adb shell am start -W -n {p}/com.dalacell.app.Principal')
 h=lambda c:hashlib.sha256(('dalacell-permiso:'+c.replace('-','')).encode()).hexdigest()
 cods={}
-for f in ('tienda','equipo','proveedores','pedidos','clientes'):
+for f in ('equipo','tienda','proveedores','pedidos','clientes'):
     p='com.dalacell.'+f;print('==',f);L['c']=[]
     print(sh(f'adb install -r android/app/build/outputs/apk/{f}/debug/app-{f}-debug.apk',180).strip()[-60:])
     abrir(p);time.sleep(9);x=ui()
@@ -34,7 +34,9 @@ for f in ('tienda','equipo','proveedores','pedidos','clientes'):
     c=m[1];cods[f]=c;print(c);ok('avisa al dueño',any(l['disp']=='compu-'+c.replace('-','') and l['app']=='permiso:'+p for l in LAT));print(LAT[-1:] )
     L['c']=[{'h':h(c)}];ok('botón revisar',toca('Revisar ahora'));time.sleep(14);x=ui();ok('con permiso abre','necesita permiso' not in x);foto(f+'-2')
     sh('adb shell am force-stop '+p);srv_l=L['c'];sh('adb shell svc wifi disable; adb shell svc data disable');time.sleep(3);abrir(p);time.sleep(6);x=ui();ok('sin internet abre porque ya tenía','necesita permiso' not in x and 'No hay internet' not in x or 'necesita permiso' not in x)
-    sh('adb shell svc wifi enable; adb shell svc data enable');time.sleep(8);sh('adb shell am force-stop '+p);L['c']=[];abrir(p);time.sleep(11);x=ui();ok('al quitarlo se cierra','ya no tiene permiso' in x);foto(f+'-3')
+    sh('adb shell svc wifi enable; adb shell svc data enable');time.sleep(8);sh('adb shell am force-stop '+p);L['c']=[];sh('adb logcat -c');r=sh(f'adb shell am start -W -n {p}/com.dalacell.app.Principal');time.sleep(11);x=ui();ok('al quitarlo se cierra','ya no tiene permiso' in x)
+    if 'ya no tiene permiso' not in x:print('DIAG',r);print(sh('adb logcat -d -v brief ActivityTaskManager:I ActivityManager:I AndroidRuntime:E *:S')[-2500:])
+    foto(f+'-3')
     if f in('tienda','equipo'):
         for k in range(3):
             L['c']=[{'h':h(c)}];sh('adb shell am force-stop '+p);abrir(p);time.sleep(10);a='necesita permiso' not in ui();L['c']=[];sh('adb shell am force-stop '+p);r=sh(f'adb shell am start -W -n {p}/com.dalacell.app.Principal');time.sleep(10);x=ui();b='ya no tiene permiso' in x;ok(f'vuelta {k+1} dar y quitar',a and b);
