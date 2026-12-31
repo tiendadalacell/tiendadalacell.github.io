@@ -252,6 +252,8 @@ Pestañas (`.atabs`): 🏠 Tienda · 📦 Productos · 🗃️ Inventario (admin
 - La cuota es `c.cuo={m,per}` (la misma de la ficha). Si no hay, se muestra el último abono como sugerencia y no se guarda sola.
 - Un pago repartido agrega un abono normal en cada cuenta con un solo `saveDraft()`: una clave, y si se cancela no queda ninguno.
 - El recibo de WhatsApp usa el artículo, nunca `c.n` (nombre interno).
+- **Dividir en partes iguales** (30/12/2026): `iguales(L,m)`, botón `#cjI` (no sale si está unida). En "A quién cobrarle hoy", + Abono con `data-var` abre esto directo.
+- **Una fila por persona** (30/12/2026): `personas()` respeta `c.jun` como `grupos()`; `atrLista()` agrupa y `atrMandar` recibe `deEsta(c)`. En Cobros, una cuenta `c.una` lleva 👥 en vez de WhatsApp.
 - **Enviar por WhatsApp** (30/12/2026): `enviarWa()`, un mensaje como el de `fWa` con el saldo total y un enlace de `factura.html` por cada cuenta que debe. Sin cuota ni `c.n`. Sin teléfono abre WhatsApp para escoger el contacto.
 - **Unida** (`c.una=1` en cada cuenta del grupo): se ve como una sola, con un saldo, una cuota y un abono. Por dentro las cuentas no se tocan: el abono se reparte con `repartir()` y la cuota se divide en `c.cuo`; `c.cuoA` guarda la cuota de antes para "Volver a separarlas". En Facturación siguen saliendo aparte.
 - El cliente NO debe ver la cuota: no va en `factura.html`, ni en la factura en PDF (`factImprimir`), ni en lo que se publica para él.

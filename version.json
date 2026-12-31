@@ -1,9 +1,9 @@
 {
-  "v": "2026-12-31T00:19:38.000Z",
-  "notas": "Cuentas juntas: botón Enviar por WhatsApp, un solo mensaje con el saldo total y el enlace de cada factura.",
+  "v": "2026-12-31T00:56:59.000Z",
+  "notas": "En A quién cobrarle hoy, + Abono reparte un pago con una sola fecha entre las cuentas del cliente (también en partes iguales). Cada persona sale una sola vez en las listas de cobro.",
   "paginas": {
     "acceder.html": "53",
-    "admin-clientes.html": "256",
+    "admin-clientes.html": "257",
     "admin.html": "135",
     "app.html": "56",
     "aprobar.html": "24",

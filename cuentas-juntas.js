@@ -31,6 +31,8 @@
   var unida=function(g){return g.length>1&&g.some(function(c){return c.una})},per1=function(L){return(L.map(function(c){return c.cuo&&c.cuo.per}).find(Boolean))||"Quincenal"};
   /* reparte: primero lo que le toca a cada cuenta, y lo que sobre baja el saldo en el mismo orden */
   function repartir(L,m){var o=L.map(function(){return 0});L.forEach(function(c,i){var x=Math.min(m,cuota(c).f);o[i]+=x;m-=x});L.forEach(function(c,i){var x=Math.min(m,Math.max(0,tot(c).s-o[i]));o[i]+=x;m-=x});return{o:o,sobra:m}}
+  /* partes iguales: ninguna pasa de lo que debe; lo que no cabe en una se reparte entre las otras y no se pierde ni un colón */
+  function iguales(L,m){var o=L.map(function(){return 0}),S=L.map(function(c){return tot(c).s});while(m>0){var A=S.map(function(s,i){return i}).filter(function(i){return S[i]-o[i]>0});if(!A.length)break;var p=Math.floor(m/A.length);if(!p){A.slice(0,m).forEach(function(i){o[i]++});break}A.forEach(function(i){var x=Math.min(p,S[i]-o[i]);o[i]+=x;m-=x})}return o}
   var css=".toast{z-index:99500!important}#cjM{position:fixed;inset:0;z-index:99000;background:rgba(10,8,20,.66);display:grid;place-items:center;padding:12px}#cjM[hidden]{display:none}#cjC{background:var(--surface,#fff);color:var(--ink);border-radius:20px;width:min(900px,100%);height:min(92vh,860px);display:flex;flex-direction:column;overflow:hidden}#cjC header{background:linear-gradient(120deg,#3b0f86,#7C3AED);color:#fff;padding:13px 18px;display:flex;align-items:center;gap:10px}#cjC header h2{margin:0;flex:1;min-width:0;color:#fff;font:800 1.2rem var(--display);overflow-wrap:anywhere}#cjC header .btn{background:#fff;color:#5b21b6}"+
     "#cjB{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}#cjB input,#cjB select{min-height:46px;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:1rem;background:var(--surface,#fff);color:var(--ink);width:100%}#cjM small{color:var(--muted)}"+
     ".cjp{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:none;color:var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit}.cjp:hover{border-color:#7C3AED}.cjp span{flex:1;min-width:0;overflow-wrap:anywhere}.cjp small,.cjr small{display:block}.cjp>b{white-space:nowrap}"+
@@ -70,9 +72,10 @@
     $("cjQG").hidden=!cambios(L,1).length;aviso()}
   /* cuadro de abajo: cuánto recibió, fecha y forma de pago */
   function caja(L,F){
-    $("cjF").innerHTML='<div class="l"><label>Recibí en total ₡<input id="cjV1" type="number" min="1" step="1" inputmode="numeric" placeholder="'+(F||0)+'"></label><label>Fecha<input id="cjD" type="date" value="'+H().today()+'" max="'+H().today()+'"></label></div>'+H().fpChips()+'<div id="cjA" aria-live="polite"></div><button type="button" class="btn main" id="cjG">Aplicar abonos</button>';pie(true);
+    $("cjF").innerHTML='<div class="l"><label>Recibí en total ₡<input id="cjV1" type="number" min="1" step="1" inputmode="numeric" placeholder="'+(F||0)+'"></label><label>Fecha<input id="cjD" type="date" value="'+H().today()+'" max="'+H().today()+'"></label></div>'+H().fpChips()+(L.length>1&&!unida(delId(gid))?'<button type="button" class="btn ghost" id="cjI">➗ Dividir en partes iguales</button>':"")+'<div id="cjA" aria-live="polite"></div><button type="button" class="btn main" id="cjG">Aplicar abonos</button>';pie(true);
     $("cjV1").oninput=function(){var m=N(this.value);tm=m>0;var r=repartir(L,m);fr=r.o;L.forEach(function(c,i){var x=$("cjB").querySelector('[data-a="'+i+'"]');if(x)x.value=fr[i]||""});conf="";aviso()};
-    $("cjD").onchange=function(){conf="";aviso()};}
+    $("cjD").onchange=function(){conf="";aviso()};
+    if($("cjI"))$("cjI").onclick=function(){var m=N($("cjV1").value);if(!m){aviso("Escriba cuánto recibió.");$("cjV1").focus();return}tm=true;fr=iguales(L,m);L.forEach(function(c,i){var x=$("cjB").querySelector('[data-a="'+i+'"]');if(x)x.value=fr[i]||""});conf="";aviso()};}
   /* ---- cuenta unida: un solo saldo, una sola cuota, un solo abono ---- */
   function una(g,L){
     var S=L.reduce(function(z,c){return z+tot(c).s},0),T=0,PG=0,F=0,Q=0,H1={},per=per1(L);g.forEach(function(c){if(c.nocob)return;T+=tot(c).t;(c.abonos||[]).forEach(function(a){var k=/^2\d{3}-/.test(a.f||"")?a.f:"";H1[k]=(H1[k]||0)+N(a.m)})});
