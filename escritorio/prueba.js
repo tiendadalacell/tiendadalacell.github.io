@@ -1,6 +1,6 @@
 // Prueba en Windows (no va dentro del programa): simula la lista de permisos y recorre todo el camino.
 const e = require('electron'), fs = require('fs'), path = require('path'), P = require('./permiso');
-const { app, net, shell, BrowserWindow } = e; let lista = [], red = true, lat = [], fuera = [];
+const { app, net, shell, BrowserWindow } = e; global.DLX_PRUEBA = 1; let lista = [], red = true, lat = [], fuera = [];
 app.setPath('userData', path.join(require('os').tmpdir(), 'dalacell-prueba')); fs.rmSync(app.getPath('userData'), { recursive: true, force: true }); fs.mkdirSync(app.getPath('userData'), { recursive: true });
 const real = net.fetch.bind(net);
 net.fetch = async (u, o) => { if (/compus\.json/.test(u)) { if (!red) throw new Error('red'); return new Response(JSON.stringify({ c: lista })); } if (/app_latido/.test(u)) { lat.push(JSON.parse(o.body).p); return new Response('null'); } if (/escritorio\.json/.test(u)) return new Response('{"v":0}'); return real(u, o); };
@@ -14,7 +14,7 @@ app.whenReady().then(async () => {
     const d = await js('COMPU.datos()'); console.log(d.cod, d.nombre, d.motivo);
     ok('compu nueva espera permiso', !d.ok && d.motivo === 'pendiente' && w.webContents.getURL().startsWith('file:')); await foto('1-espera', w);
     ok('avisa al dueño', lat[0] && lat[0].disp === 'compu-' + d.cod.replace(/-/g, '') && lat[0].disp.length >= 12); console.log(JSON.stringify(lat[0]));
-    await js('$("w").click()'); await dorm(500); ok('WhatsApp con el código', (fuera[0] || '').includes(d.cod)); fuera = [];
+    await js('$("w").click()'); await dorm(500); ok('WhatsApp con el código', (fuera[0] || '').includes(encodeURIComponent('panel.html?compu=' + d.cod))); await js('$("m").click()'); await dorm(500); ok('correo con el enlace', (fuera[1] || '').startsWith('https://mail.google.com/') && fuera[1].includes(encodeURIComponent('panel.html?compu=' + d.cod))); fuera = [];
     lista = [{ h: P.huella(d.cod) }]; js('COMPU.revisar()').catch(() => { }); await dorm(9000);
     ok('con permiso abre el sistema', w.webContents.getURL().startsWith('https://tiendadalacell.github.io/')); await foto('2-abierto', w);
     const datos0 = await js('localStorage.setItem("prueba-x","1");localStorage.getItem("prueba-x")'); ok('guarda datos en la compu', datos0 === '1');

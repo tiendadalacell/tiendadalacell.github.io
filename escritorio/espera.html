@@ -6,7 +6,7 @@ main{width:min(560px,100%)}img{width:104px}h1{font-size:27px;margin:12px 0 6px}p
 #n{color:#c3b9d6;font-size:15px}.b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}button{border:1px solid #7c3aed;background:none;color:#fff;border-radius:12px;padding:13px 20px;font:600 16px "Segoe UI",sans-serif;cursor:pointer}button.p{background:#7c3aed}button:hover{background:#6d28d9}button:focus-visible{outline:3px solid #d8b4fe;outline-offset:2px}
 #e{min-height:26px;margin-top:18px;font-size:15px}</style></head>
 <body><main><img src="icono.png" alt=""><h1 id="t">Revisando esta computadora…</h1><p id="d">Un momento.</p>
-<div id="x" hidden><div id="c"></div><p id="n"></p><div class="b"><button class="p" id="r">Revisar ahora</button><button id="w">Pedir permiso por WhatsApp</button><button id="k">Copiar código</button></div></div>
+<div id="x" hidden><div id="c"></div><p id="n"></p><div class="b"><button class="p" id="r">Revisar ahora</button><button id="w">Pedir permiso por WhatsApp</button><button id="m">Pedir permiso por correo</button><button id="k">Copiar código</button></div></div>
 <p id="e" aria-live="polite"></p></main>
 <script>
 var $=function(i){return document.getElementById(i)},T={
@@ -17,5 +17,5 @@ vencido:["Conecte el internet para seguir","Esta computadora lleva más de 15 d�
 function pinta(s){var x=T[s.motivo];if(!x)return;$("t").textContent=x[0];$("d").textContent=x[1];$("c").textContent=s.cod;$("n").textContent="Computadora: "+s.nombre;$("x").hidden=false}
 COMPU.datos().then(pinta);
 $("r").onclick=async function(){$("e").textContent="Revisando…";var s=await COMPU.revisar();if(!s.ok){pinta(s);$("e").textContent=s.motivo==="pendiente"?"Todavía no tiene permiso.":s.motivo==="quitado"?"Sigue sin permiso.":"No se pudo revisar. Vea el internet."}};
-$("w").onclick=function(){COMPU.avisar()};$("k").onclick=async function(){await COMPU.copiar();$("e").textContent="Código copiado."};
+$("w").onclick=function(){COMPU.avisar()};$("m").onclick=function(){COMPU.correo()};$("k").onclick=async function(){await COMPU.copiar();$("e").textContent="Código copiado."};
 </script></body></html>

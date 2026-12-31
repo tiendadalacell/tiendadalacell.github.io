@@ -6,7 +6,7 @@ const { execFile, spawn } = require('child_process');
 const path = require('path'), fs = require('fs'), os = require('os'), crypto = require('crypto');
 const P = require('./permiso');
 
-const NOMBRE = 'DALACELL STORE', SITIO = 'https://tiendadalacell.github.io/', INICIO = SITIO + 'app.html', WA = '50670989264';
+const NOMBRE = 'DALACELL STORE', SITIO = 'https://tiendadalacell.github.io/', INICIO = SITIO + 'app.html', WA = '50670989264', CORREO = 'brianyzaack@gmail.com';
 const REPO = 'https://api.github.com/repos/tiendadalacell/tiendadalacell.github.io/contents/descargas/compus.json?ref=main';
 const NUBE = { url: 'https://kerqjontlqwzfjljfenv.supabase.co', key: 'sb_publishable_MeFKcXxdnC792YfsMZgDjA_HxLoD7NS' };
 app.setAppUserModelId('com.dalacell.store');
@@ -46,6 +46,7 @@ async function revisar0() {
 const datos = () => ({ ...est, cod: COD, nombre: os.hostname() });
 /* Le avisa al dueño (Panel → Computadoras) que esta compu existe y si tiene permiso */
 function latido() {
+  if (process.env.GITHUB_ACTIONS && !global.DLX_PRUEBA) return; /* las pruebas no le salen al dueño */
   if (Date.now() - ultLat < 60000) return; ultLat = Date.now();
   net.fetch(NUBE.url + '/rest/v1/rpc/app_latido', { method: 'POST', headers: { apikey: NUBE.key, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(12000),
     body: JSON.stringify({ p: { disp: 'compu-' + COD.replace(/-/g, ''), app: 'com.dalacell.windows', vc: miVersion() || null, pagina: est.ok ? 'con permiso' : 'esperando permiso', modelo: (os.hostname() + ' · ' + os.version()).slice(0, 60) } }) }).catch(() => { });
@@ -85,7 +86,10 @@ app.on('web-contents-created', (_e, wc) => {
 ipcMain.handle('compu:datos', async () => { if (!est.motivo) await revisar(); return datos(); });
 ipcMain.handle('compu:revisar', revisar);
 ipcMain.handle('compu:copiar', () => { clipboard.writeText(COD); });
-ipcMain.handle('compu:avisar', () => afuera('https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola, pido permiso para usar DALACELL STORE en esta computadora.\nCódigo: ' + COD + '\nComputadora: ' + os.hostname())));
+/* el enlace solo abre el Panel con el código puesto: el permiso lo da el dueño adentro */
+const pedido = () => 'Hola, pido permiso para usar DALACELL STORE en esta computadora.\nCódigo: ' + COD + '\nComputadora: ' + os.hostname() + '\n\nPara darle permiso, toque aquí:\n' + SITIO + 'panel.html?compu=' + COD + '&n=' + encodeURIComponent(os.hostname()) + '#computadoras';
+ipcMain.handle('compu:avisar', () => afuera('https://wa.me/' + WA + '?text=' + encodeURIComponent(pedido())));
+ipcMain.handle('compu:correo', () => afuera('https://mail.google.com/mail/?view=cm&fs=1&to=' + CORREO + '&su=' + encodeURIComponent('DALACELL STORE · Permiso para la computadora ' + os.hostname()) + '&body=' + encodeURIComponent(pedido())));
 ipcMain.handle('dalacell:version', () => app.getVersion());
 /* prompt(): ventanita propia; la página espera la respuesta igual que en el navegador */
 let preg = null;

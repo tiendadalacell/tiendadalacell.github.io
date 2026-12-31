@@ -203,13 +203,127 @@ public class Principal extends Activity {
         web = nuevaWeb();
         raiz.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(raiz);
-        if (b != null) web.restoreState(b);
-        else web.loadUrl(getString(R.string.launch_url));
-        if (conLlamadas()) Timbre.encender(this);
+        if (!Permiso.aplica(this)) { conPermiso = true; if (b != null) web.restoreState(b); else web.loadUrl(getString(R.string.launch_url)); }
+        else if (Permiso.vigente(this)) { conPermiso = true; if (b != null) web.restoreState(b); else web.loadUrl(getString(R.string.launch_url)); }
+        else mostrarEspera("revisando");
+        if (conPermiso && conLlamadas()) Timbre.encender(this);
         try {
             IntentFilter f = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
             if (Build.VERSION.SDK_INT >= 33) registerReceiver(listo, f, Context.RECEIVER_EXPORTED); else registerReceiver(listo, f);
         } catch (Exception e) { }
+    }
+
+    /* 📱 Permiso por aparato: sin permiso solo se ve la pantalla con el código */
+    private boolean conPermiso = false, revisando = false;
+    private long ultRev = 0, ultLat = 0;
+    private android.widget.ScrollView espera;
+    private android.widget.TextView esT, esD, esE;
+    private final android.os.Handler reloj = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable tic = new Runnable() {
+        @Override public void run() {
+            revisarPermiso(false);
+            reloj.postDelayed(this, conPermiso ? 600000 : 75000);
+        }
+    };
+
+    private void revisarPermiso(boolean aMano) {
+        if (!Permiso.aplica(this) || revisando) return;
+        revisando = true; ultRev = System.currentTimeMillis();
+        if (aMano && esE != null) esE.setText("Revisando…");
+        final Context c = getApplicationContext();
+        new Thread(() -> {
+            final String r = Permiso.revisar(c);
+            final boolean ok = r.equals("permiso");
+            if (System.currentTimeMillis() - ultLat > 60000) { ultLat = System.currentTimeMillis(); Permiso.latido(c, ok); }
+            runOnUiThread(() -> {
+                revisando = false;
+                if (isFinishing()) return;
+                if (ok && !conPermiso) {
+                    conPermiso = true;
+                    if (espera != null) { raiz.removeView(espera); espera = null; }
+                    web.clearHistory(); web.loadUrl(getString(R.string.launch_url));
+                    if (conLlamadas()) Timbre.encender(this);
+                } else if (!ok) {
+                    if (conPermiso) {
+                        conPermiso = false;
+                        while (!ventanas.isEmpty()) cerrarVentana(ventanas.get(ventanas.size() - 1));
+                        web.loadUrl("about:blank");
+                    }
+                    mostrarEspera(r);
+                    if (aMano) esE.setText(r.equals("pendiente") ? "Todavía no tiene permiso." : r.equals("quitado") ? "Sigue sin permiso." : "No se pudo revisar. Vea el internet.");
+                }
+            });
+        }).start();
+    }
+
+    private int dp(int n) { return Math.round(n * getResources().getDisplayMetrics().density); }
+
+    private android.widget.TextView texto(String t, int tam, int color, boolean fuerte) {
+        android.widget.TextView v = new android.widget.TextView(this);
+        v.setText(t); v.setTextSize(tam); v.setTextColor(color); v.setGravity(android.view.Gravity.CENTER);
+        if (fuerte) v.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        v.setPadding(0, dp(6), 0, dp(6));
+        return v;
+    }
+
+    private void boton(android.widget.LinearLayout l, String t, boolean lleno, Runnable r) {
+        android.widget.Button b = new android.widget.Button(this);
+        b.setText(t); b.setAllCaps(false); b.setTextSize(17); b.setTextColor(Color.WHITE);
+        android.graphics.drawable.GradientDrawable f = new android.graphics.drawable.GradientDrawable();
+        f.setCornerRadius(dp(14)); f.setColor(lleno ? Color.parseColor("#7C3AED") : Color.TRANSPARENT); f.setStroke(dp(1), Color.parseColor("#7C3AED"));
+        b.setBackground(f); b.setOnClickListener(v -> r.run());
+        android.widget.LinearLayout.LayoutParams p = new android.widget.LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(54));
+        p.topMargin = dp(10); l.addView(b, p);
+    }
+
+    private String pedido() {
+        String cod = Permiso.codigo(this), n = Permiso.modelo();
+        return "Hola, pido permiso para usar " + getString(R.string.app_name) + " en este celular.\nCódigo: " + cod + "\nCelular: " + n
+            + "\n\nPara darle permiso, toque aquí:\nhttps://" + SITIO + "/panel.html?compu=" + cod + "&n=" + Uri.encode(n) + "&a=" + getPackageName() + "#computadoras";
+    }
+
+    private void mostrarEspera(String m) {
+        if (espera == null) {
+            android.widget.LinearLayout l = new android.widget.LinearLayout(this);
+            l.setOrientation(android.widget.LinearLayout.VERTICAL); l.setGravity(android.view.Gravity.CENTER); l.setPadding(dp(24), dp(32), dp(24), dp(32));
+            android.widget.ImageView i = new android.widget.ImageView(this);
+            i.setImageDrawable(getApplicationInfo().loadIcon(getPackageManager()));
+            l.addView(i, new android.widget.LinearLayout.LayoutParams(dp(92), dp(92)));
+            l.addView(texto(getString(R.string.app_name), 15, Color.parseColor("#C3B9D6"), false));
+            l.addView(esT = texto("", 23, Color.WHITE, true));
+            l.addView(esD = texto("", 16, Color.parseColor("#C3B9D6"), false));
+            android.widget.TextView c = texto(Permiso.codigo(this), 32, Color.WHITE, true);
+            c.setTypeface(android.graphics.Typeface.MONOSPACE, android.graphics.Typeface.BOLD); c.setTextIsSelectable(true); c.setPadding(dp(8), dp(18), dp(8), dp(18));
+            android.graphics.drawable.GradientDrawable f = new android.graphics.drawable.GradientDrawable();
+            f.setCornerRadius(dp(16)); f.setColor(Color.parseColor("#1A1328")); f.setStroke(dp(1), Color.parseColor("#7C3AED")); c.setBackground(f);
+            android.widget.LinearLayout.LayoutParams p = new android.widget.LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            p.topMargin = dp(12); l.addView(c, p);
+            l.addView(texto("Celular: " + Permiso.modelo(), 15, Color.parseColor("#C3B9D6"), false));
+            boton(l, "Revisar ahora", true, () -> revisarPermiso(true));
+            boton(l, "Pedir permiso por WhatsApp", false, () -> abrirFuera("https://wa.me/50670989264?text=" + Uri.encode(pedido())));
+            boton(l, "Pedir permiso por correo", false, () -> abrirFuera("mailto:brianyzaack@gmail.com?subject=" + Uri.encode("DALACELL STORE · Permiso para " + getString(R.string.app_name)) + "&body=" + Uri.encode(pedido())));
+            l.addView(esE = texto("", 15, Color.parseColor("#D8B4FE"), false));
+            esE.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            espera = new android.widget.ScrollView(this);
+            espera.setFillViewport(true); espera.setBackgroundColor(Color.parseColor("#0D0B14")); espera.setClickable(true);
+            espera.addView(l, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            raiz.addView(espera, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+        String t = "Este celular necesita permiso", d = "El dueño lo da en su Panel con este código. Al darlo, la app abre sola.";
+        if (m.equals("revisando")) { t = "Revisando este celular…"; d = "Un momento."; }
+        else if (m.equals("quitado")) { t = "Este celular ya no tiene permiso"; d = "El dueño lo quitó desde su Panel. Lo que tenía guardado no se borró."; }
+        else if (m.equals("vencido")) { t = "Conecte el internet para seguir"; d = "Lleva más de 15 días sin revisar su permiso. Al volver el internet abre sola."; }
+        else if (m.equals("sin-internet")) { t = "No hay internet"; d = "La primera vez se necesita internet para revisar el permiso de este celular."; }
+        esT.setText(t); esD.setText(d);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (!Permiso.aplica(this)) return;
+        reloj.removeCallbacks(tic);
+        long falta = conPermiso ? 600000 - (System.currentTimeMillis() - ultRev) : 0;
+        reloj.postDelayed(tic, Math.max(0, falta));
     }
 
     /** Actualización: cuando termina de bajar la APK nueva, se abre el instalador. */
@@ -239,18 +353,19 @@ public class Principal extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle b) {
         super.onSaveInstanceState(b);
-        web.saveState(b);
+        if (conPermiso) web.saveState(b);
     }
 
     @Override
     public void onBackPressed() {
+        if (!conPermiso) { super.onBackPressed(); return; }
         if (!ventanas.isEmpty()) { cerrarVentana(ventanas.get(ventanas.size() - 1)); return; }
         if (web.canGoBack()) { web.goBack(); return; }
         super.onBackPressed();
     }
 
     @Override
-    protected void onPause() { super.onPause(); CookieManager.getInstance().flush(); }
+    protected void onPause() { super.onPause(); reloj.removeCallbacks(tic); CookieManager.getInstance().flush(); }
 
     private void cerrarVentana(WebView w) {
         ventanas.remove(w);

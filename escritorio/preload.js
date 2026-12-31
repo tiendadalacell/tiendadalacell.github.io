@@ -2,7 +2,7 @@
 const { contextBridge, ipcRenderer, webFrame } = require('electron');
 if (location.protocol === 'file:') {
   contextBridge.exposeInMainWorld('COMPU', {
-    datos: () => ipcRenderer.invoke('compu:datos'), revisar: () => ipcRenderer.invoke('compu:revisar'), avisar: () => ipcRenderer.invoke('compu:avisar'),
+    datos: () => ipcRenderer.invoke('compu:datos'), revisar: () => ipcRenderer.invoke('compu:revisar'), avisar: () => ipcRenderer.invoke('compu:avisar'), correo: () => ipcRenderer.invoke('compu:correo'),
     copiar: () => ipcRenderer.invoke('compu:copiar'), pregunta: () => ipcRenderer.invoke('pregunta:datos'), responder: (v) => ipcRenderer.send('pregunta:fin', v)
   });
 } else {
