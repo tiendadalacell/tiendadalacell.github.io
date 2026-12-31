@@ -6,6 +6,7 @@
   Var claveCaja
   Var claveMsj
   Var claveYa
+  Var claveCod
   Function StartApp
     ${StdUtils.ExecShellAsUser} $0 "$launchLink" "open" ""
   FunctionEnd
@@ -28,7 +29,14 @@
   Function claveEntra
     !insertmacro MUI_HEADER_TEXT "Último paso: la clave" "Se escribe una sola vez. Después el programa abre normal."
     StrCpy $claveYa 0
-    ExecWait '"$INSTDIR\${APP_EXECUTABLE_FILENAME}" --estado' $1
+    ExecWait '"$INSTDIR\${APP_EXECUTABLE_FILENAME}" --estado "--salida=$PLUGINSDIR\codigo.txt"' $1
+    StrCpy $claveCod ""
+    ClearErrors
+    FileOpen $0 "$PLUGINSDIR\codigo.txt" r
+    ${IfNot} ${Errors}
+      FileRead $0 $claveCod
+      FileClose $0
+    ${EndIf}
     ${If} $1 == 0
       StrCpy $claveYa 1
     ${EndIf}
@@ -60,8 +68,10 @@
       ${NSD_AddStyle} $claveCaja ${ES_UPPERCASE}
       ${NSD_SetTextLimit} $claveCaja 12
       ${NSD_OnChange} $claveCaja claveTecla
-      ${NSD_CreateLabel} 0 92u 100% 30u ""
+      ${NSD_CreateLabel} 0 90u 100% 24u ""
       Pop $claveMsj
+      ${NSD_CreateLabel} 0 122u 100% 10u "Esta computadora es el código $claveCod"
+      Pop $0
     ${EndIf}
     nsDialogs::Show
   FunctionEnd

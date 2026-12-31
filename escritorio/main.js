@@ -130,6 +130,7 @@ if (ORDEN) app.whenReady().then(async () => {
   let n = 5; setTimeout(() => app.exit(5), 45000);
   try {
     COD = P.codigo(await semilla());
+    const sal = process.argv.find((x) => x.startsWith('--salida=')); if (sal) try { fs.writeFileSync(sal.slice(9), COD); } catch { }
     if (ORDEN === '--pedir-clave') { await Promise.all([latido(), shell.openExternal('https://wa.me/' + WA + '?text=' + encodeURIComponent(pedido()))]); n = 0; }
     else { const r = ORDEN === '--estado' ? await revisar() : await conClave(ORDEN.slice(8)); n = r.ok ? 0 : SALE[r.motivo] || 5; await Promise.race([new Promise((s) => setTimeout(s, 700))]); }
   } catch { }

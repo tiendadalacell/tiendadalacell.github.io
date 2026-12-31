@@ -7,7 +7,7 @@ function Foto($n) { New-Item -ItemType Directory -Force fotos-prueba | Out-Null;
 function Ventana { foreach ($w in $A::RootElement.FindAll($T::Children, $todo)) { if ($w.Current.Name -match 'DALACELL STORE' -and $w.Current.ClassName -eq '#32770') { return $w } } }
 function Cosas($w) { @($w.FindAll($T::Descendants, $todo)) }
 Add-Type -Namespace W -Name U -MemberDefinition '[DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);'
-function Toca($c) { [void][W.U]::PostMessage([IntPtr]$c.Current.NativeWindowHandle, 0xF5, [IntPtr]::Zero, [IntPtr]::Zero) }
+function Toca($c) { [void][W.U]::PostMessage([IntPtr](Ventana).Current.NativeWindowHandle, 0x111, [IntPtr]1, [IntPtr]$c.Current.NativeWindowHandle) }
 Start-Process $exe | Out-Null; $lista = $null; $patron = if ($ya) { 'ya tiene la clave' } else { '^Pedir la clave por WhatsApp$' }
 for ($i = 0; $i -lt 60 -and !$lista; $i++) {
   Start-Sleep 2; $w = Ventana; if (!$w) { continue }
@@ -20,6 +20,7 @@ Start-Sleep 1; Foto "$foto-1"; $w = Ventana; $c = Cosas $w; $fin = $c | Where-Ob
 Write-Host "BIEN paso de la clave. Boton: $($fin.Current.Name) activo: $($fin.Current.IsEnabled)"; if ($fin.Current.Name -ne 'Terminar') { throw 'boton' }
 if ($ya) { if (!$fin.Current.IsEnabled) { throw 'Terminar apagado' }; Toca $fin; Start-Sleep 12; if (!(Get-Process 'DALACELL STORE' -ErrorAction SilentlyContinue)) { throw 'no abrio al terminar' }; if (Ventana) { throw 'el instalador no se cerro' }; Foto "$foto-2"; Write-Host 'BIEN termina y abre'; return }
 if ($fin.Current.IsEnabled) { throw 'Terminar activo sin clave' }
+if (!($c | Where-Object { $_.Current.Name -match 'digo [0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{2}' })) { throw 'no sale el codigo' }
 $e = $c | Where-Object { $_.Current.ControlType -eq [System.Windows.Automation.ControlType]::Edit } | Select-Object -First 1
 $e.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('4K7M-92XT'); Start-Sleep 1
 if (!$fin.Current.IsEnabled) { throw 'Terminar no se activo' }
