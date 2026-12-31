@@ -6,11 +6,13 @@ const { execFile, spawn } = require('child_process');
 const path = require('path'), fs = require('fs'), os = require('os'), crypto = require('crypto');
 const P = require('./permiso');
 
-const NOMBRE = 'DALACELL STORE', SITIO = 'https://tiendadalacell.github.io/', INICIO = SITIO + 'app.html', WA = '50670989264';
+const NOMBRE = 'DALACELL STORE', SITIO = 'https://tiendadalacell.github.io/', INICIO = SITIO + 'app.html', WA = '50670477013', CORREO = 'brianyzaack@gmail.com';
 const REPO = 'https://api.github.com/repos/tiendadalacell/tiendadalacell.github.io/contents/descargas/compus.json?ref=main';
 const NUBE = { url: 'https://kerqjontlqwzfjljfenv.supabase.co', key: 'sb_publishable_MeFKcXxdnC792YfsMZgDjA_HxLoD7NS' };
 app.setAppUserModelId('com.dalacell.store');
-const unico = app.requestSingleInstanceLock(); if (!unico) app.quit();
+/* El instalador lo llama sin ventana: --estado (¿ya tiene permiso?), --pedir-clave (abre WhatsApp) y --clave=XXXX-XXXX. Contesta con el código de salida */
+const ORDEN = process.argv.find((x) => x === '--estado' || x === '--pedir-clave' || x.startsWith('--clave='));
+const unico = !!ORDEN || app.requestSingleInstanceLock(); if (!unico) app.quit();
 
 const enDatos = (f) => path.join(app.getPath('userData'), f);
 const leerJ = (f, d) => { try { return JSON.parse(fs.readFileSync(enDatos(f), 'utf8')); } catch { return d; } };
@@ -34,8 +36,9 @@ async function leerLista() {
 }
 let enCurso = null;
 function revisar() { return enCurso || (enCurso = revisar0().finally(() => { enCurso = null; })); }
-async function revisar0() {
-  const r = await P.revisar({ cod: COD, leer: leerLista, guardado: permisoGuardado(), ahora: Date.now(), dudas });
+async function conClave(clave) { while (enCurso) await enCurso.catch(() => { }); return (enCurso = revisar0(String(clave || '').slice(0, 40)).finally(() => { enCurso = null; })); }
+async function revisar0(clave) {
+  const r = await P.revisar({ cod: COD, leer: leerLista, guardado: permisoGuardado(), ahora: Date.now(), dudas, clave });
   dudas = r.duda ? dudas + 1 : 0; if ('guardar' in r) guardarPermiso(r.guardar);
   est = { ok: r.ok, motivo: r.motivo }; latido();
   if (!win || win.isDestroyed()) return datos();
@@ -46,8 +49,9 @@ async function revisar0() {
 const datos = () => ({ ...est, cod: COD, nombre: os.hostname() });
 /* Le avisa al dueño (Panel → Computadoras) que esta compu existe y si tiene permiso */
 function latido() {
+  if (process.env.GITHUB_ACTIONS && !global.DLX_PRUEBA) return; /* las pruebas no le salen al dueño */
   if (Date.now() - ultLat < 60000) return; ultLat = Date.now();
-  net.fetch(NUBE.url + '/rest/v1/rpc/app_latido', { method: 'POST', headers: { apikey: NUBE.key, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(12000),
+  return net.fetch(NUBE.url + '/rest/v1/rpc/app_latido', { method: 'POST', headers: { apikey: NUBE.key, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(12000),
     body: JSON.stringify({ p: { disp: 'compu-' + COD.replace(/-/g, ''), app: 'com.dalacell.windows', vc: miVersion() || null, pagina: est.ok ? 'con permiso' : 'esperando permiso', modelo: (os.hostname() + ' · ' + os.version()).slice(0, 60) } }) }).catch(() => { });
 }
 
@@ -61,7 +65,9 @@ function crear() {
   win.on('close', () => { try { fs.writeFileSync(enDatos('ventana.json'), JSON.stringify({ ...win.getNormalBounds(), max: win.isMaximized() })); } catch { } });
   win.on('closed', () => { win = null; app.quit(); });
   win.webContents.on('did-fail-load', (_e, c, _d, u, principal) => { if (principal && c !== -3 && abierto && propio(u)) { abierto = false; est = { ok: false, motivo: 'sin-internet' }; win.loadFile('espera.html'); setTimeout(revisar, 10000); } });
-  win.loadFile('espera.html');
+  /* con permiso guardado abre de una vez, sin pantalla de espera; la lista se revisa por detrás */
+  const g = permisoGuardado(), d = g && g.h === P.huella(COD) ? Date.now() - g.t : -864e5;
+  if (d > -864e5 && d < P.DIAS * 864e5) { abierto = true; est = { ok: true, motivo: 'permiso' }; win.loadURL(INICIO); } else win.loadFile('espera.html');
 }
 app.on('web-contents-created', (_e, wc) => {
   const local = () => wc.getURL().startsWith('file:');
@@ -84,8 +90,12 @@ app.on('web-contents-created', (_e, wc) => {
 
 ipcMain.handle('compu:datos', async () => { if (!est.motivo) await revisar(); return datos(); });
 ipcMain.handle('compu:revisar', revisar);
+ipcMain.handle('compu:clave', (_e, v) => conClave(v));
 ipcMain.handle('compu:copiar', () => { clipboard.writeText(COD); });
-ipcMain.handle('compu:avisar', () => afuera('https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola, pido permiso para usar DALACELL STORE en esta computadora.\nCódigo: ' + COD + '\nComputadora: ' + os.hostname())));
+/* el enlace solo abre el Panel con el código puesto: el permiso lo da el dueño adentro */
+const pedido = () => 'Hola, pido la clave para usar DALACELL STORE en esta computadora.\nCódigo: ' + COD + '\nComputadora: ' + os.hostname() + '\n\nPara darle la clave, toque aquí:\n' + SITIO + 'panel.html?compu=' + COD + '&n=' + encodeURIComponent(os.hostname()) + '#computadoras';
+ipcMain.handle('compu:avisar', () => afuera('https://wa.me/' + WA + '?text=' + encodeURIComponent(pedido())));
+ipcMain.handle('compu:correo', () => afuera('https://mail.google.com/mail/?view=cm&fs=1&to=' + CORREO + '&su=' + encodeURIComponent('DALACELL STORE · Clave para la computadora ' + os.hostname()) + '&body=' + encodeURIComponent(pedido())));
 ipcMain.handle('dalacell:version', () => app.getVersion());
 /* prompt(): ventanita propia; la página espera la respuesta igual que en el navegador */
 let preg = null;
@@ -115,7 +125,17 @@ async function actualizar() {
 }
 
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } });
-if (unico) app.whenReady().then(async () => {
+const SALE = { permiso: 0, duda: 0, 'sin-internet': 4, vencido: 4, mala: 2, pendiente: 3, clave: 3, quitado: 3 };
+if (ORDEN) app.whenReady().then(async () => {
+  let n = 5; setTimeout(() => app.exit(5), 45000);
+  try {
+    COD = P.codigo(await semilla());
+    if (ORDEN === '--pedir-clave') { await Promise.all([latido(), shell.openExternal('https://wa.me/' + WA + '?text=' + encodeURIComponent(pedido()))]); n = 0; }
+    else { const r = ORDEN === '--estado' ? await revisar() : await conClave(ORDEN.slice(8)); n = r.ok ? 0 : SALE[r.motivo] || 5; await Promise.race([new Promise((s) => setTimeout(s, 700))]); }
+  } catch { }
+  app.exit(n);
+});
+else if (unico) app.whenReady().then(async () => {
   const s = session.defaultSession, OK = ['notifications', 'media', 'geolocation', 'clipboard-read', 'clipboard-sanitized-write', 'fileSystem', 'fullscreen', 'pointerLock'];
   s.setPermissionRequestHandler((wc, p, ok, i) => ok(propio((i && i.requestingUrl) || wc.getURL()) && OK.includes(p)));
   s.setPermissionCheckHandler((_w, p, o) => propio(o || '') && OK.includes(p));

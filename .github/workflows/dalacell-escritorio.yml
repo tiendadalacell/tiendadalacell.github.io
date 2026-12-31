@@ -1,7 +1,7 @@
 name: Hacer programa DALACELL STORE (Windows)
 on:
   push:
-    branches: [main]
+    branches: [main, clave-instalador]
     paths: ['escritorio/**', '.github/workflows/dalacell-escritorio.yml']
   workflow_dispatch:
 permissions:
@@ -66,12 +66,26 @@ jobs:
           Get-Process 'DALACELL STORE' | Stop-Process -Force; Start-Sleep 2
           Start-Process "$d\Uninstall DALACELL STORE.exe" -ArgumentList '/S' -Wait; Start-Sleep 6
           Write-Host "Datos despues de desinstalar: $(Test-Path "$env:APPDATA\DALACELL STORE")"
+      - name: Paso de la clave en el instalador
+        working-directory: escritorio
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path dist\DALACELL-STORE-Instalar.exe).Path; Remove-Item "$env:APPDATA\DALACELL STORE" -Recurse -Force -ErrorAction SilentlyContinue
+          ./prueba-asistente.ps1 -exe $exe -foto 7-clave
+          $p = "$env:LOCALAPPDATA\Programs\dalacell-store\DALACELL STORE.exe"; if (!(Test-Path $p)) { $p = (Get-ChildItem "$env:LOCALAPPDATA\Programs","$env:ProgramFiles" -Recurse -Filter 'DALACELL STORE.exe' | Select-Object -First 1).FullName }
+          foreach ($x in @(@('--estado', 3), @('--clave=1111-1111', 3), @('--pedir-clave', 0))) { $q = Start-Process $p -ArgumentList $x[0] -PassThru -Wait; Write-Host "$($x[0]): $($q.ExitCode)"; if ($q.ExitCode -ne $x[1]) { throw 'codigo de salida' } }
+          npx electron prueba-permiso.js | Out-Host
+          # sin internet y con el permiso guardado: el instalador dice que ya tiene la clave, termina y abre
+          New-NetFirewallRule -DisplayName prueba -Direction Outbound -Program $p -Action Block | Out-Null
+          $q = Start-Process $p -ArgumentList '--estado' -PassThru -Wait; Write-Host "--estado con permiso: $($q.ExitCode)"; if ($q.ExitCode) { throw 'permiso guardado' }
+          ./prueba-asistente.ps1 -exe $exe -foto 8-ya-tiene -ya
+          Get-Process 'DALACELL STORE' | Stop-Process -Force; Remove-NetFirewallRule -DisplayName prueba
       - name: Fotos de la prueba
         if: always() && github.ref != 'refs/heads/main'
         shell: bash
         run: |
           git config user.name "DALACELL APK"; git config user.email "actions@users.noreply.github.com"
-          git checkout -- escritorio/package.json; git add -f escritorio/fotos-prueba && git commit -qm "Fotos [skip ci]" && git push -f origin HEAD:refs/heads/programa-compu-fotos
+          git checkout -- escritorio/package.json; git add -f escritorio/fotos-prueba && git commit -qm "Fotos [skip ci]" && git push -f origin "HEAD:refs/heads/${GITHUB_REF_NAME}-fotos"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: programa, path: "escritorio/fotos-prueba/*\nescritorio/dist/*.exe", retention-days: 7 }
