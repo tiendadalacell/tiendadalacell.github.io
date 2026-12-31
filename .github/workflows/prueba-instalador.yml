@@ -5,7 +5,7 @@ jobs:
   t:
     runs-on: windows-latest
     timeout-minutes: 25
-    strategy: { fail-fast: false, matrix: { v: [actual, sinelev, unclic, unidioma, sinlic, eb26] } }
+    strategy: { fail-fast: false, matrix: { v: [nsis1, nsis2, nsis3] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,13 +22,16 @@ jobs:
           if(v=="sinlic")delete n.license;
           if(v=="eb26")p.devDependencies["electron-builder"]="26.0.12";
           fs.writeFileSync("package.json",JSON.stringify(p,null,1))'
+          ls '/c/Program Files (x86)/NSIS/Bin/makensis.exe' 2>/dev/null || choco install nsis -y --no-progress | tail -3
+          export ELECTRON_BUILDER_NSIS_DIR='C:\Program Files (x86)\NSIS'; '/c/Program Files (x86)/NSIS/Bin/makensis.exe' -VERSION; echo
           npm install --no-audit --no-fund >/dev/null 2>&1; npx electron-builder --win nsis --x64 --publish never >b.txt 2>&1 || tail -20 b.txt
       - working-directory: escritorio
         shell: pwsh
         run: |
           $exe = (Resolve-Path dist\DALACELL-STORE-Instalar.exe).Path; $bad = 0; $sbad = 0
-          foreach ($i in 1..12) { $w = Start-Process $exe -PassThru; Start-Sleep 4; if ($w.HasExited -and $w.ExitCode -ne 0) { $bad++ } else { if (!$w.HasExited) { Stop-Process -Id $w.Id -Force } }; Get-Process 'DALACELL*' -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1 }
-          foreach ($i in 1..4) { foreach ($m in '/S', '/S /currentuser') { $q = Start-Process $exe -ArgumentList $m -PassThru -Wait; if ($q.ExitCode) { $sbad++; Write-Host "silencioso $m $($q.ExitCode)" }; Get-Process 'DALACELL*' -ErrorAction SilentlyContinue | Stop-Process -Force } }
-          Write-Host "RESULTADO ${{ matrix.v }} asistente fallos $bad de 12, silencioso fallos $sbad de 8"
+          foreach ($i in 1..25) { $w = Start-Process $exe -PassThru; Start-Sleep 4; if ($w.HasExited -and $w.ExitCode -ne 0) { $bad++ } else { if (!$w.HasExited) { Stop-Process -Id $w.Id -Force } }; Get-Process 'DALACELL*' -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1 }
+          foreach ($i in 1..8) { foreach ($m in '/S', '/S /currentuser') { $q = Start-Process $exe -ArgumentList $m -PassThru -Wait; if ($q.ExitCode) { $sbad++; Write-Host "silencioso $m $($q.ExitCode)" }; Get-Process 'DALACELL*' -ErrorAction SilentlyContinue | Stop-Process -Force } }
+          Write-Host "RESULTADO ${{ matrix.v }} asistente fallos $bad de 25, silencioso fallos $sbad de 16"
           Get-WinEvent -FilterHashtable @{LogName='Application';Id=1000} -MaxEvents 3 -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "EVENTO $($_.Message -replace '\s+',' ')" }
+          $k = Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName -like 'DALACELL*'; Write-Host "RESULTADO instalado $($k.DisplayName) $($k.DisplayVersion) $($k.Publisher)"
           exit 0
